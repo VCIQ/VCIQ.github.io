@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T04:27:00+00:00",
-  "personCount": 194,
-  "taskCount": 462,
-  "openTaskCount": 461,
+  "generatedAt": "2026-11-29T03:26:03+00:00",
+  "personCount": 199,
+  "taskCount": 475,
+  "openTaskCount": 474,
   "people": {
     "ali-ghodsi": {
       "personName": "Ali Ghodsi",
@@ -799,6 +799,46 @@
         }
       ],
       "openCount": 2
+    },
+    "elon-musk": {
+      "personName": "埃隆·马斯克",
+      "tasks": [
+        {
+          "id": "person-research-b5ed44b0c289",
+          "taskType": "execution_verification",
+          "priority": "P1",
+          "target": "X · Starlink",
+          "question": "埃隆·马斯克 的最新公开事件涉及“Starlink”后，X 是否出现独立的产品、技术、组织或商业执行证据？",
+          "objective": "把“人物表达”与“组织执行”分开验证；人物观点本身不自动等同于公司战略或产品落地。",
+          "preferredEvidence": [
+            "公司官方公告/博客",
+            "产品或技术官方发布",
+            "监管文件",
+            "公司官方开发者/研究页面"
+          ],
+          "searchQueries": [],
+          "successCriteria": "至少存在 1 条独立于人物表述、且 URL 不与人物证据重合的一手/官方组织来源，同时直接命中组织与目标技术/产品；第三方报道或同一来源复用只能形成 candidate_found。",
+          "evidenceBasis": [
+            {
+              "title": "The Washington Post：Exclusive: Iran used Elon Musk’s Starlink to help wage attacks against U.S. forces. In the early days of the Iran war, Musk was furious to learn of vi",
+              "url": "https://x.com/washingtonpost/status/2126789600056140243",
+              "source": "The Washington Post on X",
+              "date": "2026-11-28"
+            }
+          ],
+          "candidateEvidence": [
+            {
+              "title": "The Washington Post：Exclusive: Iran used Elon Musk’s Starlink to help wage attacks against U.S. forces. In the early days of the Iran war, Musk was furious to learn of vi",
+              "url": "https://x.com/washingtonpost/status/2126789600056140243",
+              "source": "The Washington Post on X",
+              "sourceLevel": "原始材料",
+              "date": "2026-11-28"
+            }
+          ],
+          "status": "candidate_found"
+        }
+      ],
+      "openCount": 1
     },
     "gary-dickerson": {
       "personName": "Gary Dickerson",
@@ -6331,6 +6371,80 @@
       ],
       "openCount": 3
     },
+    "dave-rosa": {
+      "personName": "Dave Rosa",
+      "tasks": [
+        {
+          "id": "person-research-ca5f2301a207",
+          "taskType": "first_party_evidence",
+          "priority": "P0",
+          "target": "AI网络通信",
+          "question": "能否找到 Dave Rosa 围绕“AI网络通信”的本人演讲、访谈、论文、公开发文或官方文件？",
+          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
+          "preferredEvidence": [
+            "本人论文/著作",
+            "个人或机构官方主页",
+            "官方 YouTube/视频号",
+            "公开演讲/问答原始视频"
+          ],
+          "searchQueries": [
+            "Dave Rosa AI网络通信",
+            "Dave Rosa AI网络通信 演讲",
+            "Dave Rosa AI网络通信 访谈"
+          ],
+          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-b8a24aa937c0",
+          "taskType": "identity_verification",
+          "priority": "P0",
+          "target": "身份与任职",
+          "question": "Dave Rosa 当前公开身份、任职机构和角色能否由本人、机构官网或监管/学术档案独立核验？",
+          "objective": "补齐人物身份与任职证据；在验证完成前，不把网页标题、媒体称谓或自动抽取角色当作正式任职。",
+          "preferredEvidence": [
+            "机构官方人物页",
+            "个人学术主页",
+            "监管文件",
+            "官方任命/团队页面"
+          ],
+          "searchQueries": [
+            "Dave Rosa official profile",
+            "Dave Rosa 个人主页",
+            "Dave Rosa 任职 官方"
+          ],
+          "successCriteria": "至少取得 1 条可直接归因于本人或任职机构的公开来源，同时明确姓名与当前角色。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-708ae8106e3b",
+          "taskType": "freshness_update",
+          "priority": "P2",
+          "target": "AI网络通信",
+          "question": "Dave Rosa 最近 180 天是否有新的本人公开表达、论文、产品/项目动作或任职变化？",
+          "objective": "补齐近期时间窗口，避免用多年以前的材料代表人物当前判断。",
+          "preferredEvidence": [
+            "本人/机构官方更新",
+            "近期演讲或采访",
+            "近期论文/公开文件"
+          ],
+          "searchQueries": [
+            "Dave Rosa AI网络通信",
+            "Dave Rosa AI网络通信 2026",
+            "Dave Rosa 最新演讲 访谈"
+          ],
+          "successCriteria": "找到至少 1 条最近 180 天的一手或机构官方材料；否则保持 open 并明确近期证据空窗。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        }
+      ],
+      "openCount": 3
+    },
     "realbingbingfan": {
       "personName": "范冰冰",
       "tasks": [
@@ -8544,6 +8658,228 @@
       ],
       "openCount": 3
     },
+    "tolga-polat": {
+      "personName": "Tolga Polat",
+      "tasks": [
+        {
+          "id": "person-research-f1e4ed1eabf3",
+          "taskType": "first_party_evidence",
+          "priority": "P0",
+          "target": "新能源",
+          "question": "能否找到 Tolga Polat 围绕“新能源”的本人演讲、访谈、论文、公开发文或官方文件？",
+          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
+          "preferredEvidence": [
+            "本人论文/著作",
+            "个人或机构官方主页",
+            "官方 YouTube/视频号",
+            "公开演讲/问答原始视频"
+          ],
+          "searchQueries": [
+            "Tolga Polat 新能源",
+            "Tolga Polat 新能源 演讲",
+            "Tolga Polat 新能源 访谈"
+          ],
+          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-1a4bca231e68",
+          "taskType": "identity_verification",
+          "priority": "P0",
+          "target": "身份与任职",
+          "question": "Tolga Polat 当前公开身份、任职机构和角色能否由本人、机构官网或监管/学术档案独立核验？",
+          "objective": "补齐人物身份与任职证据；在验证完成前，不把网页标题、媒体称谓或自动抽取角色当作正式任职。",
+          "preferredEvidence": [
+            "机构官方人物页",
+            "个人学术主页",
+            "监管文件",
+            "官方任命/团队页面"
+          ],
+          "searchQueries": [
+            "Tolga Polat official profile",
+            "Tolga Polat 个人主页",
+            "Tolga Polat 任职 官方"
+          ],
+          "successCriteria": "至少取得 1 条可直接归因于本人或任职机构的公开来源，同时明确姓名与当前角色。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-24bd639bcb02",
+          "taskType": "freshness_update",
+          "priority": "P2",
+          "target": "新能源",
+          "question": "Tolga Polat 最近 180 天是否有新的本人公开表达、论文、产品/项目动作或任职变化？",
+          "objective": "补齐近期时间窗口，避免用多年以前的材料代表人物当前判断。",
+          "preferredEvidence": [
+            "本人/机构官方更新",
+            "近期演讲或采访",
+            "近期论文/公开文件"
+          ],
+          "searchQueries": [
+            "Tolga Polat 新能源",
+            "Tolga Polat 新能源 2026",
+            "Tolga Polat 最新演讲 访谈"
+          ],
+          "successCriteria": "找到至少 1 条最近 180 天的一手或机构官方材料；否则保持 open 并明确近期证据空窗。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        }
+      ],
+      "openCount": 3
+    },
+    "person-22f0007ad6": {
+      "personName": "兼后市场业",
+      "tasks": [
+        {
+          "id": "person-research-874039dc18e2",
+          "taskType": "first_party_evidence",
+          "priority": "P0",
+          "target": "新能源",
+          "question": "能否找到 兼后市场业 围绕“新能源”的本人演讲、访谈、论文、公开发文或官方文件？",
+          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
+          "preferredEvidence": [
+            "本人论文/著作",
+            "个人或机构官方主页",
+            "官方 YouTube/视频号",
+            "公开演讲/问答原始视频"
+          ],
+          "searchQueries": [
+            "兼后市场业 新能源",
+            "兼后市场业 新能源 演讲",
+            "兼后市场业 新能源 访谈"
+          ],
+          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-bc69d7bd863a",
+          "taskType": "identity_verification",
+          "priority": "P0",
+          "target": "身份与任职",
+          "question": "兼后市场业 当前公开身份、任职机构和角色能否由本人、机构官网或监管/学术档案独立核验？",
+          "objective": "补齐人物身份与任职证据；在验证完成前，不把网页标题、媒体称谓或自动抽取角色当作正式任职。",
+          "preferredEvidence": [
+            "机构官方人物页",
+            "个人学术主页",
+            "监管文件",
+            "官方任命/团队页面"
+          ],
+          "searchQueries": [
+            "兼后市场业 official profile",
+            "兼后市场业 个人主页",
+            "兼后市场业 任职 官方"
+          ],
+          "successCriteria": "至少取得 1 条可直接归因于本人或任职机构的公开来源，同时明确姓名与当前角色。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-2054a460defa",
+          "taskType": "freshness_update",
+          "priority": "P2",
+          "target": "新能源",
+          "question": "兼后市场业 最近 180 天是否有新的本人公开表达、论文、产品/项目动作或任职变化？",
+          "objective": "补齐近期时间窗口，避免用多年以前的材料代表人物当前判断。",
+          "preferredEvidence": [
+            "本人/机构官方更新",
+            "近期演讲或采访",
+            "近期论文/公开文件"
+          ],
+          "searchQueries": [
+            "兼后市场业 新能源",
+            "兼后市场业 新能源 2026",
+            "兼后市场业 最新演讲 访谈"
+          ],
+          "successCriteria": "找到至少 1 条最近 180 天的一手或机构官方材料；否则保持 open 并明确近期证据空窗。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        }
+      ],
+      "openCount": 3
+    },
+    "person-0fa1d3476e": {
+      "personName": "土耳其",
+      "tasks": [
+        {
+          "id": "person-research-d4cc7e895cca",
+          "taskType": "first_party_evidence",
+          "priority": "P0",
+          "target": "新能源",
+          "question": "能否找到 土耳其 围绕“新能源”的本人演讲、访谈、论文、公开发文或官方文件？",
+          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
+          "preferredEvidence": [
+            "本人论文/著作",
+            "个人或机构官方主页",
+            "官方 YouTube/视频号",
+            "公开演讲/问答原始视频"
+          ],
+          "searchQueries": [
+            "土耳其 新能源",
+            "土耳其 新能源 演讲",
+            "土耳其 新能源 访谈"
+          ],
+          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-81135427d9d1",
+          "taskType": "identity_verification",
+          "priority": "P0",
+          "target": "身份与任职",
+          "question": "土耳其 当前公开身份、任职机构和角色能否由本人、机构官网或监管/学术档案独立核验？",
+          "objective": "补齐人物身份与任职证据；在验证完成前，不把网页标题、媒体称谓或自动抽取角色当作正式任职。",
+          "preferredEvidence": [
+            "机构官方人物页",
+            "个人学术主页",
+            "监管文件",
+            "官方任命/团队页面"
+          ],
+          "searchQueries": [
+            "土耳其 official profile",
+            "土耳其 个人主页",
+            "土耳其 任职 官方"
+          ],
+          "successCriteria": "至少取得 1 条可直接归因于本人或任职机构的公开来源，同时明确姓名与当前角色。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-bd493fdbf85f",
+          "taskType": "freshness_update",
+          "priority": "P2",
+          "target": "新能源",
+          "question": "土耳其 最近 180 天是否有新的本人公开表达、论文、产品/项目动作或任职变化？",
+          "objective": "补齐近期时间窗口，避免用多年以前的材料代表人物当前判断。",
+          "preferredEvidence": [
+            "本人/机构官方更新",
+            "近期演讲或采访",
+            "近期论文/公开文件"
+          ],
+          "searchQueries": [
+            "土耳其 新能源",
+            "土耳其 新能源 2026",
+            "土耳其 最新演讲 访谈"
+          ],
+          "successCriteria": "找到至少 1 条最近 180 天的一手或机构官方材料；否则保持 open 并明确近期证据空窗。",
+          "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        }
+      ],
+      "openCount": 3
+    },
     "person-d408494d04": {
       "personName": "战略采购副",
       "tasks": [
@@ -9277,29 +9613,6 @@
       "personName": "Zhang Xue",
       "tasks": [
         {
-          "id": "person-research-d8703bb7f4b3",
-          "taskType": "first_party_evidence",
-          "priority": "P0",
-          "target": "机器人",
-          "question": "能否找到 Zhang Xue 围绕“机器人”的本人演讲、访谈、论文、公开发文或官方文件？",
-          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
-          "preferredEvidence": [
-            "本人论文/著作",
-            "个人或机构官方主页",
-            "官方 YouTube/视频号",
-            "公开演讲/问答原始视频"
-          ],
-          "searchQueries": [
-            "Zhang Xue 机器人",
-            "Zhang Xue 机器人 演讲",
-            "Zhang Xue 机器人 访谈"
-          ],
-          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
-          "evidenceBasis": [],
-          "candidateEvidence": [],
-          "status": "open"
-        },
-        {
           "id": "person-research-43e031d99bfc",
           "taskType": "identity_verification",
           "priority": "P0",
@@ -9319,6 +9632,36 @@
           ],
           "successCriteria": "至少取得 1 条可直接归因于本人或任职机构的公开来源，同时明确姓名与当前角色。",
           "evidenceBasis": [],
+          "candidateEvidence": [],
+          "status": "open"
+        },
+        {
+          "id": "person-research-d8703bb7f4b3",
+          "taskType": "first_party_evidence",
+          "priority": "P1",
+          "target": "机器人",
+          "question": "能否找到 Zhang Xue 围绕“机器人”的本人演讲、访谈、论文、公开发文或官方文件？",
+          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
+          "preferredEvidence": [
+            "本人论文/著作",
+            "个人或机构官方主页",
+            "官方 YouTube/视频号",
+            "公开演讲/问答原始视频"
+          ],
+          "searchQueries": [
+            "Zhang Xue 机器人",
+            "Zhang Xue 机器人 演讲",
+            "Zhang Xue 机器人 访谈"
+          ],
+          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
+          "evidenceBasis": [
+            {
+              "title": "Talking with Zhang Xue: The Story of ZXMoto | What is Zhang Xue's Favorite Brand? | Was a Race Wi...",
+              "url": "https://www.youtube.com/watch?v=ow30cWez52U",
+              "source": "YouTube · 炆崎 HKMonkey",
+              "date": "7个月前"
+            }
+          ],
           "candidateEvidence": [],
           "status": "open"
         }
