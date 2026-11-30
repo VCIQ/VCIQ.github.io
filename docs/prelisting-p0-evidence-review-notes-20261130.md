@@ -85,3 +85,12 @@ Scope: seven unique article-source work items and three cross-media identity tas
 5. Keep event dates null unless a source explicitly states a transaction date.
 
 This note is evidence preparation only. No reviewer, review timestamp, decision, canonical event ID, canonical investor ID, or Gold status is assigned here.
+
+## Supplemental research: investment confirmation and label segmentation
+
+- [Sinopec Capital, body dated 2026-11-23](https://capital.sinopec.com/capital/news/qyxw/2026/11/I1574348590204059648.shtml) confirms an investment in 芯联动力科技（绍兴）有限公司 through an unnamed fund under its platform. It does not disclose the round, amount, fund name, or closing date. The CMS footer separately shows 2026-11-26 07:43:33. This is first-party platform-side investment confirmation; the connection to the reported C round and the label 中石化氢能基金 remains unadjudicated.
+- [中国基金报, 2026-11-02](https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed) lists 北方华创 and 诺华资本 separately. Zhejiang/Changjiang official pages and the inspected Sina/PEDaily articles retain 北方华创诺华资本 as a composite label. Preserve this as `investor_label_segmentation_conflict`; it is a source-level wording difference, not automatically an extractor error. The investor count and actual subscribing vehicles remain unresolved.
+- Original 杉数 Stockstar and ParkWorld URLs remained inaccessible in this pass. The separately indexed [Stockstar contributor page](https://x.stockstar.com/detail/20261123183445000039) and [ParkWorld uppercase-path variant](https://www.parkworld.net/Post/8df4a195bd0f092) are research leads, not verified replacements. Search-index overlap with TMTPost does not establish republication provenance.
+
+The complete fixed queue now has a separate [60-source research preparation record](prelisting-source-research-preparation-20261130.md). It preserves all original task IDs and URLs, records accessible and inaccessible sources, and leaves all 63 human decisions and Gold status unchanged.
+

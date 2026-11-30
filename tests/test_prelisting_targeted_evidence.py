@@ -11,6 +11,7 @@ from tools.audit_prelisting_targeted import (
     fetch_public_article,
     resolve_google_news_url_with_retry,
     summarize_article_evidence,
+    summarize_resolution_attempts,
 )
 
 
@@ -97,6 +98,156 @@ class TargetedArticleEvidenceTests(unittest.TestCase):
                 resolve_google_news_url_with_retry("https://news.google.com/example")
         resolver.assert_called_once()
         sleep.assert_not_called()
+
+    def test_retry_telemetry_retains_two_429s_before_one_recovery(self):
+        attempts = []
+        rate_limit = HTTPError(
+            "https://news.google.com/example", 429, "Too Many Requests",
+            {"Retry-After": "2"}, None,
+        )
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            side_effect=[rate_limit, rate_limit, {
+                "resolved": True, "url": "https://publisher.example/a",
+                "method": "google-news-rpc",
+            }],
+        ), patch("tools.audit_prelisting_targeted.time.sleep"):
+            resolution = resolve_google_news_url_with_retry(
+                "https://news.google.com/example", attempt_log=attempts,
+            )
+        self.assertEqual([item["outcome"] for item in attempts], [
+            "rate_limited", "rate_limited", "resolved",
+        ])
+        self.assertEqual([item["attempt"] for item in attempts], [1, 2, 3])
+        self.assertEqual(attempts[0]["retryAfter"], "2")
+        self.assertEqual(attempts[0]["retryDelaySeconds"], 2.0)
+        self.assertEqual(attempts[0]["httpStatus"], 429)
+        summary = summarize_resolution_attempts({
+            "https://news.google.com/example": {**resolution, "attempts": attempts},
+        })
+        self.assertEqual(summary["publisherUrlResolverAttemptCount"], 3)
+        self.assertEqual(summary["publisherUrlRetryAttemptCount"], 2)
+        self.assertEqual(summary["publisherUrlObserved429ResponseCount"], 2)
+        self.assertEqual(summary["publisherUrlRateLimitedWrapperCount"], 1)
+        self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 1)
+        self.assertEqual(summary["publisherUrlUnresolvedAfter429Count"], 0)
+        self.assertEqual(len(summary["publisherUrlResolutionAttemptLog"]), 1)
+
+    def test_retry_telemetry_does_not_call_unresolved_return_a_recovery(self):
+        attempts = []
+        rate_limit = HTTPError(
+            "https://news.google.com/example", 429, "Too Many Requests", {}, None,
+        )
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            side_effect=[rate_limit, {
+                "resolved": False, "url": "https://news.google.com/example",
+                "method": "signature-missing",
+            }],
+        ), patch("tools.audit_prelisting_targeted.time.sleep"):
+            resolution = resolve_google_news_url_with_retry(
+                "https://news.google.com/example", attempt_log=attempts,
+            )
+        summary = summarize_resolution_attempts({
+            "https://news.google.com/example": {**resolution, "attempts": attempts},
+        })
+        self.assertEqual(attempts[-1]["outcome"], "unresolved")
+        self.assertEqual(summary["publisherUrlObserved429ResponseCount"], 1)
+        self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 0)
+        self.assertEqual(summary["publisherUrlUnresolvedAfter429Count"], 1)
+
+    def test_retry_telemetry_preserves_429_before_a_non_429_failure(self):
+        attempts = []
+        failures = [
+            HTTPError("https://news.google.com/example", 429, "Too Many Requests", {}, None),
+            HTTPError("https://news.google.com/example", 503, "Service Unavailable", {}, None),
+        ]
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            side_effect=failures,
+        ) as resolver, patch("tools.audit_prelisting_targeted.time.sleep") as sleep:
+            with self.assertRaises(HTTPError) as raised:
+                resolve_google_news_url_with_retry(
+                    "https://news.google.com/example", attempt_log=attempts,
+                )
+        self.assertEqual(raised.exception.code, 503)
+        self.assertEqual(resolver.call_count, 2)
+        sleep.assert_called_once_with(2.0)
+        self.assertEqual(attempts[-1]["outcome"], "error")
+        self.assertEqual(attempts[-1]["stopReason"], "non-429-error")
+        summary = summarize_resolution_attempts({
+            "https://news.google.com/example": {
+                "resolved": False, "method": "resolver-error", "attempts": attempts,
+            },
+        })
+        self.assertEqual(summary["publisherUrlObserved429ResponseCount"], 1)
+        self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 0)
+        self.assertEqual(summary["publisherUrlUnresolvedAfter429Count"], 1)
+
+    def test_retry_telemetry_records_wait_budget_stop_without_early_retry(self):
+        attempts = []
+        rate_limit = HTTPError(
+            "https://news.google.com/example", 429, "Too Many Requests",
+            {"Retry-After": "120"}, None,
+        )
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            side_effect=rate_limit,
+        ) as resolver, patch("tools.audit_prelisting_targeted.time.sleep") as sleep:
+            with self.assertRaises(HTTPError):
+                resolve_google_news_url_with_retry(
+                    "https://news.google.com/example", attempt_log=attempts,
+                )
+        resolver.assert_called_once()
+        sleep.assert_not_called()
+        self.assertEqual(attempts, [{
+            "attempt": 1, "outcome": "rate_limited", "httpStatus": 429,
+            "errorType": "HTTPError", "retryAfter": "120",
+            "stopReason": "retry-after-exceeds-wait-budget",
+        }])
+
+    def test_retry_telemetry_retains_all_terminal_429_attempts(self):
+        attempts = []
+        rate_limit = HTTPError(
+            "https://news.google.com/example", 429, "Too Many Requests", {}, None,
+        )
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            side_effect=rate_limit,
+        ), patch("tools.audit_prelisting_targeted.time.sleep"):
+            with self.assertRaises(HTTPError):
+                resolve_google_news_url_with_retry(
+                    "https://news.google.com/example", attempt_log=attempts,
+                )
+        self.assertEqual(attempts[-1]["stopReason"], "attempt-budget-exhausted")
+        summary = summarize_resolution_attempts({
+            "https://news.google.com/example": {
+                "resolved": False, "method": "resolver-rate-limited", "attempts": attempts,
+            },
+        })
+        self.assertEqual(summary["publisherUrlResolverAttemptCount"], 3)
+        self.assertEqual(summary["publisherUrlObserved429ResponseCount"], 3)
+        self.assertEqual(summary["publisherUrlRateLimitedWrapperCount"], 1)
+        self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 0)
+
+    def test_retry_telemetry_success_without_429_is_not_a_recovery(self):
+        attempts = []
+        with patch(
+            "tools.audit_prelisting_targeted.resolve_google_news_url",
+            return_value={"resolved": True, "url": "https://publisher.example/a"},
+        ), patch("tools.audit_prelisting_targeted.time.sleep") as sleep:
+            resolution = resolve_google_news_url_with_retry(
+                "https://news.google.com/example", attempt_log=attempts,
+            )
+        sleep.assert_not_called()
+        summary = summarize_resolution_attempts({
+            "https://news.google.com/example": {**resolution, "attempts": attempts},
+        })
+        self.assertEqual(summary["publisherUrlResolverAttemptCount"], 1)
+        self.assertEqual(summary["publisherUrlRetryAttemptCount"], 0)
+        self.assertEqual(summary["publisherUrlObserved429ResponseCount"], 0)
+        self.assertEqual(summary["publisherUrlRateLimitedWrapperCount"], 0)
+        self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 0)
 
     def fetch_html(self, html, **kwargs):
         response = MagicMock()

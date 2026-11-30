@@ -82,3 +82,16 @@ Sources:
 6. Obtain explicit primary identification of the legal vehicle or parties behind the combined 北方华创诺华资本 label; the two official publications alone do not resolve this.
 
 No canonical investor registry entry should be approved solely on the basis of these brand/platform mappings. All identities remain pending human adjudication.
+
+## Supplemental primary identity evidence for 诺华资本
+
+[NAURA announcement 2024-082, dated 2024-12-17](https://static.cninfo.com.cn/finalpage/2024-12-17/1222038346.PDF), PDF pages 6–7, identifies 北京诺华资本投资管理有限公司 with unified social credit code `91110302MA01Q51U5F` and records its proposed second fund's general-partner and fund-manager roles. The dated ownership disclosure lists NAURA at 14%.
+
+A later [CNINFO-hosted legal opinion, URL dated 2026-07-30](https://static.cninfo.com.cn/finalpage/2026-07-30/1225447100.PDF), PDF page 38, instead identifies NAURA's wholly owned 华创创投 as the 14% shareholder and describes 诺华资本 as manager of the equipment M&A fund. Preserve these as separate dated disclosures; do not infer that the ownership structure was unchanged.
+
+This supports a legal-name candidate for the manager component and an affiliation with NAURA. It does not identify the actual subscriber in 芯联动力's C round, prove that either the first or second fund subscribed, or resolve the composite-versus-split label conflict. The [中国基金报 report](https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed) explicitly separates the names, while other inspected sources do not.
+
+[Sinopec Capital's investment disclosure](https://capital.sinopec.com/capital/news/qyxw/2026/11/I1574348590204059648.shtml) additionally supports an investment through a fund under its platform. The fund is unnamed; do not automatically equate the manager, the platform, and 中石化氢能基金.
+
+Canonical identity and event decisions remain pending.
+

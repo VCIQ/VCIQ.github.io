@@ -58,27 +58,46 @@ def is_google_news_rate_limit_error(exc: Exception) -> bool:
 
 
 def resolve_google_news_url_with_retry(
-    url: str, *, max_attempts: int = 3, base_delay: float = 2.0, max_delay: float = 30.0
+    url: str, *, max_attempts: int = 3, base_delay: float = 2.0, max_delay: float = 30.0,
+    attempt_log: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Retry transient Google News 429 responses without creating a request storm.
 
     Honor numeric or HTTP-date Retry-After values, cap each wait, and leave the
     caller's global circuit breaker in charge after the bounded retry budget.
-    Non-429 failures are not retried.
+    Non-429 failures are not retried. An optional caller-owned log retains every
+    resolver invocation, including 429s followed by successful or unresolved
+    returns. An invocation can issue more than one underlying HTTP request.
     """
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
+    attempts = attempt_log if attempt_log is not None else []
     for attempt in range(max_attempts):
+        observation: dict[str, Any] = {"attempt": attempt + 1}
+        attempts.append(observation)
         try:
-            return resolve_google_news_url(url)
+            result = resolve_google_news_url(url)
+            observation.update({
+                "outcome": "resolved" if result.get("resolved") else "unresolved",
+                "method": result.get("method"),
+            })
+            return result
         except Exception as exc:
             close_error = getattr(exc, "close", None)
             if callable(close_error):
                 close_error()
-            if not is_google_news_rate_limit_error(exc):
+            hit_rate_limit = is_google_news_rate_limit_error(exc)
+            observation.update({
+                "outcome": "rate_limited" if hit_rate_limit else "error",
+                "httpStatus": getattr(exc, "code", None),
+                "errorType": type(exc).__name__,
+            })
+            if not hit_rate_limit:
+                observation["stopReason"] = "non-429-error"
                 raise
             headers = getattr(exc, "headers", None)
             retry_after = headers.get("Retry-After") if headers is not None else None
+            observation["retryAfter"] = str(retry_after) if retry_after else None
             delay = None
             server_directed_delay = False
             if retry_after:
@@ -101,11 +120,56 @@ def resolve_google_news_url_with_retry(
             # If the requested cooldown exceeds this run's wait budget, let the
             # caller's circuit breaker preserve the unresolved URL for a later run.
             if server_directed_delay and delay > max_delay:
+                observation["stopReason"] = "retry-after-exceeds-wait-budget"
                 raise
             if attempt + 1 >= max_attempts:
+                observation["stopReason"] = "attempt-budget-exhausted"
                 raise
+            observation["retryDelaySeconds"] = delay
             time.sleep(delay)
     raise RuntimeError("Google News resolver retry loop exited unexpectedly")
+
+
+def summarize_resolution_attempts(resolved_cache: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Summarize unique wrapper attempts, never duplicated candidate rows.
+
+    A recovery requires a final publisher URL, not merely a return without an
+    exception. Keep the legacy terminal-wrapper count separate from observed
+    429 responses. Resolver invocation counts are not HTTP request counts.
+    """
+    logs = [
+        {
+            "googleNewsUrl": url,
+            "resolved": bool(resolution.get("resolved")),
+            "method": resolution.get("method"),
+            "attempts": resolution.get("attempts", []),
+        }
+        for url, resolution in resolved_cache.items()
+    ]
+    rate_limited_logs = [
+        log for log in logs
+        if any(attempt.get("outcome") == "rate_limited" for attempt in log["attempts"])
+    ]
+    return {
+        "publisherUrlResolverAttemptCount": sum(len(log["attempts"]) for log in logs),
+        "publisherUrlRetryAttemptCount": sum(max(len(log["attempts"]) - 1, 0) for log in logs),
+        "publisherUrlObserved429ResponseCount": sum(
+            attempt.get("outcome") == "rate_limited"
+            for log in logs for attempt in log["attempts"]
+        ),
+        "publisherUrlRateLimitedWrapperCount": len(rate_limited_logs),
+        "publisherUrlRecoveredAfter429Count": sum(log["resolved"] for log in rate_limited_logs),
+        "publisherUrlUnresolvedAfter429Count": sum(not log["resolved"] for log in rate_limited_logs),
+        "publisherUrlResolutionAttemptLog": logs,
+        "publisherUrlRetryTelemetryPolicy": (
+            "one entry per unique attempted wrapper; attempts count resolver invocations, "
+            "not underlying HTTP requests; recovery requires a resolved publisher URL"
+        ),
+        "publisherUrlRateLimitResponseCountDefinition": (
+            "legacy count of unique wrappers ending in a 429 exception; "
+            "use publisherUrlObserved429ResponseCount for all observed 429 responses"
+        ),
+    }
 
 
 EVENTS = (
@@ -382,8 +446,9 @@ def main() -> int:
             if wrapper_url and resolution is None and resolution_attempts < 2 and global_resolution_attempts < global_resolution_budget and not resolution_rate_limited:
                 resolution_attempts += 1
                 global_resolution_attempts += 1
+                attempt_log: list[dict[str, Any]] = []
                 try:
-                    resolution = resolve_google_news_url_with_retry(wrapper_url)
+                    resolution = resolve_google_news_url_with_retry(wrapper_url, attempt_log=attempt_log)
                 except Exception as exc:  # resolver is best-effort and audited
                     hit_rate_limit = is_google_news_rate_limit_error(exc)
                     error_headers = getattr(exc, "headers", None)
@@ -400,6 +465,7 @@ def main() -> int:
                         "error": f"{type(exc).__name__}: {exc}"[:240],
                         "retryAfter": str(retry_after_value) if retry_after_value else None,
                     }
+                resolution["attempts"] = attempt_log
                 resolved_cache[wrapper_url] = resolution
                 # Avoid hammering Google News when resolving a per-company sample.
                 time.sleep(1.0)
@@ -426,6 +492,7 @@ def main() -> int:
                 "publisherDomain": (resolution or {}).get("publisherDomain"),
                 "urlResolutionMethod": (resolution or {}).get("method", "not-attempted"),
                 "urlResolutionRetryAfter": (resolution or {}).get("retryAfter"),
+                "urlResolutionAttempts": (resolution or {}).get("attempts", []),
                 "platform": source.get("platform"),
                 "sourceLevel": source.get("sourceLevel"),
                 "entityMatchBasis": "title-or-company-field",
@@ -545,6 +612,7 @@ def main() -> int:
             for company in results for candidate in company["candidates"]
         ),
         "publisherUrlRateLimitResponseCount": len(rate_limited_wrappers),
+        **summarize_resolution_attempts(resolved_cache),
         "publisherUrlGlobalRateLimitSkippedCount": sum(
             candidate.get("urlResolutionMethod") == "not-attempted-global-rate-limit"
             for company in results for candidate in company["candidates"]

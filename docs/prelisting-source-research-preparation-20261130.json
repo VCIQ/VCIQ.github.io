@@ -1,0 +1,3014 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-source-research-preparation",
+  "researchDate": "2026-11-30",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "sourceQueue": {
+    "path": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "head": "e40ef30654447d17417e894e21a410a0aaa359fb",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4"
+  },
+  "policy": "Companion research only. Preserve original task IDs, exact URLs, 134 observations and all pending human decisions. Organization claims include source-specific investor, adviser, indirect, historical and support-only statements; no canonical entity, verified investor roster, transaction date or Gold is assigned. Publication dates are not closing dates. Source accessibility is not relevance or factual approval.",
+  "summary": {
+    "articleSourceTasksAttempted": 60,
+    "distinctExactSourceUrls": 59,
+    "liveBodyAvailableTasks": 37,
+    "liveBodyUnavailableTasks": 23,
+    "liveChallengePageTasks": 1,
+    "crossMediaTasksPrepared": 3,
+    "humanWorkItemsStillPending": 63,
+    "originalArticleObservationsPreserved": 134,
+    "humanDecisionsAssigned": 0,
+    "canonicalIdsAssigned": 0,
+    "goldPromotions": 0
+  },
+  "accessStatusCounts": {
+    "live_body_available": 37,
+    "live_unavailable": 22,
+    "live_challenge_page": 1
+  },
+  "items": [
+    {
+      "queueIndex": 0,
+      "taskId": "article-review-e36a362ed194d4cc",
+      "company": "DeepSeek",
+      "priority": "P1",
+      "sourceUrl": "https://www.donews.com/news/detail/1/6782282.html",
+      "queueTitle": "知乎CEO回应间接投资DeepSeek：对长期价值有清晰判断 - DoNews",
+      "sourceObservationTaskIds": [
+        "run461531-article-01",
+        "run463334-article-01"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "indirect_equity_investment_disclosure",
+      "proposedArticleRelevance": "ambiguous",
+      "proposedCompanyRole": "investee",
+      "companyRoleResearchNote": "最终被投资对象；交易路径存在合伙企业和未具名中间主体",
+      "reportedEventDetails": {
+        "topic": "间接股权投资披露后的CEO回应",
+        "timeEvidence": "正文称知乎于2026-11-23公告，本文发布于2026-11-26；没有给出实际交割日。",
+        "round": "未披露",
+        "amount": "未披露；低个位数百分比描述的是股权比例",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "indirect_investor",
+          "names": [
+            "知乎"
+          ]
+        },
+        {
+          "role": "intermediate_vehicle",
+          "names": [
+            "天津砺思星深股权投资合伙企业"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "不得把知乎或天津砺思星深直接当作DeepSeek本轮直接认购方；中间主体未具名。",
+        "未说明增资或老股转让，不应建立已确认的新一轮融资。",
+        "正文转述澎湃新闻及知乎公告；此页不是原始公告。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 1,
+      "taskId": "article-review-de2999d0f2e9a96f",
+      "company": "DeepSeek",
+      "priority": "P1",
+      "sourceUrl": "https://www.huxiu.com/article/4909224.html",
+      "queueTitle": "李开复称DeepSeek模型能力或落后美国前沿约一成，成本仅5%至10% - 虎嗅网",
+      "sourceObservationTaskIds": [
+        "run461552-article-01",
+        "run461621-article-01"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "未读取正文，不能根据队列标题断言其为非融资报道。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL open 返回405 Method Not Allowed。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 2,
+      "taskId": "article-review-e7892edda7718c10",
+      "company": "九天睿芯",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202601/559828.shtml",
+      "queueTitle": "存算一体AI芯片公司「九天睿芯」完成B+轮融资 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-05",
+        "run463891-article-05"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体",
+      "reportedEventDetails": {
+        "topic": "B+轮融资报道",
+        "timeEvidence": "2026-01-13报道近日完成；实际交割日期未披露。",
+        "round": "B+",
+        "amount": "未披露",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "深圳市长胜产业协同私募股权投资基金合伙企业（有限合伙）"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "福田引导基金体系是基金关联说明，不可替换上述认购载体。",
+        "末尾Read Next列示2025年B轮、2021年A轮，不属于本轮正文融资事实。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 3,
+      "taskId": "article-review-efc0ad18b49e7881",
+      "company": "九天睿芯",
+      "priority": "P1",
+      "sourceUrl": "https://www.chinaventure.com.cn/flash/20261022-90191.html",
+      "queueTitle": "九天睿芯半年完成 10亿融资 - 投中网",
+      "sourceObservationTaskIds": [
+        "run463418-article-06",
+        "run463891-article-06"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "cumulative_financing_aggregate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，但文章合并描述不同时间的投资",
+      "reportedEventDetails": {
+        "topic": "累计多次融资及近期投资方动态",
+        "timeEvidence": "正文仅说近日/先后/近期，URL为20261022；不能据此为各机构分配同一交割日。",
+        "round": "未披露，不能强行标为单轮",
+        "amount": "累计10亿元；标题限定半年口径，非明确单轮10亿元",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "recent_participant",
+          "names": [
+            "智微资本"
+          ]
+        },
+        {
+          "role": "recent_participant",
+          "names": [
+            "米哈游战投"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "英豪资本"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "韦豪创芯"
+          ]
+        },
+        {
+          "role": "financial_adviser",
+          "names": [
+            "一苇资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "先后入局的机构没有逐轮对应，不能整组自动归入最近一轮。",
+        "一苇资本为财务顾问。",
+        "小鹏汽车（星航资本）保留原文关联表达，尚非公司/基金载体身份核验。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": [
+        "美团战投",
+        "小鹏汽车（星航资本）",
+        "长存产业基金",
+        "元禾璞华",
+        "豪威集团"
+      ]
+    },
+    {
+      "queueIndex": 4,
+      "taskId": "article-review-b98dce0c5ccfdd61",
+      "company": "亿铸科技",
+      "priority": "P1",
+      "sourceUrl": "https://www.donews.com/news/detail/1/6752119.html",
+      "queueTitle": "芯片公司亿铸科技宣布完成超10亿元融资 - DoNews",
+      "sourceObservationTaskIds": [
+        "run463334-article-15"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体",
+      "reportedEventDetails": {
+        "topic": "超10亿元融资报道及历史融资回顾",
+        "timeEvidence": "正文称2026-10-23当日宣布；公告日不是交割日。",
+        "round": "本次未披露",
+        "amount": "本次超10亿元",
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "所有具名投资方均处于2024/2025历史段落，本次2026融资未披露具名投资方。",
+        "须保留原文机构名称，不能自行修正或与本轮合并。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [
+        {
+          "date": "2024-10",
+          "names": [
+            "Prosperity7 Ventures",
+            "盛视科技",
+            "行至资本"
+          ],
+          "roles": [
+            "lead",
+            "follow",
+            "follow"
+          ]
+        },
+        {
+          "date": "2025-10",
+          "names": [
+            "兴湘资本",
+            "农银国际",
+            "盈科值得",
+            "合鼎共资本"
+          ],
+          "roles": [
+            "participant",
+            "participant",
+            "participant",
+            "participant"
+          ]
+        }
+      ],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 5,
+      "taskId": "article-review-429bfb40d0d5d5d3",
+      "company": "亿铸科技",
+      "priority": "P1",
+      "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+      "queueTitle": "融资10亿+元，亿铸科技加速通用存算一体产业化 - 雷峰网",
+      "sourceObservationTaskIds": [
+        "run461531-article-15",
+        "run461552-article-15",
+        "run461621-article-14",
+        "run463334-article-16"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "没有读到本次正文，不能沿用同公司其他报道结论作为此来源已核验。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL open 返回TimeoutError。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 6,
+      "taskId": "article-review-e8e9e067438f9cc9",
+      "company": "共绩科技",
+      "priority": "P1",
+      "sourceUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+      "queueTitle": "超智算科技携手共绩科技、开源中国达成战略合作 - 中青在线",
+      "sourceObservationTaskIds": [
+        "run463433-article-01",
+        "run463433-article-02"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "non_financing_cooperation",
+      "proposedArticleRelevance": "non_financing",
+      "proposedCompanyRole": "partner",
+      "companyRoleResearchNote": "战略合作参与方",
+      "reportedEventDetails": {
+        "topic": "超智算科技、共绩科技、开源中国战略合作",
+        "timeEvidence": "2026-08-22转载，正文称近日签约。",
+        "round": "不适用",
+        "amount": "未披露融资",
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "全文描述算力资源共享、调度及开发者生态合作，没有股权投资或融资披露。",
+        "来源标注北青网；中青在线为转载。",
+        "与索引22同一URL和正文，按公司形成两个任务不能算两条独立融资证据。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 7,
+      "taskId": "article-review-2ab83e1b10a8f2d4",
+      "company": "共绩科技",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/571247.shtml",
+      "queueTitle": "首发 | 共绩科技完成新一轮数亿元融资，宁德时代投了 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-09",
+        "run463891-article-10"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体",
+      "reportedEventDetails": {
+        "topic": "共绩科技新一轮数亿元融资及创始人采访",
+        "timeEvidence": "2026-11-03文章，第74行明确此次数亿元融资完成于今年9月；应保留2026-09完成月份与11-03报道日。",
+        "round": "新一轮，具体轮次名未披露",
+        "amount": "数亿元",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "中国互联网投资基金"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "宁波问鼎"
+          ],
+          "qualifier": "原文合称宁德时代系宁波问鼎和溥泉资本"
+        },
+        {
+          "role": "participant",
+          "names": [
+            "溥泉资本"
+          ],
+          "qualifier": "原文合称宁德时代系宁波问鼎和溥泉资本"
+        },
+        {
+          "role": "participant",
+          "names": [
+            "元禾璞华"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "梵宇资本"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "赛目科技"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "德石投资"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "力合创投"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "启恒共创"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "春华创投"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "新进创投"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "本页使用春华创投；华尔街见闻使用春华资本，不能未经核验合并品牌或主体。",
+        "本页列梵宇资本且将力合创投列一般参与方；另一媒体未列梵宇并把力合列老股东，两套来源原始说法要保留。",
+        "2024天使轮及2025 Pre-A轮投资方、创始人早先游戏项目融资是历史内容，不能归本轮。",
+        "ARR超过2亿元是营收指标，非融资额。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 8,
+      "taskId": "article-review-3f29c7a0bae1506b",
+      "company": "共绩科技",
+      "priority": "P1",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785058",
+      "queueTitle": "共绩科技宣布完成数亿元融资，宁德时代全资子公司参与投资 - 华尔街见闻",
+      "sourceObservationTaskIds": [
+        "run463418-article-08",
+        "run463891-article-09"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，正文明确北京共绩科技有限公司",
+      "reportedEventDetails": {
+        "topic": "共绩科技新一轮融资",
+        "timeEvidence": "正文11月3日宣布；未明确交割日期。",
+        "round": "正文明确未披露具体轮次",
+        "amount": "数亿元",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "中国互联网投资基金"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "宁波问鼎"
+          ],
+          "qualifier": "宁德时代全资子公司；具体法律名称未核验"
+        },
+        {
+          "role": "participant",
+          "names": [
+            "溥泉资本"
+          ],
+          "qualifier": "与宁德时代存在股权联系，不等同其全资子公司"
+        },
+        {
+          "role": "participant",
+          "names": [
+            "元禾璞华"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "赛目科技"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "德石投资"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "启恒共创"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "春华资本"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "力合创投"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "新进创投"
+          ]
+        },
+        {
+          "role": "financial_adviser",
+          "names": [
+            "光源资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "宁德时代的母公司关系不等于其直接认购共绩股权。",
+        "正文11.2亿元认缴、57.68亿元基金规模属于9月15日设立其他基金，不是共绩融资金额。",
+        "与投资界春华创投名称及力合创投角色存在差异，需保留冲突；两媒体可作为同事件候选但尚未证明独立信源。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 9,
+      "taskId": "article-review-1e36b066e14642fe",
+      "company": "凌川科技",
+      "priority": "P0",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785164",
+      "queueTitle": "快手孵化的凌川科技完成10亿元B轮融资，下一代芯片瞄准AI视频生成 - 华尔街见闻",
+      "sourceObservationTaskIds": [
+        "run461531-article-14",
+        "run461552-article-14",
+        "run461621-article-13",
+        "run463334-article-14"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "roundAmountText": "10亿元",
+        "eventDate": null,
+        "subjectNameInText": "北京凌川科技有限公司",
+        "publishedAtText": "2026-11-04 16:01 (body/header month/day; year from URL/queue)"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "联合领投",
+          "names": [
+            "亦庄国投屹唐盛和基金",
+            "启明创投",
+            "朝晖资本"
+          ]
+        },
+        {
+          "sourceRoleWording": "机构参与",
+          "names": [
+            "国泰海通开元",
+            "华控投资",
+            "国寿长三角科创基金",
+            "北工投资",
+            "建信（北京）投资"
+          ]
+        },
+        {
+          "sourceRoleWording": "产业投资方进入",
+          "names": [
+            "石溪资本",
+            "龙芯创投",
+            "安徽文旅投"
+          ]
+        },
+        {
+          "sourceRoleWording": "老股东继续追加",
+          "names": [
+            "顺禧基金",
+            "水木投资集团",
+            "九智资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "6月A+轮由啟赋资本领投、百度风投/朝晖资本参与，须与本轮分开；朝晖在本轮已有明确联合领投依据，不能一并排除。",
+        "11月4日为公告日期，未明确交割日；公司表示未披露估值。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "9-19",
+      "sourceProvenanceResearch": "华尔街见闻署名吕哲彤；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 10,
+      "taskId": "article-review-857f9292846efda1",
+      "company": "凌川科技",
+      "priority": "P0",
+      "sourceUrl": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E5%BF%AB%E6%89%8B%E7%B3%BB%E8%8A%AF%E7%89%87%E5%85%AC%E5%8F%B8%E5%87%8C%E5%B7%9D%E7%A7%91%E6%8A%80%E5%AE%8C%E6%88%9010%E4%BA%BF%E5%85%83b%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E8%81%94%E5%90%88%E9%A2%86%E6%8A%95",
+      "queueTitle": "启明星 | 快手系芯片公司凌川科技完成10亿元B轮融资，启明创投联合领投 - 启明创投",
+      "sourceObservationTaskIds": [
+        "run461531-article-13",
+        "run461552-article-13",
+        "run461621-article-12",
+        "run463334-article-13"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "roundAmountText": "10亿元",
+        "eventDate": null,
+        "publishedAtText": "2026-11-04"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "联合领投",
+          "names": [
+            "亦庄国投屹唐盛和基金",
+            "启明创投",
+            "朝晖资本"
+          ]
+        },
+        {
+          "sourceRoleWording": "机构参与投资",
+          "names": [
+            "国泰海通开元",
+            "华控投资",
+            "国寿长三角科创基金",
+            "北工投资",
+            "建信（北京）投资",
+            "沛坤资本",
+            "香港科技园创投基金",
+            "鼎晖百孚",
+            "金舵投资",
+            "厦门恒兴",
+            "铭时资本"
+          ]
+        },
+        {
+          "sourceRoleWording": "产业投资方参与投资",
+          "names": [
+            "石溪资本",
+            "龙芯创投",
+            "安徽文旅投"
+          ]
+        },
+        {
+          "sourceRoleWording": "老股东持续追加",
+          "names": [
+            "顺禧基金",
+            "水木投资集团",
+            "九智资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "北京市人工智能基金与快手集团是公司设立背景，不凭该段列入本轮。",
+        "品牌/基金/管理人不能自动合并。",
+        "开头仅强调启明联合领投，但正文第37行完整列明三家联合领投。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "14-18,37",
+      "sourceProvenanceResearch": "启明创投官网，参与本轮的投资方披露；与媒体文本的独立性仍待裁定"
+    },
+    {
+      "queueIndex": 11,
+      "taskId": "article-review-b05b4c11f464b272",
+      "company": "劢微机器人",
+      "priority": "P1",
+      "sourceUrl": "https://startup.aliyun.com/info/105528.html",
+      "queueTitle": "劢微机器人获数千万元人民币A轮融资 - 阿里云创新中心",
+      "sourceObservationTaskIds": [
+        "run463433-article-14"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "historical_financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体",
+      "reportedEventDetails": {
+        "topic": "历史A轮融资转载",
+        "timeEvidence": "本页明确2020-01-28发布，正文近日完成。",
+        "round": "A",
+        "amount": "数千万元人民币",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "lead",
+          "names": [
+            "梅花创投"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "Plug and Play"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "这是2020年历史融资，不在以2026-11-30为基准的近365天内。",
+        "本文转载投资界，投资界又称据36氪报道，不能计作独立多源核实。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": [],
+      "publishedOutside365DayLookback": true
+    },
+    {
+      "queueIndex": 12,
+      "taskId": "article-review-bfc08edb268c1d79",
+      "company": "劢微机器人",
+      "priority": "P1",
+      "sourceUrl": "https://www.leaderobot.com/news/1468",
+      "queueTitle": "劢微机器人与Telstar-Hommel达成战略合作 - 机器人大讲堂",
+      "sourceObservationTaskIds": [
+        "run463433-article-13"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "non_financing_cooperation",
+      "proposedArticleRelevance": "non_financing",
+      "proposedCompanyRole": "partner",
+      "companyRoleResearchNote": "战略合作参与方",
+      "reportedEventDetails": {
+        "topic": "与Telstar-Hommel签署战略合作伙伴协议",
+        "timeEvidence": "页面日期2023-06-07，正文近日签约。",
+        "round": "不适用",
+        "amount": "未披露融资",
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "正文围绕韩国智能工厂业务、物流合作，没有融资或投资交易披露。",
+        "文中的187亿、541亿美元是市场规模，不能提取为公司融资额；推荐阅读中的其他公司融资也不属于本文。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 13,
+      "taskId": "article-review-1e29369a21c68957",
+      "company": "原力无限",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/572086.shtml",
+      "queueTitle": "原力无限（INFIFORCE）完成数千万元Pre-B轮融资，三个月连融四轮 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-15",
+        "run463433-article-08",
+        "run463891-article-16"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，原力无限科技控股（浙江）有限公司",
+      "reportedEventDetails": {
+        "topic": "Pre-B轮融资",
+        "timeEvidence": "2026-11-19宣布，未给实际交割日。",
+        "round": "Pre-B",
+        "amount": "数千万元",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "sole_investor",
+          "names": [
+            "杭州资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "2026年8月A/A+及10月浙创投近亿元是先前轮次，不能加进本轮。",
+        "杭州资本是报道使用的平台名称；实际认购载体未在此文明确。",
+        "三个月四轮为时间段融资频次，不是本次四个轮次。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 14,
+      "taskId": "article-review-a99616dbc44fdd1c",
+      "company": "原力无限",
+      "priority": "P1",
+      "sourceUrl": "https://wallstreetcn.com/articles/3786294",
+      "queueTitle": "杭州国资加码具身大脑，原力无限三个月内再获第四轮融资 - 华尔街见闻",
+      "sourceObservationTaskIds": [
+        "run463418-article-16",
+        "run463433-article-09",
+        "run463891-article-17"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，原力无限科技控股（浙江）有限公司",
+      "reportedEventDetails": {
+        "topic": "Pre-B轮融资及连续融资背景",
+        "timeEvidence": "正文11月19日宣布；完成日期未单列。",
+        "round": "Pre-B",
+        "amount": "本轮数千万元",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "sole_investor",
+          "names": [
+            "杭州资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "A轮和A+轮近10亿元为两轮合计；10月浙江省创业投资集团近亿元为更早独立事件。",
+        "近百亿元是估值且投前/投后未明确，不是融资额。",
+        "与投资界同日同轮同金额，同事件候选；两篇不同域名不足以证明独立来源。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 15,
+      "taskId": "article-review-d8cb373a1a2e4148",
+      "company": "后摩智能",
+      "priority": "P1",
+      "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+      "queueTitle": "后摩智能拿下数十亿元融资 存算一体芯片押注具身算力 - 机器人大讲堂",
+      "sourceObservationTaskIds": [
+        "run461531-article-07",
+        "run461552-article-07",
+        "run461621-article-07",
+        "run463334-article-08"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "未读取正文，不根据标题认定融资事实或金额。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确preview URL不被检索工具访问。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 16,
+      "taskId": "article-review-09b4d3aa8ae5c77e",
+      "company": "后摩智能",
+      "priority": "P1",
+      "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+      "queueTitle": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+      "sourceObservationTaskIds": [
+        "run461531-article-08",
+        "run461552-article-08",
+        "run461621-article-08"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "HTTP页面可读不等于文章正文可用；无法据此核验原融资报道。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL重定向至上观静态模板，只见{{title}}等占位符及文章不存在/已下线提示，未取得正文。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 17,
+      "taskId": "article-review-9dd50b5425c0b28d",
+      "company": "国测量子",
+      "priority": "P1",
+      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-07-16/doc-inihycsk4488707.shtml",
+      "queueTitle": "国测量子完成超亿元Pre-B轮战略融资 - 新浪财经",
+      "sourceObservationTaskIds": [
+        "run463418-article-04",
+        "run463891-article-04"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，国测量子科技（浙江）有限公司",
+      "reportedEventDetails": {
+        "topic": "Pre-B轮战略融资",
+        "timeEvidence": "2026-07-16转载，正文近日完成。",
+        "round": "Pre-B（战略融资）",
+        "amount": "超亿元人民币",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "湖州锦坤股权投资合伙企业（有限合伙）"
+          ]
+        },
+        {
+          "role": "participant",
+          "names": [
+            "湖州南太湖聚创股权投资合伙企业（有限合伙）"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "湖州锦富股权投资基金管理有限公司是管理人，不是正文披露的认购基金。",
+        "湖州市南太湖科创投资发展集团有限公司是管理人上属平台，不能替换两个基金。",
+        "来源标注投中网；新浪转载不能算独立披露。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 18,
+      "taskId": "article-review-634cfa9730b44e62",
+      "company": "国测量子",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/571269.shtml",
+      "queueTitle": "国测量子完成超5亿元B轮融资，估值突破50亿元 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-03",
+        "run463891-article-03"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，国测量子科技（浙江）有限公司",
+      "reportedEventDetails": {
+        "topic": "B轮融资",
+        "timeEvidence": "2026-11-03报道近日完成；实际交割日不明。",
+        "round": "B",
+        "amount": "本轮超5亿元人民币",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "co_lead",
+          "names": [
+            "中金资本"
+          ],
+          "additionalRole": "existing_shareholder_additional"
+        },
+        {
+          "role": "co_lead",
+          "names": [
+            "浙财创新"
+          ],
+          "additionalRole": "existing_shareholder_additional"
+        },
+        {
+          "role": "follow",
+          "names": [
+            "沿海基金"
+          ],
+          "additionalRole": "existing_shareholder_additional"
+        },
+        {
+          "role": "follow",
+          "names": [
+            "甬商私募"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "深圳高新投"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "九弦资本"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "湖兴青创"
+          ]
+        },
+        {
+          "role": "existing_shareholder_additional",
+          "names": [
+            "湖晟瓴兴"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "50亿元为投后文境的估值突破值，10亿元为累计融资；均不能替换本轮超5亿元。",
+        "中金资本、浙财创新、沿海基金在两类角色重复出现，只记一投资方并保留多角色。",
+        "7月Pre-B与本次B轮为不同候选事件，不应合并。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 19,
+      "taskId": "article-review-c7627548712aa9f8",
+      "company": "墨芯人工智能",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+      "queueTitle": "墨芯人工智能完成近10亿C+轮融资，稀疏计算生态加速布局 - 投资界",
+      "sourceObservationTaskIds": [
+        "run461531-article-11",
+        "run461552-article-11",
+        "run461621-article-10",
+        "run463334-article-12"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "不能根据队列标题或历史提取结果确认C+轮。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL不被检索工具访问。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 20,
+      "taskId": "article-review-9bf57a43ac725104",
+      "company": "墨芯人工智能",
+      "priority": "P1",
+      "sourceUrl": "https://semi.org.cn/news_details.html?id=7751",
+      "queueTitle": "墨芯人工智能完成近10亿元C轮融资 - SEMI大半导体产业网",
+      "sourceObservationTaskIds": [
+        "run463334-article-11"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "本次未读取正文，不能解决队列中C/C+轮次差异。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL不被检索工具访问。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 21,
+      "taskId": "article-review-3a43c4e8a7d38378",
+      "company": "墨芯人工智能",
+      "priority": "P1",
+      "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+      "queueTitle": "墨芯人工智能完成近10亿元C+轮融资 - ParkWorld",
+      "sourceObservationTaskIds": [
+        "run461531-article-12",
+        "run461552-article-12",
+        "run461621-article-11"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "undetermined_unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": null,
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "本次未读取正文，不能据不同域名自动判为独立融资证据。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确URL不被检索工具访问。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 22,
+      "taskId": "article-review-d76cbda4f43d350e",
+      "company": "开源中国",
+      "priority": "P1",
+      "sourceUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+      "queueTitle": "超智算科技携手共绩科技、开源中国达成战略合作 - 中青在线",
+      "sourceObservationTaskIds": [
+        "run463418-article-13",
+        "run463433-article-06",
+        "run463891-article-14"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "non_financing_cooperation",
+      "proposedArticleRelevance": "non_financing",
+      "proposedCompanyRole": "partner",
+      "companyRoleResearchNote": "战略合作参与方",
+      "reportedEventDetails": {
+        "topic": "超智算科技、共绩科技、开源中国战略合作",
+        "timeEvidence": "2026-08-22转载，正文近日签约。",
+        "round": "不适用",
+        "amount": "未披露融资",
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "与索引6完全相同URL/正文；没有股权投资或融资披露。",
+        "中青在线来源标注北青网；不构成新增融资或第二条独立媒体证据。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": []
+    },
+    {
+      "queueIndex": 23,
+      "taskId": "article-review-fdc8c414d94474e0",
+      "company": "开源中国",
+      "priority": "P1",
+      "sourceUrl": "https://stock.stockstar.com/RB2026112500043294.shtml",
+      "queueTitle": "多空辩论更新：学大教育5000万增资开源中国，利润弹性与收入减速之争 - 证券之星",
+      "sourceObservationTaskIds": [
+        "run463418-article-14",
+        "run463433-article-07",
+        "run463891-article-15"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "pending_close_equity_subscription",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "investee",
+      "companyRoleResearchNote": "被增资目标；本文重点分析投资方学大教育",
+      "reportedEventDetails": {
+        "topic": "学大教育投资分析，涉及拟增资开源中国",
+        "timeEvidence": "2026-11-25文章援引11-17签约；尚需满足交割先决条件。",
+        "round": "未披露；建议交易阶段记已签约/待交割研究候选",
+        "amount": "学大拟出资5000万元；不能据此确认整轮总额",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "proposed_subscriber_pending_close",
+          "names": [
+            "学大教育"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "尚待交割，不可标为已完成融资。",
+        "新增注册资本469702元、资本公积49530298元之和为5000万元；新增注册资本不是投资额。",
+        "1.23%为增资完成后预期持股，不宜直接输出为当前已持有。",
+        "本文是基于公开披露材料的二次分析，需追溯签约公告/调研材料。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": [],
+      "transactionStageResearch": "agreement_signed_pending_close"
+    },
+    {
+      "queueIndex": 24,
+      "taskId": "article-review-7f9613aa8b3d745c",
+      "company": "普莱信智能",
+      "priority": "P1",
+      "sourceUrl": "https://news.qq.com/rain/a/20240529A0927500",
+      "queueTitle": "普莱信智能公布D轮融资，投资方为复朴投资 - 腾讯新闻",
+      "sourceObservationTaskIds": [
+        "run463433-article-18"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "historical_financing_candidate",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "融资主体，东莞普莱信智能技术有限公司",
+      "reportedEventDetails": {
+        "topic": "历史D轮融资的数据平台转载",
+        "timeEvidence": "2024-05-29发布，援引天眼查5月25日公布；实际融资交割日不明。",
+        "round": "D",
+        "amount": "未披露",
+        "eventDate": null
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "复朴投资"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "2024年历史记录，不属于近365天融资。",
+        "腾讯承载证券之星官方账号，正文明确根据天眼查整理并由算法生成；不可把三者计为独立信源。",
+        "证券之星、天眼查、公告日期和公司名称都不是投资机构。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确sourceUrl已通过web.open取得正文；研究建议据正文而非仅标题。",
+      "historicalMentions": [],
+      "earlierUnallocatedMentions": [],
+      "publishedOutside365DayLookback": true
+    },
+    {
+      "queueIndex": 25,
+      "taskId": "article-review-886d208a2ee8c09e",
+      "company": "杉数科技",
+      "priority": "P0",
+      "sourceUrl": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+      "queueTitle": "杉数科技完成数亿元D轮融资 - 中华网财经",
+      "sourceObservationTaskIds": [
+        "run461531-article-03",
+        "run461552-article-03",
+        "run461621-article-03"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "D轮",
+        "roundAmountText": "数亿元人民币",
+        "eventDate": null,
+        "publishedAtText": "2026-11-24 14:43:38"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "投资方包括",
+          "names": [
+            "国家绿色发展基金",
+            "上海集成电路产业投资基金",
+            "普陀资本"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "未分配领投/跟投角色。",
+        "11月23日为宣布日期，近日完成不支持精确交割日期。",
+        "页面推荐阅读包含杉杉股份/红杉等无关主体，不能进入投资方名单。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "34-40",
+      "sourceProvenanceResearch": "页面明确来源北京商报，转载；不得凭不同域名计为独立报道"
+    },
+    {
+      "queueIndex": 26,
+      "taskId": "article-review-2e482e43a99e74d7",
+      "company": "杉数科技",
+      "priority": "P0",
+      "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+      "queueTitle": "决策式AI厂商杉数科技完成数亿元人民币D轮融资_公司新闻 - 证券之星",
+      "sourceObservationTaskIds": [
+        "run463334-article-05"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "历史抓取曾有正文，但本轮未复核，不按标题或旧机器提议确认融资字段。",
+        "另一个证券之星市值观察地址未建立与原URL的对应关系且亦超时；不替换本项。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "原始sourceUrl直接打开两次超时；第二次ref为turn400093236view3",
+      "evidenceLines": null
+    },
+    {
+      "queueIndex": 27,
+      "taskId": "article-review-a88d71299284518c",
+      "company": "杉数科技",
+      "priority": "P0",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "queueTitle": "杉数科技宣布完成数亿元人民币D轮融资 - ParkWorld",
+      "sourceObservationTaskIds": [
+        "run461531-article-04",
+        "run461552-article-04",
+        "run461621-article-04",
+        "run463334-article-04"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "检索索引有文字与钛媒体开头重合，仅为可能共享来源线索，不能代替原页正文核验或裁定转载。",
+        "大小写路径关联仅为候选，不修改原始URL。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "原始小写/post/路径不可通过工具访问；另行发现的大写/Post/同ID版本也不可直读",
+      "evidenceLines": null
+    },
+    {
+      "queueIndex": 28,
+      "taskId": "article-review-4300b5b0a63cb778",
+      "company": "泉智博",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202609/568555.shtml",
+      "queueTitle": "首发| 泉智博完成数亿元B轮融资，机器人关节开始爆发 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-19",
+        "run463433-article-12",
+        "run463891-article-20"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "roundAmountText": "数亿元",
+        "eventDate": null,
+        "publishedAtText": "2026-09-05 09:20"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "领投（同句列两家）",
+          "names": [
+            "毅达资本",
+            "国泰海通开元"
+          ]
+        },
+        {
+          "sourceRoleWording": "参投",
+          "names": [
+            "西证股权"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "此前一轮高瓴创投、智元、灵心巧手不可自动并入本次B轮。",
+        "无锡新投仅表示属地资源支持，乐聚/智元等股东兼客户描述不等于本轮出资证明。",
+        "8轮是融资次数，不是金额；数亿元为模糊金额，不能补为固定数值。",
+        "9月5日为宣布日期，交割日期未披露。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "23-29,46-53,76",
+      "sourceProvenanceResearch": "投资界署名冯雨晨、标注首发；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 29,
+      "taskId": "article-review-a5f78c0c07194b91",
+      "company": "知行机器人",
+      "priority": "P1",
+      "sourceUrl": "https://cn.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "queueTitle": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+      "sourceObservationTaskIds": [
+        "run463418-article-18"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "保留cn子域原始URL；不能用另一语言域名正文替代本项核验。",
+        "不根据标题把800万元填为全轮融资金额。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确cn.tradingview.com原URL不可访问；工具对冒号进行percent encoding后仍不可访问"
+    },
+    {
+      "queueIndex": 30,
+      "taskId": "article-review-04aac4e902a2acac",
+      "company": "知行机器人",
+      "priority": "P1",
+      "sourceUrl": "https://es.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "queueTitle": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+      "sourceObservationTaskIds": [
+        "run463433-article-11"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "保留es子域原始URL，与索引29分别记录；不按同slug自动合并。",
+        "不根据标题把800万元填为全轮融资金额。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "精确es.tradingview.com原URL不可访问；工具对冒号进行percent encoding后仍不可访问"
+    },
+    {
+      "queueIndex": 31,
+      "taskId": "article-review-bbfbff84e8381d37",
+      "company": "知行机器人",
+      "priority": "P1",
+      "sourceUrl": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
+      "queueTitle": "柯力传感：近期投资知行机器人金额仅800万元，取得其1.1976%的股权 - 新浪财经",
+      "sourceObservationTaskIds": [
+        "run463418-article-17",
+        "run463433-article-10",
+        "run463891-article-18"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "investee",
+      "companyRoleResearchNote": "investee",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null,
+        "subjectNameInText": "知行机器人科技（苏州）有限公司",
+        "publishedAtText": "2026-11-24 18:35",
+        "investorAmountText": "800万元",
+        "equityAcquiredText": "1.1976%"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "近期投资并取得股权",
+          "names": [
+            "柯力传感"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "800万元为柯力传感单一投资方投资额，不能当成知行整轮融资总额。",
+        "报道主要是股票异动风险说明，包含近期投资披露；未披露轮次或交易日期。",
+        "20%股票涨幅偏离、收入占比不足1%均不是该项融资数据。",
+        "1.1976%为该投资取得股权比例，不推算估值。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "5-11",
+      "sourceProvenanceResearch": "新浪上的界面新闻官方账号，转述柯力传感11月24日股票异动公告；原公告尚未在本项直接核验"
+    },
+    {
+      "queueIndex": 32,
+      "taskId": "article-review-7d205550c5cffd1a",
+      "company": "知行机器人",
+      "priority": "P1",
+      "sourceUrl": "https://wap.eastmoney.com/a/202611193934924025.html",
+      "queueTitle": "柯力传感战略投资知行机器人，打通“感知—控制—执行”链路 - 东方财富网",
+      "sourceObservationTaskIds": [
+        "run463891-article-19"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "不从标题单独认定交易条款；不以同事件的其他报道代替本原始URL核验。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "原始wap.eastmoney.com URL不可访问"
+    },
+    {
+      "queueIndex": 33,
+      "taskId": "article-review-335eaaf0240597da",
+      "company": "简智机器人",
+      "priority": "P1",
+      "sourceUrl": "https://finance.sina.com.cn/roll/2026-06-02/doc-inhzzqck3071485.shtml",
+      "queueTitle": "4个月连融数轮，简智机器人跻身具身智能无本体数据吸金王 - 新浪财经",
+      "sourceObservationTaskIds": [
+        "run463891-article-08"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null,
+        "publishedAtText": "2026-06-02 21:20",
+        "multiRoundAmountText": "连续多轮共数亿元"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "分别领投（不同轮次，未逐轮对应）",
+          "names": [
+            "蚂蚁集团",
+            "滴滴",
+            "德联资本"
+          ],
+          "scope": "current_announced_multiple_rounds"
+        },
+        {
+          "sourceRoleWording": "老股东持续跟投",
+          "names": [
+            "顺为资本",
+            "BV百度风投",
+            "九识智能"
+          ],
+          "scope": "current_announced_multiple_rounds"
+        }
+      ],
+      "importantLimits": [
+        "数亿元为连续多轮合计，不能填入一个单轮金额。",
+        "蚂蚁、滴滴、德联是分别领投，不能改成同一轮联合领投。",
+        "历史种子轮/种子+轮/天使轮和2025年12月超2亿元须独立保留，不自动合并到本次。",
+        "历史Momenta、星海图、速腾聚创、初心资本不能仅凭历史段落列为本次投资方。",
+        "本篇未给当前多轮的逐轮名称、金额或交割时间。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "44-54,67-76",
+      "sourceProvenanceResearch": "新浪明确转自财联社/科创板日报，记者李明明"
+    },
+    {
+      "queueIndex": 34,
+      "taskId": "article-review-ab11c5f8f3753c3c",
+      "company": "简智机器人",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202608/568128.shtml",
+      "queueTitle": "简智机器人完成A轮融资，累计融资超2亿美元 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-07",
+        "run463891-article-07"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "A轮",
+        "roundAmountText": null,
+        "eventDate": null,
+        "subjectNameInText": "简智新创（北京）机器人科技有限公司",
+        "publishedAtText": "2026-08-26 11:11",
+        "cumulativeFinancingAmountText": "超2亿美元（成立约一年连续7轮累计）"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "领投",
+          "names": [
+            "Momenta"
+          ]
+        },
+        {
+          "sourceRoleWording": "老股东连续多轮追投",
+          "names": [],
+          "disclosure": "未逐一披露老股东名称"
+        }
+      ],
+      "importantLimits": [
+        "超2亿美元是7轮累计融资，A轮本轮金额未披露。",
+        "不能从6月报道将所有老股东名称填入8月A轮。",
+        "7轮为累计次数；8月26日是报道/宣布日期，不是交割日期。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "23-27",
+      "sourceProvenanceResearch": "投资界讯；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 35,
+      "taskId": "article-review-7e37e7314eb7558c",
+      "company": "聚时科技",
+      "priority": "P1",
+      "sourceUrl": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
+      "queueTitle": "聚时科技完成数亿元人民币股权融资 - 投中网",
+      "sourceObservationTaskIds": [
+        "run463433-article-16"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "C轮",
+        "roundAmountText": "数亿元人民币（标题人民币，正文数亿元C轮）",
+        "eventDate": null,
+        "publishedAtText": "2026-11-05 14:02:46"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "本次C轮投资方为",
+          "names": [
+            "财通资本",
+            "益华资本",
+            "日联科技",
+            "上海国投旗下上海科创",
+            "吉力创投"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "标题仅写股权融资，但正文明确C轮，不能因标题丢失轮次。",
+        "上海国投旗下上海科创为带隶属关系的一个披露标签，不自动拆成两名投资者。",
+        "2025年B轮为历史背景；多数来自既有股东相关基金不代表等同原基金法律主体。",
+        "未指定领投或具体交割日期。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "12-17",
+      "sourceProvenanceResearch": "投中网署名郭靖；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 36,
+      "taskId": "article-review-e07d1d46cf42cb30",
+      "company": "聚时科技",
+      "priority": "P1",
+      "sourceUrl": "https://news.qq.com/rain/a/20261105A04PKC00",
+      "queueTitle": "聚时科技完成数亿元C轮融资，财通资本、日联科技等联合参投 - QQ News",
+      "sourceObservationTaskIds": [
+        "run463433-article-17"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "不能用同日投中网报道代替此腾讯原始来源核验，来源独立性未定。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "原始news.qq.com/rain URL不可访问"
+    },
+    {
+      "queueIndex": 37,
+      "taskId": "article-review-8dd4ed5988ab5f4a",
+      "company": "脑虎科技",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202610/570968.shtml",
+      "queueTitle": "脑虎科技完成7亿人民币B轮融资，加速「三全」脑机接口产业化 - 投资界",
+      "sourceObservationTaskIds": [
+        "run461531-article-21",
+        "run463418-article-02",
+        "run463891-article-02"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "roundAmountText": "7亿元人民币",
+        "eventDate": null,
+        "publishedAtText": "2026-10-28 09:41"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "联合领投",
+          "names": [
+            "国投聚力",
+            "深创投",
+            "勤智资本"
+          ]
+        },
+        {
+          "sourceRoleWording": "跟投",
+          "names": [
+            "中芯聚源",
+            "黄浦投资",
+            "基石资本",
+            "IDG 资本",
+            "曦晨资本",
+            "钧犀资本",
+            "华福证券",
+            "华赛智汇",
+            "众为资本",
+            "江西金控"
+          ]
+        },
+        {
+          "sourceRoleWording": "持续支持",
+          "names": [
+            "盛大",
+            "中平资本"
+          ],
+          "interpretation": "未明确本轮新增认购，单独保留支持关系，不升为已确认跟投"
+        }
+      ],
+      "importantLimits": [
+        "盛大、中平资本的持续支持不自动等于本轮追加认购。",
+        "10月28日消息/近日完成不提供交割日期。",
+        "临床试验、工厂建设数据不是融资额或投资者名单。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "23-25,38-44",
+      "sourceProvenanceResearch": "投资界讯；文中含投资方表态，但未据此认定独立报道"
+    },
+    {
+      "queueIndex": 38,
+      "taskId": "article-review-124ecd449a92ec63",
+      "company": "脑虎科技",
+      "priority": "P1",
+      "sourceUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+      "queueTitle": "脑虎科技“模拟人生”试验 - 21财经",
+      "sourceObservationTaskIds": [
+        "run461531-article-20",
+        "run463418-article-01",
+        "run463891-article-01"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "队列历史机器观察曾提示正文含10月28日融资段落；本轮未读正文，不能由标题或旧机器输出认定为新融资或历史提及。",
+        "不得把11月20日文章日期变成新增融资事件日期。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "原始21jingji.com URL不可访问"
+    },
+    {
+      "queueIndex": 39,
+      "taskId": "article-review-7bf072fdb13d099b",
+      "company": "艾利特机器人",
+      "priority": "P1",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+      "queueTitle": "Seeds | 艾利特机器人完成6亿元D+轮融资 - gasgoo.com",
+      "sourceObservationTaskIds": [
+        "run461621-article-06"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "本项与索引40只可作为URL编码等价候选；保留各taskId/sourceUrl，未合并。",
+        "未根据既有机器观察或标题确认6亿元/D+或投资方。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "percent-encoded原始sourceUrl直接打开超时"
+    },
+    {
+      "queueIndex": 40,
+      "taskId": "article-review-78e09283cf316951",
+      "company": "艾利特机器人",
+      "priority": "P1",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+      "queueTitle": "Seeds | 艾利特机器人完成6亿元D+轮融资 - 盖世汽车",
+      "sourceObservationTaskIds": [
+        "run461531-article-06",
+        "run461552-article-06",
+        "run463334-article-07"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": {
+        "round": null,
+        "roundAmountText": null,
+        "eventDate": null
+      },
+      "organizationClaims": [],
+      "importantLimits": [
+        "工具实际请求编码目标相同，构成编码等价线索；仍保留原始两项，不合并队列。",
+        "苏州官方页可补相关证据，但不能替代本URL直接核验。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "accessDetail": "含中文的原始sourceUrl已单独传入open；工具编码为与索引39相同目标后超时"
+    },
+    {
+      "queueIndex": 41,
+      "taskId": "article-review-7bdc8f5954e054d0",
+      "company": "艾利特机器人",
+      "priority": "P1",
+      "sourceUrl": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+      "queueTitle": "艾利特机器人完成6亿元D+轮融资，加速全球战略落地 - 苏州工业园区管理委员会",
+      "sourceObservationTaskIds": [
+        "run461531-article-05",
+        "run461552-article-05",
+        "run461621-article-05",
+        "run463334-article-06"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "D+轮",
+        "roundAmountText": "6亿元人民币",
+        "eventDate": null,
+        "subjectNameInText": "艾利特智能机器人股份有限公司",
+        "publishedAtText": "2026-03-31 10:25:16"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "联合投资",
+          "names": [
+            "达晨财智",
+            "元禾控股",
+            "园丰资本",
+            "郑州具身智能产业基金"
+          ]
+        },
+        {
+          "sourceRoleWording": "多家AIDC产业链CVC基金联合投资",
+          "names": [],
+          "disclosure": "集合描述，具体名称未披露"
+        }
+      ],
+      "importantLimits": [
+        "联合投资不等于联合领投。",
+        "未列LHCP，且使用等/多家等非穷尽表述；缺席不能单独作为反证。",
+        "AIDC产业链CVC基金是集合描述，不生成一个投资机构实体。",
+        "保持D+区别D轮；近日完成不提供交割日。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "26-32",
+      "sourceProvenanceResearch": "苏州工业园区科技招商中心政府网站；来源栏空，转载/独立性未定"
+    },
+    {
+      "queueIndex": 42,
+      "taskId": "article-review-9c8bef2a8218c207",
+      "company": "芯联动力",
+      "priority": "P0",
+      "sourceUrl": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+      "queueTitle": "芯联动力宣布完成近20亿元C轮融资，中国移动链长基金领投 - 新浪财经",
+      "sourceObservationTaskIds": [
+        "run461531-article-18",
+        "run461552-article-18",
+        "run461621-article-16",
+        "run463334-article-19"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "C轮",
+        "roundAmountText": "近20亿元人民币",
+        "eventDate": null,
+        "publishedAtText": "2026-11-02 16:43"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "领投",
+          "names": [
+            "中国移动链长基金"
+          ]
+        },
+        {
+          "sourceRoleWording": "战略投资方联合投资",
+          "names": [
+            "浪潮信息",
+            "元璟资本",
+            "中石化氢能基金",
+            "北方华创诺华资本",
+            "江丰电子",
+            "常州星宇",
+            "凯辉基金",
+            "普超资本",
+            "建信股权",
+            "中信金石",
+            "中信证券",
+            "银河源汇"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "网页给中国移动/北方华创等加股票超链接，不能把节点边界误当投资者分隔符。",
+        "保留北方华创诺华资本为该来源的复合原标签，与中国基金报拆分表述的分歧另记。",
+        "控股公司芯联集成的背景不代表本轮新出资方。",
+        "近20亿元为近似值，11月2日消息不等于交割日期。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "44-55",
+      "sourceProvenanceResearch": "新浪科技讯；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 43,
+      "taskId": "article-review-07d3e6d1a16c53e7",
+      "company": "芯联动力",
+      "priority": "P0",
+      "sourceUrl": "https://news.pedaily.cn/202611/571179.shtml",
+      "queueTitle": "芯联动力完成近20亿人民币C轮融资，估值20亿美元 - 投资界",
+      "sourceObservationTaskIds": [
+        "run461531-article-19",
+        "run461552-article-19",
+        "run461621-article-17",
+        "run463334-article-20"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "C轮",
+        "roundAmountText": "近20亿元人民币",
+        "eventDate": null,
+        "publishedAtText": "2026-11-02 09:49",
+        "valuationText": "20亿美元（投后估值）"
+      },
+      "organizationClaims": [
+        {
+          "sourceRoleWording": "领投",
+          "names": [
+            "中国移动链长基金"
+          ]
+        },
+        {
+          "sourceRoleWording": "战略投资方联合投资",
+          "names": [
+            "浪潮信息",
+            "元璟资本",
+            "中石化氢能基金",
+            "北方华创诺华资本",
+            "江丰电子",
+            "常州星宇",
+            "凯辉基金",
+            "普超资本",
+            "建信股权",
+            "中信金石",
+            "中信证券",
+            "银河源汇"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "20亿美元是估值，不能填为融资额或与近20亿元人民币混同。",
+        "上汽/小鹏/小米/东风/徐工集团与汽车百人会/博世/宁德时代/阳光电源/舍弗勒/豫信电科为此前多轮背景，不自动并入C轮。",
+        "正文复合标签北方华创诺华资本原样保存，跨来源拆分分歧待人工裁定。",
+        "本篇无精确交割日期。"
+      ],
+      "eventDate": null,
+      "researchOnly": true,
+      "evidenceLines": "23-32",
+      "sourceProvenanceResearch": "投资界讯；跨媒体独立性未裁定"
+    },
+    {
+      "queueIndex": 44,
+      "taskId": "article-review-ab1ce792437a6be6",
+      "company": "蓝点触控",
+      "priority": "P1",
+      "sourceUrl": "https://m.cls.cn/detail/2538325",
+      "queueTitle": "蓝点触控完成数亿元D3轮融资 近半年融资额超10亿元 - 财联社电报",
+      "sourceObservationTaskIds": [
+        "run461621-article-02",
+        "run463334-article-02"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "D3轮",
+        "amountText": "数亿元",
+        "amountScope": "single_round",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-11-18",
+        "completionEvidence": "body_reports_completed"
+      },
+      "organizationClaims": [
+        {
+          "role": "investor_unspecified",
+          "names": [
+            "洪泰基金",
+            "弘毅投资",
+            "中关村科学城",
+            "浙创投",
+            "厦门海投集团",
+            "厦门海沧产投",
+            "奥普特",
+            "新未来",
+            "秦创投",
+            "陕西国晟",
+            "江门金控",
+            "山证投资",
+            "曦晨资本",
+            "君安控股"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "正文第1–4段支持本轮；近半年超10亿元是累计值。",
+        "奥普特被另述为老股东追资；名单本身未逐一分配领投/跟投角色。",
+        "鑫精诚传感器与神源生交易是同业背景，不纳入蓝点投资方。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 45,
+      "taskId": "article-review-8346a3acfd18fadd",
+      "company": "蓝点触控",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/571956.shtml",
+      "queueTitle": "蓝点触控完成数亿元D3轮融资，半年融资超10亿 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463334-article-03"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "D3轮",
+        "amountText": "数亿元",
+        "amountScope": "single_round",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-11-17",
+        "completionEvidence": "body_reports_completed"
+      },
+      "organizationClaims": [
+        {
+          "role": "participant",
+          "names": [
+            "洪泰基金",
+            "中关村科学城",
+            "弘毅投资",
+            "浙创投",
+            "厦门海投集团",
+            "厦门海沧产投",
+            "奥普特",
+            "新未来",
+            "山证投资",
+            "曦晨资本",
+            "秦创投",
+            "陕西国晟",
+            "江门金控",
+            "君安控股"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "仅正文当轮联合投资名单用于研究；近半年超10亿元为累计。",
+        "历史股东名单不能迁入D3轮。",
+        "页面AI阅读助手写2023年，与2026年页面/正文时序不一致；不采用自动摘要。",
+        "与财联社投资名单相符不等于独立采写已证实。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 46,
+      "taskId": "article-review-75e96069c83babfb",
+      "company": "蓝点触控",
+      "priority": "P1",
+      "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+      "queueTitle": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Sohu",
+      "sourceObservationTaskIds": [
+        "run461531-article-02",
+        "run461552-article-02"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "精确URL本轮无法直接读取，不能只凭活动标题下非融资裁决。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 47,
+      "taskId": "article-review-f62c619b806b7f58",
+      "company": "诺瓦聚变",
+      "priority": "P1",
+      "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+      "queueTitle": "泰尔股份（002347.SZ）新增一起对外投资，被投资公司为诺瓦聚变能源科技（上海）有限公司_公司新闻 - 证券之星",
+      "sourceObservationTaskIds": [
+        "run463433-article-03"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "精确URL本轮无法直接读取；不从标题推定泰尔股份的认购金额、轮次或交割完成。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 48,
+      "taskId": "article-review-a1eb43100bd25479",
+      "company": "诺瓦聚变",
+      "priority": "P1",
+      "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+      "queueTitle": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证 - 金融界",
+      "sourceObservationTaskIds": [
+        "run463891-article-11"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "移动URL本轮无法直接读取，融资或展会内容不能仅按标题裁决。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 49,
+      "taskId": "article-review-a3d711a62369acc8",
+      "company": "诺瓦聚变",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202608/568316.shtml",
+      "queueTitle": "独家| 诺瓦聚变完成12亿元Pre-A系列融资，核聚变百亿独角兽诞生 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463418-article-10"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "Pre-A系列（含Pre-A、Pre-A+轮）",
+        "amountText": "12亿元",
+        "amountScope": "round_series_total",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-08-31",
+        "completionEvidence": "body_reports_series_completed",
+        "announcementDateText": "8月31日宣布"
+      },
+      "organizationClaims": [
+        {
+          "role": "follow",
+          "names": [
+            "美团龙珠",
+            "高瓴创投"
+          ],
+          "context": "existing_shareholder_reinvestment"
+        },
+        {
+          "role": "participant",
+          "names": [
+            "联想创投",
+            "国中资本"
+          ],
+          "context": "new_strategic_investors"
+        }
+      ],
+      "importantLimits": [
+        "12亿元是Pre-A系列合计，不拆成每轮各12亿元。",
+        "24亿元是成立以来累计融资；超百亿元是投后估值。",
+        "2025天使轮及2026年4月天使+轮投资方不能迁入本系列。",
+        "宣布日期不是明确交割日期，eventDate保持null。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 50,
+      "taskId": "article-review-913f230c049619a0",
+      "company": "趋境科技",
+      "priority": "P1",
+      "sourceUrl": "https://m.36kr.com/p/4042597516399751",
+      "queueTitle": "AI推理风口上的稀缺玩家：趋境科技再获超13亿融资 - 36Kr",
+      "sourceObservationTaskIds": [
+        "run461531-article-09",
+        "run461552-article-09"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_challenge_page"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "移动36氪链接跳转后只返回安全检测页，不能把该页当正文或负例。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 51,
+      "taskId": "article-review-a78763303971b09a",
+      "company": "趋境科技",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202610/570810.shtml",
+      "queueTitle": "趋境科技完成超13亿B轮融资，加速高品质 AI Token 规模化交付 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463334-article-10"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "amountText": "超13亿元",
+        "amountScope": "single_round",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-10-26",
+        "completionEvidence": "body_reports_completed"
+      },
+      "organizationClaims": [
+        {
+          "role": "co_lead",
+          "names": [
+            "浙财创新",
+            "萧山资本",
+            "工银投资",
+            "中关村科学城",
+            "星连资本",
+            "钱江世纪城"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "云创资本",
+            "湖南高新纵横",
+            "建投华科",
+            "申万创新投",
+            "中信聚信",
+            "珠海科技产业集团",
+            "商汤科技",
+            "网宿科技",
+            "甘肃树帜",
+            "常金控",
+            "元智未来",
+            "清证星竹",
+            "小咖资本"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "尚势资本"
+          ],
+          "context": "existing_shareholder_reinvestment"
+        }
+      ],
+      "importantLimits": [
+        "正文融资段支持20个披露标签，精确法律认购主体待核。",
+        "24亿元是年内累计募资。",
+        "页首摘要出现2025年10月，正文及相关轮次写2026年；保留该冲突，不用摘要建立事件年。",
+        "技术合作方仅共现者不计本轮投资者。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 52,
+      "taskId": "article-review-ffc2e591ded8441b",
+      "company": "趋境科技",
+      "priority": "P1",
+      "sourceUrl": "https://wallstreetcn.com/articles/3784449",
+      "queueTitle": "趋境科技获13亿元B轮融资 “高质Token”的吸引力靠谱吗 - 华尔街见闻",
+      "sourceObservationTaskIds": [
+        "run461531-article-10",
+        "run461552-article-10",
+        "run461621-article-09",
+        "run463334-article-09"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B轮",
+        "amountText": "超13亿元",
+        "amountScope": "single_round",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAtText": "10/26 11:56；正文明确2026年",
+        "completionEvidence": "body_reports_completed"
+      },
+      "organizationClaims": [
+        {
+          "role": "co_lead",
+          "names": [
+            "浙财创新",
+            "萧山资本",
+            "工银投资",
+            "中关村科学城",
+            "星连资本",
+            "钱江世纪城"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "云创资本",
+            "湖南高新纵横",
+            "建投华科",
+            "申万创新投",
+            "中信聚信",
+            "珠海科技产业集团",
+            "商汤科技",
+            "网宿科技",
+            "甘肃树帜",
+            "常金控",
+            "元智未来",
+            "清证星竹",
+            "小咖资本"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "尚势资本"
+          ],
+          "context": "existing_shareholder_reinvestment"
+        }
+      ],
+      "importantLimits": [
+        "标题13亿元与正文超13亿元需保留精度差异；采用正文原口径。",
+        "24亿元为累计值；尚势资本是当轮继续追投，不因历史股东身份剔除。",
+        "与投资界同名单不自动证明独立报道。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 53,
+      "taskId": "article-review-91ffcebd2291e1a2",
+      "company": "辉羲智能",
+      "priority": "P1",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+      "queueTitle": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设 - 新浪财经",
+      "sourceObservationTaskIds": [
+        "run461531-article-16"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "清洁URL本轮无法直接读取；东方财富同事件报道可作关联研究但不替代本源正文。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 54,
+      "taskId": "article-review-9e22a64bf4cea326",
+      "company": "辉羲智能",
+      "priority": "P1",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+      "queueTitle": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设",
+      "sourceObservationTaskIds": [
+        "run461552-article-16",
+        "run461621-article-15",
+        "run463334-article-17"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "保留原始带异常营销查询参数的URL，不静默改写。",
+        "同路径无参数URL也是独立待核来源任务；本轮两者均不可读，不能据此裁定同源或可合并。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 55,
+      "taskId": "article-review-3acc62fb0ba05711",
+      "company": "辉羲智能",
+      "priority": "P1",
+      "sourceUrl": "https://wap.eastmoney.com/a/202610263907416054.html",
+      "queueTitle": "首程控股：旗下基金投资辉羲智能 加速机器人全机算力平台落地 - 东方财富",
+      "sourceObservationTaskIds": [
+        "run461531-article-17",
+        "run461552-article-17",
+        "run463334-article-18"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "investee",
+      "companyRoleResearchNote": "investee",
+      "reportedEventDetails": {
+        "round": null,
+        "amountText": null,
+        "amountScope": null,
+        "currency": null,
+        "eventDate": null,
+        "publishedAtText": "正文10月26日电；页面URL含2026-10-26",
+        "completionEvidence": "reports_managed_fund_investment_without_closing_date"
+      },
+      "organizationClaims": [
+        {
+          "role": "investor_unspecified",
+          "names": [
+            "首程资本旗下公司管理的基金"
+          ],
+          "context": "unnamed_fund"
+        }
+      ],
+      "importantLimits": [
+        "文章来源明确为南方财经网，属于转载；不能当作与原媒体独立报道。",
+        "北京辉羲科技股份有限公司是正文披露受投公司。",
+        "不能将管理平台首程控股、首程资本或管理公司替代未披露基金作直接认购实体。",
+        "金额、轮次、确切基金名称均未披露。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 56,
+      "taskId": "article-review-804336776a35beca",
+      "company": "邦芯半导体",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202611/571384.shtml",
+      "queueTitle": "邦芯半导体完成超6亿元B+轮融资，江夏科投领投 - 投资界",
+      "sourceObservationTaskIds": [
+        "run463433-article-15"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": "B+轮",
+        "amountText": "超6亿元",
+        "amountScope": "single_round",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-11-05",
+        "completionEvidence": "body_reports_completed"
+      },
+      "organizationClaims": [
+        {
+          "role": "lead",
+          "names": [
+            "江夏科投集团"
+          ]
+        },
+        {
+          "role": "follow",
+          "names": [
+            "中银资本",
+            "长江创投"
+          ]
+        }
+      ],
+      "importantLimits": [
+        "正文明确B+轮；页面AI阅读助手简写B轮，不用该摘要改写轮次。",
+        "公开名单非完整性保证，精确法律载体仍待核。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 57,
+      "taskId": "article-review-737d1273c3165cc3",
+      "company": "零一万物",
+      "priority": "P1",
+      "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+      "queueTitle": "零一万物获杭州数亿元投资，冲刺2027年上市 - 多知网",
+      "sourceObservationTaskIds": [
+        "run463418-article-12",
+        "run463433-article-05"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "researchCategory": "unavailable",
+      "proposedArticleRelevance": "unavailable",
+      "proposedCompanyRole": "unknown",
+      "companyRoleResearchNote": "unknown",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "原始http链接检索工具转向https后超时；未验证正文与转载关系。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 58,
+      "taskId": "article-review-b0df21c7bc2cf1bd",
+      "company": "零一万物",
+      "priority": "P1",
+      "sourceUrl": "https://news.pedaily.cn/202610/571098.shtml",
+      "queueTitle": "杭州国资押注，李开复的零一万物加速冲刺IPO - 投资界",
+      "sourceObservationTaskIds": [
+        "run463891-article-13"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "financing_event",
+      "proposedArticleRelevance": "financing_event",
+      "proposedCompanyRole": "funding_subject",
+      "companyRoleResearchNote": "funding_subject",
+      "reportedEventDetails": {
+        "round": null,
+        "amountText": "数亿元",
+        "amountScope": "reported_joint_investment",
+        "currency": "CNY",
+        "eventDate": null,
+        "publishedAt": "2026-10-30",
+        "completionEvidence": "reported_investment_cooperation_without_explicit_closing"
+      },
+      "organizationClaims": [
+        {
+          "role": "investor_unspecified",
+          "names": [
+            "杭州市、临平区市区两级国资"
+          ],
+          "context": "unnamed_state_owned_investment_platforms"
+        }
+      ],
+      "importantLimits": [
+        "Pre-IPO是战略阶段表述，不足以确认本次正式融资轮次。",
+        "市区两级国资未给具体基金/法律实体，不能人工补造名单。",
+        "2027年IPO和2026年15亿元订单均为目标，并非已完成上市/融资金额。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    },
+    {
+      "queueIndex": 59,
+      "taskId": "article-review-3bedbd7a7b36221b",
+      "company": "零一万物",
+      "priority": "P1",
+      "sourceUrl": "https://www.stdaily.com/web/gdxw/2026-07/07/content_543374.html",
+      "queueTitle": "零一万物发布“一号位决策 AI”产品矩阵 - 中国科技网",
+      "sourceObservationTaskIds": [
+        "run463418-article-11",
+        "run463433-article-04",
+        "run463891-article-12"
+      ],
+      "retrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_body_available"
+      },
+      "researchCategory": "non_financing",
+      "proposedArticleRelevance": "non_financing",
+      "proposedCompanyRole": "mentioned",
+      "companyRoleResearchNote": "mentioned",
+      "reportedEventDetails": null,
+      "organizationClaims": [],
+      "importantLimits": [
+        "正文是三款AI产品发布，投资官AI为产品名称，不是新投资或融资事件。",
+        "产品发布日7月7日不能写融资eventDate；客户合作及使用效果不代表股权交易。"
+      ],
+      "eventDate": null,
+      "researchOnly": true
+    }
+  ],
+  "crossMediaResearch": [
+    {
+      "taskId": "review-sugarscience-d-202611",
+      "company": "杉数科技",
+      "sourceWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "researchPosition": "same_event_candidate_pending_human_decision",
+      "limits": [
+        "中华网标明北京商报来源；ParkWorld原始页本次不可读，来源独立性未确定。",
+        "证券之星原始页亦不可读；新增外部披露仅作关联研究。",
+        "Koocool的中银国际、天任投资与2021年C轮来源混杂；其2026年来源不支持二者当轮角色。",
+        "上海/北京法律主体关系待核，D轮日期和精确金额未披露。"
+      ]
+    },
+    {
+      "taskId": "review-lingchuan-b-202611",
+      "company": "凌川科技",
+      "sourceWorkItemIds": [
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe"
+      ],
+      "researchPosition": "same_event_candidate_pending_human_decision",
+      "limits": [
+        "两篇B轮10亿元与三家联合领投一致；启明为投资方官方披露。",
+        "媒体与官方文字是否来自同一通稿尚待核；不能按域名数量确定独立性。",
+        "保留不同来源参与方名单和老股东追加，法律认购载体及交割日未定。"
+      ]
+    },
+    {
+      "taskId": "review-xinlian-c-202611",
+      "company": "芯联动力",
+      "sourceWorkItemIds": [
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "researchPosition": "same_event_candidate_pending_human_decision",
+      "limits": [
+        "C轮近20亿元人民币与20亿美元估值分开。",
+        "北方华创诺华资本的复合/拆分表述存在来源级分歧；不能自动决定投资方数量。",
+        "中石化资本一手确认旗下基金投资，未说明基金名、轮次、金额，不能自动裁为同笔C轮。",
+        "精确基金载体、独立来源关系及交割日仍待确认。"
+      ]
+    }
+  ],
+  "supplementalResearchNotes": [
+    "prelisting-p0-evidence-review-notes-20261130.md",
+    "prelisting-institution-identity-review-20261130.md"
+  ],
+  "verifiedBaselineCi": {
+    "pr692": {
+      "head": "6e7e2f52c774b3775649d4fc34bbf410c7a366cb",
+      "runs": [
+        {
+          "id": 46438510661,
+          "name": "Frontend checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 46438511150,
+          "name": "Manual decision first checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 46438510555,
+          "name": "Dependency security",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "pr693": {
+      "head": "e40ef30654447d17417e894e21a410a0aaa359fb",
+      "runs": [
+        {
+          "id": 46438609129,
+          "name": "Frontend checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 46438609102,
+          "name": "Manual decision first checks",
+          "conclusion": "success"
+        },
+        {
+          "id": 46438609141,
+          "name": "Dependency security",
+          "conclusion": "success"
+        }
+      ]
+    }
+  }
+}
