@@ -24,19 +24,20 @@ def extract_round(title: str) -> str | None:
         (r"PRE[- ]?IPO", "PRE-IPO"),
         (r"PRE[- ]?A", "PRE-A"),
         (r"PRE[- ]?B", "PRE-B"),
+        (r"天使\s*(?:轮|融资)?\s*(?:\+|PLUS)", "天使轮+"),
         (r"天使轮|天使融资", "天使轮"),
         (r"种子轮|种子融资", "种子轮"),
         (r"战略融资|战略投资", "战略融资"),
-        (r"([A-F])\s*(?:轮|ROUND)\s*(?:\+|PLUS)?", None),
-        (r"([A-F])\s*\+", None),
-        (r"([A-F])\s*1\b", None),
+        (r"([A-F](?:\s*\d+)?)\s*(?:轮|ROUND)\s*(?:\+|PLUS)?", None),
+        (r"([A-F](?:\s*\d+)?)\s*\+", None),
+        (r"(?<![A-Z0-9])([A-F]\s*\d+)(?=\s*(?:融资|$))", None),
     ]
     for pattern, fixed in patterns:
         match = re.search(pattern, text, re.I)
         if match:
             if fixed:
                 return fixed
-            token = match.group(1)
+            token = re.sub(r"\s+", "", match.group(1))
             suffix = "+" if "+" in match.group(0) or "PLUS" in match.group(0) else ""
             return f"{token}轮{suffix}"
     return None
@@ -111,8 +112,11 @@ def extract_investor_mentions(text: str, *, event_round: str | None = None, refe
         raw = re.sub(r"(?:[，,、]\s*)?[^，,、]{2,40}(?:担任|出任)(?:本轮)?(?:独家)?财务顾问.*$", "", raw)
         # Anchor role lists to the explicit financing clause, not a
         # preceding title, company name, amount qualifier, or publication date.
-        if role in {"lead", "co_lead", "follow", "participant"} and "融资" in raw:
-            after_financing = raw[raw.rfind("融资") + len("融资"):]
+        # A name such as “乾融资本” contains the characters “融资” but is
+        # not a financing-clause boundary. Keep that investor and its siblings.
+        financing_markers = list(re.finditer(r"融资(?!本)", raw))
+        if role in {"lead", "co_lead", "follow", "participant"} and financing_markers:
+            after_financing = raw[financing_markers[-1].end():]
             introduced_by = re.match(r"\s*(?:并)?由\s*", after_financing)
             boundary = re.search(r"[，,]", after_financing)
             if role in {"lead", "co_lead"} and introduced_by:
@@ -138,6 +142,12 @@ def extract_investor_mentions(text: str, *, event_round: str | None = None, refe
             name = re.sub(r"等.*$", "", name).strip()
             name = re.sub(r"(?:共同|联合)$", "", name).strip()
             if len(name) < 2 or len(name) > 60 or name in generic_names:
+                continue
+            # A reporting attribution or a descriptive headline prefix is not
+            # an institution name. Keep a later explicit investor in the list.
+            if re.search(r"(?:披露|表示|指出|透露|宣布)$", name) or re.search(
+                r"(?:上市公司|企业|厂商)跨界(?:投资|布局)", name
+            ):
                 continue
             if any(token in name for token in (
                 "可能通过", "还可能", "九大券商集体", "不能简单地",
@@ -165,8 +175,10 @@ def extract_investor_mentions(text: str, *, event_round: str | None = None, refe
                 extract_round(match.group(0))
                 for match in re.finditer(
                     r"PRE[- ]?(?:IPO|A|B)(?:轮)?|"
-                    r"[A-F]\s*(?:\+|＋|PLUS)?\s*(?:轮|ROUND)\s*(?:\+|＋|PLUS)?|"
-                    r"天使(?:轮|融资)|种子(?:轮|融资)|战略(?:融资|投资(?!方|者|人|机构|基金))",
+                    r"[A-F](?:\s*\d+)?\s*(?:\+|＋|PLUS)?\s*(?:轮|ROUND)\s*(?:\+|＋|PLUS)?|"
+                    r"(?<![A-Z0-9])[A-F]\s*\d+\s*(?=融资)|"
+                    r"天使\s*(?:\+|＋|PLUS)?\s*(?:轮|融资)\s*(?:\+|＋|PLUS)?|"
+                    r"种子(?:轮|融资)|战略(?:融资|投资(?!方|者|人|机构|基金))",
                     clause, re.I,
                 )
             ]
@@ -179,6 +191,15 @@ def extract_investor_mentions(text: str, *, event_round: str | None = None, refe
             ):
                 continue
         if not clause or len(clause) > 240:
+            continue
+        # Explicitly earlier rounds remain historical even when a multi-round
+        # headline supplies no single target round. Do not let their longer
+        # investor list displace the separately stated current-round list.
+        if re.search(
+            r"(?:此前|先前)(?:的)?(?:天使[+＋]?轮|种子[+＋]?轮|"
+            r"PRE[- ]?(?:IPO|A|B)(?:轮)?|[A-F](?:\s*\d+)?\s*[+＋]?轮)",
+            clause, re.I,
+        ):
             continue
         # If the article gives an explicit older year for a financing clause,
         # do not attach that historical round to the current article event.

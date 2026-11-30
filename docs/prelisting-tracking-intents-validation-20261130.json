@@ -1,0 +1,88 @@
+{
+  "scopeReferenceCommit": "cafc61dd59369f3939c5ff8707cb0d408785efd2",
+  "baseIntentsBlob": "93485d26a49db7bd6464651cfe49ea6443b4075f",
+  "newIntentsBlob": "5c91567d261c20d25cede00480215b9f8104d612",
+  "actor": "VCIQ",
+  "at": "2026-11-30T14:10:49+00:00",
+  "scope": {
+    "tracks": 2,
+    "companies": 42,
+    "sources": 9,
+    "requests": 53
+  },
+  "batchSizes": [
+    20,
+    20,
+    13
+  ],
+  "flags": [
+    {
+      "changed": true,
+      "configChanged": false,
+      "inboxChanged": false,
+      "intentsChanged": true,
+      "reviewQueued": false
+    },
+    {
+      "changed": true,
+      "configChanged": false,
+      "inboxChanged": false,
+      "intentsChanged": true,
+      "reviewQueued": false
+    },
+    {
+      "changed": true,
+      "configChanged": false,
+      "inboxChanged": false,
+      "intentsChanged": true,
+      "reviewQueued": false
+    }
+  ],
+  "beforeCounts": {
+    "entities": 1703,
+    "memberships": 3730
+  },
+  "afterCounts": {
+    "entities": 1753,
+    "memberships": 3781
+  },
+  "addedCounts": {
+    "entities": 50,
+    "memberships": 51
+  },
+  "existingRowsChanged": 0,
+  "existingRowsRemoved": 0,
+  "existingArrayOrderPreserved": true,
+  "runtimeConfigurationChanged": false,
+  "captureInboxChanged": false,
+  "companyIdentityStates": {
+    "complete": 1,
+    "needs_enrichment": 41
+  },
+  "idempotent": true,
+  "reconciliation": {
+    "performed": true,
+    "firstRounds": 0,
+    "secondRounds": 0,
+    "stable": true,
+    "all42FollowsPreserved": true,
+    "priorVetoesPreserved": true
+  },
+  "financingAdjudicationsWritten": 0,
+  "verification": {
+    "manualCoreTestsPassed": 67,
+    "focusedBackfillTestsPassed": 5,
+    "focusedTestInputsFrozen": true,
+    "focusedTestFixture": "tests/fixtures/prelisting_tracking_intents_backfill_input.json",
+    "pythonCompilePassed": true,
+    "actualPayloadLaterRetry": {
+      "at": "2026-12-01T14:10:49+00:00",
+      "requests": 53,
+      "changed": false,
+      "allThreeBatchesUnchanged": true,
+      "unchangedBlob": "5c91567d261c20d25cede00480215b9f8104d612",
+      "uiRecommendationsOmitted": true,
+      "note": "Only UI recommendation generation was stubbed for the later retry; actor validation, strict batch parsing, identity resolution and the official manual writer were unchanged. This retry ran on copies and wrote no later-dated decisions."
+    }
+  }
+}

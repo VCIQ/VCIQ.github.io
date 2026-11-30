@@ -323,6 +323,61 @@ class PrelistingEventDedupeTests(unittest.TestCase):
         self.assertEqual(extract_round("杉数科技完成D轮融资，金额数亿元"), "D轮")
         self.assertEqual(extract_amount("完成融资，金额3.5亿元"), "3.5亿元")
 
+    def test_indexed_letter_rounds_preserve_the_index(self):
+        for text, expected in (
+            ("公司完成D轮融资", "D轮"),
+            ("蓝点触控完成数亿元D3轮融资", "D3轮"),
+            ("公司完成D4轮融资", "D4轮"),
+            ("公司完成A1轮融资", "A1轮"),
+            ("公司完成D3+轮融资", "D3轮+"),
+            ("公司完成D3融资", "D3轮"),
+            ("D3", "D3轮"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(extract_round(text), expected)
+        self.assertIsNone(extract_round("CUDA3产品发布"))
+
+    def test_angel_plus_round_remains_distinct_from_angel_round(self):
+        self.assertEqual(extract_round("公司完成天使轮融资"), "天使轮")
+        for spelling in ("天使+轮", "天使＋轮", "天使轮+", "天使轮PLUS"):
+            with self.subTest(spelling=spelling):
+                self.assertEqual(extract_round(f"瑞启深空完成超亿元{spelling}融资"), "天使轮+")
+
+    def test_indexed_round_scope_keeps_only_the_full_target_list(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = (
+            "公司D轮融资由早期资本领投。"
+            "公司D3轮融资由乾融资本领投，苏创投、火炬电子跟投。"
+            "公司D4轮融资由后期资本领投。"
+        )
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions(body, event_round="D3轮")},
+            {("乾融资本", "lead"), ("苏创投", "follow"), ("火炬电子", "follow")},
+        )
+
+    def test_angel_plus_scope_preserves_current_investors_and_excludes_angel_round(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = (
+            "公司天使轮融资由早期资本领投。"
+            "公司天使+轮融资由东吴创新领投，苏创投、火炬电子、乾融资本、金雨茂物等机构跟投。"
+            "公司天使轮融资由历史资本领投。"
+        )
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions(body, event_round="天使轮+")},
+            {("东吴创新", "lead")} | {
+                (name, "follow") for name in ("苏创投", "火炬电子", "乾融资本", "金雨茂物")
+            },
+        )
+
+    def test_indexed_and_angel_plus_rounds_do_not_collapse_same_month_events(self):
+        for rounds in (("D轮", "D3轮", "D4轮"), ("天使轮", "天使+轮")):
+            with self.subTest(rounds=rounds):
+                rows = [
+                    {"company": "某科技", "title": f"某科技完成{round_name}融资", "subjectRole": "funding_subject", "eventDate": "2026-11-20", "publisherUrl": f"https://news.example/{index}"}
+                    for index, round_name in enumerate(rounds)
+                ]
+                self.assertEqual(len(cluster_candidates(rows)), len(rounds))
+
     def test_same_round_same_month_cluster(self):
         rows = [
             {"company": "杉数科技", "title": "杉数科技完成D轮融资", "publishedAt": "2026-11-22", "eventDate": "2026-11-22", "subjectRole": "funding_subject"},
@@ -522,6 +577,62 @@ class PrelistingEventDedupeTests(unittest.TestCase):
         from tools.prelisting_event_dedupe import extract_investor_mentions
         mentions = extract_investor_mentions("甲资本、乙资本联合领投。丙资本、丁资本联合领投。")
         self.assertEqual({item["name"] for item in mentions}, {"甲资本", "乙资本"})
+
+    def test_financing_characters_inside_investor_name_do_not_drop_follow_list(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = "本轮融资由东吴创新领投，苏创投、火炬电子、乾融资本、金雨茂物等机构跟投。"
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions(body)},
+            {("东吴创新", "lead")} | {
+                (name, "follow") for name in ("苏创投", "火炬电子", "乾融资本", "金雨茂物")
+            },
+        )
+
+    def test_reporting_attribution_does_not_become_investor_name(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = (
+            "国信集团披露，在参与投资的同时，还促成了城鑫致达、简越智科等多只"
+            "私募股权基金在青岛落户，总规模达到75.81亿元。"
+        )
+        self.assertEqual(extract_investor_mentions(body), [])
+        # Direct investment wording remains distinct from the attribution.
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions("国信集团参与投资。")},
+            {("国信集团", "participant")},
+        )
+
+    def test_descriptive_headline_prefix_does_not_become_lead_investor(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = "厨电上市公司跨界投资商业航天，火星人领投天链测控B+轮融资。"
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions(body, event_round="B轮+")},
+            {("火星人", "lead")},
+        )
+
+    def test_explicit_earlier_rounds_do_not_displace_current_round_without_title_round(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = (
+            "本轮Pre-A轮融资由深创投领投、国新基金联合领投，多家产业方及知名财务投资机构参与；"
+            "量晶科技由海桐国际创新中心孵化，此前天使轮、天使+轮分别由启赋资本和临港数科、"
+            "中核基金和中车转型升级基金领投，上海未来产业基金联合领投。"
+        )
+        self.assertEqual(
+            {(item["name"], item["role"]) for item in extract_investor_mentions(body)},
+            {("深创投", "lead"), ("国新基金", "co_lead")},
+        )
+
+    def test_historical_clause_does_not_remove_same_investor_disclosed_in_current_round(self):
+        from tools.prelisting_event_dedupe import extract_investor_mentions
+        body = (
+            "本轮B轮融资由启明创投、朝晖资本联合领投。"
+            "此前A轮由朝晖资本、甲资本、乙资本联合领投。"
+        )
+        for target_round in (None, "B轮"):
+            with self.subTest(target_round=target_round):
+                self.assertEqual(
+                    {(item["name"], item["role"]) for item in extract_investor_mentions(body, event_round=target_round)},
+                    {("启明创投", "co_lead"), ("朝晖资本", "co_lead")},
+                )
 
     def test_joint_lead_conjunction_and_generic_descriptors_are_handled(self):
         from tools.prelisting_event_dedupe import extract_investor_mentions

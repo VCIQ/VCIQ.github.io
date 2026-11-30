@@ -10,6 +10,16 @@ Status: identity research notes only. This document does not assign reviewer dec
 - Do not split compound labels or infer a specific fund vehicle without primary evidence.
 - Preserve source-specific investor lists and unresolved aliases.
 
+## Financing-subject names supported by inspected sources
+
+| Tracked label | Source-level company name | Evidence and limit |
+|---|---|---|
+| 杉数科技 | 杉数科技（上海）有限公司 | [科创板日报, 2026-11-24](https://api3.cls.cn/share/article/2542959?app=stib&os=android&sv=815) uses this name for the D-round subject. [普陀区政府, body dated 2026-07-27](https://www.shpt.gov.cn/tupianxinwen/20260729/971780.html) corroborates the company name, but its 10亿元 is a project total. Do not merge the Shanghai and historical Beijing entities or transfer historical rounds on this basis alone. |
+| 凌川科技 | 北京凌川科技有限公司 | [北京经开区 / 亦城时报, 2026-11-09](https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261109_4938448.html) explicitly identifies the company reporting the 10亿元 B round. No registration identifier or investor-fund vehicle is resolved by this name alone. |
+| 芯联动力 | 芯联动力科技（绍兴）有限公司 | [浙江省创新投资集团, 2026-11-04](https://www.zjfh.cn/newsDetail_6_1410) names the C-round subject and separately describes its own 2024 A-round investment. The page does not establish a new C-round subscription by 浙江省产业基金. |
+
+These are source-supported name candidates for human review, not canonical-registry changes.
+
 ## 杉数科技 — D轮
 
 | Disclosed label | Public identity evidence | Current treatment |
@@ -17,8 +27,8 @@ Status: identity research notes only. This document does not assign reviewer dec
 | 国家绿色发展基金 | The Ministry of Finance's Shanghai finance bulletin identifies 国家绿色发展基金股份有限公司 as the national fund company. The fund's own site separately identifies 绿色发展基金私募股权投资管理（上海）有限公司 as the entrusted manager responsible for investment operations. | Candidate legal-entity mapping for the fund label: 国家绿色发展基金股份有限公司. Keep the manager as a separate related entity; do not substitute it for the investor. The specific subscribed vehicle remains unverified. |
 | 上海集成电路产业投资基金 | Shanghai State-owned Capital Investment's official page identifies 上海集成电路产业投资基金管理有限公司 (上海国投IC) as the organization that established and manages three funds. | The disclosed label appears to refer to a fund family/platform. 上海集成电路产业投资基金管理有限公司 is a manager candidate, not a confirmed investor legal entity. Specific fund vehicle not disclosed in the financing source. |
 | 普陀资本 | The Putuo District government identifies 上海普陀国有资本投资有限公司 as 普陀资本公司, a wholly state-owned capital investment platform under the district government. | Candidate platform mapping: 上海普陀国有资本投资有限公司. Underlying investment fund/vehicle remains unverified. |
-| 中银国际 | Only appears in the Koocool event record as a proposed lead investor; not present in the directly inspected 36氪 disclosure or the Beijing Business Daily-sourced republication. | Conflict candidate only. Do not canonicalize or confirm as a D-round investor. |
-| 天任投资 | Only appears in the Koocool event record as a proposed follow investor; no original disclosure was identified in the reviewed evidence. | Conflict candidate only. Do not canonicalize or confirm as a D-round investor. |
+| 中银国际 | Koocool assigns it as D-round lead while mixing old-round cross-references. The inspected 财新 report dated 2021-06-10 places this lead role in the near-2亿元 C round announced June 9, 2021. Koocool's cited 2026 钛媒体 article does not support the D-round assignment. | Retain the conflicting raw claim with proposed `unsupported_for_target_round` and `historical_round_contamination_suspected` research labels. No D-round identity or role promotion. |
+| 天任投资 | The same 2021 财新 report supports its C-round follow role. Koocool lists it under the 2026 D round, but its current-round source does not support that attribution. | Preserve the historical source and conflicting aggregate separately; no D-round identity or role promotion. This does not prove non-participation if new round-specific evidence emerges. |
 
 Sources:
 - Ministry of Finance / Shanghai finance bulletin: https://www.mof.gov.cn/zhengwuxinxi/xinwenlianbo/shanghaicaizhengxinxilianbo/202007/t20200722_3554610.htm
@@ -26,13 +36,16 @@ Sources:
 - National Green Development Fund, entrusted manager establishment: https://www.ngd-fund.com/article/54
 - Shanghai State-owned Capital Investment, 上海国投IC profile: https://www.sh-ssci.com/tdjs/gtic/index.html
 - Putuo District government, 上海普陀国有资本投资有限公司: https://www.shpt.gov.cn/zhengwu/qgqyjbqk-qsgqhggqsydwxxgk/2024/108/184087.html
-- Koocool D-round record (secondary, source-unlinked): https://koocool.cn/event/11649
+- Koocool D-round record (secondary, with mixed-round cross-references): original https://koocool.cn/event/11649 ; inspected https://www.koocool.cn/event/11649
+- Current-round source linked by Koocool, 钛媒体, 2026-11-23: https://www.tmtpost.com/8214351.html
+- Historical C-round report, 财新, 2021-06-10: https://other.caixin.com/2021-06-10/101725925.html
+- C-round cross-reference linked by Koocool: https://www.jiemian.com/article/6216135.html
 
 ## 凌川科技 — B轮
 
 | Disclosed label | Public identity evidence | Current treatment |
 |---|---|---|
-| 亦庄国投屹唐盛和基金 | 亦庄国投's official site identifies 北京亦庄国际投资发展有限公司 as the legal company behind the 亦庄国投 name. The financing reports use the compound wording “亦庄国投屹唐盛和基金”. | 北京亦庄国际投资发展有限公司 is a confirmed mapping for the 亦庄国投 component only. The exact 屹唐盛和 fund legal name and the relationship between the two components are not established. Preserve the full disclosed label as one unresolved composite candidate; do not split it into two investors. |
+| 亦庄国投屹唐盛和基金 | 亦庄国投's official site identifies 北京亦庄国际投资发展有限公司 behind the 亦庄国投 name. The financing reports preserve the compound investor label. 华兴证券's transaction announcement identifies 郑浩 as both 亦庄国投集成电路投资事业部总经理 and 屹唐盛和基金董事总经理, supporting an affiliation without naming the subscribed legal vehicle. | The platform component and affiliation have support; the exact fund legal name, subscribing entity, and registration identifier remain unresolved. Preserve the full investor label; do not split it into two investors or replace it with the platform company. |
 | 启明创投 | Qiming's official website terms identify 启明维创创业投资管理（上海）有限公司 as the website operator and define “启明创投” to include that company and its affiliates. Qiming's official About page states it manages multiple USD and RMB funds. | Brand/manager-family mapping only. Do not treat the website operator as the specific B-round subscribing entity; exact fund vehicle remains unverified. |
 | 朝晖资本 | 36Kr's institution directory maps the brand to 深圳市朝晖管理咨询有限公司, but lists no fund manager and provides no official website. | Secondary-source operating-company candidate only. Actual subscribing fund/vehicle and legal entity remain unverified. |
 
@@ -41,20 +54,23 @@ Sources:
 - Qiming official website terms: https://www.qimingvc.com/cn/legal
 - Qiming official About page: https://www.qimingvc.com/cn/about
 - 36Kr institution directory, 朝晖资本: https://pitchhub.36kr.com/organization/1728263684423425
+- 华兴证券 official transaction announcement, 2026-11-05: https://www.huajingsec.com/cn/news/newsdetail/4967.shtml
 
 ## 芯联动力 — C轮
 
 | Disclosed label | Public identity evidence | Current treatment |
 |---|---|---|
-| 中国移动链长基金 | Financing reports and the Zhejiang industry fund's official release identify this label as the C-round lead investor. A 2026-02-26 listed-company investor-relations response says the umbrella “中国移动链长基金” includes 中国移动链长北京基金 and 中国移动链长上海基金. | Treat as an umbrella/brand label. The specific Beijing or Shanghai vehicle that subscribed in this C round is not established by the reviewed financing sources. Do not map it to a particular subfund or manager. |
+| 中国移动链长基金 | Financing reports and the Zhejiang industry fund's official release identify this label as the C-round lead investor. A 同花顺 article dated 2026-02-26 reproduces an investor-relations answer attributed to 初灵信息 saying the umbrella label includes Beijing and Shanghai funds. The original exchange-platform response has not been independently inspected. | Treat the umbrella/brand explanation as a secondary-source identity lead. The specific Beijing or Shanghai vehicle that subscribed in this C round is not established by the reviewed financing sources. Do not map it to a particular subfund or manager. |
 | 和创数字私募股权基金管理（北京）有限公司 | Industry reporting identifies this as a manager of the Beijing mobile digital-economy industry fund. | Related manager candidate only. No evidence yet links this manager or its Beijing fund to the C-round subscription. |
 | 浙江省产业基金 | Zhejiang's official release describes 芯联动力 as a direct-investment project of the Zhejiang industry fund and states that Zhejiang invested in the company's A round in 2024. | Historical investor/source of confirmation, not evidence of a new C-round subscription. Keep it separate from the C-round investor list. |
+| 北方华创诺华资本 | The Zhejiang and 长江产业投资集团 official publications both retain this combined investor wording for the C round. Neither identifies the exact legal vehicle or explains whether the wording denotes one brand/vehicle or two parties. | Preserve the full disclosed label. Do not automatically split it into 北方华创 and 诺华资本 or assign a canonical entity. |
 
 Sources:
 - Zhejiang Province Innovation Investment Group, C-round announcement: https://www.zjfh.cn/newsDetail_6_1410
 - China Securities Journal / China Securities Network, C-round announcement: https://www.cs.com.cn/ssgs/01/2026/11/02/detail_2026110210049164.html
-- Listed-company investor-relations response on the Beijing/Shanghai chain-leader funds: https://yuanchuang.10jqka.com.cn/20260226/c674949644.shtml
+- 同花顺 reproduction of an 初灵信息 investor-relations answer about the Beijing/Shanghai chain-leader funds (original exchange response not inspected): https://yuanchuang.10jqka.com.cn/20260226/c674949644.shtml
 - Industry report on 和创数字私募股权基金管理（北京）有限公司 and 北京中移数字新经济产业基金: https://www.chinainvestor.cn/newsinfo/6912369.html
+- 长江产业投资集团 official update, 2026-11-09, from a historical investor's group: https://www.cjtouzi.com/xwzx/jtyw/202611/t20261109_35878.shtml
 
 ## Open identity actions
 
@@ -62,6 +78,7 @@ Sources:
 2. Obtain issuer/investor confirmation of which China Mobile chain-leader subfund subscribed in 芯联动力's C round.
 3. Obtain round-specific legal vehicle names for the 上海集成电路产业投资基金 and 普陀资本 labels.
 4. Confirm whether 深圳市朝晖管理咨询有限公司 is only the brand operator/advisor or has a distinct subscribing fund vehicle.
-5. Verify the Koocool-only 中银国际 and 天任投资 claims against original issuer/investor disclosure.
+5. Have the reviewer adjudicate the documented C-round provenance of Koocool's 中银国际 and 天任投资 claims; require new round-specific evidence before accepting either for the D round.
+6. Obtain explicit primary identification of the legal vehicle or parties behind the combined 北方华创诺华资本 label; the two official publications alone do not resolve this.
 
 No canonical investor registry entry should be approved solely on the basis of these brand/platform mappings. All identities remain pending human adjudication.
