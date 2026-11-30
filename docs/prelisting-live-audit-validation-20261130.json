@@ -493,11 +493,33 @@
       "sourceLimitReached": true
     }
   ],
+  "bodyTextValidation": {
+    "method": "inspect captured articleBody strings for Unicode replacement characters",
+    "rawArtifactReportedUsableBodies": 20,
+    "encodingCorruptionDetected": [
+      {
+        "company": "诺瓦聚变",
+        "publisherUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+        "capturedBodyLength": 2190,
+        "replacementCharacterCount": 1379,
+        "originalBodyAvailability": "available"
+      },
+      {
+        "company": "开源中国",
+        "publisherUrl": "https://stock.stockstar.com/RB2026112500043294.shtml",
+        "capturedBodyLength": 3980,
+        "replacementCharacterCount": 2713,
+        "originalBodyAvailability": "available"
+      }
+    ],
+    "interpretation": "Two Stockstar bodies are heavily corrupted despite available labels. Preserve the original metrics as historical machine output; do not describe all 20 as verified readable articles. A later decoder repair must be validated on a new run."
+  },
   "interpretation": [
     "37 companies use the default 30-row export cap; DeepSeek uses 50; four previously configured expanded-discovery companies use 60.",
     "DeepSeek has 52 candidates before export and exports 50; source-limit hits also occur for 简智机器人 and 欣旺达动力. A cap is not a complete-recall claim.",
     "The frozen review queue still contains seven historical runs; this separate baseline does not regenerate the queue.",
     "The legacy final-429 count is zero and no final-429 circuit breaker fired. Retry-level 429 recovery cannot be inferred from the old telemetry.",
-    "Counts are discovery rows, source-reading tasks and machine mentions, not confirmed financing transactions or independent investors."
+    "Counts are discovery rows, source-reading tasks and machine mentions, not confirmed financing transactions or independent investors.",
+    "Two of the 20 bodies labelled usable are visibly garbled: 诺瓦聚变 has 1379 replacement characters / 2190 characters; 开源中国 has 2713 / 3980. These are not usable financing-text negatives."
   ]
 }

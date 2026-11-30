@@ -250,16 +250,104 @@ class TargetedArticleEvidenceTests(unittest.TestCase):
         self.assertEqual(summary["publisherUrlRecoveredAfter429Count"], 0)
 
     def fetch_html(self, html, **kwargs):
+        return self.fetch_payload(html.encode("utf-8"), "text/html; charset=utf-8", **kwargs)
+
+    def fetch_payload(self, payload, content_type="text/html", **kwargs):
         response = MagicMock()
         response.__enter__.return_value = response
         response.geturl.return_value = "https://publisher.example/article"
         response.headers = Message()
-        response.headers["Content-Type"] = "text/html; charset=utf-8"
-        response.read.return_value = html.encode("utf-8")
+        response.headers["Content-Type"] = content_type
+        response.read.return_value = payload
         with patch("tools.audit_prelisting_targeted.is_safe_public_http_url", return_value=True), \
                 patch("tools.audit_prelisting_targeted.build_opener") as opener:
             opener.return_value.open.return_value = response
             return fetch_public_article("https://publisher.example/article", **kwargs)
+
+    def test_gbk_http_charset_preserves_body_and_investors(self):
+        html = (
+            '<head><meta charset="utf-8"></head><article><h1>凌川科技完成B轮融资</h1>'
+            '<p>本轮融资由启明创投领投。</p></article>'
+        )
+        page = self.fetch_payload(
+            html.encode("gbk"), "text/html; charset=GBK", event_round="B轮",
+        )
+        self.assertEqual(page["fetchStatus"], "fetched")
+        self.assertEqual(page["bodyAvailability"], "available")
+        self.assertIn("启明创投", page["articleBody"])
+        self.assertEqual(page["investorsExtractedFromBody"], ["启明创投"])
+        self.assertEqual(page["decoding"]["charsetSource"], "http-header")
+        self.assertEqual(page["decoding"]["effectiveCharset"], "gb18030")
+        self.assertEqual(page["decoding"]["bodyReplacementCharacterCount"], 0)
+
+    def test_html_meta_charset_is_used_without_http_charset(self):
+        for meta in (
+            '<meta charset="GBK">',
+            '<meta http-equiv="Content-Type" content="text/html; charset=gb2312">',
+            '<meta content="text/html; charset=gbk" http-equiv="CONTENT-TYPE">',
+        ):
+            with self.subTest(meta=meta):
+                html = (
+                    "<head>" + meta + "</head><article>"
+                    "泰尔股份新增对外投资，被投资公司为诺瓦聚变。"
+                    "</article>"
+                )
+                page = self.fetch_payload(html.encode("gbk"))
+                self.assertEqual(page["fetchStatus"], "fetched")
+                self.assertIn("诺瓦聚变", page["articleBody"])
+                self.assertNotIn("\ufffd", page["articleBody"])
+                self.assertEqual(page["decoding"]["charsetSource"], "html-meta")
+                self.assertEqual(page["decoding"]["effectiveCharset"], "gb18030")
+
+    def test_utf8_body_decodes_with_header_default_or_bom(self):
+        payload = "<article>开源中国公布产品进展。</article>".encode("utf-8")
+        for body, content_type, source in (
+            (payload, "text/html; charset=utf-8", "http-header"),
+            (payload, "text/html", "default-utf-8"),
+            (b"\xef\xbb\xbf" + payload, "text/html; charset=gbk", "bom"),
+        ):
+            with self.subTest(source=source):
+                page = self.fetch_payload(body, content_type)
+                self.assertEqual(page["fetchStatus"], "fetched")
+                self.assertEqual(page["bodyAvailability"], "available")
+                self.assertIn("开源中国", page["articleBody"])
+                self.assertEqual(page["decoding"]["charsetSource"], source)
+                self.assertEqual(page["decoding"]["payloadByteCount"], len(body))
+                self.assertEqual(len(page["decoding"]["payloadSha256"]), 64)
+
+    def test_unknown_charset_and_invalid_bytes_are_unavailable_not_zero_mentions(self):
+        for payload, content_type, reason in (
+            (b'<meta charset="utf-8"><article>text</article>', "text/html; charset=made-up-charset", "unknown_charset"),
+            (b"<article>bad \xff bytes</article>", "text/html", "invalid_bytes"),
+            (b"<article>bad \x81</article>", "text/html; charset=GBK", "invalid_bytes"),
+        ):
+            with self.subTest(content_type=content_type):
+                page = self.fetch_payload(payload, content_type)
+                self.assertEqual(page["fetchStatus"], "decode_error")
+                self.assertEqual(page["bodyAvailability"], "unavailable")
+                self.assertEqual(page["bodyUnavailableReason"], "character_decoding_error")
+                self.assertEqual(page["decoding"]["status"], reason)
+                self.assertEqual(page["investorMentionsFromBody"], [])
+                summary = summarize_article_evidence([{"candidates": [{"articleEvidence": page}]}])
+                self.assertEqual(summary["publisherUsableBodyCount"], 0)
+                self.assertEqual(summary["publisherUsableBodyZeroMentionCount"], 0)
+                self.assertEqual(summary["publisherUnavailableBodyCount"], 1)
+
+    def test_already_replaced_body_is_not_treated_as_readable(self):
+        page = self.fetch_html("<article>公司完\ufffd融资，投资方\ufffd。</article>")
+        self.assertEqual(page["fetchStatus"], "decode_error")
+        self.assertEqual(page["bodyAvailability"], "unavailable")
+        self.assertEqual(page["decoding"]["status"], "replacement_characters_in_body")
+        self.assertEqual(page["decoding"]["bodyReplacementCharacterCount"], 2)
+        self.assertEqual(page["investorsExtractedFromBody"], [])
+
+    def test_byte_limit_is_checked_before_strict_decoding(self):
+        payload = b"x" * 1_000_000 + b"\x81"
+        page = self.fetch_payload(payload, "text/html; charset=gbk")
+        self.assertEqual(page["fetchStatus"], "skipped_too_large")
+        self.assertEqual(page["payloadBytesRead"], 1_000_001)
+        self.assertEqual(page["payloadByteLimit"], 1_000_000)
+        self.assertNotIn("decoding", page)
 
     def test_fetch_passes_target_round_and_preserves_historical_body(self):
         page = self.fetch_html(

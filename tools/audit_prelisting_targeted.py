@@ -7,13 +7,17 @@ writes a JSON artifact, and does not commit or publish fetched articles.
 from __future__ import annotations
 
 import argparse
+import codecs
+import hashlib
 from email.utils import parsedate_to_datetime
 import json
 import os
+import re
 import sys
 import time
 from collections import Counter
 from datetime import UTC, datetime
+from html.parser import HTMLParser
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from pathlib import Path
 from typing import Any
@@ -280,6 +284,79 @@ class _SafeRedirectHandler(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+class _HtmlCharsetProbe(HTMLParser):
+    """Read an actual meta declaration without treating comments/scripts as tags."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.charset: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag != "meta" or self.charset:
+            return
+        values = dict(attrs)
+        charset = values.get("charset")
+        if not charset and str(values.get("http-equiv", "")).lower() == "content-type":
+            match = re.search(
+                r"""(?:^|;)\s*charset\s*=\s*["']?([^;"'\s]+)""",
+                str(values.get("content", "")), re.I,
+            )
+            charset = match.group(1) if match else None
+        if charset:
+            self.charset = charset.strip()
+
+
+def decode_article_html(payload: bytes, http_charset: str | None) -> tuple[str | None, dict[str, Any]]:
+    """Decode strictly from BOM, HTTP or HTML declarations; otherwise try UTF-8.
+
+    Never guess a legacy encoding after a failure or replace malformed bytes.
+    GB2312/GBK web labels use their GB18030-compatible decoder. The probe reads
+    only an ASCII-compatible header window; the full bounded payload is decoded.
+    """
+    probe = _HtmlCharsetProbe()
+    probe.feed(payload[:8192].decode("latin-1"))
+    charset = http_charset or probe.charset or "utf-8"
+    source = "http-header" if http_charset else "html-meta" if probe.charset else "default-utf-8"
+    for marker, bom_charset in (
+        (codecs.BOM_UTF8, "utf-8-sig"),
+        (codecs.BOM_UTF32_LE, "utf-32"),
+        (codecs.BOM_UTF32_BE, "utf-32"),
+        (codecs.BOM_UTF16_LE, "utf-16"),
+        (codecs.BOM_UTF16_BE, "utf-16"),
+    ):
+        if payload.startswith(marker):
+            charset, source = bom_charset, "bom"
+            break
+    diagnostic: dict[str, Any] = {
+        "status": "decoded",
+        "httpCharset": http_charset,
+        "htmlCharset": probe.charset,
+        "charsetSource": source,
+        "selectedCharset": charset,
+        "payloadByteCount": len(payload),
+        "payloadSha256": hashlib.sha256(payload).hexdigest(),
+    }
+    try:
+        encoding = codecs.lookup(charset).name
+        if encoding in {"gb2312", "gbk"}:
+            encoding = "gb18030"
+        diagnostic["effectiveCharset"] = encoding
+        text = payload.decode(encoding, errors="strict")
+    except LookupError as exc:
+        diagnostic.update({"status": "unknown_charset", "error": str(exc)[:200]})
+        return None, diagnostic
+    except UnicodeError as exc:
+        diagnostic.update({
+            "status": "invalid_bytes",
+            "error": str(exc)[:200],
+            "byteErrorStart": getattr(exc, "start", None),
+            "byteErrorEnd": getattr(exc, "end", None),
+        })
+        return None, diagnostic
+    diagnostic["replacementCharacterCount"] = text.count("\ufffd")
+    return text, diagnostic
+
+
 def fetch_public_article(url: str, *, event_round: str | None = None, reference_date: str | None = None, allow_investor_extraction: bool = True) -> dict[str, Any]:
     if not is_safe_public_http_url(url):
         return {"fetchStatus": "skipped_unsafe_url"}
@@ -298,11 +375,37 @@ def fetch_public_article(url: str, *, event_round: str | None = None, reference_
                 return {"fetchStatus": "skipped_non_html", "contentType": content_type[:120]}
             payload = response.read(1_000_001)
             if len(payload) > 1_000_000:
-                return {"fetchStatus": "skipped_too_large"}
-            charset = response.headers.get_content_charset() or "utf-8"
-            parsed = extract_article_evidence(payload.decode(charset, errors="replace"))
+                return {
+                    "fetchStatus": "skipped_too_large",
+                    "payloadBytesRead": len(payload), "payloadByteLimit": 1_000_000,
+                    "fetchedUrl": final_url, "contentType": content_type[:120],
+                }
+            text, decoding = decode_article_html(payload, response.headers.get_content_charset())
+            if text is None:
+                return {
+                    "fetchStatus": "decode_error",
+                    "fetchedUrl": final_url, "contentType": content_type[:120],
+                    "articleBody": "", "bodyAvailability": "unavailable",
+                    "bodyUnavailableReason": "character_decoding_error",
+                    "bodyAvailabilityEvidence": [decoding["status"]],
+                    "decoding": decoding,
+                    "investorMentionsFromBody": [], "investorsExtractedFromBody": [],
+                    "investorExtractionEventRound": event_round,
+                    "investorExtractionAllowedByTitle": bool(allow_investor_extraction),
+                }
+            parsed = extract_article_evidence(text)
+            decoding["bodyReplacementCharacterCount"] = parsed.get("articleBody", "").count("\ufffd")
+            if decoding["bodyReplacementCharacterCount"]:
+                decoding["status"] = "replacement_characters_in_body"
+                parsed.update({
+                    "bodyAvailability": "unavailable",
+                    "bodyUnavailableReason": "decoded_replacement_characters",
+                    "bodyAvailabilityEvidence": [decoding["status"]],
+                })
+            parsed["decoding"] = decoding
             parsed["fetchStatus"] = (
-                "blocked_challenge"
+                "decode_error" if decoding["status"] != "decoded"
+                else "blocked_challenge"
                 if parsed.get("bodyUnavailableReason") == "security_challenge"
                 else "fetched"
             )
