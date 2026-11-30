@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-primary-disclosure-supplement",
+  "retrievedOn": "2026-11-28",
+  "status": "machine_proposal_pending_human_review",
+  "policy": "Supplementary public-source evidence outside the bounded Google News crawl. Keep the original audit counts unchanged. Source-reported fields are proposed evidence, not human adjudication, completed transactions, production aliases, or Gold records.",
+  "sources": [
+    {
+      "id": "cninfo-000632-2026-129",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-11-11/1225665118.PDF",
+      "domain": "static.cninfo.com.cn",
+      "title": "福建三木集团股份有限公司关于与产业投资人签署重整投资协议的公告",
+      "issuer": "福建三木集团股份有限公司",
+      "documentNumber": "2026-129",
+      "securitiesCode": "000632",
+      "publishedAt": "2026-11-11",
+      "sourceType": "issuer_disclosure",
+      "pageCount": 9,
+      "evidenceAccess": "public_pdf_text",
+      "independentReportingAssessment": "not_applicable_primary_disclosure"
+    }
+  ],
+  "records": [
+    {
+      "id": "xinfeng-sanmu-restructuring-agreement-20261107",
+      "trackedCompany": "芯峰光电",
+      "identityCandidate": {
+        "disclosedLegalName": "芯峰光电技术（深圳）有限公司",
+        "canonicalEntityId": null,
+        "identityResolutionStatus": "source_named_pending_entity_resolution",
+        "sourceId": "cninfo-000632-2026-129",
+        "sourcePages": [2]
+      },
+      "proposedFields": {
+        "articleRelevance": "investment_by_tracked_company",
+        "companyRole": "investor",
+        "roleDetail": "芯峰光电牵头的联合体被选为重整投资人，由其指定的芯峰光泓签署协议。",
+        "eventType": "restructuring_investment_agreement",
+        "contractSignedAt": "2026-11-07",
+        "contractDateBasis": "explicit_agreement_signature_date",
+        "counterparty": "福建三木集团股份有限公司",
+        "investingVehicle": "福州芯峰光泓投资合伙企业（有限合伙）",
+        "contractualInvestmentConsideration": {
+          "value": 311500000,
+          "currency": "CNY",
+          "amountType": "restructuring_investment_consideration",
+          "obligatedParty": "福州芯峰光泓投资合伙企业（有限合伙）",
+          "paymentCompletionVerified": false,
+          "sourceId": "cninfo-000632-2026-129",
+          "sourcePages": [5]
+        },
+        "trackedCompanySubscribedShareOfVehicle": {
+          "percent": 51,
+          "relationshipType": "subscribed_partnership_interest",
+          "isEntityAlias": false,
+          "sourceId": "cninfo-000632-2026-129",
+          "sourcePages": [3]
+        },
+        "transactionStateAsOfDisclosure": "agreement_signed_implementation_conditional",
+        "transactionStateAsOf": "2026-11-11",
+        "closingDate": null,
+        "financingRound": null
+      },
+      "evidence": [
+        {
+          "field": "identityCandidate.disclosedLegalName",
+          "sourceId": "cninfo-000632-2026-129",
+          "sourcePages": [2],
+          "evidenceParaphrase": "公告将芯峰光电技术（深圳）有限公司简称为芯峰光电，并说明其牵头联合体的身份。"
+        },
+        {
+          "field": "proposedFields.contractSignedAt",
+          "sourceId": "cninfo-000632-2026-129",
+          "sourcePages": [1, 2],
+          "evidenceParaphrase": "公告记载三木集团于2026年11月7日与芯峰光电指定主体芯峰光泓签署重整投资协议。"
+        },
+        {
+          "field": "proposedFields.transactionStateAsOfDisclosure",
+          "sourceId": "cninfo-000632-2026-129",
+          "sourcePages": [1, 4, 6, 9],
+          "evidenceParaphrase": "公告披露日的实施仍有条件，涉及资本公积创设、法院裁定和后续付款；该公告不能证明投资已完成。"
+        }
+      ],
+      "eligibleForTrackedCompanyFinancingTotals": false,
+      "financingTotalExclusionReason": "This is an outward restructuring investment through a separately named vehicle, not a financing round raised by 芯峰光电. The contractual consideration is neither verified paid-in capital nor the tracked company's fundraising amount.",
+      "automaticCrawlCoverageAdjustment": 0,
+      "eventDate": null,
+      "goldEligible": false,
+      "adjudication": {
+        "decision": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "canonicalEventId": null,
+        "reason": null
+      },
+      "reviewQuestions": [
+        "确认跟踪名称与公告法律主体的对应关系，再建立正式实体ID。",
+        "区分芯峰光电与独立签约主体芯峰光泓；合伙份额关系不得作为实体别名合并。",
+        "分别核验签约、投资款支付、法院批准及交割日期，不能用公告日期替代事件日期。",
+        "查阅公告之后的实施进展；2026年11月11日的披露不能证明当前已完成。",
+        "将该事项归入对外投资或重整投资协议，不计入芯峰光电自身融资轮次和融资金额。"
+      ]
+    }
+  ]
+}

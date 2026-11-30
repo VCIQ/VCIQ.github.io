@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-company-coverage-snapshot",
+  "generatedAt": "2026-11-30T02:55:46Z",
+  "source": {
+    "repository": "VCIQ/VCIQ.github.io",
+    "runId": 46343361628,
+    "artifactId": 15343182754,
+    "sourceHead": "705246e12084386b666cca6da0c1b933a8525b61",
+    "checkoutSha": "07e42d50000035a3cf5f1da4bc74726b5c887d43",
+    "mode": "read-only-per-company-google-news-zh-discovery"
+  },
+  "summary": {
+    "companyCount": 42,
+    "matchedCompanyCount": 40,
+    "emptyCompanyCount": 2,
+    "candidateRows": 645,
+    "uniqueEvidenceRows": 643,
+    "duplicateCandidateRowsRemoved": 2,
+    "proposedEventGroups": 643,
+    "truncatedCompanyCount": 0,
+    "truncatedCompanies": [],
+    "sourceLimitReachedCompanyCount": 4,
+    "sourceLimitReachedCompanies": [
+      "蓝点触控",
+      "脑虎科技",
+      "零一万物",
+      "原力无限"
+    ],
+    "eventGroupsAreVerifiedFinancingEvents": false
+  },
+  "collection": {
+    "publisherUrlResolvedCount": 23,
+    "publisherUrlUnresolvedCount": 622,
+    "publisherUrlResolutionAttemptCount": 24,
+    "publisherUrlNotAttemptedCount": 621,
+    "publisherUrlRateLimitResponseCount": 1,
+    "publisherUrlGlobalRateLimitSkippedCount": 479,
+    "publisherUrlResolutionRotationOffset": 18,
+    "publisherUrlResolutionRotationStride": 12,
+    "publisherUrlGlobalResolutionBudget": 24,
+    "publisherUrlGlobalResolutionAttempts": 21,
+    "publisherUrlGlobalResolutionBudgetSkippedCount": 0,
+    "publisherArticleFetchCounts": {
+      "fetched": 18,
+      "fetch_error": 3,
+      "skipped_non_html": 1,
+      "not_attempted_unresolved_url": 480,
+      "not_attempted_company_limit": 143
+    },
+    "publisherParsedPageCount": 18,
+    "publisherUsableBodyCount": 18,
+    "publisherUnavailableBodyCount": 0,
+    "publisherUsableBodyZeroMentionCount": 14,
+    "publisherInvestorRoleMentionCount": 16,
+    "publisherBodyInvestorExtractionCount": 4,
+    "publisherBodyExtractionMethods": {
+      "semantic_article_text": 7,
+      "visible_text_fallback": 11
+    },
+    "subjectRoleCounts": {
+      "funding_subject": 321,
+      "investor": 37,
+      "investee": 52,
+      "partner": 35,
+      "mentioned": 200,
+      "unknown": 0
+    },
+    "dateWindowCounts": {
+      "last_12_months": 523,
+      "historical": 122,
+      "date_missing": 0,
+      "future_or_invalid": 0
+    }
+  },
+  "interpretation": "Discovery-only snapshot. 645 candidate rows reduce to 643 evidence rows after 2 exact duplicates; 643 are proposed singleton event groups, not verified financing events. Two companies had no candidate matches: 诺顶智能 and 芯峰光电. Four companies reached the configured 40-row source cap (蓝点触控、脑虎科技、零一万物、原力无限), without evidence of extra truncated rows. 18 publisher bodies were fetched; 14 yielded no investor mentions and remain pending review. The 16 raw mentions include false positives in 聚时科技 and 普莱信智能 that subsequent extractor changes address; do not treat this historical machine output as Gold. URL resolution used a 24-call rotating budget, but one HTTP 429 triggered global skip for 479 remaining candidate resolutions.",
+  "companies": [
+    {
+      "company": "DeepSeek",
+      "candidateCount": 45,
+      "exportedCandidateCount": 45,
+      "exportLimit": 70,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "蓝点触控",
+      "candidateCount": 40,
+      "exportedCandidateCount": 40,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": true
+    },
+    {
+      "company": "杉数科技",
+      "candidateCount": 12,
+      "exportedCandidateCount": 12,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "艾利特机器人",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "后摩智能",
+      "candidateCount": 29,
+      "exportedCandidateCount": 29,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "趋境科技",
+      "candidateCount": 28,
+      "exportedCandidateCount": 28,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "墨芯人工智能",
+      "candidateCount": 12,
+      "exportedCandidateCount": 12,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "凌川科技",
+      "candidateCount": 14,
+      "exportedCandidateCount": 14,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "亿铸科技",
+      "candidateCount": 11,
+      "exportedCandidateCount": 11,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "微纳核芯",
+      "candidateCount": 20,
+      "exportedCandidateCount": 20,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "辉羲智能",
+      "candidateCount": 24,
+      "exportedCandidateCount": 24,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "芯联动力",
+      "candidateCount": 13,
+      "exportedCandidateCount": 13,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "脑虎科技",
+      "candidateCount": 40,
+      "exportedCandidateCount": 40,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": true
+    },
+    {
+      "company": "国测量子",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "青禾晶元",
+      "candidateCount": 19,
+      "exportedCandidateCount": 19,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "九天睿芯",
+      "candidateCount": 9,
+      "exportedCandidateCount": 9,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "简智机器人",
+      "candidateCount": 39,
+      "exportedCandidateCount": 39,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "共绩科技",
+      "candidateCount": 17,
+      "exportedCandidateCount": 17,
+      "exportLimit": 30,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "诺瓦聚变",
+      "candidateCount": 22,
+      "exportedCandidateCount": 22,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "零一万物",
+      "candidateCount": 40,
+      "exportedCandidateCount": 40,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": true
+    },
+    {
+      "company": "开源中国",
+      "candidateCount": 16,
+      "exportedCandidateCount": 16,
+      "exportLimit": 30,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "原力无限",
+      "candidateCount": 40,
+      "exportedCandidateCount": 40,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": true
+    },
+    {
+      "company": "知行机器人",
+      "candidateCount": 10,
+      "exportedCandidateCount": 10,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "泉智博",
+      "candidateCount": 18,
+      "exportedCandidateCount": 18,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "劢微机器人",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "邦芯半导体",
+      "candidateCount": 3,
+      "exportedCandidateCount": 3,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "聚时科技",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "普莱信智能",
+      "candidateCount": 2,
+      "exportedCandidateCount": 2,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "诺顶智能",
+      "candidateCount": 0,
+      "exportedCandidateCount": 0,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "沐创集成电路",
+      "candidateCount": 1,
+      "exportedCandidateCount": 1,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "速显微",
+      "candidateCount": 3,
+      "exportedCandidateCount": 3,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "寒序科技",
+      "candidateCount": 7,
+      "exportedCandidateCount": 7,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "光梓科技",
+      "candidateCount": 7,
+      "exportedCandidateCount": 7,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "芯峰光电",
+      "candidateCount": 0,
+      "exportedCandidateCount": 0,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "霖鼎光学",
+      "candidateCount": 1,
+      "exportedCandidateCount": 1,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "北辰航天",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "瑞启深空",
+      "candidateCount": 8,
+      "exportedCandidateCount": 8,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "天链测控",
+      "candidateCount": 6,
+      "exportedCandidateCount": 6,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "量晶科技",
+      "candidateCount": 4,
+      "exportedCandidateCount": 4,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "中科卓尔",
+      "candidateCount": 13,
+      "exportedCandidateCount": 13,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "仁烁光能",
+      "candidateCount": 12,
+      "exportedCandidateCount": 12,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    },
+    {
+      "company": "欣旺达动力",
+      "candidateCount": 30,
+      "exportedCandidateCount": 30,
+      "exportLimit": 40,
+      "truncated": false,
+      "sourceLimitReached": false
+    }
+  ]
+}

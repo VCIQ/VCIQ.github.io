@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-all-fetched-article-review-run-46162149052",
+  "generatedAt": "2026-11-28T15:58:15+00:00",
+  "source": {
+    "runId": 46162149052,
+    "artifactId": 15269824078,
+    "sourceHead": "e4b0753f6e7f7eee1cd5ef1332ce616c43876c3a",
+    "checkoutSha": "ccb68e22110960f06deabb2294b4db18bbb22930",
+    "fixtureSource": "prelisting-targeted-audit.json",
+    "mode": "read-only-per-company-google-news-zh-discovery"
+  },
+  "status": "pending_human_confirmation",
+  "policy": "Historical machine-output snapshot from the third live audit. One record per successfully fetched publisher article. Investor mentions are proposals only; exact evidence clauses and raw names are preserved. Zero-mention pages remain reviewable. Fetch errors, non-HTML pages and security challenges are reported in the companion coverage snapshot, not treated as negative article examples. eventDate is null unless later verified from source.",
+  "summary": {
+    "articleCount": 17,
+    "companyCount": 11,
+    "articlesWithInvestorMentions": 9,
+    "zeroMentionArticles": 8,
+    "proposedInvestorMentions": 66,
+    "reviewed": 0,
+    "goldEligible": 0
+  },
+  "records": [
+    {
+      "company": "DeepSeek",
+      "title": "李开复称DeepSeek模型能力或落后美国前沿约一成，成本仅5%至10% - 虎嗅网",
+      "publishedAt": "2026-11-28",
+      "sourceUrl": "https://www.huxiu.com/article/4909224.html",
+      "bodyExtractionMethod": "jsonld_articleBody",
+      "groups": []
+    },
+    {
+      "company": "蓝点触控",
+      "title": "蓝点触控完成数亿元D3轮融资 近半年融资额超10亿元 - 财联社电报",
+      "publishedAt": "2026-11-17",
+      "sourceUrl": "https://m.cls.cn/detail/2538325",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "D3轮",
+      "groups": [
+        {
+          "role": "investor_label",
+          "evidence": "本轮投资方包括洪泰基金、弘毅投资、中关村科学城、浙创投、厦门海投集团、厦门海沧产投、奥普特、新未来、秦创投、陕西国晟、江门金控、山证投资、曦晨资本、君安控股",
+          "names": [
+            "洪泰基金",
+            "弘毅投资",
+            "中关村科学城",
+            "浙创投",
+            "厦门海投集团",
+            "厦门海沧产投",
+            "奥普特",
+            "新未来",
+            "秦创投",
+            "陕西国晟",
+            "江门金控",
+            "山证投资",
+            "曦晨资本",
+            "君安控股"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "杉数科技",
+      "title": "杉数科技完成数亿元D轮融资 - 中华网财经",
+      "publishedAt": "2026-11-24",
+      "sourceUrl": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "D轮",
+      "groups": [
+        {
+          "role": "investor_label",
+          "evidence": "11月23日，杉数科技宣布近日完成数亿元人民币D轮融资，投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等",
+          "names": [
+            "国家绿色发展基金",
+            "上海集成电路产业投资基金",
+            "普陀资本"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "杉数科技",
+      "title": "杉数科技宣布完成数亿元人民币D轮融资 - www.parkworld.net",
+      "publishedAt": "2026-11-24",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "D轮",
+      "groups": [
+        {
+          "role": "investor_label",
+          "evidence": "近日，杉数科技宣布完成数亿元人民币D轮融资，投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等",
+          "names": [
+            "国家绿色发展基金",
+            "上海集成电路产业投资基金",
+            "普陀资本"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "艾利特机器人",
+      "title": "艾利特机器人完成6亿元D+轮融资，加速全球战略落地- 科技招商中心 - 苏州工业园区管理委员会",
+      "publishedAt": "2026-03-31",
+      "sourceUrl": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "D+轮",
+      "groups": []
+    },
+    {
+      "company": "艾利特机器人",
+      "title": "Seeds | 艾利特机器人完成6亿元D+轮融资 - gasgoo.com",
+      "publishedAt": "2026-03-25",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "D+轮",
+      "groups": [
+        {
+          "role": "investor_label",
+          "evidence": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金",
+          "names": [
+            "Lavender Hill Capital Partners（LHCP）",
+            "达晨财智",
+            "元禾控股",
+            "园丰资本",
+            "郑州具身智能产业基金"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "后摩智能",
+      "title": "后摩智能拿下数十亿元融资 存算一体芯片押注具身算力 - 机器人大讲堂",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+      "bodyExtractionMethod": "semantic_article_text",
+      "groups": []
+    },
+    {
+      "company": "后摩智能",
+      "title": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "B轮",
+      "groups": []
+    },
+    {
+      "company": "趋境科技",
+      "title": "趋境科技获13亿元B轮融资 “高质Token”的吸引力靠谱吗 - 华尔街见闻",
+      "publishedAt": "2026-10-26",
+      "sourceUrl": "https://wallstreetcn.com/articles/3784449",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "B轮",
+      "groups": [
+        {
+          "role": "co_lead",
+          "evidence": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投",
+          "names": [
+            "浙财创新",
+            "萧山资本",
+            "工银投资",
+            "中关村科学城",
+            "星连资本",
+            "钱江世纪城"
+          ]
+        },
+        {
+          "role": "follow",
+          "evidence": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投，老股东尚势资本继续追投",
+          "names": [
+            "云创资本",
+            "湖南高新纵横",
+            "建投华科",
+            "申万创新投",
+            "中信聚信",
+            "珠海科技产业集团",
+            "商汤科技",
+            "网宿科技",
+            "甘肃树帜",
+            "常金控",
+            "元智未来",
+            "清证星竹",
+            "小咖资本"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "墨芯人工智能",
+      "title": "墨芯人工智能完成近10亿C+轮融资，稀疏计算生态加速布局 - 投资界",
+      "publishedAt": "2026-11-03",
+      "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "C+轮",
+      "groups": []
+    },
+    {
+      "company": "墨芯人工智能",
+      "title": "墨芯人工智能完成近10亿元C+轮融资 - parkworld.net",
+      "publishedAt": "2026-11-03",
+      "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "C+轮",
+      "groups": []
+    },
+    {
+      "company": "凌川科技",
+      "title": "启明星 | 快手系芯片公司凌川科技完成10亿元B轮融资，启明创投联合领投 - 启明创投",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E5%BF%AB%E6%89%8B%E7%B3%BB%E8%8A%AF%E7%89%87%E5%85%AC%E5%8F%B8%E5%87%8C%E5%B7%9D%E7%A7%91%E6%8A%80%E5%AE%8C%E6%88%9010%E4%BA%BF%E5%85%83b%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E8%81%94%E5%90%88%E9%A2%86%E6%8A%95",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "B轮",
+      "groups": [
+        {
+          "role": "co_lead",
+          "evidence": "本轮融资由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投，国泰海通开元、华控投资、国寿长三角科创基金、北工投资、建信（北京）投资、沛坤资本、香港科技园创投基金、鼎晖百孚、金舵投资、厦门恒兴、铭时资本等机构，以及石溪资本、龙芯创投、安徽文旅投等产业投资方参与投资，老股东顺禧基金、水木投资集团、九智资本持续追加",
+          "names": [
+            "亦庄国投屹唐盛和基金",
+            "启明创投",
+            "朝晖资本"
+          ]
+        },
+        {
+          "role": "participant",
+          "evidence": "本轮融资由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投，国泰海通开元、华控投资、国寿长三角科创基金、北工投资、建信（北京）投资、沛坤资本、香港科技园创投基金、鼎晖百孚、金舵投资、厦门恒兴、铭时资本等机构，以及石溪资本、龙芯创投、安徽文旅投等产业投资方参与投资，老股东顺禧基金、水木投资集团、九智资本持续追加",
+          "names": [
+            "国泰海通开元",
+            "华控投资",
+            "国寿长三角科创基金",
+            "北工投资",
+            "建信（北京）投资",
+            "沛坤资本",
+            "香港科技园创投基金",
+            "鼎晖百孚",
+            "金舵投资",
+            "厦门恒兴",
+            "铭时资本",
+            "石溪资本",
+            "龙芯创投",
+            "安徽文旅投"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "凌川科技",
+      "title": "快手孵化的凌川科技完成10亿元B轮融资，下一代芯片瞄准AI视频生成 - 华尔街见闻",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785164",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "B轮",
+      "groups": [
+        {
+          "role": "co_lead",
+          "evidence": "本轮由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投，国泰海通开元、华控投资、国寿长三角科创基金、北工投资、建信（北京）投资等机构参与，石溪资本、龙芯创投、安徽文旅投等产业投资方进入，老股东顺禧基金、水木投资集团、九智资本继续追加",
+          "names": [
+            "亦庄国投屹唐盛和基金",
+            "启明创投",
+            "朝晖资本"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "亿铸科技",
+      "title": "融资10亿+元，亿铸科技加速通用存算一体产业化 - 雷峰网",
+      "publishedAt": "2026-10-23",
+      "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "groups": []
+    },
+    {
+      "company": "辉羲智能",
+      "title": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设 - 新浪财经",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+      "bodyExtractionMethod": "semantic_article_text",
+      "groups": [],
+      "qualityFlags": [
+        "tracking_or_injection_query_parameters"
+      ]
+    },
+    {
+      "company": "芯联动力",
+      "title": "芯联动力宣布完成近20亿元C轮融资，中国移动链长基金领投 - 新浪财经",
+      "publishedAt": "2026-11-02",
+      "sourceUrl": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "eventRound": "C轮",
+      "groups": [
+        {
+          "role": "lead",
+          "evidence": "芯联动力宣布完成近20亿元C轮融资，中国移动链长基金领投",
+          "names": [
+            "中国移动链长基金"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "芯联动力",
+      "title": "芯联动力完成近20亿人民币C轮融资，估值20亿美元 - 投资界",
+      "publishedAt": "2026-11-02",
+      "sourceUrl": "https://news.pedaily.cn/202611/571179.shtml",
+      "bodyExtractionMethod": "semantic_article_text",
+      "eventRound": "C轮",
+      "groups": [
+        {
+          "role": "lead",
+          "evidence": "本轮融资由中国移动链长基金领投，浪潮信息、元璟资本、中石化氢能基金、北方华创诺华资本、江丰电子、常州星宇、凯辉基金、普超资本、建信股权、中信金石、中信证券、银河源汇等战略投资方联合投资",
+          "names": [
+            "中国移动链长基金"
+          ]
+        }
+      ]
+    }
+  ]
+}
+

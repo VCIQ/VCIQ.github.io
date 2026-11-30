@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-all-fetched-article-manual-review",
+  "generatedAt": "2026-11-28",
+  "source": {
+    "runId": 46153116206,
+    "artifactId": 15266461525,
+    "sourceHead": "c44a6019d17a78e5600d01b60437ad0a75d02db2",
+    "fetchedArticleCount": 21
+  },
+  "status": "pending_human_confirmation",
+  "policy": "All 21 fetched article pages are included, including pages with zero extracted investor mentions, to measure both false positives and false negatives. Proposed mentions are machine output, not Gold. eventDate remains null unless explicitly stated in the source and manually verified.",
+  "summary": {
+    "articleCount": 21,
+    "companyCount": 12,
+    "articleRowsWithExtractedInvestorMentions": 10,
+    "proposedInvestorMentions": 60,
+    "zeroMentionArticles": 11,
+    "reviewed": 0,
+    "goldEligible": 0
+  },
+  "records": [
+    {
+      "taskId": "full-body-01",
+      "company": "DeepSeek",
+      "title": "知乎CEO回应间接投资DeepSeek：对长期价值有清晰判断 - DoNews",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://www.donews.com/news/detail/1/6782282.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-02",
+      "company": "蓝点触控",
+      "title": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Sohu",
+      "publishedAt": "2026-11-27",
+      "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-03",
+      "company": "杉数科技",
+      "title": "杉数科技完成数亿元D轮融资 - 中华网财经",
+      "publishedAt": "2026-11-24",
+      "sourceUrl": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "国家绿色发展基金",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        },
+        {
+          "name": "上海集成电路产业投资基金",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        },
+        {
+          "name": "普陀资本",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-04",
+      "company": "杉数科技",
+      "title": "杉数科技宣布完成数亿元人民币D轮融资 - ParkWorld",
+      "publishedAt": "2026-11-24",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "国家绿色发展基金",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        },
+        {
+          "name": "上海集成电路产业投资基金",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        },
+        {
+          "name": "普陀资本",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本等"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-05",
+      "company": "艾利特机器人",
+      "title": "艾利特机器人完成6亿元D+轮融资，加速全球战略落地 - 苏州工业园区管理委员会",
+      "publishedAt": "2026-03-31",
+      "sourceUrl": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-06",
+      "company": "艾利特机器人",
+      "title": "Seeds | 艾利特机器人完成6亿元D+轮融资 - 盖世汽车",
+      "publishedAt": "2026-03-25",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "Lavender Hill Capital Partners（LHCP）",
+          "role": "investor_label",
+          "evidenceText": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金"
+        },
+        {
+          "name": "达晨财智",
+          "role": "investor_label",
+          "evidenceText": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金"
+        },
+        {
+          "name": "元禾控股",
+          "role": "investor_label",
+          "evidenceText": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金"
+        },
+        {
+          "name": "园丰资本",
+          "role": "investor_label",
+          "evidenceText": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金"
+        },
+        {
+          "name": "郑州具身智能产业基金",
+          "role": "investor_label",
+          "evidenceText": "本轮投资方包括多家AIDC产业链CVC基金、Lavender Hill Capital Partners（LHCP）、达晨财智、元禾控股、园丰资本、郑州具身智能产业基金"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-07",
+      "company": "后摩智能",
+      "title": "后摩智能拿下数十亿元融资 存算一体芯片押注具身算力 - 机器人大讲堂",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-08",
+      "company": "后摩智能",
+      "title": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-09",
+      "company": "趋境科技",
+      "title": "AI推理风口上的稀缺玩家：趋境科技再获超13亿融资 - 36Kr",
+      "publishedAt": "2026-10-26",
+      "sourceUrl": "https://m.36kr.com/p/4042597516399751",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-10",
+      "company": "趋境科技",
+      "title": "趋境科技获13亿元B轮融资 “高质Token”的吸引力靠谱吗 - 华尔街见闻",
+      "publishedAt": "2026-10-26",
+      "sourceUrl": "https://wallstreetcn.com/articles/3784449",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "浙财创新",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "萧山资本",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "工银投资",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "中关村科学城",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "星连资本",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "钱江世纪城",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由浙财创新、萧山资本、工银投资、中关村科学城、星连资本及钱江世纪城共同领投"
+        },
+        {
+          "name": "云创资本",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "湖南高新纵横",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "建投华科",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "申万创新投",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "中信聚信",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "珠海科技产业集团",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "商汤科技",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "网宿科技",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "甘肃树帜",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "常金控",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "元智未来",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "清证星竹",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        },
+        {
+          "name": "小咖资本",
+          "role": "follow",
+          "evidenceText": "云创资本、湖南高新纵横、建投华科、申万创新投、中信聚信、珠海科技产业集团、商汤科技、网宿科技、甘肃树帜、常金控、元智未来、清证星竹、小咖资本等跟投"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-11",
+      "company": "墨芯人工智能",
+      "title": "墨芯人工智能完成近10亿C+轮融资，稀疏计算生态加速布局 - 投资界",
+      "publishedAt": "2026-11-03",
+      "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-12",
+      "company": "墨芯人工智能",
+      "title": "墨芯人工智能完成近10亿元C+轮融资 - ParkWorld",
+      "publishedAt": "2026-11-03",
+      "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-13",
+      "company": "凌川科技",
+      "title": "启明星 | 快手系芯片公司凌川科技完成10亿元B轮融资，启明创投联合领投 - 启明创投",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E5%BF%AB%E6%89%8B%E7%B3%BB%E8%8A%AF%E7%89%87%E5%85%AC%E5%8F%B8%E5%87%8C%E5%B7%9D%E7%A7%91%E6%8A%80%E5%AE%8C%E6%88%9010%E4%BA%BF%E5%85%83b%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E8%81%94%E5%90%88%E9%A2%86%E6%8A%95",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "亦庄国投屹唐盛和基金",
+          "role": "co_lead",
+          "evidenceText": "” 本轮融资由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        },
+        {
+          "name": "启明创投",
+          "role": "co_lead",
+          "evidenceText": "” 本轮融资由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        },
+        {
+          "name": "朝晖资本",
+          "role": "co_lead",
+          "evidenceText": "” 本轮融资由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        },
+        {
+          "name": "石溪资本",
+          "role": "participant",
+          "evidenceText": "以及石溪资本、龙芯创投、安徽文旅投等产业投资方参与投资"
+        },
+        {
+          "name": "龙芯创投",
+          "role": "participant",
+          "evidenceText": "以及石溪资本、龙芯创投、安徽文旅投等产业投资方参与投资"
+        },
+        {
+          "name": "安徽文旅投",
+          "role": "participant",
+          "evidenceText": "以及石溪资本、龙芯创投、安徽文旅投等产业投资方参与投资"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-14",
+      "company": "凌川科技",
+      "title": "快手孵化的凌川科技完成10亿元B轮融资，下一代芯片瞄准AI视频生成 - 华尔街见闻",
+      "publishedAt": "2026-11-04",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785164",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "亦庄国投屹唐盛和基金",
+          "role": "co_lead",
+          "evidenceText": "本轮由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        },
+        {
+          "name": "启明创投",
+          "role": "co_lead",
+          "evidenceText": "本轮由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        },
+        {
+          "name": "朝晖资本",
+          "role": "co_lead",
+          "evidenceText": "本轮由亦庄国投屹唐盛和基金、启明创投、朝晖资本联合领投"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-15",
+      "company": "亿铸科技",
+      "title": "融资10亿+元，亿铸科技加速通用存算一体产业化 - 雷峰网",
+      "publishedAt": "2026-10-23",
+      "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-16",
+      "company": "辉羲智能",
+      "title": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设 - 新浪财经",
+      "publishedAt": "2026-11-26",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-17",
+      "company": "辉羲智能",
+      "title": "首程控股：旗下基金投资辉羲智能 加速机器人全机算力平台落地 - 东方财富",
+      "publishedAt": "2026-10-26",
+      "sourceUrl": "https://wap.eastmoney.com/a/202610263907416054.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对文章是否确实报道融资/投资事件",
+        "检查提取器是否漏掉投资方",
+        "如无投资方披露，记录明确的未披露而非推断"
+      ]
+    },
+    {
+      "taskId": "full-body-18",
+      "company": "芯联动力",
+      "title": "芯联动力宣布完成近20亿元C轮融资，中国移动链长基金领投 - 新浪财经",
+      "publishedAt": "2026-11-02",
+      "sourceUrl": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "中国移动 链长基金",
+          "role": "lead",
+          "evidenceText": "本轮融资由 中国移动 链长基金领投"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-19",
+      "company": "芯联动力",
+      "title": "芯联动力完成近20亿人民币C轮融资，估值20亿美元 - 投资界",
+      "publishedAt": "2026-11-02",
+      "sourceUrl": "https://news.pedaily.cn/202611/571179.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "中国移动链长基金",
+          "role": "lead",
+          "evidenceText": "由中国移动链长基金领投"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-20",
+      "company": "脑虎科技",
+      "title": "脑虎科技“模拟人生”试验 - 21财经",
+      "publishedAt": "2026-11-20",
+      "sourceUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "国投聚力",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        },
+        {
+          "name": "深创投",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        },
+        {
+          "name": "勤智资本",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        },
+        {
+          "name": "中芯聚源",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        },
+        {
+          "name": "黄浦投资",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        },
+        {
+          "name": "IDG资本",
+          "role": "investor_label",
+          "evidenceText": "投资方包括国投聚力、深创投、勤智资本、中芯聚源、黄浦投资、IDG资本等机构"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    },
+    {
+      "taskId": "full-body-21",
+      "company": "脑虎科技",
+      "title": "脑虎科技完成7亿人民币B轮融资，加速「三全」脑机接口产业化 - 投资界",
+      "publishedAt": "2026-10-28",
+      "sourceUrl": "https://news.pedaily.cn/202610/570968.shtml",
+      "bodyExtractionMethod": "visible_text_fallback",
+      "bodyFetchStatus": "fetched",
+      "proposedInvestorMentions": [
+        {
+          "name": "国投聚力",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由 国投聚力、深创投、勤智资本 联合领投"
+        },
+        {
+          "name": "深创投",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由 国投聚力、深创投、勤智资本 联合领投"
+        },
+        {
+          "name": "勤智资本",
+          "role": "co_lead",
+          "evidenceText": "本轮融资由 国投聚力、深创投、勤智资本 联合领投"
+        },
+        {
+          "name": "中芯聚源",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "黄浦投资",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "基石资本",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "IDG 资本",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "曦晨资本",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "钧犀资本",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "华福证券",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "华赛智汇",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "众为资本",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        },
+        {
+          "name": "江西金控",
+          "role": "follow",
+          "evidenceText": "中芯聚源、黄浦投资、基石资本、IDG 资本、曦晨资本、钧犀资本、华福证券、华赛智汇、众为资本、江西金控 等知名机构跟投"
+        }
+      ],
+      "eventDate": null,
+      "annotationStatus": "pending_human_confirmation",
+      "reviewDecision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "reviewNotes": null,
+      "goldEligible": false,
+      "reviewQuestions": [
+        "核对名单是否完整",
+        "逐个核对投资角色",
+        "检查是否混入其他融资轮次或同行事件"
+      ]
+    }
+  ]
+}
