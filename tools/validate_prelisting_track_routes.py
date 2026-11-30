@@ -76,8 +76,10 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
             errors.append(f"{slug}: missing generated routes {missing}")
         for source_id in present:
             spec = generated_by_id[source_id]
-            if not spec.get("url") or spec.get("adapter") != "rss":
-                errors.append(f"{source_id}: invalid generated RSS route")
+            suffix = source_id.rsplit("-", 1)[-1]
+            expected_adapter = "toutiao_feed" if suffix == "toutiao" else "rss"
+            if not spec.get("url") or spec.get("adapter") != expected_adapter:
+                errors.append(f"{source_id}: expected {expected_adapter} route")
 
     if errors:
         raise ValueError("; ".join(errors))
