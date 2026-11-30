@@ -18,6 +18,22 @@ const DEDICATED_DISCOVERY_TRACKS = new Map([
       path.join(root, "config", "innovation_listing_watchlist.json"),
     ],
   ],
+  [
+    "track-jq5v2n",
+    [
+      path.join(root, "tools", "validate_prelisting_track_routes.py"),
+      path.join(root, "tools", "tracking_taxonomy.py"),
+      path.join(root, "tools", "crawl_with_source_categories.py"),
+    ],
+  ],
+  [
+    "track-6l9y0y",
+    [
+      path.join(root, "tools", "validate_prelisting_track_routes.py"),
+      path.join(root, "tools", "tracking_taxonomy.py"),
+      path.join(root, "tools", "crawl_with_source_categories.py"),
+    ],
+  ],
 ]);
 
 function fail(messages) {
