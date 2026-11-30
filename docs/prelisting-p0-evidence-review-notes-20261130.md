@@ -1,5 +1,7 @@
 # P0 Financing Evidence Review Notes — 2026-11-30
 
+Later evidence is recorded in the [three-event review packet](prelisting-p0-event-review-packet-20261130.md) and [source follow-up](prelisting-source-research-followup-20261130.md). ParkWorld's exact URL subsequently yielded a CI body snapshot; the May investor disclosure about 杉数 is not automatically linked to its November D-round claim. Earlier access failures below remain historical observations.
+
 Status: research preparation only; not a reviewer decision, canonical event record, or Gold annotation.
 
 Scope: seven unique article-source work items and three cross-media identity tasks for 杉数科技, 凌川科技, and 芯联动力. Repeated observations across crawler runs remain provenance records, not additional independent articles. Additional pages inspected on 2026-11-30 are supplemental research linked to these tasks; the historical machine-observation queue is preserved separately.

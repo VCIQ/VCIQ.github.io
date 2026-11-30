@@ -1,5 +1,7 @@
 # P0 Investor Identity Review — 2026-11-30
 
+See the later [event review packet](prelisting-p0-event-review-packet-20261130.md) for source-specific identity candidates and open actions, and the [follow-up research](prelisting-source-research-followup-20261130.md) for additional primary checks. No mapping below has been promoted to an approved identity.
+
 Status: identity research notes only. This document does not assign reviewer decisions, canonical event IDs, canonical investor IDs, or Gold status.
 
 ## Resolution policy

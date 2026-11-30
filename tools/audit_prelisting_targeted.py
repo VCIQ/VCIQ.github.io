@@ -407,6 +407,10 @@ def fetch_public_article(url: str, *, event_round: str | None = None, reference_
                 "decode_error" if decoding["status"] != "decoded"
                 else "blocked_challenge"
                 if parsed.get("bodyUnavailableReason") == "security_challenge"
+                else "unrendered_template"
+                if parsed.get("bodyUnavailableReason") == "unrendered_article_template"
+                else "unavailable_article_shell"
+                if parsed.get("bodyUnavailableReason") == "app_redirect_shell"
                 else "fetched"
             )
             parsed["fetchedUrl"] = final_url

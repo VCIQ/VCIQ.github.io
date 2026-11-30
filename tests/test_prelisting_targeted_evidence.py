@@ -2,6 +2,9 @@
 from email.message import Message
 from email.utils import format_datetime
 from datetime import datetime, timedelta, timezone
+from html import escape
+import json
+from pathlib import Path
 from urllib.error import HTTPError
 import unittest
 from unittest.mock import MagicMock, patch
@@ -379,6 +382,55 @@ class TargetedArticleEvidenceTests(unittest.TestCase):
         self.assertEqual(summary["publisherUsableBodyCount"], 0)
         self.assertEqual(summary["publisherUsableBodyZeroMentionCount"], 0)
         self.assertEqual(summary["publisherUnavailableBodyCount"], 1)
+
+    def test_real_shell_pages_do_not_enter_usable_or_zero_mention_denominators(self):
+        fixture = json.loads((Path(__file__).parent / "fixtures" /
+            "prelisting_unavailable_shells_20261130.json").read_text(encoding="utf-8"))
+        pages = []
+        for observed in fixture["pages"]:
+            with self.subTest(page=observed["key"]):
+                title = "<title>" + escape(observed["htmlTitle"]) + "</title>" if observed["htmlTitle"] else ""
+                html = title + "<div>" + "".join(
+                    "<p>" + escape(line) + "</p>" for line in observed["articleBody"].splitlines()
+                ) + "</div>"
+                with patch("tools.audit_prelisting_targeted.extract_investor_mentions") as extract:
+                    page = self.fetch_html(html, event_round="B轮")
+                extract.assert_not_called()
+                self.assertEqual(page["fetchStatus"], observed["expectedFetchStatus"])
+                self.assertEqual(page["bodyAvailability"], "unavailable")
+                self.assertEqual(page["bodyUnavailableReason"], observed["expectedUnavailableReason"])
+                self.assertEqual(page["articleBody"], observed["articleBody"])
+                self.assertEqual(page["investorsExtractedFromBody"], [])
+                self.assertEqual(page["investorMentionsFromBody"], [])
+                self.assertEqual(page["decoding"]["status"], "decoded")
+                pages.append(page)
+        pages.extend([
+            self.fetch_html("<article>企业发布新产品，未披露融资信息。</article>"),
+            self.fetch_html("<article>本轮融资由启明创投领投。</article>", event_round="B轮"),
+            {"fetchStatus": "fetch_error"},
+        ])
+        summary = summarize_article_evidence([{
+            "candidates": [{"articleEvidence": page} for page in pages],
+        }])
+        self.assertEqual(summary["publisherArticleFetchCounts"], {
+            "fetch_error": 1, "fetched": 2, "unavailable_article_shell": 1, "unrendered_template": 1,
+        })
+        self.assertEqual(summary["publisherParsedPageCount"], 4)
+        self.assertEqual(summary["publisherUsableBodyCount"], 2)
+        self.assertEqual(summary["publisherUnavailableBodyCount"], 2)
+        self.assertEqual(summary["publisherUsableBodyZeroMentionCount"], 1)
+        self.assertEqual(summary["publisherBodyInvestorExtractionCount"], 1)
+        self.assertEqual(summary["publisherInvestorRoleMentionCount"], 1)
+
+    def test_financing_article_with_app_button_keeps_body_and_investors(self):
+        page = self.fetch_html(
+            "<title>东方财富资讯</title><article><h1>企业完成B轮融资</h1>"
+            "<p>本轮融资由启明创投领投。</p><p>前往东方财富APP阅读全文</p>"
+            "<p>打开APP 读海量资讯</p></article>", event_round="B轮",
+        )
+        self.assertEqual(page["fetchStatus"], "fetched")
+        self.assertEqual(page["bodyAvailability"], "available")
+        self.assertEqual(page["investorsExtractedFromBody"], ["启明创投"])
 
     def test_block_boundaries_allow_financing_clause_after_long_navigation(self):
         page = self.fetch_html(

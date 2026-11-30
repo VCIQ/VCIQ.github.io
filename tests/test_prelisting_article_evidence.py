@@ -1,4 +1,6 @@
 import json
+from html import escape
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +8,17 @@ from tools.prelisting_article_evidence import (
     extract_article_evidence,
     is_safe_public_http_url,
 )
+
+
+SHELL_PAGES = json.loads((Path(__file__).parent / "fixtures" /
+    "prelisting_unavailable_shells_20261130.json").read_text(encoding="utf-8"))["pages"]
+
+
+def shell_html(page):
+    title = "<title>" + escape(page["htmlTitle"]) + "</title>" if page["htmlTitle"] else ""
+    return title + "<div>" + "".join(
+        "<p>" + escape(line) + "</p>" for line in page["articleBody"].splitlines()
+    ) + "</div>"
 
 
 class PrelistingArticleEvidenceTests(unittest.TestCase):
@@ -129,6 +142,68 @@ class PrelistingArticleEvidenceTests(unittest.TestCase):
         self.assertEqual(result["articleBody"], "")
         self.assertEqual(result["bodyAvailability"], "unavailable")
         self.assertEqual(result["bodyUnavailableReason"], "empty_body")
+
+    def test_observed_template_and_app_shells_preserve_unavailable_text(self):
+        for page in SHELL_PAGES:
+            with self.subTest(page=page["key"]):
+                result = extract_article_evidence(shell_html(page))
+                self.assertEqual(result["articleBody"], page["articleBody"])
+                self.assertEqual(len(result["articleBody"]), page["bodyCharacterCount"])
+                self.assertEqual(result["bodyExtractionMethod"], "visible_text_fallback")
+                self.assertEqual(result["bodyAvailability"], "unavailable")
+                self.assertEqual(result["bodyUnavailableReason"], page["expectedUnavailableReason"])
+                self.assertTrue(result["bodyAvailabilityEvidence"])
+
+    def test_template_words_and_removal_news_do_not_hide_real_articles(self):
+        bodies = [
+            "公司宣布旧版产品下线，新版服务将继续运营。",
+            "报道：平台显示“此文章不存在或已下线”，编辑已联系作者核查。",
+            "模板教程：{{title}}显示标题，{{summary}}显示摘要，{{author}}显示作者。",
+            "报道指出，使用{{title}}作为变量名并不意味着文章不存在。",
+        ]
+        for body in bodies:
+            with self.subTest(body=body):
+                result = extract_article_evidence("<article>" + escape(body) + "</article>")
+                self.assertEqual(result["bodyAvailability"], "available")
+
+    def test_extra_article_text_is_not_discarded_as_template_chrome(self):
+        page = next(page for page in SHELL_PAGES if page["key"] == "shobserver_template")
+        # Retain all observed placeholders and the final notice, but add actual
+        # reporting between them. A broad placeholder detector would lose it.
+        augmented = {**page, "articleBody": page["articleBody"].replace(
+            "此文章不存在或已下线", "后摩智能近日完成B轮融资。\n此文章不存在或已下线",
+        )}
+        result = extract_article_evidence(shell_html(augmented))
+        self.assertEqual(result["bodyAvailability"], "available")
+        self.assertIn("后摩智能近日完成B轮融资。", result["articleBody"])
+
+    def test_app_controls_or_quoted_shell_do_not_hide_real_reporting(self):
+        page = next(page for page in SHELL_PAGES if page["key"] == "eastmoney_app_shell")
+        cases = [
+            {**page, "articleBody": "技术文章分析以下APP跳转页面：\n" + page["articleBody"]},
+            {**page, "articleBody": page["articleBody"].replace(
+                "热点阅读", "欣旺达动力完成新一轮融资，资金用于研发。\n热点阅读",
+            )},
+            {**page, "htmlTitle": "欣旺达动力融资报道", "articleBody": (
+                "欣旺达动力完成融资。\n前往东方财富APP阅读全文\n打开APP 读海量资讯"
+            )},
+        ]
+        for candidate in cases:
+            with self.subTest(body=candidate["articleBody"][:50]):
+                result = extract_article_evidence(shell_html(candidate))
+                self.assertEqual(result["bodyAvailability"], "available")
+        semantic = "<title>东方财富资讯</title><article><p>企业融资报道。</p>" + \
+            shell_html(page) + "</article>"
+        self.assertEqual(extract_article_evidence(semantic)["bodyAvailability"], "available")
+
+    def test_jsonld_technical_article_quoting_shell_remains_available(self):
+        for page in SHELL_PAGES:
+            with self.subTest(page=page["key"]):
+                payload = json.dumps({"@type": "TechArticle", "articleBody": page["articleBody"]})
+                html = '<script type="application/ld+json">' + payload + '</script>' + shell_html(page)
+                result = extract_article_evidence(html)
+                self.assertEqual(result["bodyExtractionMethod"], "jsonld_articleBody")
+                self.assertEqual(result["bodyAvailability"], "available")
 
     @patch("tools.prelisting_article_evidence.socket.getaddrinfo")
     def test_rejects_public_hostname_resolving_to_private_ip(self, getaddrinfo):

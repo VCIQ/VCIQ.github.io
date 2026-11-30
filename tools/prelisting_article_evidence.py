@@ -24,10 +24,79 @@ _CHALLENGE_PAGE = re.compile(
     r"为保障您的访问安全[，,\s]*系统正在检测当前网络环境[，,\s]*"
     r"该过程通常需要几秒钟[，,\s]*请耐心等待[.。…!！\s]*$"
 )
+_TEMPLATE_FIELD = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}")
+_SHOBSERVER_TEMPLATE_NOTICE = "此文章不存在或已下线"
+_SHOBSERVER_TEMPLATE_CHROME = {
+    "来源：上观新闻 作者：", "以上内容由AI生成，仅供参考",
+    "： 文字编辑： 题图来源： 图片来源： 图片编辑： 编辑邮箱：",
+    "【原创】未经正式授权严禁转载本文，侵权必究",
+    "收藏", "微信 微博 QQ空间", "作者", "更多内容", _SHOBSERVER_TEMPLATE_NOTICE,
+}
+_EASTMONEY_APP_PREFIX = (
+    "评论", "点击阅读全文", "前往东方财富APP阅读全文", "取消 前往",
+    "分享成功", "热门推荐", "即将前往东方财富APP查看原文", "取消 确定",
+    "分享至：", "微信", "朋友圈", "微博",
+    "郑重声明：东方财富发布此内容旨在传播更多信息，与本站立场无关，"
+    "不构成投资建议。据此操作，风险自担。", "热点阅读",
+)
+_EASTMONEY_APP_FOOTER = (
+    "点击查看更多内容", "立即下载", "写评论 ...", "点赞", "举报", "打开APP 读海量资讯",
+)
 
 
-def _body_availability(body: str, method: str) -> dict[str, Any]:
-    """Flag only the observed short interstitial, preserving its page text.
+def _observed_shell_reason(body: str, method: str, html_title: str | None) -> tuple[str | None, list[str]]:
+    """Recognize two observed empty shells, not general template/app vocabulary.
+
+    The preserved visible text must match the whole observed page structure.
+    Extra article text, technical examples, and JSON-LD article bodies are not
+    rejected merely for mentioning placeholders, a removal notice, or an app.
+    """
+    if method == "jsonld_articleBody":
+        return None, []
+    lines = [" ".join(line.split()) for line in body.splitlines() if line.strip()]
+    fields = set(_TEMPLATE_FIELD.findall(body))
+    residual = [" ".join(_TEMPLATE_FIELD.sub("", line).split()) for line in lines]
+    if (
+        lines and lines[0] == "{{title}}" and lines[-1] == _SHOBSERVER_TEMPLATE_NOTICE
+        and {"title", "summary", "author"}.issubset(fields)
+        and "来源：上观新闻 作者：" in residual
+        and all(not line or line in _SHOBSERVER_TEMPLATE_CHROME for line in residual)
+    ):
+        return "unrendered_article_template", [
+            "{{title}}", "{{summary}}", "{{author}}", _SHOBSERVER_TEMPLATE_NOTICE,
+            "only_observed_template_chrome_after_field_removal",
+        ]
+    if method != "visible_text_fallback" or html_title != "东方财富资讯":
+        return None, []
+    prefix_count, footer_count = len(_EASTMONEY_APP_PREFIX), len(_EASTMONEY_APP_FOOTER)
+    if tuple(lines[:prefix_count]) != _EASTMONEY_APP_PREFIX or tuple(lines[-footer_count:]) != _EASTMONEY_APP_FOOTER:
+        return None, []
+    middle = lines[prefix_count:-footer_count]
+    divider = "打开东方财富APP查看更多内容"
+    if middle.count(divider) != 1:
+        return None, []
+    divider_at = middle.index(divider)
+    recommended, ranked = middle[:divider_at], middle[divider_at + 1:]
+    # The observed recommendation area consists only of headline/source-count
+    # pairs, followed by the ranking heading and short headline rows.
+    if (
+        not recommended or len(recommended) % 2 or len(recommended) > 12
+        or not all(len(line) <= 120 for line in recommended[::2])
+        or not all(re.fullmatch(r".+\s+\d+评论", line) for line in recommended[1::2])
+        or not ranked or ranked[0] != "24小时点击排行"
+        or not 1 <= len(ranked[1:]) <= 10
+        or not all(len(line) <= 120 for line in ranked[1:])
+    ):
+        return None, []
+    return "app_redirect_shell", [
+        "generic_html_title:东方财富资讯", "前往东方财富APP阅读全文",
+        "即将前往东方财富APP查看原文", "热点阅读", "24小时点击排行",
+        "打开APP 读海量资讯", "only_observed_app_chrome_and_recommendation_rows",
+    ]
+
+
+def _body_availability(body: str, method: str, html_title: str | None = None) -> dict[str, Any]:
+    """Flag observed interstitial/shell signatures, preserving all page text.
 
     This is not a general article-quality verdict. JSON-LD article evidence and
     news stories quoting the interstitial remain available for review.
@@ -44,6 +113,13 @@ def _body_availability(body: str, method: str) -> dict[str, Any]:
             "bodyAvailability": "unavailable",
             "bodyUnavailableReason": "security_challenge",
             "bodyAvailabilityEvidence": [phrase for phrase in _CHALLENGE_PHRASES if phrase in compact],
+        }
+    shell_reason, shell_evidence = _observed_shell_reason(body, method, html_title)
+    if shell_reason:
+        return {
+            "bodyAvailability": "unavailable",
+            "bodyUnavailableReason": shell_reason,
+            "bodyAvailabilityEvidence": shell_evidence,
         }
     return {
         "bodyAvailability": "available",
@@ -221,7 +297,7 @@ class _ArticleParser(HTMLParser):
             "modifiedTime": self.meta.get("article:modified_time") or (jsonld_modified[0] if jsonld_modified else None),
             "articleBody": article_body,
             "bodyExtractionMethod": method,
-            **_body_availability(article_body, method),
+            **_body_availability(article_body, method, title or self.meta.get("og:title")),
         }
 
 

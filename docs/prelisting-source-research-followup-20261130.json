@@ -1,0 +1,2576 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-source-research-followup",
+  "researchDate": "2026-11-30",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "sourceQueue": {
+    "path": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4"
+  },
+  "previousResearch": "prelisting-source-research-preparation-20261130.json",
+  "policy": "追加研究记录，不倒写首轮访问状态。精确原URL、canonical关联、其他发布者/公告补证与索引线索分开。金额、机构、日期均为归属各来源的主张；不产生人工裁决、已确认事件或自动入库记录。",
+  "summary": {
+    "previouslyUnavailableTasksInspected": 23,
+    "originalUrlWebReattempts": 22,
+    "newExactOriginalUrlBodyEvidenceTasks": 3,
+    "newExactLiveWebBodyTasks": 1,
+    "newExactCiSnapshotBodyTasks": 2,
+    "canonicalRelatedBodyTasks": 1,
+    "remainingWithoutExactOriginalBody": 20,
+    "remainingWithSupplementalDirectBody": 14,
+    "baselineExactBodyEvidenceTasks": 37,
+    "cumulativeExactBodyEvidenceTasks": 40,
+    "humanWorkItemsStillPending": 63,
+    "originalArticleObservationsPreserved": 134,
+    "humanDecisionsAssigned": 0,
+    "canonicalIdsAssigned": 0,
+    "goldPromotions": 0
+  },
+  "items": [
+    {
+      "queueIndex": 1,
+      "taskId": "article-review-de2999d0f2e9a96f",
+      "company": "DeepSeek",
+      "sourceUrl": "https://www.huxiu.com/article/4909224.html",
+      "sourceObservationTaskIds": [
+        "run461552-article-01",
+        "run461621-article-01"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": true,
+      "newEvidenceBasis": "live_web_body",
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 1,
+        "taskId": "article-review-de2999d0f2e9a96f",
+        "company": "DeepSeek",
+        "sourceUrl": "https://www.huxiu.com/article/4909224.html",
+        "originalQueueTitle": "李开复称DeepSeek模型能力或落后美国前沿约一成，成本仅5%至10% - 虎嗅网",
+        "sourceObservationTaskIds": [
+          "run461552-article-01",
+          "run461621-article-01"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": true,
+        "latestOriginalAccessStatus": "live_body_available",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view0"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "huxiu_current",
+          "huxiu_wechat"
+        ],
+        "researchCategory": "mixed_technical_and_financing_report",
+        "researchNotes": [
+          "保留原标题与当前页面标题；正文融资段落确实存在。",
+          "原站正文恢复只说明可读，不自动认可匿名融资金额或间接持股映射。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原微信公众号来源未直接读取，法律认购方及实际交割日未定。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:huxiu_current",
+          "url": "https://www.huxiu.com/article/4909224.html",
+          "ref": "turn169812560view0",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-28 21:03",
+          "observedTitle": "李开复：黄仁勋曾到DeepSeek请教",
+          "sourceAttribution": "页面标明来自微信公众号大橘财经，作者汤普济，虎嗅署观网财经©；有原文链接。",
+          "claims": [
+            "混合报道：模型成本和访谈之外，正文确有新一轮融资和股东变更段落。",
+            "文中将1000亿至1055亿元融资、约6155亿元投后估值归于知情交易人士；不是企业已验证公告。",
+            "11月17日为文中工商股东/注册资本变更日期，不是明确交割日。",
+            "杭州程砚被描述为外部投资者持股平台；腾讯、宁德时代、中国移动的关联主体以及其他间接持有人不能直接列作已确认本轮法律认购方。"
+          ],
+          "limits": [
+            "当前正文标题与队列标题不同，只记录差异，不据此认定被改写。",
+            "不得因原标题偏技术访谈而排除其融资段落。",
+            "原公众号链接本次不可读；虎嗅为明确转载链条，不能当独立采访证据。"
+          ]
+        },
+        {
+          "evidenceId": "a:huxiu_wechat",
+          "url": "https://mp.weixin.qq.com/s?__biz=Mzk0NjIxNjkxNw%3D%3D&chksm=c26cf9b284f3adbf15bcd600a9ca59e42b87faaf2b7c305e80ad12c74984ee9d5f7805e2a50f&idx=1&mid=2247546574&sn=1d513316aaa4ef52df151f571bc56e50",
+          "ref": "turn523267454view1",
+          "access": "unavailable",
+          "discovery": "Clicked source link 11 on original Huxiu article.",
+          "limits": [
+            "No original WeChat article body inspected."
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 5,
+      "taskId": "article-review-429bfb40d0d5d5d3",
+      "company": "亿铸科技",
+      "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-15",
+        "run461552-article-15",
+        "run461621-article-14",
+        "run463334-article-16"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 5,
+        "taskId": "article-review-429bfb40d0d5d5d3",
+        "company": "亿铸科技",
+        "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+        "originalQueueTitle": "融资10亿+元，亿铸科技加速通用存算一体产业化 - 雷峰网",
+        "sourceObservationTaskIds": [
+          "run461531-article-15",
+          "run461552-article-15",
+          "run461621-article-14",
+          "run463334-article-16"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view1"
+          },
+          {
+            "method": "web.open",
+            "ref": "turn461614295view0"
+          },
+          {
+            "method": "web.open",
+            "ref": "turn757778569view1"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "yizhu_36kr",
+          "yizhu_leiphone_index"
+        ],
+        "researchCategory": "supplemental_media_evidence_only",
+        "researchNotes": [
+          "原www两次超时，手机子域也超时。搜索索引有文本但不计实时正文。",
+          "36氪新增来源没有给本轮投资方，不能迁移旧轮名单。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:yizhu_36kr",
+          "url": "https://www.36kr.com/newsflashes/4039705825858436",
+          "ref": "turn757778569view2",
+          "access": "live_body_available",
+          "displayedPublication": "2026-10-24 18:01",
+          "claims": [
+            "短讯正文支持亿铸宣布超10亿元新一轮融资，资金用于研发、产品迭代和产业化。",
+            "未给出本轮具体投资方、标准轮次或实际完成日期。"
+          ],
+          "limits": [
+            "是另一篇直接可读短讯，不能替代雷峰网原URL正文核验。",
+            "其他历史轮的机构不能搬入本轮。"
+          ]
+        },
+        {
+          "evidenceId": "a:yizhu_leiphone_index",
+          "url": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+          "ref": "turn521771471search4",
+          "access": "search_index_only",
+          "displayedPublication": "2026-10-23 15:16",
+          "claims": [
+            "搜索索引提供部分报道内容及作者Nemo；独立open继续超时。"
+          ],
+          "limits": [
+            "索引文本不计为原URL实时正文恢复。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 15,
+      "taskId": "article-review-d8cb373a1a2e4148",
+      "company": "后摩智能",
+      "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+      "sourceObservationTaskIds": [
+        "run461531-article-07",
+        "run461552-article-07",
+        "run461621-article-07",
+        "run463334-article-08"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 15,
+        "taskId": "article-review-d8cb373a1a2e4148",
+        "company": "后摩智能",
+        "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+        "originalQueueTitle": "后摩智能拿下数十亿元融资 存算一体芯片押注具身算力 - 机器人大讲堂",
+        "sourceObservationTaskIds": [
+          "run461531-article-07",
+          "run461552-article-07",
+          "run461621-article-07",
+          "run463334-article-08"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view2"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "houmo_media",
+          "houmo_official"
+        ],
+        "researchCategory": "supplemental_media_evidence_only",
+        "researchNotes": [
+          "原preview URL工具不可访问，未取得该来源正文。",
+          "补充媒体明确本轮机构未获官方确认，官网历史融资不能填入本轮。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:houmo_media",
+          "url": "https://finance.eastmoney.com/a/202611043921622942.html",
+          "ref": "turn667726828view3",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-04 10:37",
+          "sourceAttribution": "东方财富明确来源国际金融报，作者马云飞。",
+          "claims": [
+            "正文将B轮数十亿元融资归于知情人士；明确具体投资方名单和估值未获官方确认。",
+            "仅给出产业资本、国有资本、国际投资者、老股东等类别，不能从类别生成机构名单。"
+          ],
+          "limits": [
+            "该页明确为国际金融报来源转载；不是后摩官方融资公告。",
+            "不得将官方网站的旧轮投资方套入本轮。"
+          ]
+        },
+        {
+          "evidenceId": "a:houmo_official",
+          "url": "https://www.houmoai.com/AboutUs.html",
+          "ref": "turn461614295view3",
+          "access": "live_body_available",
+          "claims": [
+            "官方发展历程可见2024年5月中国移动产业链发展基金战略融资，以及2023年A轮、2022年Pre-A+、2021年Pre-A的历史信息。",
+            "本次检查到的2026历程列产品大会等活动，没有具体B轮融资条款。"
+          ],
+          "limits": [
+            "官网未列出不等于B轮不存在；只说明此页面不能提供本轮投资者名册。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 16,
+      "taskId": "article-review-09b4d3aa8ae5c77e",
+      "company": "后摩智能",
+      "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+      "sourceObservationTaskIds": [
+        "run461531-article-08",
+        "run461552-article-08",
+        "run461621-article-08"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 16,
+        "taskId": "article-review-09b4d3aa8ae5c77e",
+        "company": "后摩智能",
+        "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+        "originalQueueTitle": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+        "sourceObservationTaskIds": [
+          "run461531-article-08",
+          "run461552-article-08",
+          "run461621-article-08"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_template_without_article",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view3"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "houmo_media",
+          "houmo_official"
+        ],
+        "researchCategory": "false_positive_machine_body_availability",
+        "researchNotes": [
+          "观察到原URL跳转同id静态地址，但正文是模板与不可用提示。",
+          "最新CI同样只有442字模板，不能当正文恢复；详见ciQualityFinding。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:houmo_media",
+          "url": "https://finance.eastmoney.com/a/202611043921622942.html",
+          "ref": "turn667726828view3",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-04 10:37",
+          "sourceAttribution": "东方财富明确来源国际金融报，作者马云飞。",
+          "claims": [
+            "正文将B轮数十亿元融资归于知情人士；明确具体投资方名单和估值未获官方确认。",
+            "仅给出产业资本、国有资本、国际投资者、老股东等类别，不能从类别生成机构名单。"
+          ],
+          "limits": [
+            "该页明确为国际金融报来源转载；不是后摩官方融资公告。",
+            "不得将官方网站的旧轮投资方套入本轮。"
+          ]
+        },
+        {
+          "evidenceId": "a:houmo_official",
+          "url": "https://www.houmoai.com/AboutUs.html",
+          "ref": "turn461614295view3",
+          "access": "live_body_available",
+          "claims": [
+            "官方发展历程可见2024年5月中国移动产业链发展基金战略融资，以及2023年A轮、2022年Pre-A+、2021年Pre-A的历史信息。",
+            "本次检查到的2026历程列产品大会等活动，没有具体B轮融资条款。"
+          ],
+          "limits": [
+            "官网未列出不等于B轮不存在；只说明此页面不能提供本轮投资者名册。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 19,
+      "taskId": "article-review-c7627548712aa9f8",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-11",
+        "run461552-article-11",
+        "run461621-article-10",
+        "run463334-article-12"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 19,
+        "taskId": "article-review-c7627548712aa9f8",
+        "company": "墨芯人工智能",
+        "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+        "originalQueueTitle": "墨芯人工智能完成近10亿C+轮融资，稀疏计算生态加速布局 - 投资界",
+        "sourceObservationTaskIds": [
+          "run461531-article-11",
+          "run461552-article-11",
+          "run461621-article-10",
+          "run463334-article-12"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view4"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "moxin_bjnews",
+          "moxin_chinaventure",
+          "moxin_official_c_lead"
+        ],
+        "researchCategory": "supplemental_round_evidence_only",
+        "researchNotes": [
+          "原投资界URL不可读。新增直接正文支持11月C+，没有建立与原来源转载关系。",
+          "保留C+与5月C两个事件线索，不合并累计金额。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:moxin_bjnews",
+          "url": "https://www.bjnews.com.cn/detail/1793677885129012.html",
+          "ref": "turn667726828view1",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 12:11",
+          "sourceAttribution": "新京报明确据墨芯人工智能公众号消息。",
+          "claims": [
+            "近10亿元人民币C+轮；仁爱资本、海棠基金、东恒石油、比丘资本、派拉资本、中财资本等参与。",
+            "未分配领投/跟投，未明确实际交割日。"
+          ],
+          "limits": [
+            "公众号原文尚未直接取得；媒体转述不自动计作独立消息源。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_chinaventure",
+          "url": "https://www.chinaventure.com.cn/news/113-20261103-393886.html",
+          "ref": "turn667726828view2",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 11:29:04",
+          "claims": [
+            "C+轮近10亿元，参与机构与上述新京报短讯一致。",
+            "与上一轮间隔约5个月，两轮累计近20亿元；累计额不是C+单轮金额。"
+          ],
+          "limits": [
+            "保留各来源说法；文字接近不单独证明转载关系。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_official_c_lead",
+          "url": "https://www.moffettai.com/xin-wen-zhong-xin/mo-xin-ren-gong-zhi-neng-wan-cheng-c-lun-jin-.html",
+          "searchRef": "turn521771471search1",
+          "openRef": "turn757778569view0",
+          "access": "search_index_only_open_timeout",
+          "displayedPublicationInIndex": "2026-05-28",
+          "claims": [
+            "公司官网索引呈现5月C轮近10亿元的另一篇披露；当前直接打开超时。"
+          ],
+          "limits": [
+            "不计作本轮直接原文核验。",
+            "该线索加上投中明确上一轮叙述提示C与C+可能是两个事件；仍须读到SEMI原文才能判断其C标题属于哪轮，不能判其为错字。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 20,
+      "taskId": "article-review-9bf57a43ac725104",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://semi.org.cn/news_details.html?id=7751",
+      "sourceObservationTaskIds": [
+        "run463334-article-11"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 20,
+        "taskId": "article-review-9bf57a43ac725104",
+        "company": "墨芯人工智能",
+        "sourceUrl": "https://semi.org.cn/news_details.html?id=7751",
+        "originalQueueTitle": "墨芯人工智能完成近10亿元C轮融资 - SEMI大半导体产业网",
+        "sourceObservationTaskIds": [
+          "run463334-article-11"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn169812560view5"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "moxin_bjnews",
+          "moxin_chinaventure",
+          "moxin_official_c_lead"
+        ],
+        "researchCategory": "unresolved_c_vs_c_plus",
+        "researchNotes": [
+          "SEMI原文仍未取得。不能仅因另外两篇11月C+报道而将SEMI标题中的C判错。",
+          "公司5月C官网索引与11月C+正文提示不同轮次；需本源正文/日期才能定位。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:moxin_bjnews",
+          "url": "https://www.bjnews.com.cn/detail/1793677885129012.html",
+          "ref": "turn667726828view1",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 12:11",
+          "sourceAttribution": "新京报明确据墨芯人工智能公众号消息。",
+          "claims": [
+            "近10亿元人民币C+轮；仁爱资本、海棠基金、东恒石油、比丘资本、派拉资本、中财资本等参与。",
+            "未分配领投/跟投，未明确实际交割日。"
+          ],
+          "limits": [
+            "公众号原文尚未直接取得；媒体转述不自动计作独立消息源。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_chinaventure",
+          "url": "https://www.chinaventure.com.cn/news/113-20261103-393886.html",
+          "ref": "turn667726828view2",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 11:29:04",
+          "claims": [
+            "C+轮近10亿元，参与机构与上述新京报短讯一致。",
+            "与上一轮间隔约5个月，两轮累计近20亿元；累计额不是C+单轮金额。"
+          ],
+          "limits": [
+            "保留各来源说法；文字接近不单独证明转载关系。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_official_c_lead",
+          "url": "https://www.moffettai.com/xin-wen-zhong-xin/mo-xin-ren-gong-zhi-neng-wan-cheng-c-lun-jin-.html",
+          "searchRef": "turn521771471search1",
+          "openRef": "turn757778569view0",
+          "access": "search_index_only_open_timeout",
+          "displayedPublicationInIndex": "2026-05-28",
+          "claims": [
+            "公司官网索引呈现5月C轮近10亿元的另一篇披露；当前直接打开超时。"
+          ],
+          "limits": [
+            "不计作本轮直接原文核验。",
+            "该线索加上投中明确上一轮叙述提示C与C+可能是两个事件；仍须读到SEMI原文才能判断其C标题属于哪轮，不能判其为错字。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 21,
+      "taskId": "article-review-3a43c4e8a7d38378",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+      "sourceObservationTaskIds": [
+        "run461531-article-12",
+        "run461552-article-12",
+        "run461621-article-11"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 21,
+        "taskId": "article-review-3a43c4e8a7d38378",
+        "company": "墨芯人工智能",
+        "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+        "originalQueueTitle": "墨芯人工智能完成近10亿元C+轮融资 - ParkWorld",
+        "sourceObservationTaskIds": [
+          "run461531-article-12",
+          "run461552-article-12",
+          "run461621-article-11"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn943625668view0"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "moxin_bjnews",
+          "moxin_chinaventure",
+          "moxin_official_c_lead"
+        ],
+        "researchCategory": "supplemental_round_evidence_only",
+        "researchNotes": [
+          "ParkWorld原墨芯URL不可读；杉数另一ParkWorld页可读不改变本项状态。",
+          "新京报转述墨芯公众号；跨媒体文字相近不单独证明独立报道。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:moxin_bjnews",
+          "url": "https://www.bjnews.com.cn/detail/1793677885129012.html",
+          "ref": "turn667726828view1",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 12:11",
+          "sourceAttribution": "新京报明确据墨芯人工智能公众号消息。",
+          "claims": [
+            "近10亿元人民币C+轮；仁爱资本、海棠基金、东恒石油、比丘资本、派拉资本、中财资本等参与。",
+            "未分配领投/跟投，未明确实际交割日。"
+          ],
+          "limits": [
+            "公众号原文尚未直接取得；媒体转述不自动计作独立消息源。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_chinaventure",
+          "url": "https://www.chinaventure.com.cn/news/113-20261103-393886.html",
+          "ref": "turn667726828view2",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-03 11:29:04",
+          "claims": [
+            "C+轮近10亿元，参与机构与上述新京报短讯一致。",
+            "与上一轮间隔约5个月，两轮累计近20亿元；累计额不是C+单轮金额。"
+          ],
+          "limits": [
+            "保留各来源说法；文字接近不单独证明转载关系。"
+          ]
+        },
+        {
+          "evidenceId": "a:moxin_official_c_lead",
+          "url": "https://www.moffettai.com/xin-wen-zhong-xin/mo-xin-ren-gong-zhi-neng-wan-cheng-c-lun-jin-.html",
+          "searchRef": "turn521771471search1",
+          "openRef": "turn757778569view0",
+          "access": "search_index_only_open_timeout",
+          "displayedPublicationInIndex": "2026-05-28",
+          "claims": [
+            "公司官网索引呈现5月C轮近10亿元的另一篇披露；当前直接打开超时。"
+          ],
+          "limits": [
+            "不计作本轮直接原文核验。",
+            "该线索加上投中明确上一轮叙述提示C与C+可能是两个事件；仍须读到SEMI原文才能判断其C标题属于哪轮，不能判其为错字。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 26,
+      "taskId": "article-review-2e482e43a99e74d7",
+      "company": "杉数科技",
+      "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+      "sourceObservationTaskIds": [
+        "run463334-article-05"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 26,
+        "taskId": "article-review-2e482e43a99e74d7",
+        "company": "杉数科技",
+        "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+        "originalQueueTitle": "决策式AI厂商杉数科技完成数亿元人民币D轮融资_公司新闻 - 证券之星",
+        "sourceObservationTaskIds": [
+          "run463334-article-05"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn943625668view1"
+          }
+        ],
+        "supplementalEvidenceIds": [],
+        "researchCategory": "original_body_still_unavailable",
+        "researchNotes": [
+          "证券之星原始IG URL再次超时。其他杉数D轮来源已由P0研究记录，不静默替换本URL。",
+          "本文全文、转载出处和与历史C轮污染的关系仍需另行核验。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 27,
+      "taskId": "article-review-a88d71299284518c",
+      "company": "杉数科技",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "sourceObservationTaskIds": [
+        "run461531-article-04",
+        "run461552-article-04",
+        "run461621-article-04",
+        "run463334-article-04"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": true,
+      "newEvidenceBasis": "existing_ci_snapshot",
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "checkedOn": "2026-11-30",
+        "method": "github_actions_artifact_review",
+        "artifactUrl": "https://github.com/VCIQ/VCIQ.github.io/actions/runs/46444498345/artifacts/15390354618",
+        "artifactId": 15390354618,
+        "runId": 46444498345,
+        "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+        "generatedAt": "2026-11-30T15:02:24+00:00",
+        "fetchedUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+        "bodyCharacterCount": 229,
+        "payloadSha256": "8c47562f232260e9dafb18e564cf6f211c6e63d0cd555ebc71d40560bb3238ad",
+        "sourceClaims": {
+          "round": "D轮",
+          "amountText": "数亿元人民币",
+          "amountScope": "single_round",
+          "organizationClaims": [
+            {
+              "role": "participant_unspecified",
+              "names": [
+                "国家绿色发展基金",
+                "上海集成电路产业投资基金",
+                "普陀资本"
+              ]
+            }
+          ],
+          "eventDate": null
+        },
+        "researchNotes": [
+          "CI精确fetchedUrl等于固定原URL；229字正文可读，与首轮访问失败分别保留。",
+          "未分配领投/跟投，也没有本页作者、发布时间或转载源的充分证据。"
+        ],
+        "unresolved": [
+          "同一事件及来源独立性仍待人工裁决；本快照不证明法律认购主体或交割日。"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 29,
+      "taskId": "article-review-a5f78c0c07194b91",
+      "company": "知行机器人",
+      "sourceUrl": "https://cn.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "sourceObservationTaskIds": [
+        "run463418-article-18"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 29,
+        "taskId": "article-review-a5f78c0c07194b91",
+        "company": "知行机器人",
+        "sourceUrl": "https://cn.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+        "originalQueueTitle": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+        "sourceObservationTaskIds": [
+          "run463418-article-18"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn943625668view2"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "keli_announcement_mirror",
+          "keli_announcement_html",
+          "keli_sse"
+        ],
+        "researchCategory": "supplemental_issuer_document",
+        "researchNotes": [
+          "cn域名原URL仍不可读；工具显示对冒号编码，不把这种内部显示当新的可用来源。",
+          "上市公司原公告镜像可以支持800万元及1.1976%，不能推断全轮融资额或精确交割日。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:keli_announcement_mirror",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-11/2026-11-25/12722013.PDF",
+          "ref": "turn523267454view0",
+          "access": "pdf_body_available",
+          "documentKind": "Issuer announcement PDF mirrored by Sina; exchange-host copy unreadable this pass.",
+          "announcementNumber": "2026-036",
+          "documentDate": "2026-11-25",
+          "pages": [
+            1,
+            2
+          ],
+          "claims": [
+            "柯力传感公告披露近期向知行机器人科技（苏州）有限公司投资800万元并取得1.1976%股权。",
+            "这是柯力单方投资额，公告未披露整轮总额、标准轮次或精确交割日。"
+          ],
+          "limits": [
+            "公告文书可读，但本次未从上交所主机取得其副本，镜像与交易所文件尚未做字节一致性核验。",
+            "不按800万元/1.1976%推算并写入已确认融资估值。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_announcement_html",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722013&stockid=603662",
+          "ref": "turn954751373view1",
+          "access": "live_body_available",
+          "relationship": "Sina announcement index HTML directly links the PDF via link32.",
+          "limits": [
+            "和PDF是同一份披露的展示形式，不是第二份独立融资证据。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_sse",
+          "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-25/603662_20261125_SOXV.pdf",
+          "ref": "turn667726828view0",
+          "access": "no_readable_content",
+          "discoveryRef": "turn408074156search3",
+          "limits": [
+            "原交易所地址可定位，但工具返回text/html、0可读行，不声称已读交易所PDF。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 30,
+      "taskId": "article-review-04aac4e902a2acac",
+      "company": "知行机器人",
+      "sourceUrl": "https://es.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "sourceObservationTaskIds": [
+        "run463433-article-11"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 30,
+        "taskId": "article-review-04aac4e902a2acac",
+        "company": "知行机器人",
+        "sourceUrl": "https://es.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+        "originalQueueTitle": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+        "sourceObservationTaskIds": [
+          "run463433-article-11"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn943625668view3"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "keli_announcement_mirror",
+          "keli_announcement_html",
+          "keli_sse"
+        ],
+        "researchCategory": "supplemental_issuer_document",
+        "researchNotes": [
+          "es域名原URL仍不可读，保持与cn任务分立。相同provider slug尚不能替代两页的内容/转载核验。",
+          "额外公告支持相同交易主张，不算原TradingView源恢复。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:keli_announcement_mirror",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-11/2026-11-25/12722013.PDF",
+          "ref": "turn523267454view0",
+          "access": "pdf_body_available",
+          "documentKind": "Issuer announcement PDF mirrored by Sina; exchange-host copy unreadable this pass.",
+          "announcementNumber": "2026-036",
+          "documentDate": "2026-11-25",
+          "pages": [
+            1,
+            2
+          ],
+          "claims": [
+            "柯力传感公告披露近期向知行机器人科技（苏州）有限公司投资800万元并取得1.1976%股权。",
+            "这是柯力单方投资额，公告未披露整轮总额、标准轮次或精确交割日。"
+          ],
+          "limits": [
+            "公告文书可读，但本次未从上交所主机取得其副本，镜像与交易所文件尚未做字节一致性核验。",
+            "不按800万元/1.1976%推算并写入已确认融资估值。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_announcement_html",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722013&stockid=603662",
+          "ref": "turn954751373view1",
+          "access": "live_body_available",
+          "relationship": "Sina announcement index HTML directly links the PDF via link32.",
+          "limits": [
+            "和PDF是同一份披露的展示形式，不是第二份独立融资证据。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_sse",
+          "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-25/603662_20261125_SOXV.pdf",
+          "ref": "turn667726828view0",
+          "access": "no_readable_content",
+          "discoveryRef": "turn408074156search3",
+          "limits": [
+            "原交易所地址可定位，但工具返回text/html、0可读行，不声称已读交易所PDF。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 32,
+      "taskId": "article-review-7d205550c5cffd1a",
+      "company": "知行机器人",
+      "sourceUrl": "https://wap.eastmoney.com/a/202611193934924025.html",
+      "sourceObservationTaskIds": [
+        "run463891-article-19"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 32,
+        "taskId": "article-review-7d205550c5cffd1a",
+        "company": "知行机器人",
+        "sourceUrl": "https://wap.eastmoney.com/a/202611193934924025.html",
+        "originalQueueTitle": "柯力传感战略投资知行机器人，打通“感知—控制—执行”链路 - 东方财富网",
+        "sourceObservationTaskIds": [
+          "run463891-article-19"
+        ],
+        "checkedOn": "2026-11-30",
+        "originalBodyRecovered": false,
+        "latestOriginalAccessStatus": "live_unavailable",
+        "attempts": [
+          {
+            "method": "web.open",
+            "ref": "turn943625668view4"
+          }
+        ],
+        "supplementalEvidenceIds": [
+          "keli_bjnews",
+          "keli_announcement_mirror",
+          "keli_announcement_html",
+          "keli_sse"
+        ],
+        "researchCategory": "supplemental_issuer_and_media_evidence",
+        "researchNotes": [
+          "原wap东方财富URL不可读。新京报同标题正文可读，但未确认东方财富原页转载署名。",
+          "新京报11月19日未披露金额，11月25日公告披露单方800万元及1.1976%；保持披露时序，不视为金额冲突。"
+        ],
+        "eventDate": null,
+        "unresolved": [
+          "未形成审核人签署的事件/机构结论。",
+          "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+        ],
+        "researchOnly": true
+      },
+      "additionalSourceEvidence": [
+        {
+          "evidenceId": "a:keli_bjnews",
+          "url": "https://m.bjnews.com.cn/detail/1795057864129926.html",
+          "ref": "turn461614295view2",
+          "access": "live_body_available",
+          "displayedPublication": "2026-11-19 11:46",
+          "sourceAttribution": "新京报记者程靓，明确据宁波柯力传感科技股份有限公司消息。",
+          "claims": [
+            "称柯力完成对知行机器人科技（苏州）有限公司战略投资，合作聚焦灵巧手和末端执行器。",
+            "该文未披露金额、持股比例或标准轮次。"
+          ],
+          "limits": [
+            "与原东方财富标题相同但未取得原站转载署名，不自动认定原东方财富页面来自此文。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_announcement_mirror",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-11/2026-11-25/12722013.PDF",
+          "ref": "turn523267454view0",
+          "access": "pdf_body_available",
+          "documentKind": "Issuer announcement PDF mirrored by Sina; exchange-host copy unreadable this pass.",
+          "announcementNumber": "2026-036",
+          "documentDate": "2026-11-25",
+          "pages": [
+            1,
+            2
+          ],
+          "claims": [
+            "柯力传感公告披露近期向知行机器人科技（苏州）有限公司投资800万元并取得1.1976%股权。",
+            "这是柯力单方投资额，公告未披露整轮总额、标准轮次或精确交割日。"
+          ],
+          "limits": [
+            "公告文书可读，但本次未从上交所主机取得其副本，镜像与交易所文件尚未做字节一致性核验。",
+            "不按800万元/1.1976%推算并写入已确认融资估值。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_announcement_html",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722013&stockid=603662",
+          "ref": "turn954751373view1",
+          "access": "live_body_available",
+          "relationship": "Sina announcement index HTML directly links the PDF via link32.",
+          "limits": [
+            "和PDF是同一份披露的展示形式，不是第二份独立融资证据。"
+          ]
+        },
+        {
+          "evidenceId": "a:keli_sse",
+          "url": "http://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-25/603662_20261125_SOXV.pdf",
+          "ref": "turn667726828view0",
+          "access": "no_readable_content",
+          "discoveryRef": "turn408074156search3",
+          "limits": [
+            "原交易所地址可定位，但工具返回text/html、0可读行，不声称已读交易所PDF。"
+          ]
+        }
+      ],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 36,
+      "taskId": "article-review-e07d1d46cf42cb30",
+      "company": "聚时科技",
+      "sourceUrl": "https://news.qq.com/rain/a/20261105A04PKC00",
+      "sourceObservationTaskIds": [
+        "run463433-article-17"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 36,
+        "taskId": "article-review-e07d1d46cf42cb30",
+        "company": "聚时科技",
+        "sourceUrl": "https://news.qq.com/rain/a/20261105A04PKC00",
+        "sourceObservationTaskIds": [
+          "run463433-article-17"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://news.qq.com/rain/a/20261105A04PKC00",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view0"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.chinaventure.com.cn/news/114-20261105-393927.html",
+            "outcome": "body_available",
+            "sourceRef": "turn990362158view3",
+            "relationship": "另一个发布者的相关融资报道；原腾讯URL未读，无法据此证明腾讯转载关系"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://www.chinaventure.com.cn/news/114-20261105-393927.html",
+            "sourceRef": "turn990362158view3",
+            "sourceType": "media_report",
+            "publishedAt": "2026-11-05",
+            "round": "C轮",
+            "amountText": "数亿元人民币",
+            "amountScope": "single_round",
+            "companyRole": "funding_subject",
+            "organizationClaims": [
+              {
+                "role": "participant_unspecified",
+                "names": [
+                  "财通资本",
+                  "益华资本",
+                  "日联科技",
+                  "上海国投旗下上海科创",
+                  "吉力创投"
+                ]
+              }
+            ],
+            "limits": [
+              "多数投资人为既有股东相关基金，不代表每个机构或原基金都增资。",
+              "未给领投身份、具体交割日期或法律认购载体。"
+            ]
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "投中网原固定任务35已有相关报道；新增桌面URL不作为新独立来源。原腾讯署名与出处仍未核验。"
+        ],
+        "relatedExistingTaskIds": [
+          "article-review-7e37e7314eb7558c"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 38,
+      "taskId": "article-review-124ecd449a92ec63",
+      "company": "脑虎科技",
+      "sourceUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-20",
+        "run463418-article-01",
+        "run463891-article-01"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 38,
+        "taskId": "article-review-124ecd449a92ec63",
+        "company": "脑虎科技",
+        "sourceUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+        "sourceObservationTaskIds": [
+          "run461531-article-20",
+          "run463418-article-01",
+          "run463891-article-01"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view1"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou/",
+            "outcome": "body_available",
+            "sourceRef": "turn712379506view0",
+            "relationship": "公司自身融资公告，补充21财经文章中历史融资段落的核查基础，不替代21财经原文"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.neuroxess.com/news/naohukejidazaomonirenshengweilaishiyanchangtuijinnaodiandashujuzhenshiwulishijiemoxingai/",
+            "outcome": "body_available",
+            "sourceRef": "turn712379506view1",
+            "relationship": "公司自身11月技术进展，对照10月融资公告，两个发布时间及话题分开"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou/",
+            "sourceRef": "turn712379506view0",
+            "sourceType": "issuer_official",
+            "publishedAt": "2026-10-28",
+            "announcementDate": "2026-10-28",
+            "round": "B轮",
+            "amountText": "7亿元人民币",
+            "amountScope": "single_round",
+            "companyRole": "funding_subject",
+            "organizationClaims": [
+              {
+                "role": "co_lead",
+                "names": [
+                  "国投聚力",
+                  "深创投",
+                  "勤智资本"
+                ]
+              },
+              {
+                "role": "follow",
+                "names": [
+                  "中芯聚源",
+                  "黄浦投资",
+                  "基石资本",
+                  "IDG资本",
+                  "曦晨资本",
+                  "钧犀资本",
+                  "华福证券",
+                  "华赛智汇",
+                  "众为资本",
+                  "江西金控"
+                ]
+              },
+              {
+                "role": "support_only_wording",
+                "names": [
+                  "盛大",
+                  "中平资本"
+                ],
+                "note": "官网仅称老股东持续支持，不升级为本轮新增认购"
+              }
+            ],
+            "limits": [
+              "公告当日宣布完成，不给实际交割日期。",
+              "投资品牌不直接对应具体法律基金。"
+            ]
+          },
+          {
+            "sourceUrl": "https://www.neuroxess.com/news/naohukejidazaomonirenshengweilaishiyanchangtuijinnaodiandashujuzhenshiwulishijiemoxingai/",
+            "sourceRef": "turn712379506view1",
+            "sourceType": "issuer_official",
+            "publishedAt": "2026-11-16",
+            "researchCategory": "technology_progress",
+            "summary": "披露脑机接口系统在模拟人生试验场的连续任务研究与真实物理世界模型战略。",
+            "limits": [
+              "该官方更新不能证明21财经原文的全文内容或署名。",
+              "不根据11月更新重复建立10月B轮融资。"
+            ]
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "21财经精确URL仍未取得正文；10月28日融资与11月研发进展的关联用于研究，原文分类待裁决。"
+        ],
+        "relatedExistingTaskIds": [
+          "article-review-8dd4ed5988ab5f4a"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 39,
+      "taskId": "article-review-7bf072fdb13d099b",
+      "company": "艾利特机器人",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+      "sourceObservationTaskIds": [
+        "run461621-article-06"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": true,
+      "newEvidenceBasis": "existing_ci_snapshot",
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 39,
+        "taskId": "article-review-7bf072fdb13d099b",
+        "company": "艾利特机器人",
+        "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+        "sourceObservationTaskIds": [
+          "run461621-article-06"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": true,
+        "supplementalBodyAvailable": false,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view2"
+          },
+          {
+            "checkedAt": "2026-11-30T15:02:24+00:00",
+            "method": "github_actions_artifact_review",
+            "artifactId": 15390354618,
+            "runId": 46444498345,
+            "artifactUrl": "https://github.com/VCIQ/VCIQ.github.io/actions/runs/46444498345/artifacts/15390354618",
+            "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+            "checkoutSha": "b5fd06635109eadcaa070ed1ea8e69a56c9cde74",
+            "requestedUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+            "canonicalUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+            "outcome": "body_available",
+            "bodyCharacterCount": 880,
+            "payloadSha256": "cf283cb640001851d1d8e03d7439a882cb77933a0749ff238ec554a89743b0b1",
+            "effectiveCharset": "utf-8",
+            "bodyReplacementCharacterCount": 0,
+            "relationship": "CI精确fetchedUrl等于原始sourceUrl"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+            "sourceType": "media_article_ci_snapshot",
+            "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+            "artifactId": 15390354618,
+            "publishedAt": "2026-03-25T11:42:04+08:00",
+            "announcementDateText": "3月25日获悉并宣布完成",
+            "round": "D+轮",
+            "amountText": "6亿元人民币",
+            "amountScope": "single_round",
+            "companyRole": "funding_subject",
+            "organizationClaims": [
+              {
+                "role": "participant_unspecified",
+                "names": [
+                  "Lavender Hill Capital Partners（LHCP）",
+                  "达晨财智",
+                  "元禾控股",
+                  "园丰资本",
+                  "郑州具身智能产业基金"
+                ]
+              },
+              {
+                "role": "unnamed_investors",
+                "names": [
+                  "多家AIDC产业链CVC基金"
+                ]
+              }
+            ],
+            "limits": [
+              "未指定领投或跟投，不能把普通投资方升级。",
+              "关联实体模块列出艾利特机器人股份有限公司、艾利特智能机器人股份有限公司，不足以独自完成主体合并。",
+              "发布日期不是明确交割日期；URL中的d-不覆盖正文D+。"
+            ],
+            "canonicalUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/"
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "保留两个原始taskId和URL；canonical和URI编码关系是可审计同页证据，不产生两份独立报道或自动合并裁决。"
+        ],
+        "ciCanonicalRelationship": {
+          "otherTaskId": "article-review-78e09283cf316951",
+          "percentDecodedPathsEqual": true,
+          "artifactFetchedUrlEqualsTask39": true,
+          "artifactCanonicalUrlEqualsTask40": true,
+          "researchPosition": "same_publisher_resource_candidate",
+          "mergeDecisionAssigned": false,
+          "independentSourceCountAssigned": false
+        }
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 40,
+      "taskId": "article-review-78e09283cf316951",
+      "company": "艾利特机器人",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+      "sourceObservationTaskIds": [
+        "run461531-article-06",
+        "run461552-article-06",
+        "run463334-article-07"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": true,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 40,
+        "taskId": "article-review-78e09283cf316951",
+        "company": "艾利特机器人",
+        "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+        "sourceObservationTaskIds": [
+          "run461531-article-06",
+          "run461552-article-06",
+          "run463334-article-07"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view3"
+          },
+          {
+            "checkedAt": "2026-11-30T15:02:24+00:00",
+            "method": "github_actions_artifact_review",
+            "artifactId": 15390354618,
+            "runId": 46444498345,
+            "artifactUrl": "https://github.com/VCIQ/VCIQ.github.io/actions/runs/46444498345/artifacts/15390354618",
+            "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+            "checkoutSha": "b5fd06635109eadcaa070ed1ea8e69a56c9cde74",
+            "requestedUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+            "canonicalUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+            "outcome": "body_available",
+            "bodyCharacterCount": 880,
+            "payloadSha256": "cf283cb640001851d1d8e03d7439a882cb77933a0749ff238ec554a89743b0b1",
+            "effectiveCharset": "utf-8",
+            "bodyReplacementCharacterCount": 0,
+            "relationship": "同一CI页面canonicalUrl精确等于原始中文sourceUrl；本次web.open仍超时"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+            "sourceType": "media_article_ci_snapshot",
+            "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+            "artifactId": 15390354618,
+            "publishedAt": "2026-03-25T11:42:04+08:00",
+            "announcementDateText": "3月25日获悉并宣布完成",
+            "round": "D+轮",
+            "amountText": "6亿元人民币",
+            "amountScope": "single_round",
+            "companyRole": "funding_subject",
+            "organizationClaims": [
+              {
+                "role": "participant_unspecified",
+                "names": [
+                  "Lavender Hill Capital Partners（LHCP）",
+                  "达晨财智",
+                  "元禾控股",
+                  "园丰资本",
+                  "郑州具身智能产业基金"
+                ]
+              },
+              {
+                "role": "unnamed_investors",
+                "names": [
+                  "多家AIDC产业链CVC基金"
+                ]
+              }
+            ],
+            "limits": [
+              "未指定领投或跟投，不能把普通投资方升级。",
+              "关联实体模块列出艾利特机器人股份有限公司、艾利特智能机器人股份有限公司，不足以独自完成主体合并。",
+              "发布日期不是明确交割日期；URL中的d-不覆盖正文D+。"
+            ],
+            "canonicalUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/"
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "保留两个原始taskId和URL；canonical和URI编码关系是可审计同页证据，不产生两份独立报道或自动合并裁决。"
+        ],
+        "ciCanonicalRelationship": {
+          "otherTaskId": "article-review-7bf072fdb13d099b",
+          "percentDecodedPathsEqual": true,
+          "artifactFetchedUrlEqualsTask39": true,
+          "artifactCanonicalUrlEqualsTask40": true,
+          "researchPosition": "same_publisher_resource_candidate",
+          "mergeDecisionAssigned": false,
+          "independentSourceCountAssigned": false
+        }
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 46,
+      "taskId": "article-review-75e96069c83babfb",
+      "company": "蓝点触控",
+      "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+      "sourceObservationTaskIds": [
+        "run461531-article-02",
+        "run461552-article-02"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 46,
+        "taskId": "article-review-75e96069c83babfb",
+        "company": "蓝点触控",
+        "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+        "sourceObservationTaskIds": [
+          "run461531-article-02",
+          "run461552-article-02"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": false,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.sohu.com/a/1107072528_489960",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view4"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.search_then_open",
+            "requestedUrl": "https://www.yetianai.com/en/news/35384",
+            "outcome": "search_index_lead_only_open_timeout",
+            "sourceRefs": [
+              "turn457079996search2",
+              "turn990362158view2"
+            ]
+          }
+        ],
+        "sourceClaims": [],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "不以标题或搜索索引给搜狐原文作非融资裁决，需原发媒体或组织者可读正文及出处。"
+        ],
+        "researchLeads": [
+          {
+            "url": "https://www.yetianai.com/en/news/35384",
+            "sourceRef": "turn457079996search2",
+            "summary": "搜索索引出现同题展商/年会内容，原搜狐及该线索页面均未成功直接读取。",
+            "evidenceUsableForOriginalTask": false
+          }
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 47,
+      "taskId": "article-review-f62c619b806b7f58",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+      "sourceObservationTaskIds": [
+        "run463433-article-03"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 47,
+        "taskId": "article-review-f62c619b806b7f58",
+        "company": "诺瓦聚变",
+        "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+        "sourceObservationTaskIds": [
+          "run463433-article-03"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": false,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+            "outcome": "unavailable",
+            "sourceRef": "turn753664739view5"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.search_then_open",
+            "requestedUrl": "https://stock.stockstar.com/RB2026113000029394.shtml",
+            "outcome": "search_index_lead_only_open_unavailable",
+            "sourceRefs": [
+              "turn712379506search0",
+              "turn667260063view1"
+            ]
+          }
+        ],
+        "sourceClaims": [],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "原诺瓦证券之星页本轮未恢复有效正文；旧乱码快照不能作为有效新证据。",
+          "本轮未定位到泰尔股份直接认购诺瓦的原始法定公告；不把未找到解释为不存在。",
+          "A轮线索与既有Pre-A系列记录可能属于不同进展，未核验不合并、不更改轮次或金额。"
+        ],
+        "researchLeads": [
+          {
+            "url": "https://stock.stockstar.com/RB2026113000029394.shtml",
+            "sourceRef": "turn712379506search0",
+            "summary": "另一篇11月30日证券之星投融资动态的搜索索引引用天眼查11月23日信息，标注A轮且提到泰尔股份；直接打开失败，不能替代11月27日固定URL。",
+            "evidenceUsableForOriginalTask": false
+          }
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 48,
+      "taskId": "article-review-a1eb43100bd25479",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+      "sourceObservationTaskIds": [
+        "run463891-article-11"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 48,
+        "taskId": "article-review-a1eb43100bd25479",
+        "company": "诺瓦聚变",
+        "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+        "sourceObservationTaskIds": [
+          "run463891-article-11"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": false,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+            "outcome": "unavailable",
+            "sourceRef": "turn531629553view0"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open_publisher_index_then_click",
+            "requestedUrl": "https://www.jrj.com.cn/?mobile=2",
+            "outcome": "publisher_link_observed",
+            "linkedArticleUrl": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+            "sourceRef": "turn886710756view0"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.click",
+            "requestedUrl": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+            "outcome": "timeout",
+            "sourceRef": "turn154093718view0"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.search_then_open",
+            "requestedUrl": "https://www.fx168news.com/article/1120694",
+            "outcome": "search_index_lead_only_open_unavailable",
+            "sourceRefs": [
+              "turn457079996search0",
+              "turn667260063view0"
+            ]
+          }
+        ],
+        "sourceClaims": [],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "得到发布者提供的桌面URL，仍无有效正文；不凭展会标题作非融资裁决。"
+        ],
+        "researchLeads": [
+          {
+            "url": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+            "sourceRef": "turn886710756view0",
+            "summary": "金融界首页同标题明确链接到同文章ID桌面URL；移动与桌面均未取得正文。",
+            "evidenceUsableForOriginalTask": false
+          },
+          {
+            "url": "https://www.fx168news.com/article/1120694",
+            "sourceRef": "turn457079996search0",
+            "summary": "搜索索引为标注金融界来源的同题转载，但直接获取失败；不当作已读原文或独立来源。",
+            "evidenceUsableForOriginalTask": false
+          }
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 50,
+      "taskId": "article-review-913f230c049619a0",
+      "company": "趋境科技",
+      "sourceUrl": "https://m.36kr.com/p/4042597516399751",
+      "sourceObservationTaskIds": [
+        "run461531-article-09",
+        "run461552-article-09"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_challenge_page"
+      },
+      "followUpRecord": {
+        "queueIndex": 50,
+        "taskId": "article-review-913f230c049619a0",
+        "company": "趋境科技",
+        "sourceUrl": "https://m.36kr.com/p/4042597516399751",
+        "sourceObservationTaskIds": [
+          "run461531-article-09",
+          "run461552-article-09"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "security_challenge",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://m.36kr.com/p/4042597516399751",
+            "outcome": "security_challenge",
+            "sourceRef": "turn531629553view1"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.36kr.com/p/4042597516399751",
+            "outcome": "body_available",
+            "sourceRef": "turn990362158view0",
+            "relationship": "同一发布者、同文章ID的www版本；原m链接重定向无www站点仍为安全检测，两个访问结果分别记录"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://www.36kr.com/p/4042597516399751",
+            "outcome": "body_available_full_financing_section",
+            "sourceRef": "turn417639549view0"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.sina.com.cn/wm/2026-10-26/doc-iniwqarp9204815.shtml",
+            "outcome": "body_available",
+            "sourceRef": "turn990362158view1",
+            "relationship": "同题新浪转载页面明确标注36氪来源，不作为与36氪独立的第二报道"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://www.36kr.com/p/4042597516399751",
+            "sourceRefs": [
+              "turn990362158view0",
+              "turn417639549view0"
+            ],
+            "sourceType": "publisher_original",
+            "publishedAt": "2026-10-26T19:05:00+08:00",
+            "author": "晓曦",
+            "round": "B轮",
+            "amountText": "超13亿元人民币",
+            "amountScope": "single_round",
+            "cumulativeAmountText": "2026年内累计24亿元人民币",
+            "valuationText": "百亿元",
+            "organizationClaims": [
+              {
+                "role": "co_lead",
+                "names": [
+                  "浙财创新",
+                  "萧山资本",
+                  "工银投资",
+                  "中关村科学城",
+                  "星连资本",
+                  "钱江世纪城"
+                ]
+              },
+              {
+                "role": "follow",
+                "names": [
+                  "云创资本",
+                  "湖南高新纵横",
+                  "建投华科",
+                  "申万创新投",
+                  "中信聚信",
+                  "珠海科技产业集团",
+                  "商汤科技",
+                  "网宿科技",
+                  "甘肃树帜",
+                  "常金控",
+                  "元智未来",
+                  "清证星竹",
+                  "小咖资本"
+                ]
+              },
+              {
+                "role": "existing_shareholder_follow",
+                "names": [
+                  "尚势资本"
+                ]
+              }
+            ],
+            "limits": [
+              "24亿元为年内累计而非本轮金额。",
+              "历史天使、Pre-A、A轮段落中的投资方不自动加入B轮。",
+              "明确尚势资本为本轮追投，不因旧股东身份排除。",
+              "仅写日前完成，eventDate保持null。"
+            ]
+          },
+          {
+            "sourceUrl": "https://finance.sina.com.cn/wm/2026-10-26/doc-iniwqarp9204815.shtml",
+            "sourceRef": "turn990362158view1",
+            "sourceType": "attributed_republication",
+            "attributedSource": "36氪",
+            "publishedAt": "2026-10-26T17:56:00+08:00",
+            "summary": "同题同金额段落并标注36氪来源；两页面展示时间先后不同，保留原值，不推断实际首发时刻。",
+            "limits": [
+              "来源归属有显式署名，不建立独立报道数。"
+            ]
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "固定移动URL本身仍为challenge；桌面文章可补读但不静默覆盖sourceUrl。",
+          "须人工记录桌面/移动同文关系与新浪转载关系，无法仅按域名计数。"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 53,
+      "taskId": "article-review-91ffcebd2291e1a2",
+      "company": "辉羲智能",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-16"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 53,
+        "taskId": "article-review-91ffcebd2291e1a2",
+        "company": "辉羲智能",
+        "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+        "sourceObservationTaskIds": [
+          "run461531-article-16"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+            "outcome": "unavailable",
+            "sourceRef": "turn531629553view2"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+            "outcome": "body_available",
+            "sourceRef": "turn457079996view1",
+            "relationship": "同新浪文章标识iniwnzec5768814和同题桌面报道；没有取得原移动URL的正文或canonical/redirect证明"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+            "sourceRef": "turn457079996view1",
+            "sourceType": "media_report_of_company_announcement",
+            "publishedAt": "2026-10-26T08:21:00+08:00",
+            "companyRole": "investee",
+            "subjectLegalNameAsPrinted": "北京辉羲科技股份有限公司",
+            "round": null,
+            "amountText": null,
+            "organizationClaims": [
+              {
+                "role": "unnamed_investor_fund",
+                "names": [
+                  "首程资本旗下公司管理的基金"
+                ]
+              },
+              {
+                "role": "parent_platform_not_direct_subscriber",
+                "names": [
+                  "首程控股",
+                  "首程资本"
+                ]
+              }
+            ],
+            "limits": [
+              "金额、具体基金和轮次未披露。",
+              "集团全资附属公司的管理关系不能替代基金成为认购主体。",
+              "公司公告原件未在本次检索定位，本文仍为媒体转述。"
+            ]
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "同题同文章ID为同文关联线索；原移动URL及带参数变体仍未读，不直接批准合并或归为两独立来源。"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 54,
+      "taskId": "article-review-9e22a64bf4cea326",
+      "company": "辉羲智能",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+      "sourceObservationTaskIds": [
+        "run461552-article-16",
+        "run461621-article-15",
+        "run463334-article-17"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": true,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 54,
+        "taskId": "article-review-9e22a64bf4cea326",
+        "company": "辉羲智能",
+        "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+        "sourceObservationTaskIds": [
+          "run461552-article-16",
+          "run461621-article-15",
+          "run463334-article-17"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": true,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+            "outcome": "unavailable",
+            "sourceRef": "turn531629553view3"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+            "outcome": "body_available",
+            "sourceRef": "turn457079996view1",
+            "relationship": "同新浪文章标识iniwnzec5768814和同题桌面报道；没有取得原移动URL的正文或canonical/redirect证明"
+          }
+        ],
+        "sourceClaims": [
+          {
+            "sourceUrl": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+            "sourceRef": "turn457079996view1",
+            "sourceType": "media_report_of_company_announcement",
+            "publishedAt": "2026-10-26T08:21:00+08:00",
+            "companyRole": "investee",
+            "subjectLegalNameAsPrinted": "北京辉羲科技股份有限公司",
+            "round": null,
+            "amountText": null,
+            "organizationClaims": [
+              {
+                "role": "unnamed_investor_fund",
+                "names": [
+                  "首程资本旗下公司管理的基金"
+                ]
+              },
+              {
+                "role": "parent_platform_not_direct_subscriber",
+                "names": [
+                  "首程控股",
+                  "首程资本"
+                ]
+              }
+            ],
+            "limits": [
+              "金额、具体基金和轮次未披露。",
+              "集团全资附属公司的管理关系不能替代基金成为认购主体。",
+              "公司公告原件未在本次检索定位，本文仍为媒体转述。"
+            ]
+          }
+        ],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "同题同文章ID为同文关联线索；原移动URL及带参数变体仍未读，不直接批准合并或归为两独立来源。",
+          "原始异常营销查询参数作为原始数据保留，未执行或据其内容开展任何操作。"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    },
+    {
+      "queueIndex": 57,
+      "taskId": "article-review-737d1273c3165cc3",
+      "company": "零一万物",
+      "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-12",
+        "run463433-article-05"
+      ],
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "newEvidenceBasis": null,
+      "canonicalRelatedBodyEvidence": false,
+      "supplementalDirectBodyEvidence": false,
+      "earlierRetrieval": {
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "accessStatus": "live_unavailable"
+      },
+      "followUpRecord": {
+        "queueIndex": 57,
+        "taskId": "article-review-737d1273c3165cc3",
+        "company": "零一万物",
+        "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+        "sourceObservationTaskIds": [
+          "run463418-article-12",
+          "run463433-article-05"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "eventDate": null,
+        "originalUrlLatestWebAccess": "unavailable",
+        "exactOriginalUrlBodyAvailable": false,
+        "supplementalBodyAvailable": false,
+        "attempts": [
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.open",
+            "requestedUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+            "outcome": "unavailable",
+            "sourceRef": "turn531629553view4"
+          },
+          {
+            "checkedOn": "2026-11-30",
+            "method": "web.search_then_open",
+            "requestedUrl": "https://finance.sina.cn/stock/jdts/2026-10-30/detail-iniwyncw5535986.d.html?vt=4",
+            "outcome": "search_index_lead_only_open_unavailable",
+            "sourceRefs": [
+              "turn457079996search1",
+              "turn990362158view4"
+            ]
+          }
+        ],
+        "sourceClaims": [],
+        "unresolved": [
+          "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+          "可关联既有投资界10月30日任务58，但本轮没有补到多知原文或正式投资协议。",
+          "2027年IPO为目标，订单数不是融资金额，Pre-IPO阶段不能代填正式轮次。"
+        ],
+        "researchLeads": [
+          {
+            "url": "https://finance.sina.cn/stock/jdts/2026-10-30/detail-iniwyncw5535986.d.html?vt=4",
+            "sourceRef": "turn457079996search1",
+            "summary": "搜索索引显示网易智能来源的10月28日杭州/临平国资合作报道，直接打开失败。",
+            "evidenceUsableForOriginalTask": false
+          }
+        ],
+        "relatedExistingTaskIds": [
+          "article-review-b0df21c7bc2cf1bd"
+        ]
+      },
+      "additionalSourceEvidence": [],
+      "researchOnly": true,
+      "notForAutomatedIngestion": true
+    }
+  ],
+  "artifactQualityCorrection": {
+    "artifactId": 15390354618,
+    "runId": 46444498345,
+    "artifactUrl": "https://github.com/VCIQ/VCIQ.github.io/actions/runs/46444498345/artifacts/15390354618",
+    "sourceHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+    "generatedAt": "2026-11-30T15:02:24+00:00",
+    "originalArtifactPreserved": true,
+    "originalMachineCounts": {
+      "usableBody": 20,
+      "usableBodyZeroMention": 10
+    },
+    "specificExclusionAdjustedCounts": {
+      "usableBody": 18,
+      "usableBodyZeroMention": 8
+    },
+    "adjustmentScope": "只剔除两个已明确识别的页面壳；不是全部剩余正文已完成质量或事实审核的声明。",
+    "rows": [
+      {
+        "company": "后摩智能",
+        "url": "https://www.shobserver.cn/staticsg/res/html/web/newsDetail.html?id=1206993",
+        "title": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+        "machineReportedBodyAvailability": "available",
+        "bodyExtractionMethod": "visible_text_fallback",
+        "bodyCharacterCount": 442,
+        "payloadSha256": "f372bf429c70dde4d8304c9786aa82e1865edf7927d897c1edb9210ee68dfb38",
+        "bodyUtf8Sha256": "7dc8ad12b54568353dd53baef69b31f4d3e9a6eaa3d22c25b182468fa0f9699a",
+        "researchFinding": "unrendered_article_template",
+        "shortEvidenceFragments": [
+          "{{title}}",
+          "{{summary}}",
+          "此文章不存在或已下线"
+        ],
+        "reason": "未渲染的字段占位符和不可用提示，没有文章正文。"
+      },
+      {
+        "company": "欣旺达动力",
+        "url": "https://wap.eastmoney.com/a/202610313917584387.html",
+        "title": "小米17亿入股欣旺达动力成第三大股东 欣旺达终止港股IPO计划 - 东方财富网",
+        "machineReportedBodyAvailability": "available",
+        "bodyExtractionMethod": "visible_text_fallback",
+        "bodyCharacterCount": 458,
+        "payloadSha256": "a34906563359d20ad1df15b2a6c4b6732cb2a444955d019f2405fa39dbff55e7",
+        "bodyUtf8Sha256": "31007c59a156d277f2611793469be1769b2251a392253420cbbd05f1ab50f787",
+        "researchFinding": "app_redirect_shell",
+        "shortEvidenceFragments": [
+          "前往东方财富APP阅读全文",
+          "即将前往东方财富APP查看原文",
+          "热点阅读",
+          "24小时点击排行"
+        ],
+        "reason": "APP跳转界面、推荐和排行列表，没有该篇欣旺达报道正文。"
+      }
+    ]
+  },
+  "p0PrimaryResearch": {
+    "schemaVersion": 1,
+    "artifactType": "p0-primary-identity-followup-research",
+    "researchDate": "2026-11-30",
+    "researchOnly": true,
+    "notForAutomatedIngestion": true,
+    "scope": {
+      "baselineHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+      "sourceQueuePath": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+      "sourceQueueBlobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
+      "preserveOriginalQueue": true,
+      "policy": "Source-level research only. No event, investor, or human-review decision is assigned. Search failure is an evidence gap, not proof that an entity or transaction does not exist."
+    },
+    "primarySources": [
+      {
+        "sourceId": "ngdf-sugarscience-investment-20260515",
+        "url": "https://ngd-fund.com/article/472",
+        "title": "国家绿色基金战略投资杉数科技，推动AI智能决策落地绿色产业场景",
+        "publisher": "国家绿色发展基金",
+        "publicationDateDisplayed": "2026-05-15 23:39",
+        "retrieval": {
+          "checkedOn": "2026-11-30",
+          "method": "web.open",
+          "status": "body_available",
+          "sourceRef": "turn255794550view0"
+        },
+        "sourceRole": "first_party_investor_disclosure",
+        "supports": [
+          "国家绿色发展基金自行披露已向杉数科技（上海）有限公司完成一次新一轮增资。",
+          "该披露直接支持投资关系与被投资公司的所示法律名称。"
+        ],
+        "doesNotEstablish": [
+          "正文没有D轮标签、投资金额、共同投资方名单或领投/跟投角色。",
+          "页面5月日期与现有11月D轮报道存在时间差；没有明确文字把两者连接为同一次融资。",
+          "发布日期不能替代交割日，正文只给出相对时间。",
+          "没有披露具体签约/认购载体或注册识别码，不能把管理公司当作认购方。"
+        ],
+        "roundLinkResearchStatus": "unproven",
+        "sourceIndependenceLimit": "This is a first-party investment statement, but it does not establish that the later D-round media articles are independent reporting."
+      },
+      {
+        "sourceId": "putuo-sugarscience-project-20260721",
+        "url": "https://www.shpt.gov.cn/tzdt-ys/20260721/7becd878b2b14c488e7ab751c1f9ccc4.html",
+        "title": "投资总额10亿元！普陀这项重磅项目在2026世界人工智能大会集中签约",
+        "publisher": "上海市普陀区人民政府",
+        "attributedSource": "上海普陀",
+        "publicationDateDisplayed": "2026-07-21",
+        "retrieval": {
+          "checkedOn": "2026-11-30",
+          "method": "web.open",
+          "status": "body_available",
+          "sourceRef": "turn595648289view1"
+        },
+        "sourceRole": "government_project_disclosure",
+        "supports": [
+          "该政府页面将7月20日的签约主体写为杉数科技（上海）有限公司。",
+          "其10亿元金额指项目投资总额。"
+        ],
+        "doesNotEstablish": [
+          "该金额不是11月报道D轮的融资额，也不是普陀资本的认购额。",
+          "未确认普陀资本的本轮法律认购载体。"
+        ],
+        "novelty": "Additional exact government URL corroborating an already documented project/financing distinction; not a new financing event."
+      }
+    ],
+    "researchFindings": [
+      {
+        "taskId": "review-sugarscience-d-202611",
+        "company": "杉数科技",
+        "sourceWorkItemIds": [
+          "article-review-886d208a2ee8c09e",
+          "article-review-a88d71299284518c"
+        ],
+        "researchPosition": "first_party_investment_relationship_supported_target_round_link_unproven",
+        "relatedSources": [
+          "ngdf-sugarscience-investment-20260515",
+          "putuo-sugarscience-project-20260721"
+        ],
+        "newEvidence": "国家绿色发展基金的5月原始公告支持其投资杉数上海主体，但未标D轮。11月D轮报道可保留其各自原文，不以这份5月公告自动补足本轮确认或交割日期。",
+        "remainingQuestions": [
+          "5月增资与11月D轮是否同轮分期、同一轮较晚对外公布，或不同交易？当前证据不能选择其一。",
+          "上海集成电路产业投资基金和普陀资本实际签约认购载体仍未获得本轮一手确认。",
+          "媒体来源之间的稿件传播关系仍需独立证据。"
+        ]
+      },
+      {
+        "taskId": "review-lingchuan-b-202611",
+        "company": "凌川科技",
+        "sourceWorkItemIds": [
+          "article-review-857f9292846efda1",
+          "article-review-1e36b066e14642fe"
+        ],
+        "researchPosition": "targeted_identity_search_inconclusive",
+        "targets": [
+          "亦庄国投屹唐盛和基金",
+          "朝晖资本"
+        ],
+        "assessment": "精确名称、基金/合伙和亦庄国投官网定向搜索仍未取得屹唐盛和的完整法律名称或注册识别码。朝晖资本结果仍主要回到已有36氪目录及媒体叙述，不能据此批准深圳市朝晖管理咨询有限公司为本轮认购方。",
+        "remainingQuestions": [
+          "屹唐盛和的基金/合伙企业完整名称、执行事务合伙人和本轮持股记录。",
+          "朝晖资本在本轮的签约认购主体，以及品牌运营公司、管理人和基金之间的关系。"
+        ],
+        "falseMatchGuard": "搜索结果出现屹唐盛龙，不得因字形相近把它映射为屹唐盛和。"
+      },
+      {
+        "taskId": "review-xinlian-c-202611",
+        "company": "芯联动力",
+        "sourceWorkItemIds": [
+          "article-review-9c8bef2a8218c207",
+          "article-review-07d3e6d1a16c53e7"
+        ],
+        "researchPosition": "specific_chain_leader_subfund_not_established",
+        "targets": [
+          "中国移动链长基金"
+        ],
+        "assessment": "定向搜索仍回到已有浙江省创新投资集团官方披露及媒体报道，未获得中国移动一方明确本轮北京或上海子基金认购身份的原始文本。",
+        "remainingQuestions": [
+          "参与近20亿元C轮的具体中国移动基金法律名称、认购主体及金额。",
+          "中国移动品牌/平台、基金管理人和具体子基金不能互相替代。"
+        ],
+        "handoff": "根agent另行检查芯联集成的交易所/巨潮原始公告，本子任务不重复该检查。"
+      }
+    ],
+    "unverifiedPrimaryLead": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466534.PDF",
+      "title": "芯联集成电路制造股份有限公司2026年半年度报告",
+      "searchRef": "turn133491298search5",
+      "openRef": "turn595648289view0",
+      "retrievalStatus": "timeout",
+      "treatment": "Index-only lead; full original document not retrieved by this agent and no subscriber identity inferred. Passed to root's separate primary-announcement research."
+    },
+    "boundedSearchLog": [
+      {
+        "query": "\"屹唐盛和\" 基金 凌川 site:gov.cn",
+        "result": "Existing government round report; no legal fund name."
+      },
+      {
+        "query": "\"芯联动力\" \"链长\" 基金 中国移动",
+        "result": "Existing round reports; no specific subscribing vehicle."
+      },
+      {
+        "query": "\"杉数科技\" \"D轮\" 基金 site:gov.cn",
+        "result": "No new investor-side D-round legal-vehicle evidence."
+      },
+      {
+        "query": "\"朝晖资本\" \"凌川\" 官方",
+        "result": "Existing financing publications and secondary directory."
+      },
+      {
+        "query": "\"屹唐盛和\" \"合伙\"",
+        "result": "No exact legal vehicle; near-name 屹唐盛龙 results excluded."
+      },
+      {
+        "query": "\"杉数\" site:ngd-fund.com",
+        "result": "Found first-party May 2026 investment disclosure, directly opened."
+      },
+      {
+        "query": "\"杉数\" site:sh-ssci.com",
+        "result": "No round-specific primary disclosure obtained."
+      },
+      {
+        "query": "\"芯联动力\" 中国移动 \"基金\" 官方",
+        "result": "No specific chain-leader subfund obtained."
+      },
+      {
+        "query": "\"杉数\" \"普陀资本\" site:shpt.gov.cn",
+        "result": "Government project disclosure obtained; not financing amount."
+      },
+      {
+        "query": "\"屹唐盛和\" site:etowncapital.com",
+        "result": "No exact official fund legal name obtained."
+      },
+      {
+        "query": "\"朝晖资本\" \"深圳市\" 官方",
+        "result": "Existing 36Kr directory only; not primary identity evidence."
+      },
+      {
+        "query": "\"芯联动力\" \"中国移动\" site:chinamobileltd.com",
+        "result": "No round-specific China Mobile first-party disclosure obtained."
+      },
+      {
+        "query": "\"朝晖资本\" \"基金管理\" site:gov.cn",
+        "result": "No primary identification of this round's subscriber obtained."
+      },
+      {
+        "query": "\"屹唐盛和\" 基金 法律 名称",
+        "result": "Financing reports repeat the label; no legal registration evidence."
+      },
+      {
+        "query": "\"芯联动力\" \"增资\" 2026 site:cninfo.com.cn",
+        "result": "Found interim-report index lead; direct PDF open timed out."
+      },
+      {
+        "query": "\"杉数\" \"D轮\" 官方 上海国投",
+        "result": "Secondary funding records; no new round-specific Shanghai fund disclosure."
+      }
+    ]
+  },
+  "additionalPrimaryChecks": [
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-11/1225466534.PDF",
+      "title": "芯联集成2026年半年度报告",
+      "retrieval": "pdf_body_available",
+      "sourceRefs": [
+        "turn320584868view0",
+        "turn214536998view1",
+        "turn214536998view2"
+      ],
+      "findings": [
+        "PDF第4页分别定义芯联动力和芯联先进为不同法律主体。",
+        "截至2026年6月30日持有芯联动力37.08%，控制依据是3名董事中提名2名。",
+        "PDF第33页的944.57万元是截至报告披露日注册资本增加额，不是11月C轮融资总额。"
+      ],
+      "limits": [
+        "未从这份上半年报告确定11月C轮的法律认购基金、金额或交割日。"
+      ]
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-09-22/1225574228.PDF",
+      "title": "芯联集成公告2026-041",
+      "retrieval": "pdf_body_available",
+      "sourceRefs": [
+        "turn320584868view2"
+      ],
+      "findings": [
+        "公告投资对象为芯联先进集成电路制造（绍兴）有限公司。"
+      ],
+      "limits": [
+        "与芯联动力是不同主体。该公告的资本金、实缴金额、基金及股东名单不用于芯联动力C轮。"
+      ]
+    },
+    {
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722013&stockid=603662",
+      "retrieval": "html_body_available",
+      "sourceRef": "turn299012041view0",
+      "findings": [
+        "公告新浪展示页正文复核800万元及1.1976%单方投资主张；页面指向同一PDF镜像。"
+      ],
+      "limits": [
+        "交易所HTTP与HTTPS原URL均无可读正文；未声称公告镜像与交易所副本字节一致。"
+      ]
+    }
+  ],
+  "relatedEventReviewPacket": "prelisting-p0-event-review-packet-20261130.json",
+  "pageShellValidation": {
+    "baselineHead": "54212b110753a23acdd391e4ac531cdebb33b0d2",
+    "validationDate": "2026-11-30",
+    "environment": "local Python 3.12, exact unchanged GitHub dependency source files from baseline head",
+    "dependencyIntegrity": {
+      "verifiedFiles": 45,
+      "gitBlobMismatches": 0,
+      "testImportStubsUsed": false,
+      "stagingNote": "43 files initially matched GitHub blobs; two originals without terminal newlines had an EOF newline added by staging. Those two EOF-only differences were restored, and exact original content was verified. Tests had identical executable source tokens."
+    },
+    "tests": [
+      {
+        "command": "python -m unittest discover -s tests -p test_prelisting_article_evidence.py -v",
+        "cwd": "template-recovery/updated",
+        "passed": 19,
+        "failed": 0
+      },
+      {
+        "command": "PYTHONPATH=../dependencies python -m unittest discover -s tests -p test_prelisting_targeted_evidence.py -v",
+        "cwd": "template-recovery/updated",
+        "passed": 25,
+        "failed": 0
+      }
+    ],
+    "totalPassed": 44,
+    "newTestMethods": 7,
+    "whitespaceCheck": "git diff --no-index --check reported no whitespace errors; exit 1 reflects changed files",
+    "realArtifactReplay": {
+      "runId": 46444498345,
+      "artifactId": 15390354618,
+      "mode": "Reclassify preserved extracted bodies with new availability function; no network refetch and no historical artifact rewrite.",
+      "originalUsableBodies": 20,
+      "newUsableBodies": 18,
+      "originalZeroMentionBodies": 10,
+      "newZeroMentionBodies": 8,
+      "changedPages": [
+        {
+          "company": "后摩智能",
+          "reason": "unrendered_article_template",
+          "bodyCharacters": 442,
+          "htmlPayloadSha256": "f372bf429c70dde4d8304c9786aa82e1865edf7927d897c1edb9210ee68dfb38",
+          "bodyUtf8Sha256": "7dc8ad12b54568353dd53baef69b31f4d3e9a6eaa3d22c25b182468fa0f9699a"
+        },
+        {
+          "company": "欣旺达动力",
+          "reason": "app_redirect_shell",
+          "bodyCharacters": 458,
+          "htmlPayloadSha256": "a34906563359d20ad1df15b2a6c4b6732cb2a444955d019f2405fa39dbff55e7",
+          "bodyUtf8Sha256": "31007c59a156d277f2611793469be1769b2251a392253420cbbd05f1ab50f787"
+        }
+      ],
+      "otherAvailableBodiesUnchanged": 18
+    },
+    "macStatus": "apply_patch failed with MCP Internal error. Subsequent successful read-only git-blob checks confirmed all four original files still match baseline head and new fixture does not exist. No change from this task was applied to the Mac worktree.",
+    "limitations": [
+      "Classifier is limited to two observed visible page-shell structures; it is not a general article-quality classifier.",
+      "JSON-LD bodies are deliberately not rejected by shell heuristics.",
+      "App-shell detection requires visible fallback, generic page title, full prefix/footer and recommendation-row structure; isolated app buttons are not sufficient.",
+      "Live latest-head CI remains for root after commit."
+    ]
+  }
+}
