@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "research-notes-v1",
+  "title": "P0 实际认购主体第二轮有限查证",
+  "researchDate": "2026-11-30",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "scope": "仅补查一手身份与目标融资的连接证据；未修改代码、旧证据、人工裁决、Gold、别名批准或远端。",
+  "baseline": {
+    "head": "7f20e1db",
+    "readBeforeSearch": [
+      "docs/prelisting-p0-event-review-packet-20261130.json",
+      "docs/prelisting-institution-identity-review-20261130.md"
+    ],
+    "originalQueue": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "originalQueueBlob": "c1d1741ac25f45f9d57092379045b35e6636d5e4"
+  },
+  "summary": {
+    "targetRoundSubscribersEstablished": 0,
+    "newPrimaryContextSourceCount": 1,
+    "boundedSearchQueryCount": 12,
+    "conclusion": "未取得把目标融资品牌标签连接至实际认购法律主体的一手文件。新上交所材料只提供其他投资标的文件中的定义；不得移植到芯联动力或杉数。"
+  },
+  "sources": [
+    {
+      "sourceUrl": "https://static.sse.com.cn/stock/disclosure/announcement/c/202611/002241_20261108_6XAN.pdf",
+      "ref": [
+        "turn632311259view0",
+        "turn893791233view1",
+        "turn893791233view2",
+        "turn623778778view0"
+      ],
+      "title": "集益威半导体（上海）股份有限公司首次公开发行股票并在科创板上市招股说明书（申报稿）",
+      "sourceType": "exchange_hosted_issuer_primary_filing",
+      "publicationDate": null,
+      "publicationDateEvidence": "URL/文件名含 20261108；封面签署日期留空，未将 URL 日期当作已核实签署日期。",
+      "access": {
+        "status": "readable_pdf",
+        "pageCount": 337,
+        "initialAttempt": {
+          "ref": "turn768637574view0",
+          "status": "timeout"
+        },
+        "successfulOpenRef": "turn632311259view0",
+        "visualCheck": {
+          "pageIndex": 51,
+          "printedPage": "1-1-51",
+          "ref": "turn623778778view0"
+        },
+        "date": "2026-11-30"
+      },
+      "claims": [
+        {
+          "claim": "该文件在集益威股东语境把“中国移动链长基金”定义为上海中移数字转型产业私募基金合伙企业（有限合伙）。",
+          "location": "PDF pageIndex 9，释义；pageIndex 51，printed 1-1-51。"
+        },
+        {
+          "claim": "同一页把执行事务合伙人列为浦和创（上海）管理咨询合伙企业（有限合伙），并把中移资本控股有限责任公司列作有限合伙人。基金、GP 和 LP 是不同层级。",
+          "location": "PDF pageIndex 51。"
+        },
+        {
+          "claim": "同一份释义分别列出上海集成电路产业投资基金股份有限公司及上海集成电路产业投资基金三期合伙企业（有限合伙），说明相关简称需要按具体文件消歧。",
+          "location": "PDF pageIndex 9–10。"
+        }
+      ],
+      "limits": [
+        "所披露标的是集益威，不是芯联动力或杉数；不能据此认定芯联动力 C 轮的中国移动认购子基金。",
+        "不能据此认定杉数 D 轮上海 IC 基金属于所列任一法律主体。",
+        "查找“芯联动力”在已抽取 PDF 文本中无匹配；这只是文本检索结果，不能证明所有公开材料不存在对应证据。",
+        "文件中的持股比例、基金出资额及 LP 出资均不是芯联动力 C 轮认购金额；不作跨事件转用。",
+        "未建立该上海基金与“中移创新产业基金”或其他中国移动基金标签的普遍等同关系。"
+      ],
+      "relatedOriginalTaskIds": [
+        "review-xinlian-c-202611",
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7",
+        "review-sugarscience-d-202611",
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "applicability": "其他投资标的文件中的定义；仅身份查证线索"
+    },
+    {
+      "sourceUrl": "https://www.howbuy.com/opinion/simu/2026-11-18/124147.html",
+      "ref": [
+        "turn587045927search0",
+        "turn972830207view0"
+      ],
+      "title": "2家上市，20家被投企业完成后续轮融资 | 股权双周报",
+      "sourceType": "secondary_market_digest",
+      "publicationDate": "2026-11-18",
+      "publicationDateEvidence": "页面显示 2026-11-18 14:04:28。",
+      "access": {
+        "status": "readable_full_text",
+        "lineCount": 303,
+        "date": "2026-11-30"
+      },
+      "claims": [
+        {
+          "claim": "该二手报道在芯联动力近 20 亿元 C 轮名单中使用“中移创新产业基金（中国移动）”及“诺华资本”标签。",
+          "location": "正文 lines 202–204。"
+        }
+      ],
+      "limits": [
+        "不是发行方、认购方或交易文件的一手披露，只保留为待核的标签变化。",
+        "不能将“中移创新产业基金（中国移动）”批准为“中国移动链长基金”、上海基金或北京基金的别名。",
+        "没有完整法律名称、认购金额或协议信息，不能解决实际认购主体。",
+        "页面整体统计标有 IT 桔子，但个别芯联段落没有明确原始认购文件链接，未把统计来源扩展为该段落的已确认来源。"
+      ],
+      "relatedOriginalTaskIds": [
+        "review-xinlian-c-202611",
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "applicability": "未采用为主体认定证据"
+    },
+    {
+      "sourceUrl": "https://shanshu.ai/",
+      "ref": [
+        "turn768637574view1"
+      ],
+      "title": "Cardinal Operations 官方主页",
+      "sourceType": "issuer_official_website",
+      "publicationDate": null,
+      "access": {
+        "status": "readable_english_page",
+        "lineCount": 303,
+        "date": "2026-11-30"
+      },
+      "claims": [
+        {
+          "claim": "可读页面主要为产品与业务介绍，没有出现可连接本次 D 轮实际认购方的融资披露。"
+        }
+      ],
+      "limits": [
+        "仅检查返回的英文主页，不代表遍历全站；不能从页面缺失推断公司无融资公告。",
+        "不支持上海 IC 基金、普陀资本的实际认购载体，也不支持 5 月与 11 月交易同一性。"
+      ],
+      "relatedOriginalTaskIds": [
+        "review-sugarscience-d-202611",
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ]
+    },
+    {
+      "sourceUrl": "https://shanshu.ai/about",
+      "ref": [
+        "turn632311259view1",
+        "turn893791233view0",
+        "turn893791233view3",
+        "turn893791233view4"
+      ],
+      "title": "About Us — Cardinal Operations",
+      "sourceType": "issuer_official_website",
+      "publicationDate": null,
+      "access": {
+        "status": "readable_english_page",
+        "lineCount": 159,
+        "date": "2026-11-30",
+        "findResults": {
+          "2026": "no_match",
+          "Financ": "no_match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "返回正文为公司、团队、资质与联系信息；未取得 2026 年 D 轮或 NGDF 5 月投资的交易桥接声明。"
+        }
+      ],
+      "limits": [
+        "英文 About 页的无匹配只说明这次读取范围，不能证明全站没有披露。",
+        "5 月 NGDF 官方公告仍只能支持其公告所述资本注入；本轮未新增把其连到 11 月 D 轮的证据。"
+      ],
+      "relatedOriginalTaskIds": [
+        "review-sugarscience-d-202611",
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ]
+    }
+  ],
+  "targetResults": [
+    {
+      "target": "凌川 B 轮：亦庄国投屹唐盛和基金",
+      "relatedOriginalTaskIds": [
+        "review-lingchuan-b-202611",
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe"
+      ],
+      "evidenceState": "target_round_legal_subscriber_not_established",
+      "newFindings": [],
+      "claims": [
+        "有针对性查询未取得“屹唐盛和”完整法律名称及其本轮认购关系的一手材料。"
+      ],
+      "limits": [
+        "未找到不等于主体不存在。",
+        "屹唐盛龙是另一名称，不能用近似名替代屹唐盛和。"
+      ],
+      "excludedNearName": {
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643070.PDF",
+        "ref": "turn323355698search10",
+        "access": "search_result_only_not_opened",
+        "observedName": "北京屹唐盛龙半导体产业投资中心（有限合伙）",
+        "reason": "近似但不同名称；未作为目标主体答案。"
+      }
+    },
+    {
+      "target": "芯联动力 C 轮：中国移动链长基金及北方华创/诺华",
+      "relatedOriginalTaskIds": [
+        "review-xinlian-c-202611",
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "evidenceState": "target_round_legal_subscriber_not_established",
+      "newFindings": [
+        "另一发行人文件有明确中国移动链长基金定义，但没有把该法律主体连接到芯联动力本轮。",
+        "二手市场摘要出现中移创新产业基金/诺华资本标签，保留为标签冲突线索。"
+      ],
+      "limits": [
+        "没有新增一手认购文件解决北方华创诺华是复合品牌、不同出资方还是某一基金载体。",
+        "管理公司、股东关系、历史投资、品牌名称均不能单独证明本轮认购。"
+      ]
+    },
+    {
+      "target": "杉数 D 轮：上海 IC 基金、普陀资本及 NGDF 时间差",
+      "relatedOriginalTaskIds": [
+        "review-sugarscience-d-202611",
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "evidenceState": "target_round_legal_subscriber_and_may_november_link_not_established",
+      "newFindings": [
+        "另一发行人释义中有至少两个区分开的上海集成电路基金法律名称。",
+        "发行方可读英文主页及 About 页未提供目标融资的主体或交易时间桥接。"
+      ],
+      "limits": [
+        "未找到具体普陀资本认购载体的一手文件。",
+        "NGDF 2026-05-15 官方注资披露与 11 月 D 轮报道相隔数月，不能直接并为同一交易。",
+        "地方项目投资额不能当作融资额。"
+      ],
+      "priorSourceRetainedWithoutNewAccess": {
+        "sourceUrl": "https://ngd-fund.com/article/472",
+        "publicationDate": "2026-05-15",
+        "access": "already_read_in_prior_pass_and_preserved_in_existing_docs",
+        "claims": [
+          "NGDF 此前官方披露向杉数科技（上海）有限公司注入资本。"
+        ],
+        "limits": [
+          "无本轮 D 标签、金额、共同投资者或 11 月对应声明。"
+        ]
+      }
+    }
+  ],
+  "searchLog": {
+    "engine": "system1_search_query",
+    "queryCount": 12,
+    "batches": [
+      {
+        "batch": 1,
+        "queries": [
+          {
+            "q": "\"屹唐盛和\" \"北京\" \"基金\""
+          },
+          {
+            "q": "\"芯联动力\" \"中移\" \"基金\""
+          },
+          {
+            "q": "\"芯联动力\" \"诺华\"",
+            "domains": [
+              "naura.com",
+              "cninfo.com.cn"
+            ]
+          },
+          {
+            "q": "\"杉数\" \"D轮\"",
+            "domains": [
+              "shanshu.ai",
+              "sh-ssci.com"
+            ]
+          }
+        ]
+      },
+      {
+        "batch": 2,
+        "queries": [
+          {
+            "q": "\"芯联动力\" \"中移资本\""
+          },
+          {
+            "q": "\"中移创新产业基金\" \"芯联动力\"",
+            "domains": [
+              "10086.cn",
+              "cninfo.com.cn",
+              "sse.com.cn"
+            ]
+          },
+          {
+            "q": "\"杉数科技\" \"普陀\" \"投资基金\"",
+            "domains": [
+              "shpt.gov.cn",
+              "sh-ssci.com",
+              "shanghai.gov.cn"
+            ]
+          },
+          {
+            "q": "\"屹唐盛和\"",
+            "domains": [
+              "amac.org.cn",
+              "etowncapital.com",
+              "beijing.gov.cn"
+            ]
+          }
+        ]
+      },
+      {
+        "batch": 3,
+        "queries": [
+          {
+            "q": "\"中国移动\" \"链长基金\" \"北京\" \"上海\"",
+            "domains": [
+              "chinamobileltd.com",
+              "10086.cn",
+              "cninfo.com.cn"
+            ]
+          },
+          {
+            "q": "\"杉数科技\" \"D轮\" \"官网\""
+          },
+          {
+            "q": "\"屹唐盛和\" \"投资中心\""
+          },
+          {
+            "q": "\"芯联动力\" \"中移\" \"合伙\""
+          }
+        ]
+      }
+    ],
+    "stoppingReason": "三组目标均完成针对名称与原始披露入口的有限核查；新增材料不足以连接目标交易实际认购主体，停止扩大搜索。"
+  },
+  "unchangedBoundaries": [
+    "不改原任务 ID、原来源 URL 或旧 fixture。",
+    "不写任何人工 decision、reviewer、Gold 或 canonicalID。",
+    "不将研究候选等同于实体合并或融资事件裁决。"
+  ]
+}
