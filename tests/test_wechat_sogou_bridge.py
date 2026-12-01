@@ -248,6 +248,18 @@ class WeChatSogouBridgeRoutingTest(unittest.TestCase):
         self.assertEqual(status["status"], "partial")
         self.assertEqual(status["accepted"], 1)
 
+    def test_numeric_http_status_reason_codes_do_not_require_message_keywords(self) -> None:
+        for message, expected in (
+            ("HTTP Error 429", "rate-limited"),
+            ("HTTP status 403", "access-denied"),
+            ("HTTP 401", "access-denied"),
+            ("HTTP Error 503", "upstream-http-error"),
+            ("HTTP Error 404", "http-client-error"),
+            ("HTTP 502", "upstream-http-error"),
+        ):
+            with self.subTest(message=message):
+                self.assertEqual(bridge._failure_kind(message), expected)
+
     def test_both_failed_providers_keep_distinct_bounded_reason_codes(self) -> None:
         spec = self._spec(public_indexes=False)
         original = Mock(return_value=([], {
