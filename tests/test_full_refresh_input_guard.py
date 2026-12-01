@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import subprocess
 import unittest
 from pathlib import Path
@@ -82,6 +83,93 @@ class FullRefreshInputGuardTests(unittest.TestCase):
                 set(result["changedPaths"]),
                 {"config/user_tracking.json", "tools/source_portfolio.py"},
             )
+
+    def test_protected_snapshot_conflict_reproduces_duplicate_ids_without_guard(self) -> None:
+        with TemporaryDirectory() as raw:
+            root = Path(raw)
+            self._git(root, "init", "-b", "main")
+            self._git(root, "config", "user.email", "tests@example.com")
+            self._git(root, "config", "user.name", "VCIQ Tests")
+            path = "public/data/articles.json"
+            snapshot = root / path
+            snapshot.parent.mkdir(parents=True)
+            ids = [f"source-{index}" for index in range(8)]
+
+            def write_snapshot(rows: list[str]) -> None:
+                snapshot.write_text(
+                    json.dumps({"sourceStatus": [{"id": item, "accepted": 1} for item in rows]}, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+
+            write_snapshot(ids)
+            trigger = self._commit(root, "trigger")
+            self._git(root, "branch", "full")
+            light_ids = ids[:1] + ["source-new"] + ids[1:]
+            write_snapshot(light_ids)
+            target = self._commit(root, "light refresh")
+            self._git(root, "checkout", "full")
+            full_ids = ids[:7] + ["source-new"] + ids[7:]
+            write_snapshot(full_ids)
+            self._commit(root, "full refresh")
+            self.assertEqual(len(light_ids), len(set(light_ids)))
+            self.assertEqual(len(full_ids), len(set(full_ids)))
+
+            result = guard.evaluate_currentness(
+                trigger, target, cwd=root, snapshot_base=trigger, protected_paths=[path]
+            )
+            self.assertFalse(result["current"])
+            self.assertEqual(result["changedPaths"], [])
+            self.assertEqual(result["changedSnapshotPaths"], [path])
+
+            # Demonstrate why the guard must run BEFORE the old rebase command.
+            self._git(root, "rebase", "-X", "theirs", target)
+            merged = json.loads(snapshot.read_text(encoding="utf-8"))
+            merged_ids = [row["id"] for row in merged["sourceStatus"]]
+            self.assertEqual(len(merged_ids), 10)
+            self.assertEqual(len(set(merged_ids)), 9)
+            self.assertEqual(merged_ids.count("source-new"), 2)
+
+    def test_queued_data_update_is_allowed_but_later_protected_changes_are_not(self) -> None:
+        with TemporaryDirectory() as raw:
+            root = Path(raw)
+            self._git(root, "init")
+            self._git(root, "config", "user.email", "tests@example.com")
+            self._git(root, "config", "user.name", "VCIQ Tests")
+            paths = [
+                "public/data/articles.json",
+                "public/data/source_health.json",
+                "public/data/data_lineage.json",
+                "config/tracking_auto_discovery.json",
+            ]
+            for path in paths:
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text("{}\n", encoding="utf-8")
+            trigger = self._commit(root, "trigger")
+            (root / paths[0]).write_text('{"new":true}\n', encoding="utf-8")
+            locked = self._commit(root, "data update before writer lock")
+            (root / "README.md").write_text("unrelated\n", encoding="utf-8")
+            unrelated = self._commit(root, "unrelated change")
+            result = guard.evaluate_currentness(
+                trigger, unrelated, cwd=root, snapshot_base=locked, protected_paths=paths
+            )
+            self.assertTrue(result["current"])
+            self.assertEqual(result["changedSnapshotPaths"], [])
+
+            for path in paths[1:]:
+                (root / path).write_text('{"new":true}\n', encoding="utf-8")
+            target = self._commit(root, "competing snapshot writes")
+            result = guard.evaluate_currentness(
+                trigger, target, cwd=root, snapshot_base=locked, protected_paths=paths
+            )
+            self.assertFalse(result["current"])
+            self.assertEqual(set(result["changedSnapshotPaths"]), set(paths[1:]))
+
+    def test_snapshot_guard_rejects_incomplete_arguments(self) -> None:
+        with self.assertRaises(ValueError):
+            guard.evaluate_currentness("trigger", "target", snapshot_base="locked")
+        with self.assertRaises(ValueError):
+            guard.evaluate_currentness("trigger", "target", protected_paths=["articles.json"])
 
 
 if __name__ == "__main__":

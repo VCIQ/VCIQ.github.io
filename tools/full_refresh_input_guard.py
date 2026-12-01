@@ -89,15 +89,30 @@ def evaluate_currentness(
     target: str,
     *,
     cwd: Path | str = ROOT,
+    snapshot_base: str | None = None,
+    protected_paths: Sequence[str] = (),
 ) -> dict[str, object]:
+    """Compare live inputs with the trigger and generated outputs with the locked baseline."""
+    if bool(snapshot_base) != bool(protected_paths):
+        raise ValueError("snapshot_base and protected_paths must be provided together")
     changed = changed_live_inputs(base, target, cwd=cwd)
-    return {
+    result: dict[str, object] = {
         "current": not changed,
         "base": base,
         "target": target,
         "changedPaths": changed,
         "inputCount": len(LIVE_REFRESH_INPUTS),
     }
+    if snapshot_base is not None:
+        snapshot_changes = changed_live_inputs(
+            snapshot_base, target, cwd=cwd, inputs=protected_paths
+        )
+        result.update({
+            "snapshotBase": snapshot_base,
+            "changedSnapshotPaths": snapshot_changes,
+            "current": not changed and not snapshot_changes,
+        })
+    return result
 
 
 def _append_github_output(path: str, current: bool) -> None:
@@ -114,9 +129,16 @@ def main() -> int:
         default="",
         help="Append current=true/false to this GitHub Actions output file.",
     )
+    parser.add_argument("--snapshot-base", help="Actual main commit checked out under the writer lock")
+    parser.add_argument("--protected-paths", nargs="+", default=[], help="Generated paths that must not change during the crawl")
     args = parser.parse_args()
+    if bool(args.snapshot_base) != bool(args.protected_paths):
+        parser.error("--snapshot-base and --protected-paths must be provided together")
 
-    result = evaluate_currentness(args.base, args.target)
+    result = evaluate_currentness(
+        args.base, args.target,
+        snapshot_base=args.snapshot_base, protected_paths=args.protected_paths,
+    )
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
     output_path = args.github_output or os.environ.get("GITHUB_OUTPUT", "")
     if output_path:

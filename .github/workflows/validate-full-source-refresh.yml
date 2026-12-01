@@ -5,6 +5,7 @@ on:
     paths:
       - .maintenance/full-source-refresh-validation.md
       - tools/prepare_full_refresh.py
+      - tools/full_refresh_input_guard.py
       - tools/finalize_full_refresh.py
       - tools/regulatory_source_health.py
       - tools/validate_full_refresh.py
@@ -31,6 +32,7 @@ on:
       - tests/test_regulatory_source_health.py
       - tests/test_source_health_summary.py
       - tests/test_scheduled_sync_workflow.py
+      - tests/test_full_refresh_input_guard.py
       - .github/workflows/scheduled-sync.yml
       - .github/workflows/validate-full-source-refresh.yml
   workflow_dispatch:
@@ -60,6 +62,7 @@ jobs:
             tools/validate_professional_media_snapshot.py \
             tools/crawl_with_wechat_registry.py \
             tools/validate_full_refresh.py \
+            tools/full_refresh_input_guard.py \
             tools/refresh_article_quality_gate.py \
             tools/update_source_health.py \
             tools/source_health_summary.py \
@@ -73,6 +76,7 @@ jobs:
             tests.test_tracking_seed_governance \
             tests.test_regulatory_source_health \
             tests.test_source_health_summary \
+            tests.test_full_refresh_input_guard \
             tests.test_scheduled_sync_workflow
           python tools/source_health_summary.py --check
           python tools/tracking_source_governance.py --check

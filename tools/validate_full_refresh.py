@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -91,7 +92,8 @@ def main() -> int:
 
     status_ids = [str(item.get("id") or "") for item in statuses]
     status_id_set = {value for value in status_ids if value}
-    if len(status_id_set) != len([value for value in status_ids if value]):
+    duplicate_ids = sorted(key for key, count in Counter(status_ids).items() if key and count > 1)
+    if duplicate_ids:
         errors.append("duplicate source status ids")
     if not statuses:
         errors.append("source status ledger is empty")
@@ -196,6 +198,7 @@ def main() -> int:
 
     summary = {
         "sourceStatuses": len(statuses),
+        "duplicateSourceStatusIds": duplicate_ids,
         "expectedCoreSources": len(expected_core),
         "expectedWeChatSources": len(expected_wechat),
         "expectedOfficialCompanies": len(expected_official),
