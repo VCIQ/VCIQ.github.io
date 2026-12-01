@@ -8,8 +8,11 @@ circuit breaker before the bounded compatibility layer was reached.
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from typing import Any
+import re
+from urllib.error import HTTPError
 
 try:
     from . import wechat_sogou_index
@@ -53,6 +56,60 @@ def _status(
     if error:
         result["error"] = error
     return result
+
+
+def _failure_kind(error: Any) -> str:
+    """Expose a bounded reason code, not raw exception text or signed URLs."""
+    if not error:
+        return ""
+    if isinstance(error, HTTPError):
+        code = error.code
+    else:
+        message = str(error).casefold()
+        match = re.search(r"http(?:\\s+error|\\s+status)?[ :]+(\\d{3})", message)
+        code = int(match.group(1)) if match else 0
+    message = str(error).casefold()
+    if "cooldown" in message and ("captcha" in message or "anti-spider" in message):
+        return "captcha-cooldown"
+    if any(marker in message for marker in ("captcha", "anti-spider", "antispider", "验证码")):
+        return "anti-bot"
+    if code == 429 or "too many requests" in message or "rate limit" in message:
+        return "rate-limited"
+    if code in {401, 403}:
+        return "access-denied"
+    if 500 <= code < 600:
+        return "upstream-http-error"
+    if 400 <= code < 500:
+        return "http-client-error"
+    if "certificate" in message or "ssl" in message or "tls" in message:
+        return "tls-error"
+    if isinstance(error, TimeoutError) or "timed out" in message or "timeout" in message:
+        return "timeout"
+    if any(marker in message for marker in ("connection", "name resolution", "name or service not known", "network is unreachable")):
+        return "network-error"
+    if "no verified" in message or "verification" in message:
+        return "no-verified-original"
+    return "unclassified-error"
+
+
+def _sogou_diagnostics(
+    meta: dict[str, Any],
+    discovery_failure: str,
+    rejected: Counter[str],
+    fetch_failures: Counter[str],
+) -> dict[str, Any]:
+    scanned = int(meta.get("scanned", 0) or 0)
+    return {
+        "discoveryOutcome": "failed" if discovery_failure else ("results" if scanned else "empty"),
+        "discoveryFailureKind": discovery_failure,
+        "searchRows": scanned,
+        "resolvedRows": int(meta.get("resolved", 0) or 0),
+        "discoveryFailures": int(meta.get("failed", 0) or 0),
+        "queryAttemptCount": len(meta.get("queryAttempts") or []),
+        "queryFallbackUsed": bool(meta.get("queryFallbackUsed")),
+        "candidateRejectCounts": dict(sorted(rejected.items())),
+        "originalFetchFailureKinds": dict(sorted(fetch_failures.items())),
+    }
 
 
 def install(wechat: Any) -> None:
@@ -111,6 +168,9 @@ def install(wechat: Any) -> None:
         failures = 0
         meta: dict[str, Any] = {"scanned": 0, "resolved": 0, "failed": 0}
         sogou_error = ""
+        discovery_failure = ""
+        rejected: Counter[str] = Counter()
+        fetch_failures: Counter[str] = Counter()
         max_items = int(spec.get("maxItems", 6))
         max_age_days = int(spec.get("maxArticleAgeDays", 45))
 
@@ -120,7 +180,11 @@ def install(wechat: Any) -> None:
             provider = str(meta.get("provider") or "sogou-weixin")
             for row in rows:
                 direct_url = str(row.get("directUrl") or "")
-                if not direct_url or direct_url in seen:
+                if not direct_url:
+                    rejected["unresolved-original-url"] += 1
+                    continue
+                if direct_url in seen:
+                    rejected["duplicate-original-url"] += 1
                     continue
                 observed_account = str(row.get("account") or "")
                 if (
@@ -130,10 +194,12 @@ def install(wechat: Any) -> None:
                         spec, observed_account
                     )
                 ):
+                    rejected["account-mismatch"] += 1
                     continue
                 if not _is_recent(
                     row.get("publishedAt"), max_age_days, crawler
                 ):
+                    rejected["discovery-date-stale"] += 1
                     continue
                 try:
                     body = wechat.fetch_public_wechat_page(direct_url)
@@ -150,12 +216,17 @@ def install(wechat: Any) -> None:
                             else None
                         ),
                     )
-                except Exception:  # noqa: BLE001 - fallback chain handles failure.
+                except Exception as exc:  # noqa: BLE001 - fallback chain handles failure.
                     failures += 1
+                    fetch_failures[_failure_kind(exc) or "unclassified-error"] += 1
                     continue
-                if not article or not _is_recent(
+                if not article:
+                    rejected["original-verification-rejected"] += 1
+                    continue
+                if not _is_recent(
                     article.get("publishedAt"), max_age_days, crawler
                 ):
+                    rejected["original-date-stale"] += 1
                     continue
                 article["wechatDiscoveryProvider"] = provider
                 accepted.append(article)
@@ -164,10 +235,12 @@ def install(wechat: Any) -> None:
                     break
         except Exception as exc:  # CAPTCHA/network errors are not bypassed.
             sogou_error = f"{type(exc).__name__}: {exc}"
+            discovery_failure = _failure_kind(exc)
             failures += 1
 
+        diagnostics = _sogou_diagnostics(meta, discovery_failure, rejected, fetch_failures)
         if accepted:
-            return accepted, _status(
+            result = _status(
                 spec,
                 "partial" if failures else "ok",
                 int(meta.get("scanned", 0) or 0),
@@ -176,13 +249,17 @@ def install(wechat: Any) -> None:
                 error=sogou_error or None,
                 provider=str(meta.get("provider") or "sogou-weixin"),
             )
+            result["wechatDiscoveryDiagnostics"] = {"sogou": diagnostics}
+            return accepted, result
 
         # Existing Bing/public-index logic remains the conservative fallback.
+        fallback_failure = ""
         try:
             fallback_articles, fallback_status = original_crawl(
                 spec, crawler.DEFAULT_USER_AGENT, crawler
             )
         except Exception as exc:  # noqa: BLE001 - return a retained snapshot status.
+            fallback_failure = _failure_kind(exc)
             fallback_articles = []
             fallback_status = _status(
                 spec,
@@ -194,8 +271,18 @@ def install(wechat: Any) -> None:
                 provider=str(meta.get("provider") or "sogou-weixin"),
             )
 
+        # Keep branch-level evidence even when the public summary must remain generic.
+        fallback_diagnostics = {
+            "status": str(fallback_status.get("status") or "unknown"),
+            "scanned": 0 if fallback_failure else int(fallback_status.get("scanned", 0) or 0),
+            "accepted": len(fallback_articles),
+            "failed": 1 if fallback_failure else int(fallback_status.get("failed", 0) or 0),
+            "failureKind": fallback_failure or _failure_kind(fallback_status.get("error")),
+        }
+        branch_diagnostics = {"sogou": diagnostics, "fallback": fallback_diagnostics}
         if fallback_articles:
             result = dict(fallback_status)
+            result["wechatDiscoveryDiagnostics"] = branch_diagnostics
             result["discoveryProvider"] = result.get(
                 "discoveryProvider", "bing-or-public-index"
             )
@@ -204,6 +291,7 @@ def install(wechat: Any) -> None:
             return fallback_articles, result
 
         result = dict(fallback_status)
+        result["wechatDiscoveryDiagnostics"] = branch_diagnostics
         result["status"] = "error"
         result["failed"] = max(1, int(result.get("failed", 0) or 0), failures)
         result["retainedPrevious"] = True
