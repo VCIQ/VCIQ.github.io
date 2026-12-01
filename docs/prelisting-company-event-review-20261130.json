@@ -278,17 +278,18 @@
     "researchTopicsNotTransactions": 69,
     "confirmedActualTransactionCountInWindow": null,
     "confirmedActualFinancingAmountInWindow": null,
-    "sourceRecordCount": 143
+    "sourceRecordCount": 165
   },
   "countingNotes": [
     "44/60的单位为固定来源任务，包含历史及非融资正文；同一个URL可以对应两个公司任务。",
-    "首次37个exact、上轮新增3个、本轮CI新增4个；canonical任务40和54另列，其他来源补证不改变原URL可读率。",
+    "精确原页覆盖沿此前37→40→44轨迹；固定7f20工件补取的4项已在前轮入账，本轮未新增；canonical任务40和54另列，其他来源补证不改变原URL可读率。",
     "571条原始候选=窗口内425+历史146；569条机器去重证据=窗口内423+历史146。均非交易数。",
     "69个研究主题包括融资报道、累计披露、历史轮次、合作、对外投资、方案与未确认线索，不可相加为融资笔数。",
-    "前轮16家公司基础包有46条来源记录，本轮另增18个来源ID，目录合计64条；有索引/聚合或打不开的原页，记录数不等于可直读正文或独立报道数。",
+    "16家公司最初基础包有46条来源记录，前轮增18个来源ID至64；本轮再增19个至83；有索引/聚合或打不开的原页，记录数不等于可直读正文或独立报道数。",
     "无法从有界样本证明全年事件穷尽；确认真实交易笔数和融资总额保持null，不能解读为零。",
-    "PDF证据来自官方文件的可读文本；截图工具未提供可检视图像，不声称已完成视觉页核验。",
-    "六家公司本轮补查保留69个既有研究主题；公司级持股、老股转让和未分配轮次线索不新建确认交易。新增来源记录不等于新增独立采编或融资笔数。"
+    "此前只取得PDF可读文本的记录保留各自未视觉核验限制；本轮实际页图复核仅覆盖联赢第136页及中微第145、191页，不外推到其他PDF。",
+    "前轮六家公司补查保留69个既有研究主题；公司级持股、老股转让和未分配轮次线索不新建确认交易。新增来源记录不等于新增独立采编或融资笔数。",
+    "本轮4家公司定向补查更新9个既有主题；26条来源观察对应22个新入目录ID，其中2个已在旧P0包存在。来源记录数不等于新发现、独立采编或实际融资笔数。"
   ],
   "sourceEvidenceChronology": [
     {
@@ -403,7 +404,7 @@
         "青禾晶元",
         "欣旺达动力"
       ],
-      "action": "青禾18方提取已完整，仍需方案/Pre-IPO/系列连接；欣旺达补C全额到账、C+阳光电源及C++北京理想完成证据。"
+      "action": "青禾H1具名会计额及沿革仍未连接四主题；欣旺达C联赢单方会计记录未证明整轮到账，继续补阳光与北京理想完成原文。"
     },
     {
       "priority": "P1",
@@ -449,7 +450,10 @@
     "p0": "docs/prelisting-p0-event-review-packet-20261130.json",
     "primaryFollowup": "docs/prelisting-primary-followup-20261130.json",
     "primaryFollowupReadable": "docs/prelisting-primary-followup-20261130.md",
-    "primaryFollowupReview": "docs/prelisting-primary-followup-review-20261130.json"
+    "primaryFollowupReview": "docs/prelisting-primary-followup-review-20261130.json",
+    "targetedFollowup": "docs/prelisting-targeted-followup-20261130.json",
+    "targetedFollowupReadable": "docs/prelisting-targeted-followup-20261130.md",
+    "targetedFollowupReview": "docs/prelisting-targeted-followup-review-20261130.json"
   },
   "sources": [
     {
@@ -1334,7 +1338,12 @@
       "recordRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/3",
       "title": "青禾晶元完成约5亿元战略融资",
       "sourceKind": "issuer_announcement",
-      "independentReportingDecision": "not_adjudicated"
+      "independentReportingDecision": "not_adjudicated",
+      "followupEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/4"
+      ],
+      "latestTargetedAccessEvidence": "live_body_available",
+      "priorAccessEvidenceRetained": true
     },
     {
       "sourceId": "qinghe_timeline",
@@ -1345,7 +1354,12 @@
       "recordRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/4",
       "title": "发展历程2026条目",
       "sourceKind": "issuer_timeline",
-      "independentReportingDecision": "not_adjudicated"
+      "independentReportingDecision": "not_adjudicated",
+      "followupEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/5"
+      ],
+      "latestTargetedAccessEvidence": "live_body_available",
+      "priorAccessEvidenceRetained": true
     },
     {
       "sourceId": "qinghe_preipo",
@@ -1356,7 +1370,12 @@
       "recordRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/5",
       "title": "青禾晶元完成Pre-IPO轮融资，韦豪创芯与多家产业方股东联合加持",
       "sourceKind": "investor_announcement",
-      "independentReportingDecision": "not_adjudicated"
+      "independentReportingDecision": "not_adjudicated",
+      "followupEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/6"
+      ],
+      "latestTargetedAccessEvidence": "direct_open_failed_tool_not_accessible",
+      "priorAccessEvidenceRetained": true
     },
     {
       "sourceId": "qinghe_amec_proposal",
@@ -1737,10 +1756,12 @@
       "sourceKind": "issuer_official_website",
       "independentReportingDecision": "not_adjudicated",
       "followupEvidenceRefs": [
-        "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/10"
+        "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/10",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/9"
       ],
       "currentFollowupAccessEvidence": "no_readable_lines",
-      "priorAccessEvidenceRetained": true
+      "priorAccessEvidenceRetained": true,
+      "latestTargetedAccessEvidence": "search_index_text_available_direct_open_no_readable_lines"
     },
     {
       "sourceId": "guangzi_aggregator",
@@ -2397,6 +2418,294 @@
       "title": "欣旺达动力增资至145.2亿元（电池工业网转载）",
       "independentReportingDecision": "not_adjudicated",
       "newFrozenTask": false
+    },
+    {
+      "sourceId": "t5_qinghe_amec_h1_2026",
+      "company": "青禾晶元",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-20/1225482884.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "official_listed_company_periodic_report",
+      "accessEvidence": "live_parsed_pdf_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/0",
+      "title": "中微半导体设备（上海）股份有限公司2026年半年度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_qinghe_amec_q3_2026_screen",
+      "company": "青禾晶元",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225646685.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "official_listed_company_periodic_report",
+      "accessEvidence": "live_parsed_pdf_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/1",
+      "title": "中微半导体设备（上海）股份有限公司2026年第三季度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_qinghe_unitednova_q3_2026_screen",
+      "company": "青禾晶元",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-20/1225610796.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "official_listed_company_periodic_report",
+      "accessEvidence": "live_parsed_pdf_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/2",
+      "title": "芯联集成电路制造股份有限公司2026年第三季度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_qinghe_tianchuang_march_copy",
+      "company": "青禾晶元",
+      "url": "https://www.tjvcm.com/GSDT/Content.aspx?ID=393&iTypeID=4",
+      "publisherDomain": "www.tjvcm.com",
+      "sourceKind": "investor_site_project_news_same_text_as_issuer",
+      "accessEvidence": "live_body_available",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/3",
+      "title": "天创项目｜青禾晶元完成约5亿元战略融资，中微公司领投，加速键合集成技术产业落地与规模化发展",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_sunwoda_uwlaser_initial_2026_020",
+      "company": "欣旺达动力",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-05-28/1225332568.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "investor_listed_company_announcement",
+      "accessEvidence": "official_pdf_readable_text_available",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/0",
+      "title": "深圳市联赢激光股份有限公司关于对外投资的公告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_sunwoda_uwlaser_h1_2026",
+      "company": "欣旺达动力",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225501866.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "investor_periodic_financial_report",
+      "accessEvidence": "official_pdf_readable_text_and_local_render_reviewed",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/1",
+      "title": "深圳市联赢激光股份有限公司2026年半年度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_sunwoda_sungrow_q3_2026_078_checked",
+      "company": "欣旺达动力",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225646130.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "investor_periodic_report",
+      "accessEvidence": "official_pdf_full_text_checked",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/2",
+      "title": "阳光电源股份有限公司2026年第三季度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_sunwoda_sungrow_h1_2026_059_checked",
+      "company": "欣旺达动力",
+      "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-8/2026-08-29/12570250.PDF",
+      "publisherDomain": "file.finance.sina.com.cn",
+      "sourceKind": "investor_periodic_report_mirror",
+      "accessEvidence": "filing_pdf_mirror_full_text_checked",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/3",
+      "title": "阳光电源股份有限公司2026年半年度报告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_sunwoda_liauto_q3_2026_checked",
+      "company": "欣旺达动力",
+      "url": "https://ir.lixiang.com/static-files/cb49fee5-1692-430c-a286-c5a4e1184606",
+      "publisherDomain": "ir.lixiang.com",
+      "sourceKind": "investor_original_earnings_release_and_financial_statements",
+      "accessEvidence": "issuer_original_pdf_full_text_checked",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/4",
+      "title": "Li Auto Inc. Reports Third Quarter 2026 Financial Results",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_official_home",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "claimed_investor_brand_official_homepage",
+      "accessEvidence": "readable_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/0",
+      "title": "财通资本_浙江财通资本投资有限公司",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_official_about",
+      "company": "光梓科技",
+      "url": "https://ctzb.com/about/",
+      "publisherDomain": "ctzb.com",
+      "sourceKind": "claimed_investor_manager_official_company_profile",
+      "accessEvidence": "readable_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/1",
+      "title": "财通资本_浙江财通资本投资有限公司",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_news_directory_1",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/voices/companyNews/",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "claimed_investor_official_news_directory",
+      "accessEvidence": "readable_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/2",
+      "title": null,
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_news_directory_2",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/voices/companyNews/index_2.html",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "claimed_investor_official_news_directory",
+      "accessEvidence": "readable_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/3",
+      "title": null,
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_fund_directory",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/voices/fundDynamics/",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "claimed_investor_official_fund_news_directory",
+      "accessEvidence": "readable_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/4",
+      "title": null,
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_q3_2026_page",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/voices/companyNews/2026-11-09/659.html",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "claimed_investor_official_quarterly_update_page",
+      "accessEvidence": "page_text_readable_main_report_is_unread_image",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/5",
+      "title": "财季丰 | 财通资本2026年度Q3季报",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_caitong_q3_2026_image",
+      "company": "光梓科技",
+      "url": "https://www.ctzb.com/d/file/p/2026/11-09/8205e320aaab49f7c800455233534495.png",
+      "publisherDomain": "www.ctzb.com",
+      "sourceKind": "official_quarterly_update_embedded_image",
+      "accessEvidence": "timeout",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/6",
+      "title": null,
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_photonic_com_investors",
+      "company": "光梓科技",
+      "url": "https://www.photonic-tech.com/investors",
+      "publisherDomain": "www.photonic-tech.com",
+      "sourceKind": "issuer_related_domain_investor_relations_lead_identity_not_approved",
+      "accessEvidence": "search_index_text_available_direct_open_no_readable_lines",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/7",
+      "title": "Investor Relations | Photonic Tech",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_photonic_com_news",
+      "company": "光梓科技",
+      "url": "https://www.photonic-tech.com/news",
+      "publisherDomain": "www.photonic-tech.com",
+      "sourceKind": "issuer_related_domain_news_directory_lead_identity_not_approved",
+      "accessEvidence": "search_index_text_available_direct_open_no_readable_lines",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/8",
+      "title": "News & Events | Photonic Tech",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "t5_guangzi_jiuyu_manager_legal_context",
+      "company": "光梓科技",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-01-30/1224959853.PDF",
+      "publisherDomain": "static.cninfo.com.cn",
+      "sourceKind": "listed_company_primary_fund_formation_announcement_unrelated_to_target",
+      "accessEvidence": "readable_pdf_text",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/10",
+      "title": "南京肯特复合材料股份有限公司关于与专业投资机构共同参与投资设立基金的公告",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
+    },
+    {
+      "sourceId": "xin_zhejiang",
+      "company": "芯联动力",
+      "url": "https://www.zjfh.cn/newsDetail_6_1410",
+      "publisherDomain": "www.zjfh.cn",
+      "sourceKind": "historical_investor_official_publication_revisit",
+      "accessEvidence": "direct_body_read",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+      "title": "投资动态 | 浙江省产业基金直投项目芯联动力完成近20亿元C轮融资",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": false,
+      "priorRecordRef": "docs/prelisting-p0-event-review-packet-20261130.json#/sources/xin_zhejiang"
+    },
+    {
+      "sourceId": "xin_fundnews",
+      "company": "芯联动力",
+      "url": "https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed",
+      "publisherDomain": "www.chnfund.com",
+      "sourceKind": "bylined_report_existing_p0_body_revisit",
+      "accessEvidence": "direct_body_read",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1",
+      "title": "芯联集成控股公司完成近20亿元融资，跃升“独角兽”",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": false,
+      "priorRecordRef": "docs/prelisting-p0-event-review-packet-20261130.json#/sources/xin_fundnews"
+    },
+    {
+      "sourceId": "t5_xinlian_jiangfeng_20251230_historical_fund_context",
+      "company": "芯联动力",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11891083&stockid=300666",
+      "publisherDomain": "money.finance.sina.com.cn",
+      "sourceKind": "issuer_document_mirror_historical_lookthrough_context",
+      "accessEvidence": "direct_html_document_mirror_read",
+      "recordRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/2",
+      "title": "江丰电子：向特定对象发行股票审核问询函回复（修订稿）",
+      "independentReportingDecision": "not_adjudicated",
+      "newFrozenTask": false,
+      "newlyDiscoveredInThisPass": true
     }
   ],
   "companies": [
@@ -4272,8 +4581,8 @@
       "company": "芯联动力",
       "track": "拟上市重点企业",
       "trackSlug": "track-jq5v2n",
-      "coverageSummary": "C轮近20亿元人民币；20亿美元是估值，品牌/基金身份尚待核验。",
-      "nextEvidenceAction": "取得目标C轮法律认购连接文件；中国移动链长基金在其他标的文件中的定义不得直接移植。",
+      "coverageSummary": "既有P0连写/分列冲突复访并接入主表；新增历史穿透持有上下文，C轮实际认购法律主体仍缺。",
+      "nextEvidenceAction": "取得点名芯联动力本次C增资及认购法律主体的协议、上市公司公告或交易当事方披露；继续保留原文连写/分列差异。",
       "fixedSourceTaskCount": 2,
       "fixedSourceTaskIds": [
         "article-review-9c8bef2a8218c207",
@@ -4321,11 +4630,15 @@
           "researchTopicId": "research-fixed-11-00",
           "sourceIds": [
             "fixed-42",
-            "fixed-43"
+            "fixed-43",
+            "xin_zhejiang",
+            "xin_fundnews"
           ],
           "sourceEvidenceRefs": [
             "docs/prelisting-company-evidence-cards-20261130.json#/cards/42",
-            "docs/prelisting-company-evidence-cards-20261130.json#/cards/43"
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/43",
+            "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+            "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1"
           ],
           "organizationRolesBySource": [
             {
@@ -4399,21 +4712,74 @@
           ],
           "exactClosingDate": null,
           "humanReviewStatus": "not_adjudicated",
-          "canonicalEventId": null
+          "canonicalEventId": null,
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian",
+          "labelSegmentationAssertionsBySource": [
+            {
+              "sourceId": "xin_zhejiang",
+              "labels": [
+                "北方华创诺华资本"
+              ],
+              "display": "composite_label"
+            },
+            {
+              "sourceId": "xin_fundnews",
+              "labels": [
+                "北方华创",
+                "诺华资本"
+              ],
+              "display": "separate_labels"
+            }
+          ],
+          "labelSegmentationDecision": "not_adjudicated",
+          "participantUnionPermitted": false,
+          "additionalLimits": [
+            "浙江省创投与中国基金报两原文此前已在P0包核验，本轮仅复访并接入总表目录；不是新取得的独立C轮确认。",
+            "原文分别连写北方华创诺华资本、分列北方华创与诺华资本；保留来源差异，不据标点决定法律主体、基金或投资方数量。",
+            "江丰2025/12/30问询镜像所列基金持有明细截至2025/9/30，脚注明确穿透口径；581.25等原单元格不归一为2026 C轮投资金额，也不指定实际直接认购载体。"
+          ],
+          "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
+          "priorDetailRef": null,
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/0"
         }
       ],
       "relatedSourceIds": [
         "fixed-42",
-        "fixed-43"
+        "fixed-43",
+        "xin_zhejiang",
+        "xin_fundnews",
+        "t5_xinlian_jiangfeng_20251230_historical_fund_context"
       ],
-      "supplementalRecordRefs": [],
+      "supplementalRecordRefs": [
+        "docs/prelisting-targeted-followup-20261130.json"
+      ],
       "secondaryLeads": [],
       "p0ReviewPacketRef": "docs/prelisting-p0-event-review-packet-20261130.json",
       "newQueueTasks": 0,
       "humanReviewStatus": "no_new_adjudication",
       "confirmedActualTransactionCountInWindow": null,
       "confirmedActualFinancingAmountInWindow": null,
-      "absenceOfFinancingClaimed": false
+      "absenceOfFinancingClaimed": false,
+      "companyContextEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/2"
+      ],
+      "continuationFindings": [
+        {
+          "sourceIds": [
+            "xin_zhejiang",
+            "xin_fundnews"
+          ],
+          "text": "两条既有P0原文分别连写北方华创诺华资本、分列北方华创与诺华资本；来源差异仍未裁决。本轮入目录不是新发现或新独立交易确认。",
+          "scope": "existing_source_conflict_revisit"
+        },
+        {
+          "sourceIds": [
+            "t5_xinlian_jiangfeng_20251230_historical_fund_context"
+          ],
+          "text": "江丰问询镜像含芯联动力在上海芯联启辰基金名下的历史穿透持有单元格；脚注明细截至2025/9/30。没有把它接为2026 C认购或由原值推融资金额。",
+          "scope": "historical_lookthrough_context_not_current_round"
+        }
+      ]
     },
     {
       "company": "脑虎科技",
@@ -4764,8 +5130,8 @@
       "company": "青禾晶元",
       "track": "拟上市重点企业",
       "trackSlug": "track-jq5v2n",
-      "coverageSummary": "拟2.5亿元公告已完整提取18方；与Pre-IPO、3月及年度系列的对应仍待核。",
-      "nextEvidenceAction": "取得各方签署、缴款或完成文件，明确10/13方案与10/28 Pre-IPO及年度系列是否重叠。",
+      "coverageSummary": "新增中微H1具名会计增资与公司自述沿革；金额单位保守保留，四项披露的交易连接仍未解决。",
+      "nextEvidenceAction": "核实H1具名发生额的单位与认购法律主体，取得各笔协议或付款文件，解决3月、10/13方案、Pre-IPO和年度系列对应。",
       "fixedSourceTaskCount": 0,
       "fixedSourceTaskIds": [],
       "fixedQueueIndices": [],
@@ -4794,7 +5160,8 @@
           "amountAsReported": "约5亿元人民币",
           "amountScope": "single_round",
           "sourceIds": [
-            "qinghe_march"
+            "qinghe_march",
+            "t5_qinghe_tianchuang_march_copy"
           ],
           "stageAsReported": "公司称完成",
           "exactClosingDate": null,
@@ -4857,12 +5224,23 @@
           "overlapStatus": "unresolved_with_other_qinghe_topics",
           "doNotAggregateAcrossRelatedTopics": true,
           "sourceEvidenceRefs": [
-            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/3"
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/3",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/3",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/4"
           ],
-          "detailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/0",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/1",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
-          "canonicalEventId": null
+          "canonicalEventId": null,
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/topicUpdates/0",
+          "additionalLimits": [
+            "中微半年报原始数值244,015,800.00是报告主体本期向目标公司增资的发生额，未确认就是3月约5亿整轮的中微份额。",
+            "本轮金额、轮次、认购主体与实际缴款不能由半年报会计行或天创栏目名补齐。",
+            "中微H1具名发生额原数244,015,800.00的小表未单标单位；元口径仅由报告其他表交叉支持，规范人民币金额仍为空，未合并到本轮金额。",
+            "天创3/24页面与发行方近同文，作为同一消息链保存；栏目归属不证明天创新参与本轮。"
+          ],
+          "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
+          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/0"
         },
         {
           "researchTopicId": "research-qinghe-preipo",
@@ -4936,15 +5314,22 @@
           "additionalLimits": [
             "韦豪旗下管理基金未具名；超亿元为2022年起累计投资，不是本轮金额。",
             "超过5%为韦豪与上海襄聚增资后合计持股，不是单家本轮认购比例。",
-            "不将3月中微公司品牌或10月中微临港法律认购主体在此自动归一。"
+            "不将3月中微公司品牌或10月中微临港法律认购主体在此自动归一。",
+            "不把10/13拟2.5亿元填为Pre-IPO金额。",
+            "不因温州芯联智创、芯联集成品牌相似即批准实体映射。",
+            "公司年度名称沿革不证明10/28报道与某一协议同一交易。",
+            "韦豪原URL本轮复访失败不抹去此前成功读到的正文；当前访问状态与旧证据分列。"
           ],
           "sourceEvidenceRefs": [
             "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/5"
           ],
-          "detailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/1",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/2",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
-          "canonicalEventId": null
+          "canonicalEventId": null,
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/topicUpdates/1",
+          "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
+          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/1"
         },
         {
           "researchTopicId": "research-qinghe-proposal",
@@ -5054,20 +5439,24 @@
             "本次已从协议甲方名单完整提取18家拟认购方，未依据Pre-IPO报道中的品牌称谓补名单。",
             "67.5亿元是投前估值；新增注册资本6.4586万元不是现金融资金额；其他17家现金认购额未由股数倒算。",
             "协议当时尚未签署；条款规定各投资方缴款日为各自交割日，只是合同条件，不证明已经付款或完成。",
-            "智微攀峰和智微厚德是此前9月投资方，公告明确不属于本次18家共同投资方。"
+            "智微攀峰和智微厚德是此前9月投资方，公告明确不属于本次18家共同投资方。",
+            "原始发生额244,015,800.00对应期间截止6/30，不能当成10/13仍未签署方案的支付额。",
+            "Q3的期末9/30早于本次方案；其披露日期不等于覆盖10月付款事实。",
+            "18家拟认购名单保持t4完整提取，不增加历史9月智微两基金为当轮出资方。"
           ],
           "sourceEvidenceRefs": [
             "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/6",
             "docs/prelisting-primary-followup-20261130.json#/research/qinghe/primarySource"
           ],
-          "detailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/0",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/3",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
           "canonicalEventId": null,
           "proposedSubscriberDetailsRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/proposedContractParties",
           "proposedAgreementConditionsRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/amountAndStageAssertions",
           "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
-          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/2"
+          "priorDetailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/0",
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/topicUpdates/2"
         },
         {
           "researchTopicId": "research-qinghe-year-series",
@@ -5096,25 +5485,37 @@
           "overlapStatus": "unresolved_with_other_qinghe_topics",
           "doNotAggregateAcrossRelatedTopics": true,
           "additionalLimits": [
-            "年度C/C+超6亿元可能覆盖其他主题，保持年度系列背景；不能与3月约5亿元、10月拟2.5亿元求和。"
+            "年度C/C+超6亿元可能覆盖其他主题，保持年度系列背景；不能与3月约5亿元、10月拟2.5亿元求和。",
+            "不把C或C+标签分配给3月、10月提案或Pre-IPO。",
+            "有限责任公司到股份有限公司的公司自述沿革，只作来源内身份背景，不作全局approved alias。",
+            "不将年度超6亿元与约5亿元、拟2.5亿元或半年报原始数值244,015,800.00相加。"
           ],
           "sourceEvidenceRefs": [
-            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/4"
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/4",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/5"
           ],
-          "detailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/3",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/4",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
-          "canonicalEventId": null
+          "canonicalEventId": null,
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/topicUpdates/3",
+          "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
+          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/3"
         }
       ],
       "relatedSourceIds": [
         "qinghe_amec_proposal",
         "qinghe_march",
         "qinghe_preipo",
-        "qinghe_timeline"
+        "qinghe_timeline",
+        "t5_qinghe_amec_h1_2026",
+        "t5_qinghe_amec_q3_2026_screen",
+        "t5_qinghe_unitednova_q3_2026_screen",
+        "t5_qinghe_tianchuang_march_copy"
       ],
       "supplementalRecordRefs": [
-        "docs/prelisting-primary-followup-20261130.json"
+        "docs/prelisting-primary-followup-20261130.json",
+        "docs/prelisting-targeted-followup-20261130.json"
       ],
       "secondaryLeads": [],
       "p0ReviewPacketRef": null,
@@ -5130,6 +5531,37 @@
           ],
           "text": "协议甲方18方提取完整，15家新列股东与3家原股东增资交叉吻合；仅代表拟认购名单。",
           "scope": "proposed_contract_parties"
+        }
+      ],
+      "companyContextEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/0",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/1",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/2",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/3",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/4",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/5",
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/6"
+      ],
+      "unallocatedAccountingOccurrenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/accountingOccurrence"
+      ],
+      "sourceSpecificNameHistoryRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sourceSpecificNameHistory"
+      ],
+      "continuationFindings": [
+        {
+          "sourceIds": [
+            "t5_qinghe_amec_h1_2026"
+          ],
+          "text": "中微H1印刷191页记载向青禾有限责任公司增资，本期原数244,015,800.00；小表未单标单位，人民币元只作交叉候选，正式金额仍为空。该记录归属1—6月，未分配给某一轮。",
+          "scope": "unallocated_accounting_occurrence_with_unit_limit"
+        },
+        {
+          "sourceIds": [
+            "qinghe_timeline"
+          ],
+          "text": "官网2026年项下称完成股份制改革并更名股份有限公司，2025年项下为有限责任公司；保留来源内自述，精确变更日、USCC延续及全局别名仍未核定。",
+          "scope": "issuer_self_reported_name_history_only"
         }
       ]
     },
@@ -7723,8 +8155,8 @@
       "company": "光梓科技",
       "track": "拟上市观察企业",
       "trackSlug": "track-6l9y0y",
-      "coverageSummary": "D+派生稿曾可读，另有数据库周报称E轮；标签和名单范围差异未解决。",
-      "nextEvidenceAction": "取得光梓或本轮投资方的原始文件，解决D+/E关系及参与机构范围，并确认实际认购载体。",
+      "coverageSummary": "D+/E冲突仍未解决；新增财通官方主体、九域管理人定义及官网检查范围，均未连接本轮认购。",
+      "nextEvidenceAction": "取得当事方原始交易材料及具体认购基金，明确D+与E对应关系；财通Q3主图仍待可读原件。",
       "fixedSourceTaskCount": 0,
       "fixedSourceTaskIds": [],
       "fixedQueueIndices": [],
@@ -7765,7 +8197,7 @@
             "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
             "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8"
           ],
-          "detailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/6",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/5",
           "evidenceState": "database_derived_reporting_with_round_label_conflict_primary_not_found",
           "windowStatus": "within_window_lead",
           "dateEvidence": {
@@ -7847,10 +8279,14 @@
             "D+与E是否同笔、不同交易或数据库差错尚未确定；主轮次保持未定，来源各自标签保留，不新增确认E轮。",
             "D+的财通资本与E周报的四家共同投资分别归因，不能跨来源合成获批投资人名单。",
             "周报明确依据张通社Link数据库；D+稿明确天眼查→证券之星整理→转载链，正文可读不等于当事方原始披露。",
-            "AIGBK先有成功可读快照，根代理后续复访超时，两次访问状态并列。周报整篇标题的数千万元属于其他公司，未填入光梓金额。"
+            "AIGBK先有成功可读快照，根代理后续复访超时，两次访问状态并列。周报整篇标题的数千万元属于其他公司，未填入光梓金额。",
+            "本轮12条新定向查询补到财通资本官方主体及九域管理人公告内定义，均未指明光梓2026年该笔实际认购载体。",
+            "财通Q3季报入口正文可读但主图抓取超时，未读报告；官网目录当前页无光梓标题不等于没有投资。",
+            "Photonic Tech .com投资者/新闻页只有索引文字，精确URL打开0行；历史Series C1未用于解释2026年D+/E。"
           ],
           "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
-          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/7"
+          "priorDetailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/6",
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/topicUpdateProposals/0"
         },
         {
           "researchTopicId": "research-six-08",
@@ -7904,10 +8340,21 @@
         "guangzi_official_home",
         "guangzi_tianyancha_derived_reprint",
         "guangzi_20261103_zhangtong_weekly_e",
-        "guangzi_zhangtong_weekly_sina_syndication_lead"
+        "guangzi_zhangtong_weekly_sina_syndication_lead",
+        "t5_guangzi_caitong_official_home",
+        "t5_guangzi_caitong_official_about",
+        "t5_guangzi_caitong_news_directory_1",
+        "t5_guangzi_caitong_news_directory_2",
+        "t5_guangzi_caitong_fund_directory",
+        "t5_guangzi_caitong_q3_2026_page",
+        "t5_guangzi_caitong_q3_2026_image",
+        "t5_guangzi_photonic_com_investors",
+        "t5_guangzi_photonic_com_news",
+        "t5_guangzi_jiuyu_manager_legal_context"
       ],
       "supplementalRecordRefs": [
-        "docs/prelisting-primary-followup-20261130.json"
+        "docs/prelisting-primary-followup-20261130.json",
+        "docs/prelisting-targeted-followup-20261130.json"
       ],
       "secondaryLeads": [],
       "p0ReviewPacketRef": null,
@@ -7924,6 +8371,38 @@
           ],
           "text": "D+链仅列财通资本；E周报列祥峰、九域、财通、交银国信私募。保留两组来源主张，不裁决同笔或另笔。",
           "scope": "unresolved_round_label_and_participant_scope"
+        }
+      ],
+      "companyContextEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/0",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/1",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/2",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/3",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/4",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/5",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/6",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/7",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/8",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/9",
+        "docs/prelisting-targeted-followup-20261130.json#/research/guangzi/sources/10"
+      ],
+      "continuationFindings": [
+        {
+          "sourceIds": [
+            "t5_guangzi_caitong_official_about",
+            "t5_guangzi_jiuyu_manager_legal_context"
+          ],
+          "text": "财通官网自述法律主体为浙江财通资本投资有限公司，肯特公告定义九域管理人；两者都没有给出光梓该笔认购连接，不能移作实际出资人。",
+          "scope": "manager_identity_context_not_subscriber"
+        },
+        {
+          "sourceIds": [
+            "t5_guangzi_caitong_q3_2026_page",
+            "t5_guangzi_caitong_q3_2026_image",
+            "t5_guangzi_photonic_com_investors"
+          ],
+          "text": "财通Q3入口显示11/6，URL路径11/9另存；正文主体图片超时未读。发行方.com投资者页仅搜索索引，精确URL打开0行，未提升为完整正文。",
+          "scope": "page_image_and_index_access_boundary"
         }
       ]
     },
@@ -9175,8 +9654,8 @@
       "company": "欣旺达动力",
       "track": "拟上市观察企业",
       "trackSlug": "track-6l9y0y",
-      "coverageSummary": "C轮新增会计进展；C+天齐1.5亿已实施完成；C++待核；C+++已有付款及登记。",
-      "nextEvidenceAction": "补C轮各方付款或明确完成文件、阳光电源C+6.55亿元及北京理想汽车C++26.5亿元的原始完成披露。",
+      "coverageSummary": "C轮新增联赢5000万元单方会计记录；C全额到账、C+阳光电源和C++北京理想完成缺口保留。",
+      "nextEvidenceAction": "取得C轮13方的逐笔或整轮到账证明，以及阳光电源6.55亿元、北京理想26.5亿元的原始完成披露。",
       "fixedSourceTaskCount": 0,
       "fixedSourceTaskIds": [],
       "fixedQueueIndices": [],
@@ -9207,13 +9686,17 @@
           "sourceIds": [
             "sunwoda_c",
             "t4_sunwoda_h1_2026",
-            "t4_sunwoda_reserve_conversion_2026_039"
+            "t4_sunwoda_reserve_conversion_2026_039",
+            "t5_sunwoda_uwlaser_initial_2026_020",
+            "t5_sunwoda_uwlaser_h1_2026"
           ],
-          "stageAsReported": "原提案后已有同额现金对价／股权变动的会计进展证据；全额到账与法律交割日期仍未直接证明。",
+          "stageAsReported": "保留6月整体会计进展；新增联赢激光5000万元单方会计投资记录。13方全额到账与法律交割仍未直接证明。",
           "exactClosingDate": null,
           "disclosedDates": [
             "2026-05-27",
-            "2026-08-27"
+            "2026-08-27",
+            "2026-05-28",
+            "2026-08-26"
           ],
           "organizationRolesBySource": [
             {
@@ -9269,6 +9752,22 @@
               "equityChangeMonth": "2026-06",
               "dateType": "accounting_equity_change_month",
               "allSubscribersPaidConfirmed": false
+            },
+            {
+              "sourceId": "t5_sunwoda_uwlaser_initial_2026_020",
+              "stageAsReported": "拟投资，尚未最终完成",
+              "dateAsDisplayed": "2026-05-28",
+              "subscriberLegalName": "深圳市联赢激光股份有限公司"
+            },
+            {
+              "sourceId": "t5_sunwoda_uwlaser_h1_2026",
+              "stageAsReported": "其他权益工具投资项下确认本期追加投资",
+              "dateAsDisplayed": "2026-08-26",
+              "dateType": "disclosure_date",
+              "accountingPeriodEnd": "2026-06-30",
+              "subscriberLegalName": "深圳市联赢激光股份有限公司",
+              "isPaymentStatement": false,
+              "isImplementationCompletedStatement": false
             }
           ],
           "amountAssertionsBySource": [
@@ -9287,20 +9786,41 @@
               "amountScope": "accounting_cash_consideration_in_equity_change_note",
               "linkedProposedAmountSourceId": "sunwoda_c",
               "linkedProposedAmountCNY": 1679800000
+            },
+            {
+              "sourceId": "t5_sunwoda_uwlaser_initial_2026_020",
+              "amountAsReported": "5,000万元",
+              "amountCNY": 50000000,
+              "amountScope": "single_subscriber_proposed_cash_subscription",
+              "newShares": 26406035,
+              "sharesAreNotFinancingAmount": true
+            },
+            {
+              "sourceId": "t5_sunwoda_uwlaser_h1_2026",
+              "amountAsReported": "50,000,000.00元",
+              "amountCNY": 50000000,
+              "amountScope": "named_target_accounting_additional_investment",
+              "accountingClosingBalanceCNY": 50000000,
+              "notBankPaymentEvidence": true
             }
           ],
           "additionalLimits": [
             "13方名单来自本篇拟认购列表，未从后续股东表添加股东。",
             "半年报在2026年6月权益变动项下列同额现金对价；与C轮的连接是金额、目标名称及增资后股本匹配的研究推断。",
             "半年报关键表未写C轮公告编号或13家认购人，未直接确认全部认购款到账；精确付款、交割和登记日仍为空。",
-            "40.03%→27.18%的股权变化可能包括资本公积定向转增，不全部归因现金C轮；非现金转增不计融资现金。"
+            "40.03%→27.18%的股权变化可能包括资本公积定向转增，不全部归因现金C轮；非现金转增不计融资现金。",
+            "联赢5/28公告披露单方拟出资5000万元、认购26,406,035股且交易尚未最终完成；其H1具名表列本期追加投资和期末余额均5000万元。",
+            "8/26是联赢半年报披露日，6/30是会计期末；追加投资不是银行付款证明，不证明13方整轮到账或法律交割。",
+            "单方连接与欣旺达5/27 C公告的法律主体、USCC、金额、股数及13方名单交叉匹配；不只依据品牌和相近日期。"
           ],
           "sourceEvidenceRefs": [
             "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/21",
             "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/0",
-            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/4"
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/4",
+            "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/0",
+            "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/1"
           ],
-          "detailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/9",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/6",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
           "canonicalEventId": null,
@@ -9327,7 +9847,27 @@
           "registrationDateAsDisclosed": null,
           "allSubscribersPaymentConfirmedByDate": null,
           "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
-          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/0"
+          "priorDetailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/9",
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/topicSuggestions/0",
+          "investorProgress": [
+            {
+              "subscriberLegalName": "深圳市联赢激光股份有限公司",
+              "sourceIds": [
+                "t5_sunwoda_uwlaser_initial_2026_020",
+                "t5_sunwoda_uwlaser_h1_2026"
+              ],
+              "proposedSubscriptionCNY": 50000000,
+              "newShares": 26406035,
+              "accountingAdditionalInvestmentCNY": 50000000,
+              "accountingPeriodEnd": "2026-06-30",
+              "paymentConfirmedByDate": null,
+              "implementationCompletedByDate": null,
+              "agreementSignedDate": null,
+              "exactPaymentDate": null,
+              "exactCompletionDate": null,
+              "registrationDate": null
+            }
+          ]
         },
         {
           "researchTopicId": "research-sunwoda-cplus",
@@ -9342,7 +9882,7 @@
             "t4_sunwoda_tianqi_q3_2026_061",
             "t4_sunwoda_cplus_registration_secondary"
           ],
-          "stageAsReported": "C+中的射洪天齐1.5亿元认购已确认实施完成（by10/26）；阳光电源及整轮到账仍未直接确认。",
+          "stageAsReported": "保留射洪天齐单方1.5亿元截至10/26披露已实施完成；阳光电源6.55亿元及整轮8.05亿元到账仍无新增直接确认。",
           "exactClosingDate": null,
           "disclosedDates": [
             "2026-07-24",
@@ -9452,7 +9992,7 @@
             "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/3",
             "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/5"
           ],
-          "detailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/10",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/7",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
           "canonicalEventId": null,
@@ -9500,10 +10040,18 @@
             "天齐1.5亿元、7,921.8106万股对应同一认购：8/13签约，截至10/26三季报披露日已实施完成。",
             "10/26是完成披露上限，不是精确完成日，也不能用9/30报告期末替代；付款和登记具体日期未给出。",
             "完成范围仅天齐锂业（射洪）有限公司；阳光电源6.55亿元和C+整轮8.05亿元的全额到账仍待核。",
-            "9/3工商变更二次报道仅为补充线索，不能替代两方各自付款凭据。"
+            "9/3工商变更二次报道仅为补充线索，不能替代两方各自付款凭据。",
+            "本轮核对阳光电源H1、Q3，返回财务投资及现金流为汇总，未点名连接6.55亿元这笔认购；不据有限检索作未投资判断。"
           ],
           "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
-          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/1"
+          "priorDetailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/10",
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/topicSuggestions/1",
+          "sungrowProposedSubscriptionCNY": 655000000,
+          "sungrowSubscriberLegalName": "阳光电源股份有限公司",
+          "sungrowAgreementSignedDate": null,
+          "sungrowImplementationCompletedByDate": null,
+          "sungrowPaymentConfirmedByDate": null,
+          "sungrowExactPaymentDate": null
         },
         {
           "researchTopicId": "research-sunwoda-cpp",
@@ -9514,7 +10062,7 @@
           "sourceIds": [
             "sunwoda_cpp"
           ],
-          "stageAsReported": "保留9/5初始拟增资／拟签协议，补充标明付款与完成进展尚未直接核实。",
+          "stageAsReported": "仍沿用9/5初始拟签协议阶段；本轮原始财报检查未补到北京理想26.5亿元对应的签约、付款、登记或实施完成原文。",
           "exactClosingDate": null,
           "disclosedDates": [
             "2026-09-05"
@@ -9563,7 +10111,7 @@
           "sourceEvidenceRefs": [
             "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/23"
           ],
-          "detailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/11",
+          "detailRef": "docs/prelisting-targeted-followup-20261130.json#/topicUpdates/8",
           "queueIndices": [],
           "humanReviewStatus": "not_adjudicated",
           "canonicalEventId": null,
@@ -9575,10 +10123,17 @@
             "相邻轮次的注册资本和股东比例连续性不等于现金付款证据。"
           ],
           "additionalLimits": [
-            "本轮有界补查仍未取得北京理想汽车有限公司26.5亿元该笔明确付款或实施完成的原始后续披露；股本连续和股东列名不作为付款证明。"
+            "本轮有界补查仍未取得北京理想汽车有限公司26.5亿元该笔明确付款或实施完成的原始后续披露；股本连续和股东列名不作为付款证明。",
+            "理想11/25 Q3披露中的长期投资和现金流为汇总；未定位欣旺达该笔26.5亿元进展。Li Auto Inc.报告主体不替代北京理想汽车有限公司认购主体。"
           ],
           "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication",
-          "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/2"
+          "priorDetailRef": "docs/prelisting-primary-followup-20261130.json#/topicUpdates/11",
+          "targetedFollowupRef": "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/topicSuggestions/2",
+          "subscriberLegalName": "北京理想汽车有限公司",
+          "proposedSubscriptionCNY": 2650000000,
+          "agreementSignedDate": null,
+          "implementationCompletedByDate": null,
+          "paymentConfirmedByDate": null
         },
         {
           "researchTopicId": "research-sunwoda-cppp",
@@ -9739,10 +10294,16 @@
         "t4_sunwoda_tianqi_h1_2026",
         "t4_sunwoda_tianqi_q3_2026_061",
         "t4_sunwoda_reserve_conversion_2026_039",
-        "t4_sunwoda_cplus_registration_secondary"
+        "t4_sunwoda_cplus_registration_secondary",
+        "t5_sunwoda_uwlaser_initial_2026_020",
+        "t5_sunwoda_uwlaser_h1_2026",
+        "t5_sunwoda_sungrow_q3_2026_078_checked",
+        "t5_sunwoda_sungrow_h1_2026_059_checked",
+        "t5_sunwoda_liauto_q3_2026_checked"
       ],
       "supplementalRecordRefs": [
-        "docs/prelisting-primary-followup-20261130.json"
+        "docs/prelisting-primary-followup-20261130.json",
+        "docs/prelisting-targeted-followup-20261130.json"
       ],
       "secondaryLeads": [],
       "p0ReviewPacketRef": null,
@@ -9767,6 +10328,30 @@
           ],
           "text": "天齐C+单笔1.5亿元已由8/13签约连接至截至10/26披露实施完成；不将其扩展为整轮8.05亿元到账。",
           "scope": "single_subscriber_implementation_progress"
+        }
+      ],
+      "companyContextEvidenceRefs": [
+        "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/2",
+        "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/3",
+        "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/4"
+      ],
+      "continuationFindings": [
+        {
+          "sourceIds": [
+            "t5_sunwoda_uwlaser_initial_2026_020",
+            "t5_sunwoda_uwlaser_h1_2026"
+          ],
+          "text": "联赢5/28拟投资5000万元、认购26,406,035股；半年报第136页明确该目标本期追加投资及期末余额均5000万元。只支持单方会计进展，付款和实施完成未直接确认。",
+          "scope": "single_subscriber_accounting_progress"
+        },
+        {
+          "sourceIds": [
+            "t5_sunwoda_sungrow_q3_2026_078_checked",
+            "t5_sunwoda_sungrow_h1_2026_059_checked",
+            "t5_sunwoda_liauto_q3_2026_checked"
+          ],
+          "text": "阳光H1/Q3与理想Q3所查财务投资及现金流仅为汇总，未取得对应6.55亿元或26.5亿元认购的具名完成陈述；不据此断言未投资。",
+          "scope": "bounded_nonprobative_checks"
         }
       ]
     }
@@ -9812,6 +10397,50 @@
       "fixedSourceTaskCount": 60,
       "confirmedActualTransactionCountInWindow": null,
       "confirmedActualFinancingAmountInWindow": null
+    },
+    "changesAreResearchOnly": true,
+    "priorSourceAccessEvidenceRetained": true
+  },
+  "targetedFollowup": {
+    "recordRef": "docs/prelisting-targeted-followup-20261130.json",
+    "readableRef": "docs/prelisting-targeted-followup-20261130.md",
+    "reviewRef": "docs/prelisting-targeted-followup-review-20261130.json",
+    "baselineDocumentHead": "6d5089472fbc1a00f6b7caa118e41294f5c084e8",
+    "researchDate": "2026-11-30",
+    "summary": {
+      "companyCount": 4,
+      "companies": [
+        "青禾晶元",
+        "欣旺达动力",
+        "光梓科技",
+        "芯联动力"
+      ],
+      "existingTopicsUpdated": 9,
+      "newResearchTopics": 0,
+      "totalResearchTopicsStill": 69,
+      "sourceObservationsThisPacket": 26,
+      "sourceCatalogCountBefore": 143,
+      "newSourceIds": 22,
+      "sourceCatalogCountAfter": 165,
+      "previouslyKnownP0SourcesNewlyCataloged": 2,
+      "newlyCatalogedSourcesNotPreviouslyInP0": 20,
+      "existingCatalogSourceRevisits": 4,
+      "newSourceIdsAreNotNewIndependentOrigins": true,
+      "sourceObservationCountIsNotIndependentSourceOrTransactionCount": true,
+      "noFixedTaskCompanyBaselineSourceRecords": 46,
+      "noFixedTaskCompanyPreviousSourceIds": 64,
+      "noFixedTaskCompanyNewSourceIds": 19,
+      "noFixedTaskCompanyCurrentSourceIds": 83,
+      "targetedQueriesIssued": 48,
+      "targetedQueryResultsUsed": 48,
+      "queryCountBoundary": "青禾12、欣旺达14、光梓12、芯联10；有限检索不证明公开信息穷尽。",
+      "fixedExactOriginalBodyTaskCount": 44,
+      "fixedSourceTaskCount": 60,
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null,
+      "goldPromotions": 0,
+      "humanAdjudications": 0,
+      "approvedAliases": 0
     },
     "changesAreResearchOnly": true,
     "priorSourceAccessEvidenceRetained": true
