@@ -111,7 +111,7 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         self.assertIn('--base "$GITHUB_SHA"', text)
         self.assertIn('--target "$target_ref"', text)
         self.assertIn("git fetch origin main", text)
-        self.assertIn("supersede_if_refresh_inputs_changed origin/main", text)
+        self.assertIn('supersede_if_refresh_inputs_changed "$target_ref"', text)
         self.assertNotIn("supersede_if_refresh_inputs_changed HEAD", text)
         self.assertIn("superseded=true", text)
         self.assertIn("Restart superseded refresh from current main", text)
@@ -119,11 +119,13 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         self.assertIn("gh workflow run scheduled-sync.yml --ref main", text)
         self.assertIn("Full refresh superseded", text)
 
-        rebase_block = text.split("git pull --rebase -X theirs origin main", 1)[1]
-        supersede = rebase_block.index("supersede_if_refresh_inputs_changed origin/main")
-        governance = rebase_block.index("python tools/tracking_source_governance.py\n")
-        validate = rebase_block.index("python tools/validate_full_refresh.py")
-        self.assertLess(supersede, governance)
+        retry_block = text.split("for attempt in 1 2 3; do", 1)[1]
+        supersede = retry_block.index('supersede_if_refresh_inputs_changed "$target_ref"')
+        rebase = retry_block.index('git rebase "$target_ref"')
+        governance = retry_block.index("python tools/tracking_source_governance.py\n")
+        validate = retry_block.index("python tools/validate_full_refresh.py")
+        self.assertLess(supersede, rebase)
+        self.assertLess(rebase, governance)
         self.assertLess(governance, validate)
 
     def test_superseded_refresh_does_not_publish_source_health_or_reconcile(self) -> None:
@@ -151,7 +153,7 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
 
     def test_rebase_recanonicalizes_source_health_without_double_counting_streaks(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
-        rebase_block = text.split("git pull --rebase -X theirs origin main", 1)[1]
+        rebase_block = text.split('git rebase "$target_ref"', 1)[1]
         normalize = rebase_block.index("python tools/source_health_summary.py\n")
         governance_apply = rebase_block.index("python tools/tracking_source_governance.py\n")
         governance_check = rebase_block.index("python tools/tracking_source_governance.py --check")
@@ -163,7 +165,7 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
 
     def test_health_driven_governance_is_persisted_and_tracking_is_rebuilt(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
-        rebase_block = text.split("git pull --rebase -X theirs origin main", 1)[1]
+        rebase_block = text.split('git rebase "$target_ref"', 1)[1]
         governance = rebase_block.index("python tools/tracking_source_governance.py\n")
         enrich = rebase_block.index("python tools/enrich_tracking_snapshot.py")
         validate = rebase_block.index("python tools/validate_full_refresh.py")
@@ -176,7 +178,7 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
 
     def test_rebase_rebuilds_quality_gate_before_full_refresh_validation(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
-        rebase_block = text.split("git pull --rebase -X theirs origin main", 1)[1]
+        rebase_block = text.split('git rebase "$target_ref"', 1)[1]
         retention = rebase_block.index("python tools/snapshot_retention.py")
         rebuild = rebase_block.index("python tools/refresh_article_quality_gate.py")
         finalize = rebase_block.index("python tools/finalize_full_refresh.py")
@@ -215,8 +217,38 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         self.assertIn("UNCOMMITTED=$(git status --short)", commit_block)
         self.assertLess(
             commit_block.index("UNCOMMITTED=$(git status --short)"),
-            commit_block.index("git pull --rebase -X theirs origin main"),
+            commit_block.index('git rebase "$target_ref"'),
         )
+
+    def test_full_refresh_uses_latest_main_under_lock_and_skips_stale_crawl(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        crawl = text.split("  crawl:\n", 1)[1]
+        self.assertIn("ref: main", crawl)
+        self.assertIn("id: locked-base", crawl)
+        self.assertIn('FULL_REFRESH_BASE=$(git rev-parse HEAD)', crawl)
+        self.assertIn('--target "$FULL_REFRESH_BASE"', crawl)
+        self.assertIn('>> "$GITHUB_ENV"', crawl)
+        self.assertLess(crawl.index("ref: main"), crawl.index("id: locked-base"))
+        self.assertLess(crawl.index("id: locked-base"), crawl.index("python tools/prepare_full_refresh.py"))
+        for step in crawl.split("      - name: ")[2:]:
+            if step.startswith("Sync persistent"):
+                break
+            self.assertIn("if: steps.locked-base.outputs.current == 'true'", step.split("        run:", 1)[0])
+        restart = crawl.split("      - name: Restart superseded refresh", 1)[1]
+        self.assertIn("steps.locked-base.outputs.current == 'false'", restart)
+
+    def test_publication_guards_protected_paths_before_every_rebase(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('--snapshot-base "$FULL_REFRESH_BASE"', text)
+        self.assertIn('--protected-paths "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"', text)
+        self.assertNotIn("git pull --rebase -X theirs", text)
+        retry = text.split("for attempt in 1 2 3; do", 1)[1]
+        self.assertLess(retry.index("git fetch origin main"), retry.index("target_ref=$(git rev-parse origin/main)"))
+        self.assertLess(retry.index("target_ref=$(git rev-parse origin/main)"), retry.index('supersede_if_refresh_inputs_changed "$target_ref"'))
+        self.assertLess(retry.index('supersede_if_refresh_inputs_changed "$target_ref"'), retry.index('git rebase "$target_ref"'))
+        self.assertLess(retry.index('git rebase "$target_ref"'), retry.index("python tools/validate_full_refresh.py"))
+        self.assertIn("git push origin HEAD:main", retry)
+        self.assertNotIn("git push --force", retry)
 
 
 if __name__ == "__main__":
