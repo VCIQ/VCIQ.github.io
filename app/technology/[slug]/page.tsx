@@ -14,6 +14,7 @@ import {
 import { heatMethodology, snapshotDate } from "@/lib/intelligence-data";
 import { reportContent } from "@/lib/research-content";
 import { buildTrackWatchlistLink } from "@/lib/tracking-admin-link";
+import { selectTrackCompanyDisplayNames } from "@/lib/track-company-display";
 import {
   eventsForTrackedSector,
   getTrackedSector,
@@ -22,20 +23,6 @@ import {
 import styles from "./sector-detail.module.css";
 
 const genericCompanies = new Set(["", "科技产业", "AI 研究", "未分类"]);
-
-function unique(values: string[], limit = 20): string[] {
-  const result: string[] = [];
-  const seen = new Set<string>();
-  for (const raw of values) {
-    const value = raw.replace(/\s+/g, " ").trim();
-    const key = value.toLocaleLowerCase("zh-CN");
-    if (!value || seen.has(key)) continue;
-    result.push(value);
-    seen.add(key);
-    if (result.length >= limit) break;
-  }
-  return result;
-}
 
 function emptyEventMessage(status: string, message: string): string {
   if (status === "pending") {
@@ -86,11 +73,10 @@ export default async function SectorDetail({
   const observedCompanies = events
     .map((event) => event.company)
     .filter((company) => !genericCompanies.has(company));
-  const customCompanies = unique([
-    ...sector.tracking.sampleCompanies,
-    ...observedCompanies,
-  ]).filter(
-    (name) => !catalogCompanyNames.has(name.toLocaleLowerCase("zh-CN")),
+  const customCompanies = selectTrackCompanyDisplayNames(
+    sector.tracking.sampleCompanies,
+    observedCompanies,
+    catalogCompanyNames,
   );
   const institutionRelations = getSectorInstitutionRelations(
     {
