@@ -478,6 +478,22 @@ def normalize_date(value: str | int | float | None) -> str | None:
             return parsed.isoformat()
         except ValueError:
             pass
+    # Bing's Chinese-market RSS localizes both weekday and month in an
+    # otherwise RFC-style publication date. Parse only this explicit format;
+    # do not infer a date from missing or ambiguous text.
+    localized_rss = re.fullmatch(
+        r"(?:周|星期)[一二三四五六日天][,，]\s*(\d{1,2})\s+(\d{1,2})月"
+        r"\s+(\d{4})\s+(\d{2}):(\d{2}):(\d{2})\s+(?:GMT|UTC)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if localized_rss:
+        day, month, year, hour, minute, second = map(int, localized_rss.groups())
+        try:
+            parsed = datetime(year, month, day, hour, minute, second).date()
+        except ValueError:
+            return None
+        return parsed.isoformat() if parsed <= latest_allowed else None
     try:
         parsed_dt = parsedate_to_datetime(text)
         if parsed_dt:
@@ -1499,11 +1515,24 @@ def _crawl_config_source(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     started = time.monotonic()
     body = fetch_text(spec["url"], user_agent)
+    raw_feed_entries: int | None = None
     if spec.get("adapter") == "sina_json":
         articles = parse_sina_items(body, spec)
     elif spec.get("adapter") == "mittrchina_json":
         articles = parse_mittrchina_items(body, spec)
     else:
+        # Preserve the legacy scanned/accepted counters; record the actual
+        # pre-filter RSS/Atom volume separately for source coverage diagnosis.
+        # A compatibility adapter may recover non-XML responses, in which
+        # case the raw entry count is unknown rather than zero.
+        try:
+            root = ET.fromstring(body)
+            if _xml_local(root.tag) in {"rss", "feed", "rdf"}:
+                raw_feed_entries = sum(
+                    _xml_local(node.tag) in {"item", "entry"} for node in root.iter()
+                )
+        except ET.ParseError:
+            pass
         articles = parse_feed_items(body, spec)
     elapsed = time.monotonic() - started
     print(
@@ -1511,7 +1540,7 @@ def _crawl_config_source(
         file=sys.stderr,
     )
     status_value = "ok" if articles else "empty"
-    return articles, _status(
+    status = _status(
         spec["id"],
         spec["name"],
         status_value,
@@ -1519,6 +1548,9 @@ def _crawl_config_source(
         len(articles),
         platform=spec.get("platform", spec["name"]),
     )
+    if raw_feed_entries is not None:
+        status["rssRawEntries"] = raw_feed_entries
+    return articles, status
 
 
 def _crawl_config_group(
