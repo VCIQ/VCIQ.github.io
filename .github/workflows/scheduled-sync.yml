@@ -157,11 +157,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Resolve main only after acquiring the shared repository writer lock.
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Recheck live inputs and capture the locked main baseline
+        id: locked-base
+        run: |
+          set -euo pipefail
+          FULL_REFRESH_BASE=$(git rev-parse HEAD)
+          echo "FULL_REFRESH_BASE=$FULL_REFRESH_BASE" >> "$GITHUB_ENV"
+          python tools/full_refresh_input_guard.py \
+            --base "$GITHUB_SHA" \
+            --target "$FULL_REFRESH_BASE" \
+            --github-output "$GITHUB_OUTPUT"
       - name: Validate source, disclosure, retention and automation plans
+        if: steps.locked-base.outputs.current == 'true'
         run: |
           python -m py_compile \
             tools/http_request_policy.py \
@@ -237,73 +250,103 @@ jobs:
             tests.test_pipeline_control
           python tools/run_pipeline.py check
       - name: Require a normalized automatic source registry
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/tracking_source_governance.py --check
       - name: Start a clean full-source status ledger
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/prepare_full_refresh.py
       - name: Crawl core, tracking, professional media, X and WeChat sources
+        if: steps.locked-base.outputs.current == 'true'
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: python tools/crawl_with_wechat_registry.py --source all
       - name: Require executed professional media groups and original-domain articles
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_professional_media_snapshot.py --require-articles
       - name: Crawl A-share and Hong Kong exchange disclosures
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/crawl_listed_company_disclosures.py
       - name: Resolve A-share documents through CNINFO structured data
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/cninfo_structured_disclosures.py --require-events
       - name: Validate A-share and Hong Kong disclosure coverage
+        if: steps.locked-base.outputs.current == 'true'
         run: |
           python tools/crawl_listed_company_disclosures.py --validate-only --require-events
           python tools/cninfo_structured_disclosures.py --check --require-events
       - name: Publish verified US filing baselines
+        if: steps.locked-base.outputs.current == 'true'
         run: python -m tools.publish_us_ir_baselines
       - name: Refresh US filings through live official sources
+        if: steps.locked-base.outputs.current == 'true'
         run: python -m tools.us_ir_baseline_disclosures
       - name: Require complete listed-company disclosure coverage
+        if: steps.locked-base.outputs.current == 'true'
         run: python -m tools.us_ir_baseline_disclosures --check --require-events
       - name: Crawl all fixed and user-configured official company sources
+        if: steps.locked-base.outputs.current == 'true'
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: python tools/eastmoney_transport.py
       - name: Crawl listed market profiles trends and quote metrics
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/refresh_market_profiles_enriched.py
       - name: Migrate legacy entity attribution
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/migrate_article_entities.py
       - name: Refine Eastmoney snapshot
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/refine_eastmoney_snapshot.py
       - name: Backfill tracking sectors and coverage
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/enrich_tracking_snapshot.py
       - name: Refresh people and publish the next research agenda and queue
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/refresh_people_profiles_with_video.py
       - name: Apply rolling newest-first article retention
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/snapshot_retention.py
       - name: Rebuild the person research plan from final retained inputs
+        if: steps.locked-base.outputs.current == 'true'
         run: |
           python tools/person_research_agent.py
           python tools/person_research_scheduler.py
       - name: Finalize full refresh audit
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/finalize_full_refresh.py
       - name: Update cross-run source health
+        if: steps.locked-base.outputs.current == 'true'
         id: source-health
         run: python tools/update_source_health.py
       - name: Require canonical source health summary
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/source_health_summary.py --check
       - name: Validate rolling article retention
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/snapshot_retention.py --check
       - name: Validate data quality
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/crawl_articles.py --validate-only
       - name: Validate complete source coverage
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_full_refresh.py
       - name: Validate Eastmoney snapshot
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_eastmoney_snapshot.py
       - name: Validate user source coverage
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_user_source_coverage.py
       - name: Validate listed market profiles
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_market_profiles.py
       - name: Validate tracked people profiles
+        if: steps.locked-base.outputs.current == 'true'
         run: python tools/refresh_people_profiles_with_video.py --offline --validate-only
       - name: Test crawler
+        if: steps.locked-base.outputs.current == 'true'
         run: python -m unittest discover -s tests -p "test_*.py"
       - name: Commit semantically changed public data
+        if: steps.locked-base.outputs.current == 'true'
         id: data-update
         shell: bash
         run: |
@@ -332,13 +375,15 @@ jobs:
             local guard_json current
             guard_json=$(python tools/full_refresh_input_guard.py \
               --base "$GITHUB_SHA" \
-              --target "$target_ref")
+              --target "$target_ref" \
+              --snapshot-base "$FULL_REFRESH_BASE" \
+              --protected-paths "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}") || exit 1
             echo "$guard_json"
-            current=$(printf '%s' "$guard_json" | python -c 'import json,sys; print(str(json.load(sys.stdin)["current"]).lower())')
+            current=$(printf '%s' "$guard_json" | python -c 'import json,sys; print(str(json.load(sys.stdin)["current"]).lower())') || exit 1
             if [ "$current" = "true" ]; then
               return 1
             fi
-            echo "A newer commit changed live full-refresh inputs while this crawl was running."
+            echo "A newer commit changed live inputs or protected snapshot paths; refusing to merge incompatible refresh batches."
             echo "::notice title=Full refresh superseded::Discarding this unpushed snapshot and scheduling a fresh refresh from current main."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "superseded=true" >> "$GITHUB_OUTPUT"
@@ -348,7 +393,8 @@ jobs:
           # A long network crawl must never publish a hybrid snapshot against
           # newer source/tracking/runtime inputs it did not actually execute.
           git fetch origin main
-          if supersede_if_refresh_inputs_changed origin/main; then
+          target_ref=$(git rev-parse origin/main)
+          if supersede_if_refresh_inputs_changed "$target_ref"; then
             exit 0
           fi
 
@@ -384,20 +430,18 @@ jobs:
           fi
 
           for attempt in 1 2 3; do
-            # Rebase swaps ours/theirs: "theirs" keeps this run's freshly
-            # generated snapshot when main changed the same data file.
-            git pull --rebase -X theirs origin main
-
-            # Compare the run's original live inputs only with current remote main.
-            # Rebased HEAD may also contain this run's own health-driven governance
-            # cleanup, which is an output of the crawl rather than a superseding input.
-            if supersede_if_refresh_inputs_changed origin/main; then
+            # Check the exact remote commit before rebasing. Git's textual merge
+            # can combine disjoint JSON array edits even with -X theirs, producing
+            # duplicate source IDs and mixing observation batches.
+            git fetch origin main
+            target_ref=$(git rev-parse origin/main)
+            if supersede_if_refresh_inputs_changed "$target_ref"; then
               exit 0
             fi
+            git rebase "$target_ref"
 
-            # Rebase may combine the latest source rows with an older root summary.
-            # Rebuild only aggregate fields; do not run update_source_health.py again
-            # because that would advance failure/recovery streaks twice in one crawl.
+            # Only unrelated remote changes can reach this point. Rebuild aggregate
+            # fields without advancing failure/recovery streaks a second time.
             python tools/source_health_summary.py
 
             # A source can cross its never-productive quarantine threshold during
@@ -474,11 +518,11 @@ jobs:
             gh issue close "$ISSUE_NUMBER" --reason completed
           fi
       - name: Restart superseded refresh from current main
-        if: always() && steps.data-update.outcome == 'success' && steps.data-update.outputs.superseded == 'true'
+        if: always() && (steps.locked-base.outputs.current == 'false' || (steps.data-update.outcome == 'success' && steps.data-update.outputs.superseded == 'true'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Full refresh inputs changed during the crawl; start a clean run from current main."
+          echo "Full refresh inputs or protected outputs changed; start a clean run from current main."
           gh workflow run scheduled-sync.yml --ref main
       - name: Continue through entity reconciliation before publication
         if: always() && steps.data-update.outcome == 'success' && steps.data-update.outputs.superseded != 'true'
