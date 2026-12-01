@@ -66,7 +66,7 @@ def _failure_kind(error: Any) -> str:
         code = error.code
     else:
         message = str(error).casefold()
-        match = re.search(r"http(?:\\s+error|\\s+status)?[ :]+(\\d{3})", message)
+        match = re.search(r"http(?:\s+error|\s+status)?[ :]+(\d{3})", message)
         code = int(match.group(1)) if match else 0
     message = str(error).casefold()
     if "cooldown" in message and ("captcha" in message or "anti-spider" in message):
