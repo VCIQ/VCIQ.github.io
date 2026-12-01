@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import unittest
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -198,6 +198,8 @@ class WeChatSogouBridgeRoutingTest(unittest.TestCase):
         self.assertEqual(articles, [expected_article])
         self.assertEqual(status["accepted"], 1)
         self.assertEqual(status["discoveryProvider"], "sogou-weixin")
+        self.assertEqual(status["wechatDiscoveryDiagnostics"]["sogou"]["discoveryOutcome"], "results")
+        self.assertNotIn("fallback", status["wechatDiscoveryDiagnostics"])
 
     def test_source_without_public_index_calls_original_after_sogou_failure(self) -> None:
         spec = self._spec(public_indexes=False)
@@ -245,6 +247,96 @@ class WeChatSogouBridgeRoutingTest(unittest.TestCase):
         self.assertEqual(articles, fallback_articles)
         self.assertEqual(status["status"], "partial")
         self.assertEqual(status["accepted"], 1)
+
+    def test_both_failed_providers_keep_distinct_bounded_reason_codes(self) -> None:
+        spec = self._spec(public_indexes=False)
+        original = Mock(return_value=([], {
+            "status": "error", "scanned": 0, "accepted": 0, "failed": 1,
+            "error": "HTTP Error 429: Too Many Requests",
+        }))
+        original._wechat_sogou_primary = False
+        wechat = SimpleNamespace(crawl_wechat_source=original)
+        bridge.install(wechat)
+
+        with patch.object(bridge.wechat_sogou_index, "discover", side_effect=
+            bridge.wechat_sogou_index.SogouUnavailable("Sogou CAPTCHA cooldown is active")):
+            articles, status = wechat.crawl_wechat_source(spec, "agent", self._crawler())
+
+        self.assertEqual(articles, [])
+        self.assertEqual(status["status"], "error")
+        self.assertTrue(status["retainedPrevious"])
+        diag = status["wechatDiscoveryDiagnostics"]
+        self.assertEqual(diag["sogou"]["discoveryFailureKind"], "captcha-cooldown")
+        self.assertEqual(diag["sogou"]["discoveryOutcome"], "failed")
+        self.assertEqual(diag["fallback"]["failureKind"], "rate-limited")
+        self.assertEqual(diag["fallback"]["failed"], 1)
+        self.assertIn("No verified public WeChat article", status["error"])
+
+    def test_empty_result_is_not_reported_as_a_transport_failure(self) -> None:
+        spec = self._spec(public_indexes=False)
+        original = Mock(return_value=([], {
+            "status": "empty", "scanned": 0, "accepted": 0, "failed": 0,
+        }))
+        original._wechat_sogou_primary = False
+        wechat = SimpleNamespace(crawl_wechat_source=original)
+        bridge.install(wechat)
+        with patch.object(bridge.wechat_sogou_index, "discover", return_value=([], {
+            "provider": "sogou-weixin", "scanned": 0, "resolved": 0, "failed": 0,
+            "queryAttempts": [{"query": "company", "scanned": 0}],
+        })):
+            articles, status = wechat.crawl_wechat_source(spec, "agent", self._crawler())
+
+        self.assertEqual(articles, [])
+        self.assertTrue(status["retainedPrevious"])
+        diag = status["wechatDiscoveryDiagnostics"]
+        self.assertEqual(diag["sogou"]["discoveryOutcome"], "empty")
+        self.assertEqual(diag["sogou"]["discoveryFailureKind"], "")
+        self.assertEqual(diag["sogou"]["queryAttemptCount"], 1)
+        self.assertEqual(diag["fallback"]["status"], "empty")
+        self.assertEqual(diag["fallback"]["failureKind"], "")
+
+    def test_candidate_rejections_and_fetch_failures_remain_separate(self) -> None:
+        spec = self._spec(public_indexes=False)
+        today = datetime.now(UTC).date().isoformat()
+        stale = (datetime.now(UTC).date() - timedelta(days=90)).isoformat()
+        def row(url, **extra):
+            return {"directUrl": url, "publishedAt": today, **extra}
+        rows = [
+            row(""),
+            row("https://mp.weixin.qq.com/s/mismatch", account="另一公众号"),
+            row("https://mp.weixin.qq.com/s/stale", publishedAt=stale),
+            row("https://mp.weixin.qq.com/s/timeout"),
+            row("https://mp.weixin.qq.com/s/reject"),
+            row("https://mp.weixin.qq.com/s/old-original"),
+        ]
+        original = Mock(side_effect=TimeoutError("private URL https://example.com/?token=test-secret timed out"))
+        original._wechat_sogou_primary = False
+        wechat = SimpleNamespace(
+            crawl_wechat_source=original,
+            fetch_public_wechat_page=Mock(side_effect=[TimeoutError("timed out"), "page", "page"]),
+            parse_wechat_article=Mock(side_effect=[None, {"publishedAt": stale}]),
+        )
+        bridge.install(wechat)
+        with patch.object(bridge.wechat_sogou_index, "discover", return_value=(rows, {
+            "provider": "sogou-weixin", "scanned": 6, "resolved": 5, "failed": 1,
+        })):
+            articles, status = wechat.crawl_wechat_source(spec, "agent", self._crawler())
+
+        self.assertEqual(articles, [])
+        diag = status["wechatDiscoveryDiagnostics"]
+        self.assertEqual(diag["sogou"]["searchRows"], 6)
+        self.assertEqual(diag["sogou"]["discoveryFailures"], 1)
+        self.assertEqual(diag["sogou"]["candidateRejectCounts"], {
+            "account-mismatch": 1, "discovery-date-stale": 1,
+            "original-date-stale": 1, "original-verification-rejected": 1,
+            "unresolved-original-url": 1,
+        })
+        self.assertEqual(diag["sogou"]["originalFetchFailureKinds"], {"timeout": 1})
+        self.assertEqual(diag["fallback"]["failureKind"], "timeout")
+        self.assertEqual(diag["fallback"]["scanned"], 0)
+        self.assertEqual(diag["fallback"]["failed"], 1)
+        self.assertNotIn("test-secret", str(diag))
+        self.assertTrue(status["retainedPrevious"])
 
 
 if __name__ == "__main__":
