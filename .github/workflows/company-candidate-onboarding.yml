@@ -60,6 +60,9 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Record onboarding base under the writer lock
+        run: echo "ONBOARDING_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -89,7 +92,8 @@ jobs:
             tests.test_prepare_company_candidate_onboarding \
             tests.test_onboard_company_candidates \
             tests.test_company_candidates \
-            tests.test_ensure_venture_profile_coverage
+            tests.test_ensure_venture_profile_coverage \
+            tests.test_company_candidate_onboarding_publication
           node --import tsx --test \
             tests/company-candidate-onboarding.test.ts \
             tests/company-candidate-review.test.ts
@@ -242,7 +246,9 @@ jobs:
           npx tsc --noEmit
           python tools/enrich_tracking_snapshot.py
           ALLOW_INCOMPLETE_TRACKING_COVERAGE=true npm run build:pages
-          git restore public/data/articles.json
+          # These two tracked files are approved build-only projections here.
+          # Preserve all validated onboarding outputs; never clean unknown paths.
+          git restore -- public/data/articles.json public/data/innovation-capital-feed.json
 
       - name: Commit published profiles and continue the requested handoff
         env:
@@ -262,13 +268,42 @@ jobs:
             config/official_company_sources.json \
             public/data/venture_profiles.json
 
+          # Staging the exact business outputs must leave no other tracked changes.
+          require_clean_unstaged() {
+            if ! git diff --quiet --; then
+              echo "::error::Unexpected unstaged tracked changes; refusing publication."
+              git diff --name-only --
+              return 1
+            fi
+          }
+          require_clean_unstaged
+          test "$(git rev-parse HEAD)" = "$ONBOARDING_BASE_SHA"
+
+          # The Pages observer can advance main without changing any onboarding
+          # input or published output. Allow only that exact metadata path;
+          # regenerate against current main on any other advancement.
+          fetch_safe_target() {
+            git fetch origin main
+            target="$(git rev-parse FETCH_HEAD)"
+            if ! git merge-base --is-ancestor "$ONBOARDING_BASE_SHA" "$target" || \
+               ! git diff --quiet "$ONBOARDING_BASE_SHA" "$target" -- . ':(exclude)diagnostics/pages-latest-status.json'; then
+              echo "::error::main advanced outside the Pages observer metadata; refusing stale onboarding publication."
+              git diff --name-only "$ONBOARDING_BASE_SHA" "$target" --
+              gh workflow run company-candidate-onboarding.yml --ref main \
+                -f post_onboarding_handoff="${POST_ONBOARDING_HANDOFF:-none}"
+              return 1
+            fi
+          }
+
           pushed=false
           if git diff --cached --quiet; then
+            fetch_safe_target
             echo "No candidate onboarding changes."
           else
             git commit -m "data: publish reviewed company candidates"
             for attempt in 1 2 3; do
-              git pull --rebase -X theirs origin main
+              fetch_safe_target
+              git rebase --no-autostash "$target"
               python tools/company_registry.py --check
               python tools/build_company_candidates.py \
                 --output "$CANDIDATE_QUEUE" \
@@ -278,6 +313,8 @@ jobs:
                 --report "$ONBOARDING_STATE" \
                 --check
               npx tsc --noEmit
+              require_clean_unstaged
+              git diff --cached --quiet
               if git push origin HEAD:main; then
                 pushed=true
                 break
