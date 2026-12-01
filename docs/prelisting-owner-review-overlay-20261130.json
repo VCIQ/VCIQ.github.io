@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-owner-review-overlay",
+  "purpose": "Versioned, scoped transcription of owner comments, not a replacement for the immutable generated queue. Human approval is recorded for the expressly accepted claims and pair identity only. No Gold or production ingestion.",
+  "sourceQueue": {
+    "path": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "head": "c451df8920c9c038ee98ad40074618093c7ee895",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
+    "articleObservations": 134,
+    "articleWorkItems": 60,
+    "crossMediaWorkItems": 3,
+    "workItems": 63
+  },
+  "sourcePacket": {
+    "path": "docs/prelisting-p0-event-review-packet-20261130.md",
+    "head": "c451df8920c9c038ee98ad40074618093c7ee895",
+    "blobSha": "e1cc5e8e0a55a07f077a2780c64a4bb679ca1817"
+  },
+  "sourceComments": [
+    {
+      "commentId": 7299277415,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:03:35Z",
+      "updatedAt": "2026-12-01T03:03:35Z",
+      "body": "**审核对象：杉数科技2026年11月D轮融资**\r\n\r\n**报道A（中华网）：**同意审核材料中的融资主体、D轮融资、数亿元人民币融资金额及所披露的投资方信息，相关内容符合报道原文。\r\n\r\n**报道B（园区世界）：**根据已保存的正文快照，同意上述融资主体、轮次、金额及投资方信息。\r\n\r\n**两篇是否描述同一次融资：**是，同意归并为同一融资事件，避免重复统计。\r\n\r\n**其他审核意见：**\r\n\r\n- 确认报道所列投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本。\r\n- 具体融资金额、精确交割日期、领投与跟投关系、实际法律认购主体尚未明确，继续保留待核状态。\r\n- 两篇报道的来源独立性暂不确认。\r\n\r\n同意上述审核结论，并请继续推进其余融资事件的核验工作。"
+    },
+    {
+      "commentId": 7299370481,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:08:32Z",
+      "updatedAt": "2026-12-01T03:08:32Z",
+      "body": "### 一、凌川科技2026年11月B轮融资审核意见\r\n\r\n报道A（启明创投）：同意审阅材料中关于融资主体、B轮融资、10亿元人民币融资金额及投资方角色的结论。\r\n\r\n报道B（华尔街见闻）：同意审阅材料中关于融资主体、融资轮次、融资金额及联合领投机构的结论。\r\n\r\n两篇是否描述同一次融资：是，同意归并为同一融资事件，避免重复统计。\r\n\r\n其他审核意见：\r\n\r\n1. 确认报道所列联合领投机构为亦庄国投屹唐盛和基金、启明创投、朝晖资本。\r\n2. 其他参与投资机构、产业投资方及追加投资的老股东，按照各来源披露的名称和角色分别记录。\r\n3. 华兴证券作为财务顾问记录，不列为本轮投资方。\r\n4. 精确交割日期、估值、各机构实际认购金额及法律认购主体继续保留待核状态。\r\n5. 两篇报道的来源独立性暂不确认。\r\n\r\n### 二、芯联动力2026年11月C轮融资审核意见\r\n\r\n报道A（新浪财经）：同意审阅材料中关于融资主体、C轮融资、近20亿元人民币融资金额及中国移动链长基金领投的结论。\r\n\r\n报道B（投资界）：同意上述核心融资信息，并将该报道披露的20亿美元投后估值单独记录，不与融资金额混淆。\r\n\r\n两篇是否描述同一次融资：是，同意归并为同一融资事件，避免重复统计。\r\n\r\n其他审核意见：\r\n\r\n1. 确认报道所列领投机构为中国移动链长基金，具体法律认购主体继续核实。\r\n2. 其他参与投资机构按照各来源原文分别记录。\r\n3. 北方华创与诺华资本的名称连写、分列差异暂不作最终裁决。\r\n4. 中石化资本旗下基金的投资披露与本轮融资的对应关系继续核实。\r\n5. 精确交割日期、各投资方实际出资金额、估值的一手确认及来源独立性继续保留待核状态。\r\n\r\n同意上述两组融资事件的审核结论，请将审核意见记录至对应任务，并继续推进其余融资事件的核验工作。暂不批准PR合并、未经核实的机构别名及正式融资数据写入。"
+    }
+  ],
+  "summary": {
+    "ownerComments": 2,
+    "articleWorkItemsWithScopedOwnerReview": 6,
+    "crossMediaWorkItemsWithSameEventApproval": 3,
+    "workItemsWithScopedOwnerReview": 9,
+    "workItemsWithoutRecordedOwnerReviewInThisOverlay": 54,
+    "fullyAdjudicatedWorkItemsInOverlay": 0,
+    "goldPromotions": 0,
+    "canonicalEventIdsAssigned": 0,
+    "approvedInstitutionAliases": 0,
+    "productionWrites": 0
+  },
+  "policy": {
+    "frozenQueueUnchanged": true,
+    "notForAutomatedIngestion": true,
+    "sourceIndependenceNotApproved": true,
+    "requiresCompletionOfUnresolvedFieldsAndAnyRequiredFurtherReview": true,
+    "noMergeAuthorization": true,
+    "sourceCommentsAreOwnerApprovalNotProofOfIndependentReview": true
+  },
+  "records": [
+    {
+      "taskId": "article-review-886d208a2ee8c09e",
+      "taskType": "unique_article_source_review",
+      "company": "杉数科技",
+      "sourceUrl": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-03",
+        "run461552-article-03",
+        "run461621-article-03"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为杉数科技",
+        "D轮",
+        "数亿元人民币",
+        "报道所列国家绿色发展基金、上海集成电路产业投资基金、普陀资本；未明确领投/跟投"
+      ],
+      "sourceBasis": "中华网/北京商报报道；站长评论明确同意报道字段并称符合原文。",
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a88d71299284518c",
+      "taskType": "unique_article_source_review",
+      "company": "杉数科技",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "sourceObservationTaskIds": [
+        "run461531-article-04",
+        "run461552-article-04",
+        "run461621-article-04",
+        "run463334-article-04"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为杉数科技",
+        "D轮",
+        "数亿元人民币",
+        "报道所列国家绿色发展基金、上海集成电路产业投资基金、普陀资本；未明确领投/跟投"
+      ],
+      "sourceBasis": "园区世界既有CI正文快照；站长评论明确依据保存快照同意，不声明本次重新访问。",
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-sugarscience-d-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "杉数科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "D轮",
+      "reportedAmountText": "数亿元人民币",
+      "notes": [],
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "taskId": "article-review-857f9292846efda1",
+      "taskType": "unique_article_source_review",
+      "company": "凌川科技",
+      "sourceUrl": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E5%BF%AB%E6%89%8B%E7%B3%BB%E8%8A%AF%E7%89%87%E5%85%AC%E5%8F%B8%E5%87%8C%E5%B7%9D%E7%A7%91%E6%8A%80%E5%AE%8C%E6%88%9010%E4%BA%BF%E5%85%83b%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E8%81%94%E5%90%88%E9%A2%86%E6%8A%95",
+      "sourceObservationTaskIds": [
+        "run461531-article-13",
+        "run461552-article-13",
+        "run461621-article-12",
+        "run463334-article-13"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为凌川科技",
+        "B轮",
+        "10亿元人民币",
+        "联合领投：亦庄国投屹唐盛和基金、启明创投、朝晖资本",
+        "其他参与机构、产业投资方及老股东追加依来源原文分别记录"
+      ],
+      "sourceBasis": "站长同意审阅材料中启明创投报道的融资主体、轮次、金额及投资方角色。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-1e36b066e14642fe",
+      "taskType": "unique_article_source_review",
+      "company": "凌川科技",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785164",
+      "sourceObservationTaskIds": [
+        "run461531-article-14",
+        "run461552-article-14",
+        "run461621-article-13",
+        "run463334-article-14"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为凌川科技",
+        "B轮",
+        "10亿元人民币",
+        "联合领投：亦庄国投屹唐盛和基金、启明创投、朝晖资本"
+      ],
+      "sourceBasis": "站长同意审阅材料中华尔街见闻的融资主体、轮次、金额及联合领投机构。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-lingchuan-b-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "凌川科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "B轮",
+      "reportedAmountText": "10亿元人民币",
+      "notes": [
+        "华兴证券按财务顾问记录，不列为投资方。",
+        "其他机构的角色按来源保留，不生成名单并集。"
+      ],
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "taskId": "article-review-9c8bef2a8218c207",
+      "taskType": "unique_article_source_review",
+      "company": "芯联动力",
+      "sourceUrl": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-18",
+        "run461552-article-18",
+        "run461621-article-16",
+        "run463334-article-19"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为芯联动力",
+        "C轮",
+        "近20亿元人民币",
+        "中国移动链长基金领投"
+      ],
+      "sourceBasis": "站长同意审阅材料中新浪财经报道的融资主体、轮次、金额及领投标签。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-07d3e6d1a16c53e7",
+      "taskType": "unique_article_source_review",
+      "company": "芯联动力",
+      "sourceUrl": "https://news.pedaily.cn/202611/571179.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-19",
+        "run461552-article-19",
+        "run461621-article-17",
+        "run463334-article-20"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为芯联动力",
+        "C轮",
+        "近20亿元人民币",
+        "中国移动链长基金领投",
+        "报道披露20亿美元投后估值，单列且待一手确认"
+      ],
+      "sourceBasis": "站长同意投资界报道的核心融资信息，并明确估值单列。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-xinlian-c-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "芯联动力",
+      "sourceReviewWorkItemIds": [
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "C轮",
+      "reportedAmountText": "近20亿元人民币",
+      "notes": [
+        "其他参与机构按各来源原文分别记录。",
+        "北方华创/诺华资本连写分列不作最终裁决；中石化旗下基金对应关系待核。"
+      ],
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    }
+  ]
+}
