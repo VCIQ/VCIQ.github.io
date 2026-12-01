@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T03:53:24+00:00",
+  "generatedAt": "2026-12-01T14:30:29+00:00",
   "profiles": {
     "cambricon": {
       "slug": "cambricon",
       "market": "A股",
       "ticker": "688256",
       "thsCode": "688256",
-      "updatedAt": "2026-11-30T03:52:57+00:00",
+      "updatedAt": "2026-12-01T14:29:59+00:00",
       "status": "ok",
       "company": {
-        "name": "中科寒武纪科技股份有限公司",
+        "name": "寒武纪",
         "industry": "电子 — 半导体及元件",
         "listedAt": "2020-07-20",
         "chairman": "陈天石",
@@ -19,14 +19,6 @@
         "region": "北京市"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-05",
-          "open": 1342.0,
-          "close": 1299.2,
-          "high": 1407.77,
-          "low": 1287.34,
-          "volume": 11635451.0
-        },
         {
           "date": "2026-06-08",
           "open": 1239.3,
@@ -974,17 +966,50 @@
         {
           "date": "2026-11-30",
           "open": 1105.0,
-          "close": 1125.0,
-          "high": 1128.0,
+          "close": 1144.99,
+          "high": 1149.8,
           "low": 1079.0,
-          "volume": 10875137.0
+          "volume": 18227756.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 1114.0,
+          "close": 1067.2,
+          "high": 1119.63,
+          "low": 1050.67,
+          "volume": 11982650.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "¥7076.25亿"
+          "value": "¥6711.13亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "¥6711.13亿"
+        },
+        {
+          "id": "pe",
+          "label": "市盈率",
+          "value": "135.50"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "44.37"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "1.91%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "¥129.41亿"
         },
         {
           "id": "totalShares",
@@ -994,7 +1019,7 @@
         {
           "id": "floatShares",
           "label": "流通股",
-          "value": "6.28亿"
+          "value": "6.29亿股"
         },
         {
           "id": "eps",
@@ -1031,15 +1056,20 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/688256/",
         "price": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh688256%2Cday%2C%2C%2C120%2Cqfq",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=1.688256&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "sinaFinance": "https://finance.sina.com.cn/realstock/company/sh688256/nc.shtml"
       },
+      "warnings": [
+        "本轮核心指标为空，保留上一轮有效指标",
+        "新闻实体匹配：已过滤5条未直接提及该公司的标题"
+      ],
       "quote": {
-        "price": 1125.0,
+        "price": 1067.2,
         "currency": "CNY",
-        "previousClose": 1118.99,
-        "change": 6.01,
-        "changePercent": 0.54,
-        "asOf": "2026-11-30T11:30:00+08:00",
+        "previousClose": 1144.99,
+        "change": -77.79,
+        "changePercent": -6.79,
+        "asOf": "2026-12-01T15:34:59+08:00",
         "source": {
           "name": "新浪财经",
           "url": "https://finance.sina.com.cn/realstock/company/sh688256/nc.shtml"
@@ -1047,20 +1077,47 @@
       },
       "news": [
         {
-          "title": "计算机行业周报：第三次强调国产AI当自强：华为昇腾、寒武纪与模算协同",
-          "url": "http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849284116866/index.phtml",
-          "publishedAt": "2026-11-29T18:35:00+08:00",
+          "title": "寒武纪(688256.SH)大宗交易成交合计3.42万股 成交金额3649.61万元",
+          "url": "https://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkarnqa3050744.shtml",
+          "publishedAt": "2026-12-01T18:17:00+08:00",
           "source": "新浪财经"
         },
         {
-          "title": "寒武纪调入中证A50、长鑫科技调入科创50，指数为何押注算力？",
-          "url": "https://k.sina.cn/article_7879996580_1d5af34a402001y4wg.html",
-          "publishedAt": "2026-11-29T16:10:00+08:00",
+          "title": "12月1日寒武纪现2笔大宗交易 机构净卖出2945.26万元",
+          "url": "https://cj.sina.cn/articles/view/1850649324/6e4eaaec02002ny3x",
+          "publishedAt": "2026-12-01T17:50:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "寒武纪12月1日现2笔大宗交易 总成交金额3649.61万元 溢价率为0.00%",
+          "url": "https://finance.sina.com.cn/stock/ggzz/2026-12-01/doc-inkarnqh9766177.shtml",
+          "publishedAt": "2026-12-01T17:40:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "寒武纪今日大宗交易平价成交3.42万股，成交额3649.61万元",
+          "url": "https://cj.sina.cn/articles/view/5182171545/134e1a99902002lvt5",
+          "publishedAt": "2026-12-01T17:30:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "12月1日寒武纪跌6.79%，科创50ETF华夏基金重仓该股",
+          "url": "https://cj.sina.cn/articles/view/1850649324/6e4eaaec02002nxy7",
+          "publishedAt": "2026-12-01T16:42:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "寒武纪收跌6.79%，成交额129.41亿元，人气排名22位",
+          "url": "https://finance.sina.com.cn/stock/aiassist/ggsp/2026-12-01/doc-inkarhhk9786109.shtml",
+          "publishedAt": "2026-12-01T15:42:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "科技连续大涨后歇脚，寒武纪跌超7%，科创芯片ETF汇添富(588750)指数跌近4%，最新单日吸金超1.3亿元！国产算力迎黄金发展期",
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-01/doc-inkarhhe3006702.shtml",
+          "publishedAt": "2026-12-01T14:28:00+08:00",
           "source": "新浪财经"
         }
-      ],
-      "warnings": [
-        "新闻实体匹配：已过滤10条未直接提及该公司的标题"
       ]
     },
     "catl": {
@@ -1068,7 +1125,7 @@
       "market": "A股",
       "ticker": "300750",
       "thsCode": "300750",
-      "updatedAt": "2026-11-30T03:52:57+00:00",
+      "updatedAt": "2026-12-01T14:29:59+00:00",
       "status": "ok",
       "company": {
         "name": "宁德时代",
@@ -1077,14 +1134,6 @@
         "description": "公司名称。"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-05",
-          "open": 406.488,
-          "close": 401.598,
-          "high": 411.248,
-          "low": 401.298,
-          "volume": 287389.0
-        },
         {
           "date": "2026-06-08",
           "open": 394.398,
@@ -2032,27 +2081,60 @@
         {
           "date": "2026-11-30",
           "open": 214.29,
-          "close": 214.89,
-          "high": 215.48,
+          "close": 218.8,
+          "high": 220.47,
           "low": 209.1,
-          "volume": 404485.0
+          "volume": 750765.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 215.0,
+          "close": 220.0,
+          "high": 222.96,
+          "low": 214.6,
+          "volume": 535992.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "¥9942.96亿"
+          "value": "¥1.02万亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "¥9373.36亿"
+        },
+        {
+          "id": "pe",
+          "label": "市盈率",
+          "value": "11.83"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "2.63"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "1.26%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "¥117.85亿"
         },
         {
           "id": "totalShares",
           "label": "总股本",
-          "value": "46.27亿"
+          "value": "46.27亿股"
         },
         {
           "id": "floatShares",
           "label": "流通股",
-          "value": "42.61亿"
+          "value": "42.61亿股"
         },
         {
           "id": "eps",
@@ -2089,15 +2171,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/300750/",
         "price": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz300750%2Cday%2C%2C%2C120%2Cqfq",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=0.300750&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "sinaFinance": "https://finance.sina.com.cn/realstock/company/sz300750/nc.shtml"
       },
       "quote": {
-        "price": 214.89,
+        "price": 220.0,
         "currency": "CNY",
-        "previousClose": 215.89,
-        "change": -1.0,
-        "changePercent": -0.46,
-        "asOf": "2026-11-30T11:30:00+08:00",
+        "previousClose": 218.8,
+        "change": 1.2,
+        "changePercent": 0.55,
+        "asOf": "2026-12-01T15:35:00+08:00",
         "source": {
           "name": "新浪财经",
           "url": "https://finance.sina.com.cn/realstock/company/sz300750/nc.shtml"
@@ -2105,26 +2188,32 @@
       },
       "news": [
         {
-          "title": "宁德时代融资余额占流通市值1.41%，低于近一年10%分位水平",
-          "url": "https://finance.sina.com.cn/stock/aiassist/lr/2026-11-30/doc-inkannmn8057035.shtml",
-          "publishedAt": "2026-11-30T09:18:00+08:00",
+          "title": "宁德时代（300750.SZ）脱水研报：股价较年内高点腰斩，国内动力电池月份额连续下滑，锂电龙头价值重估",
+          "url": "https://cj.sina.cn/articles/view/6372873842/17bda567202001of48",
+          "publishedAt": "2026-12-01T20:55:00+08:00",
           "source": "新浪财经"
         },
         {
-          "title": "恒生科技指数30只增至50只，一次性纳入宁德时代等20只硬科技标的",
-          "url": "https://k.sina.cn/article_7857263936_1d454554006801vb51.html",
-          "publishedAt": "2026-11-30T08:33:00+08:00",
+          "title": "北京现代与宁德时代签署合作备忘录",
+          "url": "https://cj.sina.cn/articles/view/5182171545/134e1a99902002lvvs",
+          "publishedAt": "2026-12-01T19:27:00+08:00",
           "source": "新浪财经"
         },
         {
-          "title": "华为乾崑拉上宁德时代，换电99秒不用下车",
-          "url": "https://c.sina.com.cn/article/5034901460/ro9qzy472lg",
-          "publishedAt": "2026-11-30T08:23:00+08:00",
+          "title": "北京现代与宁德时代签约，合作五大方向",
+          "url": "https://finance.sina.com.cn/stock/s/2026-12-01/doc-inkarswc2957738.shtml",
+          "publishedAt": "2026-12-01T19:26:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "宁德时代(300750.SZ)大宗交易成交合计310万股 成交金额6.82亿元",
+          "url": "https://finance.sina.com.cn/stock/bxjj/2026-12-01/doc-inkarnqa7496247.shtml",
+          "publishedAt": "2026-12-01T18:13:00+08:00",
           "source": "新浪财经"
         }
       ],
       "warnings": [
-        "新闻实体匹配：已过滤9条未直接提及该公司的标题"
+        "新闻实体匹配：已过滤8条未直接提及该公司的标题"
       ]
     },
     "bgi-genomics": {
@@ -2132,7 +2221,7 @@
       "market": "A股",
       "ticker": "300676",
       "thsCode": "300676",
-      "updatedAt": "2026-11-30T03:52:55+00:00",
+      "updatedAt": "2026-12-01T14:29:59+00:00",
       "status": "ok",
       "company": {
         "name": "华大基因",
@@ -2141,14 +2230,6 @@
         "description": "公司名称。"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-05",
-          "open": 35.14,
-          "close": 34.92,
-          "high": 35.99,
-          "low": 34.86,
-          "volume": 59552.0
-        },
         {
           "date": "2026-06-08",
           "open": 34.6,
@@ -3096,42 +3177,50 @@
         {
           "date": "2026-11-30",
           "open": 33.75,
-          "close": 34.71,
-          "high": 34.73,
+          "close": 35.01,
+          "high": 35.06,
           "low": 33.47,
-          "volume": 46318.0
+          "volume": 80084.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 35.6,
+          "close": 34.05,
+          "high": 35.6,
+          "low": 33.94,
+          "volume": 84149.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "¥145.20亿"
+          "value": "¥142.44亿"
         },
         {
           "id": "floatMarketCap",
           "label": "流通市值",
-          "value": "¥144.41亿"
+          "value": "¥141.66亿"
         },
         {
           "id": "pe",
           "label": "市盈率",
-          "value": "216.59"
+          "value": "212.47"
         },
         {
           "id": "pb",
           "label": "市净率",
-          "value": "1.76"
+          "value": "1.73"
         },
         {
           "id": "turnover",
           "label": "换手率",
-          "value": "1.11%"
+          "value": "2.02%"
         },
         {
           "id": "amount",
           "label": "成交额",
-          "value": "¥1.58亿"
+          "value": "¥2.90亿"
         },
         {
           "id": "totalShares",
@@ -3146,46 +3235,48 @@
         {
           "id": "eps",
           "label": "每股收益",
-          "value": "0.12元"
+          "value": "0.12 元"
         },
         {
           "id": "revenue",
           "label": "营业收入",
-          "value": "26.93亿元"
+          "value": "26.93 亿元"
         },
         {
           "id": "netIncome",
           "label": "净利润",
-          "value": "0.50亿元"
+          "value": "0.50 亿元"
         },
         {
           "id": "cashFlowPerShare",
           "label": "每股现金流",
-          "value": "0.25元"
+          "value": "0.25 元"
         },
         {
           "id": "bookValuePerShare",
           "label": "每股净资产",
-          "value": "19.70元"
+          "value": "19.70 元"
+        },
+        {
+          "id": "roe",
+          "label": "净资产收益率",
+          "value": "0.61%"
         }
       ],
       "financialSeries": [],
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/300676/",
         "price": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz300676%2Cday%2C%2C%2C120%2Cqfq",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=0.300676&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "sinaFinance": "https://finance.sina.com.cn/realstock/company/sz300676/nc.shtml"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤5条未直接提及该公司的标题"
-      ],
       "quote": {
-        "price": 34.71,
+        "price": 34.05,
         "currency": "CNY",
-        "previousClose": 33.88,
-        "change": 0.83,
-        "changePercent": 2.45,
-        "asOf": "2026-11-30T11:30:00+08:00",
+        "previousClose": 35.01,
+        "change": -0.96,
+        "changePercent": -2.74,
+        "asOf": "2026-12-01T15:35:00+08:00",
         "source": {
           "name": "新浪财经",
           "url": "https://finance.sina.com.cn/realstock/company/sz300676/nc.shtml"
@@ -3193,9 +3284,39 @@
       },
       "news": [
         {
-          "title": "华大基因融资余额占流通市值5.27%，低于近一年10%分位水平",
-          "url": "https://finance.sina.com.cn/stock/aiassist/lr/2026-11-30/doc-inkannmn3608034.shtml",
-          "publishedAt": "2026-11-30T09:18:00+08:00",
+          "title": "华大基因收跌2.74%，当日主力净流入-2490.02万元",
+          "url": "https://finance.sina.com.cn/stock/aiassist/ggsp/2026-12-01/doc-inkarhhk9776649.shtml",
+          "publishedAt": "2026-12-01T15:34:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "华大基因原副总，履新上市械企",
+          "url": "https://cj.sina.cn/articles/view/6517029999/18471fc6f00101j4np",
+          "publishedAt": "2026-12-01T14:01:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "华大基因融资余额占流通市值5.08%，低于近一年10%分位水平",
+          "url": "https://finance.sina.com.cn/stock/aiassist/lr/2026-12-01/doc-inkaqvsq9685369.shtml",
+          "publishedAt": "2026-12-01T09:18:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "华大基因推出2026年限制性股票激励计划 设置精准医学综合解决方案营收增长率目标",
+          "url": "https://cj.sina.cn/articles/view/5597884738/14da8f14202002bijt",
+          "publishedAt": "2026-11-30T22:20:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "华大基因：第四届董事会第十三次会议决议公告",
+          "url": "https://cj.sina.cn/articles/view/2311077472/89c03e6002002quv4",
+          "publishedAt": "2026-11-30T20:16:00+08:00",
+          "source": "新浪财经"
+        },
+        {
+          "title": "华大基因(300676.SZ)：拟推2026年限制性股票激励计划",
+          "url": "https://finance.sina.com.cn/stock/bxjj/2026-11-30/doc-inkapirf3261395.shtml",
+          "publishedAt": "2026-11-30T18:56:00+08:00",
           "source": "新浪财经"
         },
         {
@@ -3209,31 +3330,10 @@
           "url": "https://finance.sina.com.cn/roll/2026-11-29/doc-inkakyke4130354.shtml",
           "publishedAt": "2026-11-29T17:53:00+08:00",
           "source": "新浪财经"
-        },
-        {
-          "title": "华大基因与港仔机器人达成战略合作",
-          "url": "https://finance.sina.com.cn/jjxw/2026-11-27/doc-inkacvhq5640306.shtml",
-          "publishedAt": "2026-11-27T11:33:00+08:00",
-          "source": "新浪财经"
-        },
-        {
-          "title": "华大基因控股股东质押470万股 此前疑似触发质押预警线",
-          "url": "https://finance.sina.com.cn/stock/aiassist/zy/2026-11-26/doc-inkaatuw8057534.shtml",
-          "publishedAt": "2026-11-26T22:31:00+08:00",
-          "source": "新浪财经"
-        },
-        {
-          "title": "华大基因参与投资者接待日，聚焦智能化转型与回购股份",
-          "url": "https://cj.sina.cn/articles/view/7935425109/1d8fcfa5502001pyc6",
-          "publishedAt": "2026-11-26T19:20:00+08:00",
-          "source": "新浪财经"
-        },
-        {
-          "title": "华大基因：关于控股股东部分股份质押的公告",
-          "url": "https://cj.sina.cn/articles/view/2311077472/89c03e6002002qrwz",
-          "publishedAt": "2026-11-26T19:16:00+08:00",
-          "source": "新浪财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤4条未直接提及该公司的标题"
       ]
     },
     "horizon-robotics": {
@@ -3241,10 +3341,10 @@
       "market": "港股",
       "ticker": "09660",
       "thsCode": "HK9660",
-      "updatedAt": "2026-11-30T03:52:54+00:00",
+      "updatedAt": "2026-12-01T14:29:58+00:00",
       "status": "ok",
       "company": {
-        "name": "地平线机器人-W(HK9660)",
+        "name": "Horizon Robotics",
         "industry": "资讯科技业",
         "listedAt": "2024-10-24",
         "website": "www.horizon.auto",
@@ -3253,14 +3353,6 @@
         "region": "中国香港"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-10",
-          "open": 4.86,
-          "close": 4.74,
-          "high": 4.86,
-          "low": 4.51,
-          "volume": 232725028.0
-        },
         {
           "date": "2026-06-11",
           "open": 4.66,
@@ -4208,37 +4300,45 @@
         {
           "date": "2026-11-30",
           "open": 3.18,
-          "close": 3.31,
-          "high": 3.32,
+          "close": 3.295,
+          "high": 3.34,
           "low": 3.135,
-          "volume": 110529905.0
+          "volume": 311057884.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 3.16,
+          "close": 3.155,
+          "high": 3.265,
+          "low": 3.12,
+          "volume": 154235311.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "HK$525.41亿"
+          "value": "HK$500.81亿"
         },
         {
           "id": "floatMarketCap",
           "label": "流通市值",
-          "value": "HK$455.48亿"
+          "value": "HK$434.15亿"
         },
         {
           "id": "pb",
           "label": "市净率",
-          "value": "2.56"
+          "value": "2.44"
         },
         {
           "id": "turnover",
           "label": "换手率",
-          "value": "0.79%"
+          "value": "1.12%"
         },
         {
           "id": "amount",
           "label": "成交额",
-          "value": "HK$3.50亿"
+          "value": "HK$4.90亿"
         },
         {
           "id": "totalShares",
@@ -4285,32 +4385,47 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/HK9660/",
         "price": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk09660%2Cday%2C%2C%2C120%2Cqfq",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=116.09660&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/9660.HK/",
         "sinaFinance": "https://stock.finance.sina.com.cn/hkstock/quotes/09660.html"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤15条未直接提及该公司的标题"
-      ],
       "quote": {
-        "price": 3.31,
+        "price": 3.155,
         "currency": "HKD",
-        "previousClose": 3.13,
-        "change": 0.18,
-        "changePercent": 5.75,
-        "asOf": "2026-11-30T11:52:47+08:00",
+        "previousClose": 3.295,
+        "change": -0.14,
+        "changePercent": -4.25,
+        "asOf": "2026-12-01T16:08:22+08:00",
         "source": {
           "name": "新浪财经",
           "url": "https://stock.finance.sina.com.cn/hkstock/quotes/09660.html"
         }
-      }
+      },
+      "news": [
+        {
+          "title": "Horizon Robotics (SEHK:9660) Stock Still Trades At A Premium To Sales",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/horizon-robotics-sehk-9660-stock-121204835.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T12:12:04+00:00",
+          "source": "Yahoo财经"
+        },
+        {
+          "title": "Horizon Robotics (SEHK:9660) Following Its Slide Is The Valuation Reset A Buying Chance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/horizon-robotics-sehk-9660-following-221117394.html?.tsrc=rss",
+          "publishedAt": "2026-10-08T22:11:17+00:00",
+          "source": "Yahoo财经"
+        }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤13条未直接提及该公司的标题",
+        "新闻时效：已过滤1条超过90天或日期无效的标题"
+      ]
     },
     "xtalpi": {
       "slug": "xtalpi",
       "market": "港股",
       "ticker": "02228",
       "thsCode": "HK2228",
-      "updatedAt": "2026-11-30T03:52:54+00:00",
+      "updatedAt": "2026-12-01T14:29:58+00:00",
       "status": "ok",
       "company": {
         "name": "晶泰控股有限公司",
@@ -4322,14 +4437,6 @@
         "region": "中国香港"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-10",
-          "open": 7.27,
-          "close": 6.97,
-          "high": 7.27,
-          "low": 6.71,
-          "volume": 80554360.0
-        },
         {
           "date": "2026-06-11",
           "open": 6.89,
@@ -5277,21 +5384,54 @@
         {
           "date": "2026-11-30",
           "open": 4.81,
-          "close": 4.92,
-          "high": 4.96,
+          "close": 4.91,
+          "high": 5.0,
           "low": 4.625,
-          "volume": 39297833.0
+          "volume": 242296609.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 5.1,
+          "close": 5.115,
+          "high": 5.315,
+          "low": 5.07,
+          "volume": 135927118.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "HK$211.41亿"
+          "value": "HK$219.77亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "HK$219.77亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "2.12"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "3.16%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "HK$6.91亿"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "42.97亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "42.97亿股"
         },
         {
@@ -5329,16 +5469,17 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/HK2228/",
         "price": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk02228%2Cday%2C%2C%2C120%2Cqfq",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=116.02228&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/2228.HK/",
         "sinaFinance": "https://stock.finance.sina.com.cn/hkstock/quotes/02228.html"
       },
       "quote": {
-        "price": 4.925,
+        "price": 5.115,
         "currency": "HKD",
-        "previousClose": 4.735,
-        "change": 0.19,
-        "changePercent": 4.01,
-        "asOf": "2026-11-30T11:52:54+08:00",
+        "previousClose": 4.91,
+        "change": 0.205,
+        "changePercent": 4.17,
+        "asOf": "2026-12-01T16:08:23+08:00",
         "source": {
           "name": "新浪财经",
           "url": "https://stock.finance.sina.com.cn/hkstock/quotes/02228.html"
@@ -5368,16 +5509,10 @@
           "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-11-24/doc-inizvecm2264765.shtml",
           "publishedAt": "2026-11-24T12:23:00+08:00",
           "source": "新浪财经"
-        },
-        {
-          "title": "晶泰控股盘中跌超5%，券商看好AIDD并关注相关标的",
-          "url": "https://finance.sina.com.cn/jjxw/2026-11-20/doc-inizkcth7247622.shtml",
-          "publishedAt": "2026-11-20T12:37:00+08:00",
-          "source": "新浪财经"
         }
       ],
       "warnings": [
-        "新闻实体匹配：已过滤13条未直接提及该公司的标题"
+        "新闻实体匹配：已过滤14条未直接提及该公司的标题"
       ]
     },
     "pony-ai": {
@@ -5385,7 +5520,7 @@
       "market": "美股",
       "ticker": "PONY",
       "thsCode": "PONY",
-      "updatedAt": "2026-11-30T03:53:06+00:00",
+      "updatedAt": "2026-12-01T14:30:13+00:00",
       "status": "ok",
       "company": {
         "name": "小马智行",
@@ -5397,18 +5532,10 @@
         "englishName": "Pony Ai Inc.",
         "industry": "汽车零部件Ⅳ",
         "chairman": "Jun Peng",
-        "description": "小马智行是一家主要从事自动驾驶技术商业化的控股公司。该公司主要提供三项服务。自动驾驶出行服务通过自动驾驶出租车向个人乘客提供网约车服务以及自动驾驶出租车工程解决方案服务。工程解决方案服务项目通常涉及软件开发、系统整合、硬件元件及相关服务的组合。自动驾驶卡车服务主要出售虚拟司机解决方案以及提供货运服务。技术授权与应用主要提供由软件许可、硬件和数据分析工具组成的智能出行解决方案。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 9.104999542236328,
-          "close": 8.59000015258789,
-          "high": 9.104999542236328,
-          "low": 8.300000190734863,
-          "volume": 3706700.0
-        },
         {
           "date": "2026-06-10",
           "open": 8.380000114440918,
@@ -6360,18 +6487,51 @@
           "high": 3.5199999809265137,
           "low": 3.315000057220459,
           "volume": 2835700.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 3.549999952316284,
+          "close": 3.359999895095825,
+          "high": 3.555000066757202,
+          "low": 3.3399999141693115,
+          "volume": 5140100.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$15.05亿"
+          "value": "US$14.62亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$11.90亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "0.98"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "1.45%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$1769.18万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
           "value": "4.35亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
+          "value": "3.54亿股"
         },
         {
           "id": "eps",
@@ -6413,21 +6573,40 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/PONY/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/PONY?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.PONY&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/PONY/"
       },
       "quote": {
-        "price": 3.46,
-        "previousClose": 3.52,
-        "change": -0.06,
-        "changePercent": -1.7,
+        "price": 3.37,
+        "previousClose": 3.37,
+        "change": 0.0,
+        "changePercent": 0.0,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:01+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/PONY/"
         }
       },
       "news": [
+        {
+          "title": "Pony AI Stock Rises. Its Self-Driving Cars Move Into a New Chinese Market",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/pony-ai-stock-rises-self-150402760.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T15:04:02+00:00",
+          "source": "Yahoo财经"
+        },
+        {
+          "title": "Pony AI Wins Approval To Test Gen-7 Robotaxis in China's Changsha",
+          "url": "https://finance.yahoo.com/technology/ai/articles/pony-ai-wins-approval-test-110626539.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T11:06:26+00:00",
+          "source": "Yahoo财经"
+        },
+        {
+          "title": "Pony.ai Secures Regulatory Approval to Begin Robotaxi On-Road Testing in China's Changsha",
+          "url": "https://finance.yahoo.com/technology/ai/articles/pony-ai-secures-regulatory-approval-080000855.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T08:00:00+00:00",
+          "source": "Yahoo财经"
+        },
         {
           "title": "Pony AI Inc. Reports Third Quarter 2026 Financial Results: Total Revenues Up 75.2% YoY to US$44.6 million with Robotaxi Services Revenues Growing by 165.4% YoY",
           "url": "https://finance.yahoo.com/technology/ai/articles/pony-ai-inc-reports-third-090000866.html?.tsrc=rss",
@@ -6438,24 +6617,6 @@
           "title": "Pony AI (PONY) Stock Sees Modest Fair Value Cut As Analysts Reassess Margins",
           "url": "https://finance.yahoo.com/markets/stocks/articles/pony-ai-pony-stock-sees-031456680.html?.tsrc=rss",
           "publishedAt": "2026-11-05T03:14:56+00:00",
-          "source": "Yahoo财经"
-        },
-        {
-          "title": "PONY AI Inc. to Report Third Quarter 2026 Financial Results on November 18, 2026",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/pony-ai-inc-report-third-090000765.html?.tsrc=rss",
-          "publishedAt": "2026-10-20T09:00:00+00:00",
-          "source": "Yahoo财经"
-        },
-        {
-          "title": "Does Pony AI (PONY) Change Its Growth Story With Europe’s First Driverless Trial?",
-          "url": "https://finance.yahoo.com/technology/ai/articles/does-pony-ai-pony-change-210914840.html?.tsrc=rss",
-          "publishedAt": "2026-10-02T21:09:14+00:00",
-          "source": "Yahoo财经"
-        },
-        {
-          "title": "Pony AI (PONY) In Focus On Index Changes As Valuation Debate Heats Up",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/pony-ai-pony-focus-index-210710126.html?.tsrc=rss",
-          "publishedAt": "2026-10-01T21:07:10+00:00",
           "source": "Yahoo财经"
         }
       ],
@@ -6468,7 +6629,7 @@
       "market": "美股",
       "ticker": "WRD",
       "thsCode": "WRD",
-      "updatedAt": "2026-11-30T03:53:06+00:00",
+      "updatedAt": "2026-12-01T14:30:14+00:00",
       "status": "ok",
       "company": {
         "name": "文远知行",
@@ -6484,14 +6645,6 @@
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 6.599999904632568,
-          "close": 6.46999979019165,
-          "high": 6.639999866485596,
-          "low": 6.289999961853027,
-          "volume": 3071700.0
-        },
         {
           "date": "2026-06-10",
           "open": 6.300000190734863,
@@ -7443,18 +7596,41 @@
           "high": 3.240000009536743,
           "low": 3.0199999809265137,
           "volume": 2674700.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 3.2300000190734863,
+          "close": 3.240000009536743,
+          "high": 3.3499999046325684,
+          "low": 3.1700000762939453,
+          "volume": 3038400.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$10.40亿"
+          "value": "US$10.66亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$10.07亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "1.19"
         },
         {
           "id": "totalShares",
           "label": "总股本",
           "value": "3.29亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
+          "value": "3.11亿股"
         },
         {
           "id": "eps",
@@ -7491,19 +7667,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/WRD/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/WRD?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.WRD&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/WRD/"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
-      ],
       "quote": {
-        "price": 3.16,
-        "previousClose": 3.265,
-        "change": -0.105,
-        "changePercent": -3.22,
+        "price": 3.24,
+        "previousClose": 3.13,
+        "change": 0.11,
+        "changePercent": 3.51,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-11-30T21:00:00+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/WRD/"
@@ -7540,6 +7713,9 @@
           "publishedAt": "2026-11-09T05:21:00+00:00",
           "source": "Yahoo财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
       ]
     },
     "rigetti": {
@@ -7547,7 +7723,7 @@
       "market": "美股",
       "ticker": "RGTI",
       "thsCode": "RGTI",
-      "updatedAt": "2026-11-30T03:53:05+00:00",
+      "updatedAt": "2026-12-01T14:30:09+00:00",
       "status": "ok",
       "company": {
         "name": "Rigetti Computing, Inc.",
@@ -7559,18 +7735,10 @@
         "englishName": "Rigetti Computing, Inc.",
         "industry": "其他计算机设备",
         "chairman": "Robert D. Reid",
-        "description": "Rigetti Computing, Inc.是于2020年12月22日成立的特拉华州公司。Rigetti Computing是全栈量子计算的先驱。该公司自2017年以来一直在云上运行量子计算机，并通过其Rigetti量子云服务平台为全球企业、政府和研究客户提供服务。该公司专有的量子经典基础设施为高性能实用量子计算提供了与公共和私有云的超低延迟集成。Rigetti开发了业界第一个用于可扩展量子计算系统的多芯片量子处理器。该公司在Fab-1内部设计和制造其芯片，Fab-1是业界首个专用和集成的量子器件制造工厂。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 21.674999237060547,
-          "close": 19.690000534057617,
-          "high": 22.6299991607666,
-          "low": 18.469999313354492,
-          "volume": 49060800.0
-        },
         {
           "date": "2026-06-10",
           "open": 19.594999313354492,
@@ -8522,17 +8690,40 @@
           "high": 8.619999885559082,
           "low": 7.940000057220459,
           "volume": 13853000.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 8.6899995803833,
+          "close": 8.90999984741211,
+          "high": 9.03499984741211,
+          "low": 8.479999542236328,
+          "volume": 19861600.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$29.26亿"
+          "value": "US$30.54亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$30.54亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "5.64"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "3.43亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "3.43亿股"
         },
         {
@@ -8575,19 +8766,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/RGTI/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/RGTI?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.RGTI&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/RGTI/"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
-      ],
       "quote": {
-        "price": 8.53,
-        "previousClose": 8.06,
-        "change": 0.47,
-        "changePercent": 5.83,
+        "price": 9.18,
+        "previousClose": 8.095,
+        "change": 1.085,
+        "changePercent": 13.4,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:00+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/RGTI/"
@@ -8624,6 +8812,9 @@
           "publishedAt": "2026-11-27T03:29:32+00:00",
           "source": "Yahoo财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
       ]
     },
     "ionq": {
@@ -8631,10 +8822,10 @@
       "market": "美股",
       "ticker": "IONQ",
       "thsCode": "IONQ",
-      "updatedAt": "2026-11-30T03:53:07+00:00",
-      "status": "ok",
+      "updatedAt": "2026-12-01T14:30:10+00:00",
+      "status": "partial",
       "company": {
-        "name": "IonQ",
+        "name": "IonQ, Inc.",
         "exchange": "美国纽约证券交易所",
         "listedAt": "2021-01-04",
         "website": "www.ionq.com",
@@ -8643,26 +8834,10 @@
         "englishName": "Ionq, Inc.",
         "industry": "其他计算机设备",
         "chairman": "Niccolo de Masi",
-        "description": "发行相关。",
+        "description": "IonQ, Inc.是一家于2020年9月14日作为特拉华州公司注册成立的公司。该公司正在开发量子计算机和网络，旨在解决世界上一些最复杂的问题，并使商业、社会和地球变得更好。该公司认为，专有技术、架构以及公司通过许可协议独家获得的技术将在研发方面提供优势，以及公司预期产品供应的商业价值。如今，该公司销售专门的量子计算和网络硬件，以及相关的维护和支持。该公司还出售对几种不同量子比特容量的量子计算机的访问权限，并且正在研究和开发计算能力不断提高的量子计算机的技术。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 62.400001525878906,
-          "close": 56.689998626708984,
-          "high": 63.948001861572266,
-          "low": 53.26499938964844,
-          "volume": 35304000.0
-        },
-        {
-          "date": "2026-06-10",
-          "open": 57.7400016784668,
-          "close": 56.630001068115234,
-          "high": 60.75,
-          "low": 56.5,
-          "volume": 23605600.0
-        },
         {
           "date": "2026-06-11",
           "open": 56.540000915527344,
@@ -9606,17 +9781,50 @@
           "high": 25.395000457763672,
           "low": 24.15999984741211,
           "volume": 15216300.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 25.649999618530273,
+          "close": 26.260000228881836,
+          "high": 26.81999969482422,
+          "low": 25.09000015258789,
+          "volume": 23008600.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$115.61亿"
+          "value": "US$124.51亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$124.51亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "2.50"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.35%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$4403.70万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "4.63亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "4.63亿股"
         },
         {
@@ -9659,24 +9867,28 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/IONQ/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/IONQ?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=106.IONQ&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/IONQ/"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标"
-      ],
       "quote": {
-        "price": 24.97,
-        "previousClose": 22.71,
-        "change": 2.26,
-        "changePercent": 9.95,
+        "price": 26.86,
+        "previousClose": 23.34,
+        "change": 3.52,
+        "changePercent": 15.08,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:02+00:00",
+        "asOf": "2026-12-01T14:30:02+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/IONQ/"
         }
       },
       "news": [
+        {
+          "title": "Quantinuum vs. IonQ: Which Quantum Stock is the Better Buy for 2027?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/quantinuum-vs-ionq-quantum-stock-190000084.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T19:00:00+00:00",
+          "source": "Yahoo财经"
+        },
         {
           "title": "IonQ's QKD Systems Pass IDEMIA Validation for Critical Communications",
           "url": "https://finance.yahoo.com/technology/ai/articles/ionqs-qkd-systems-pass-idemia-104600717.html?.tsrc=rss",
@@ -9706,13 +9918,10 @@
           "url": "https://finance.yahoo.com/energy/articles/ionq-stock-quantum-peers-tied-042830780.html?.tsrc=rss",
           "publishedAt": "2026-11-24T04:28:30+00:00",
           "source": "Yahoo财经"
-        },
-        {
-          "title": "IonQ, Inc. (IONQ) Is a Trending Stock: Facts to Know Before Betting on It",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-inc-ionq-trending-stock-130005408.html?.tsrc=rss",
-          "publishedAt": "2026-11-23T13:00:05+00:00",
-          "source": "Yahoo财经"
         }
+      ],
+      "warnings": [
+        "行情走势质量门：已过滤1条 OHLC 不一致或非数值日线；未改写任何价格字段"
       ]
     },
     "rocket-lab": {
@@ -9720,7 +9929,7 @@
       "market": "美股",
       "ticker": "RKLB",
       "thsCode": "RKLB",
-      "updatedAt": "2026-11-30T03:53:09+00:00",
+      "updatedAt": "2026-12-01T14:30:14+00:00",
       "status": "ok",
       "company": {
         "name": "Rocket Lab Corporation",
@@ -9732,18 +9941,10 @@
         "englishName": "Rocket Lab Corporation",
         "industry": "航天装备",
         "chairman": "Peter Beck",
-        "description": "Rocket Lab Corporation于2020年7月28日注册成立为特拉华公司。Rocket Lab是太空领域的全球领导者，制造火箭和航天器，让进入轨道变得更容易。Rocket Lab提供端到端的任务服务，为民用、国防和商业市场提供频繁、可靠的太空访问。Rocket Lab总部位于加利福尼亚长滩，设计和制造电子运载火箭和光子卫星平台，并正在开发中子运载火箭。自。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 118.4000015258789,
-          "close": 108.2300033569336,
-          "high": 119.79000091552734,
-          "low": 101.19999694824219,
-          "volume": 23730200.0
-        },
         {
           "date": "2026-06-10",
           "open": 107.69999694824219,
@@ -10695,17 +10896,50 @@
           "high": 50.95000076293945,
           "low": 47.47100067138672,
           "volume": 10429100.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 51.560001373291016,
+          "close": 54.27000045776367,
+          "high": 55.06999969482422,
+          "low": 51.0,
+          "volume": 17115300.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$321.56亿"
+          "value": "US$349.44亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$349.44亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "6.02"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.14%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$4922.38万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "6.32亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "6.32亿股"
         },
         {
@@ -10748,21 +10982,28 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/RKLB/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/RKLB?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.RKLB&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/RKLB/"
       },
       "quote": {
-        "price": 50.88,
-        "previousClose": 50.99,
-        "change": -0.11,
-        "changePercent": -0.22,
+        "price": 55.275,
+        "previousClose": 49.63,
+        "change": 5.645,
+        "changePercent": 11.37,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:01+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/RKLB/"
         }
       },
       "news": [
+        {
+          "title": "Will RKLB's Neutron Manufacturing Improvements Support Its 2027 Debut?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/rklbs-neutron-manufacturing-improvements-support-123500430.html?.tsrc=rss",
+          "publishedAt": "2026-11-30T12:35:00+00:00",
+          "source": "Yahoo财经"
+        },
         {
           "title": "Rocket Lab (RKLB) Completed Its 101st Electron Launch",
           "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-completed-101st-151036962.html?.tsrc=rss",
@@ -10792,12 +11033,6 @@
           "url": "https://finance.yahoo.com/markets/stocks/articles/rklb-vs-lunr-space-stock-125000446.html?.tsrc=rss",
           "publishedAt": "2026-11-26T12:50:00+00:00",
           "source": "Yahoo财经"
-        },
-        {
-          "title": "Rocket Lab (RKLB) Stock Sees Fair Value Cut As Analysts Weigh Backlog And Neutron Risk",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-stock-sees-121113577.html?.tsrc=rss",
-          "publishedAt": "2026-11-26T12:11:13+00:00",
-          "source": "Yahoo财经"
         }
       ]
     },
@@ -10806,7 +11041,7 @@
       "market": "美股",
       "ticker": "TEM",
       "thsCode": "TEM",
-      "updatedAt": "2026-11-30T03:53:17+00:00",
+      "updatedAt": "2026-12-01T14:30:18+00:00",
       "status": "ok",
       "company": {
         "name": "Tempus AI, Inc.",
@@ -10818,18 +11053,10 @@
         "englishName": "Tempus Ai, Inc.",
         "industry": "医疗保健技术Ⅳ",
         "chairman": "Eric Lefkofsky",
-        "description": "发行相关。",
+        "description": "Tempus AI, Inc.由Eric Lefkofsky创立，最初于。自。该公司致力于通过人工智能（AI）在医疗保健中的实际应用，创造智能诊断，从而解锁精准医疗的真正力量。他们通过将实验室结果与患者自己的临床数据相连接，使测试变得智能化，从而使结果个性化。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 48.7599983215332,
-          "close": 48.81999969482422,
-          "high": 49.47999954223633,
-          "low": 45.310001373291016,
-          "volume": 7351300.0
-        },
         {
           "date": "2026-06-10",
           "open": 47.7400016784668,
@@ -11781,18 +12008,51 @@
           "high": 57.0,
           "low": 54.099998474121094,
           "volume": 3660300.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 56.69499969482422,
+          "close": 59.869998931884766,
+          "high": 60.0,
+          "low": 56.540000915527344,
+          "volume": 7910000.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$101.76亿"
+          "value": "US$113.41亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$110.27亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "22.66"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.26%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$2840.55万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
           "value": "1.82亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
+          "value": "1.77亿股"
         },
         {
           "id": "eps",
@@ -11834,15 +12094,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/TEM/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/TEM?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.TEM&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/TEM/"
       },
       "quote": {
-        "price": 55.91,
-        "previousClose": 59.61,
-        "change": -3.7,
-        "changePercent": -6.21,
+        "price": 62.42,
+        "previousClose": 57.04,
+        "change": 5.38,
+        "changePercent": 9.43,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:00+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/TEM/"
@@ -11883,7 +12144,7 @@
       "market": "美股",
       "ticker": "RXRX",
       "thsCode": "RXRX",
-      "updatedAt": "2026-11-30T03:53:17+00:00",
+      "updatedAt": "2026-12-01T14:30:20+00:00",
       "status": "ok",
       "company": {
         "name": "Recursion Pharmaceuticals, Inc.",
@@ -11895,26 +12156,10 @@
         "englishName": "Recursion Pharmaceuticals, Inc.",
         "industry": "医疗研发外包",
         "chairman": "Najat Khan",
-        "description": "Recursion Pharmaceuticals, Inc.最初成立于2013年11月4日，并在特拉华州注册成立 。 该公司是一家领先的临床阶段TechBio公司，将生物解码以将药物发现产业化。公司使命的核心是递归操作系统（OS），这是一个跨多种技术构建的平台，使公司能够在超过50 PB的专有数据中绘制和导航数万亿个以生物、化学和患者为中心的关系。该公司将物理和数字组件的这种集成框定为迭代循环，其中规模化的“湿实验室”生物学、化学和以患者为中心的实验数据由“干实验室”计算工具组织，以便识别、验证和翻译治疗见解。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 3.3299999237060547,
-          "close": 3.2200000286102295,
-          "high": 3.490000009536743,
-          "low": 3.130000114440918,
-          "volume": 17850900.0
-        },
-        {
-          "date": "2026-06-10",
-          "open": 3.1500000953674316,
-          "close": 3.0399999618530273,
-          "high": 3.2799999713897705,
-          "low": 3.0299999713897705,
-          "volume": 19534900.0
-        },
         {
           "date": "2026-06-11",
           "open": 3.0,
@@ -12858,17 +13103,58 @@
           "high": 2.75,
           "low": 2.559999942779541,
           "volume": 10138400.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 2.740000009536743,
+          "close": 3.0399999618530273,
+          "high": 3.059999942779541,
+          "low": 2.700000047683716,
+          "volume": 36009300.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 3.055000066757202,
+          "close": 3.049999952316284,
+          "high": 3.055000066757202,
+          "low": 3.049999952316284,
+          "volume": 530240.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$16.88亿"
+          "value": "US$19.03亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$19.03亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "2.10"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.11%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$199.87万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "6.23亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "6.23亿股"
         },
         {
@@ -12911,21 +13197,28 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/RXRX/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/RXRX?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.RXRX&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/RXRX/"
       },
       "quote": {
-        "price": 2.71,
-        "previousClose": 2.72,
-        "change": -0.01,
-        "changePercent": -0.37,
+        "price": 3.05,
+        "previousClose": 2.665,
+        "change": 0.385,
+        "changePercent": 14.45,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:01+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/RXRX/"
         }
       },
       "news": [
+        {
+          "title": "Recursion Pharmaceuticals (RXRX) is Getting a Double Boost From Analysts, Investors",
+          "url": "https://finance.yahoo.com/healthcare/articles/recursion-pharmaceuticals-rxrx-getting-double-024033195.html?.tsrc=rss",
+          "publishedAt": "2026-12-01T02:40:33+00:00",
+          "source": "Yahoo财经"
+        },
         {
           "title": "Generative AI in Drug Discovery Global Market Report 2026 | Capitalize on 27.2% CAGR as NVIDIA, Bayer, Merck KGaA and Recursion Pharmaceuticals Accelerate Drug ",
           "url": "https://finance.yahoo.com/healthcare/articles/generative-ai-drug-discovery-global-151100822.html?.tsrc=rss",
@@ -12943,12 +13236,6 @@
           "url": "https://finance.yahoo.com/healthcare/articles/recursion-pharmaceuticals-inc-rxrx-q3-010735518.html?.tsrc=rss",
           "publishedAt": "2026-11-11T01:07:35+00:00",
           "source": "Yahoo财经"
-        },
-        {
-          "title": "Is Recursion Pharmaceuticals (RXRX) A Bargain After Q3 Earnings And Clinical Updates?",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/recursion-pharmaceuticals-rxrx-bargain-q3-081601198.html?.tsrc=rss",
-          "publishedAt": "2026-11-05T08:16:01+00:00",
-          "source": "Yahoo财经"
         }
       ],
       "warnings": [
@@ -12960,7 +13247,7 @@
       "market": "美股",
       "ticker": "MBLY",
       "thsCode": "MBLY",
-      "updatedAt": "2026-11-30T03:53:17+00:00",
+      "updatedAt": "2026-12-01T14:30:23+00:00",
       "status": "ok",
       "company": {
         "name": "Mobileye Global Inc.",
@@ -12972,26 +13259,10 @@
         "englishName": "Mobileye Global Inc.",
         "industry": "汽车零部件Ⅳ",
         "chairman": "Amnon Shashua",
-        "description": "Mobileye Global Inc.是根据特拉华州法律注册成立的。Mobileye是ADAS和自动驾驶技术和解决方案开发和部署的领导者。该公司在20多年前开创了ADAS技术，并不断扩大ADAS产品的范围，同时引领自动驾驶解决方案的发展。该公司的解决方案组合建立在一整套专门构建的软件和硬件技术之上，旨在提供使ADAS和自动驾驶的未来成为现实所需的功能。使用者可以利用这些技术在边缘和云中提供关键任务功能，提高道路使用者的安全，并在全球范围内彻底改变驾驶体验以及人员和货物的流动。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 9.6899995803833,
-          "close": 9.329999923706055,
-          "high": 10.020000457763672,
-          "low": 9.079999923706055,
-          "volume": 6273900.0
-        },
-        {
-          "date": "2026-06-10",
-          "open": 9.130000114440918,
-          "close": 9.140000343322754,
-          "high": 9.329999923706055,
-          "low": 9.09000015258789,
-          "volume": 4295800.0
-        },
         {
           "date": "2026-06-11",
           "open": 9.239999771118164,
@@ -13935,18 +14206,59 @@
           "high": 4.679999828338623,
           "low": 4.360000133514404,
           "volume": 8643900.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 4.489999771118164,
+          "close": 4.570000171661377,
+          "high": 4.679999828338623,
+          "low": 4.429999828338623,
+          "volume": 9595600.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 4.630000114440918,
+          "close": 4.630000114440918,
+          "high": 4.630000114440918,
+          "low": 4.630000114440918,
+          "volume": 71306.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$38.08亿"
+          "value": "US$39.28亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$11.66亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "0.48"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.03%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$36.80万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
           "value": "8.50亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
+          "value": "2.52亿股"
         },
         {
           "id": "eps",
@@ -13988,15 +14300,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/MBLY/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/MBLY?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.MBLY&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/MBLY/"
       },
       "quote": {
-        "price": 4.48,
-        "previousClose": 5.09,
-        "change": -0.61,
-        "changePercent": -11.98,
+        "price": 4.63,
+        "previousClose": 4.81,
+        "change": -0.18,
+        "changePercent": -3.74,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:00+00:00",
+        "asOf": "2026-12-01T14:30:01+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/MBLY/"
@@ -14043,7 +14356,7 @@
       "market": "美股",
       "ticker": "AUR",
       "thsCode": "AUR",
-      "updatedAt": "2026-11-30T03:53:18+00:00",
+      "updatedAt": "2026-12-01T14:30:25+00:00",
       "status": "ok",
       "company": {
         "name": "Aurora Innovation, Inc.",
@@ -14058,14 +14371,6 @@
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 6.25,
-          "close": 6.159999847412109,
-          "high": 6.360000133514404,
-          "low": 5.96999979019165,
-          "volume": 59945300.0
-        },
         {
           "date": "2026-06-10",
           "open": 6.019999980926514,
@@ -15017,18 +15322,51 @@
           "high": 4.050000190734863,
           "low": 3.7799999713897705,
           "volume": 11733000.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 4.005000114440918,
+          "close": 4.159999847412109,
+          "high": 4.300000190734863,
+          "low": 3.950000047683716,
+          "volume": 35243200.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$81.20亿"
+          "value": "US$83.44亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$71.46亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "4.65"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.02%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$109.76万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
           "value": "20.20亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
+          "value": "17.30亿股"
         },
         {
           "id": "eps",
@@ -15070,15 +15408,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/AUR/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/AUR?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.AUR&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/AUR/"
       },
       "quote": {
-        "price": 4.02,
-        "previousClose": 3.84,
-        "change": 0.18,
-        "changePercent": 4.69,
+        "price": 4.16,
+        "previousClose": 3.77,
+        "change": 0.39,
+        "changePercent": 10.34,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:01+00:00",
+        "asOf": "2026-12-01T14:30:01+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/AUR/"
@@ -15107,8 +15446,8 @@
       "market": "美股",
       "ticker": "JOBY",
       "thsCode": "JOBY",
-      "updatedAt": "2026-11-30T03:53:20+00:00",
-      "status": "ok",
+      "updatedAt": "2026-12-01T14:30:24+00:00",
+      "status": "partial",
       "company": {
         "name": "Joby Aviation, Inc.",
         "exchange": "美国纽约证券交易所",
@@ -15122,22 +15461,6 @@
         "region": "美国"
       },
       "priceHistory": [
-        {
-          "date": "2026-06-09",
-          "open": 9.739999771118164,
-          "close": 9.270000457763672,
-          "high": 9.869999885559082,
-          "low": 8.9399995803833,
-          "volume": 35290900.0
-        },
-        {
-          "date": "2026-06-10",
-          "open": 9.109999656677246,
-          "close": 8.859999656677246,
-          "high": 9.329999923706055,
-          "low": 8.829999923706055,
-          "volume": 28898700.0
-        },
         {
           "date": "2026-06-11",
           "open": 8.859999656677246,
@@ -16081,17 +16404,50 @@
           "high": 4.079999923706055,
           "low": 3.890000104904175,
           "volume": 14588100.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 3.9800000190734863,
+          "close": 4.019999980926514,
+          "high": 4.130000114440918,
+          "low": 3.930000066757202,
+          "volume": 25433200.0
         }
       ],
       "metrics": [
         {
           "id": "marketCap",
           "label": "总市值",
-          "value": "US$41.19亿"
+          "value": "US$40.85亿"
+        },
+        {
+          "id": "floatMarketCap",
+          "label": "流通市值",
+          "value": "US$40.85亿"
+        },
+        {
+          "id": "pb",
+          "label": "市净率",
+          "value": "2.34"
+        },
+        {
+          "id": "turnover",
+          "label": "换手率",
+          "value": "0.07%"
+        },
+        {
+          "id": "amount",
+          "label": "成交额",
+          "value": "US$285.27万"
         },
         {
           "id": "totalShares",
           "label": "总股本",
+          "value": "10.17亿股"
+        },
+        {
+          "id": "floatShares",
+          "label": "流通股",
           "value": "10.17亿股"
         },
         {
@@ -16134,15 +16490,16 @@
       "sources": {
         "tonghuashun": "https://stockpage.10jqka.com.cn/JOBY/",
         "price": "https://query1.finance.yahoo.com/v8/finance/chart/JOBY?range=6mo&interval=1d&events=history&includeAdjustedClose=true",
+        "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=106.JOBY&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/JOBY/"
       },
       "quote": {
-        "price": 4.05,
-        "previousClose": 3.93,
-        "change": 0.12,
-        "changePercent": 3.05,
+        "price": 4.005,
+        "previousClose": 3.85,
+        "change": 0.155,
+        "changePercent": 4.03,
         "currency": "USD",
-        "asOf": "2026-11-27T18:00:02+00:00",
+        "asOf": "2026-12-01T14:30:10+00:00",
         "source": {
           "name": "Yahoo财经",
           "url": "https://sg.finance.yahoo.com/quote/JOBY/"
@@ -16181,31 +16538,14 @@
         }
       ],
       "warnings": [
-        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
+        "新闻实体匹配：已过滤1条未直接提及该公司的标题",
+        "行情走势质量门：已过滤1条 OHLC 不一致或非数值日线；未改写任何价格字段"
       ]
     }
   },
   "sourceStatus": [
     {
       "slug": "cambricon",
-      "status": "ok",
-      "profileAccepted": true,
-      "pricePoints": 120,
-      "marketCapAccepted": true,
-      "quoteAccepted": true,
-      "newsCount": 2
-    },
-    {
-      "slug": "catl",
-      "status": "ok",
-      "profileAccepted": true,
-      "pricePoints": 120,
-      "marketCapAccepted": true,
-      "quoteAccepted": true,
-      "newsCount": 3
-    },
-    {
-      "slug": "bgi-genomics",
       "status": "ok",
       "profileAccepted": false,
       "pricePoints": 120,
@@ -16214,13 +16554,31 @@
       "newsCount": 7
     },
     {
+      "slug": "catl",
+      "status": "ok",
+      "profileAccepted": true,
+      "pricePoints": 120,
+      "marketCapAccepted": true,
+      "quoteAccepted": true,
+      "newsCount": 4
+    },
+    {
+      "slug": "bgi-genomics",
+      "status": "ok",
+      "profileAccepted": true,
+      "pricePoints": 120,
+      "marketCapAccepted": true,
+      "quoteAccepted": true,
+      "newsCount": 8
+    },
+    {
       "slug": "horizon-robotics",
       "status": "ok",
       "profileAccepted": true,
       "pricePoints": 120,
       "marketCapAccepted": true,
       "quoteAccepted": true,
-      "newsCount": 0
+      "newsCount": 2
     },
     {
       "slug": "xtalpi",
@@ -16229,7 +16587,7 @@
       "pricePoints": 120,
       "marketCapAccepted": true,
       "quoteAccepted": true,
-      "newsCount": 5
+      "newsCount": 4
     },
     {
       "slug": "pony-ai",
@@ -16260,9 +16618,9 @@
     },
     {
       "slug": "ionq",
-      "status": "ok",
+      "status": "partial",
       "profileAccepted": true,
-      "pricePoints": 120,
+      "pricePoints": 119,
       "marketCapAccepted": true,
       "quoteAccepted": true,
       "newsCount": 6
@@ -16314,9 +16672,9 @@
     },
     {
       "slug": "joby",
-      "status": "ok",
+      "status": "partial",
       "profileAccepted": true,
-      "pricePoints": 120,
+      "pricePoints": 119,
       "marketCapAccepted": true,
       "quoteAccepted": true,
       "newsCount": 5
