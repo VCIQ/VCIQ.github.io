@@ -1,4217 +1,795 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "validationDate": "2026-11-30",
   "researchOnly": true,
   "notForAutomatedIngestion": true,
   "result": "pass",
-  "scope": "提交前资料完整性、冻结任务不变性、候选分母、证据指针及可读版检查；不构成人工事实裁决。",
-  "baselineSourceHead": "7f20e1db9969d847d9a008b044fcee9db89fc647",
+  "scope": "六家公司本轮资料整合的来源、金额、日期、阶段、旧值重建、来源指针与冻结边界；不构成人工融资事实裁决。",
+  "baselineDocumentHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+  "baselineMachineSourceHead": "7f20e1db9969d847d9a008b044fcee9db89fc647",
+  "priorValidation": {
+    "url": "https://github.com/VCIQ/VCIQ.github.io/blob/3517ce4d2ffdec7a81249f006fe9febf07c8f132/docs/prelisting-company-review-validation-20261130.json",
+    "sha256": "c0fdd30a0ecb7591fef2c72c5e033a496a65dc187c1c75b6b333ae90c4bc34a8",
+    "previousCheckCount": 805,
+    "notRepeatedAsCurrentExecution": true
+  },
   "frozenQueueBlobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
-  "runtimeCodeOrProductionDataChanged": false,
-  "independentArtifactAndQueueVerification": {
-    "schemaVersion": "local-verification-v1",
-    "verificationDate": "2026-11-30",
-    "scope": "独立只读数据核验；未扩展研究、改写输入或远端。",
-    "result": "pass",
-    "inputs": [
-      {
-        "path": "turn3-inputs/authorized_roster.json",
-        "sha256": "ba135b8d434e2af355d7fa11acec81c7ef8291b215a3e68a7ca5eae8f5d3d190"
-      },
-      {
-        "path": "turn3-inputs/frozen_queue.json",
-        "sha256": "fbd80042ea0df9a2f54fb3c4cbafd63ef2548ee20264c29866e57e6475e96a2e"
-      },
-      {
-        "path": "company-evidence-cards-20261130.json",
-        "sha256": "3d1a50f5dc16676aa703fe3514458464ab28eb964cf8b5783422e139df63284e"
-      },
-      {
-        "path": "prelisting-7f20e1db-46452672084.zip",
-        "sha256": "d9ecbb89997e1ba6bb64e5924fcd88b989c4af85a55315fdef25dccb29642007"
-      }
-    ],
-    "archiveMember": {
-      "name": "prelisting-targeted-audit.json",
-      "sha256": "e2281eade42cb3280bafeeee64b0bcb635420dedda6042270ac7de60b1508d2c"
-    },
-    "sourceHead": "7f20e1db9969d847d9a008b044fcee9db89fc647",
-    "checkoutSha": "8cfe702f7e6e9925ad2299c8b76f265aef9b3f0c",
-    "counts": {
-      "rosterCompanies": 42,
-      "sourceCards": 60,
-      "companiesWithFixedCards": 26,
-      "companiesWithoutFixedCards": 16,
-      "rawTasks": 137,
-      "articleObservations": 134,
-      "crossMediaTasks": 3,
-      "humanUnits": 63,
-      "pendingHumanUnits": 63,
-      "approvedHumanUnits": 0,
-      "goldEligibleHumanUnits": 0,
-      "exactBodyCards": 44,
-      "withoutExactBodyCards": 16,
-      "canonicalOnlyIndices": [
-        40,
-        54
-      ],
-      "newExactIndices": [
-        5,
-        19,
-        20,
-        38
-      ],
-      "rawCandidates": 571,
-      "dedupEvidence": 569,
-      "rawWindow": 425,
-      "rawHistorical": 146,
-      "dedupWindow": 423,
-      "dedupHistorical": 146,
-      "dateMissing": 0,
-      "futureOrInvalid": 0,
-      "latestParsedBodies": 20,
-      "latestUsableBodies": 19,
-      "latestUnavailableBodies": 1,
-      "latestUsableZeroMentionBodies": 10
-    },
-    "checks": [
-      {
-        "check": "42_unique_roster_and_exact_company_order",
-        "passed": true
-      },
-      {
-        "check": "roster_track_and_slug_preserved",
-        "passed": true
-      },
-      {
-        "check": "60_card_id_company_url_observation_lists_exactly_match_frozen_order",
-        "passed": true
-      },
-      {
-        "check": "134_observation_bijection",
-        "passed": true
-      },
-      {
-        "check": "137_tasks_134_article_3_cross",
-        "passed": true
-      },
-      {
-        "check": "all_tasks_pending_zero_gold_and_no_filled_human_adjudication",
-        "passed": true
-      },
-      {
-        "check": "63_human_units_all_pending_zero_approved_zero_gold",
-        "passed": true
-      },
-      {
-        "check": "44_exact_and_16_without_exact",
-        "passed": true
-      },
-      {
-        "check": "canonical_only_40_54_excluded_from_exact",
-        "passed": true
-      },
-      {
-        "check": "body_history_37_plus_3_plus_4",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_DeepSeek",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_蓝点触控",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_杉数科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_艾利特机器人",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_后摩智能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_趋境科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_墨芯人工智能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_凌川科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_亿铸科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_微纳核芯",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_辉羲智能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_芯联动力",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_脑虎科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_国测量子",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_青禾晶元",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_九天睿芯",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_简智机器人",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_共绩科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_诺瓦聚变",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_零一万物",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_开源中国",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_原力无限",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_知行机器人",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_泉智博",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_劢微机器人",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_邦芯半导体",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_聚时科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_普莱信智能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_诺顶智能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_沐创集成电路",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_速显微",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_寒序科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_光梓科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_芯峰光电",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_霖鼎光学",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_北辰航天",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_瑞启深空",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_天链测控",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_量晶科技",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_中科卓尔",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_仁烁光能",
-        "passed": true
-      },
-      {
-        "check": "company_counts_and_coverage_欣旺达动力",
-        "passed": true
-      },
-      {
-        "check": "571_raw_569_dedup_2_duplicates",
-        "passed": true
-      },
-      {
-        "check": "date_window_reparsed_from_publishedAt",
-        "passed": true
-      },
-      {
-        "check": "569_discovered_singleton_groups_match_canonical_aware_source_keys",
-        "passed": true
-      },
-      {
-        "check": "artifact_body_proof_5",
-        "passed": true
-      },
-      {
-        "check": "artifact_body_proof_19",
-        "passed": true
-      },
-      {
-        "check": "artifact_body_proof_20",
-        "passed": true
-      },
-      {
-        "check": "artifact_body_proof_38",
-        "passed": true
-      },
-      {
-        "check": "artifact_body_proof_54",
-        "passed": true
-      },
-      {
-        "check": "latest_body_summary_20parsed_19usable_1unavailable_10zero_mentions",
-        "passed": true
-      },
-      {
-        "check": "archive_and_member_sha256_match_cards",
-        "passed": true
-      },
-      {
-        "check": "source_head_checkout_identity_match",
-        "passed": true
-      },
-      {
-        "check": "frozen_queue_metadata_blob_matches_after_extra_terminal_lf_removed_in_memory",
-        "passed": true
-      }
-    ],
-    "issues": [],
-    "countingNotes": [
-      "425 窗口 + 146 历史对应 571 raw；569 去重证据对应 423 窗口 + 146 历史。",
-      "44/60 是累计精确原 URL 正文覆盖，不是本次 ZIP 的 19 个可用正文，也不是已确认融资数量。",
-      "canonical 40/54 均不计入 exact；54 原字符串与 fetchedUrl 只有百分号编码差异，原字符串保持未改。",
-      "本次 ZIP 的辉羲智能 eventGroup 使用安全 canonical URL；与 raw publisherUrl 的编码差异可解释，未发现来源丢失。",
-      "冻结队列本地文件比源 Git blob 多一个末尾 LF；仅在内存规整至一个 LF 后复核 c1d1741ac25f45f9d57092379045b35e6636d5e4 一致，输入未修改。",
-      "数据核验覆盖卡片标记、引用关系与新增四页实际 ZIP 字节；没有重新联网重读所有历史正文或作融资事实裁决。"
-    ],
-    "duplicateRowsRemoved": [
-      {
-        "company": "共绩科技",
-        "title": "超智算科技携手共绩科技、开源中国达成战略合作 - 中青在线",
-        "publishedAt": "2026-08-22",
-        "dateWindow": "last_12_months"
-      },
-      {
-        "company": "开源中国",
-        "title": "超智算科技携手共绩科技、开源中国达成战略合作 - 中青在线",
-        "publishedAt": "2026-08-22",
-        "dateWindow": "last_12_months"
-      }
-    ],
-    "latestBodyProofs": [
-      {
-        "queueIndex": 5,
-        "company": "亿铸科技",
-        "taskId": "article-review-429bfb40d0d5d5d3",
-        "exactFetchedUrlMatch": true,
-        "decodedUrlMatchesOriginal": true,
-        "bodyAvailability": "available",
-        "bodyCharacters": 1328,
-        "bodyUtf8Sha256": "68fc75af73f261a2c50fa154e58934519e427a4cc7de1ec64114093fe674269b"
-      },
-      {
-        "queueIndex": 19,
-        "company": "墨芯人工智能",
-        "taskId": "article-review-c7627548712aa9f8",
-        "exactFetchedUrlMatch": true,
-        "decodedUrlMatchesOriginal": true,
-        "bodyAvailability": "available",
-        "bodyCharacters": 1448,
-        "bodyUtf8Sha256": "c3a6f3e932769afb5624645d8ebb4f18b9c2e9d6abb03ef31c79502f3a30755d"
-      },
-      {
-        "queueIndex": 20,
-        "company": "墨芯人工智能",
-        "taskId": "article-review-9bf57a43ac725104",
-        "exactFetchedUrlMatch": true,
-        "decodedUrlMatchesOriginal": true,
-        "bodyAvailability": "available",
-        "bodyCharacters": 228,
-        "bodyUtf8Sha256": "b5fc4978564a6e36aa15119a1b5b5c135aa50dbea3892d1fed472bfc2b1005a7"
-      },
-      {
-        "queueIndex": 38,
-        "company": "脑虎科技",
-        "taskId": "article-review-124ecd449a92ec63",
-        "exactFetchedUrlMatch": true,
-        "decodedUrlMatchesOriginal": true,
-        "bodyAvailability": "available",
-        "bodyCharacters": 3662,
-        "bodyUtf8Sha256": "3404661ecd67f0891c5cfb83a220a1aa0c2885bcfc5ef88d7efdba799d30e335"
-      },
-      {
-        "queueIndex": 54,
-        "company": "辉羲智能",
-        "taskId": "article-review-9e22a64bf4cea326",
-        "exactFetchedUrlMatch": false,
-        "decodedUrlMatchesOriginal": true,
-        "bodyAvailability": "available",
-        "bodyCharacters": 508,
-        "bodyUtf8Sha256": "273843fc273beae82a3ece7b4b0be4f3badb146e410ecb1ba32d54f0d5d5bb25"
-      }
-    ],
-    "byCompany": [
-      {
-        "company": "DeepSeek",
-        "rawCandidates": 41,
-        "windowRawCandidates": 41,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 41,
-        "windowDedupEvidence": 41,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "蓝点触控",
-        "rawCandidates": 40,
-        "windowRawCandidates": 32,
-        "historicalRawCandidates": 8,
-        "dedupEvidence": 40,
-        "windowDedupEvidence": 32,
-        "historicalDedupEvidence": 8,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "杉数科技",
-        "rawCandidates": 15,
-        "windowRawCandidates": 6,
-        "historicalRawCandidates": 9,
-        "dedupEvidence": 15,
-        "windowDedupEvidence": 6,
-        "historicalDedupEvidence": 9,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "艾利特机器人",
-        "rawCandidates": 6,
-        "windowRawCandidates": 4,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 6,
-        "windowDedupEvidence": 4,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "后摩智能",
-        "rawCandidates": 18,
-        "windowRawCandidates": 9,
-        "historicalRawCandidates": 9,
-        "dedupEvidence": 18,
-        "windowDedupEvidence": 9,
-        "historicalDedupEvidence": 9,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "趋境科技",
-        "rawCandidates": 27,
-        "windowRawCandidates": 21,
-        "historicalRawCandidates": 6,
-        "dedupEvidence": 27,
-        "windowDedupEvidence": 21,
-        "historicalDedupEvidence": 6,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "墨芯人工智能",
-        "rawCandidates": 10,
-        "windowRawCandidates": 7,
-        "historicalRawCandidates": 3,
-        "dedupEvidence": 10,
-        "windowDedupEvidence": 7,
-        "historicalDedupEvidence": 3,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "凌川科技",
-        "rawCandidates": 14,
-        "windowRawCandidates": 12,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 14,
-        "windowDedupEvidence": 12,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "亿铸科技",
-        "rawCandidates": 18,
-        "windowRawCandidates": 11,
-        "historicalRawCandidates": 7,
-        "dedupEvidence": 18,
-        "windowDedupEvidence": 11,
-        "historicalDedupEvidence": 7,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "微纳核芯",
-        "rawCandidates": 26,
-        "windowRawCandidates": 21,
-        "historicalRawCandidates": 5,
-        "dedupEvidence": 26,
-        "windowDedupEvidence": 21,
-        "historicalDedupEvidence": 5,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "辉羲智能",
-        "rawCandidates": 25,
-        "windowRawCandidates": 19,
-        "historicalRawCandidates": 6,
-        "dedupEvidence": 25,
-        "windowDedupEvidence": 19,
-        "historicalDedupEvidence": 6,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 1
-      },
-      {
-        "company": "芯联动力",
-        "rawCandidates": 11,
-        "windowRawCandidates": 10,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 11,
-        "windowDedupEvidence": 10,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "脑虎科技",
-        "rawCandidates": 18,
-        "windowRawCandidates": 12,
-        "historicalRawCandidates": 6,
-        "dedupEvidence": 18,
-        "windowDedupEvidence": 12,
-        "historicalDedupEvidence": 6,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "国测量子",
-        "rawCandidates": 6,
-        "windowRawCandidates": 5,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 6,
-        "windowDedupEvidence": 5,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "青禾晶元",
-        "rawCandidates": 19,
-        "windowRawCandidates": 14,
-        "historicalRawCandidates": 5,
-        "dedupEvidence": 19,
-        "windowDedupEvidence": 14,
-        "historicalDedupEvidence": 5,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "九天睿芯",
-        "rawCandidates": 9,
-        "windowRawCandidates": 5,
-        "historicalRawCandidates": 4,
-        "dedupEvidence": 9,
-        "windowDedupEvidence": 5,
-        "historicalDedupEvidence": 4,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "简智机器人",
-        "rawCandidates": 22,
-        "windowRawCandidates": 22,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 22,
-        "windowDedupEvidence": 22,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "共绩科技",
-        "rawCandidates": 17,
-        "windowRawCandidates": 14,
-        "historicalRawCandidates": 3,
-        "dedupEvidence": 16,
-        "windowDedupEvidence": 13,
-        "historicalDedupEvidence": 3,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 3,
-        "latestAvailableBodyRows": 2
-      },
-      {
-        "company": "诺瓦聚变",
-        "rawCandidates": 19,
-        "windowRawCandidates": 15,
-        "historicalRawCandidates": 4,
-        "dedupEvidence": 19,
-        "windowDedupEvidence": 15,
-        "historicalDedupEvidence": 4,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "零一万物",
-        "rawCandidates": 31,
-        "windowRawCandidates": 20,
-        "historicalRawCandidates": 11,
-        "dedupEvidence": 31,
-        "windowDedupEvidence": 20,
-        "historicalDedupEvidence": 11,
-        "fixedSourceCards": 3,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "开源中国",
-        "rawCandidates": 24,
-        "windowRawCandidates": 14,
-        "historicalRawCandidates": 10,
-        "dedupEvidence": 23,
-        "windowDedupEvidence": 13,
-        "historicalDedupEvidence": 10,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "原力无限",
-        "rawCandidates": 20,
-        "windowRawCandidates": 18,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 20,
-        "windowDedupEvidence": 18,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "知行机器人",
-        "rawCandidates": 11,
-        "windowRawCandidates": 10,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 11,
-        "windowDedupEvidence": 10,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 4,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "泉智博",
-        "rawCandidates": 18,
-        "windowRawCandidates": 14,
-        "historicalRawCandidates": 4,
-        "dedupEvidence": 18,
-        "windowDedupEvidence": 14,
-        "historicalDedupEvidence": 4,
-        "fixedSourceCards": 1,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "劢微机器人",
-        "rawCandidates": 6,
-        "windowRawCandidates": 0,
-        "historicalRawCandidates": 6,
-        "dedupEvidence": 6,
-        "windowDedupEvidence": 0,
-        "historicalDedupEvidence": 6,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 2,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "邦芯半导体",
-        "rawCandidates": 3,
-        "windowRawCandidates": 2,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 3,
-        "windowDedupEvidence": 2,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 1,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "聚时科技",
-        "rawCandidates": 7,
-        "windowRawCandidates": 2,
-        "historicalRawCandidates": 5,
-        "dedupEvidence": 7,
-        "windowDedupEvidence": 2,
-        "historicalDedupEvidence": 5,
-        "fixedSourceCards": 2,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "普莱信智能",
-        "rawCandidates": 2,
-        "windowRawCandidates": 0,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 2,
-        "windowDedupEvidence": 0,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 1,
-        "exactBodyCards": 1,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "诺顶智能",
-        "rawCandidates": 1,
-        "windowRawCandidates": 0,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 1,
-        "windowDedupEvidence": 0,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "沐创集成电路",
-        "rawCandidates": 1,
-        "windowRawCandidates": 1,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 1,
-        "windowDedupEvidence": 1,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "速显微",
-        "rawCandidates": 3,
-        "windowRawCandidates": 3,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 3,
-        "windowDedupEvidence": 3,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "寒序科技",
-        "rawCandidates": 7,
-        "windowRawCandidates": 5,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 7,
-        "windowDedupEvidence": 5,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "光梓科技",
-        "rawCandidates": 7,
-        "windowRawCandidates": 1,
-        "historicalRawCandidates": 6,
-        "dedupEvidence": 7,
-        "windowDedupEvidence": 1,
-        "historicalDedupEvidence": 6,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "芯峰光电",
-        "rawCandidates": 0,
-        "windowRawCandidates": 0,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 0,
-        "windowDedupEvidence": 0,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "霖鼎光学",
-        "rawCandidates": 1,
-        "windowRawCandidates": 0,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 1,
-        "windowDedupEvidence": 0,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "北辰航天",
-        "rawCandidates": 5,
-        "windowRawCandidates": 5,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 5,
-        "windowDedupEvidence": 5,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "瑞启深空",
-        "rawCandidates": 8,
-        "windowRawCandidates": 8,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 8,
-        "windowDedupEvidence": 8,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "天链测控",
-        "rawCandidates": 7,
-        "windowRawCandidates": 5,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 7,
-        "windowDedupEvidence": 5,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "量晶科技",
-        "rawCandidates": 4,
-        "windowRawCandidates": 4,
-        "historicalRawCandidates": 0,
-        "dedupEvidence": 4,
-        "windowDedupEvidence": 4,
-        "historicalDedupEvidence": 0,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "中科卓尔",
-        "rawCandidates": 13,
-        "windowRawCandidates": 12,
-        "historicalRawCandidates": 1,
-        "dedupEvidence": 13,
-        "windowDedupEvidence": 12,
-        "historicalDedupEvidence": 1,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "仁烁光能",
-        "rawCandidates": 11,
-        "windowRawCandidates": 9,
-        "historicalRawCandidates": 2,
-        "dedupEvidence": 11,
-        "windowDedupEvidence": 9,
-        "historicalDedupEvidence": 2,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      },
-      {
-        "company": "欣旺达动力",
-        "rawCandidates": 20,
-        "windowRawCandidates": 12,
-        "historicalRawCandidates": 8,
-        "dedupEvidence": 20,
-        "windowDedupEvidence": 12,
-        "historicalDedupEvidence": 8,
-        "fixedSourceCards": 0,
-        "exactBodyCards": 0,
-        "latestAvailableBodyRows": 0
-      }
-    ]
-  },
-  "independentSynthesisReview": {
-    "reviewers": [
-      "p0_primary_identity",
-      "source_recovery_b",
-      "source_recovery_a"
-    ],
-    "dataReview": "42家逐公司计数、冻结身份、来源ID/指针、19主题修正、金额阶段和审批空值均通过。",
-    "markdownReview": "42段及六家公司14主题角色完整；所有notes/limits/additionalLimits均展示。",
-    "issuesResolved": [
-      "芯峰11/7协议日明确标为协议日且披露日未核。",
-      "开源中国所引11/17签约日与11/25报道日分别标记。",
-      "青禾拟增资及年度系列金额口径在可读版转为中文。"
-    ],
-    "noNewIndependentSourcesClaimedFromReview": true
-  },
-  "checkCount": 805,
-  "relativeJsonPointersResolved": 685,
-  "machineBodyHashesRecomputed": 20,
+  "checkCount": 182,
+  "relativeJsonPointersResolved": 522,
   "checks": [
     {
-      "check": "independent_frozen_and_artifact_verification",
+      "check": "42_company_roster_and_order_unchanged",
+      "passed": true
+    },
+    {
+      "check": "20_priority_22_watch_unchanged",
+      "passed": true
+    },
+    {
+      "check": "69_topic_ids_and_order_unchanged",
+      "passed": true
+    },
+    {
+      "check": "134_observations_60_article_3_crossmedia_63_pending_unchanged",
+      "passed": true
+    },
+    {
+      "check": "all_topic_approvals_and_exact_closing_dates_remain_empty",
+      "passed": true
+    },
+    {
+      "check": "unknown_actual_transactions_and_financing_totals_stay_null",
+      "passed": true
+    },
+    {
+      "check": "machine_artifact_identity_and_scope_pinned_to_7f20",
+      "passed": true
+    },
+    {
+      "check": "base_count_fields_unchanged",
+      "passed": true
+    },
+    {
+      "check": "125_previous_source_ids_and_exact_urls_preserved",
+      "passed": true
+    },
+    {
+      "check": "143_unique_source_ids_18_added",
+      "passed": true
+    },
+    {
+      "check": "22_source_observations_not_independent_origins",
+      "passed": true
+    },
+    {
+      "check": "16_company_current_source_catalog_46_plus_18_equals_64",
+      "passed": true
+    },
+    {
+      "check": "all_source_scoped_role_and_topic_source_ids_resolve",
+      "passed": true
+    },
+    {
+      "check": "company_related_sources_resolve",
+      "passed": true
+    },
+    {
+      "check": "only_six_authorized_company_entries_changed",
       "passed": true,
-      "details": 64
+      "detail": [
+        "青禾晶元",
+        "诺顶智能",
+        "速显微",
+        "光梓科技",
+        "霖鼎光学",
+        "欣旺达动力"
+      ]
     },
     {
-      "check": "42_company_sections_in_markdown",
+      "check": "company_frozen_and_machine_fields:DeepSeek",
       "passed": true
     },
     {
-      "check": "42_company_names_order",
+      "check": "company_frozen_and_machine_fields:蓝点触控",
       "passed": true
     },
     {
-      "check": "company_machine_counts:DeepSeek",
+      "check": "company_frozen_and_machine_fields:杉数科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:DeepSeek",
+      "check": "company_frozen_and_machine_fields:艾利特机器人",
       "passed": true
     },
     {
-      "check": "company_machine_counts:蓝点触控",
+      "check": "company_frozen_and_machine_fields:后摩智能",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:蓝点触控",
+      "check": "company_frozen_and_machine_fields:趋境科技",
       "passed": true
     },
     {
-      "check": "company_machine_counts:杉数科技",
+      "check": "company_frozen_and_machine_fields:墨芯人工智能",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:杉数科技",
+      "check": "company_frozen_and_machine_fields:凌川科技",
       "passed": true
     },
     {
-      "check": "company_machine_counts:艾利特机器人",
+      "check": "company_frozen_and_machine_fields:亿铸科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:艾利特机器人",
+      "check": "company_frozen_and_machine_fields:微纳核芯",
       "passed": true
     },
     {
-      "check": "company_machine_counts:后摩智能",
+      "check": "company_frozen_and_machine_fields:辉羲智能",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:后摩智能",
+      "check": "company_frozen_and_machine_fields:芯联动力",
       "passed": true
     },
     {
-      "check": "company_machine_counts:趋境科技",
+      "check": "company_frozen_and_machine_fields:脑虎科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:趋境科技",
+      "check": "company_frozen_and_machine_fields:国测量子",
       "passed": true
     },
     {
-      "check": "company_machine_counts:墨芯人工智能",
+      "check": "company_frozen_and_machine_fields:青禾晶元",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:墨芯人工智能",
+      "check": "company_frozen_and_machine_fields:九天睿芯",
       "passed": true
     },
     {
-      "check": "company_machine_counts:凌川科技",
+      "check": "company_frozen_and_machine_fields:简智机器人",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:凌川科技",
+      "check": "company_frozen_and_machine_fields:共绩科技",
       "passed": true
     },
     {
-      "check": "company_machine_counts:亿铸科技",
+      "check": "company_frozen_and_machine_fields:诺瓦聚变",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:亿铸科技",
+      "check": "company_frozen_and_machine_fields:零一万物",
       "passed": true
     },
     {
-      "check": "company_machine_counts:微纳核芯",
+      "check": "company_frozen_and_machine_fields:开源中国",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:微纳核芯",
+      "check": "company_frozen_and_machine_fields:原力无限",
       "passed": true
     },
     {
-      "check": "company_machine_counts:辉羲智能",
+      "check": "company_frozen_and_machine_fields:知行机器人",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:辉羲智能",
+      "check": "company_frozen_and_machine_fields:泉智博",
       "passed": true
     },
     {
-      "check": "company_machine_counts:芯联动力",
+      "check": "company_frozen_and_machine_fields:劢微机器人",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:芯联动力",
+      "check": "company_frozen_and_machine_fields:邦芯半导体",
       "passed": true
     },
     {
-      "check": "company_machine_counts:脑虎科技",
+      "check": "company_frozen_and_machine_fields:聚时科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:脑虎科技",
+      "check": "company_frozen_and_machine_fields:普莱信智能",
       "passed": true
     },
     {
-      "check": "company_machine_counts:国测量子",
+      "check": "company_frozen_and_machine_fields:诺顶智能",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:国测量子",
+      "check": "company_frozen_and_machine_fields:沐创集成电路",
       "passed": true
     },
     {
-      "check": "company_machine_counts:青禾晶元",
+      "check": "company_frozen_and_machine_fields:速显微",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:青禾晶元",
+      "check": "company_frozen_and_machine_fields:寒序科技",
       "passed": true
     },
     {
-      "check": "company_machine_counts:九天睿芯",
+      "check": "company_frozen_and_machine_fields:光梓科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:九天睿芯",
+      "check": "company_frozen_and_machine_fields:芯峰光电",
       "passed": true
     },
     {
-      "check": "company_machine_counts:简智机器人",
+      "check": "company_frozen_and_machine_fields:霖鼎光学",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:简智机器人",
+      "check": "company_frozen_and_machine_fields:北辰航天",
       "passed": true
     },
     {
-      "check": "company_machine_counts:共绩科技",
+      "check": "company_frozen_and_machine_fields:瑞启深空",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:共绩科技",
+      "check": "company_frozen_and_machine_fields:天链测控",
       "passed": true
     },
     {
-      "check": "company_machine_counts:诺瓦聚变",
+      "check": "company_frozen_and_machine_fields:量晶科技",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:诺瓦聚变",
+      "check": "company_frozen_and_machine_fields:中科卓尔",
       "passed": true
     },
     {
-      "check": "company_machine_counts:零一万物",
+      "check": "company_frozen_and_machine_fields:仁烁光能",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:零一万物",
+      "check": "company_frozen_and_machine_fields:欣旺达动力",
       "passed": true
     },
     {
-      "check": "company_machine_counts:开源中国",
+      "check": "13_topic_deltas",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:开源中国",
+      "check": "topic_old_values_match_baseline:research-qinghe-proposal",
       "passed": true
     },
     {
-      "check": "company_machine_counts:原力无限",
+      "check": "topic_delta_reconstructs_current:research-qinghe-proposal",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:原力无限",
+      "check": "topic_old_values_match_baseline:research-six-00",
       "passed": true
     },
     {
-      "check": "company_machine_counts:知行机器人",
+      "check": "topic_delta_reconstructs_current:research-six-00",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:知行机器人",
+      "check": "topic_old_values_match_baseline:research-six-01",
       "passed": true
     },
     {
-      "check": "company_machine_counts:泉智博",
+      "check": "topic_delta_reconstructs_current:research-six-01",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:泉智博",
+      "check": "topic_old_values_match_baseline:research-six-02",
       "passed": true
     },
     {
-      "check": "company_machine_counts:劢微机器人",
+      "check": "topic_delta_reconstructs_current:research-six-02",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:劢微机器人",
+      "check": "topic_old_values_match_baseline:research-six-10",
       "passed": true
     },
     {
-      "check": "company_machine_counts:邦芯半导体",
+      "check": "topic_delta_reconstructs_current:research-six-10",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:邦芯半导体",
+      "check": "topic_old_values_match_baseline:research-six-11",
       "passed": true
     },
     {
-      "check": "company_machine_counts:聚时科技",
+      "check": "topic_delta_reconstructs_current:research-six-11",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:聚时科技",
+      "check": "topic_old_values_match_baseline:research-six-07",
       "passed": true
     },
     {
-      "check": "company_machine_counts:普莱信智能",
+      "check": "topic_delta_reconstructs_current:research-six-07",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:普莱信智能",
+      "check": "topic_old_values_match_baseline:research-six-12",
       "passed": true
     },
     {
-      "check": "company_machine_counts:诺顶智能",
+      "check": "topic_delta_reconstructs_current:research-six-12",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:诺顶智能",
+      "check": "topic_old_values_match_baseline:research-six-13",
       "passed": true
     },
     {
-      "check": "company_machine_counts:沐创集成电路",
+      "check": "topic_delta_reconstructs_current:research-six-13",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:沐创集成电路",
+      "check": "topic_old_values_match_baseline:research-sunwoda-c",
       "passed": true
     },
     {
-      "check": "company_machine_counts:速显微",
+      "check": "topic_delta_reconstructs_current:research-sunwoda-c",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:速显微",
+      "check": "topic_old_values_match_baseline:research-sunwoda-cplus",
       "passed": true
     },
     {
-      "check": "company_machine_counts:寒序科技",
+      "check": "topic_delta_reconstructs_current:research-sunwoda-cplus",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:寒序科技",
+      "check": "topic_old_values_match_baseline:research-sunwoda-cpp",
       "passed": true
     },
     {
-      "check": "company_machine_counts:光梓科技",
+      "check": "topic_delta_reconstructs_current:research-sunwoda-cpp",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:光梓科技",
+      "check": "topic_old_values_match_baseline:research-sunwoda-cppp",
       "passed": true
     },
     {
-      "check": "company_machine_counts:芯峰光电",
+      "check": "topic_delta_reconstructs_current:research-sunwoda-cppp",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:芯峰光电",
+      "check": "qinghe_18_unique_contract_parties",
       "passed": true
     },
     {
-      "check": "company_machine_counts:霖鼎光学",
+      "check": "qinghe_15_new_table_entries_and_3_existing",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:霖鼎光学",
+      "check": "qinghe_inferred_zero_labeled",
       "passed": true
     },
     {
-      "check": "company_machine_counts:北辰航天",
+      "check": "qinghe_share_increment_6_4586_arithmetic",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:北辰航天",
+      "check": "qinghe_cash_value_and_capital_distinct",
       "passed": true
     },
     {
-      "check": "company_machine_counts:瑞启深空",
+      "check": "qinghe_historical_two_excluded",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:瑞启深空",
+      "check": "qinghe_18_role_names_match_source_extraction",
       "passed": true
     },
     {
-      "check": "company_machine_counts:天链测控",
+      "check": "qinghe_unpaid_unsigned_unlinked",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:天链测控",
+      "check": "sunwoda_c_accounting_bridge_not_all_paid",
       "passed": true
     },
     {
-      "check": "company_machine_counts:量晶科技",
+      "check": "sunwoda_c_1_6798_billion_accounting",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:量晶科技",
+      "check": "sunwoda_tianqi_only_1_5_yi_8_13_to_10_26",
       "passed": true
     },
     {
-      "check": "company_machine_counts:中科卓尔",
+      "check": "sunwoda_cplus_whole_round_and_sungrow_not_completed",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:中科卓尔",
+      "check": "sunwoda_cplusplus_not_completed",
       "passed": true
     },
     {
-      "check": "company_machine_counts:仁烁光能",
+      "check": "sunwoda_cplusplusplus_progress_not_new_topic",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:仁烁光能",
+      "check": "guangzi_round_unresolved_and_no_union",
       "passed": true
     },
     {
-      "check": "company_machine_counts:欣旺达动力",
+      "check": "guangzi_distinct_round_assertions_preserved",
       "passed": true
     },
     {
-      "check": "company_exact_body_counts:欣旺达动力",
+      "check": "guangzi_successful_body_and_failed_revisit_preserved",
       "passed": true
     },
     {
-      "check": "raw_and_dedup_window_denominators",
+      "check": "suxian_linding_topic_source_roles_state_not_upgraded:research-six-10",
       "passed": true
     },
     {
-      "check": "actual_transaction_and_total_not_inferred",
+      "check": "suxian_linding_topic_source_roles_state_not_upgraded:research-six-11",
       "passed": true
     },
     {
-      "check": "69_unique_research_topics_not_approved_events",
+      "check": "suxian_linding_topic_source_roles_state_not_upgraded:research-six-12",
       "passed": true
     },
     {
-      "check": "source_ids_unique",
+      "check": "suxian_linding_topic_source_roles_state_not_upgraded:research-six-13",
       "passed": true
     },
     {
-      "check": "all_topic_source_ids_resolve",
+      "check": "nuoding_url_variants_kept_separate",
       "passed": true
     },
     {
-      "check": "all_source_scoped_roles_stay_with_topic",
+      "check": "42_markdown_company_sections",
       "passed": true
     },
     {
-      "check": "xinfeng_agreement_date_labeled",
+      "check": "all_limits_rendered:DeepSeek",
       "passed": true
     },
     {
-      "check": "xueda_agreement_date_labeled",
+      "check": "all_limits_rendered:蓝点触控",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-00-00:cbe1329d",
+      "check": "all_limits_rendered:杉数科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-00-01:07788a99",
+      "check": "all_limits_rendered:艾利特机器人",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-01-00:01589a3e",
+      "check": "all_limits_rendered:后摩智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-02-00:5b678ac7",
+      "check": "all_limits_rendered:趋境科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-03-00:4fa43b91",
+      "check": "all_limits_rendered:墨芯人工智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-03-00:09335629",
+      "check": "all_limits_rendered:凌川科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-04-00:90816812",
+      "check": "all_limits_rendered:亿铸科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-05-00:6771c4d8",
+      "check": "all_limits_rendered:微纳核芯",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-06-00:52e40b4b",
+      "check": "all_limits_rendered:辉羲智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-06-01:b5885f2f",
+      "check": "all_limits_rendered:芯联动力",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-07-00:bad906e5",
+      "check": "all_limits_rendered:脑虎科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-08-00:68e827bb",
+      "check": "all_limits_rendered:国测量子",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-b3-b4:5b9b4737",
+      "check": "all_limits_rendered:青禾晶元",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-b3-b4:c1729358",
+      "check": "followup_findings_rendered:青禾晶元",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-b3-b4:2ca63e4d",
+      "check": "all_limits_rendered:九天睿芯",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-c1:c2bc243b",
+      "check": "all_limits_rendered:简智机器人",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-c1:ac464a23",
+      "check": "all_limits_rendered:共绩科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-ncc-c2:704cb614",
+      "check": "all_limits_rendered:诺瓦聚变",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-10-00:9d01d11e",
+      "check": "all_limits_rendered:零一万物",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-10-00:57d64852",
+      "check": "all_limits_rendered:开源中国",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-11-00:e95f8e73",
+      "check": "all_limits_rendered:原力无限",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-12-00:68b4edef",
+      "check": "all_limits_rendered:知行机器人",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-preipo:6c8e7338",
+      "check": "all_limits_rendered:泉智博",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-preipo:9978f949",
+      "check": "all_limits_rendered:劢微机器人",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-preipo:a9746a82",
+      "check": "all_limits_rendered:邦芯半导体",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-proposal:f0ff3ad9",
+      "check": "all_limits_rendered:聚时科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-proposal:9a0e122d",
+      "check": "all_limits_rendered:普莱信智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-year-series:58fe467c",
+      "check": "all_limits_rendered:诺顶智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-qinghe-year-series:6cc7b9a6",
+      "check": "followup_findings_rendered:诺顶智能",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-15-01:7eb3e75d",
+      "check": "all_limits_rendered:沐创集成电路",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-16-00:a41d61e6",
+      "check": "all_limits_rendered:速显微",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-16-01:b63396b7",
+      "check": "followup_findings_rendered:速显微",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-17-00:f3c24bb8",
+      "check": "all_limits_rendered:寒序科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-17-01:dbb30134",
+      "check": "all_limits_rendered:光梓科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-18-00:a8cfe1cd",
+      "check": "followup_findings_rendered:光梓科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-18-01:13e85f0d",
+      "check": "all_limits_rendered:芯峰光电",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-19-00:ab691024",
+      "check": "all_limits_rendered:霖鼎光学",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-19-00:ee716733",
+      "check": "followup_findings_rendered:霖鼎光学",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-19-01:01af6300",
+      "check": "all_limits_rendered:北辰航天",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-20-00:42a03d98",
+      "check": "all_limits_rendered:瑞启深空",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-21-00:5f3e2cfc",
+      "check": "all_limits_rendered:天链测控",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-22-00:30f8d6d9",
+      "check": "all_limits_rendered:量晶科技",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-22-00:da095fd0",
+      "check": "all_limits_rendered:中科卓尔",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-fixed-27-00:4de3e47d",
+      "check": "all_limits_rendered:仁烁光能",
       "passed": true
     },
     {
-      "check": "rendered_six_company_role:research-six-00:金雨茂物",
+      "check": "all_limits_rendered:欣旺达动力",
       "passed": true
     },
     {
-      "check": "rendered_six_company_role:research-six-01:深创投、中车时代、复星等机构",
+      "check": "followup_findings_rendered:欣旺达动力",
       "passed": true
     },
     {
-      "check": "rendered_six_company_role:research-six-02:国投创业",
+      "check": "all_18_legal_names_rendered_in_followup",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-mucse-b:29df269a",
+      "check": "readable_limits_include_rewritten_summary",
       "passed": true
     },
     {
-      "check": "rendered_limit:research-mucse-b:70b95e3d",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-mucse-b:000b6c18",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-10:宽带智汇母基金",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-11:宽带智汇母基金",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-11:开元集团",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-03:启高资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-03:赛意产业基金",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-03:源合资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-04:商汤国香资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-05:头部GPU公司",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-05:头部具身机器人公司",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-06:彼岸时代",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-06:源合资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-07:财通资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-08:浩澜资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-08:申能诚毅",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-08:华登国际",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-09:芯峰光电技术（深圳）有限公司",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-09:福州芯峰光泓投资合伙企业（有限合伙）",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-12:宁波集成电路、上海自贸区基金、国鑫创投、智微攀峰基金、金浦投资、临港蓝湾资本、沃衍资本、海通开元、上海科创集团、君桐资本、中新策源私募基金、大零号湾投资、智微资本",
-      "passed": true
-    },
-    {
-      "check": "rendered_six_company_role:research-six-13:君桐资本、上海科创集团、大零号湾投资、金浦投资、临港蓝湾资本、国鑫创投、宁波集成电路、沃衍资本、国科嘉和、中新策源私募基金、上海自贸区基金、海通创新证券、海通开元、智微攀峰基金",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-beichen-angelpp:93fed9e1",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-ruiqi-angelplus:e4859cf0",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-tianlian-bplus:bd626a76",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-liangjing-series:0c4d6ff6",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-liangjing-series:9decd78e",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-liangjing-series:2278a787",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-liangjing-series:a80188f4",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-liangjing-series:3c19a620",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-renshine-b:54605068",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-c:eaeb6f0f",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-c:8bf6d9ac",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cplus:eaeb6f0f",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cpp:eaeb6f0f",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cppp:eaeb6f0f",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cppp:7ae8c99c",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cppp:09eb2383",
-      "passed": true
-    },
-    {
-      "check": "rendered_limit:research-sunwoda-cppp:80bbfcd5",
+      "check": "pdf_visual_review_limitation_rendered",
       "passed": true
     },
     {
       "check": "all_relative_json_pointers_resolve",
       "passed": true,
-      "details": 685
+      "detail": 522
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-company-event-review-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-company-event-review-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-company-event-review-20261130.md",
+      "check": "deliverable_exists:docs/prelisting-company-event-review-20261130.md",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-company-evidence-cards-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-company-evidence-cards-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-latest-ci-source-recovery-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-latest-ci-source-recovery-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-source-research-secondpass-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-source-research-secondpass-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-uncovered-company-research-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-uncovered-company-research-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-institution-identity-secondpass-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-institution-identity-secondpass-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-fixed-source-index-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-fixed-source-index-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-machine-candidate-index-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-machine-candidate-index-20261130.json",
       "passed": true
     },
     {
-      "check": "deliverable_path_exists:docs/prelisting-p0-event-review-packet-20261130.json",
+      "check": "deliverable_exists:docs/prelisting-p0-event-review-packet-20261130.json",
       "passed": true
     },
     {
-      "check": "machine_rows_count:DeepSeek",
+      "check": "deliverable_exists:docs/prelisting-primary-followup-20261130.json",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-000",
+      "check": "deliverable_exists:docs/prelisting-primary-followup-20261130.md",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-001",
+      "check": "deliverable_exists:docs/prelisting-primary-followup-review-20261130.json",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-002",
+      "check": "qinghe_source_independently_reviewed",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-003",
+      "check": "sunwoda_source_independently_reviewed",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-004",
+      "check": "qinghe_review_matches_raw_input",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-005",
+      "check": "sunwoda_review_matches_raw_input",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-006",
+      "check": "synthesis_review_has_no_open_issues",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-007",
+      "check": "synthesis_final_file_hash:docs/prelisting-company-event-review-20261130.json",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-008",
+      "check": "synthesis_final_file_hash:docs/prelisting-company-event-review-20261130.md",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-009",
+      "check": "synthesis_final_file_hash:docs/prelisting-primary-followup-20261130.json",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-010",
+      "check": "synthesis_final_file_hash:docs/prelisting-primary-followup-20261130.md",
       "passed": true
     },
     {
-      "check": "no_body_no_hash:machine-00-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-024",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-025",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-026",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-027",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-028",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-029",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-030",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-031",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-032",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-033",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-034",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-035",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-036",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-037",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-038",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-039",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-00-040",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:蓝点触控",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-024",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-025",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-026",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-027",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-028",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-029",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-030",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-031",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-032",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-033",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-034",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-035",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-036",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-037",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-038",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-01-039",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:杉数科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-02-014",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:艾利特机器人",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-03-005",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:后摩智能",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-04-017",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:趋境科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-024",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-025",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-05-026",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:墨芯人工智能",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-06-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-06-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-06-009",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:凌川科技",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-07-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-07-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-07-013",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:亿铸科技",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-08-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-08-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-08-017",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:微纳核芯",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-024",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-09-025",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:辉羲智能",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-10-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-10-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-10-024",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:芯联动力",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-11-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-11-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-11-010",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:脑虎科技",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-12-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-12-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-12-017",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:国测量子",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-13-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-13-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-13-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-13-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-13-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-13-005",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:青禾晶元",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-14-018",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:九天睿芯",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-15-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-15-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-15-008",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:简智机器人",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-16-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-16-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-16-021",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:共绩科技",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-17-000",
-      "passed": true
-    },
-    {
-      "check": "body_sha256:machine-17-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-17-016",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:诺瓦聚变",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-18-018",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:零一万物",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-023",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-024",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-025",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-026",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-027",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-028",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-029",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-19-030",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:开源中国",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-019",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-020",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-021",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-022",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-20-023",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:原力无限",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-21-019",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:知行机器人",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-22-010",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:泉智博",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-23-017",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:劢微机器人",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-24-005",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:邦芯半导体",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-25-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-25-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-25-002",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:聚时科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-26-006",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:普莱信智能",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-27-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-27-001",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:诺顶智能",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-28-000",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:沐创集成电路",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-29-000",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:速显微",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-30-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-30-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-30-002",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:寒序科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-31-006",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:光梓科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-32-006",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:芯峰光电",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:霖鼎光学",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-34-000",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:北辰航天",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-35-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-35-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-35-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-35-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-35-004",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:瑞启深空",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-36-007",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:天链测控",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-37-006",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:量晶科技",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-38-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-38-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-38-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-38-003",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:中科卓尔",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-39-012",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:仁烁光能",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-40-010",
-      "passed": true
-    },
-    {
-      "check": "machine_rows_count:欣旺达动力",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-000",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-001",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-002",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-003",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-004",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-005",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-006",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-007",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-008",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-009",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-010",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-011",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-012",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-013",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-014",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-015",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-016",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-017",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-018",
-      "passed": true
-    },
-    {
-      "check": "no_body_no_hash:machine-41-019",
+      "check": "independent_integrity_review_passed",
       "passed": true
     }
   ],
+  "independentReviewRef": "docs/prelisting-primary-followup-review-20261130.json",
+  "machineBodyHashBoundary": "7f20固定工件和机器索引未变；20个正文哈希的先前重算保留于3517版验证，本轮未重复计为新检查。",
+  "runtimeCodeOrProductionDataChanged": false,
   "files": [
     {
       "path": "docs/prelisting-company-event-review-20261130.json",
-      "bytes": 350555,
-      "sha256": "b8d176ba839561d2986895a6d9cbcbccb49f6053d71a87649405c3a64b59550d",
-      "gitBlobSha": "6796587938c6727703ce4a42f309d4e9aabd1183"
+      "bytes": 392259,
+      "sha256": "f0f36f0725fc46e627f51c763827103bbbae6cf3d47ab99f4c9897c0cb8d9006",
+      "gitBlobSha": "5deeb648baa9eef0cc892a39f4ee1e768182659b"
     },
     {
       "path": "docs/prelisting-company-event-review-20261130.md",
-      "bytes": 80291,
-      "sha256": "4e31e02848e8a043090f77670e3b5a3d26aa5d3585f93d8cad72e54deec08400",
-      "gitBlobSha": "05b398b2baab24bdb0784b862d09d8f0bc60acb9"
+      "bytes": 92683,
+      "sha256": "92b9da6e50cd67b76b5783f5d8e279f92cbaa73c299522a87ef3c72a5573ab05",
+      "gitBlobSha": "9723367464fe37dfc192dac139d3a167c5eb8f28"
     },
     {
-      "path": "docs/prelisting-company-evidence-cards-20261130.json",
-      "bytes": 257383,
-      "sha256": "c122ab9fb216bc7dff360a083df5f55ac945e4de7b9c8c68fd59c8efc0b81bc2",
-      "gitBlobSha": "06c8e9966b733ae79e9d65c470031270dd78755e"
+      "path": "docs/prelisting-primary-followup-20261130.json",
+      "bytes": 196645,
+      "sha256": "6650f8fe10c4c51f80df6bd57a3e71bac5147e91e8ddd82cd2f69ec93dd771d8",
+      "gitBlobSha": "aba159f552883d183bf7f300531e6c37fb96ac65"
     },
     {
-      "path": "docs/prelisting-fixed-source-index-20261130.json",
-      "bytes": 27423,
-      "sha256": "737c5a3779c16aeeb1da3eb6dc74432b5ea3899c509343daab7a3c88633b1508",
-      "gitBlobSha": "d44f7f996cc0f96dca46adf9b875e1d491edff42"
+      "path": "docs/prelisting-primary-followup-20261130.md",
+      "bytes": 11621,
+      "sha256": "fb7195d2c2967727dae8f15466ef077aebcd645227433c1ca87cdb2dc5c1700a",
+      "gitBlobSha": "495aaef380585beeb6648313aa64c6ab68458ccf"
     },
     {
-      "path": "docs/prelisting-institution-identity-secondpass-20261130.json",
-      "bytes": 13439,
-      "sha256": "4aefca75d6df327913e37b453265e733eb68ef182a2a5fde22faa01f12655f7c",
-      "gitBlobSha": "cf468cee937505dccebc44b4fe3330b9ecd83c3c"
-    },
-    {
-      "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
-      "bytes": 30652,
-      "sha256": "102cebd2820f400a8614a91450ad1b3ca3dcaf554db707fd5b4a3dcf03c38fcc",
-      "gitBlobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e"
-    },
-    {
-      "path": "docs/prelisting-machine-candidate-index-20261130.json",
-      "bytes": 838122,
-      "sha256": "714624984c23b36b2b4620efa6fa4a4a9d99106d1990698ea329716377612885",
-      "gitBlobSha": "c53985a5d21d6e65acee651e958c03112babe9a6"
-    },
-    {
-      "path": "docs/prelisting-source-research-secondpass-20261130.json",
-      "bytes": 150902,
-      "sha256": "9fdc81b16cccaf9db6ff3b46abb7bf6f372ebb2d5467622a920b1788b63a7127",
-      "gitBlobSha": "2d240ab64f514b2e4f1b64033b73313367d2ef8f"
-    },
-    {
-      "path": "docs/prelisting-uncovered-company-research-20261130.json",
-      "bytes": 205047,
-      "sha256": "9e1c231e350839630c32b0ab9814cffa48df09db4b6d762cde36a1a7025c5eb9",
-      "gitBlobSha": "2d0ce2e94954479728a1770ecf7a3347896558cc"
+      "path": "docs/prelisting-primary-followup-review-20261130.json",
+      "bytes": 84069,
+      "sha256": "07e052c2e5949232645f807446f34d2153fb924c2b1342df84253eb83dffff85",
+      "gitBlobSha": "d1dfa422f5a4d105d66ab561a9c65741b0168934"
     }
   ],
   "selfHashExcluded": true,
-  "ciBoundary": "研究依据固定为7f20e1db的已验证工件。新文档提交的CI另在PR说明记录，不能把后续动态采集结果倒写为本表已审核来源。"
+  "ciBoundary": "本轮提交的CI在PR中另记，动态候选不倒写固定研究快照。"
 }
