@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Capture public feed candidates once and compare both retention algorithms.
+
+The current checked-out snapshot and configuration are the shared baseline.
+No tracked data is written. Candidate contents remain in memory; only hashed
+ledger identities and aggregate comparison results are stored locally.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import os
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+from unittest.mock import patch
+
+try:
+    from . import crawl_articles as crawler
+    from . import crawl_with_innovation_listing_watchlist as entry
+    from . import article_candidate_ledger, migrate_article_entities
+    from . import enrich_tracking_snapshot, snapshot_retention
+except ImportError:
+    import crawl_articles as crawler
+    import crawl_with_innovation_listing_watchlist as entry
+    import article_candidate_ledger
+    import migrate_article_entities
+    import enrich_tracking_snapshot
+    import snapshot_retention
+
+
+def compare_batch(payload, incoming, statuses, observed_at, ledger):
+    """Both paths receive identical deep copies of the frozen accepted batch."""
+    existing = crawler.prepare_existing_articles(
+        payload["articles"], payload.get("generatedAt")
+    )
+    observed = crawler.apply_incoming_observations(existing, incoming, observed_at)
+    def batch_digest():
+        return hashlib.sha256(json.dumps(
+            [existing, observed, statuses], sort_keys=True, ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode("utf-8")).hexdigest()
+    frozen_digest = batch_digest()
+    tracking = json.loads(migrate_article_entities.TRACKING_PATH.read_text())
+    route_slugs = migrate_article_entities.load_company_route_slugs()
+    quality_settings = crawler.load_config().get("qualityGate", {})
+
+    def run_path(rolling):
+        old, new, status = copy.deepcopy((existing, observed, statuses))
+        if rolling:
+            rows, _ = crawler.process_refresh_candidates(
+                old, new, status, observed_at, ledger=ledger
+            )
+        else:
+            rows = crawler.replace_source_batches(old, new, status)
+            rows = crawler.repair_media_company_attribution(rows)
+        source_status = crawler.merge_source_status(payload["sourceStatus"], status)
+        candidate = {
+            **copy.deepcopy(payload), "articles": rows, "articleCount": len(rows),
+            "sourceStatus": source_status,
+        }
+        crawler_quality = crawler.evaluate_quality(rows, source_status, quality_settings)
+        migrated, migration = migrate_article_entities.migrate(
+            candidate, tracking, company_route_slugs=route_slugs, remove_invalid_dates=True
+        )
+        final, _ = snapshot_retention.apply_retention(
+            enrich_tracking_snapshot.enrich(migrated, tracking)
+        )
+        quality = crawler.evaluate_quality(
+            final["articles"], final["sourceStatus"], quality_settings
+        )
+        summary = {
+            "crawlerRows": len(rows),
+            "crawlerQualityPassed": crawler_quality["passed"],
+            "crawlerFailedChecks": [key for key, check in crawler_quality["checks"].items()
+                                    if not check["passed"]],
+            "finalRows": len(final["articles"]),
+            "finalQualityPassed": quality["passed"],
+            "finalFailedChecks": [key for key, check in quality["checks"].items()
+                                  if not check["passed"]],
+            "retentionErrors": snapshot_retention.validate_retention(final),
+            "uniqueArticleIds": len({row["id"] for row in final["articles"]}) == len(final["articles"]),
+            "migration": migration,
+        }
+        return rows, final, summary
+
+    legacy_rows, legacy_final, legacy_summary = run_path(False)
+    rolling_rows, rolling_final, rolling_summary = run_path(True)
+    if batch_digest() != frozen_digest:
+        raise RuntimeError("shared comparison input changed")
+    key = snapshot_retention.canonical_article_url
+    baseline_urls = {key(row) for row in existing}
+    observed_urls = {key(row) for row in observed}
+    legacy_urls = {key(row) for row in legacy_final["articles"]}
+    rolling_urls = {key(row) for row in rolling_final["articles"]}
+    for summary, urls in [(legacy_summary, legacy_urls), (rolling_summary, rolling_urls)]:
+        summary.update({
+            "baselineUrlsRetained": len(baseline_urls & urls),
+            "baselineUrlsMissing": len(baseline_urls - urls),
+            "newObservedUrlsRetained": len((observed_urls - baseline_urls) & urls),
+            "observedUrlsRepresented": len(observed_urls & urls),
+        })
+    ledger.finish(rolling_rows, "live-shadow-not-published")
+    return {
+        "inputSha256": frozen_digest,
+        "baselineRows": len(existing), "acceptedOccurrences": len(observed),
+        "acceptedUniqueUrls": len(observed_urls),
+        "newObservedUniqueUrls": len(observed_urls - baseline_urls),
+        "legacy": legacy_summary, "rolling": rolling_summary,
+        "rollingOnlyUrls": len(rolling_urls - legacy_urls),
+        "legacyOnlyUrls": len(legacy_urls - rolling_urls),
+        "rollingOnlyBaselineUrls": len((rolling_urls - legacy_urls) & baseline_urls),
+        "legacyOnlyBaselineUrls": len((legacy_urls - rolling_urls) & baseline_urls),
+    }, rolling_final
+
+
+def capture_and_compare(source_ids: list[str], ledger_path: Path) -> dict:
+    result = {}
+
+    def run() -> int:
+        config = crawler.load_config()
+        payload = crawler.load_existing_payload()
+        specs = [spec for group in ("feeds", "publicDiscovery")
+                 for spec in config.get(group, []) if spec.get("enabled", True)]
+        if source_ids:
+            wanted = set(source_ids)
+            specs = [spec for spec in specs if spec["id"] in wanted]
+            if {spec["id"] for spec in specs} != wanted:
+                raise ValueError("requested source is missing or disabled")
+        observed_at = datetime.now(UTC).replace(microsecond=0).isoformat()
+        ledger = article_candidate_ledger.CandidateLedger(observed_at)
+        token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+        try:
+            incoming, statuses, errors = crawler._crawl_config_group(
+                specs, os.environ.get("SEC_USER_AGENT") or crawler.DEFAULT_USER_AGENT
+            )
+        finally:
+            article_candidate_ledger.RAW_ACTIVE.reset(token)
+        result.update({
+            "mode": "same-input-live-feed-shadow",
+            "scope": "configured-feed-and-discovery-sources" if not source_ids else "explicit-source-subset",
+            "observedAt": observed_at, "selectedSources": len(specs),
+            "sourceStatusCounts": dict(Counter(row["status"] for row in statuses)),
+            "errorCount": len(errors),
+            "sources": [{"id": row["id"], "status": row["status"],
+                         "accepted": row.get("accepted", 0)} for row in statuses],
+            "rawParserCounts": dict(Counter(row["parser"] for row in ledger.raw_candidates)),
+            "rawDecisionCounts": dict(Counter(row["parserDecision"] for row in ledger.raw_candidates)),
+        })
+        if not incoming:
+            ledger.finish([], "live-shadow-no-accepted-candidates")
+            result["passed"] = False
+            result["blocker"] = "no accepted candidates; comparison not performed"
+            return 1
+        comparison, rolling_final = compare_batch(payload, incoming, statuses, observed_at, ledger)
+        result.update(comparison)
+        audit = json.loads(ledger_path.read_text())
+        article_candidate_ledger.reconcile_snapshot(audit, rolling_final, stage="live-shadow-postprocessing")
+        ledger_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+        result["reconciliation"] = audit["snapshotReconciliation"]
+        roll = result["rolling"]
+        result["passed"] = bool(
+            roll["crawlerQualityPassed"] and roll["finalQualityPassed"]
+            and roll["uniqueArticleIds"] and not roll["retentionErrors"]
+            and result["reconciliation"]["unmatchedArticleCount"] == 0
+        )
+        return int(not result["passed"])
+
+    with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(ledger_path.resolve())}), \
+         patch.object(crawler, "main", side_effect=run):
+        entry.main()
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-id", action="append", default=[])
+    parser.add_argument("--all-feeds", action="store_true",
+                        help="Explicitly authorize all configured feed/discovery sources")
+    parser.add_argument("--ledger", required=True, type=Path)
+    args = parser.parse_args()
+    if not args.source_id and not args.all_feeds:
+        parser.error("select --source-id or --all-feeds")
+    if args.ledger.resolve().is_relative_to(crawler.ROOT / "public"):
+        parser.error("ledger output must be outside public/")
+    args.ledger.parent.mkdir(parents=True, exist_ok=True)
+    result = capture_and_compare(args.source_id, args.ledger)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return int(not result["passed"])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

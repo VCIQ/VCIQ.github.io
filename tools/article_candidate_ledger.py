@@ -41,13 +41,14 @@ class CandidateLedger:
         self._raw_lock = Lock()
 
     def raw(self, source_id: str, ordinal: int, title: str, url: str,
-            reason: str, article: dict[str, Any] | None = None) -> None:
+            reason: str, article: dict[str, Any] | None = None,
+            *, parser: str = "rss-atom") -> None:
         # Do not persist raw titles, summaries, signed URLs or query strings.
         entry = {
             "sourceId": source_id, "ordinal": ordinal,
             "titleSha256": hashlib.sha256(title.encode("utf-8")).hexdigest(),
             "urlSha256": hashlib.sha256(url.encode("utf-8")).hexdigest(),
-            "parser": "rss-atom", "parserDecision": reason,
+            "parser": parser, "parserDecision": reason,
         }
         if article is not None:
             key = identity(article)
@@ -157,7 +158,7 @@ class CandidateLedger:
                 "schemaVersion": 2,
                 "observedAt": self.observed_at,
                 "snapshotStatus": status,
-                "scope": "parsed-accepted-and-baseline-articles-plus-rss-atom-parser-decisions",
+                "scope": "parsed-accepted-and-baseline-articles-plus-rss-atom-and-supported-json-parser-decisions",
                 "stages": self.stages,
                 "candidates": self.rows,
                 "rawCandidates": raw_rows,
@@ -174,10 +175,11 @@ RAW_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
 
 
 def record_raw(source_id: str, ordinal: int, title: str, url: str,
-               reason: str, article: dict[str, Any] | None = None) -> None:
+               reason: str, article: dict[str, Any] | None = None,
+               *, parser: str = "rss-atom") -> None:
     ledger = RAW_ACTIVE.get()
     if ledger is not None:
-        ledger.raw(source_id, ordinal, title, url, reason, article)
+        ledger.raw(source_id, ordinal, title, url, reason, article, parser=parser)
 
 
 def record_stage(name: str, before: list[dict[str, Any]],

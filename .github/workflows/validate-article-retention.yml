@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       live_news:
-        description: Run the real news crawler in an isolated checkout (no publish)
+        description: Capture configured feeds once and compare both algorithms (no publish)
         type: boolean
         default: false
 permissions:
@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
       - name: Run retention and publication regression tests
         run: |
-          python -m unittest tests.test_article_candidate_retention tests.test_crawler tests.test_snapshot_retention tests.test_crawl_with_wechat_registry tests.test_crawl_with_tracking_source_semantics tests.test_tracking_discovery_quality_followup tests.test_tracking_discovery_quality_v2 tests.test_article_publication_gate tests.test_source_performance tests.test_frequent_refresh_workflow tests.test_article_observation tests.test_source_evidence tests.test_adaptive_public_sources
+          python -m unittest tests.test_article_candidate_retention tests.test_crawler tests.test_snapshot_retention tests.test_crawl_with_wechat_registry tests.test_crawl_with_tracking_source_semantics tests.test_tracking_discovery_quality_followup tests.test_tracking_discovery_quality_v2 tests.test_article_publication_gate tests.test_source_performance tests.test_frequent_refresh_workflow tests.test_article_observation tests.test_source_evidence tests.test_adaptive_public_sources tests.test_professional_media_sources
       - name: Replay the historical snapshot pair
         run: |
           git fetch --no-tags --depth=1 origin c72afedcfb4bc1797da6f7ce8cadc4b4ab42698f
@@ -40,12 +40,6 @@ jobs:
         env:
           VCIQ_CANDIDATE_LEDGER: ${{ runner.temp }}/article-retention-live.json
         run: |
-          python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention
-          python tools/migrate_article_entities.py
-          python tools/enrich_tracking_snapshot.py
-          python tools/snapshot_retention.py
-          python tools/snapshot_retention.py --check
-          python tools/crawl_articles.py --validate-only
-          python tools/reconcile_article_candidate_ledger.py --ledger "$VCIQ_CANDIDATE_LEDGER" --snapshot public/data/articles.json --stage live-shadow-postprocessing
+          python -m tools.audit_article_retention_live --all-feeds --ledger "$VCIQ_CANDIDATE_LEDGER"
       # Candidate-level ledgers are local to the runner: do not publish
       # unreviewed candidate metadata as public repository artifacts.

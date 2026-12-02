@@ -1442,14 +1442,27 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     if isinstance(rows, dict):
         rows = rows.get("data", rows.get("list", []))
     accepted: list[dict[str, Any]] = []
-    for row in rows if isinstance(rows, list) else []:
+    at_capacity = False
+    for ordinal, row in enumerate(rows if isinstance(rows, list) else [], 1):
+        if not isinstance(row, dict):
+            article_candidate_ledger.record_raw(spec["id"], ordinal, "", "",
+                                                "invalid-json-row", parser="sina-json")
+            continue
         title = clean_title(str(row.get("title") or ""))
-        summary = strip_html(str(row.get("intro") or row.get("summary") or ""))
         url = str(row.get("url") or row.get("wapurl") or "")
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(spec["id"], ordinal, title, url,
+                                                reason, article, parser="sina-json")
+        if at_capacity:
+            audit("source-item-cap-not-evaluated")
+            continue
+        summary = strip_html(str(row.get("intro") or row.get("summary") or ""))
         published_at = normalize_date(
             row.get("createtime") or row.get("ctime") or row.get("time")
         )
         if not title or not url or not published_at:
+            audit("missing-title" if not title else "missing-url" if not url
+                  else "invalid-or-missing-date")
             continue
         if not _matches_keywords(
             title,
@@ -1457,6 +1470,7 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("keywords", []),
             title_only=True,
         ):
+            audit("keyword-mismatch")
             continue
         if not _matches_required_keywords(
             title,
@@ -1464,6 +1478,7 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("requiredKeywords", []),
             title_only=bool(spec.get("strictRequiredTitleKeywords")),
         ):
+            audit("required-keyword-mismatch")
             continue
         accepted.append(
             _external_article(
@@ -1477,8 +1492,11 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 platform=spec.get("platform", "新浪"),
             )
         )
+        audit("parser-accepted", accepted[-1])
         if len(accepted) >= int(spec.get("maxItems", 15)):
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 
@@ -1496,28 +1514,51 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("mittrchina public news list schema changed")
     limit = max(0, min(int(spec.get("maxItems", 12)), 20))
-    if limit == 0:
+    if limit == 0 and article_candidate_ledger.RAW_ACTIVE.get() is None:
         return []
     accepted: list[dict[str, Any]] = []
     seen: set[int] = set()
-    for row in data["items"][:100]:
+    at_capacity = limit == 0
+    for ordinal, row in enumerate(data["items"], 1):
+        if ordinal > 100 and article_candidate_ledger.RAW_ACTIVE.get() is None:
+            break
         if not isinstance(row, dict):
+            article_candidate_ledger.record_raw(spec["id"], ordinal, "", "",
+                                                "invalid-json-row", parser="mittrchina-json")
             continue
         article_id = row.get("id")
-        if type(article_id) is not int or not 0 < article_id < 1_000_000_000 or article_id in seen:
-            continue
         raw_title = row.get("name")
+        title = clean_title(raw_title) if isinstance(raw_title, str) else ""
+        valid_id = type(article_id) is int and 0 < article_id < 1_000_000_000
+        url = f"https://www.mittrchina.com/news/detail/{article_id}" if valid_id else ""
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(spec["id"], ordinal, title, url,
+                                                reason, article, parser="mittrchina-json")
+        if ordinal > 100:
+            audit("source-scan-cap-not-evaluated")
+            continue
+        if at_capacity:
+            audit("source-item-cap-not-evaluated")
+            continue
+        if not valid_id:
+            audit("invalid-publisher-id")
+            continue
+        if article_id in seen:
+            audit("duplicate-publisher-id")
+            continue
         raw_summary = row.get("summary")
         timestamp = row.get("start_time")
         if not isinstance(raw_title, str) or type(timestamp) not in (int, float) or timestamp <= 0:
+            audit("missing-title" if not isinstance(raw_title, str) else "invalid-or-missing-date")
             continue
-        title = clean_title(raw_title)
         summary = strip_html(raw_summary) if isinstance(raw_summary, str) else ""
         published_at = normalize_date(timestamp)
         if not title or not published_at:
+            audit("missing-title" if not title else "invalid-or-missing-date")
             continue
         if not _matches_keywords(title, summary, spec.get("keywords", []),
                                  title_only=bool(spec.get("strictTitleKeywords"))):
+            audit("keyword-mismatch")
             continue
         accepted.append(_external_article(
             spec, title=title, summary=summary,
@@ -1526,9 +1567,12 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
             source_name=spec.get("name", "麻省理工科技评论中文网"),
             source_level="媒体报道", platform="专业媒体",
         ))
+        audit("parser-accepted", accepted[-1])
         seen.add(article_id)
         if len(accepted) >= limit:
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 

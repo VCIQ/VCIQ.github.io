@@ -182,6 +182,48 @@ class CandidateRetentionTests(unittest.TestCase):
         ])
         self.assertNotIn("https://example.com", json.dumps(ledger.raw_candidates))
 
+    def test_sina_json_raw_audit_preserves_parser_output(self):
+        spec = {"id": "sina-test", "name": "Sina", "keywords": ["Example"],
+                "requiredKeywords": ["chip"], "maxItems": 1}
+        def item(title, url="https://example.com/ok", day="2026-12-01"):
+            return {"title": title, "url": url, "createtime": day}
+        body = json.dumps({"data": [
+            item("Other news"), item("Example launch"), item("Example chip", day="invalid"),
+            item("Example chip launch"), item("Example chip update", "https://example.com/next"),
+        ]})
+        expected = crawler.parse_sina_items(body, spec)
+        ledger = article_candidate_ledger.CandidateLedger(NOW)
+        token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+        try:
+            self.assertEqual(crawler.parse_sina_items(body, spec), expected)
+        finally:
+            article_candidate_ledger.RAW_ACTIVE.reset(token)
+        self.assertEqual([r["parserDecision"] for r in ledger.raw_candidates], [
+            "keyword-mismatch", "required-keyword-mismatch", "invalid-or-missing-date",
+            "parser-accepted", "source-item-cap-not-evaluated",
+        ])
+        self.assertEqual({r["parser"] for r in ledger.raw_candidates}, {"sina-json"})
+
+    def test_mittrchina_json_raw_audit_preserves_parser_output(self):
+        spec = {"id": "mittr-test", "name": "MITTR", "keywords": ["Example"], "maxItems": 2}
+        def item(identifier, title="Example chip"):
+            return {"id": identifier, "name": title, "start_time": 1796083200}
+        body = json.dumps({"code": 10000, "data": {"items": [
+            item("invalid"), item(1), item(1), item(2, "Other news"), item(3), item(4),
+        ]}})
+        expected = crawler.parse_mittrchina_items(body, spec)
+        ledger = article_candidate_ledger.CandidateLedger(NOW)
+        token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+        try:
+            self.assertEqual(crawler.parse_mittrchina_items(body, spec), expected)
+        finally:
+            article_candidate_ledger.RAW_ACTIVE.reset(token)
+        self.assertEqual([r["parserDecision"] for r in ledger.raw_candidates], [
+            "invalid-publisher-id", "parser-accepted", "duplicate-publisher-id",
+            "keyword-mismatch", "parser-accepted", "source-item-cap-not-evaluated",
+        ])
+        self.assertEqual({r["parser"] for r in ledger.raw_candidates}, {"mittrchina-json"})
+
     def test_final_snapshot_reconciliation_distinguishes_downstream_removal(self):
         old, new = row("old"), row("new")
         retained, ledger = self.process([old], [new], [status()])

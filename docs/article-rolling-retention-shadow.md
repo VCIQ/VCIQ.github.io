@@ -22,9 +22,18 @@ rejected candidates and repeat observations are unavailable, and the later
 source statuses are proxy inputs. Current configuration is used.
 
 The optional live shadow workflow runs on an isolated checkout with read-only
-repository permissions. It cannot push data or deploy Pages. Raw RSS/Atom
-parser entries record reason codes and hashed title/URL identities; other
-adapters currently enter the ledger at parsed acceptance. Indistinguishable
+repository permissions. It cannot push data or deploy Pages. It captures the
+configured feed/discovery candidates once and runs both algorithms on deep
+copies of the same input, including identical postprocessing. For a bounded
+pilot, select specific enabled source IDs:
+
+```sh
+python -m tools.audit_article_retention_live --source-id openai-newsroom --source-id leiphone --source-id sina-finance --source-id mittrchina-public-news --ledger /tmp/vciq-retention-live.json
+```
+
+Raw RSS/Atom, Sina JSON and MITTR China JSON parser entries record reason
+codes and hashed title/URL identities; other adapters currently enter the
+ledger at parsed acceptance. Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly
 reports downstream removals or identity changes. The detailed ledger is not
@@ -32,7 +41,7 @@ committed or uploaded to a public artifact. A private persistent sink and
 parser-level coverage of the other adapters remain rollout requirements.
 
 Before production activation: independently review source authority and
-retention semantics; complete a real news shadow collection and compare the
-same captured candidates using both algorithms; verify full-refresh and
+retention semantics; extend the same-input live pilot to the full configured
+feed/discovery set, official company and X sources; verify full-refresh and
 publication/rebase interactions; approve the private ledger sink and the
 separate activation change.
