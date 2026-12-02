@@ -111,7 +111,7 @@ and scheduling remain unchanged.
 python -m tools.audit_prelisting_direct_evidence --report /path/to/private/pilots/prelisting-evidence-run.json
 ```
 
-The pilot uses six explicitly selected public documents, scoped
+The pilot uses eleven explicitly selected public documents, scoped
 publisher date containers and event/entity markers. A repository update
 date is a different evidence type from an article publication date. Requests
 are bounded and unexpected cross-document redirects are rejected. Exact
@@ -121,6 +121,15 @@ observation does not prove an RSS redirect succeeded, a financing event is
 true, or an article should be published. Extend this selection only after
 verifying each additional source and keep reports separate from candidate
 ledgers. No production registry writes or event promotion.
+
+For an explicitly read-only, bounded recheck with no persistent report:
+
+```sh
+python -m tools.audit_prelisting_direct_evidence --stdout-only --company 蓝点触控 --company 墨芯人工智能
+```
+
+A stdout-only observation is not a completed archive write. The prior
+private-store permission blocker remains in effect.
 
 ### Cross-branch coverage reconciliation (2026-12-02)
 
@@ -154,10 +163,35 @@ was not persisted in this run. No original RSS wrapper was resolved by
 these direct observations. No evidence is duplicated as a new financing
 event or transferred into the #693 frozen research ledger.
 
-Names outside these two cohorts: 中科卓尔、九天睿芯、亿铸科技、光梓科技、
-墨芯人工智能、天链测控、寒序科技、开源中国、普莱信智能、欣旺达动力、
+### Professional-media recheck extension
+
+Re-observed five previously retained #693 source records from
+[`docs/prelisting-company-evidence-cards-20261130.json`](https://github.com/VCIQ/VCIQ.github.io/blob/35162b54328963c36441d2be64940bf7fb23c8db/docs/prelisting-company-evidence-cards-20261130.json).
+All five passed live scoped-heading, explicit publication-time and
+article-body marker checks. The new parser ignores the AI-generated
+subject/summary blocks, which can contain conflicting years and rounds.
+These are direct observations of professional-media pages, not five new
+issuer-official routes or independent transaction confirmations.
+
+| Company | Existing source ID | Publication date | Scope |
+| --- | --- | --- | --- |
+| 蓝点触控 | fixed-45 | 2026-11-17 | D3 reported round, not half-year total |
+| 趋境科技 | fixed-51 | 2026-10-26 | B reported round, not annual total |
+| 九天睿芯 | fixed-02 | 2026-01-13 | B+ reported round, amount undisclosed |
+| 墨芯人工智能 | fixed-19 | 2026-11-03 | C+ separate from earlier C and cumulative total |
+| 零一万物 | fixed-58 | 2026-10-30 | Reported investment cooperation, closing and round unverified |
+
+Updated cumulative crosswalk: fifteen-company #693 route cohort and
+eleven-company #711 selected-document cohort, two overlapping names
+(DeepSeek and 仁烁光能), giving 24 distinct names. Across both cohorts,
+21 have retained dated receipts or observed dated documents; three have
+bounded routes but no retained receipt in those specific cohorts.
+The remaining 18 names outside these cohorts are 中科卓尔、亿铸科技、
+光梓科技、天链测控、寒序科技、开源中国、普莱信智能、欣旺达动力、
 沐创集成电路、泉智博、瑞启深空、知行机器人、聚时科技、芯峰光电、
-蓝点触控、诺顶智能、趋境科技、辉羲智能、量晶科技、零一万物、霖鼎光学。
+诺顶智能、辉羲智能、量晶科技、霖鼎光学. These counts do not indicate
+exhaustive or current production source coverage. Earlier cohorts are
+retained prior observations, not freshly revalidated by this five-document run.
 
 ## Private archive preflight
 

@@ -59,6 +59,36 @@ EVIDENCE = (
      "bodyMarkers": ("芯联动力科技（绍兴）有限公司", "近20亿元", "C轮"),
      "expectedDate": "2026-11-04", "scope": "reported-round-not-new-investor-participation",
      "priorSourceId": "xin_zhejiang"},
+    {"company": "蓝点触控", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571956.shtml",
+     "markers": ("蓝点触控", "D3轮", "数亿元"),
+     "bodyMarkers": ("蓝点触控", "D3轮", "数亿元"),
+     "expectedDate": "2026-11-17", "scope": "reported-round-separate-from-cumulative-financing",
+     "priorSourceId": "fixed-45"},
+    {"company": "趋境科技", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202610/570810.shtml",
+     "markers": ("趋境科技", "超13亿", "B轮融资"),
+     "bodyMarkers": ("趋境科技", "超13亿", "B轮融资"),
+     "expectedDate": "2026-10-26", "scope": "reported-round-separate-from-annual-total",
+     "priorSourceId": "fixed-51"},
+    {"company": "九天睿芯", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202601/559828.shtml",
+     "markers": ("九天睿芯", "B+轮融资"),
+     "bodyMarkers": ("九天睿芯", "B+轮融资", "长胜产业协同"),
+     "expectedDate": "2026-01-13", "scope": "reported-round-amount-undisclosed",
+     "priorSourceId": "fixed-02"},
+    {"company": "墨芯人工智能", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571246.shtml",
+     "markers": ("墨芯人工智能", "近10亿", "C+轮融资"),
+     "bodyMarkers": ("墨芯", "近10亿元人民币C+轮融资", "两轮累计融资近20亿元"),
+     "expectedDate": "2026-11-03", "scope": "reported-cplus-not-earlier-c-round-or-cumulative",
+     "priorSourceId": "fixed-19"},
+    {"company": "零一万物", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202610/571098.shtml",
+     "markers": ("零一万物", "国资"),
+     "bodyMarkers": ("零一万物与杭州市、临平区达成合作", "向零一万物投资数亿元"),
+     "expectedDate": "2026-10-30", "scope": "reported-investment-cooperation-not-confirmed-closing-or-round",
+     "priorSourceId": "fixed-58"},
 )
 MAX_BYTES = 2_000_000
 
@@ -159,12 +189,34 @@ def participant_fields(parser, body):
     return title, valid_date(date_text) if match else None, scoped_text(body, "edit")
 
 
+def pedaily_fields(body):
+    """Original publisher metadata and news-content only, never AI summaries."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    title = scoped_text(body, "newstitle")
+    if not title or title != page.text("h1"):
+        return "", None, ""
+    # Require the actual publication-time metadata and a valid timezone-aware
+    # timestamp, not modified_time, the URL path, or a date in the AI summary.
+    try:
+        timestamp = datetime.fromisoformat(page.meta.get("article:published_time", ""))
+        date_value = valid_date(timestamp.date().isoformat()) if timestamp.tzinfo else None
+    except ValueError:
+        date_value = None
+    return title, date_value, scoped_text(body, "news-content")
+
+
+def compact(value):
+    return re.sub(r"\s+", "", value).casefold()
+
+
 def extract_evidence(spec, body):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
     date_value = None
     text = ""
     title = ""
+    detail = ""
     if parser in {"qiming", "nju"}:
         page = NjuDateParser() if parser == "nju" else crawler.ArticleHTMLParser()
         page.feed(body)
@@ -201,6 +253,13 @@ def extract_evidence(spec, body):
         if not detail or not all(marker.casefold() in detail.casefold()
                                  for marker in spec.get("bodyMarkers", (spec["company"],))):
             return {"status": "detail-body-unverified"}
+    elif parser == "pedaily":
+        title, date_value, detail = pedaily_fields(body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail)
+                                 for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
     else:
         raise ValueError("unsupported direct-evidence parser")
     if not date_value:
@@ -211,9 +270,12 @@ def extract_evidence(spec, body):
     if not all(marker.casefold() in text.casefold() for marker in spec["markers"]):
         return {"status": "entity-or-event-marker-missing", "sourceDate": date_value,
                 "dateKind": date_kind}
-    return {"status": "source-evidence-observed", "sourceDate": date_value, "dateKind": date_kind,
-            "titleSha256": hashlib.sha256(title.encode()).hexdigest() if title else None,
-            "matchedMarkers": len(spec["markers"])}
+    result = {"status": "source-evidence-observed", "sourceDate": date_value, "dateKind": date_kind,
+              "titleSha256": hashlib.sha256(title.encode()).hexdigest() if title else None,
+              "matchedMarkers": len(spec["markers"])}
+    if detail:
+        result["scopedBodySha256"] = hashlib.sha256(detail.encode()).hexdigest()
+    return result
 
 
 class SameDocumentRedirect(HTTPRedirectHandler):
@@ -257,28 +319,48 @@ def observe(spec, fetch):
     return row
 
 
+def select_evidence(companies):
+    """Explicit bounded sub-batches avoid repeated fetches of verified cases."""
+    wanted = set(companies)
+    selected = [spec for spec in EVIDENCE if not wanted or spec["company"] in wanted]
+    if wanted - {spec["company"] for spec in selected}:
+        raise ValueError("requested company is not in the reviewed direct-evidence pilot")
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", required=True, type=Path)
+    output = parser.add_mutually_exclusive_group(required=True)
+    output.add_argument("--report", type=Path)
+    output.add_argument("--stdout-only", action="store_true",
+                        help="Read-only diagnostic; no report is persisted")
+    parser.add_argument("--company", action="append", default=[],
+                        help="Select a reviewed company (repeat for a bounded batch)")
     args = parser.parse_args()
-    target = private_ledger_path(args.report)
-    if target.exists():
+    target = private_ledger_path(args.report) if args.report else None
+    if target is not None and target.exists():
         parser.error("use a new diagnostic report filename")
+    try:
+        selected = select_evidence(args.company)
+    except ValueError as exc:
+        parser.error(str(exc))
     config = tracking.load_tracking()
     official = json.loads((crawler.ROOT / "config/official_company_sources.json").read_text())
     coverage = inventory(config, official)
     names = watched_names(config)
-    if not all(row["company"] in names for row in EVIDENCE):
+    if not all(row["company"] in names for row in selected):
         raise ValueError("selected evidence outside current watchlist")
     with ThreadPoolExecutor(max_workers=2) as pool:
-        rows = list(pool.map(lambda spec: observe(spec, fetch_document), EVIDENCE))
+        rows = list(pool.map(lambda spec: observe(spec, fetch_document), selected))
     report = {"kind": "direct-evidence-shadow-pilot", "observedAt": datetime.now(UTC).isoformat(),
               "coverage": coverage, "observations": rows, "snapshotPublished": False,
+              "attemptedEvidence": len(selected), "reportPersisted": target is not None,
               "observedEvidence": sum(r["status"] == "source-evidence-observed" for r in rows),
               "note": "Direct evidence observations, not automated RSS resolution, event truth verification or published articles."}
-    write_private_ledger(target, report)
+    if target is not None:
+        write_private_ledger(target, report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return int(report["observedEvidence"] != len(EVIDENCE))
+    return int(report["observedEvidence"] != len(selected))
 
 
 if __name__ == "__main__":

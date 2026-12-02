@@ -5,6 +5,12 @@ from tools import audit_prelisting_direct_evidence as pilot
 
 
 class DirectEvidencePilotTests(unittest.TestCase):
+    def test_explicit_selection_is_bounded_and_unknown_fails(self):
+        selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
+        self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
+        self.assertEqual(len(pilot.select_evidence([])), 11)
+        with self.assertRaises(ValueError):
+            pilot.select_evidence(["not-reviewed"])
     def test_qiming_explicit_date_and_event_in_title(self):
         spec = pilot.EVIDENCE[0]
         body = '<h2>凌川科技完成10亿元B轮融资，启明创投联合领投</h2><div class="news-source"><span class="date-display-single">04/11/2026</span> | 来源</div><div class="news-main">Body</div>'
@@ -44,7 +50,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             {"name": "仁烁光能", "aliases": [], "newsUrls": []},
         ]})
         self.assertEqual(report["watchlistCompanies"], 42)
-        self.assertEqual(report["selectedDirectEvidenceCompanies"], 6)
+        self.assertEqual(report["selectedDirectEvidenceCompanies"], 11)
         self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
 
     def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
@@ -79,3 +85,26 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(row["status"], "source-evidence-observed")
         self.assertEqual(row["scope"], "reported-round-not-new-investor-participation")
         self.assertEqual(pilot.extract_evidence(spec, body.replace("2026-11-04", "2026-11-05"))["status"], "date-changed-needs-review")
+
+    def test_pedaily_uses_body_not_ai_summary_or_modified_date(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "墨芯人工智能")
+        body = ('<meta property="article:published_time" content="2026-11-03T09:08:00+08:00">'
+                '<meta property="article:modified_time" content="2026-11-29T10:00:00+08:00">'
+                '<h1 id="newstitle">墨芯人工智能完成近10亿C+轮融资</h1>'
+                '<div id="news-content">墨芯完成近10亿元人民币 <strong>C+轮融资</strong>，两轮累计融资近20亿元。</div>'
+                '<div class="newsai">2023年C轮融资。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2026-11-03")
+        self.assertEqual(row["scope"], "reported-cplus-not-earlier-c-round-or-cumulative")
+        self.assertEqual(len(row["scopedBodySha256"]), 64)
+        self.assertEqual(pilot.extract_evidence(spec, body.replace('id="news-content"', 'id="newsai"'))["status"], "detail-body-unverified")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace('article:published_time', 'date-unrelated'))["status"], "date-unverified")
+
+    def test_pedaily_does_not_use_summary_to_rescue_missing_body_marker(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "零一万物")
+        body = ('<meta property="article:published_time" content="2026-10-30T10:26:00+08:00">'
+                '<h1 id="newstitle">零一万物获国资支持</h1>'
+                '<div id="news-content">零一万物与杭州市、临平区达成合作。</div>'
+                '<div class="newsai">向零一万物投资数亿元</div>')
+        self.assertEqual(pilot.extract_evidence(spec, body)["status"], "detail-body-unverified")
