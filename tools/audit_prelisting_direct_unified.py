@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seven- or eleven-site research-only URL receipt ledger; never publish.
+"""Seven-, eleven- or thirteen-site research-only article receipt ledger.
 
 Keeps a verified baseline and a separate queue of substantive observations.
 A bounded scan can add receipts but cannot delete absent or failed receipts.
@@ -19,17 +19,19 @@ from . import audit_prelisting_direct_shadow as shadow
 from . import audit_prelisting_direct_incremental as old
 from . import audit_prelisting_direct_expanded as expanded
 from . import audit_prelisting_direct_cohort3 as cohort3
+from . import audit_prelisting_direct_cohort4 as cohort4
 
 FLAGS = {"reviewOnly": True, "notForAutomatedIngestion": True}
 ZERO = {"productionWrites": 0, "canonicalEventIdsAssigned": 0, "goldPromotions": 0}
 SITES = {c: ("legacy", k, u) for c, u, k in shadow.SITES}
 SITES.update({v[0]: ("expanded", k, v[1]) for k, v in expanded.SITES.items()})
 ELEVEN_SITES = {**SITES, **{v[0]: ("third", k, v[1]) for k, v in cohort3.SITES.items()}}
+THIRTEEN_SITES = {**ELEVEN_SITES, **{v[0]: ("fourth", k, v[1]) for k, v in cohort4.SITES.items()}}
 META = ("title", "publishedAt", "categoryHint", "sourceRole", "originHint", "originIndependence")
 HEX = re.compile(r"[0-9a-f]{64}")
 BASE_FIELDS = ("url", "company", "publishedAt", "title", "htmlSha256", "bodyLength", "categoryHint")
 OPTIONAL = ("bodySha256", "bodyFingerprintVersion", "sourceRole", "originHint",
-            "originIndependence", "dateEvidence")
+            "originIndependence", "dateEvidence", "detailDateSource", "indexTitle", "indexDate")
 FILTERS = {"outside_window", "excluded_recruitment"}
 BAD_DETAILS = {"held", "access_limited", "fetch_error", "decode_error", "non_html",
                "not_attempted_circuit_stop"}
@@ -49,6 +51,7 @@ def identity(company, url, registry=SITES):
     require(company in registry and isinstance(url, str), "unknown company or URL")
     family, kind, base = registry[company]
     canonical = (shadow.detail_url(kind, base, url) if family == "legacy"
+                 else cohort4.scoped_url(kind, url) if family == "fourth"
                  else cohort3.scoped_url(kind, url) if family == "third"
                  else expanded.scoped_url(kind, url))
     require(canonical == url, "URL outside exact registered detail scope")
@@ -58,7 +61,7 @@ def identity(company, url, registry=SITES):
 
 
 def verified(company, row, day, bounded=True, registry=SITES):
-    family, _, _ = registry[company]
+    family, kind, _ = registry[company]
     require(row.get("company") == company, "company mismatch")
     identity(company, row.get("url"), registry)
     published = safe_date(row.get("publishedAt"))
@@ -100,11 +103,20 @@ def verified(company, row, day, bounded=True, registry=SITES):
                 and row.get("originIndependence") == "unverified"
                 and (row.get("originHint") is None or isinstance(row["originHint"], str)),
                 "invalid source role or independence")
-    return {k: row[k] for k in BASE_FIELDS + OPTIONAL if k in row}
+    if family == "fourth":
+        allowed = {"embedded_public_json"} if kind == "force" else {"article_time", "article_published_time_metadata"}
+        require(row.get("detailDateSource") in allowed and row.get("indexDate") == row["publishedAt"]
+                and row.get("dateEvidence") == "index_and_detail"
+                and isinstance(row.get("indexTitle"), str)
+                and cohort4.title_key(row["indexTitle"]) == cohort4.title_key(row["title"]),
+                "fourth-cohort explicit title or publication evidence missing")
+    # Keep the earlier receipt schemas compatible.
+    fields = BASE_FIELDS + (OPTIONAL if family == "fourth" else OPTIONAL[:-3])
+    return {k: row[k] for k in fields if k in row}
 
 
 def state_version(registry):
-    return 3 if registry == ELEVEN_SITES else 2
+    return 4 if registry == THIRTEEN_SITES else 3 if registry == ELEVEN_SITES else 2
 
 
 def empty_state(registry=SITES):
@@ -174,7 +186,9 @@ def migrate(previous, day, registry=SITES):
         previous = previous["nextState"]
     if previous.get("schemaVersion") == state_version(registry):
         return deepcopy(validate_state(previous, day, registry))
-    if previous.get("schemaVersion") == 2 and registry == ELEVEN_SITES:
+    if previous.get("schemaVersion") == 3 and registry == THIRTEEN_SITES:
+        validate_state(previous, day, ELEVEN_SITES)
+    elif previous.get("schemaVersion") == 2 and registry in (ELEVEN_SITES, THIRTEEN_SITES):
         validate_state(previous, day, SITES)
     else:
         require(previous.get("schemaVersion") == 1, "state downgrade or unsupported schema")
@@ -197,28 +211,30 @@ def site_status(company, site, registry=SITES):
     fetch = site.get("indexFetch", {})
     if fetch.get("status") != "ok" or str(fetch.get("http")) != "200":
         require(not rows, "failed index contains receipts")
-        if family == "third":
+        if family in {"third", "fourth"}:
             require(not site.get("historicalRouteChecks"), "failed index contains historical checks")
         return "access_limited" if fetch.get("status") == "access_limited" or str(fetch.get("http")) in {"403", "429"} else "index_failed"
     fields = ("scopedDetailUrls", "indexDateConflict", "indexOutsideWindow",
               "indexDateMissing", "eligibleForDetail", "omittedByLimit")
     require(all(type(site.get(k)) is int and site[k] >= 0 for k in fields), "invalid index counts")
+    missing_excluded = site["indexDateMissing"] if family == "fourth" else 0
     require(site["scopedDetailUrls"] == site["indexDateConflict"] + site["indexOutsideWindow"]
-            + site["eligibleForDetail"], "index count mismatch")
+            + site["eligibleForDetail"] + missing_excluded, "index count mismatch")
     require(site["eligibleForDetail"] == len(rows) + site["omittedByLimit"]
-            and len(rows) <= expanded.MAX_DETAILS and site["indexDateMissing"] <= site["eligibleForDetail"],
+            and len(rows) <= expanded.MAX_DETAILS
+            and (family == "fourth" or site["indexDateMissing"] <= site["eligibleForDetail"]),
             "detail count or budget mismatch")
     require(all(r.get("status") in BAD_DETAILS | FILTERS | {"review_candidate"} for r in rows),
             "unknown expanded detail status")
     if not site["scopedDetailUrls"]:
         return "uncertain_empty_index"
-    if site["indexDateConflict"] or site["omittedByLimit"] or any(r["status"] in BAD_DETAILS for r in rows):
+    if site["indexDateConflict"] or missing_excluded or site["omittedByLimit"] or any(r["status"] in BAD_DETAILS for r in rows):
         return "partial"
     return "complete_bounded_scan"
 
 
 def third_route_status(company, site, day, status, registry):
-    """Validate third-cohort history separately; never add it to the ledger.
+    """Validate third/fourth-cohort history separately; never add it to the ledger.
 
     A complete index with no validated detail is not a completed route check.
     """
@@ -230,13 +246,15 @@ def third_route_status(company, site, day, status, registry):
     if history:
         require(not site["articles"] and site["eligibleForDetail"] == 0,
                 "historical probe exceeds detail budget")
-    _, kind, _ = registry[company]
+    family, kind, _ = registry[company]
+    known_history = (cohort3.HISTORY.get(kind) if family == "third"
+                     else cohort4.GEN_HISTORY if kind == "gen" else None)
     route_verified = False
     for row in site["articles"] + history:
         require(isinstance(row, dict), "invalid detail receipt")
         identity(company, row.get("url"), registry)
         if any(row is h for h in history):
-            require(row["url"] == cohort3.HISTORY.get(kind), "historical probe URL mismatch")
+            require(row["url"] == known_history, "historical probe URL mismatch")
             require(row.get("status") in BAD_DETAILS | {"outside_window"}, "invalid historical probe status")
         if row.get("status") in {"review_candidate"} | FILTERS:
             require(row.get("reviewOnly") is True and row.get("notForAutomatedIngestion") is True
@@ -269,11 +287,14 @@ def queue(target, company, key, observation, kind, day):
     return prior is None
 
 
-def reconcile(two, five, previous=None, third=None):
-    registry = ELEVEN_SITES if third is not None else SITES
+def reconcile(two, five, previous=None, third=None, fourth=None):
+    require(fourth is None or third is not None, "fourth cohort requires third cohort")
+    registry = THIRTEEN_SITES if fourth is not None else ELEVEN_SITES if third is not None else SITES
     scans = [(two, "legacy", shadow.MAX_DETAILS), (five, "expanded", expanded.MAX_DETAILS)]
     if third is not None:
         scans.append((third, "third", cohort3.MAX_DETAILS))
+    if fourth is not None:
+        scans.append((fourth, "fourth", cohort4.MAX_DETAILS))
     for scan, family, budget in scans:
         boundary(scan)
         require(scan.get("schemaVersion") == 1 and scan.get("windowDays") == 45
@@ -295,7 +316,7 @@ def reconcile(two, five, previous=None, third=None):
             require(site.get("site") == kind, "adapter identity mismatch")
         target = state["sites"][c]
         status = site_status(c, site, registry)
-        if family == "third":
+        if family in {"third", "fourth"}:
             status = third_route_status(c, site, day, status, registry)
         counts = {k: 0 for k in ("newUrls", "unchangedUrls", "htmlOnlyChangedUrls",
                                  "bodyBaselineInitializedUrls", "newPendingObservations",
@@ -370,18 +391,22 @@ def reconcile(two, five, previous=None, third=None):
             "nextState": state, "limits": "URL-level evidence only; no event deduplication or production approval."}
 
 
-def live_scans(day, include_third=False):
-    registry = ELEVEN_SITES if include_third else SITES
+def live_scans(day, include_third=False, include_fourth=False):
+    require(not include_fourth or include_third, "fourth cohort requires third cohort")
+    registry = THIRTEEN_SITES if include_fourth else ELEVEN_SITES if include_third else SITES
     def task(item):
         c, (family, kind, index) = item
         return family, (shadow.run_site(c, index, kind, day) if family == "legacy"
                         else cohort3.run_site(kind, day) if family == "third"
+                        else cohort4.run_site(kind, day) if family == "fourth"
                         else expanded.run_site(kind, day))
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = list(pool.map(task, registry.items()))
     families = [("legacy", shadow.MAX_DETAILS), ("expanded", expanded.MAX_DETAILS)]
     if include_third:
         families.append(("third", cohort3.MAX_DETAILS))
+    if include_fourth:
+        families.append(("fourth", cohort4.MAX_DETAILS))
     return tuple({"schemaVersion": 1, **FLAGS, **ZERO, "asOf": day.isoformat(),
                   "windowDays": 45, "maxDetailsPerSite": budget,
                   "sites": [row for name, row in rows if name == family]}
