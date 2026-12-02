@@ -288,14 +288,14 @@ def _prelisting_event_candidate(article: dict[str, Any]) -> bool:
     path = url.path.casefold().strip("/")
     # Root and static product/navigation landing pages are not dated articles.
     if not path or re.fullmatch(
-        r"(?:(?:en|zh|zh-cn|zh-tw)/)?(?:index(?:\\.html?)?|platform|download|pricing|login|chat|api|docs|about|products?|app)(?:\\.html?)?",
+        r"(?:(?:en|zh|zh-cn|zh-tw)/)?(?:index(?:\.html?)?|platform|download|pricing|login|chat|api|docs|about|products?|app)(?:\.html?)?",
         path,
     ):
         return False
     title = _clean(article.get("title"))
     action = re.search(
         r"(?:融资|并购|收购|上市辅导|上市申请|递交招股书|获批|发布|推出|签约|中标|量产|交付|订单|研发突破|技术突破|论文发表|入选)"
-        r"|\\b(?:announces?|announced|launch(?:es|ed)?|release(?:s|d)?|raises?|raised|secures?|secured|closes?|closed|completes?|completed|acquires?|acquired|wins?|won|signs?|signed|delivers?|delivered|ipo)\\b",
+        r"|\b(?:announces?|announced|launch(?:es|ed)?|release(?:s|d)?|raises?|raised|secures?|secured|closes?|closed|completes?|completed|acquires?|acquired|wins?|won|signs?|signed|delivers?|delivered|ipo)\b",
         title,
         flags=re.IGNORECASE,
     )
