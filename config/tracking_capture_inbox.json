@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T08:44:18+00:00",
+  "generatedAt": "2026-12-02T08:47:36+00:00",
   "records": [
     {
       "id": "capture-e5ac6bc48a95d4fd",
@@ -48,11 +48,13 @@
         "canonicalName": "特斯拉",
         "targetId": "company:tesla",
         "confidence": "verified",
-        "source": "human-decision",
-        "reason": "管理员已在自动候选列表显式确认该公司为持续关注对象。 原解析:名称唯一命中正式公司注册表。",
+        "source": "company-registry",
+        "reason": "名称唯一命中正式公司注册表。",
         "decisionKey": "特斯拉",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-7658efa9ea7d9bd5",
@@ -101,7 +103,9 @@
         "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
         "decisionKey": "智元",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-e282c46801732046",
@@ -150,7 +154,9 @@
         "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
         "decisionKey": "宇树",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-0c29b9fb9af1b0ae",
@@ -199,7 +205,9 @@
         "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
         "decisionKey": "emag",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-a32167daf9fce663",
