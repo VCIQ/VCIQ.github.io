@@ -8,7 +8,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 17)
+        self.assertEqual(len(pilot.select_evidence([])), 26)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
     def test_qiming_explicit_date_and_event_in_title(self):
@@ -50,7 +50,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             {"name": "仁烁光能", "aliases": [], "newsUrls": []},
         ]})
         self.assertEqual(report["watchlistCompanies"], 42)
-        self.assertEqual(report["selectedDirectEvidenceCompanies"], 17)
+        self.assertEqual(report["selectedDirectEvidenceCompanies"], 26)
         self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
 
     def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
@@ -149,3 +149,44 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(row["displayedPublicationDate"], "2026-10-23")
         self.assertEqual(row["metadataPublicationDate"], "2026-12-02")
         self.assertNotIn("sourceDate", row)
+
+    def test_final_cohort_republication_and_historical_scope(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "普莱信智能")
+        body = ('<meta property="article:published_time" content="2024-05-29T19:33:10+08:00">'
+                '<meta property="article:modified_time" content="2026-12-02T12:49:58Z">'
+                '<h1 class="article-title">普莱信智能公布D轮融资，投资方为复朴投资</h1>'
+                '<div id="article-content">普莱信智能D轮融资，根据天眼查APP整理，融资额未披露。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2024-05-29")
+        self.assertEqual(row["evidenceClass"], "database-derived-context")
+        self.assertEqual(row["scope"], "historical-outside-window-database-derived")
+
+    def test_sina_conflicting_publication_fields_are_not_accepted(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "知行机器人")
+        body = ('<meta property="article:published_time" content="2026-11-24 18:35:55">'
+                '<meta property="og:published_time" content="2026-11-25 18:35:55">'
+                '<h1 class="art_tit_h1">知行机器人获800万元投资，1.1976%股权</h1>'
+                '<section class="art_content">知行机器人800万元，取得1.1976%股权。</section>')
+        self.assertEqual(pilot.extract_evidence(spec, body)["status"], "date-unverified")
+        row = pilot.observe(spec, lambda _: body.replace("2026-11-25", "2026-11-24"))
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["scope"], "single-investor-contribution-not-round-total")
+
+    def test_cls_requires_unique_explicit_publication_day(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "沐创集成电路")
+        body = ('<div class="article-title">沐创集成电路完成数亿元B轮融资</div>'
+                '<div class="m-r-10">原创</div><div class="m-r-10">2026-08-26 23:17 星期三</div>'
+                '<div class="detail-content">沐创集成电路完成数亿元B轮融资，联想创投、清控银杏投资。</div>')
+        self.assertEqual(pilot.extract_evidence(spec, body)["sourceDate"], "2026-08-26")
+        self.assertEqual(pilot.extract_evidence(spec, body + '<div class="m-r-10">2026-08-27 10:00 星期四</div>')["status"], "date-unverified")
+
+    def test_issuer_technical_context_is_not_financing(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "诺顶智能")
+        body = ('<div class="newsTit">SOC分选设备在封测自动化升级中的技术定位</div>'
+                '<div class="newsDate">2026-11-20</div>'
+                '<div class="newsTextBox">半导体封装与测试环节的SOC分选设备。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["scope"], "technical-background-not-financing")
+        self.assertEqual(row["priorUrl"], "https://www.top-leading.com/news.html")

@@ -111,7 +111,7 @@ and scheduling remain unchanged.
 python -m tools.audit_prelisting_direct_evidence --report /path/to/private/pilots/prelisting-evidence-run.json
 ```
 
-The pilot uses seventeen explicitly selected public documents, scoped
+The pilot uses twenty-six explicitly selected public documents, scoped
 publisher date containers and event/entity markers. A repository update
 date is a different evidence type from an article publication date. Requests
 are bounded and unexpected cross-document redirects are rejected. Exact
@@ -269,6 +269,45 @@ The remaining ten are 中科卓尔、光梓科技、开源中国、普莱信智�
 Earlier cohorts were not freshly revalidated. All six new results were
 observed via stdout-only; no private report persisted. No event adjudication
 or production registry changes.
+
+### Final watchlist evidence cohort (2026-12-02)
+
+The remaining ten company names were investigated using existing #693
+research references and exact public pages. Nine dated documents passed
+source-heading, publication-date and scoped body-marker checks. The
+中科卓尔 official detail returned HTTP 429; no further immediate retry or
+access-policy bypass was attempted. For 开源中国, the HTTPS page was
+observed, not the historical HTTP URL itself; for 诺顶智能, the detail URL
+was discovered from the previously reviewed official news index. Neither
+is asserted to be byte-identical to the prior resource.
+
+| Company | Existing evidence reference | Publication date | Scope |
+| --- | --- | --- | --- |
+| 开源中国 | fixed-22, HTTPS recheck | 2026-08-22 | Reprinted nonfinancing cooperation; shared source with 共绩科技 |
+| 普莱信智能 | fixed-24 | 2024-05-29 | Historical database-derived report outside the 365-day window |
+| 沐创集成电路 | mucse_b_report | 2026-08-26 | Reported B round, not the B+ lead |
+| 知行机器人 | fixed-31 | 2026-11-24 | Single investor contribution, not total round amount |
+| 辉羲智能 | prior-supplement-13 | 2026-10-26 | Managed fund report, not parent company's direct subscription |
+| 量晶科技 | liangjing_ssn | 2026-10-28 | Reprinted cumulative multiple-round report |
+| 霖鼎光学 | linding_cplus_database_derived_story | 2026-11-02 | Derived database context only |
+| 光梓科技 | guangzi_20261103_zhangtong_weekly_e | 2026-11-03 | Derived weekly report; E versus D+ unresolved, no inferred amount |
+| 诺顶智能 | nuoding_official_news_202611_checked, discovered detail | 2026-11-20 | Issuer technical background, not financing |
+| 中科卓尔 | zeit_bplus | Unverified | HTTP 429; stop and defer |
+
+New parsers retain explicit publication fields and scope, not the
+modification timestamp or unrelated summaries. A readable database-derived
+document is not upgraded to independent or first-party transaction evidence.
+All nine successful checks ran in stdout-only mode; no detailed private
+report persisted.
+
+Cumulative reconciliation of the defined research cohorts:
+42/42 names attempted, 37 with retained dated receipts or observed dated
+documents (including historical, contextual, derivative and manually
+page-reviewed PDF evidence), three bounded-route-only, one conflicting-date
+hold (瑞启深空), and one access-blocked (中科卓尔). Earlier cohorts are
+retained observations, not a new full watchlist live scan. None of these
+counts is the production coverage rate, confirmed financing count,
+or an independently approved publication decision.
 
 ## Private archive preflight
 

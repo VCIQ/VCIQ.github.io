@@ -125,6 +125,62 @@ EVIDENCE = (
      "bodyMarkers": ("瑞启深空", "超亿元天使+轮融资", "东吴创新领投"),
      "expectedDate": "2026-10-23", "scope": "reported-angel-plus-not-cumulative-or-prior-angel",
      "priorSourceId": "ruiqi_angelplus"},
+    {"company": "开源中国", "kind": "republication", "parser": "cyol",
+     "url": "https://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+     "markers": ("开源中国", "战略合作"),
+     "bodyMarkers": ("超智算科技", "共绩科技", "开源中国", "战略合作"),
+     "expectedDate": "2026-08-22", "scope": "nonfinancing-cooperation-shared-resource",
+     "priorSourceId": "fixed-22", "evidenceClass": "republication-context",
+     "priorUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html"},
+    {"company": "普莱信智能", "kind": "database-derived-republication", "parser": "qq",
+     "url": "https://news.qq.com/rain/a/20240529A0927500",
+     "markers": ("普莱信智能", "D轮融资", "复朴投资"),
+     "bodyMarkers": ("普莱信智能", "D轮融资", "天眼查APP", "融资额未披露"),
+     "expectedDate": "2024-05-29", "scope": "historical-outside-window-database-derived",
+     "priorSourceId": "fixed-24", "evidenceClass": "database-derived-context"},
+    {"company": "沐创集成电路", "kind": "professional-media-article", "parser": "cls",
+     "url": "https://www.cls.cn/detail/2465470",
+     "markers": ("沐创集成电路", "数亿元B轮融资"),
+     "bodyMarkers": ("沐创集成电路", "数亿元B轮融资", "联想创投", "清控银杏"),
+     "expectedDate": "2026-08-26", "scope": "reported-b-round-not-bplus-lead",
+     "priorSourceId": "mucse_b_report", "evidenceClass": "media-report"},
+    {"company": "知行机器人", "kind": "media-report-of-disclosure", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
+     "markers": ("知行机器人", "800万元", "1.1976%"),
+     "bodyMarkers": ("知行机器人", "800万元", "1.1976%"),
+     "expectedDate": "2026-11-24", "scope": "single-investor-contribution-not-round-total",
+     "priorSourceId": "fixed-31", "evidenceClass": "media-report"},
+    {"company": "辉羲智能", "kind": "media-report-of-disclosure", "parser": "sina-desktop",
+     "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+     "markers": ("辉羲智能", "首程控股"),
+     "bodyMarkers": ("首程资本", "所管理的基金", "北京辉羲科技股份有限公司"),
+     "expectedDate": "2026-10-26", "scope": "managed-fund-not-parent-direct-subscription",
+     "priorSourceId": "prior-supplement-13", "evidenceClass": "media-report"},
+    {"company": "量晶科技", "kind": "republication", "parser": "sina-desktop",
+     "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvs6568319.shtml",
+     "markers": ("量晶科技", "数亿元多轮融资"),
+     "bodyMarkers": ("上海量晶万维科技有限公司", "天使轮", "天使+轮", "Pre-A轮", "东方嘉富"),
+     "expectedDate": "2026-10-28", "scope": "multi-round-cumulative-not-single-round",
+     "priorSourceId": "liangjing_ssn", "evidenceClass": "republication-context"},
+    {"company": "霖鼎光学", "kind": "database-derived-republication", "parser": "sohu",
+     "url": "https://m.sohu.com/a/1096237354_121319643",
+     "markers": ("霖鼎光学", "C+轮融资"),
+     "bodyMarkers": ("霖鼎光学", "C+轮融资", "天眼查APP", "融资额未披露"),
+     "expectedDate": "2026-11-02", "scope": "database-derived-unconfirmed-round",
+     "priorSourceId": "linding_cplus_database_derived_story", "evidenceClass": "database-derived-context"},
+    {"company": "光梓科技", "kind": "database-derived-weekly-report", "parser": "sohu",
+     "url": "https://m.sohu.com/a/1096504219_546816",
+     "markers": ("上海融资周报",),
+     "bodyMarkers": ("光梓科技完成E轮融资", "张通社Link数据库", "10月27日，光梓科技"),
+     "expectedDate": "2026-11-03", "scope": "database-derived-e-vs-dplus-conflict-no-amount",
+     "priorSourceId": "guangzi_20261103_zhangtong_weekly_e", "evidenceClass": "database-derived-context"},
+    {"company": "诺顶智能", "kind": "issuer-technical-article", "parser": "top-leading",
+     "url": "https://www.top-leading.com/newsinfo-284.html",
+     "markers": ("SOC分选设备", "封测自动化"),
+     "bodyMarkers": ("SOC分选设备", "半导体封装与测试"),
+     "expectedDate": "2026-11-20", "scope": "technical-background-not-financing",
+     "priorSourceId": "nuoding_official_news_202611_checked", "evidenceClass": "issuer-technical-context",
+     "priorUrl": "https://www.top-leading.com/news.html"},
 )
 MAX_BYTES = 2_000_000
 
@@ -246,6 +302,54 @@ def compact(value):
     return re.sub(r"\s+", "", value).casefold()
 
 
+def explicit_timestamp_date(value):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?", value):
+        return None
+    try:
+        return valid_date(datetime.fromisoformat(value).date().isoformat())
+    except ValueError:
+        return None
+
+
+def final_cohort_fields(parser, body):
+    """Use only the observed publisher's headline, publication field and body."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    if parser == "cyol":
+        shown = scoped_text(body, "NewsArticlePubDay")
+        meta = page.meta.get("publishdate", "")
+        return page.text("h1"), valid_date(meta) if meta and meta == shown else None, scoped_text(body, "art_geshi")
+    if parser == "cls":
+        class DateFields(crawler.ArticleHTMLParser):
+            DATE_CONTAINER_NAMES = {"m-r-10"}
+        dates = DateFields()
+        dates.feed(body)
+        values = set()
+        for value in dates.date_values:
+            match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2} 星期[一二三四五六日天]", value)
+            if match:
+                values.add(valid_date(match[1]))
+        return scoped_text(body, "article-title"), next(iter(values)) if len(values) == 1 else None, scoped_text(body, "detail-content")
+    if parser == "top-leading":
+        stamp = scoped_text(body, "newsDate")
+        return scoped_text(body, "newsTit"), valid_date(stamp) if stamp else None, scoped_text(body, "newsTextBox")
+    title_field, body_field, metadata = {
+        "qq": ("article-title", "article-content", "article:published_time"),
+        "sina-mobile": ("art_tit_h1", "art_content", "article:published_time"),
+        "sina-desktop": ("main-title", "artibody", "article:published_time"),
+        "sohu": ("title-info", "articleContent", "og:release_date"),
+    }[parser]
+    title = scoped_text(body, title_field)
+    stamp = explicit_timestamp_date(page.meta.get(metadata, ""))
+    # A second explicitly labelled publication date, when present, must agree
+    # at day granularity. Modified timestamps are deliberately not used.
+    if parser.startswith("sina"):
+        alternate = page.meta.get("og:published_time" if parser == "sina-mobile" else "bytedance:published_time")
+        if alternate and explicit_timestamp_date(alternate) != stamp:
+            stamp = None
+    return title if title == page.text("h1") else "", stamp, scoped_text(body, body_field)
+
+
 def additional_publisher_fields(parser, body):
     """Read explicit publisher fields, keeping conflicting timestamps held."""
     page = crawler.ArticleHTMLParser()
@@ -331,6 +435,12 @@ def extract_evidence(spec, body):
         if not detail or not all(compact(marker) in compact(detail)
                                  for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
+    elif parser in {"cyol", "qq", "cls", "sina-mobile", "sina-desktop", "sohu", "top-leading"}:
+        title, date_value, detail = final_cohort_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
     elif parser in {"pku", "donews", "chinaventure", "36kr"}:
         title, date_value, detail, metadata_date = additional_publisher_fields(parser, body)
         text = title
@@ -390,7 +500,7 @@ def fetch_document(url):
 
 def observe(spec, fetch):
     row = {key: spec[key] for key in ("company", "kind", "parser", "url")}
-    for key in ("scope", "priorSourceId"):
+    for key in ("scope", "priorSourceId", "evidenceClass", "priorUrl"):
         if key in spec:
             row[key] = spec[key]
     try:
