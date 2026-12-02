@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "notForAutomatedIngestion": true,
+  "asOf": "2026-12-02 UTC",
+  "inputs": {
+    "ref": "32ef4323cca93d536a96358778f976b92160ab67",
+    "blobs": {
+      "docs/prelisting-relation-review-20261202.json": "660a1ec7ff3390ad766c2f21774721375bfb65e8",
+      "docs/prelisting-relation-research-pass1-20261202.json": "fa7363b799fb9b97a36c799311e6ff624ee4b3f6",
+      "docs/prelisting-relation-research-pass2-sunwoda-20261202.json": "8d9cf0722e5fe71115f63b0681a117e79de2feda",
+      "docs/prelisting-company-event-review-20261130.json": "99895aba29c1b97e07f3c6652d6819890313b513"
+    }
+  },
+  "summary": {
+    "originalUnassessedPairs": 55,
+    "previousResearchAssessments": 40,
+    "newResearchAssessments": 15,
+    "cumulativeResearchAssessments": 55,
+    "remainingWithoutAssessment": 0,
+    "companies": 7,
+    "byStatus": {
+      "same_reported_financing_candidate": 1,
+      "conflicting_round_label_do_not_merge": 3,
+      "matching_database_labels_not_independent_confirmation": 4,
+      "same_attributed_reporting_origin_archived": 1,
+      "possible_historical_restatement_date_unresolved": 1,
+      "same_site_history_reference_unverified_url_equivalence": 2,
+      "same_managed_fund_investment_candidate_archived": 1,
+      "same_reported_financing_series_candidate": 1,
+      "database_derived_round_lead_unconfirmed": 1
+    },
+    "liveRequests": 6,
+    "http200": 6,
+    "readableArticles": 5,
+    "http200ShellWithoutArticle": 1,
+    "ownerApprovalsAdded": 0,
+    "canonicalEventIdsAssigned": 0,
+    "newFrozenTasks": 0,
+    "approvedAliasesAdded": 0,
+    "goldPromotions": 0,
+    "productionWrites": 0,
+    "actualTransactionCount": null,
+    "actualFinancingAmount": null
+  },
+  "liveReceipts": {
+    "renshine_b": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 48347,
+      "sha256": "622be6459ae373e884f01b93cf38c753a3d90de09f6810cc93fbb7e46647912b",
+      "status": "readable_article",
+      "finding": "页头10月23日、正文22日讯；仁烁光能（苏州）有限公司宣布完成超亿元B轮并全额交割。江苏省战略性新兴产业基金领投，苏州创投集团、黄海金控集团、常熟国发创投、常熟经开控股、善达投资、金雨茂物联合跟投。",
+      "url": "https://api3.cls.cn/share/article/2512898?app=stib&os=ios&sv=223"
+    },
+    "hanxu_pku_20250528_history": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 32498,
+      "sha256": "42ad37e0546e2e08bcc30f492c5d7bbcfd911e7d61df8cd25a14cdc83d80bbc4",
+      "status": "readable_article",
+      "finding": "历史稿描述彼岸时代与源合资本联合注资、千万级融资、成立20个月第三轮市场化融资；页面2025-05-28在当前12个月窗外。",
+      "url": "https://www.pku.org.cn/info/1013/17960.htm"
+    },
+    "hanxu_pku_20260317_date_ambiguity": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 25332,
+      "sha256": "4772672f66bdf2682cad11c01eb369be8ce6c7cca43eb97f389b5d3d3b17e3fa",
+      "status": "readable_article",
+      "finding": "2026-03-17页面描述彼岸时代、源合资本投资千万级、公司2023年8月成立、至今三轮融资；与历史稿存在重述可能。",
+      "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm"
+    },
+    "fixed-55": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 20513,
+      "sha256": "4cbaa5c62e1d510faed8b4bf08ea57cc51f3f11707bf623224b056186761fc49",
+      "status": "http200_shell_no_article",
+      "finding": "标题东方财富资讯，静态可见文字449字符，无辉羲智能和目标融资段；不将HTTP200作为原文复核成功。",
+      "url": "https://wap.eastmoney.com/a/202610263907416054.html"
+    },
+    "liangjing_ssn": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 98019,
+      "sha256": "aacbfc4fdbfa56f29f670b3cf56f7cc66bd7d0c78858c44a48b51e18b171f96f",
+      "status": "readable_article",
+      "finding": "上海证券报稿明确上海量晶万维科技有限公司（简称量晶科技），据东方嘉富消息自成立连续完成天使、天使+、Pre-A数亿元。最新Pre-A深创投领投、国新基金联合领投、清科控股跟投；东方嘉富参与天使轮。",
+      "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvs6568319.shtml"
+    },
+    "guangzi_20261103_zhangtong_weekly_e": {
+      "http": 200,
+      "curlExit": 0,
+      "bytes": 22080,
+      "sha256": "d0f53c652a024fbac09713915cf82895474b5f02e83ba9c9de913e2aad10bbe6",
+      "status": "readable_article",
+      "finding": "周报10月27日条目称光梓科技E轮、祥峰投资、九域投资、财通资本、交银国信私募共同投资；该条未披露金额。",
+      "url": "https://m.sohu.com/a/1096504219_546816"
+    }
+  },
+  "identityEvidenceCandidates": [
+    {
+      "company": "量晶科技",
+      "sourceId": "liangjing_ssn",
+      "legalNameAsReported": "上海量晶万维科技有限公司",
+      "shortNameAsReported": "量晶科技",
+      "basis": "上海证券报稿据投资机构东方嘉富消息，正文明确括注简称",
+      "decision": "source_level_name_relationship_for_review",
+      "globalAliasApproved": false,
+      "legalIdentityIndependentlyVerified": false
+    }
+  ],
+  "relationAssessments": [
+    {
+      "reviewId": "review-8f6370bc44090f07cf3bb87d",
+      "company": "仁烁光能",
+      "researchTopicId": "research-renshine-b",
+      "sourceIds": [
+        "renshine_b",
+        "renshine_reprint"
+      ],
+      "sources": [
+        {
+          "sourceId": "renshine_b",
+          "url": "https://api3.cls.cn/share/article/2512898?app=stib&os=ios&sv=223",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/19",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 48347,
+            "sha256": "622be6459ae373e884f01b93cf38c753a3d90de09f6810cc93fbb7e46647912b",
+            "status": "readable_article",
+            "finding": "页头10月23日、正文22日讯；仁烁光能（苏州）有限公司宣布完成超亿元B轮并全额交割。江苏省战略性新兴产业基金领投，苏州创投集团、黄海金控集团、常熟国发创投、常熟经开控股、善达投资、金雨茂物联合跟投。",
+            "url": "https://api3.cls.cn/share/article/2512898?app=stib&os=ios&sv=223"
+          }
+        },
+        {
+          "sourceId": "renshine_reprint",
+          "url": "https://newenergy.in-en.com/html/newenergy-2458153.shtml",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/20",
+          "archivedAccess": "indexed_body_available_direct_open_forbidden",
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "same_reported_financing_candidate",
+      "finding": "科创板日报此次重新读到B轮超亿元并全额交割的正文，国际新能源网既有检索正文归属仁烁光能且轮次、金额和名单相符；同轮次候选，不另计。",
+      "limits": [
+        "公司归属转载页此前403，本轮没有绕过或再次请求。",
+        "全额交割是媒体转述公司的披露，不是原始付款凭据；10月22日讯和10月23日页头不是精确交割日。",
+        "江苏省战略性新兴产业基金及其他品牌未批准法律认购主体。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-453b49c96a7eaf92d083cf6e",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_aggregator"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+          "url": "https://m.sohu.com/a/1096504219_546816",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8",
+          "archivedAccess": "readable_text",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 22080,
+            "sha256": "d0f53c652a024fbac09713915cf82895474b5f02e83ba9c9de913e2aad10bbe6",
+            "status": "readable_article",
+            "finding": "周报10月27日条目称光梓科技E轮、祥峰投资、九域投资、财通资本、交银国信私募共同投资；该条未披露金额。",
+            "url": "https://m.sohu.com/a/1096504219_546816"
+          }
+        },
+        {
+          "sourceId": "guangzi_aggregator",
+          "url": "https://pitchhub.36kr.com/project/1950556739736969",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+          "archivedAccess": {
+            "status": "search_index_text_available_direct_open_security_check",
+            "directBodyAvailable": false,
+            "directOpenText": "火山引擎；正在进行安全检测",
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "conflicting_round_label_do_not_merge",
+      "finding": "本轮周报复访确认其10月27日条目标E轮，另一来源的D+标签仍保留；虽有财通资本重合及相近日期，不能确定同笔、另笔或数据差错。",
+      "limits": [
+        "E轮周报所依据为张通社Link数据库；D+来源为聚合目录/索引或天眼查派生稿，均非当事方披露。",
+        "周报标题数千万元属于其他条目，不归给光梓。",
+        "祥峰、九域、财通及交银国信私募为E标签原述，不并入D+机构；主轮次、金额、交割、认购载体仍待核。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-784379a309a35f2bbee12729",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_dplus_aggregated_date"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+          "url": "https://m.sohu.com/a/1096504219_546816",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8",
+          "archivedAccess": "readable_text",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 22080,
+            "sha256": "d0f53c652a024fbac09713915cf82895474b5f02e83ba9c9de913e2aad10bbe6",
+            "status": "readable_article",
+            "finding": "周报10月27日条目称光梓科技E轮、祥峰投资、九域投资、财通资本、交银国信私募共同投资；该条未披露金额。",
+            "url": "https://m.sohu.com/a/1096504219_546816"
+          }
+        },
+        {
+          "sourceId": "guangzi_dplus_aggregated_date",
+          "url": "https://vc.pedaily.cn/invest/r3137-y2026-s309-b2749",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+          "archivedAccess": {
+            "status": "search_result_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "conflicting_round_label_do_not_merge",
+      "finding": "本轮周报复访确认其10月27日条目标E轮，另一来源的D+标签仍保留；虽有财通资本重合及相近日期，不能确定同笔、另笔或数据差错。",
+      "limits": [
+        "E轮周报所依据为张通社Link数据库；D+来源为聚合目录/索引或天眼查派生稿，均非当事方披露。",
+        "周报标题数千万元属于其他条目，不归给光梓。",
+        "祥峰、九域、财通及交银国信私募为E标签原述，不并入D+机构；主轮次、金额、交割、认购载体仍待核。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6a23f7d0135c0bd7ef9a3e7e",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+          "url": "https://m.sohu.com/a/1096504219_546816",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8",
+          "archivedAccess": "readable_text",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 22080,
+            "sha256": "d0f53c652a024fbac09713915cf82895474b5f02e83ba9c9de913e2aad10bbe6",
+            "status": "readable_article",
+            "finding": "周报10月27日条目称光梓科技E轮、祥峰投资、九域投资、财通资本、交银国信私募共同投资；该条未披露金额。",
+            "url": "https://m.sohu.com/a/1096504219_546816"
+          }
+        },
+        {
+          "sourceId": "guangzi_tianyancha_derived_reprint",
+          "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
+          "archivedAccess": {
+            "status": "search_index_text_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "conflicting_round_label_do_not_merge",
+      "finding": "本轮周报复访确认其10月27日条目标E轮，另一来源的D+标签仍保留；虽有财通资本重合及相近日期，不能确定同笔、另笔或数据差错。",
+      "limits": [
+        "E轮周报所依据为张通社Link数据库；D+来源为聚合目录/索引或天眼查派生稿，均非当事方披露。",
+        "周报标题数千万元属于其他条目，不归给光梓。",
+        "祥峰、九域、财通及交银国信私募为E标签原述，不并入D+机构；主轮次、金额、交割、认购载体仍待核。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6e2b872e8dae5289e8580eda",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_aggregator",
+        "guangzi_dplus_aggregated_date"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_aggregator",
+          "url": "https://pitchhub.36kr.com/project/1950556739736969",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+          "archivedAccess": {
+            "status": "search_index_text_available_direct_open_security_check",
+            "directBodyAvailable": false,
+            "directOpenText": "火山引擎；正在进行安全检测",
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "guangzi_dplus_aggregated_date",
+          "url": "https://vc.pedaily.cn/invest/r3137-y2026-s309-b2749",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+          "archivedAccess": {
+            "status": "search_result_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "matching_database_labels_not_independent_confirmation",
+      "finding": "两条D+聚合/派生线索相同轮次、财通资本、2026年10月时间范围；保留10月26日信息日、10月27日目录日、11月3日派生页日的来源边界，候选关联不确认交易。",
+      "limits": [
+        "旧索引/访问异常记录仍有效，不声称此次重抓D+页面。",
+        "数据来源链不等于多份独立确认，E轮冲突仍未解决。",
+        "光梓信息等名称与法律主体映射及实际基金未获批准。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0b38934062d9d38f39111879",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_aggregator",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_aggregator",
+          "url": "https://pitchhub.36kr.com/project/1950556739736969",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+          "archivedAccess": {
+            "status": "search_index_text_available_direct_open_security_check",
+            "directBodyAvailable": false,
+            "directOpenText": "火山引擎；正在进行安全检测",
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "guangzi_tianyancha_derived_reprint",
+          "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
+          "archivedAccess": {
+            "status": "search_index_text_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "matching_database_labels_not_independent_confirmation",
+      "finding": "两条D+聚合/派生线索相同轮次、财通资本、2026年10月时间范围；保留10月26日信息日、10月27日目录日、11月3日派生页日的来源边界，候选关联不确认交易。",
+      "limits": [
+        "旧索引/访问异常记录仍有效，不声称此次重抓D+页面。",
+        "数据来源链不等于多份独立确认，E轮冲突仍未解决。",
+        "光梓信息等名称与法律主体映射及实际基金未获批准。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b59a0573635c08d0c67fc97c",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_dplus_aggregated_date",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "sources": [
+        {
+          "sourceId": "guangzi_dplus_aggregated_date",
+          "url": "https://vc.pedaily.cn/invest/r3137-y2026-s309-b2749",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+          "archivedAccess": {
+            "status": "search_result_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "guangzi_tianyancha_derived_reprint",
+          "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
+          "archivedAccess": {
+            "status": "search_index_text_only",
+            "directBodyAvailable": false,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "matching_database_labels_not_independent_confirmation",
+      "finding": "两条D+聚合/派生线索相同轮次、财通资本、2026年10月时间范围；保留10月26日信息日、10月27日目录日、11月3日派生页日的来源边界，候选关联不确认交易。",
+      "limits": [
+        "旧索引/访问异常记录仍有效，不声称此次重抓D+页面。",
+        "数据来源链不等于多份独立确认，E轮冲突仍未解决。",
+        "光梓信息等名称与法律主体映射及实际基金未获批准。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-1302fd45abf75c03da3d0fc3",
+      "company": "寒序科技",
+      "researchTopicId": "research-six-03",
+      "sourceIds": [
+        "hanxu_leiphone_attributed_reprint",
+        "hanxu_leiphone_original"
+      ],
+      "sources": [
+        {
+          "sourceId": "hanxu_leiphone_attributed_reprint",
+          "url": "https://finance.sina.com.cn/stock/t/2026-03-09/doc-inhqivtv0051364.shtml",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/4",
+          "archivedAccess": {
+            "status": "readable_article_body",
+            "directBodyAvailable": true,
+            "lineCount": 205,
+            "articleBodyLocation": "lines 50–76",
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "hanxu_leiphone_original",
+          "url": "https://m.leiphone.com/category/chips/SMIG5HNXO304w3np.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/2",
+          "archivedAccess": {
+            "status": "indexed_article_text_direct_open_timeout",
+            "directBodyAvailable": false,
+            "attempts": [
+              {
+                "ref": "turn150644622view0",
+                "status": "timeout"
+              }
+            ],
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "same_attributed_reporting_origin_archived",
+      "finding": "已有存档中新浪转载明确署名雷峰网、姚单/余快，与雷峰网索引同稿；数千万元，启高资本及赛意产业基金投资，源合资本独家财务顾问。",
+      "limits": [
+        "原站当时超时；未声称原站新正文可读。",
+        "不补写A轮；不把财务顾问当投资者，也不把后续进行中融资当已完成。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-9ee5747507b8856b7f4d384d",
+      "company": "寒序科技",
+      "researchTopicId": "research-six-06",
+      "sourceIds": [
+        "hanxu_pku_20250528_history",
+        "hanxu_pku_20260317_date_ambiguity"
+      ],
+      "sources": [
+        {
+          "sourceId": "hanxu_pku_20250528_history",
+          "url": "https://www.pku.org.cn/info/1013/17960.htm",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/5",
+          "archivedAccess": {
+            "status": "readable_article_body",
+            "directBodyAvailable": true,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 32498,
+            "sha256": "42ad37e0546e2e08bcc30f492c5d7bbcfd911e7d61df8cd25a14cdc83d80bbc4",
+            "status": "readable_article",
+            "finding": "历史稿描述彼岸时代与源合资本联合注资、千万级融资、成立20个月第三轮市场化融资；页面2025-05-28在当前12个月窗外。",
+            "url": "https://www.pku.org.cn/info/1013/17960.htm"
+          }
+        },
+        {
+          "sourceId": "hanxu_pku_20260317_date_ambiguity",
+          "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/6",
+          "archivedAccess": {
+            "status": "readable_article_body",
+            "directBodyAvailable": true,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 25332,
+            "sha256": "4772672f66bdf2682cad11c01eb369be8ce6c7cca43eb97f389b5d3d3b17e3fa",
+            "status": "readable_article",
+            "finding": "2026-03-17页面描述彼岸时代、源合资本投资千万级、公司2023年8月成立、至今三轮融资；与历史稿存在重述可能。",
+            "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm"
+          }
+        }
+      ],
+      "status": "possible_historical_restatement_date_unresolved",
+      "finding": "两份北大站点本轮实际复访都可读，2025-05-28历史稿与2026-03-17稿的千万级、彼岸时代/源合资本及三轮表述相近，可能重述历史；不能确证同笔或新融资。",
+      "limits": [
+        "前一篇在窗口外，后一篇发布日期不能写成新融资日期。",
+        "不与2026-03-09另一融资稿合并投资方，源合在不同来源角色必须分开。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8d0dfc38b07258f25a0586e8",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-00",
+      "sourceIds": [
+        "nuoding_20261113_aggregator",
+        "nuoding_c_20261120_tianyancha_derived"
+      ],
+      "sources": [
+        {
+          "sourceId": "nuoding_20261113_aggregator",
+          "url": "https://vc.pedaily.cn/invest/460041.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/1",
+          "archivedAccess": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "nuoding_c_20261120_tianyancha_derived",
+          "url": "https://www.aigbk.com/article/nuoding_intelligent_c_round_financing_jinyu_maowu/",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/2",
+          "archivedAccess": "search_index_text_available_direct_open_timeout",
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "matching_database_labels_not_independent_confirmation",
+      "finding": "11月13日聚合目录C轮与派生报道C轮/金雨茂物有对应线索，但11月12日天眼查信息、11月13日目录、11月20日索引时间分别保留，未取得原始认购公告。",
+      "limits": [
+        "不补领投、跟投或精确金额、交割日期；派生页原访问超时。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-7867bc3275b7a0363d4f5c9c",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-01",
+      "sourceIds": [
+        "nuoding_official_history",
+        "nuoding_official_history_www"
+      ],
+      "sources": [
+        {
+          "sourceId": "nuoding_official_history",
+          "url": "https://top-leading.com/about.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+          "archivedAccess": {
+            "status": "indexed_text_available_direct_open_timeout",
+            "directBodyAvailable": false,
+            "attempts": [
+              {
+                "ref": "turn987591569view0",
+                "status": "timeout"
+              }
+            ],
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "nuoding_official_history_www",
+          "url": "https://www.top-leading.com/about.html",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0",
+          "archivedAccess": "readable_text",
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "same_site_history_reference_unverified_url_equivalence",
+      "finding": "两个历史页地址均指向2023年B轮及深创投、中车时代、复星等历史线索；www历史页此前正文可读，裸域名仅索引。",
+      "limits": [
+        "没有直接观察到canonical或重定向，不认定两个精确URL等同或两次独立披露。",
+        "历史轮次不进入当前12个月融资额，也不用于填充2026年C轮投资人。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f6dfe35b46622149853220c5",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-02",
+      "sourceIds": [
+        "nuoding_official_history",
+        "nuoding_official_history_www"
+      ],
+      "sources": [
+        {
+          "sourceId": "nuoding_official_history",
+          "url": "https://top-leading.com/about.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+          "archivedAccess": {
+            "status": "indexed_text_available_direct_open_timeout",
+            "directBodyAvailable": false,
+            "attempts": [
+              {
+                "ref": "turn987591569view0",
+                "status": "timeout"
+              }
+            ],
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "nuoding_official_history_www",
+          "url": "https://www.top-leading.com/about.html",
+          "archivedEvidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0",
+          "archivedAccess": "readable_text",
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "same_site_history_reference_unverified_url_equivalence",
+      "finding": "两个历史页地址均指向2024年国投创业B+轮线索；www历史页此前正文可读，裸域名仅索引。",
+      "limits": [
+        "没有直接观察到canonical或重定向，不认定两个精确URL等同或两次独立披露。",
+        "历史轮次不进入当前12个月融资额，也不用于填充2026年C轮投资人。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-c7a86a3b5b03c26ac91887f9",
+      "company": "辉羲智能",
+      "researchTopicId": "research-fixed-10-00",
+      "sourceIds": [
+        "fixed-54",
+        "fixed-55"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-54",
+          "url": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/54",
+          "archivedAccess": "canonical_related",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "fixed-55",
+          "url": "https://wap.eastmoney.com/a/202610263907416054.html",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/55",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 20513,
+            "sha256": "4cbaa5c62e1d510faed8b4bf08ea57cc51f3f11707bf623224b056186761fc49",
+            "status": "http200_shell_no_article",
+            "finding": "标题东方财富资讯，静态可见文字449字符，无辉羲智能和目标融资段；不将HTTP200作为原文复核成功。",
+            "url": "https://wap.eastmoney.com/a/202610263907416054.html"
+          }
+        }
+      ],
+      "status": "same_managed_fund_investment_candidate_archived",
+      "finding": "既有两个来源的共同表述为首程资本旗下公司管理的基金投资辉羲智能，而非首程控股/首程资本直接认购。原任务54为canonical关联，任务55本轮HTTP200仅页面壳。",
+      "limits": [
+        "不把54关联正文或55页面壳计作本轮原文成功。",
+        "具体基金、金额、精确日期未明；不同媒体是否独立采编未裁决。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-bd8b384c4b57a634839a4efa",
+      "company": "量晶科技",
+      "researchTopicId": "research-liangjing-series",
+      "sourceIds": [
+        "liangjing_multi",
+        "liangjing_ssn"
+      ],
+      "sources": [
+        {
+          "sourceId": "liangjing_multi",
+          "url": "https://finance.sina.com.cn/tech/roll/2026-10-26/doc-iniwpfmz5683149.shtml",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/16",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "liangjing_ssn",
+          "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvs6568319.shtml",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/17",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curlExit": 0,
+            "bytes": 98019,
+            "sha256": "aacbfc4fdbfa56f29f670b3cf56f7cc66bd7d0c78858c44a48b51e18b171f96f",
+            "status": "readable_article",
+            "finding": "上海证券报稿明确上海量晶万维科技有限公司（简称量晶科技），据东方嘉富消息自成立连续完成天使、天使+、Pre-A数亿元。最新Pre-A深创投领投、国新基金联合领投、清科控股跟投；东方嘉富参与天使轮。",
+            "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvs6568319.shtml"
+          }
+        }
+      ],
+      "status": "same_reported_financing_series_candidate",
+      "finding": "两份存档均指天使、天使+及Pre-A三轮系列数亿元，最新Pre-A深创投领投、国新基金联合领投；上海证券报本轮正文另列清科控股跟投及东方嘉富天使轮参与，并明确法律名称上海量晶万维科技有限公司及简称量晶科技。",
+      "limits": [
+        "数亿元是多轮合计，不能填每轮或最新Pre-A；精确发生日期与单轮金额未知。",
+        "股东矩阵、产业资本及历史投资者不自动分配到Pre-A；炬光为先为顾问。",
+        "报道中的名称关系仅为来源级证据候选，未批准全局别名或工商注册身份。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f33038237c2d81368c9b5384",
+      "company": "霖鼎光学",
+      "researchTopicId": "research-six-13",
+      "sourceIds": [
+        "linding_2026_aggregator",
+        "linding_cplus_database_derived_story"
+      ],
+      "sources": [
+        {
+          "sourceId": "linding_2026_aggregator",
+          "url": "https://m.pedaily.cn/vc/company/196652.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/18",
+          "archivedAccess": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "linding_cplus_database_derived_story",
+          "url": "https://m.sohu.com/a/1096237354_121319643",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/19",
+          "archivedAccess": {
+            "status": "readable_article_body",
+            "directBodyAvailable": true,
+            "lineCount": 15,
+            "checkedDate": "2026-11-30"
+          },
+          "latestLiveReceipt": null
+        }
+      ],
+      "status": "database_derived_round_lead_unconfirmed",
+      "finding": "聚合目录11月2日C+与证券之星据天眼查11月1日信息整理的11月2日转载一致为C+线索；两份均非当事方一手披露，不作独立确认。7月30日C轮单独保留。",
+      "limits": [
+        "不同日期的数据库条目不能代填交割日。",
+        "机构名单与实际本轮认购角色仍待原始公告；不判定C与C+均已完成。"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    }
+  ],
+  "limits": [
+    "55/55只代表研究意见覆盖，不代表55个已确认融资事件或全部原文可读。",
+    "归档证据与当轮实网分层；不重写原63项冻结任务、历史覆盖率或原始URL。",
+    "不自动跨来源合并事件、投资者或金额，保留轮次冲突与历史时间归属问题。"
+  ]
+}
