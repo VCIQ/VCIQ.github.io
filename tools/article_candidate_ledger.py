@@ -118,7 +118,8 @@ class CandidateLedger:
 
     def adapter(self, stage: str, source_id: str, ordinal: int,
                 article: dict[str, Any], decision: str,
-                representative: dict[str, Any] | None = None) -> None:
+                representative: dict[str, Any] | None = None, *,
+                destination_url: str | None = None) -> None:
         def encoded(row: dict[str, Any]) -> dict[str, str]:
             article_id, article_source, url_hash = identity(row)
             return {"articleId": article_id, "sourceId": article_source,
@@ -127,6 +128,10 @@ class CandidateLedger:
                  "inputIdentity": encoded(article), "decision": decision}
         if representative is not None:
             entry["representativeIdentity"] = encoded(representative)
+        if destination_url is not None:
+            entry["destinationUrlSha256"] = hashlib.sha256(
+                destination_url.encode("utf-8")
+            ).hexdigest()
         with self._raw_lock:
             self.adapter_decisions.append(entry)
 
@@ -343,10 +348,12 @@ def record_stage(name: str, before: list[dict[str, Any]],
 
 def record_adapter(stage: str, source_id: str, ordinal: int,
                    article: dict[str, Any], decision: str,
-                   representative: dict[str, Any] | None = None) -> None:
+                   representative: dict[str, Any] | None = None, *,
+                   destination_url: str | None = None) -> None:
     ledger = RAW_ACTIVE.get()
     if ledger is not None:
-        ledger.adapter(stage, source_id, ordinal, article, decision, representative)
+        ledger.adapter(stage, source_id, ordinal, article, decision, representative,
+                       destination_url=destination_url)
 
 
 def record_duplicate(article: dict[str, Any], representative: dict[str, Any]) -> None:

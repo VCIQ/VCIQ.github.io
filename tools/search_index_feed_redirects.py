@@ -20,6 +20,11 @@ from typing import Any, Sequence
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
+try:
+    from .article_candidate_ledger import RAW_ACTIVE, record_adapter
+except ImportError:
+    from article_candidate_ledger import RAW_ACTIVE, record_adapter
+
 GOOGLE_NEWS_HOST = "news.google.com"
 GOOGLE_BATCH_ENDPOINT = (
     "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je"
@@ -282,6 +287,7 @@ def _resolved_feed_body(
         return body
     root = ET.fromstring(body)
     resolutions = 0
+    ordinal = 0
     max_candidates = min(
         MAX_RESOLUTIONS_PER_FEED,
         max(4, int(spec.get("maxItems", 8)) * 2),
@@ -289,6 +295,14 @@ def _resolved_feed_body(
     for node in root.iter():
         if crawler._xml_local(node.tag) not in {"item", "entry"}:
             continue
+        ordinal += 1
+        def audit(decision: str, original: str, destination: str = "") -> None:
+            source_id = str(spec.get("id") or "")
+            record_adapter(
+                "google-news-redirect-resolution", source_id, ordinal,
+                {"sourceId": source_id, "source": {"url": original}}, decision,
+                destination_url=destination or None,
+            )
         link_node = next(
             (
                 child
@@ -302,9 +316,11 @@ def _resolved_feed_body(
             None,
         )
         if link_node is None:
+            audit("missing-url", "")
             continue
         raw_url = str(link_node.attrib.get("href") or link_node.text or "").strip()
         if _host_allowed(raw_url, allowed_hosts):
+            audit("already-allowlisted", raw_url)
             continue
         title = crawler.clean_title(crawler._xml_text(node, ("title",)))
         summary = crawler.strip_html(
@@ -316,13 +332,19 @@ def _resolved_feed_body(
             spec.get("keywords", []),
             title_only=bool(spec.get("strictTitleKeywords")),
         ):
+            audit("keyword-mismatch", raw_url)
             continue
         if resolutions >= max_candidates:
-            break
+            if RAW_ACTIVE.get() is None:
+                break
+            audit("redirect-budget-not-evaluated", raw_url)
+            continue
         resolutions += 1
         resolved = resolve_google_news_url(raw_url, allowed_hosts, user_agent)
         if not resolved:
+            audit("unresolved-or-host-not-allowed", raw_url)
             continue
+        audit("resolved-allowlisted", raw_url, resolved)
         if link_node.attrib.get("href") is not None:
             link_node.attrib["href"] = resolved
         else:

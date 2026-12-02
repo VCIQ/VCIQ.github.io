@@ -53,6 +53,11 @@ duplicates, out-of-scope destinations, score exclusions and exhausted budgets.
 These are occurrence-level observations, not distinct published articles.
 The dedicated official-company, X and other specialized adapters still need
 further raw-parser coverage.
+Existing allowlisted Google News RSS redirect processing now records its
+wrapper-to-destination decision using URL hashes, without increasing its
+resolution budget or relaxing its destination allowlist. A resolved URL is
+not proof of original publication date or event validity. Unrestricted
+search feeds are not automatically promoted to verified publisher evidence.
 Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly
