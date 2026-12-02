@@ -722,6 +722,8 @@ def score_discovered_links(page: ParsedPage, homepage: str, kind: str) -> list[t
     for url, anchor in page.links:
         if not same_site(homepage, url):
             continue
+        if kind == "company" and company_service_page(url):
+            continue
         parts = urlsplit(url)
         if parts.scheme not in {"http", "https"}:
             continue
@@ -788,6 +790,124 @@ def sentences_for_page(page: ParsedPage) -> list[str]:
     return split_sentences(" ".join([page.description, *page.blocks]))
 
 
+# Target explicit consumer-account/support surfaces, not general security or
+# technical product pages. Keep these rules narrow and independently testable.
+COMPANY_SERVICE_PATH_RE = re.compile(
+    r"(?:^|/)(?:report-security-vulnerability|my-verizon-mobile|"
+    r"pay-bill|manage-account|customer-service)(?:/|$)", re.IGNORECASE
+)
+COMPANY_CHROME_RE = re.compile(
+    r"\b(?:media contact|forward it to phishing@|give us a quick call|"
+    r"file a report CVE page|unsupported .{0,45} devices notice to consumers|"
+    r"earn \d+(?:\.\d+)?% cash back|shop .{0,65} smartphone deals|"
+    r"get \d+ months? free with select|loyalty you.ll love)\b|"
+    r"(?:个人中心\s*(?:退出|登录)|欢迎[，, ]*个人中心|"
+    r"中文\(中文\)\s*英语\(English\))",
+    re.IGNORECASE,
+)
+ABOUT_ORG_HEADING_RE = re.compile(
+    r"\b(?:About|ABOUT)\s+([A-Z][A-Za-z0-9&.'-]*"
+    r"(?:\s+[A-Z][A-Za-z0-9&.'-]*){0,6})"
+)
+ORGANIZATION_HEADING_RE = re.compile(
+    r"\b(?:Company|Corporation|Partners|Capital|Group|Holdings|Inc\.?|Ltd\.?)\b",
+    re.IGNORECASE,
+)
+
+
+def company_service_page(url: str) -> bool:
+    return bool(COMPANY_SERVICE_PATH_RE.search(urlsplit(url).path))
+
+
+def _target_about_heading(label: str, aliases: Sequence[str]) -> bool:
+    name = label.casefold().strip()
+    return name in {"us", "our company", "the company"} or any(
+        len(alias.strip()) >= 2
+        and re.match(r"^" + re.escape(alias.strip().casefold()) + r"(?:\b|$)", name)
+        for alias in aliases
+    )
+
+
+def _foreign_about_heading(label: str, aliases: Sequence[str]) -> bool:
+    # Avoid guessing the subject of a generic heading such as About Technology.
+    return bool(ORGANIZATION_HEADING_RE.search(label)) and not _target_about_heading(label, aliases)
+
+
+def company_narrative_contaminated(value: Any, aliases: Sequence[str]) -> bool:
+    text = clean_text(value, 60000)
+    return bool(COMPANY_CHROME_RE.search(text)) or any(
+        _foreign_about_heading(match.group(1), aliases)
+        for match in ABOUT_ORG_HEADING_RE.finditer(text)
+    )
+
+
+def _company_narrative_fragments(
+    blocks: Sequence[str], aliases: Sequence[str], *, flattened: bool = False
+) -> list[str]:
+    """Preserve blocks and exclude named third-party About boilerplate.
+
+    A named foreign organization heading stops its following blocks until an
+    explicit subject About heading restores scope. A flattened historical field
+    cannot recover lost boundaries and keeps only the safe prefix.
+    """
+    result: list[str] = []
+    foreign_section = False
+    for raw in blocks:
+        text = clean_text(raw, 60000)
+        if not text:
+            continue
+        heading = ABOUT_ORG_HEADING_RE.match(text)
+        if heading and not flattened:
+            if _target_about_heading(heading.group(1), aliases):
+                foreign_section = False
+            elif _foreign_about_heading(heading.group(1), aliases):
+                foreign_section = True
+        if foreign_section:
+            continue
+        for marker in ABOUT_ORG_HEADING_RE.finditer(text):
+            if _foreign_about_heading(marker.group(1), aliases):
+                text = text[:marker.start()]
+                foreign_section = True
+                break
+        # Inspect the whole sentence before split_sentences applies its length
+        # cap. Otherwise a late chrome marker could be truncated out of sight.
+        for raw_clause in re.split(r"(?<=[。！？!?])|(?<=\.)\s+|[\r\n]+", text):
+            if COMPANY_CHROME_RE.search(raw_clause):
+                continue
+            result.extend(split_sentences(raw_clause))
+    return list(unique_strings(result, limit=800))
+
+
+def company_narrative_sentences(
+    page: ParsedPage, aliases: Sequence[str]
+) -> list[str]:
+    if company_service_page(page.url):
+        return []
+    return _company_narrative_fragments([page.description, *page.blocks], aliases)
+
+
+def clean_retained_company_narrative(
+    value: Any, aliases: Sequence[str], fallback: str, *, limit: int = 780,
+    prefer_catalog: bool = False,
+) -> str:
+    """Repair explicit contamination, without inventing missing evidence.
+
+    Identity summaries can use the reviewed catalog when a flattened mixed
+    field cannot reliably separate company facts from surrounding page chrome.
+    A fallback is itself screened; it is not proof of new web extraction.
+    """
+    text = clean_text(value, 5000)
+    safe_fallback = clean_text(fallback, limit)
+    if company_narrative_contaminated(safe_fallback, aliases):
+        safe_fallback = ""
+    if not company_narrative_contaminated(text, aliases):
+        return clean_text(text or safe_fallback, limit)
+    if prefer_catalog and safe_fallback:
+        return safe_fallback
+    kept = _company_narrative_fragments([text], aliases, flattened=True)
+    return clean_text(" ".join(kept) or safe_fallback, limit)
+
+
 def _keyword_score(sentence: str, keywords: Sequence[str], aliases: Sequence[str]) -> int:
     lowered = sentence.casefold()
     score = sum(3 for keyword in keywords if keyword.casefold() in lowered)
@@ -806,10 +926,15 @@ def select_summary(
     fallback: str = "",
     *,
     limit: int = 720,
+    company_scope: bool = False,
 ) -> str:
     candidates: list[tuple[int, str]] = []
     for page in pages:
-        for sentence in sentences_for_page(page):
+        sentences = (
+            company_narrative_sentences(page, aliases)
+            if company_scope else sentences_for_page(page)
+        )
+        for sentence in sentences:
             score = _keyword_score(sentence, keywords, aliases)
             if score >= 3:
                 candidates.append((score, sentence))
