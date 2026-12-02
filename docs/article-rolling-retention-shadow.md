@@ -193,6 +193,50 @@ The remaining 18 names outside these cohorts are 中科卓尔、亿铸科技、
 exhaustive or current production source coverage. Earlier cohorts are
 retained prior observations, not freshly revalidated by this five-document run.
 
+### Formal disclosure evidence extension
+
+Six exact CNINFO document URLs from the existing #693 source catalog were
+revisited on 2026-12-02: five Sunwoda disclosures and one Sanmu Group
+disclosure concerning Xinfeng Optoelectronics. The relevant pages, amounts,
+dates and transaction direction were reviewed through the web PDF viewer.
+A separate bounded Mac fetch obtained all six PDF byte streams and SHA-256
+fingerprints. These separate requests do not prove byte identity between
+the web rendering and the Mac fetch. No PDF text extractor is available
+on the current Mac; no automatic body verification is claimed.
+
+```sh
+python -m tools.audit_prelisting_disclosure_evidence --stdout-only
+```
+
+This read-only fingerprint recheck matched all six pinned documents.
+Changed bytes, invalid headers, oversized PDFs and request failures are
+held. Prior page-reviewed facts are not attached to changed documents.
+Use `--report /path/to/private/pilots/disclosure-run.json` only in an authorized
+private store. This run did not persist a private report.
+
+| Existing source ID | Document | Disclosure-path date | Document signature date | Scope |
+| --- | --- | --- | --- | --- |
+| sunwoda_c | 2026-040 | 2026-05-27 | 2026-05-26 | Proposed C capital contribution |
+| sunwoda_cplus | 2026-068 | 2026-07-24 | 2026-07-24 | Proposed C+ capital contribution |
+| sunwoda_cpp | 2026-087 | 2026-09-05 | 2026-09-04 | Proposed C++ capital contribution |
+| sunwoda_cppp | 2026-099 | 2026-10-30 | 2026-10-30 | C+++ signed agreement, shareholder approval pending at disclosure |
+| sunwoda_progress | 2026-114 | 2026-11-27 | 2026-11-27 | Subsequent C+++ payment-received and registration progress, not another round |
+| xinfeng_outbound_restructuring_primary | 2026-129 | 2026-11-11 | 2026-11-11 | Outbound restructuring investment agreement, not Xinfeng's own financing |
+
+Keep disclosure-path, signature, agreement, registration and exact payment
+or closing dates distinct. No actual aggregate financing amount is calculated.
+No approval, canonical event ID or Gold record is changed.
+
+The cumulative crosswalk adds two distinct companies through page-reviewed
+formal disclosures: 26 of 42 names across the three cohorts, with 23 having
+retained dated receipts or observed dated documents (including these two
+page-reviewed PDF companies), three route-only, and 16 outside these
+specific cohorts. Neither PDF company is a newly verified automated official
+newsroom route. Remaining names: 中科卓尔、亿铸科技、光梓科技、天链测控、
+寒序科技、开源中国、普莱信智能、沐创集成电路、泉智博、瑞启深空、
+知行机器人、聚时科技、诺顶智能、辉羲智能、量晶科技、霖鼎光学。
+Earlier cohorts were not freshly revalidated.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
