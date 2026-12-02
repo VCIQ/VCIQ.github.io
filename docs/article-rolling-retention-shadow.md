@@ -309,6 +309,42 @@ retained observations, not a new full watchlist live scan. None of these
 counts is the production coverage rate, confirmed financing count,
 or an independently approved publication decision.
 
+## Bounded live feed inventory and sharding
+
+The actual nested watchlist entry point previously installed the STAR VC
+generator twice: 893 enabled feed/discovery entries, 877 unique source IDs,
+and 16 exact duplicate entries. The candidate patch preserves wrapper
+installation markers via functools.wraps. The runtime inventory now contains
+627 feeds and 250 discovery entries (877 unique, zero duplicate entries).
+No source is removed from the official registry.
+
+Before a live run, inspect a stable plan:
+
+```sh
+python -m tools.audit_article_retention_live --all-feeds --plan-only --shard-size 20 --shard-index 0
+```
+
+This plan requires no network requests. It sorts unique enabled source IDs,
+coalesces only completely identical duplicate specs, rejects conflicting
+IDs, and fingerprints complete source specifications. A 20-source shard
+size currently yields 44 shards. Use the returned planSha256 when running
+an authorized private-ledger capture:
+
+```sh
+python -m tools.audit_article_retention_live --all-feeds --shard-size 20 --shard-index 0 --expected-plan-sha256 PLAN_SHA256 --ledger /path/to/private/shard-00.json
+```
+
+If the plan changes, capture stops before requesting any source. Each
+shard records missing, unexpected and duplicate source-status IDs.
+A passing retention comparison does not establish that every source
+was healthy, nor that every crawler identity has a raw parser receipt.
+The 877-source inventory excludes 17 enabled X profiles, one enabled
+paper source and separate company/SEC groups. Shards run at different
+times are not a single simultaneous full-source batch; do not aggregate
+their individual final article counts as one production snapshot.
+Complete coverage still requires every shard, separate group capture,
+private persistence, and a combined same-input retention comparison.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
