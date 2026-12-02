@@ -16,9 +16,9 @@ from typing import Any, Iterable, Sequence
 from urllib.parse import urlsplit
 
 try:
-    from .article_candidate_ledger import RAW_ACTIVE, record_adapter, record_raw
+    from .article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_raw
 except ImportError:
-    from article_candidate_ledger import RAW_ACTIVE, record_adapter, record_raw
+    from article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_raw
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "config" / "professional_technology_media_sources.json"
@@ -406,12 +406,16 @@ def crawl_professional_source(
                 failures += 1
                 errors.append(f"feed {type(exc).__name__}: {exc}")
 
-        candidates = generic.discover_candidates(
-            source_url,
-            body,
-            keywords,
-            limit=candidate_limit,
-        )
+        token = DISCOVERY_ACTIVE.set((spec["id"], "professional-media-link-discovery"))
+        try:
+            candidates = generic.discover_candidates(
+                source_url,
+                body,
+                keywords,
+                limit=candidate_limit,
+            )
+        finally:
+            DISCOVERY_ACTIVE.reset(token)
         if candidates:
             strategies.append("original-articles")
         for ordinal, candidate in enumerate(candidates, 1):

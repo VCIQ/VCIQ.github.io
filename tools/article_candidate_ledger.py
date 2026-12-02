@@ -257,7 +257,7 @@ class CandidateLedger:
                 "schemaVersion": 2,
                 "observedAt": self.observed_at,
                 "snapshotStatus": status,
-                "scope": "parsed-accepted-and-baseline-plus-rss-json-and-professional-media-audit",
+                "scope": "parsed-accepted-and-baseline-plus-rss-json-professional-media-and-generic-web-audit",
                 "stages": self.stages,
                 "candidates": self.rows,
                 "rawCandidates": raw_rows,
@@ -280,6 +280,50 @@ ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "article_candidate_ledger", default=None)
 RAW_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "raw_article_candidate_ledger", default=None)
+DISCOVERY_ACTIVE: ContextVar[tuple[str, str] | None] = ContextVar(
+    "article_candidate_discovery_context", default=None)
+
+
+def record_discovery(ordinal: int, url: str, decision: str) -> None:
+    context = DISCOVERY_ACTIVE.get()
+    if RAW_ACTIVE.get() is not None and context is not None:
+        source_id, stage = context
+        record_adapter(stage, source_id, ordinal,
+                       {"sourceId": source_id, "source": {"url": url}}, decision)
+
+
+def record_html_attempt(source_id: str, ordinal: int, url: str, decision: str,
+                        article: dict[str, Any] | None = None, *, parser: str) -> None:
+    # Detail fetch attempts and raw parsing are separate stages, not two
+    # distinct raw article candidates.
+    record_adapter(parser, source_id, ordinal,
+                   {"sourceId": source_id, "source": {"url": url}}, decision, article)
+
+
+def record_url_selection(stage: str, source_id: str, inputs: list[dict[str, Any]],
+                         outputs: list[dict[str, Any]], crawler: Any) -> None:
+    """Observe a completed first-URL-wins selection without changing its result."""
+    if RAW_ACTIVE.get() is None:
+        return
+    representatives = {}
+    for row in outputs:
+        url = crawler.normalize_url(str((row.get("source") or {}).get("url") or ""))
+        if url:
+            representatives[url] = row
+    selected = set()
+    for ordinal, row in enumerate(inputs, 1):
+        url = crawler.normalize_url(str((row.get("source") or {}).get("url") or ""))
+        representative = representatives.get(url)
+        if not url:
+            decision = "missing-url"
+        elif representative is None:
+            decision = "adapter-cap-not-selected"
+        elif url in selected:
+            decision = "duplicate-url"
+        else:
+            selected.add(url)
+            decision = "selected"
+        record_adapter(stage, source_id, ordinal, row, decision, representative)
 
 
 def record_raw(source_id: str, ordinal: int, title: str, url: str,

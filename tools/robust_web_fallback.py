@@ -11,6 +11,11 @@ crawler.
 
 from __future__ import annotations
 
+try:
+    from .article_candidate_ledger import RAW_ACTIVE, record_html_attempt, record_url_selection
+except ImportError:
+    from article_candidate_ledger import RAW_ACTIVE, record_html_attempt, record_url_selection
+
 import base64
 import html
 import re
@@ -341,6 +346,8 @@ def crawl_with_second_stage(
         enriched = dict(base_status)
         enriched["adapter"] = "generic-web-v2"
         enriched["strategies"] = strategies
+        record_url_selection("second-stage-final-selection", spec["id"], items,
+                             items[:max_items], crawler)
         return items[:max_items], enriched
 
     source_body = ""
@@ -402,14 +409,25 @@ def crawl_with_second_stage(
         )
         for item in items
     }
-    for candidate in _unique(candidates, MAX_SECOND_STAGE_CANDIDATES):
+    for ordinal, candidate in enumerate(_unique(candidates, MAX_SECOND_STAGE_CANDIDATES), 1):
         if len(items) >= max_items:
-            break
+            if RAW_ACTIVE.get() is None:
+                break
+            record_html_attempt(spec["id"], ordinal, candidate, "source-item-cap-not-evaluated",
+                                parser="second-stage-html-attempt")
+            continue
         normalized = crawler.normalize_url(candidate)
         if not normalized or normalized in existing_urls:
+            record_html_attempt(spec["id"], ordinal, candidate,
+                                "duplicate-url" if normalized else "missing-url",
+                                parser="second-stage-html-attempt")
             continue
+        fetched = False
+        article = None
+        decision = "detail-fetch-error"
         try:
             body = crawler.fetch_text(candidate, user_agent, attempts=1)
+            fetched = True
             scanned += 1
             article = generic.parse_article(
                 runtime_spec,
@@ -418,13 +436,19 @@ def crawl_with_second_stage(
                 crawler,
                 keywords,
             )
+            decision = "detail-accepted" if article else "detail-parse-rejected"
             if article:
                 items.append(article)
                 existing_urls.add(normalized)
         except Exception as exc:
             errors.append(f"candidate {type(exc).__name__}: {exc}")
+            decision = "detail-processing-error" if fetched else "detail-fetch-error"
+        record_html_attempt(spec["id"], ordinal, candidate, decision, article,
+                            parser="second-stage-html-attempt")
 
+    before = items
     items = generic._dedupe(items, crawler)[:max_items]
+    record_url_selection("second-stage-final-selection", spec["id"], before, items, crawler)
     combined_failures = int(base_status.get("failed", 0) or 0) + len(errors)
     status = (
         "ok"

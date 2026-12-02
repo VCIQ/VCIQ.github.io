@@ -41,7 +41,14 @@ raw parser occurrences: the same candidate can pass several stages, and the
 counts must not be summed as distinct articles. Raw-parser identity coverage
 compares unique accepted crawler identities to exact parser-accepted identities;
 it does not assert coverage of every fetched page link or every occurrence.
-Generic HTML link discovery and other adapters still require further coverage.
+Generic and professional-media HTML link discovery now records the existing
+link filters, score selection and discovery budget; generic HTML parsing records
+missing title/date and keyword mismatch. Primary and second-stage detail attempts,
+generic/adaptive final selection and strict publisher handoffs are separate adapter
+events. The detailed parser record and the professional-media detail outcome may
+describe the same fetched page; do not add their counts as distinct articles.
+Structured-data, sitemap, native-search extraction internals and other dedicated
+adapters still require further coverage.
 Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly

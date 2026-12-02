@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from tools import crawl_articles as crawler
 from tools import generic_web_sources as generic
 from tools import robust_web_fallback as robust
+from tools import article_candidate_ledger as audit
 
 
 class RobustWebFallbackTests(unittest.TestCase):
@@ -162,6 +163,16 @@ class RobustWebFallbackTests(unittest.TestCase):
         empty_status = crawler._status(
             spec["id"], "YouTube", "empty", 2, 0, platform="YouTube"
         )
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            with (
+                patch.object(generic, "crawl_generic_source", return_value=([], empty_status)),
+                patch.object(crawler, "fetch_text", side_effect=fetch),
+            ):
+                audited_items, audited_status = robust.crawl_with_second_stage(spec, "test-agent", crawler, generic)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
         with (
             patch.object(generic, "crawl_generic_source", return_value=([], empty_status)),
             patch.object(crawler, "fetch_text", side_effect=fetch),
@@ -180,6 +191,9 @@ class RobustWebFallbackTests(unittest.TestCase):
         self.assertEqual(status["detectedLanguage"], "en")
         self.assertIn("search-page", status["strategies"])
         self.assertNotIn("sitemap", status["strategies"])
+        self.assertEqual((items, status), (audited_items, audited_status))
+        self.assertIn("detail-accepted", [row["decision"] for row in ledger.adapter_decisions])
+        self.assertIn("parser-accepted", [row["parserDecision"] for row in ledger.raw_candidates])
 
 
 if __name__ == "__main__":
