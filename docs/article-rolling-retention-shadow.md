@@ -74,6 +74,24 @@ score, threshold, gate applicability, and stable rejection reason codes; repeate
 identities carry grouped evaluation counts rather than invented occurrence-level
 attributions. Reasons can overlap and are not mutually exclusive.
 
+## Institution newsroom repair pilot
+
+Run the explicitly bounded direct-newsroom diagnostic on Qiming or Matrix:
+
+```sh
+python -m tools.audit_institution_news_live --source qiming --limit 5 --report /path/to/private/pilots/qiming.json
+```
+
+Qiming uses its actual newsroom index and scoped detail publication-date
+container, with separate Chinese year-first and English day-first formats.
+Matrix uses its numeric HTML detail links, not pagination. Both paths compare
+the existing and proposed parser on the same fetched detail body, retaining
+existing keyword screening. Store these diagnostic reports separately from
+the candidate-ledger archive. Parser acceptance is not full publication
+acceptance: this pilot does not call the production refresh or alter the
+configured team-page routes, tracking list or event ledger. Integration as
+dedicated news sources requires separate validation and approval.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
