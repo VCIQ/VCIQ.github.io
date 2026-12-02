@@ -7,10 +7,11 @@ replace the configured team-page routes or publish any articles.
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -21,13 +22,15 @@ try:
     from . import crawl_articles as crawler
     from . import crawl_with_innovation_listing_watchlist as entry
     from . import generic_web_sources as generic
-    from .article_candidate_ledger import write_private_ledger
+    from . import article_candidate_ledger as audit
+    from .audit_article_retention_live import compare_batch
 except ImportError:
     import adaptive_public_sources as transport
     import crawl_articles as crawler
     import crawl_with_innovation_listing_watchlist as entry
     import generic_web_sources as generic
-    from article_candidate_ledger import write_private_ledger
+    import article_candidate_ledger as audit
+    from audit_article_retention_live import compare_batch
 
 
 SOURCES = {
@@ -107,6 +110,42 @@ def newsroom_links(source: str, body: str) -> list[str]:
 class QimingDateParser(crawler.ArticleHTMLParser):
     DATE_CONTAINER_NAMES = {"news-source"}
 
+    def __init__(self):
+        super().__init__()
+        self.explicit_dates: list[str] = []
+        self.container_dates: list[str] = []
+        self.current_container_spans: list[str] = []
+        self.date_span_depth = 0
+        self.date_span_text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        before = self._date_capture_tag
+        super().handle_starttag(tag, attrs)
+        if before is None and self._date_capture_tag:
+            self.current_container_spans = []
+        if tag == "span":
+            if self.date_span_depth:
+                self.date_span_depth += 1
+            elif self._date_capture_tag and "date-display-single" in (dict(attrs).get("class") or "").split():
+                self.date_span_depth = 1
+                self.date_span_text = []
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.date_span_depth:
+            self.date_span_text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "span" and self.date_span_depth:
+            self.date_span_depth -= 1
+            if self.date_span_depth == 0:
+                self.current_container_spans.append(" ".join(self.date_span_text).strip())
+        count = len(self.date_values)
+        super().handle_endtag(tag)
+        if len(self.date_values) > count:
+            self.explicit_dates.extend(self.current_container_spans)
+            self.container_dates.extend(self.current_container_spans or self.date_values[count:])
+
 
 def qiming_date(url: str, body: str) -> str | None:
     """Read only the publisher's detail-date container, never recommendations."""
@@ -119,11 +158,15 @@ def qiming_date(url: str, body: str) -> str | None:
         return None
     dates = set()
     chinese = urlsplit(url).path.startswith("/cn/")
-    for raw in parser.date_values:
+    # Prefer the explicit span nested in the publisher date container.
+    # The parent may also contain a credit, e.g. "2026/11/25 | 36氪".
+    # Preserve the strict plain-container compatibility, and never extract
+    # an arbitrary date from the surrounding prose.
+    for raw in parser.container_dates:
         pattern = r"(\d{4})/(\d{2})/(\d{2})" if chinese else r"(\d{2})/(\d{2})/(\d{4})"
         match = re.fullmatch(pattern, raw.strip())
         if not match:
-            continue
+            return None
         first, month, last = map(int, match.groups())
         year, day = (first, last) if chinese else (last, first)
         try:
@@ -152,7 +195,7 @@ class PublisherDateProxy:
         return crawler._published_value(parser, body)
 
 
-def run_source(source, spec, limit, fetch):
+def run_source(source, spec, limit, fetch, *, accepted_rows=None):
     _, index = SOURCES[source]
     report = {"source": source, "index": index, "detailBudget": limit, "results": []}
     try:
@@ -163,16 +206,32 @@ def run_source(source, spec, limit, fetch):
     report["discoveredDetailLinks"] = len(links)
     keywords = generic.localize_keywords(spec.get("keywords", []), "zh-Hans")
     runtime = {**spec, "sourceUrl": index}
-    for url in links[:limit]:
+    if audit.RAW_ACTIVE.get() is not None:
+        for ordinal, url in enumerate(links, 1):
+            audit.record_adapter("institution-newsroom-link-selection", runtime["id"], ordinal,
+                                 {"sourceId": runtime["id"], "source": {"url": url}},
+                                 "selected" if ordinal <= limit else "link-budget-not-selected")
+    for ordinal, url in enumerate(links[:limit], 1):
         row = {"urlSha256": hashlib.sha256(url.encode()).hexdigest()}
         try:
             body = fetch(url)
         except Exception as exc:
             row.update(status="detail-error", errorType=type(exc).__name__)
+            audit.record_html_attempt(runtime["id"], ordinal, url, "detail-fetch-error",
+                                      parser="institution-newsroom-detail")
         else:
             row["bodySha256"] = hashlib.sha256(body.encode()).hexdigest()
-            old = generic.parse_article(runtime, url, body, crawler, keywords)
+            token = audit.RAW_ACTIVE.set(None)
+            try:
+                old = generic.parse_article(runtime, url, body, crawler, keywords)
+            finally:
+                audit.RAW_ACTIVE.reset(token)
             new = generic.parse_article(runtime, url, body, PublisherDateProxy(source, url), keywords)
+            if new is not None and accepted_rows is not None:
+                accepted_rows.append(new)
+            audit.record_html_attempt(runtime["id"], ordinal, url,
+                                      "detail-accepted" if new else "detail-parse-rejected",
+                                      new, parser="institution-newsroom-detail")
             row.update(status="parsed", legacyAccepted=bool(old), proposedAccepted=bool(new),
                        publisherDate=qiming_date(url, body) if source == "qiming" else None,
                        legacyDate=old.get("publishedAt") if old else None,
@@ -186,27 +245,108 @@ def run_source(source, spec, limit, fetch):
     return report
 
 
+def shadow_newsroom_spec(source, team_spec):
+    """Conservative separate newsroom identity, never alter the team route."""
+    return {
+        **team_spec,
+        "id": "user-source-shadow-institution-newsroom-" + source,
+        "name": ("启明创投" if source == "qiming" else "经纬创投") + " · 新闻中心",
+        "sourceCategory": "institution",
+        "url": SOURCES[source][1],
+        "sourceUrl": SOURCES[source][1],
+        "adapter": "institution-newsroom-shadow",
+        "sourceLevel": "媒体报道",
+    }
+
+
+def shadow_status(spec, report, articles):
+    attempted = report.get("attempted", 0)
+    fetched = report.get("fetched", 0)
+    failed = attempted - fetched
+    if report.get("status") == "index-error":
+        failed = 1
+    state = "partial" if articles and failed else "ok" if articles else "error" if failed else "empty"
+    status = crawler._status(spec["id"], spec["name"], state, fetched, len(articles),
+                             failed=failed, platform=spec["name"])
+    status.update(adapter="institution-newsroom-shadow", attempted=True,
+                  discoveredDetailLinks=report.get("discoveredDetailLinks", 0))
+    return status
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=tuple(SOURCES), required=True)
     parser.add_argument("--limit", type=int, default=5, choices=range(1, 11))
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--ledger", type=Path,
+                        help="Also compare the captured proposed batch through the full retention pipeline")
     args = parser.parse_args()
+    if args.ledger and args.ledger.resolve() == args.report.resolve():
+        parser.error("report and candidate ledger must have separate paths")
+    # Validate both output destinations before issuing any requests.
+    args.report = audit.private_ledger_path(args.report)
+    if args.ledger:
+        args.ledger = audit.private_ledger_path(args.ledger)
     result = {}
     def capture():
         config = crawler.load_config()
         specs = {s["id"]: s for group in ("feeds", "publicDiscovery") for s in config.get(group, [])}
         source_id, _ = SOURCES[args.source]
-        result.update(run_source(
-            args.source, specs[source_id], args.limit,
-            lambda url: transport.fetch_public_text(url, crawler.DEFAULT_USER_AGENT, timeout=6, attempts=1),
-        ))
+        spec = specs["user-source-shadow-institution-newsroom-" + args.source] if args.ledger else specs[source_id]
+        incoming = []
+        observed_at = datetime.now(UTC).isoformat()
+        ledger = audit.CandidateLedger(observed_at)
+        token = audit.RAW_ACTIVE.set(ledger if args.ledger else None)
+        try:
+            result.update(run_source(
+                args.source, spec, args.limit,
+                lambda url: transport.fetch_public_text(url, crawler.DEFAULT_USER_AGENT, timeout=6, attempts=1),
+                accepted_rows=incoming,
+            ))
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        if args.ledger:
+            target = audit.private_ledger_path(args.ledger)
+            with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(target)}):
+                if not incoming:
+                    ledger.finish([], "institution-newsroom-shadow-no-accepted-candidates")
+                    result["retentionPassed"] = False
+                    result["retentionBlocker"] = "no accepted candidate"
+                    return 0
+                payload = crawler.load_existing_payload()
+                comparison, final = compare_batch(
+                    payload, incoming, [shadow_status(spec, result, incoming)], observed_at, ledger,
+                )
+                stored = json.loads(target.read_text())
+                audit.reconcile_snapshot(stored, final, stage="institution-newsroom-shadow-postprocessing")
+                audit.write_private_ledger(target, stored)
+                roll = comparison["rolling"]
+                result.update(retentionComparison=comparison,
+                              rawParserIdentityCoverage=stored["rawParserIdentityCoverage"],
+                              reconciliation=stored["snapshotReconciliation"],
+                              retentionPassed=bool(roll["crawlerQualityPassed"] and roll["finalQualityPassed"]
+                                  and roll["uniqueArticleIds"] and not roll["retentionErrors"]
+                                  and stored["snapshotReconciliation"]["unmatchedArticleCount"] == 0))
         return 0
-    with patch.object(crawler, "main", side_effect=capture):
+    original_install = entry.tracking._install_runtime_overrides
+
+    def install_shadow(merged, sec_specs, active_ids):
+        if args.ledger:
+            source_id, _ = SOURCES[args.source]
+            specs = {s["id"]: s for group in ("feeds", "publicDiscovery") for s in merged.get(group, [])}
+            spec = shadow_newsroom_spec(args.source, specs[source_id])
+            merged.setdefault("feeds", []).append(spec)
+            active_ids.add(spec["id"])
+        return original_install(merged, sec_specs, active_ids)
+
+    # Register the proposed separate source in memory before the runtime
+    # closures capture their config. No config file is modified.
+    with patch.object(entry.tracking, "_install_runtime_overrides", new=install_shadow), \
+         patch.object(crawler, "main", side_effect=capture):
         entry.main()
-    write_private_ledger(args.report, result)
+    audit.write_private_ledger(args.report, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(not result.get("proposedAccepted"))
+    return int(not result.get("proposedAccepted") or (args.ledger and not result.get("retentionPassed")))
 
 
 if __name__ == "__main__":

@@ -84,13 +84,21 @@ python -m tools.audit_institution_news_live --source qiming --limit 5 --report /
 
 Qiming uses its actual newsroom index and scoped detail publication-date
 container, with separate Chinese year-first and English day-first formats.
+The explicit date span is read separately from an adjacent republication
+credit; conflicting date containers still fail closed.
 Matrix uses its numeric HTML detail links, not pagination. Both paths compare
 the existing and proposed parser on the same fetched detail body, retaining
 existing keyword screening. Store these diagnostic reports separately from
 the candidate-ledger archive. Parser acceptance is not full publication
-acceptance: this pilot does not call the production refresh or alter the
-configured team-page routes, tracking list or event ledger. Integration as
-dedicated news sources requires separate validation and approval.
+acceptance. To exercise the captured proposed batch through the retention
+and publication gates, add `--ledger /path/to/private/ledgers/qiming.json`.
+This registers a separate user-source newsroom spec only in the shadow
+process's runtime configuration, conservatively labels the source as media
+reporting, and runs both retention paths against the same proposed batch.
+It does not modify the team-page routes, tracking list, published snapshot
+or event ledger. A passing comparison does not establish truth of each
+article's underlying event or the source's production reliability.
+Integration as dedicated news sources requires separate validation and approval.
 
 ## Private archive preflight
 

@@ -33,6 +33,19 @@ class InstitutionNewsShadowTests(unittest.TestCase):
         self.assertIsNone(pilot.qiming_date(url, body.replace("04/11/2026", "31/02/2026")))
         self.assertIsNone(pilot.qiming_date(url, body.replace("04/11/2026", "11/2026")))
         self.assertIsNone(pilot.qiming_date(url, body.replace("04/11/2026", "01/01/2099")))
+        credited = body.replace("04/11/2026</span></div>", "04/11/2026</span> | 36氪</div>")
+        self.assertEqual(pilot.qiming_date(url, credited), "2026-11-04")
+        self.assertIsNone(pilot.qiming_date(url, credited + '<div class="news-source"><span class="date-display-single">05/11/2026</span></div>'))
+
+    def test_shadow_source_is_separate_and_not_promoted_to_primary(self):
+        original = {"id": "team", "name": "Core team", "sourceLevel": "原始材料",
+                    "sourceCategory": "person", "keywords": ["AI"]}
+        proposed = pilot.shadow_newsroom_spec("qiming", original)
+        self.assertEqual(original["id"], "team")
+        self.assertEqual(original["sourceLevel"], "原始材料")
+        self.assertTrue(proposed["id"].startswith("user-source-shadow-"))
+        self.assertEqual(proposed["sourceLevel"], "媒体报道")
+        self.assertEqual(proposed["url"], pilot.SOURCES["qiming"][1])
 
     def test_no_date_from_arbitrary_text_or_other_host(self):
         body = '<h2>News</h2><div class="news-main">04/11/2026</div>'
