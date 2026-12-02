@@ -9,6 +9,13 @@ from difflib import SequenceMatcher
 from typing import Any, Iterable
 from urllib.parse import urlsplit
 
+try:
+    from .article_candidate_ledger import ACTIVE, record_duplicate
+    from .source_evidence import publication_priority
+except ImportError:
+    from article_candidate_ledger import ACTIVE, record_duplicate
+    from source_evidence import publication_priority
+
 USER_SOURCE_PREFIXES = ("user-source-", "user-track-", "user-x-")
 SOURCE_LEVEL_SCORES = {
     "监管文件": 36,
@@ -293,6 +300,7 @@ def apply_tracking_quality(
     config: dict[str, Any],
     *,
     minimum_score: int = 31,
+    cluster: bool = True,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     specs = _spec_index(config)
     accepted: list[dict[str, Any]] = []
@@ -324,7 +332,27 @@ def apply_tracking_quality(
             continue
         accepted.append(article)
 
-    ranked = sorted(accepted, key=_article_rank, reverse=True)
+    if cluster:
+        representatives, clustered = cluster_tracking_articles(accepted)
+    else:
+        representatives, clustered = accepted, 0
+    report = {
+        "scoredUserArticles": scored,
+        "acceptedUserArticles": scored - rejected,
+        "rejectedUserArticles": rejected,
+        "clusteredDuplicates": clustered,
+        "minimumScore": minimum_score,
+    }
+    return representatives, report
+
+
+def cluster_tracking_articles(
+    accepted: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    rank = _article_rank
+    if ACTIVE.get() is not None:
+        rank = lambda row: (*publication_priority(row), *_article_rank(row), row.get("id", ""))
+    ranked = sorted(accepted, key=rank, reverse=True)
     representatives: list[dict[str, Any]] = []
     clustered = 0
     for article in ranked:
@@ -333,6 +361,7 @@ def apply_tracking_quality(
             representatives.append(article)
             continue
         _merge_related(duplicate_of, article)
+        record_duplicate(article, duplicate_of)
         clustered += 1
 
     representatives.sort(
@@ -344,11 +373,4 @@ def apply_tracking_quality(
         ),
         reverse=True,
     )
-    report = {
-        "scoredUserArticles": scored,
-        "acceptedUserArticles": scored - rejected,
-        "rejectedUserArticles": rejected,
-        "clusteredDuplicates": clustered,
-        "minimumScore": minimum_score,
-    }
-    return representatives, report
+    return representatives, clustered

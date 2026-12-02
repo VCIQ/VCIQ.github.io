@@ -347,6 +347,10 @@ def _install_generic_adapter() -> None:
             incoming: list[dict[str, Any]],
             statuses: list[dict[str, Any]],
         ) -> list[dict[str, Any]]:
+            if tracking.crawler.article_candidate_ledger.ACTIVE.get() is not None:
+                # The rolling pipeline applies the adaptive history limit
+                # after classification and publication filtering.
+                return original_replace_batches(existing, incoming, statuses)
             history_aware = adaptive_public_sources.merge_adaptive_history(
                 existing,
                 incoming,

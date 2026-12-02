@@ -462,11 +462,25 @@ def _install_runtime_overrides(
         articles: list[dict[str, Any]],
     ) -> list[dict[str, Any]]:
         repaired = original_repair_attribution(articles)
-        filtered, report = tracking_quality.apply_tracking_quality(repaired, merged)
+        active = crawler.article_candidate_ledger.ACTIVE.get() is not None
+        crawler.article_candidate_ledger.record_stage(
+            "classification-repair", articles, repaired
+        )
+        filtered, report = tracking_quality.apply_tracking_quality(
+            repaired, merged, cluster=not active
+        )
+        crawler.article_candidate_ledger.record_stage(
+            "tracking-quality", repaired, filtered
+        )
         tracking_report.clear()
         tracking_report.update(report)
         print(f"Tracking quality: {json.dumps(report, ensure_ascii=False)}")
         return filtered
+
+    def post_publication_dedup(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        clustered, count = tracking_quality.cluster_tracking_articles(articles)
+        tracking_report["clusteredDuplicates"] = count
+        return clustered
 
     def evaluate_quality(
         articles: list[dict[str, Any]],
@@ -481,6 +495,7 @@ def _install_runtime_overrides(
     crawler.load_existing_payload = load_payload
     crawler._external_article = external_article
     crawler.repair_media_company_attribution = repair_media_company_attribution
+    crawler.post_publication_dedup = post_publication_dedup
     crawler.evaluate_quality = evaluate_quality
     crawler.SEC_TRACKED.update(sec_specs)
 

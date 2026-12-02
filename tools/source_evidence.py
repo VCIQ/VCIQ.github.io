@@ -19,6 +19,25 @@ from urllib.parse import urlsplit
 
 VALID_EVIDENCE_GRADES = {"A", "B", "C", "D"}
 VALID_SOURCE_ROLES = {"primary", "corroboration", "discovery"}
+
+
+def publication_priority(article: dict[str, Any]) -> tuple[int, int, int]:
+    """Prefer curated, primary and stronger evidence when records collide."""
+    source = article.get("source") or {}
+    role = str(source.get("sourceRole") or article.get("sourceRole") or "")
+    grade = str(source.get("evidenceGrade") or "")
+    if not grade:
+        grade = {
+            "监管文件": "A", "官方披露": "B", "原始材料": "B",
+            "媒体报道": "C", "数据库记录": "C",
+        }.get(source.get("level"), "D")
+    if not role:
+        role = {"A": "primary", "B": "primary", "C": "corroboration"}.get(grade, "discovery")
+    return (
+        int(bool(article.get("curated"))),
+        {"primary": 3, "corroboration": 2, "discovery": 1}.get(role, 0),
+        {"A": 4, "B": 3, "C": 2, "D": 1}.get(grade, 0),
+    )
 EVIDENCE_GRADE_LABELS = {
     "A": "监管/法定原始来源",
     "B": "主体官方/原始材料",
