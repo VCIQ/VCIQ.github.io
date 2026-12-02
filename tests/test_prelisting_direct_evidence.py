@@ -8,7 +8,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 11)
+        self.assertEqual(len(pilot.select_evidence([])), 17)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
     def test_qiming_explicit_date_and_event_in_title(self):
@@ -50,7 +50,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             {"name": "仁烁光能", "aliases": [], "newsUrls": []},
         ]})
         self.assertEqual(report["watchlistCompanies"], 42)
-        self.assertEqual(report["selectedDirectEvidenceCompanies"], 11)
+        self.assertEqual(report["selectedDirectEvidenceCompanies"], 17)
         self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
 
     def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
@@ -108,3 +108,44 @@ class DirectEvidencePilotTests(unittest.TestCase):
                 '<div id="news-content">零一万物与杭州市、临平区达成合作。</div>'
                 '<div class="newsai">向零一万物投资数亿元</div>')
         self.assertEqual(pilot.extract_evidence(spec, body)["status"], "detail-body-unverified")
+
+    def test_pku_requires_matching_visible_and_metadata_date(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "寒序科技")
+        title = "寒序科技获千万级融资"
+        body = (f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-03-17 15:00:00">'
+                f'<h3 id="shareTitle">{title}</h3><span class="date">| 日期：2026-03-17</span>'
+                '<div id="articleDiv">寒序科技千万级融资，由彼岸时代、源合资本投资。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["scope"], "historical-retelling-possible-event-date-unresolved")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("2026-03-17 15", "2026-03-18 15"))["status"],
+                         "date-metadata-conflict-needs-review")
+
+    def test_donews_scoped_timestamp_and_body(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "亿铸科技")
+        body = ('<div class="general-content-title">芯片公司亿铸科技宣布完成超10亿元融资</div>'
+                '<div class="general-info-left">杨亮 2026-10-23 21:35:42</div>'
+                '<div class="general-article">亿铸科技宣布完成超10亿元融资。</div>')
+        self.assertEqual(pilot.extract_evidence(spec, body)["sourceDate"], "2026-10-23")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("general-info-left", "footer"))["status"], "date-unverified")
+
+    def test_chinaventure_uses_body_round_not_only_title(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "聚时科技")
+        body = ('<h1>聚时科技完成数亿元人民币股权融资</h1>'
+                '<div class="article_resource">2026-11-05 14:02:46 分钟 2 阅读需 351 字数</div>'
+                '<div class="article_container">聚时科技完成数亿元C轮融资，财通资本、益华资本、日联科技、吉力创投。</div>')
+        self.assertEqual(pilot.extract_evidence(spec, body)["status"], "source-evidence-observed")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("C轮", "B轮"))["status"], "detail-body-unverified")
+
+    def test_36kr_disagreement_is_held_not_counted_as_pass(self):
+        spec = next(row for row in pilot.EVIDENCE if row["company"] == "瑞启深空")
+        body = ('<meta property="article:published_time" content="2026-12-02T20:44:12+08:00">'
+                '<h1 class="article-title">瑞启深空获超亿元天使+轮融资</h1>'
+                '<span class="item-time">· 2026年10月23日 18:24</span>'
+                '<div class="articleDetailContent">瑞启深空完成超亿元天使+轮融资，东吴创新领投。</div>')
+        row = pilot.extract_evidence(spec, body)
+        self.assertEqual(row["status"], "date-metadata-conflict-needs-review")
+        self.assertEqual(row["displayedPublicationDate"], "2026-10-23")
+        self.assertEqual(row["metadataPublicationDate"], "2026-12-02")
+        self.assertNotIn("sourceDate", row)

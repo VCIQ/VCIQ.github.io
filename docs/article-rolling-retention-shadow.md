@@ -111,7 +111,7 @@ and scheduling remain unchanged.
 python -m tools.audit_prelisting_direct_evidence --report /path/to/private/pilots/prelisting-evidence-run.json
 ```
 
-The pilot uses eleven explicitly selected public documents, scoped
+The pilot uses seventeen explicitly selected public documents, scoped
 publisher date containers and event/entity markers. A repository update
 date is a different evidence type from an article publication date. Requests
 are bounded and unexpected cross-document redirects are rejected. Exact
@@ -236,6 +236,39 @@ newsroom route. Remaining names: 中科卓尔、亿铸科技、光梓科技、�
 寒序科技、开源中国、普莱信智能、沐创集成电路、泉智博、瑞启深空、
 知行机器人、聚时科技、诺顶智能、辉羲智能、量晶科技、霖鼎光学。
 Earlier cohorts were not freshly revalidated.
+
+### Additional publisher and university evidence recheck
+
+Six more existing #693 source records were fetched on 2026-12-02.
+Five passed scoped heading, publication date and body marker checks;
+one is explicitly held for conflicting publication dates.
+
+| Company | Existing source ID | Publication date | Observation |
+| --- | --- | --- | --- |
+| 天链测控 | tianlian_bplus | 2026-11-02 | Passed; B+ reported, amount undisclosed |
+| 泉智博 | fixed-28 | 2026-09-05 | Passed; B round separate from earlier investors |
+| 寒序科技 | hanxu_pku_20260317_date_ambiguity | 2026-03-17 | Passed source-date check; possible historical retelling, event date unresolved |
+| 亿铸科技 | fixed-04 | 2026-10-23 | Passed; reported amount, round and current investors undisclosed |
+| 聚时科技 | fixed-35 | 2026-11-05 | Passed; C round in body, not prior B round |
+| 瑞启深空 | ruiqi_angelplus | displayed 2026-10-23, metadata 2026-12-02 | Held for date-metadata conflict |
+
+Peking University's displayed date must agree with its publication metadata;
+DoNews and mobile ChinaVenture use their explicit article date containers.
+The 36Kr case has a stable displayed timestamp (2026-10-23 18:24) but
+changing publication metadata timestamps on successive live fetches on
+2026-12-02. A conflict is retained with both dates and a scoped body hash,
+without issuing an accepted sourceDate. Do not treat this as a new financing.
+This diagnostic does not alter the production generic parser.
+
+Updated cumulative crosswalk: 28 companies with retained dated receipts or
+observed dated documents, three route-only, one held for date conflict, and
+10 outside these specific cohorts (42 total). Thus 31/42 have passed at least
+one of the defined evidence/route checks, while 32/42 have been attempted.
+The remaining ten are 中科卓尔、光梓科技、开源中国、普莱信智能、
+沐创集成电路、知行机器人、诺顶智能、辉羲智能、量晶科技、霖鼎光学.
+Earlier cohorts were not freshly revalidated. All six new results were
+observed via stdout-only; no private report persisted. No event adjudication
+or production registry changes.
 
 ## Private archive preflight
 

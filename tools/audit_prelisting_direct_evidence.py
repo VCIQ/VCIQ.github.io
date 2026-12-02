@@ -89,6 +89,42 @@ EVIDENCE = (
      "bodyMarkers": ("零一万物与杭州市、临平区达成合作", "向零一万物投资数亿元"),
      "expectedDate": "2026-10-30", "scope": "reported-investment-cooperation-not-confirmed-closing-or-round",
      "priorSourceId": "fixed-58"},
+    {"company": "天链测控", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571210.shtml",
+     "markers": ("天链测控", "B+轮融资"),
+     "bodyMarkers": ("天链测控", "B+轮融资", "火星人领投", "财通创新", "广科创投"),
+     "expectedDate": "2026-11-02", "scope": "reported-round-amount-undisclosed",
+     "priorSourceId": "tianlian_bplus"},
+    {"company": "泉智博", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202609/568555.shtml",
+     "markers": ("泉智博", "数亿元B轮融资"),
+     "bodyMarkers": ("泉智博", "数亿元B轮融资", "毅达资本", "国泰海通开元", "西证股权"),
+     "expectedDate": "2026-09-05", "scope": "reported-round-not-prior-round-investors",
+     "priorSourceId": "fixed-28"},
+    {"company": "寒序科技", "kind": "university-article", "parser": "pku",
+     "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm",
+     "markers": ("寒序科技", "千万级融资"),
+     "bodyMarkers": ("寒序科技", "千万级融资", "彼岸时代", "源合资本"),
+     "expectedDate": "2026-03-17", "scope": "historical-retelling-possible-event-date-unresolved",
+     "priorSourceId": "hanxu_pku_20260317_date_ambiguity"},
+    {"company": "亿铸科技", "kind": "professional-media-article", "parser": "donews",
+     "url": "https://www.donews.com/news/detail/1/6752119.html",
+     "markers": ("亿铸科技", "超10亿元融资"),
+     "bodyMarkers": ("亿铸科技", "宣布完成超10亿元融资"),
+     "expectedDate": "2026-10-23", "scope": "reported-financing-round-and-current-investors-undisclosed",
+     "priorSourceId": "fixed-04"},
+    {"company": "聚时科技", "kind": "professional-media-article", "parser": "chinaventure",
+     "url": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
+     "markers": ("聚时科技", "数亿元人民币股权融资"),
+     "bodyMarkers": ("聚时科技完成数亿元C轮融资", "财通资本", "益华资本", "日联科技", "吉力创投"),
+     "expectedDate": "2026-11-05", "scope": "reported-c-round-not-prior-b-round-or-closing-date",
+     "priorSourceId": "fixed-35"},
+    {"company": "瑞启深空", "kind": "professional-media-article", "parser": "36kr",
+     "url": "https://www.36kr.com/p/4038309503997065",
+     "markers": ("瑞启深空", "超亿元天使+轮融资"),
+     "bodyMarkers": ("瑞启深空", "超亿元天使+轮融资", "东吴创新领投"),
+     "expectedDate": "2026-10-23", "scope": "reported-angel-plus-not-cumulative-or-prior-angel",
+     "priorSourceId": "ruiqi_angelplus"},
 )
 MAX_BYTES = 2_000_000
 
@@ -210,6 +246,41 @@ def compact(value):
     return re.sub(r"\s+", "", value).casefold()
 
 
+def additional_publisher_fields(parser, body):
+    """Read explicit publisher fields, keeping conflicting timestamps held."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    if parser == "pku":
+        title = scoped_text(body, "shareTitle")
+        date_text = scoped_text(body, "date")
+        visible = re.fullmatch(r"\|\s*日期\s*[：:]\s*(\d{4}-\d{2}-\d{2})", date_text)
+        metadata = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", page.meta.get("pubdate", ""))
+        if not title or title != page.meta.get("articletitle") or not visible or not metadata:
+            return "", None, "", None
+        return title, valid_date(visible[1]), scoped_text(body, "articleDiv"), valid_date(metadata[1])
+    if parser == "donews":
+        date_text = scoped_text(body, "general-info-left")
+        match = re.fullmatch(r"[^\d]+\s+(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", date_text)
+        return scoped_text(body, "general-content-title"), valid_date(match[1]) if match else None, scoped_text(body, "general-article"), None
+    if parser == "chinaventure":
+        date_text = scoped_text(body, "article_resource")
+        match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}\s+分钟\s+\d+\s+阅读需\s+\d+\s+字数", date_text)
+        return page.text("h1"), valid_date(match[1]) if match else None, scoped_text(body, "article_container"), None
+    if parser == "36kr":
+        title = scoped_text(body, "article-title")
+        if title != page.text("h1"):
+            return "", None, "", None
+        visible = re.fullmatch(r"·\s*(\d{4})年(\d{2})月(\d{2})日 \d{2}:\d{2}", scoped_text(body, "item-time"))
+        date_value = valid_date("-".join(visible.groups())) if visible else None
+        try:
+            stamp = datetime.fromisoformat(page.meta.get("article:published_time", ""))
+            metadata_date = valid_date(stamp.date().isoformat()) if stamp.tzinfo else None
+        except ValueError:
+            metadata_date = None
+        return title, date_value, scoped_text(body, "articleDetailContent"), metadata_date
+    raise ValueError("unsupported additional publisher")
+
+
 def extract_evidence(spec, body):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
@@ -260,6 +331,19 @@ def extract_evidence(spec, body):
         if not detail or not all(compact(marker) in compact(detail)
                                  for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
+    elif parser in {"pku", "donews", "chinaventure", "36kr"}:
+        title, date_value, detail, metadata_date = additional_publisher_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail)
+                                 for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+        if parser in {"pku", "36kr"} and date_value != metadata_date:
+            return {"status": "date-metadata-conflict-needs-review",
+                    "displayedPublicationDate": date_value,
+                    "metadataPublicationDate": metadata_date,
+                    "expectedPublicationDate": spec.get("expectedDate"),
+                    "scopedBodySha256": hashlib.sha256(detail.encode()).hexdigest()}
     else:
         raise ValueError("unsupported direct-evidence parser")
     if not date_value:
