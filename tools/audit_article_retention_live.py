@@ -34,6 +34,42 @@ except ImportError:
     import snapshot_retention
 
 
+def baseline_loss_diagnostics(existing, final_articles, ledger):
+    """Account for missing baseline URLs using exact ledger identities.
+
+    A missing URL is not necessarily lost information: a deduplication
+    representative may have survived. Do not infer that relationship
+    when the ledger lacks an exact surviving representative.
+    """
+    canonical = snapshot_retention.canonical_article_url
+    final_urls = {canonical(row) for row in final_articles}
+    final_identities = {article_candidate_ledger.identity(row) for row in final_articles}
+    by_identity = {}
+    for row in ledger.rows:
+        if row.get("origin") == "baseline":
+            key = (row["articleId"], row["sourceId"], row["urlSha256"])
+            by_identity.setdefault(key, []).append(row)
+    missing = {}
+    for article in existing:
+        url = canonical(article)
+        if url in final_urls:
+            continue
+        key = article_candidate_ledger.identity(article)
+        evidence = missing.setdefault(url, [])
+        for row in by_identity.get(key, []):
+            rep = row.get("representative") or {}
+            target = (rep.get("articleId"), rep.get("sourceId"), rep.get("urlSha256"))
+            evidence.append(("representative-retained" if target in final_identities
+                             else row.get("removedAt", "unresolved")))
+        if not by_identity.get(key):
+            evidence.append("no-baseline-ledger-identity")
+    counts = Counter()
+    for reasons in missing.values():
+        distinct = set(reasons)
+        counts[next(iter(distinct)) if len(distinct) == 1 else "mixed-evidence"] += 1
+    return {"missingBaselineUrls": len(missing), "reasonCounts": dict(counts)}
+
+
 def compare_batch(payload, incoming, statuses, observed_at, ledger):
     """Both paths receive identical deep copies of the frozen accepted batch."""
     existing = crawler.prepare_existing_articles(
@@ -115,6 +151,9 @@ def compare_batch(payload, incoming, statuses, observed_at, ledger):
             "observedUrlsRepresented": len(observed_urls & urls),
         })
     measured("ledger-finish", lambda: ledger.finish(rolling_rows, "live-shadow-not-published"))
+    rolling_summary["baselineLossDiagnostics"] = baseline_loss_diagnostics(
+        existing, rolling_final["articles"], ledger
+    )
     return {
         "inputSha256": frozen_digest,
         "comparisonStageSeconds": timings,
@@ -186,6 +225,62 @@ def source_status_coverage(specs, statuses):
         "duplicateStatusIds": sorted(str(k) for k, n in observed.items() if n != 1),
         "allSelectedStatusRowsPresent": set(observed) == selected and all(n == 1 for n in observed.values()),
     }
+
+
+def source_diagnostics(specs, statuses, ledger, audit=None):
+    """Distinguish transport/empty/parser/retention outcomes per source.
+
+    An absent raw receipt is unknown, not proof of an empty feed. Counts
+    describe this capture only, never the total publisher-side inventory.
+    """
+    raw_by_source = {}
+    for row in ledger.raw_candidates:
+        raw_by_source.setdefault(row["sourceId"], Counter())[row["parserDecision"]] += 1
+    status_by_source = {}
+    for row in statuses:
+        status_by_source.setdefault(row["id"], []).append(row)
+    outcomes = {}
+    removed = {}
+    for row in (audit or {}).get("candidates", []):
+        if row.get("origin") != "crawl-accepted":
+            continue
+        sid = row["sourceId"]
+        outcomes.setdefault(sid, Counter())[row.get("snapshotOutcome", "unknown")] += 1
+        if row.get("removedAt"):
+            removed.setdefault(sid, Counter())[row["removedAt"]] += 1
+    result = []
+    for spec in specs:
+        sid = spec["id"]
+        entries = status_by_source.get(sid, [])
+        decisions = dict(raw_by_source.get(sid, {}))
+        status = entries[0] if len(entries) == 1 else {}
+        accepted = status.get("accepted")
+        raw = status.get("rssRawEntries")
+        if len(entries) != 1:
+            diagnosis = "missing-or-duplicate-status"
+        elif status.get("status") == "error":
+            diagnosis = "source-error"
+        elif status.get("status") not in {"ok", "empty", "partial"}:
+            diagnosis = "source-status-not-healthy"
+        elif accepted:
+            diagnosis = "accepted-candidates"
+        elif decisions:
+            diagnosis = "raw-candidates-no-accepted-output"
+        elif raw == 0:
+            diagnosis = "reported-zero-rss-entries"
+        elif raw is not None and raw > 0:
+            diagnosis = "positive-rss-count-no-parser-receipts"
+        else:
+            diagnosis = "empty-output-raw-volume-unknown"
+        result.append({
+            "id": sid, "status": status.get("status"), "diagnosis": diagnosis,
+            "accepted": accepted, "reportedRssEntries": raw,
+            "rawReceiptCount": sum(decisions.values()),
+            "rawDecisions": decisions,
+            "snapshotOutcomes": dict(outcomes[sid]) if sid in outcomes else None,
+            "removedAtCounts": dict(removed[sid]) if sid in removed else None,
+        })
+    return result
 
 
 def plan_capture_sources(config, source_ids=(), *, group="feeds", shard_size=None, shard_index=None):
@@ -291,6 +386,7 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
                          "accepted": row.get("accepted", 0)} for row in statuses],
             "rawParserCounts": dict(Counter(row["parser"] for row in ledger.raw_candidates)),
             "rawDecisionCounts": dict(Counter(row["parserDecision"] for row in ledger.raw_candidates)),
+            "sourceDiagnostics": source_diagnostics(specs, statuses, ledger),
         })
         result["allSelectedSourcesHealthy"] = bool(
             result["statusCoverage"]["allSelectedStatusRowsPresent"]
@@ -318,6 +414,7 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             raw["uniqueCrawlAcceptedIdentities"] > 0 and raw["unmatchedRawParserIdentities"] == 0
         )
         result["adapterDecisionCounts"] = audit["adapterDecisionCounts"]
+        result["sourceDiagnostics"] = source_diagnostics(specs, statuses, ledger, audit)
         roll = result["rolling"]
         result["passed"] = bool(
             roll["crawlerQualityPassed"] and roll["finalQualityPassed"]

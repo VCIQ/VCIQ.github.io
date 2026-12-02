@@ -489,6 +489,41 @@ not durable production evidence. Different live batches and network
 conditions prevent interpreting the 16.865 versus prior 48.106 seconds
 as a controlled end-to-end speedup.
 
+### Per-source empty output and baseline-loss diagnosis
+
+Live capture reports per-source raw parser decisions, reported RSS volume
+(unknown remains unknown), accepted counts, and final outcomes where a
+completed comparison provides them. Missing or duplicated status rows
+are explicit. Empty output is not a transport success guarantee or
+proof that a publisher has no news. Missing baseline URL counts now
+distinguish exact surviving deduplication representatives from recorded
+removal stages and unresolved cases. Reports expose counts rather than
+raw titles or URLs.
+
+On the existing plan fingerprint, the next 36 IDs (positions 36–71,
+shard size 36/index 1) completed in 22.315 seconds: 18 ok, 18 empty,
+zero errors, 2,023 raw receipts, 122 accepted identities all traced,
+116 distinct URLs, 85 new URLs. Rolling retained 673 old URLs plus
+13 new URLs (686/686 final reconciliation), versus 658 old plus 12
+new in legacy. Of 18 empty sources, 11 reported zero RSS entries,
+three rejected all 108 entries by host restrictions, three rejected
+all 100 entries by keyword matching, and one lacked raw volume
+evidence. The one missing baseline URL was not specifically diagnosed
+before the temporary ledger was removed; do not infer its cause.
+A separate bounded recheck of portfolio-17/-19/-21 returned 199 raw
+entries, all keyword mismatches, no accepted output.
+
+The following 18 professional-media IDs (positions 72–89, shard size
+18/index 4) completed in 79.236 seconds: five ok and 13 empty, zero
+errors. 562 raw receipts, 17 accepted unique identities (17/17 traced),
+eight new URLs. Rolling retained 673 baseline URLs and eight new URLs,
+with 681/681 reconciliation; the one missing baseline URL has an exact
+surviving ledger representative. Legacy retained 666 old and seven
+new URLs. Ten empty sources have raw receipts but no accepted output;
+three have unknown raw volume. No aggregate cross-shard snapshot or
+production persistence is implied. Cumulative indexed comparisons:
+90/877 distinct planned IDs completed.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

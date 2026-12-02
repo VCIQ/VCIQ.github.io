@@ -56,6 +56,58 @@ class LivePlanTests(unittest.TestCase):
         self.assertFalse(coverage["allSelectedStatusRowsPresent"])
         self.assertTrue(source_status_coverage(specs, [{"id": s["id"], "status": "error"} for s in specs])["allSelectedStatusRowsPresent"])
 
+    def test_per_source_diagnostics_distinguish_empty_and_filtered(self):
+        ids = ["zero", "filtered", "unknown", "untraced", "error", "accepted", "missing", "duplicate"]
+        specs = [{"id": sid} for sid in ids]
+        statuses = [
+            {"id": "zero", "status": "empty", "accepted": 0, "rssRawEntries": 0},
+            {"id": "filtered", "status": "empty", "accepted": 0, "rssRawEntries": 1},
+            {"id": "unknown", "status": "empty", "accepted": 0},
+            {"id": "untraced", "status": "empty", "accepted": 0, "rssRawEntries": 1},
+            {"id": "error", "status": "error", "accepted": 0},
+            {"id": "accepted", "status": "ok", "accepted": 1, "rssRawEntries": 1},
+            {"id": "duplicate", "status": "empty", "accepted": 0},
+            {"id": "duplicate", "status": "empty", "accepted": 0},
+        ]
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00Z")
+        ledger.raw("filtered", 1, "private title", "https://example.com/private",
+                   "keyword-mismatch")
+        ledger.raw("accepted", 1, "title", "https://example.com/other", "parser-accepted")
+        payload = {"candidates": [
+            {"origin": "crawl-accepted", "sourceId": "accepted",
+             "snapshotOutcome": "not-retained-by-crawler", "removedAt": "classification-and-publication"},
+            {"origin": "baseline", "sourceId": "accepted", "snapshotOutcome": "retained"},
+        ]}
+        rows = {row["id"]: row for row in live.source_diagnostics(specs, statuses, ledger, payload)}
+        self.assertEqual(rows["zero"]["diagnosis"], "reported-zero-rss-entries")
+        self.assertEqual(rows["filtered"]["diagnosis"], "raw-candidates-no-accepted-output")
+        self.assertEqual(rows["filtered"]["rawDecisions"], {"keyword-mismatch": 1})
+        self.assertEqual(rows["unknown"]["diagnosis"], "empty-output-raw-volume-unknown")
+        self.assertEqual(rows["untraced"]["diagnosis"], "positive-rss-count-no-parser-receipts")
+        self.assertEqual(rows["error"]["diagnosis"], "source-error")
+        self.assertEqual(rows["missing"]["diagnosis"], "missing-or-duplicate-status")
+        self.assertEqual(rows["duplicate"]["diagnosis"], "missing-or-duplicate-status")
+        self.assertEqual(rows["accepted"]["snapshotOutcomes"], {"not-retained-by-crawler": 1})
+        self.assertEqual(rows["accepted"]["removedAtCounts"], {"classification-and-publication": 1})
+        self.assertNotIn("private title", json.dumps(rows))
+        self.assertNotIn("example.com", json.dumps(rows))
+
+    def test_missing_baseline_url_counts_only_exact_surviving_representative(self):
+        from tests.test_crawler import article
+        old = article("old", "https://example.com/old", "feed-a")
+        new = article("new", "https://example.com/new", "feed-b")
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00Z")
+        ledger.add([old], "baseline")
+        ledger.duplicate(old, new)
+        ledger.finish([new], "test")
+        summary = live.baseline_loss_diagnostics([old], [new], ledger)
+        self.assertEqual(summary, {"missingBaselineUrls": 1,
+                                   "reasonCounts": {"representative-retained": 1}})
+        missing = live.baseline_loss_diagnostics([old], [], ledger)
+        self.assertNotIn("representative-retained", missing["reasonCounts"])
+        unknown = live.baseline_loss_diagnostics([old], [], audit.CandidateLedger("2026-12-02T00:00:00Z"))
+        self.assertEqual(unknown["reasonCounts"], {"no-baseline-ledger-identity": 1})
+
     def test_company_group_only_collects_explicit_sources(self):
         original = crawler.NEWS_SOURCES
         specs, plan = live.plan_capture_sources({}, ["openai"], group="company")
