@@ -111,7 +111,7 @@ and scheduling remain unchanged.
 python -m tools.audit_prelisting_direct_evidence --report /path/to/private/pilots/prelisting-evidence-run.json
 ```
 
-The pilot uses three explicitly selected public documents, scoped
+The pilot uses six explicitly selected public documents, scoped
 publisher date containers and event/entity markers. A repository update
 date is a different evidence type from an article publication date. Requests
 are bounded and unexpected cross-document redirects are rejected. Exact
@@ -121,6 +121,43 @@ observation does not prove an RSS redirect succeeded, a financing event is
 true, or an article should be published. Extend this selection only after
 verifying each additional source and keep reports separate from candidate
 ledgers. No production registry writes or event promotion.
+
+### Cross-branch coverage reconciliation (2026-12-02)
+
+Reuse the independent #693 research rather than treating the remaining
+watchlist as unresearched. The pinned fifteen-company report
+[`1053348305ce2f85d6890a1117a724aa9cb316ec`](https://github.com/VCIQ/VCIQ.github.io/blob/1053348305ce2f85d6890a1117a724aa9cb316ec/docs/prelisting-direct-fifteen-shadow-20261202.json)
+(blob `37c993218d798d7423907e47702cdad16f7efdbb`) documents 14 article
+routes and one official changelog route, 25 retained article receipts and
+one dated changelog section. Four article routes completed bounded scans
+without retained article receipts. This is not production coverage.
+
+The separate #711 selected-document pilot now covers six companies.
+DeepSeek and 仁烁光能 overlap the fifteen-company cohort. The union is
+19 of 42 names; 23 names are outside these two specific cohorts, not
+necessarily outside the existing research catalog. By the stricter
+retained-receipt/observed-dated-document measure, 16 companies have evidence
+across the two cohorts. Counts refer to companies, not transactions.
+
+Additional selected documents reuse source IDs from the pinned
+[relation-guard inventory](https://github.com/VCIQ/VCIQ.github.io/blob/35162b54328963c36441d2be64940bf7fb23c8db/docs/prelisting-relation-guards-review-20261202.json):
+
+| Company | Re-observed source | Date as displayed | Evidence boundary |
+| --- | --- | --- | --- |
+| 北辰航天 | [Transaction adviser](https://deheheng.com/zhCN/dynamic/news/2124702525044858881), beichen_legal | 2026-11-21 | Reported financing; not exact closing date |
+| 诺瓦聚变 | [Investor visit](https://www.thcapital.com.cn/article/371.html), remaining-five-nova-huacontrol | 2026-11-04 | Historical cumulative financing context; not a new round |
+| 芯联动力 | [Investor report](https://www.zjfh.cn/newsDetail_6_1410), xin_zhejiang | 2026-11-04 | Existing reported C round; no new investor-participation decision |
+
+All six selected documents were observed in bounded live checks, including
+the final scoped-heading retry for 芯联动力. The private detailed report
+was not persisted in this run. No original RSS wrapper was resolved by
+these direct observations. No evidence is duplicated as a new financing
+event or transferred into the #693 frozen research ledger.
+
+Names outside these two cohorts: 中科卓尔、九天睿芯、亿铸科技、光梓科技、
+墨芯人工智能、天链测控、寒序科技、开源中国、普莱信智能、欣旺达动力、
+沐创集成电路、泉智博、瑞启深空、知行机器人、聚时科技、芯峰光电、
+蓝点触控、诺顶智能、趋境科技、辉羲智能、量晶科技、零一万物、霖鼎光学。
 
 ## Private archive preflight
 

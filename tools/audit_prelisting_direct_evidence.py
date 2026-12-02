@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only direct-evidence pilot for three reviewed watchlist source URLs.
+"""Read-only direct-evidence pilot for reviewed watchlist source URLs.
 
 These are explicitly selected evidence documents, not an automatically
 resolved RSS batch, an exhaustive news crawl or verified financing events.
@@ -42,6 +42,23 @@ EVIDENCE = (
     {"company": "DeepSeek", "kind": "repository-update", "parser": "readme",
      "url": "https://raw.githubusercontent.com/DeepSeek-ai/FlashMLA/main/README.md",
      "markers": ("Update of Ascend Attention Kernels", "98.5%", "Ascend 950")},
+    {"company": "北辰航天", "kind": "transaction-adviser-article", "parser": "deheheng",
+     "url": "https://deheheng.com/zhCN/dynamic/news/2124702525044858881",
+     "markers": ("北辰航天", "数千万元", "天使++轮融资"),
+     "expectedDate": "2026-11-21", "scope": "reported-financing-not-closing-date",
+     "priorSourceId": "beichen_legal"},
+    {"company": "诺瓦聚变", "kind": "investor-visit-article", "parser": "huacontrol",
+     "url": "https://www.thcapital.com.cn/article/371.html",
+     "markers": ("诺瓦聚变", "华控基金", "深度调研"),
+     "bodyMarkers": ("累计融资24亿元", "此后多轮投资"),
+     "expectedDate": "2026-11-04", "scope": "historical-portfolio-context-not-new-round",
+     "priorSourceId": "remaining-five-nova-huacontrol"},
+    {"company": "芯联动力", "kind": "investor-financing-report", "parser": "zjfh",
+     "url": "https://www.zjfh.cn/newsDetail_6_1410",
+     "markers": ("芯联动力", "近20亿元", "C轮融资"),
+     "bodyMarkers": ("芯联动力科技（绍兴）有限公司", "近20亿元", "C轮"),
+     "expectedDate": "2026-11-04", "scope": "reported-round-not-new-investor-participation",
+     "priorSourceId": "xin_zhejiang"},
 )
 MAX_BYTES = 2_000_000
 
@@ -75,6 +92,71 @@ class NjuDateParser(crawler.ArticleHTMLParser):
 
 def valid_date(value):
     return value if crawler.normalize_date(value) == value else None
+
+
+def scoped_text(body, marker, *, required_classes=()):
+    """One unique text field from an explicit class token; never page-wide dates."""
+    class FieldParser(crawler.ArticleHTMLParser):
+        DATE_CONTAINER_NAMES = {marker.casefold()}
+        def handle_starttag(self, tag, attrs):
+            if required_classes:
+                classes = set((dict(attrs).get("class") or "").split())
+                if not {marker, *required_classes}.issubset(classes):
+                    attrs = [(key, " ".join(token for token in (value or "").split()
+                                           if token.casefold() != marker.casefold()))
+                             if key in {"class", "id"} else (key, value)
+                             for key, value in attrs]
+            super().handle_starttag(tag, attrs)
+    parser = FieldParser()
+    parser.feed(body)
+    values = set(parser.date_values)
+    return next(iter(values)) if len(values) == 1 else ""
+
+
+def adviser_fields(body):
+    """Read the publisher's Next.js article data without executing JavaScript."""
+    scripts = re.findall(
+        r'<script\b[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script\s*>',
+        body, re.S | re.I,
+    )
+    if len(scripts) != 1:
+        return "", None, ""
+    try:
+        stack = [json.loads(scripts[0])]
+    except ValueError:
+        return "", None, ""
+    found = []
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if all(isinstance(node.get(k), str) for k in ("articleTitle", "sendTime", "articleBody")):
+                found.append(node)
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(node)
+    if len(found) != 1:
+        return "", None, ""
+    row = found[0]
+    title = scoped_text(body, "print-sub-title")
+    if not title or title != crawler.clean_title(row["articleTitle"]):
+        return "", None, ""
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", row["sendTime"])
+    date_value = valid_date(match[1]) if match else None
+    return title, date_value, scoped_text(body, "print-body")
+
+
+def participant_fields(parser, body):
+    if parser == "deheheng":
+        return adviser_fields(body)
+    if parser == "huacontrol":
+        title = scoped_text(body, "newsDetTit")
+        date_text = scoped_text(body, "newsDeTime")
+        match = re.fullmatch(r"发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2})(?:\s*分享\s*[：:])?", date_text)
+        return title, valid_date(match[1]) if match else None, scoped_text(body, "newsDeBot")
+    title = scoped_text(body, "t1", required_classes=("f_32", "fbd"))
+    date_text = scoped_text(body, "tim")
+    match = re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_text)
+    return title, valid_date(date_text) if match else None, scoped_text(body, "edit")
 
 
 def extract_evidence(spec, body):
@@ -112,10 +194,20 @@ def extract_evidence(spec, body):
             date_value = valid_date(match[1].replace(".", "-"))
             text = match.group(0)
         date_kind = "repository-update-date"
+    elif parser in {"deheheng", "huacontrol", "zjfh"}:
+        title, date_value, detail = participant_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(marker.casefold() in detail.casefold()
+                                 for marker in spec.get("bodyMarkers", (spec["company"],))):
+            return {"status": "detail-body-unverified"}
     else:
         raise ValueError("unsupported direct-evidence parser")
     if not date_value:
         return {"status": "date-unverified"}
+    if spec.get("expectedDate") and date_value != spec["expectedDate"]:
+        return {"status": "date-changed-needs-review", "sourceDate": date_value,
+                "dateKind": date_kind}
     if not all(marker.casefold() in text.casefold() for marker in spec["markers"]):
         return {"status": "entity-or-event-marker-missing", "sourceDate": date_value,
                 "dateKind": date_kind}
@@ -152,6 +244,9 @@ def fetch_document(url):
 
 def observe(spec, fetch):
     row = {key: spec[key] for key in ("company", "kind", "parser", "url")}
+    for key in ("scope", "priorSourceId"):
+        if key in spec:
+            row[key] = spec[key]
     try:
         body = fetch(spec["url"])
     except Exception as exc:
