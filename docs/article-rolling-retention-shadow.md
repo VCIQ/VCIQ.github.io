@@ -379,6 +379,29 @@ DeepSeek built-in newsroom returned HTTP 404; no alternative endpoint
 was silently substituted. Its dated official changelog requires a
 distinct, reviewed integration contract.
 
+### DeepSeek dated changelog trial
+
+The actual first-party [API changelog](https://api-docs.deepseek.com/updates/)
+is readable. On 2026-12-02 the bounded shadow parser observed 25 dated
+sections with distinct, publisher-supplied self-link anchors; all 25
+passed section-date and nonempty-body checks. Latest section date
+was 2026-11-13. This is a page-wide historical inventory, not 25 recent
+articles. The existing #693 bounded dated-changelog research remains
+separate and unchanged.
+
+```sh
+python -m tools.audit_deepseek_changelog --stdout-only
+```
+
+Both crawler.normalize_url and snapshot_retention.canonical_article_url
+remove fragments, reducing the 25 observed section URLs to one key each.
+The shadow parser therefore keeps date/anchor/body fingerprints as
+section receipts without exporting any ordinary articles. Do not invent
+query parameters to manufacture uniqueness. A reviewed section identity
+and downstream deduplication contract is required before registration
+or replacement of the broken newsroom. No official registry or production
+normalizer was changed. The stdout-only report is not a private archive.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
