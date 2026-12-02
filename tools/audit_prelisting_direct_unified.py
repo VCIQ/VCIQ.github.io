@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seven-site, research-only URL receipt ledger; output JSON, never publish.
+"""Seven- or eleven-site research-only URL receipt ledger; never publish.
 
 Keeps a verified baseline and a separate queue of substantive observations.
 A bounded scan can add receipts but cannot delete absent or failed receipts.
@@ -18,11 +18,13 @@ from concurrent.futures import ThreadPoolExecutor
 from . import audit_prelisting_direct_shadow as shadow
 from . import audit_prelisting_direct_incremental as old
 from . import audit_prelisting_direct_expanded as expanded
+from . import audit_prelisting_direct_cohort3 as cohort3
 
 FLAGS = {"reviewOnly": True, "notForAutomatedIngestion": True}
 ZERO = {"productionWrites": 0, "canonicalEventIdsAssigned": 0, "goldPromotions": 0}
 SITES = {c: ("legacy", k, u) for c, u, k in shadow.SITES}
 SITES.update({v[0]: ("expanded", k, v[1]) for k, v in expanded.SITES.items()})
+ELEVEN_SITES = {**SITES, **{v[0]: ("third", k, v[1]) for k, v in cohort3.SITES.items()}}
 META = ("title", "publishedAt", "categoryHint", "sourceRole", "originHint", "originIndependence")
 HEX = re.compile(r"[0-9a-f]{64}")
 BASE_FIELDS = ("url", "company", "publishedAt", "title", "htmlSha256", "bodyLength", "categoryHint")
@@ -43,10 +45,11 @@ def boundary(obj):
             "unexpected production or Gold action")
 
 
-def identity(company, url):
-    require(company in SITES and isinstance(url, str), "unknown company or URL")
-    family, kind, base = SITES[company]
+def identity(company, url, registry=SITES):
+    require(company in registry and isinstance(url, str), "unknown company or URL")
+    family, kind, base = registry[company]
     canonical = (shadow.detail_url(kind, base, url) if family == "legacy"
+                 else cohort3.scoped_url(kind, url) if family == "third"
                  else expanded.scoped_url(kind, url))
     require(canonical == url, "URL outside exact registered detail scope")
     # Preserve the actual fetched URL in the receipt; slash variants on the
@@ -54,10 +57,10 @@ def identity(company, url):
     return url.rstrip("/") if kind == "elibot" else url
 
 
-def verified(company, row, day, bounded=True):
-    family, _, _ = SITES[company]
+def verified(company, row, day, bounded=True, registry=SITES):
+    family, _, _ = registry[company]
     require(row.get("company") == company, "company mismatch")
-    identity(company, row.get("url"))
+    identity(company, row.get("url"), registry)
     published = safe_date(row.get("publishedAt"))
     require(published <= day and (not bounded or (day-published).days <= 45),
             "publication date outside allowed window")
@@ -92,7 +95,7 @@ def verified(company, row, day, bounded=True):
                 and row["bodyFingerprintVersion"] == 1
                 and isinstance(row.get("bodySha256"), str)
                 and HEX.fullmatch(row["bodySha256"]), "invalid body fingerprint")
-    if family == "expanded":
+    if family != "legacy":
         require(row.get("sourceRole") == "company_news"
                 and row.get("originIndependence") == "unverified"
                 and (row.get("originHint") is None or isinstance(row["originHint"], str)),
@@ -100,11 +103,15 @@ def verified(company, row, day, bounded=True):
     return {k: row[k] for k in BASE_FIELDS + OPTIONAL if k in row}
 
 
-def empty_state():
-    return {"schemaVersion": 2, **FLAGS, "sites": {
+def state_version(registry):
+    return 3 if registry == ELEVEN_SITES else 2
+
+
+def empty_state(registry=SITES):
+    return {"schemaVersion": state_version(registry), **FLAGS, "sites": {
         c: {"indexUrl": v[2], "lastAttemptAsOf": None, "lastCompleteBoundedScanAsOf": None,
             "entries": {}, "pending": {}}
-        for c, v in SITES.items()}}
+        for c, v in registry.items()}}
 
 
 def signature(observation):
@@ -119,12 +126,12 @@ def signature(observation):
                                      separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def validate_state(state, day):
+def validate_state(state, day, registry=SITES):
     boundary(state)
-    require(state.get("schemaVersion") == 2 and isinstance(state.get("sites"), dict)
-            and set(state["sites"]) == set(SITES), "state site/schema mismatch")
+    require(state.get("schemaVersion") == state_version(registry) and isinstance(state.get("sites"), dict)
+            and set(state["sites"]) == set(registry), "state site/schema mismatch")
     for c, s in state["sites"].items():
-        require(s.get("indexUrl") == SITES[c][2], "state index changed")
+        require(s.get("indexUrl") == registry[c][2], "state index changed")
         require(isinstance(s.get("entries"), dict) and isinstance(s.get("pending"), dict),
                 "invalid ledger maps")
         attempted = s.get("lastAttemptAsOf")
@@ -135,14 +142,14 @@ def validate_state(state, day):
             require(attempted is not None and safe_date(complete) <= safe_date(attempted),
                     "invalid complete cursor")
         for key, entry in s["entries"].items():
-            require(identity(c, verified(c, entry, day, False)["url"]) == key, "receipt key mismatch")
+            require(identity(c, verified(c, entry, day, False, registry)["url"], registry) == key, "receipt key mismatch")
             require(safe_date(entry["publishedAt"]) <= safe_date(entry["firstSeenAsOf"])
                     <= safe_date(entry["lastVerifiedAsOf"]) <= day, "invalid receipt history")
             require(attempted is not None and safe_date(entry["lastVerifiedAsOf"]) <= safe_date(attempted),
                     "receipt newer than scan cursor")
         for key, obs in s["pending"].items():
             require(obs.get("receiptKey") in s["entries"] and obs.get("company") == c
-                    and identity(c, obs.get("url")) == obs["receiptKey"]
+                    and identity(c, obs.get("url"), registry) == obs["receiptKey"]
                     and key == signature(obs) and obs.get("kind") in
                     {"material_change", "legacy_unverified_change", "previous_receipt_filtered"},
                     "invalid pending observation")
@@ -153,29 +160,33 @@ def validate_state(state, day):
             require(obs.get("goldEligible") is False and obs.get("canonicalEventId") is None
                     and obs.get("financingFactsAdjudicated") is False, "pending violates boundary")
             if obs["kind"] != "previous_receipt_filtered":
-                verified(c, obs, day, False)
+                verified(c, obs, day, False, registry)
             else:
                 require(obs.get("reason") in FILTERS, "unknown filtered observation")
                 safe_date(obs.get("publishedAt"))
     return state
 
 
-def migrate(previous, day):
+def migrate(previous, day, registry=SITES):
     if previous is None:
-        return empty_state()
+        return empty_state(registry)
     if "nextState" in previous:
         previous = previous["nextState"]
-    if previous.get("schemaVersion") == 2:
-        return deepcopy(validate_state(previous, day))
-    old.validate_state(previous, day)
-    state = empty_state()
+    if previous.get("schemaVersion") == state_version(registry):
+        return deepcopy(validate_state(previous, day, registry))
+    if previous.get("schemaVersion") == 2 and registry == ELEVEN_SITES:
+        validate_state(previous, day, SITES)
+    else:
+        require(previous.get("schemaVersion") == 1, "state downgrade or unsupported schema")
+        old.validate_state(previous, day)
+    state = empty_state(registry)
     for c, site in previous["sites"].items():
         state["sites"][c].update(deepcopy(site))
-    return validate_state(state, day)
+    return validate_state(state, day, registry)
 
 
-def site_status(company, site):
-    family, _, _ = SITES[company]
+def site_status(company, site, registry=SITES):
+    family, _, _ = registry[company]
     rows = site.get("articles")
     require(isinstance(rows, list), "invalid scan rows")
     if family == "legacy":
@@ -186,6 +197,8 @@ def site_status(company, site):
     fetch = site.get("indexFetch", {})
     if fetch.get("status") != "ok" or str(fetch.get("http")) != "200":
         require(not rows, "failed index contains receipts")
+        if family == "third":
+            require(not site.get("historicalRouteChecks"), "failed index contains historical checks")
         return "access_limited" if fetch.get("status") == "access_limited" or str(fetch.get("http")) in {"403", "429"} else "index_failed"
     fields = ("scopedDetailUrls", "indexDateConflict", "indexOutsideWindow",
               "indexDateMissing", "eligibleForDetail", "omittedByLimit")
@@ -204,6 +217,48 @@ def site_status(company, site):
     return "complete_bounded_scan"
 
 
+def third_route_status(company, site, day, status, registry):
+    """Validate third-cohort history separately; never add it to the ledger.
+
+    A complete index with no validated detail is not a completed route check.
+    """
+    history = site.get("historicalRouteChecks")
+    require(isinstance(history, list) and len(history) <= 1, "invalid historical route checks")
+    if status in {"index_failed", "access_limited", "uncertain_empty_index"}:
+        require(not history, "unavailable index contains historical checks")
+        return status
+    if history:
+        require(not site["articles"] and site["eligibleForDetail"] == 0,
+                "historical probe exceeds detail budget")
+    _, kind, _ = registry[company]
+    route_verified = False
+    for row in site["articles"] + history:
+        require(isinstance(row, dict), "invalid detail receipt")
+        identity(company, row.get("url"), registry)
+        if any(row is h for h in history):
+            require(row["url"] == cohort3.HISTORY.get(kind), "historical probe URL mismatch")
+            require(row.get("status") in BAD_DETAILS | {"outside_window"}, "invalid historical probe status")
+        if row.get("status") in {"review_candidate"} | FILTERS:
+            require(row.get("reviewOnly") is True and row.get("notForAutomatedIngestion") is True
+                    and row.get("goldEligible") is False and row.get("eventDate") is None
+                    and row.get("canonicalEventId") is None and row.get("financingFactsAdjudicated") is False,
+                    "invalid third-cohort research flags")
+            published = safe_date(row.get("publishedAt"))
+            require((row.get("indexDate") == row["publishedAt"] and row.get("dateEvidence") == "index_and_detail")
+                    or (row.get("indexDate") is None and row.get("dateEvidence") == "detail_only"),
+                    "third-cohort publication date evidence mismatch")
+            age = (day - published).days
+            if row["status"] == "outside_window":
+                require(age > 45, "false third-cohort historical date")
+            else:
+                require(0 <= age <= 45, "invalid third-cohort recent date")
+            verified(company, row, day, False, registry)
+            route_verified = True
+    if not route_verified or any(h.get("status") != "outside_window" for h in history):
+        return "partial"
+    return status
+
+
 def queue(target, company, key, observation, kind, day):
     obs = {**observation, "kind": kind, "company": company, "receiptKey": key,
            "goldEligible": False, "canonicalEventId": None, "financingFactsAdjudicated": False}
@@ -214,34 +269,40 @@ def queue(target, company, key, observation, kind, day):
     return prior is None
 
 
-def reconcile(two, five, previous=None):
-    for scan, family, budget in ((two, "legacy", shadow.MAX_DETAILS), (five, "expanded", expanded.MAX_DETAILS)):
+def reconcile(two, five, previous=None, third=None):
+    registry = ELEVEN_SITES if third is not None else SITES
+    scans = [(two, "legacy", shadow.MAX_DETAILS), (five, "expanded", expanded.MAX_DETAILS)]
+    if third is not None:
+        scans.append((third, "third", cohort3.MAX_DETAILS))
+    for scan, family, budget in scans:
         boundary(scan)
         require(scan.get("schemaVersion") == 1 and scan.get("windowDays") == 45
                 and scan.get("maxDetailsPerSite") == budget, "scan schema/budget mismatch")
         require(isinstance(scan.get("sites"), list), "missing scan sites")
-        expected = {c for c, v in SITES.items() if v[0] == family}
+        expected = {c for c, v in registry.items() if v[0] == family}
         require(len(scan["sites"]) == len(expected) and
                 {s.get("company") for s in scan["sites"]} == expected, "scan company scope mismatch")
-    require(two.get("asOf") == five.get("asOf"), "scan dates disagree")
+    require(all(scan.get("asOf") == two.get("asOf") for scan, _, _ in scans), "scan dates disagree")
     day = safe_date(two["asOf"])
     stamp = day.isoformat()
-    state = migrate(previous, day)
+    state = migrate(previous, day, registry)
     results = []
-    for site in two["sites"] + five["sites"]:
+    for site in [s for scan, _, _ in scans for s in scan["sites"]]:
         c = site["company"]
-        family, kind, base = SITES[c]
+        family, kind, base = registry[c]
         require(site.get("indexUrl") == base, "index URL mismatch")
-        if family == "expanded":
+        if family != "legacy":
             require(site.get("site") == kind, "adapter identity mismatch")
         target = state["sites"][c]
-        status = site_status(c, site)
+        status = site_status(c, site, registry)
+        if family == "third":
+            status = third_route_status(c, site, day, status, registry)
         counts = {k: 0 for k in ("newUrls", "unchangedUrls", "htmlOnlyChangedUrls",
                                  "bodyBaselineInitializedUrls", "newPendingObservations",
                                  "repeatedPendingObservations", "heldOrFailedDetails", "filteredDetails")}
         seen = set()
         for row in site["articles"]:
-            key = identity(c, row.get("url"))
+            key = identity(c, row.get("url"), registry)
             require(key not in seen, "duplicate receipt identity")
             seen.add(key)
             prior = target["entries"].get(key)
@@ -267,7 +328,7 @@ def reconcile(two, five, previous=None):
             if row["status"] != "review_candidate":
                 counts["heldOrFailedDetails"] += 1
                 continue
-            got = verified(c, row, day)
+            got = verified(c, row, day, registry=registry)
             if prior is None:
                 counts["newUrls"] += 1
                 target["entries"][key] = {**got, "firstSeenAsOf": stamp, "lastVerifiedAsOf": stamp}
@@ -303,45 +364,55 @@ def reconcile(two, five, previous=None):
                         "retainedVerifiedUrls": len(target["entries"]),
                         "pendingObservations": len(target["pending"]),
                         "lastCompleteBoundedScanAsOf": target["lastCompleteBoundedScanAsOf"]})
-    validate_state(state, day)
-    return {"schemaVersion": 2, **FLAGS, **ZERO, "asOf": stamp, "sites": results,
+    validate_state(state, day, registry)
+    return {"schemaVersion": state_version(registry), **FLAGS, **ZERO, "asOf": stamp, "sites": results,
             "allBoundedScansComplete": all(s["status"] == "complete_bounded_scan" for s in results),
             "nextState": state, "limits": "URL-level evidence only; no event deduplication or production approval."}
 
 
-def live_scans(day):
+def live_scans(day, include_third=False):
+    registry = ELEVEN_SITES if include_third else SITES
     def task(item):
         c, (family, kind, index) = item
         return family, (shadow.run_site(c, index, kind, day) if family == "legacy"
+                        else cohort3.run_site(kind, day) if family == "third"
                         else expanded.run_site(kind, day))
     with ThreadPoolExecutor(max_workers=2) as pool:
-        rows = list(pool.map(task, SITES.items()))
+        rows = list(pool.map(task, registry.items()))
+    families = [("legacy", shadow.MAX_DETAILS), ("expanded", expanded.MAX_DETAILS)]
+    if include_third:
+        families.append(("third", cohort3.MAX_DETAILS))
     return tuple({"schemaVersion": 1, **FLAGS, **ZERO, "asOf": day.isoformat(),
                   "windowDays": 45, "maxDetailsPerSite": budget,
                   "sites": [row for name, row in rows if name == family]}
-                 for family, budget in (("legacy", shadow.MAX_DETAILS), ("expanded", expanded.MAX_DETAILS)))
+                 for family, budget in families)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--legacy-scan", type=Path)
     p.add_argument("--expanded-scan", type=Path)
+    p.add_argument("--third-scan", type=Path)
+    p.add_argument("--eleven", action="store_true", help="include the third cohort in live mode")
     p.add_argument("--live", action="store_true")
     p.add_argument("--prior-state", type=Path)
     p.add_argument("--as-of", type=safe_date)
     args = p.parse_args()
     prior = json.loads(args.prior_state.read_text(encoding="utf-8")) if args.prior_state else None
     if args.live:
-        require(args.legacy_scan is None and args.expanded_scan is None, "live and saved scans are exclusive")
+        require(args.legacy_scan is None and args.expanded_scan is None and args.third_scan is None, "live and saved scans are exclusive")
         day = args.as_of or datetime.now(timezone.utc).date()
-        migrate(prior, day)  # validate before any network call
-        two, five = live_scans(day)
+        migrate(prior, day, ELEVEN_SITES if args.eleven else SITES)  # validate before any network call
+        scans = live_scans(day, include_third=args.eleven)
+        two, five = scans[:2]
+        third = scans[2] if args.eleven else None
     else:
-        require(args.legacy_scan is not None and args.expanded_scan is not None and args.as_of is None,
+        require(args.legacy_scan is not None and args.expanded_scan is not None and args.as_of is None and not args.eleven,
                 "provide both saved scans or --live")
         two, five = (json.loads(path.read_text(encoding="utf-8"))
                      for path in (args.legacy_scan, args.expanded_scan))
-    result = reconcile(two, five, prior)
+        third = json.loads(args.third_scan.read_text(encoding="utf-8")) if args.third_scan else None
+    result = reconcile(two, five, prior, third=third)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["allBoundedScansComplete"] else 2
 
