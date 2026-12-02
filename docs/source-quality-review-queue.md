@@ -1,8 +1,8 @@
 # 信源人工质量抽样队列
 
-周期：`2026-11`；信源健康快照：`2026-11-01T04:51:00+00:00`。
+周期：`2026-12`；信源健康快照：`2026-12-01T15:39:59+00:00`。
 
-目标为每个来源累计 **20** 条人工审查记录。当前有 **3** 个来源已具备足量候选，**989** 个来源仍缺少可审记录。
+目标为每个来源累计 **20** 条人工审查记录。当前有 **3** 个来源已具备足量候选，**1048** 个来源仍缺少可审记录。
 
 ## 审核规则
 
@@ -19,84 +19,90 @@
 | 上海证券交易所 | A | 0/20 | 20 | 1 | 记录不足 | `09e71bb6e39f1bd3` |
 | 深圳证券交易所 | A | 0/20 | 20 | 0 | 记录不足 | `79d81b93ce9ef8d8` |
 | 美国证券交易委员会 SEC | A | 0/20 | 20 | 0 | 记录不足 | `630e8adb9e4fccb2` |
-| Alibaba Group 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `c75cbf194df5b40f` |
+| Alibaba Group 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `bd31876b402e4a92` |
 | Alibaba Group 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `f048d2b6eefe7a58` |
 | AliExpress 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `14f3db6314bc0885` |
-| AliExpress 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `f3032f7216d5ba9c` |
-| Allen Institute 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `c9634fc6997ceba3` |
-| AMD Newsroom | B | 0/20 | 20 | 16 | 记录不足 | `4b2c8ac44a14dfb4` |
-| AMD 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `f587d2a9cc4ae38d` |
-| Anduril Industries 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `dd4fee2784fb6414` |
-| Anthropic | B | 0/20 | 20 | 6 | 记录不足 | `c2386cb723eda5b2` |
-| Anthropic | B | 0/20 | 20 | 5 | 记录不足 | `a977b6969ade2e1c` |
-| Anthropic 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `3923e3acf1e4755d` |
-| arXiv · Core AI companies | B | 0/20 | 20 | 8 | 记录不足 | `5015349271074341` |
-| ASML 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `7b2e1d2556763609` |
-| Aurora Innovation 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `cac901da1a9ea146` |
+| AliExpress 官方网站 | B | 0/20 | 20 | 7 | 记录不足 | `16edd8cbefbf3c61` |
+| Allen Institute 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `0f2644007fbf6c9a` |
+| AMD Newsroom | B | 0/20 | 20 | 16 | 记录不足 | `78b9411f17ff835a` |
+| AMD 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `ef557ed2800eacad` |
+| Andrej Karpathy | B | 0/20 | 20 | 0 | 记录不足 | `94a6b44aa75d287b` |
+| Anduril Industries 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `3542e8436d20cd61` |
+| Anthropic | B | 0/20 | 20 | 6 | 记录不足 | `ec0f7993d3118a7e` |
+| Anthropic | B | 0/20 | 20 | 5 | 记录不足 | `515c7e949e1c4bbb` |
+| Anthropic 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `e7fef0d0ff520dec` |
+| arXiv · Core AI companies | B | 0/20 | 20 | 8 | 记录不足 | `0ef5c2a271e4fafc` |
+| ASML 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `95fe4ed77593666e` |
+| Aurora Innovation 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `541ebd8b16d16f7a` |
 | Axiom Space 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `121a5231de2cee27` |
-| Cartesia 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `fe986346af06e69b` |
-| CATL | B | 0/20 | 20 | 8 | 记录不足 | `c80b7afb8ef447de` |
+| Cartesia 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `7f08ea2f21f64c21` |
+| CATL | B | 0/20 | 20 | 4 | 记录不足 | `33f09cd2e69774c9` |
 | Cerebras Systems | B | 0/20 | 20 | 0 | 记录不足 | `77b30b8a88051252` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `577856b2048b3f6d` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `7b41847bd48a261e` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `d12a01499bac284c` |
 | Cerebras Systems 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `4eaa13e5dfbed84c` |
 | Commonwealth Fusion Systems 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `22309084a7a95cff` |
-| Coursera 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `c9e4d735f67257b5` |
+| Coursera 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `77ecda990ee3a78b` |
 | Databricks 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `609c3ff8e611bcc3` |
 | DeepSeek | B | 0/20 | 20 | 0 | 记录不足 | `6f7ac1823da81d2e` |
-| DeepSeek 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `38e8e7527f84ad1e` |
-| Demis Hassabis | B | 0/20 | 20 | 0 | 记录不足 | `11d0129584e9072e` |
-| Figure AI | B | 0/20 | 20 | 4 | 记录不足 | `8f16e09e213b89d2` |
-| Figure AI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `093bd0070133b59f` |
-| Form Energy 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `d9c4551b498f3333` |
+| DeepSeek 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `803bf3d356a488ee` |
+| Demis Hassabis | B | 0/20 | 20 | 1 | 记录不足 | `4d2e31334ad43067` |
+| EHang 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `3fe6feefeb0c26b9` |
+| EHang 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `a72808719518162f` |
+| Figure AI | B | 0/20 | 20 | 0 | 记录不足 | `889393fb69a5b305` |
+| Figure AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `b4e1609ddf650d93` |
+| Form Energy 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `3ab717f3d8655282` |
 | Founders Fund · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `72a885255cad56d1` |
+| Geo Group 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `f29336d173e8285b` |
 | Glean 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `8955a0c76b81e41a` |
-| Google AI | B | 0/20 | 20 | 10 | 记录不足 | `9b967beee416de91` |
-| Google DeepMind | B | 0/20 | 20 | 10 | 记录不足 | `fd645dd7032ef172` |
-| Google DeepMind | B | 0/20 | 20 | 3 | 记录不足 | `dd7d2a346ca681fb` |
-| Google DeepMind | B | 0/20 | 20 | 5 | 记录不足 | `f95c2c226130e391` |
+| Google AI | B | 0/20 | 20 | 9 | 记录不足 | `9bb133742065d54d` |
+| Google DeepMind | B | 0/20 | 20 | 10 | 记录不足 | `4131bcd9f8e9eab8` |
+| Google DeepMind | B | 0/20 | 20 | 1 | 记录不足 | `7777ea81af000d2a` |
+| Google DeepMind | B | 0/20 | 20 | 5 | 记录不足 | `a555281f4d6a48cd` |
 | Google 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `d3ab2de1f60c4c51` |
-| Google 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `7f5249f68ce29d5c` |
-| Google 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `c72519a0258f039a` |
+| Google 官方动态 | B | 0/20 | 20 | 5 | 记录不足 | `322abb8550ce640f` |
+| Google 官方网站 | B | 0/20 | 20 | 2 | 记录不足 | `2cc5544e3a0e4709` |
 | Groq 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `cba6fb32c971d9cb` |
-| Harvey 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `98b2fd767dacd191` |
-| Helion Energy 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `4b42e30c7a257aec` |
-| Horizon3 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `d9e66509933081f0` |
-| Intuitive Surgical 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `cd4a83be056a83fc` |
-| IonQ | B | 0/20 | 20 | 9 | 记录不足 | `b70561b130c8cf65` |
-| IonQ 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `85ba6807c3d6b20b` |
-| Joby Aviation 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `cbace9f204ffff47` |
+| Harvey 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `ac38960a7997afa5` |
+| Helion Energy 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `0b63326de6cb5811` |
+| Horizon3 官方动态 | B | 0/20 | 20 | 5 | 记录不足 | `83754975e3ab2191` |
+| Intuitive Surgical 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `0abca96755e4810f` |
+| Intuitive Surgical 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `1e06cd2cdc62f1aa` |
+| Intuitive Surgical 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `8fc8c461785181ec` |
+| IonQ | B | 0/20 | 20 | 6 | 记录不足 | `85c62de8ac4546ab` |
+| IonQ 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `da8991d1b950d9c1` |
+| Joby Aviation 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `2549be01b58b2c74` |
 | Kleiner Perkins · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `f7fee307e61af721` |
 | Lazada 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `38e572c3a964fe5b` |
-| Lazada 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `a6f8710377754f07` |
+| Lazada 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `1a04dbf8f639caa6` |
 | Lightspeed Venture Partners · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `98cff7d33f01cce9` |
 | Manifold Bio 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `966ef5f3a286c540` |
 | MiniMax | B | 0/20 | 20 | 0 | 记录不足 | `e1517be14d06cdb7` |
-| MiniMax 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `82b89403d90df10c` |
-| Mobileye 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `7c09e66fc7b197ee` |
-| Modular 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `1d5daf074c545e47` |
-| OLIX 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `773351a227b7fdc9` |
-| Omilia 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `efdcfbb249cf6955` |
-| OpenAI | B | 0/20 | 20 | 4 | 记录不足 | `bdfed0456726ca1b` |
-| OpenAI | B | 0/20 | 20 | 5 | 记录不足 | `8a8de2000f0aed42` |
-| OpenAI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `7f56e95d68fdaff3` |
-| OpenAI 官方新闻 | B | 0/20 | 20 | 16 | 记录不足 | `c676957bd4d6c35b` |
+| MiniMax 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `2c6f1b086ea0ee14` |
+| Mobileye 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `666c7798b92461ac` |
+| Modular 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `65d7d6788608d346` |
+| OLIX 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `704b8c63d3e81641` |
+| Omilia 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `a5424a8a907326cf` |
+| OpenAI | B | 0/20 | 20 | 4 | 记录不足 | `c1920119b7cdfc54` |
+| OpenAI | B | 0/20 | 20 | 5 | 记录不足 | `5b79446628f89c38` |
+| OpenAI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `8f83eab02e36d396` |
+| OpenAI 官方新闻 | B | 0/20 | 20 | 16 | 记录不足 | `5afe27ec4b91f224` |
 | Perplexity 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `ff22b92ab74ddce8` |
-| Pony.ai Investor Relations | B | 0/20 | 20 | 3 | 记录不足 | `d79c3621badcaa49` |
-| PR Newswire Consumer Technology | B | 0/20 | 20 | 6 | 记录不足 | `6d1895f3662f0faf` |
-| PsiQuantum 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `96464ede6fd5727a` |
-| Reach Capital 官方动态 | B | 0/20 | 20 | 5 | 记录不足 | `fcb4ee3993598530` |
-| Recursion Pharmaceuticals 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `840715263d0f33f5` |
-| Redwood Materials 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `326188fd424d0d8f` |
+| Pony.ai Investor Relations | B | 0/20 | 20 | 7 | 记录不足 | `dbedf91ebb7f846a` |
+| PR Newswire Consumer Technology | B | 0/20 | 20 | 6 | 记录不足 | `130586a184a12d29` |
+| PsiQuantum 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `7b3da8f304a50308` |
+| Reach Capital 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `f66cc7cbebabac03` |
+| Recursion Pharmaceuticals 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `24716ff8c6ee157a` |
+| Redwood Materials 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `99f94b286b25962b` |
 | Relativity Space 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `29c381de752e380f` |
-| Rigetti Computing 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `822cf84505e8c80a` |
-| Rocket Lab Investor Relations | B | 0/20 | 20 | 8 | 记录不足 | `37e84d65a19d6932` |
+| Rigetti Computing 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `1bb80673d9fe1115` |
+| Rocket Lab Investor Relations | B | 0/20 | 20 | 10 | 记录不足 | `41da5b0826d3d798` |
 | Rocket Lab 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `77724e934eaa73a4` |
-| SambaNova Systems 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `16953aa327a5ffe8` |
-| Scale AI | B | 0/20 | 20 | 4 | 记录不足 | `0563ca0e6587836d` |
-| Scale AI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `2f665fc1199b43e5` |
-| Shield AI 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `3f3c717c9233392b` |
+| SambaNova Systems 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `625cf1bc38c5c508` |
+| Scale AI | B | 0/20 | 20 | 0 | 记录不足 | `59c5204e6b81208b` |
+| Scale AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `8c779a20b6ea6a27` |
+| Shield AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `cb7d1c79ea7a5920` |
 | Shopify 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `f2fdedcdb46f85b5` |
 | Shopify 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `c5de1fb0e02dc3a7` |
 | Shopify 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `2ddbee055a110ae8` |
@@ -104,15 +110,9 @@
 | SpaceX | B | 0/20 | 20 | 0 | 记录不足 | `e78bdebae031095b` |
 | SpaceX 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `2ee599802d278cc1` |
 | Tempus AI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `a6111d51beea3380` |
-| The Washington Post | B | 0/20 | 20 | 10 | 记录不足 | `e5f6b95e3e285dd3` |
+| The Washington Post | B | 0/20 | 20 | 10 | 记录不足 | `6875eba7ffcf8911` |
 | The Washington Post | B | 0/20 | 20 | 0 | 记录不足 | `f7efb455dec04697` |
 | Upstage 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `eaf4eef74aaa21d1` |
-| Varda Space Industries 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `bb603f44803396fe` |
-| WeRide Investor Relations | B | 0/20 | 20 | 7 | 记录不足 | `7cc15f1a76941679` |
-| xAI | B | 0/20 | 20 | 10 | 记录不足 | `69709675610ace1a` |
-| xAI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `20a376500412b439` |
-| Y Combinator · 核心团队页 | B | 0/20 | 20 | 4 | 记录不足 | `4bf2ef81f7965993` |
-| 东方财富 · 生物科技信源 | B | 0/20 | 20 | 0 | 记录不足 | `d6eb8c097e4eaf9a` |
 
 这里只展示前 100 个来源；完整队列见 JSON 文件。
 
@@ -333,11 +333,11 @@
 
 ## Alibaba Group 官方动态
 
-`sourceId=official-user-alibaba-group` · 还需审核 `20` 条 · `sampleDigest=c75cbf194df5b40f`
+`sourceId=official-user-alibaba-group` · 还需审核 `20` 条 · `sampleDigest=bd31876b402e4a92`
 
-1. **Precio Bajo Alibaba en Español Tamaño Compacto y Discreto | Alibaba. com**
-   - `article` · `official-user-alibaba-group-f69f60ed1fc75cca` · 2026-10-28 · Alibaba Group
-   - https://spanish.alibaba.com/g/alibaba-in-spanish.html
+1. **Sell on Alibaba.com B2B platform today**
+   - `article` · `official-user-alibaba-group-5caef2be3fcb37f4` · 2026-11-19 · Alibaba Group
+   - https://us.alibaba.com/
 
 ## Alibaba Group 官方网站
 
@@ -353,216 +353,250 @@
 
 ## AliExpress 官方网站
 
-`sourceId=user-source-source-auto-aliexpress` · 还需审核 `20` 条 · `sampleDigest=f3032f7216d5ba9c`
+`sourceId=user-source-source-auto-aliexpress` · 还需审核 `20` 条 · `sampleDigest=16edd8cbefbf3c61`
 
-当前没有可追溯的精确匹配记录。
+1. **AliExpress - CAPTCHA Verification**
+   - `article` · `user-source-source-auto-aliexpress-62a0355dfdb54327` · 2026-12-01 · AliExpress
+   - https://world.aliexpress.com/
+2. **AliExpress - Compra online de Electrónica, Moda, Casa y jardín ...**
+   - `article` · `user-source-source-auto-aliexpress-35008904cde11cbd` · 2026-12-01 · AliExpress
+   - https://mx.aliexpress.com/
+3. **sign in to My AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-1e3a4b26ec15354c` · 2026-12-01 · AliExpress
+   - https://login.aliexpress.com/
+4. **AliExpress | Shop All Categories | Clothing, Electronics, Home & More**
+   - `article` · `user-source-source-auto-aliexpress-e363642ecf5edc05` · 2026-11-30 · AliExpress
+   - https://inbusiness.aliexpress.com/category/en/all/index_1.html
+5. **AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-d3fec6cdc5dc7f84` · 2026-11-30 · AliExpress
+   - https://m.aliexpress.com/p/sharer-msite/index.html?_immersiveMode=true
+6. **AliExpress - Online Shopping for Popular Electronics, Fashion, Home ...**
+   - `article` · `user-source-source-auto-aliexpress-cb838bcc22ad5f69` · 2026-11-30 · AliExpress
+   - https://a.aliexpress.com/
+7. **AliExpress - Affordable Chinese Stores & Free Shipping - Online Shopping**
+   - `article` · `user-source-source-auto-aliexpress-b4289d596e8a8bd9` · 2026-11-30 · AliExpress
+   - https://www.aliexpress.com/
 
 ## Allen Institute 官方动态
 
-`sourceId=official-allen-institute` · 还需审核 `20` 条 · `sampleDigest=c9634fc6997ceba3`
+`sourceId=official-allen-institute` · 还需审核 `20` 条 · `sampleDigest=0f2644007fbf6c9a`
 
-1. **Education Resources from the Allen Institute**
-   - `article` · `official-allen-institute-f9012376aa343e2c` · 2026-09-18 · Allen Institute
-   - https://alleninstitute.org/education/resources
-2. **The Battle Within**
+1. **The Battle Within**
    - `article` · `official-allen-institute-057b25204248b725` · 2026-09-18 · Allen Institute
    - https://alleninstitute.org/articles/battle-within
 
 ## AMD Newsroom
 
-`sourceId=amd-newsroom` · 还需审核 `20` 条 · `sampleDigest=4b2c8ac44a14dfb4`
+`sourceId=amd-newsroom` · 还需审核 `20` 条 · `sampleDigest=78b9411f17ff835a`
 
-1. **AMD Expands AI and Cloud Infrastructure Collaboration with Oracle**
+1. **6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview**
+   - `article` · `amd-newsroom-c20914e4e0461062` · 2026-11-30 · AMD
+   - https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview
+2. **Microsoft Running Workload Validation with AMD Helios Rackscale Solution**
+   - `article` · `amd-newsroom-9c1fd5e74738361b` · 2026-11-23 · AMD
+   - https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution
+3. **AMD and Unsloth Bring NPU Support to 100+ Agentic AI Applications**
+   - `article` · `amd-newsroom-5fc8d80b479921c1` · 2026-11-19 · AMD
+   - https://newsroom.amd.com/news/amd-unsloth-bring-npu-support-agentic-ai-applications
+4. **Is Your Enterprise Data Infrastructure Ready for Agentic AI?**
+   - `article` · `amd-newsroom-543050d55e7c38b5` · 2026-11-18 · AMD
+   - https://newsroom.amd.com/news/is-your-enterprise-data-infrastructure-ready-for-agentic-ai
+5. **Neysa Scales AI Infrastructure in India with AMD Instinct MI350X GPUs on Tytan**
+   - `article` · `amd-newsroom-8d3dceeec41a8daf` · 2026-11-17 · AMD
+   - https://newsroom.amd.com/news/neysa-scales-ai-infrastructure-india
+6. **AMD Completes Acquisition of Taalas to Advance AI Inference Innovation**
+   - `article` · `amd-newsroom-824b4e2ddf2f256b` · 2026-11-17 · AMD
+   - https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation
+7. **AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission**
+   - `article` · `amd-newsroom-fa5fd15feb7f69e3` · 2026-11-16 · AMD
+   - https://newsroom.amd.com/news/amd-powered-lux-supercomputer-opens-scientific-users
+8. **AMD Completes Acquisition of World Labs**
+   - `article` · `amd-newsroom-36105f2cdc4a670e` · 2026-11-16 · AMD
+   - https://newsroom.amd.com/news/amd-completes-acquisition-world-labs
+9. **AMD Expands Frontier of Scientific Computing at SC26**
+   - `article` · `amd-newsroom-2c1eacd15e2a1a48` · 2026-11-16 · AMD
+   - https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing
+10. **AMD Advances the Instinct MI400 Series for AI and Scientific Computing**
+   - `article` · `amd-newsroom-23026d3063131bdb` · 2026-11-12 · AMD
+   - https://newsroom.amd.com/news/amd-advances-instinct-mi400-series-ai-scientific-computing
+11. **AI Is the New Electricity. And the Meter Is Running.**
+   - `article` · `amd-newsroom-712029407d6322a3` · 2026-11-11 · AMD
+   - https://newsroom.amd.com/news/ai-new-electricity-meter-running
+12. **AMD Showcases 6th Gen AMD EPYC Processors to Lead Next Era of AI and Enterprise Computing**
+   - `article` · `amd-newsroom-ea2bc9e807b6a340` · 2026-11-10 · AMD
+   - https://newsroom.amd.com/news/6th-gen-epyc-lead-ai-enterprise-computing
+13. **AMD Launches 6th Gen AMD EPYC Embedded Processors, Extending CPU Leadership**
+   - `article` · `amd-newsroom-9ff976c8a427b384` · 2026-11-10 · AMD
+   - https://newsroom.amd.com/news/2026-in-depth-embedded-epyc-venice
+14. **AMD EPYC Expands Its Leadership at the Foundation of AI**
+   - `article` · `amd-newsroom-1fc26f3020148054` · 2026-11-09 · AMD
+   - https://newsroom.amd.com/news/amd-epyc-expands-leadership-foundation-ai
+15. **AMD Reports Third Quarter 2026 Financial Results**
+   - `article` · `amd-newsroom-eda4b45a1acd8b33` · 2026-11-03 · AMD
+   - https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings
+16. **AMD Expands AI and Cloud Infrastructure Collaboration with Oracle**
    - `article` · `amd-newsroom-bcccb402c725dc50` · 2026-10-27 · AMD
    - https://newsroom.amd.com/news/amd-expands-ai-cloud-infrastructure-oracle
-2. **AMD and Intel Collaborate to Simplify AI Development on x86 CPUs with PyTorch**
-   - `article` · `amd-newsroom-e430582d96f8be9b` · 2026-10-20 · AMD
-   - https://newsroom.amd.com/news/amd-intel-collaborate-simplify-ai-development-on-x86-cpus-pytorch
-3. **AMD FSR Upscaling 4.1 Boosts Frames and Image Quality on More Devices**
-   - `article` · `amd-newsroom-0d2e5bb4830f0727` · 2026-10-20 · AMD
-   - https://newsroom.amd.com/news/amd-fsr-upscaling-4-1-boosts-frames-image-quality
-4. **From AI That Answers to AI That Acts**
-   - `article` · `amd-newsroom-2aa248434cf70afa` · 2026-10-19 · AMD
-   - https://newsroom.amd.com/news/ai-that-answers-ai-that-acts
-5. **EE Times Interview: Mark Papermaster on the Future of AI and Semiconductor Innovation (Video)**
-   - `article` · `amd-newsroom-a5f2a0e278e2332d` · 2026-10-15 · AMD
-   - https://newsroom.amd.com/news/ee-times-interview-mark-papermaster-future-a-video
-6. **OCP 2026 Keynote Replay: Building the Next Era of AI Infrastructure**
-   - `article` · `amd-newsroom-6e3224deb8e80a66` · 2026-10-13 · AMD
-   - https://newsroom.amd.com/news/ocp-2026-keynote-replay-next-era-ai-infrastructure
-7. **OCP 2026: AMD CEO Lisa Su Highlights Open Infrastructure for the Future of AI**
-   - `article` · `amd-newsroom-e5d708b337db899b` · 2026-10-12 · AMD
-   - https://newsroom.amd.com/news/ocp-2026-amd-ceo-lisa-su-keynote-takeaways
-8. **Introducing AMD Helion, Agentic AI Compute at Rack Scale**
-   - `article` · `amd-newsroom-81bae7f0839feb3e` · 2026-10-12 · AMD
-   - https://newsroom.amd.com/news/open-rack-blueprint-scale-agentic-ai
-9. **AMD Helios: Designing and Building the Future of AI Infrastructure (Videos)**
-   - `article` · `amd-newsroom-2f58b931d3be5036` · 2026-10-05 · AMD
-   - https://newsroom.amd.com/news/amd-helios-designing-building-future-ai-infrastructure
-10. **AMD Sampling Versal AI Core Adaptive SoC in Enhanced Space-Grade Package for the Most Demanding Missions**
-   - `article` · `amd-newsroom-8a313548ef7c7e89` · 2026-10-01 · AMD
-   - https://newsroom.amd.com/news/amd-sampling-versal-ai-core-adaptive-soc
-11. **AMD Brings the Power of Agentic AI to Embedded Design and Development Cycle**
-   - `article` · `amd-newsroom-7ae4d67e7a5a60b8` · 2026-09-30 · AMD
-   - https://newsroom.amd.com/news/amd-ross-agentic-ai-embedded-design-development
-12. **Media Alert: AMD CEO Lisa Su to Lead Keynote at 2026 OCP**
-   - `article` · `amd-newsroom-6506c4a273efe728` · 2026-09-29 · AMD
-   - https://newsroom.amd.com/news/media-alert-ceo-lisa-su-keynote-2026-ocp
-13. **AMD to Acquire World Labs to Advance the Future of AI Compute**
-   - `article` · `amd-newsroom-effcb19529443682` · 2026-09-28 · AMD
-   - https://newsroom.amd.com/news/amd-acquire-world-labs
-14. **With AMD Ryzen AI Max Series Processors, Perplexity Brings Portable Computer to Agentic PCs**
-   - `article` · `amd-newsroom-f8760c7b2f8a5eb5` · 2026-09-24 · AMD
-   - https://newsroom.amd.com/news/amd-perplexity-agentic-pcs
-15. **‘Advanced Insights’: How ‘Zen’ Architecture Evolves for the Agentic AI Era (Video)**
-   - `article` · `amd-newsroom-06b3644dd027b1a6` · 2026-09-23 · AMD
-   - https://newsroom.amd.com/news/advanced-insights-zen-architecture-agentic-ai-era
-16. **Media Alert: AMD to Showcase Physical AI and Robotics Innovation at ROSCon 2026**
-   - `article` · `amd-newsroom-6f0df152f4b17d5d` · 2026-09-21 · AMD
-   - https://newsroom.amd.com/news/media-alert-amd-roscon-2026
 
 ## AMD 官方动态
 
-`sourceId=official-amd` · 还需审核 `20` 条 · `sampleDigest=f587d2a9cc4ae38d`
+`sourceId=official-amd` · 还需审核 `20` 条 · `sampleDigest=ef557ed2800eacad`
 
-1. **AMD and Meta Advance Strategic Partnership to Power Meta’s Superintelligence Infrastructure**
-   - `article` · `official-amd-a763319f57e7309e` · 2026-10-27 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1302/amd-and-meta-advance-strategic-partnership-to-power-metas-superintelligence-infrastructure
-2. **Introducing AMD Helion, Agentic AI Compute at Rack Scale**
-   - `article` · `official-amd-013238a25b04ff0a` · 2026-10-12 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale
-3. **AMD to Report Fiscal Third Quarter 2026 Financial Results**
-   - `article` · `official-amd-fcb9e77270940ced` · 2026-10-06 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1300/amd-to-report-fiscal-third-quarter-2026-financial-results
-4. **AMD to Acquire World Labs to Advance the Future of AI Compute**
-   - `article` · `official-amd-0453a8f863b62b77` · 2026-09-28 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute
+1. **AMD Completes Acquisition of World Labs**
+   - `article` · `official-amd-df5bb517e16f336f` · 2026-11-16 · AMD
+   - https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs
+2. **AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission**
+   - `article` · `official-amd-242544bd95e06fcb` · 2026-11-16 · AMD
+   - https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission
+3. **AMD Showcases 6th Gen AMD EPYC Processors to Lead Next Era of AI and Enterprise Computing**
+   - `article` · `official-amd-2c177b9d21085eb9` · 2026-11-10 · AMD
+   - https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing
+4. **AMD EPYC Expands Its Leadership at the Foundation of AI**
+   - `article` · `official-amd-7d988c0051d271f6` · 2026-11-09 · AMD
+   - https://ir.amd.com/news-events/press-releases/detail/1304/amd-epyc-expands-its-leadership-at-the-foundation-of-ai
+
+## Andrej Karpathy
+
+`sourceId=x-karpathy` · 还需审核 `20` 条 · `sampleDigest=94a6b44aa75d287b`
+
+当前没有可追溯的精确匹配记录。
 
 ## Anduril Industries 官方动态
 
-`sourceId=official-anduril` · 还需审核 `20` 条 · `sampleDigest=dd4fee2784fb6414`
+`sourceId=official-anduril` · 还需审核 `20` 条 · `sampleDigest=3542e8436d20cd61`
 
-1. **Anduril and Qualcomm Unveil BlueChip to Rebuild American Computer Manufacturing**
+1. **A Smarter, Lighter Command Post for a More Distributed Marine Corps**
+   - `article` · `official-anduril-a665b71e45a902e9` · 2026-11-13 · Anduril Industries
+   - https://www.anduril.com/news/a-smarter-lighter-command-post-for-a-more-distributed-marine-corps
+2. **U.S. Air Force Selects Anduril to Develop Launcher for Counter-Air Missile Program**
+   - `article` · `official-anduril-851ce975ca3a7373` · 2026-11-12 · Anduril Industries
+   - https://www.anduril.com/news/u-s-air-force-selects-anduril-to-develop-launcher-for-counter-air-missile-program
+3. **Veteran Ready: Hiring for Careers of Conviction**
+   - `article` · `official-anduril-28ca96a3340a8999` · 2026-11-11 · Anduril Industries
+   - https://www.anduril.com/news/veteran-ready-hiring-for-careers-of-conviction
+4. **Anduril and Qualcomm Unveil BlueChip to Rebuild American Computer Manufacturing**
    - `article` · `official-anduril-2a5ef707ba02836d` · 2026-10-27 · Anduril Industries
    - https://www.anduril.com/news/anduril-and-qualcomm-unveil-bluechip-to-rebuild-american-computer-manufacturing
-2. **Steelfin**
-   - `article` · `official-anduril-18a41ee8afd95cdf` · 2026-10-12 · Anduril Industries
-   - https://www.anduril.com/news/steelfin
-3. **Anduril, U.S. Navy Invest $6.6 Billion to Expand America's Submarine Industrial Base**
-   - `article` · `official-anduril-6538846abe3a4f0e` · 2026-10-06 · Anduril Industries
-   - https://www.anduril.com/news/anduril-u-s-navy-invest-usd6-6-billion-to-expand-america-s-submarine-industrial-base
-4. **Anduril Continues to Scale Next-Generation Command and Control Across the Army**
-   - `article` · `official-anduril-01616e8817517544` · 2026-10-05 · Anduril Industries
-   - https://www.anduril.com/news/anduril-continues-to-scale-next-generation-command-and-control-across-the-army
 
 ## Anthropic
 
-`sourceId=anthropic` · 还需审核 `20` 条 · `sampleDigest=c2386cb723eda5b2`
+`sourceId=anthropic` · 还需审核 `20` 条 · `sampleDigest=ec0f7993d3118a7e`
 
-1. **AI for Science expands to foundations and institutions**
+1. **Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement**
+   - `article` · `anthropic-fd109fdc361c3cd3` · 2026-11-20 · Anthropic
+   - https://www.anthropic.com/news/ipo-close
+2. **Anthropic prices initial public offering**
+   - `article` · `anthropic-e308a84a77ae00d8` · 2026-11-18 · Anthropic
+   - https://www.anthropic.com/news/anthropic-prices-initial-public-offering
+3. **Anthropic launches roadshow for proposed initial public offering**
+   - `article` · `anthropic-84757a8b6e04ab0d` · 2026-11-10 · Anthropic
+   - https://www.anthropic.com/news/roadshow-launch
+4. **AI for Science expands to foundations and institutions**
    - `article` · `anthropic-e63c44ee253751eb` · 2026-10-28 · Anthropic
    - https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
-2. **Expanding our partnership with GSA to bring Claude to all levels of government**
+5. **Expanding our partnership with GSA to bring Claude to all levels of government**
    - `article` · `anthropic-550f4d88633d4245` · 2026-10-27 · Anthropic
    - https://www.anthropic.com/news/expanding-partnership-gsa
-3. **Anthropic files S-1 with the SEC for proposed initial public offering**
+6. **Anthropic files S-1 with the SEC for proposed initial public offering**
    - `article` · `anthropic-9a064d95901e645e` · 2026-10-26 · Anthropic
    - https://www.anthropic.com/news/s1-sec
-4. **Donating Agent Skills to the Agentic AI Foundation**
-   - `article` · `anthropic-bdc7b775ab8d2106` · 2026-10-22 · Anthropic
-   - https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
-5. **Open call for guest investigators in the life sciences**
-   - `article` · `anthropic-6950f6169e819866` · 2026-10-22 · Anthropic
-   - https://www.anthropic.com/news/open-call-guest-investigators-life-sciences
-6. **Investing in the public benefit**
-   - `article` · `anthropic-a0595c813318ccae` · 2026-10-18 · Anthropic
-   - https://www.anthropic.com/news/public-benefit-fund
 
 ## Anthropic
 
-`sourceId=x-anthropic` · 还需审核 `20` 条 · `sampleDigest=a977b6969ade2e1c`
+`sourceId=x-anthropic` · 还需审核 `20` 条 · `sampleDigest=515c7e949e1c4bbb`
 
-1. **Anthropic：New Anthropic research: Automating subtle emergent misalignment research. Red-teaming is a vital part of model safety testing, but it’s also limited b**
-   - `article` · `x-anthropic-0e255d5f70ebf763` · 2026-10-31 · Anthropic
-   - https://x.com/AnthropicAI/status/2116349211549843666
-2. **Anthropic：We’ve trained Claude to flag potential misuse in conversations, a technique we call self-assessment. Right after it responds, Claude gives a prelimina**
-   - `article` · `x-anthropic-9f0c28e45e9fe785` · 2026-10-29 · Anthropic
-   - https://x.com/AnthropicAI/status/2115871889549865429
-3. **Anthropic：We’ve expanded our AI for Science program beyond individual teams to support some of the world’s leading scientific foundations, institutions, and res**
-   - `article` · `x-anthropic-59b6cea1e9548bf7` · 2026-10-29 · Anthropic
-   - https://x.com/AnthropicAI/status/2115825653539025142
-4. **Anthropic：We're expanding our partnership with @USGSA. Under a new OneGov agreement, we are bringing Claude to federal, state, local, tribal, and territorial go**
-   - `article` · `x-anthropic-cafa8e625a66fffc` · 2026-10-27 · Anthropic
-   - https://x.com/AnthropicAI/status/2115207004293853358
-5. **Anthropic：Over the past few months, Anthropic scientists have engaged in deep research partnerships with six organizations developing new medicines. We've also**
-   - `article` · `x-anthropic-1b49fd3bd1f0f9db` · 2026-10-27 · Anthropic
-   - https://x.com/AnthropicAI/status/2115178675050307942
+1. **Anthropic：We recently migrated our Messages API from Python to Rust. On our engineering blog, we share how we used the existing service to verify the new one, w**
+   - `article` · `x-anthropic-f22c71ad52222767` · 2026-11-25 · Anthropic
+   - https://x.com/AnthropicAI/status/2125627317263466739
+2. **Anthropic：New Anthropic research: When an AI agent can escape its sandbox, will it choose to? Our new evaluation, Siren, gives Claude routine tasks in intention**
+   - `article` · `x-anthropic-bf37df35a021836d` · 2026-11-24 · Anthropic
+   - https://x.com/AnthropicAI/status/2125341904644763678
+3. **Anthropic：New Anthropic Fellows research: Returning to the neuron basis for interpretability Understanding what’s happening inside an AI model helps to make it**
+   - `article` · `x-anthropic-7bbb77d42ed54f0b` · 2026-11-24 · Anthropic
+   - https://x.com/AnthropicAI/status/2125365268381929637
+4. **Anthropic：Anthropic’s co-founders on the story so far. Told by Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah**
+   - `article` · `x-anthropic-7e05f18a131f6778` · 2026-11-20 · Anthropic
+   - https://x.com/AnthropicAI/status/2123822989154369958
+5. **Anthropic：Remarks from Anthropic CEO @DarioAmodei on our initial public offering: My co-founders and I started Anthropic because we believe that the most powerf**
+   - `article` · `x-anthropic-ccceee1a5eb3d9d0` · 2026-11-19 · Anthropic
+   - https://x.com/AnthropicAI/status/2123461658890686863
 
 ## Anthropic 官方动态
 
-`sourceId=official-anthropic` · 还需审核 `20` 条 · `sampleDigest=3923e3acf1e4755d`
+`sourceId=official-anthropic` · 还需审核 `20` 条 · `sampleDigest=e7fef0d0ff520dec`
 
-1. **Anthropic update on independent evaluators**
+1. **Investing in the public benefit**
+   - `article` · `anthropic-a0595c813318ccae` · 2026-10-18 · Anthropic
+   - https://www.anthropic.com/news/public-benefit-fund
+2. **Anthropic update on independent evaluators**
    - `article` · `official-anthropic-c3f9aa1e97f35f24` · 2026-10-15 · Anthropic
    - https://www.anthropic.com/news/an-update-on-independent-evaluators
-2. **Preparing for the 2026 US midterms**
+3. **Preparing for the 2026 US midterms**
    - `article` · `official-anthropic-ad577cc4d385593c` · 2026-10-14 · Anthropic
    - https://www.anthropic.com/news/2026-us-midterms
-3. **2026 Usage Policy update**
+4. **2026 Usage Policy update**
    - `article` · `official-anthropic-4e66a7e453a3193b` · 2026-10-08 · Anthropic
    - https://www.anthropic.com/news/2026-usage-policy-update
 
 ## arXiv · Core AI companies
 
-`sourceId=arxiv-ai` · 还需审核 `20` 条 · `sampleDigest=5015349271074341`
+`sourceId=arxiv-ai` · 还需审核 `20` 条 · `sampleDigest=0ef5c2a271e4fafc`
 
-1. **Evaluating Conversational Explainability in Healthcare: Comparing the Explainability Assistant and a Traditional XAI Dashboard**
-   - `article` · `arxiv-ai-d5a53a480fc86db1` · 2026-10-29 · 科技产业
-   - https://arxiv.org/abs/2610.39634v1
-2. **Decision and System One models in rheumatology: accuracy and calibration on specialty-training examination questions and diagnostic case vignettes**
-   - `article` · `arxiv-ai-a7c0e19db55c82df` · 2026-10-29 · 科技产业
-   - https://arxiv.org/abs/2610.40318v1
-3. **Sparse domination and an extended $L^p$ range for the trilinear Hilbert transform**
-   - `article` · `arxiv-ai-37f182a197143a83` · 2026-10-29 · 科技产业
-   - https://arxiv.org/abs/2610.39096v1
-4. **Aligning Autoresearch: Co-Improvement between Agents and Humans**
-   - `article` · `arxiv-ai-93725a05ce94c011` · 2026-10-28 · 科技产业
-   - https://arxiv.org/abs/2610.38882v1
-5. **A Defense-Aware Explainable AI Framework for Feature-Level Vulnerability Analysis in Optimal Power Flow**
-   - `article` · `arxiv-ai-4da415496460d18b` · 2026-10-28 · 科技产业
-   - https://arxiv.org/abs/2610.38945v1
-6. **On the Sparsity of Direct Preference Optimization: Weight Disentanglement in the NTK Regime**
-   - `article` · `arxiv-ai-c9fd0f558854dc74` · 2026-10-27 · 科技产业
-   - https://arxiv.org/abs/2610.37085v1
-7. **DocXEval: A Systematic Evaluation of Explainability in Multimodal Document Understanding**
-   - `article` · `arxiv-ai-5d2f99ff50b7b401` · 2026-10-27 · 科技产业
-   - https://arxiv.org/abs/2610.36929v1
-8. **Square-root logarithmic bounds for the arithmetic complexity of factorial multiples**
-   - `article` · `arxiv-ai-3da362a4b3fff3f2` · 2026-10-27 · 科技产业
-   - https://arxiv.org/abs/2610.36588v1
+1. **An Exposition of OpenAI's Planar Hot Spots Theorem**
+   - `article` · `arxiv-ai-ab04e4345b81d514` · 2026-11-30 · OpenAI
+   - https://arxiv.org/abs/2611.41068v1
+2. **A simple proof of the Slicing Theorem via Gaussian transport**
+   - `article` · `arxiv-ai-6ce4b169d3102a81` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41211v1
+3. **A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing**
+   - `article` · `arxiv-ai-657f188285037ca5` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41379v1
+4. **Implications of Sub-Exponential Counting for Quantum Advantage**
+   - `article` · `arxiv-ai-52f19b60130a0fe8` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41566v1
+5. **Good minimal models and termination with scaling for compact Kähler pairs**
+   - `article` · `arxiv-ai-5110a0ad8c12ed12` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41013v1
+6. **Are AI Watermarks Valid?**
+   - `article` · `arxiv-ai-5045378061453c3b` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41706v1
+7. **Hot Spots on Simply Connected Lipschitz Domains**
+   - `article` · `arxiv-ai-4ec880059f5d2226` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41035v1
+8. **A Kakeya estimate for sticky sets using a planebrush**
+   - `article` · `arxiv-ai-352dfcbeabb11f99` · 2026-11-30 · 科技产业
+   - https://arxiv.org/abs/2611.41538v1
 
 ## ASML 官方动态
 
-`sourceId=official-asml` · 还需审核 `20` 条 · `sampleDigest=7b2e1d2556763609`
+`sourceId=official-asml` · 还需审核 `20` 条 · `sampleDigest=95fe4ed77593666e`
 
-1. **Samsung Electronics and ASML expand strategic collaboration for next-generation semiconductor manufacturing | Tue, 09/08/2026 - 08:05**
+1. **ASML reports €11.7 billion total net sales and €5.0 billion net income in Q3 2026 | Wed, 10/14/2026 - 07:00**
+   - `article` · `official-asml-9b06d9ff88dc176b` · 2026-10-14 · ASML
+   - https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026
+2. **Samsung Electronics and ASML expand strategic collaboration for next-generation semiconductor manufacturing | Tue, 09/08/2026 - 08:05**
    - `article` · `official-asml-f76d591696ab4c5d` · 2026-09-21 · ASML
    - https://investor.asml.com/news-releases/news-release-details/samsung-electronics-and-asml-expand-strategic-collaboration-next-generation-semiconductor-manufacturing
-2. **Intel Foundry and ASML Collaborate to Accelerate Industry Readiness for High-NA EUV | Tue, 09/08/2026 - 08:10**
+3. **Intel Foundry and ASML Collaborate to Accelerate Industry Readiness for High-NA EUV | Tue, 09/08/2026 - 08:10**
    - `article` · `official-asml-bebff9d1108d2c20` · 2026-09-21 · ASML
    - https://investor.asml.com/news-releases/news-release-details/intel-foundry-and-asml-collaborate-accelerate-industry-readiness-high-na-euv
-3. **ASML begins construction of new Eindhoven campus, strengthening its presence in the Brainport region | Tue, 09/08/2026 - 13:20**
+4. **ASML begins construction of new Eindhoven campus, strengthening its presence in the Brainport region | Tue, 09/08/2026 - 13:20**
    - `article` · `official-asml-89e63e816e0925b2` · 2026-09-08 · ASML
    - https://investor.asml.com/news-releases/news-release-details/asml-begins-construction-new-eindhoven-campus-strengthening-its-presence-brainport-region
-4. **ASML and TSMC Announce Initiative to Pioneer Industry Transition to Large-Format Photomasks for High NA EUV | Tue, 09/08/2026 - 08:04**
-   - `article` · `official-asml-16f3a93d0c21e74c` · 2026-09-08 · ASML
-   - https://investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv
 
 ## Aurora Innovation 官方动态
 
-`sourceId=official-aurora` · 还需审核 `20` 条 · `sampleDigest=cac901da1a9ea146`
+`sourceId=official-aurora` · 还需审核 `20` 条 · `sampleDigest=541ebd8b16d16f7a`
 
-当前没有可追溯的精确匹配记录。
+1. **Aurora Launches Second-Generation Driverless Trucks in U.S. to Meet Customer Demand**
+   - `article` · `official-aurora-85ee107adf3abc29` · 2026-07-22 · Aurora Innovation
+   - https://ir.aurora.tech/news-events/press-releases/detail/144/aurora-launches-second-generation-driverless-trucks-in-u-s-to-meet-customer-demand
+2. **Autonomous Trucking to Put $9 Billion Back in U.S. Consumers’ Pockets Annually by 2035**
+   - `article` · `official-aurora-40934f11081060db` · 2026-03-19 · Aurora Innovation
+   - https://ir.aurora.tech/news-events/press-releases/detail/134/autonomous-trucking-to-put-9-billion-back-in-u-s-consumers-pockets-annually-by-2035
+3. **Aurora Begins Commercial Driverless Trucking in Texas, Ushering in a New Era of Freight**
+   - `article` · `official-aurora-9b2fc1b1a5a9a44c` · 2025-05-01 · Aurora Innovation
+   - https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight
 
 ## Axiom Space 官方动态
 
@@ -583,7 +617,7 @@
 
 ## Cartesia 官方动态
 
-`sourceId=official-cartesia` · 还需审核 `20` 条 · `sampleDigest=fe986346af06e69b`
+`sourceId=official-cartesia` · 还需审核 `20` 条 · `sampleDigest=7f08ea2f21f64c21`
 
 1. **Introducing Managed Agents**
    - `article` · `official-cartesia-691558dbfed99d57` · 2026-10-29 · Cartesia
@@ -591,35 +625,35 @@
 2. **Raise Financial Services x Cartesia: Voice AI for Financial Access in India**
    - `article` · `official-cartesia-8d1903ec9d7deb39` · 2026-10-12 · Cartesia
    - https://www.cartesia.ai/blog/raise-financial-services
+3. **Introducing Ink-2: The #1-ranked STT built for voice agents**
+   - `article` · `official-cartesia-41cd37b918341c27` · 2026-07-09 · Cartesia
+   - https://www.cartesia.ai/blog/ink-2
+4. **Cartesia achieves GDPR compliance**
+   - `article` · `official-cartesia-5c2e32d6e3c71c24` · 2025-09-24 · Cartesia
+   - https://www.cartesia.ai/blog/gdpr-compliance
+5. **Cartesia Python SDK v2.0.0**
+   - `article` · `official-cartesia-094bfaac21baf428` · 2025-03-28 · Cartesia
+   - https://www.cartesia.ai/blog/python-sdk
+6. **Cartesia Named to 7th Annual Enterprise Tech 30 List Presented by Wing Venture Capital**
+   - `article` · `official-cartesia-647da94fc3d6c22e` · 2025-03-25 · Cartesia
+   - https://www.cartesia.ai/blog/enterprise-tech-30
 
 ## CATL
 
-`sourceId=catl` · 还需审核 `20` 条 · `sampleDigest=c80b7afb8ef447de`
+`sourceId=catl` · 还需审核 `20` 条 · `sampleDigest=33f09cd2e69774c9`
 
-1. **IRENA Releases 'Storage+' Report to Explore Innovative Paths for Energy Storage with Diverse Industries**
-   - `article` · `catl-3f82d9c756f0d4f6` · 2026-10-16 · 宁德时代
-   - https://www.catl.com/en/news/7042.html
-2. **Dr. Robin Zeng: From Rapid Expansion to Long-Term Reliability, Energy Storage as Critical Infrastructure**
-   - `article` · `catl-5111fd59e4115a7e` · 2026-10-15 · 宁德时代
-   - https://www.catl.com/en/news/7041.html
-3. **CATL Becomes First Battery Company to Join All Three GBA Battery Passport Pilot Waves**
-   - `article` · `catl-79fd596b9e692698` · 2026-10-12 · 宁德时代
-   - https://www.catl.com/en/news/7016.html
-4. **CATL and SERES Sign Long-Term Strategic Cooperation Agreement**
-   - `article` · `catl-b402271c22be11cd` · 2026-10-10 · 宁德时代
-   - https://www.catl.com/en/news/7014.html
-5. **Europe’s Largest NING SERVICE Experience Center Opens in Norway**
-   - `article` · `catl-8be22ad3fe35af0c` · 2026-09-24 · 宁德时代
-   - https://www.catl.com/en/news/7013.html
-6. **CATL Debrecen Kicks Off Trial Operations in its New Cell Building**
-   - `article` · `catl-f81b4656bae6ac0b` · 2026-09-22 · 宁德时代
-   - https://www.catl.com/en/news/7000.html
-7. **Kuehne+Nagel and CATL partner to advance battery logistics and fleet electrification**
-   - `article` · `catl-f3e02afa3fb78fc4` · 2026-09-18 · 宁德时代
-   - https://www.catl.com/en/news/7012.html
-8. **CATL Partners with BME to Advance Battery Pack Manufacturing in Egypt Through Technology Licensing**
-   - `article` · `catl-d3f6b4d5622ccf82` · 2026-09-16 · 宁德时代
-   - https://www.catl.com/en/news/6998.html
+1. **Dr. Robin Zeng Receives Benchmark Lifetime Achievement Award**
+   - `article` · `catl-9140e24e331eedc3` · 2026-11-10 · 宁德时代
+   - https://www.catl.com/en/news/7063.html
+2. **CATL and Blue Vector Sign Strategic and Product Cooperation Agreements for SKYLA V30 Aircraft**
+   - `article` · `catl-cc2063be5b26dfee` · 2026-11-02 · 宁德时代
+   - https://www.catl.com/en/news/7061.html
+3. **Innovate for Sustainable Energy, Secure a Shared Future for Humanity**
+   - `article` · `catl-ee0bb1c9987b0735` · 2026-10-31 · 宁德时代
+   - https://www.catl.com/en/news/7044.html
+4. **CATL Delivers the World’s First Eight-Hour Energy Storage System, Advancing GWh-Scale Long-Duration Storage Deployment**
+   - `article` · `catl-38a78cd12eba0d70` · 2026-10-28 · 宁德时代
+   - https://www.catl.com/en/news/7062.html
 
 ## Cerebras Systems
 
@@ -659,16 +693,21 @@
 
 ## Coursera 官方动态
 
-`sourceId=official-coursera` · 还需审核 `20` 条 · `sampleDigest=c9e4d735f67257b5`
+`sourceId=official-coursera` · 还需审核 `20` 条 · `sampleDigest=77ecda990ee3a78b`
 
-当前没有可追溯的精确匹配记录。
+1. **2025 Micro-Credentials Impact Report**
+   - `article` · `official-coursera-68e2d6c0199ff7c1` · 2026-11-03 · Coursera
+   - https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA..
+2. **Closing the GenAI Gender Gap: Research & Strategies**
+   - `article` · `official-coursera-555e9a50ac23e144` · 2026-11-03 · Coursera
+   - https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA..
 
 ## Databricks 官方动态
 
 `sourceId=official-databricks` · 还需审核 `20` 条 · `sampleDigest=609c3ff8e611bcc3`
 
 1. **All | Databricks Blog**
-   - `article` · `official-databricks-3e6baf52cce5b5fc` · 2026-10-31 · Databricks
+   - `article` · `official-databricks-3e6baf52cce5b5fc` · 2026-12-01 · Databricks
    - https://www.databricks.com/blog/category/all
 
 ## DeepSeek
@@ -679,21 +718,52 @@
 
 ## DeepSeek 官方动态
 
-`sourceId=official-deepseek` · 还需审核 `20` 条 · `sampleDigest=38e8e7527f84ad1e`
+`sourceId=official-deepseek` · 还需审核 `20` 条 · `sampleDigest=803bf3d356a488ee`
 
 1. **DeepSeek V4.1 Flash：更强、更快、更普惠**
    - `article` · `official-deepseek-ef1a570fe50dec94` · 2026-09-10 · DeepSeek
    - https://www.deepseek.com/news/deepseek-v4-1-flash
+2. **DeepSeek-V4 预览版：迈入百万上下文普惠时代**
+   - `article` · `official-deepseek-38868295f2c39e0b` · 2026-04-24 · DeepSeek
+   - https://www.deepseek.com/news/v4-preview
+3. **DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理**
+   - `article` · `official-deepseek-85efd796e6123b81` · 2025-12-01 · DeepSeek
+   - https://www.deepseek.com/news/deepseek-v3-2
+4. **DeepSeek-V3.1 发布**
+   - `article` · `official-deepseek-fef069783bc9474b` · 2025-08-21 · DeepSeek
+   - https://www.deepseek.com/news/deepseek-v3-1
 
 ## Demis Hassabis
 
-`sourceId=x-demis` · 还需审核 `20` 条 · `sampleDigest=11d0129584e9072e`
+`sourceId=x-demis` · 还需审核 `20` 条 · `sampleDigest=4d2e31334ad43067`
+
+1. **Demis Hassabis：Excited to launch Gemini 4 Neon: frontier-level intelligence, super fast task completion, and available to Pro & Ultra users now!! We think you’ll enj**
+   - `article` · `x-demis-b1099e4cc22adabb` · 2026-11-18 · Demis Hassabis
+   - https://x.com/demishassabis/status/2123168218743554465
+
+## EHang 官方动态
+
+`sourceId=official-user-ehang` · 还需审核 `20` 条 · `sampleDigest=3fe6feefeb0c26b9`
 
 当前没有可追溯的精确匹配记录。
 
+## EHang 官方网站
+
+`sourceId=user-source-source-auto-ehang` · 还需审核 `20` 条 · `sampleDigest=a72808719518162f`
+
+1. **EHang | UAM - EH216-S**
+   - `article` · `user-source-source-auto-ehang-b94b76e7d010a9b4` · 2026-12-01 · EHang
+   - https://www.ehang.com/ehang216s
+
 ## Figure AI
 
-`sourceId=figure` · 还需审核 `20` 条 · `sampleDigest=8f16e09e213b89d2`
+`sourceId=figure` · 还需审核 `20` 条 · `sampleDigest=889393fb69a5b305`
+
+当前没有可追溯的精确匹配记录。
+
+## Figure AI 官方动态
+
+`sourceId=official-figure-ai` · 还需审核 `20` 条 · `sampleDigest=b4e1609ddf650d93`
 
 1. **F.02 Decommission**
    - `article` · `figure-7535f31f798a108e` · 2026-09-30 · Figure AI
@@ -704,33 +774,36 @@
 3. **Figure and Nscale Sign Strategic Partnership For Up to 100,000 GPUs on the NVIDIA Vera Rubin Platform**
    - `article` · `figure-68ba598f5ceb484c` · 2026-09-03 · Figure AI
    - https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership
-4. **Introducing Index: Building The World’s Largest and Most Diverse Physical Dataset**
-   - `article` · `figure-04b4433654fb4020` · 2026-08-25 · Figure AI
-   - https://www.figure.ai/news/introducing-index
-
-## Figure AI 官方动态
-
-`sourceId=official-figure-ai` · 还需审核 `20` 条 · `sampleDigest=093bd0070133b59f`
-
-当前没有可追溯的精确匹配记录。
+4. **Introducing Figure 03**
+   - `article` · `official-figure-ai-524187fe83b05d5f` · 2025-10-09 · Figure AI
+   - https://www.figure.ai/news/introducing-figure-03
 
 ## Form Energy 官方动态
 
-`sourceId=official-form-energy` · 还需审核 `20` 条 · `sampleDigest=d9c4551b498f3333`
+`sourceId=official-form-energy` · 还需审核 `20` 条 · `sampleDigest=3ab717f3d8655282`
 
-1. **Form Energy Announces Closing of $270M Credit Facility**
+1. **Form Energy Adds Meta and Tesla Veterans Lori Goler and Jon McNeill to Board as It Ramps Production for Commercial Growth**
+   - `article` · `official-form-energy-3dd95fec60f43d2a` · 2026-11-13 · Form Energy
+   - https://formenergy.com/form-energy-adds-meta-and-tesla-veterans-lori-goler-and-jon-mcneill-to-board
+2. **Form Energy Announces Closing of $270M Credit Facility**
    - `article` · `official-form-energy-199103653ab491e0` · 2026-09-21 · Form Energy
    - https://formenergy.com/form-energy-announces-closing-of-270m-credit-facility
-2. **Form Energy Launches Technician Hiring Sprint In Weirton, WV**
+3. **Form Energy Launches Technician Hiring Sprint In Weirton, WV**
    - `article` · `official-form-energy-7f5377b6174512b9` · 2026-09-09 · Form Energy
    - https://formenergy.com/form-energy-launches-technician-hiring-sprint-in-weirton-wv
-3. **Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments**
+4. **Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments**
    - `article` · `official-form-energy-e4f632a601abe7eb` · 2026-08-12 · Form Energy
    - https://formenergy.com/form-energy-secures-750m-in-series-g-financing
 
 ## Founders Fund · 核心团队页
 
 `sourceId=user-source-source-auto-institution-team-founders-fund` · 还需审核 `20` 条 · `sampleDigest=72a885255cad56d1`
+
+当前没有可追溯的精确匹配记录。
+
+## Geo Group 官方动态
+
+`sourceId=official-user-geo-group` · 还需审核 `20` 条 · `sampleDigest=f29336d173e8285b`
 
 当前没有可追溯的精确匹配记录。
 
@@ -742,107 +815,98 @@
 
 ## Google AI
 
-`sourceId=google-ai-blog` · 还需审核 `20` 条 · `sampleDigest=9b967beee416de91`
+`sourceId=google-ai-blog` · 还需审核 `20` 条 · `sampleDigest=9bb133742065d54d`
 
-1. **Our newest AI Quest: Mapping the human brain**
+1. **How agents are reshaping software engineering**
+   - `article` · `google-ai-blog-af6f245f558be2b2` · 2026-11-30 · Google
+   - https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan
+2. **We're rolling out a new model training control for Search Services History.**
+   - `article` · `google-ai-blog-2e598992e77a1b9f` · 2026-11-30 · Google
+   - https://blog.google/products-and-platforms/products/search/search-services-history-controls
+3. **Walter Isaacson on curiosity and creativity in the AI age.**
+   - `article` · `google-ai-blog-63610b904de29506` · 2026-11-19 · Google
+   - https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson
+4. **Introducing Tool Retrieval in the Gemini API**
+   - `article` · `google-ai-blog-056cf0b58a3dbace` · 2026-11-19 · Google
+   - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval
+5. **Gemini Decisions API: Fast, calibrated multimodal decisions**
+   - `article` · `google-ai-blog-02bfed5e7aa817ea` · 2026-11-11 · Google
+   - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api
+6. **We’re bringing Adobe’s creative and productivity tools closer to your everyday Google apps.**
+   - `article` · `google-ai-blog-e192e4f92a704298` · 2026-11-10 · Google
+   - https://blog.google/company-news/inside-google/company-announcements/adobe-google-partnership-integration
+7. **Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips**
+   - `article` · `google-ai-blog-485654c1f98a7cdc` · 2026-11-05 · Google
+   - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash
+8. **The latest AI news we announced in October 2026**
+   - `article` · `google-ai-blog-996c88dfa31d64c0` · 2026-11-02 · Google
+   - https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-october-2026
+9. **Our newest AI Quest: Mapping the human brain**
    - `article` · `google-ai-blog-9a15b40232fdbf82` · 2026-10-26 · Google
    - https://blog.google/products-and-platforms/products/education/ai-quests-polar-peaks
-2. **Introducing Playground: Create and play custom games**
-   - `article` · `google-ai-blog-e04d1da693503b0f` · 2026-10-07 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform
-3. **The latest AI news we announced in September 2026**
-   - `article` · `google-ai-blog-aacb8ca8a4a96bc0` · 2026-10-02 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-september-2026
-4. **New experts join Google’s AI & Economy team**
-   - `article` · `google-ai-blog-2ad49dd9b65fe3ae` · 2026-09-18 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/expanding-ai-economy-research-bench
-5. **AI for Societal Impact**
-   - `article` · `google-ai-blog-dfe2f7f06070ffbc` · 2026-09-15 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/ai-for-societal-impact
-6. **AI for everyone in every language**
-   - `article` · `google-ai-blog-7a00acf92df0c96e` · 2026-09-15 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/ai-for-every-language
-7. **New insights from Google’s AI & Economy ATLAS**
-   - `article` · `google-ai-blog-64730bcdfc3a3522` · 2026-09-15 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-september-2026
-8. **Building AI to accelerate science and improve lives**
-   - `article` · `google-ai-blog-419a0d7bd8653188` · 2026-09-15 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/ai-applications-science-people
-9. **Get ready for the game with new football features in Search**
-   - `article` · `google-ai-blog-77adb66885449411` · 2026-09-09 · Google
-   - https://blog.google/products-and-platforms/products/search/football-features-google-search
-10. **Proactive cyber defense for governments and enterprises**
-   - `article` · `google-ai-blog-445c9f3e3d31d266` · 2026-09-02 · Google
-   - https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program
 
 ## Google DeepMind
 
-`sourceId=deepmind-blog` · 还需审核 `20` 条 · `sampleDigest=fd645dd7032ef172`
+`sourceId=deepmind-blog` · 还需审核 `20` 条 · `sampleDigest=4131bcd9f8e9eab8`
 
-1. **Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection**
-   - `article` · `google-deepmind-b76b11a1199f73b7` · 2026-10-14 · Google
+1. **Finding faster quantum algorithms with agents and formal verification**
+   - `article` · `deepmind-blog-895b540db6a8889e` · 2026-11-23 · Google
+   - https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification
+2. **Introducing Gemini 4 Neon**
+   - `article` · `deepmind-blog-fd9bebbff7e69286` · 2026-11-18 · Google
+   - https://deepmind.google/blog/introducing-gemini-4-neon
+3. **Introducing Gemini 4 Hydrogen**
+   - `article` · `deepmind-blog-5b69826eead48a96` · 2026-11-12 · Google
+   - https://deepmind.google/blog/introducing-gemini-4-hydrogen
+4. **Introducing AlphaProof Code: a breakthrough in verifying complex software at depth**
+   - `article` · `google-deepmind-0e9fb0eb84f13acf` · 2026-11-10 · Google
+   - https://deepmind.google/blog/introducing-alphaproof-code
+5. **Opening the datasets behind our AI weather models**
+   - `article` · `deepmind-blog-1972a6107d7cc016` · 2026-11-10 · Google
+   - https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models
+6. **Speeding up planning decisions with AI**
+   - `article` · `deepmind-blog-59623d61a7aaaf73` · 2026-10-30 · Google
+   - https://deepmind.google/blog/speeding-up-planning-decisions-with-ai
+7. **Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection**
+   - `article` · `deepmind-blog-b76b11a1199f73b7` · 2026-10-14 · Google
    - https://deepmind.google/blog/on-device-ai-scam-detection-mddi
-2. **Introducing SynthID Bio**
-   - `article` · `google-deepmind-08aa8115cb5d9c89` · 2026-09-30 · Google
+8. **Introducing SynthID Bio**
+   - `article` · `deepmind-blog-08aa8115cb5d9c89` · 2026-09-30 · Google
    - https://deepmind.google/blog/introducing-synthid-bio
-3. **Introducing Gemini 3.8 Live with Live Avatar**
+9. **Introducing Gemini 3.8 Live with Live Avatar**
    - `article` · `deepmind-blog-6add3dd62456569f` · 2026-09-24 · Google
    - https://deepmind.google/blog/introducing-gemini-38-live-with-live-avatar
-4. **Advancing Private AI Compute with secure, server-side memory**
-   - `article` · `google-deepmind-1043d9fe80283e6f` · 2026-09-23 · Google
+10. **Advancing Private AI Compute with secure, server-side memory**
+   - `article` · `deepmind-blog-1043d9fe80283e6f` · 2026-09-23 · Google
    - https://deepmind.google/blog/advancing-private-ai-compute-with-secure-server-side-memory
-5. **Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking**
-   - `article` · `deepmind-blog-6aae488b1bb65e59` · 2026-09-15 · Google
-   - https://deepmind.google/blog/introducing-gemini-3-8-live-and-3-8-live-extended-thinking
-6. **Introducing WeatherNext 3, our most advanced and accurate global weather AI model**
-   - `article` · `deepmind-blog-d5ea4bcadd66b1af` · 2026-09-03 · Google
-   - https://deepmind.google/blog/introducing-weathernext-3-our-most-advanced-and-accurate-global-weather-ai-model
-7. **Introducing Gemini 3.8 Flash and 3.8 Flash Cyber**
-   - `article` · `deepmind-blog-355be2cf6d2d139c` · 2026-09-02 · Google
-   - https://deepmind.google/blog/introducing-gemini-3-8-flash-and-38-flash-cyber
-8. **Introducing agentic video understanding with Gemini**
-   - `article` · `deepmind-blog-6bf5b05134dd23a6` · 2026-09-01 · Google
-   - https://deepmind.google/blog/introducing-agentic-video-in-gemini
-9. **Piloting the world's first double-blind AI evaluations**
-   - `article` · `deepmind-blog-f0dc85dcc6d3444f` · 2026-08-27 · Google
-   - https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations
-10. **From Atari to EVE Online: Building on 15 Years of AI Research in Games**
-   - `article` · `deepmind-blog-76900827bd8bbfff` · 2026-08-21 · Google
-   - https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games
 
 ## Google DeepMind
 
-`sourceId=google-deepmind` · 还需审核 `20` 条 · `sampleDigest=dd7d2a346ca681fb`
+`sourceId=google-deepmind` · 还需审核 `20` 条 · `sampleDigest=7777ea81af000d2a`
 
-1. **Genie 4: A new generation of world simulation**
-   - `article` · `google-deepmind-e960e8891f7d7ad8` · 2026-10-27 · Google
-   - https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation
-2. **Google Antigravity: Accelerating Antimicrobial Peptide Search**
-   - `article` · `official-google-3b88e63140868036` · 2026-10-15 · Google
-   - https://deepmind.google/blog/accelerating-antimicrobial-discovery
-3. **AlphaGenome Atlas: Molecular predictions for 9 Billion human DNA variants**
-   - `article` · `google-deepmind-825546b9e9e150a7` · 2026-09-08 · Google
-   - https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome
+1. **Agentic Cheminformatics with Google Antigravity**
+   - `article` · `google-deepmind-23c4f130369cb972` · 2026-11-03 · Google
+   - https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity
 
 ## Google DeepMind
 
-`sourceId=user-x-googledeepmind` · 还需审核 `20` 条 · `sampleDigest=f95c2c226130e391`
+`sourceId=user-x-googledeepmind` · 还需审核 `20` 条 · `sampleDigest=a555281f4d6a48cd`
 
-1. **Google DeepMind：RT @a_ron_saunders: While most jack-o-lanterns just sit on porches, the @GoogleDeepMind team decided to let AI agents design, simulate, and…**
-   - `article` · `user-x-googledeepmind-b4052d368f6a8fb3` · 2026-10-31 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2116567624310251711
-2. **Google DeepMind：We built PlanAssist to help UK Government planning officers speed up building and renovations across the country. Built with Gemini, it has shown it c**
-   - `article` · `user-x-googledeepmind-ad7958d08cba14d6` · 2026-10-31 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2116524000977285321
-3. **Google DeepMind：Carbon can work through complex tasks for days without getting stuck or taking shortcuts – delivering high-quality, reliable code. Feedback from an in**
-   - `article` · `user-x-googledeepmind-ff8f9c488d9ea68e` · 2026-10-28 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2115489359415890211
-4. **Google DeepMind：Gemini 4 Carbon is our next frontier model. It’s state-of-the-art across cybersecurity and long-horizon capabilities. https://t.co/o7lmCE1ggD**
-   - `article` · `user-x-googledeepmind-03975e8c91dee7f1` · 2026-10-28 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2115489356437651654
-5. **Google DeepMind：This is Genie 4, our most realistic and interactive world model yet. 🌐 Explore dynamic environments in real time to see how the scene responds, sounds**
-   - `article` · `user-x-googledeepmind-efd8020db3f5babf` · 2026-10-27 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2115114028338962672
+1. **Google DeepMind：Gemini 4 Neon coded a Rube Goldberg machine inside a 1980s arcade. Built in @Antigravity with simulated physics and a Lyria 3.5 synth track, it runs t**
+   - `article` · `user-x-googledeepmind-1b038a474d08f93d` · 2026-11-25 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2125694207197110560
+2. **Google DeepMind：Watch → https://t.co/x1JP6sLwWo Spotify → https://t.co/3jogHOmsYq Apple Podcasts → https://t.co/Rbi4PKA5Jn Or listen wherever you get your podcasts! 🎧**
+   - `article` · `user-x-googledeepmind-d3eb8019adae2924` · 2026-11-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2125286872134111495
+3. **Google DeepMind：Neuroscience has long inspired artificial intelligence. Now, we're using AI to better understand our brains. In our latest podcast episode, researcher**
+   - `article` · `user-x-googledeepmind-c14240280d4397cc` · 2026-11-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2125286866496671873
+4. **Google DeepMind：Gemini 4 Hydrogen built an interactive 3D globe that turns live lightning strikes into ambient music. Try it here → https://t.co/KXrB2BCwi4 https://t.**
+   - `article` · `user-x-googledeepmind-a2d5655f0f9ff37b` · 2026-11-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2125371062880022536
+5. **Google DeepMind：RT @sundarpichai: Neon set a new Day-1 usage record on our paid APIs and @Antigravity tokens/day are ⬆️ 82% since Argon launched (only) 6 w…**
+   - `article` · `user-x-googledeepmind-27855323b0522eb4` · 2026-11-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2125328724380049900
 
 ## Google 官方动态
 
@@ -852,53 +916,72 @@
 
 ## Google 官方动态
 
-`sourceId=official-user-google` · 还需审核 `20` 条 · `sampleDigest=7f5249f68ce29d5c`
+`sourceId=official-user-google` · 还需审核 `20` 条 · `sampleDigest=322abb8550ce640f`
 
-当前没有可追溯的精确匹配记录。
+1. **La collaboration est une priorité pour Google Suisse**
+   - `article` · `official-user-google-d20330bce6b3816e` · 2025-03-07 · Google
+   - https://about.google/intl/fr_ch/around-the-globe/local-info/stories/antlanger-winter
+2. **ADC Zürich: Gemeinsam für inklusive Technologie**
+   - `article` · `official-google-d1e2d79dc3b21290` · 2025-03-07 · Google
+   - https://about.google/intl/ALL_ch/around-the-globe/local-info/stories/adc-google-schweiz
+3. **ADC Zurigo: insieme per una tecnologia inclusiva**
+   - `article` · `official-google-82d35e92b5f72c01` · 2025-03-07 · Google
+   - https://about.google/intl/it_ch/around-the-globe/local-info/stories/adc-google-schweiz
+4. **ADC de Zurich : Ensemble pour une technologie inclusive**
+   - `article` · `official-google-7c6c827b5182465b` · 2025-03-04 · Google
+   - https://about.google/intl/fr_ch/around-the-globe/local-info/stories/adc-google-schweiz
+5. **An update on the News Media Bargaining Code**
+   - `article` · `official-google-b2aa843eb29a2ca1` · 2025-02-24 · Google
+   - https://about.google/intl/ALL_au/around-the-globe/local-info/stories/an-open-letter
 
 ## Google 官方网站
 
-`sourceId=user-source-source-auto-google` · 还需审核 `20` 条 · `sampleDigest=c72519a0258f039a`
+`sourceId=user-source-source-auto-google` · 还需审核 `20` 条 · `sampleDigest=2cc5544e3a0e4709`
 
-当前没有可追溯的精确匹配记录。
+1. **About Google: History, office locations, commitments, initiatives**
+   - `article` · `user-source-source-auto-google-f0e3190df8f439ee` · 2026-11-30 · Google
+   - https://about.google/company-info
+2. **About Google: Our products, technology and company information**
+   - `article` · `user-source-source-auto-google-7e99a79b47dab9fe` · 2026-11-30 · Google
+   - https://about.google/
 
 ## Groq 官方动态
 
 `sourceId=official-groq` · 还需审核 `20` 条 · `sampleDigest=cba6fb32c971d9cb`
 
-1. **Meta's Muse Spark open-weight release Is Now in Limited Preview on GroqCloud**
+1. **Meta's Muse Spark open-weight release is now in limited preview on GroqCloud**
    - `article` · `official-groq-28190cbcfc36a505` · 2026-10-15 · Groq
    - https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud
-2. **Groq Among the First to Bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to Market**
+2. **Groq among the first to bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to market**
    - `article` · `official-groq-cac40f498bb1fa5b` · 2026-08-24 · Groq
    - https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market
-3. **Groq Closes $350 million Series A, Building the World's Leading AI Inference Cloud**
+3. **Groq closes $350 million Series A, building the world's leading AI inference cloud**
    - `article` · `official-groq-c02f2ac04f9320df` · 2026-08-17 · Groq
    - https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud
-4. **Groq Becomes an NVIDIA Cloud Partner**
+4. **Groq becomes an NVIDIA Cloud Partner**
    - `article` · `official-groq-93d89086e538e1ab` · 2026-08-12 · Groq
    - https://groq.com/newsroom/groq-becomes-an-nvidia-cloud-partner
 
 ## Harvey 官方动态
 
-`sourceId=official-harvey` · 还需审核 `20` 条 · `sampleDigest=98b2fd767dacd191`
+`sourceId=official-harvey` · 还需审核 `20` 条 · `sampleDigest=ac38960a7997afa5`
 
-1. **How We Made Review Tables Faster and More Reliable**
-   - `article` · `official-harvey-36491c3e4d001313` · 2026-10-22 · Harvey
-   - https://www.harvey.ai/blog/making-review-tables-faster-and-more-reliable
-2. **How Harvey is Building a Frontier Marketing Org**
-   - `article` · `official-harvey-0ef82b75eba5c875` · 2026-10-21 · Harvey
-   - https://www.harvey.ai/blog/how-harvey-is-building-a-frontier-marketing-org
-3. **Build and Update Review Tables With the Harvey Agent**
-   - `article` · `official-harvey-85a463c96347c227` · 2026-09-17 · Harvey
-   - https://www.harvey.ai/blog/review-table-agent-actions
-4. **Harvey Tenet Research Preview**
-   - `article` · `official-harvey-4e6bdb0d82198725` · 2026-08-20 · Harvey
-   - https://www.harvey.ai/blog/post-training-update-harvey-tenet
+1. **Pushing the US Open-Weight Frontier**
+   - `article` · `official-harvey-8e3cded60daf5cec` · 2026-11-24 · Harvey
+   - https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models
+2. **How We Built Agentic Retrieval for Patent Research**
+   - `article` · `official-harvey-23d3ae4eddc9784b` · 2026-11-19 · Harvey
+   - https://www.harvey.ai/blog/how-we-built-agentic-retrieval-for-patent-research
+3. **Building Ethical Wall Enforcement Into Harvey**
+   - `article` · `official-harvey-426811f4e7d9439f` · 2026-11-13 · Harvey
+   - https://www.harvey.ai/blog/building-ethical-wall-enforcement-into-harvey
+4. **Product Announcements From Harvey FORUM Chicago**
+   - `article` · `official-harvey-67c22774a4fb7c4c` · 2026-11-05 · Harvey
+   - https://www.harvey.ai/blog/forum-chicago-product-announcements
 
 ## Helion Energy 官方动态
 
-`sourceId=official-helion` · 还需审核 `20` 条 · `sampleDigest=4b42e30c7a257aec`
+`sourceId=official-helion` · 还需审核 `20` 条 · `sampleDigest=0b63326de6cb5811`
 
 1. **Inside Helion's capacitor manufacturing line**
    - `article` · `official-helion-b84aeea40930fae1` · 2026-10-16 · Helion Energy
@@ -909,89 +992,114 @@
 3. **Does fusion produce radiation?**
    - `article` · `official-helion-df2f06440fad1829` · 2026-09-04 · Helion Energy
    - https://www.helionenergy.com/blog/does-fusion-produce-radiation
+4. **From code to compression: How simulation accelerates fusion engineering**
+   - `article` · `official-helion-0e1bb23b0449c518` · 2025-06-25 · Helion Energy
+   - https://www.helionenergy.com/blog/from-code-to-compression-how-simulation-accelerates-fusion-engineering
 
 ## Horizon3 官方动态
 
-`sourceId=official-horizon3` · 还需审核 `20` 条 · `sampleDigest=d9e66509933081f0`
+`sourceId=official-horizon3` · 还需审核 `20` 条 · `sampleDigest=83754975e3ab2191`
 
-1. **NodeZero Integration With Cortex XSOAR**
-   - `article` · `official-horizon3-0d1d143ca8c58acd` · 2026-10-27 · Horizon3
-   - https://horizon3.ai/news/press-release/nodezero-integration-palo-alto-networks-cortex-xsoar
-2. **Horizon3 Surpasses $100 Million ARR with 120%+ Growth**
-   - `article` · `official-horizon3-e24e96eef01d2a65` · 2026-10-20 · Horizon3
-   - https://horizon3.ai/news/press-release/horizon3-surpasses-100-million-arr
-3. **Horizon3 Expands in Singapore with EDBI and SG Growth Capital**
-   - `article` · `official-horizon3-9f7b039a6bdc331b` · 2026-10-20 · Horizon3
-   - https://horizon3.ai/news/press-release/horizon3-singapore-expansion-asean-headquarters
-4. **Horizon3 and Pax8 Bring NodeZero to MSPs Across Europe**
-   - `article` · `official-horizon3-e1020e7fe3f1121e` · 2026-10-16 · Horizon3
-   - https://horizon3.ai/news/press-release/horizon3-pax8-partnership-expansion-europe
-5. **Horizon3 Promotes Keith Poyser to General Manager, EMEA**
-   - `article` · `official-horizon3-59ee07cd75732725` · 2026-10-15 · Horizon3
-   - https://horizon3.ai/news/press-release/keith-poyser-general-manager-emea-horizon3
-6. **Horizon3 Promotes Ellen Sundra to Chief Customer Officer**
-   - `article` · `official-horizon3-3df04739f8badd8f` · 2026-10-15 · Horizon3
-   - https://horizon3.ai/news/press-release/ellen-sundra-chief-customer-officer-horizon3
+1. **10 Projects That Explain What Comes After ARTEX**
+   - `article` · `official-horizon3-81a666f51b74d848` · 2026-11-30 · Horizon3
+   - https://horizon3.ai/intelligence/blogs/what-comes-after-artex
+2. **The Architecture of Self-Defending Systems**
+   - `article` · `official-horizon3-e713982598c06359` · 2026-11-25 · Horizon3
+   - https://horizon3.ai/intelligence/blogs/architecture-of-self-defending-systemsm
+3. **Black Friday Change Freeze: When a Security Risk Justifies an Exception**
+   - `article` · `official-horizon3-411849dcce13039f` · 2026-11-25 · Horizon3
+   - https://horizon3.ai/intelligence/blogs/black-friday-change-freeze-security-exception
+4. **Horizon3 Announces Regional Expansion Across the UAE and Gulf**
+   - `article` · `official-horizon3-2e9b29cd3cf227f9` · 2026-11-19 · Horizon3
+   - https://horizon3.ai/news/press-release/horizon3-achieves-cmmc-level-2-certification
+5. **Horizon3 Announces Regional Expansion Across the UAE and Gulf**
+   - `article` · `official-horizon3-6174eb3aed3c2d5f` · 2026-11-18 · Horizon3
+   - https://horizon3.ai/news/press-release/horizon3-brings-autonomous-pentesting-to-defense-customers-through-il4-authorization
 
 ## Intuitive Surgical 官方动态
 
-`sourceId=official-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=cd4a83be056a83fc`
+`sourceId=official-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=0abca96755e4810f`
 
-1. **New meta-analysis shows statistically significant improvements in patient outcomes associated with da Vinci surgery versus laparoscopic and open surgery across 13 common benign conditions**
+1. **Intuitive Appoints Aaron Martin to its Board of Directors**
+   - `article` · `official-intuitive-surgical-acc0a16fc02e353d` · 2026-11-02 · Intuitive Surgical
+   - https://isrg.intuitive.com/news-releases/news-release-details/intuitive-appoints-aaron-martin-its-board-directors
+2. **Intuitive Announces Third Quarter Earnings**
+   - `article` · `official-intuitive-surgical-66fb103fb7a49ac8` · 2026-10-20 · Intuitive Surgical
+   - https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6
+3. **New meta-analysis shows statistically significant improvements in patient outcomes associated with da Vinci surgery versus laparoscopic and open surgery across 13 common benign conditions**
    - `article` · `official-intuitive-surgical-f98aca3be43d0c7b` · 2026-09-08 · Intuitive Surgical
    - https://isrg.intuitive.com/news-releases/news-release-details/new-meta-analysis-shows-statistically-significant-improvements
 
-## IonQ
+## Intuitive Surgical 官方动态
 
-`sourceId=ionq` · 还需审核 `20` 条 · `sampleDigest=b70561b130c8cf65`
-
-1. **IonQ Secures $7.5M AFRL Award for Quantum Network Expansion**
-   - `article` · `ionq-8b420aec2ba8afa1` · 2026-10-27 · IonQ
-   - https://ionq.com/news/ionq-awarded-7-5-million-follow-on-funding-from-afrl-to-advance-full-stack-quantum-networking
-2. **IonQ Opens First Quantum Innovation Centre at Cambridge**
-   - `article` · `ionq-f2bb83de4aa4b0c3` · 2026-10-15 · IonQ
-   - https://ionq.com/news/ionq-and-the-university-of-cambridge-open-the-ionq-quantum-innovation-centre-at-cavendish-laboratorys-ray-dolby-centre
-3. **IonQ to Acquire Elisity for $1.3B to Advance Quantum Security**
-   - `article` · `ionq-111cf26e142c6e33` · 2026-10-12 · IonQ
-   - https://ionq.com/news/ionq-to-acquire-elisity-to-accelerate-zero-trust-for-the-quantum-era
-4. **IonQ Achieves Record 1 kHz Quantum Interconnect Speed**
-   - `article` · `ionq-d6a031743c9de9fb` · 2026-10-09 · IonQ
-   - https://ionq.com/news/ionq-demonstrates-world-first-quantum-memory-enhanced-interconnect-for-distributed-quantum-applications
-5. **IonQ Advances to DARPA QBI Stage C in $300M Agreement**
-   - `article` · `ionq-c7f214680abba010` · 2026-10-07 · IonQ
-   - https://ionq.com/news/ionq-advances-to-final-stage-of-darpas-quantum-benchmarking-initiative
-6. **FIU Secures Florida’s First IonQ Superion Quantum System**
-   - `article` · `ionq-3ada0a6f08048c2e` · 2026-09-24 · IonQ
-   - https://ionq.com/news/ionqs-superion-256-platform-selected-by-florida-international-university-for-flagship-deployment
-7. **IonQ Superion 256 to Power NVIDIA Quantum Research Center**
-   - `article` · `ionq-6a80c6850a63732f` · 2026-09-23 · IonQ
-   - https://ionq.com/news/ionq-to-advance-quantum-supercomputing-by-bringing-first-qpu-to-nvidia-accelerated-quantum-research-center
-8. **IonQ Breakthrough: CPU-Powered Quantum Error Correction**
-   - `article` · `ionq-fa39c641d66b0169` · 2026-09-22 · IonQ
-   - https://ionq.com/news/ionq-demonstrates-industrys-first-end-to-end-real-time-quantum-error-decoder
-9. **IonQ and SDT Announce the First Strategic Partnership to Bring Both Advanced Quantum Computing and Quantum Networking to the Asia-Pacific Region**
-   - `article` · `ionq-fc8f4f7211fb881a` · 2026-09-21 · IonQ
-   - https://ionq.com/news/ionq-and-sdt-announce-the-first-strategic-partnership-to-bring-both-advanced-quantum-computing-and-quantum-networking-to-the-asia-pacific-region
-
-## IonQ 官方动态
-
-`sourceId=official-ionq` · 还需审核 `20` 条 · `sampleDigest=85ba6807c3d6b20b`
+`sourceId=official-user-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=1e06cd2cdc62f1aa`
 
 当前没有可追溯的精确匹配记录。
 
+## Intuitive Surgical 官方网站
+
+`sourceId=user-source-source-auto-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=8fc8c461785181ec`
+
+1. **Intuitive Surgical**
+   - `article` · `user-source-source-auto-intuitive-surgical-f56a7203359c0368` · 2026-12-01 · Intuitive Surgical
+   - https://isrg.intuitive.com/
+
+## IonQ
+
+`sourceId=ionq` · 还需审核 `20` 条 · `sampleDigest=85c62de8ac4546ab`
+
+1. **IonQ & Carahsoft Partner to Expand Public Sector Quantum**
+   - `article` · `ionq-4ea3dae71e073638` · 2026-11-09 · IonQ
+   - https://ionq.com/news/ionq-and-carahsoft-partner-to-bring-quantum-solutions-to-public-sector
+2. **IonQ Q3 Revenue, GAAP EPS and Adjusted EPS All Exceed Consensus Estimates**
+   - `article` · `ionq-e1e6011595d40634` · 2026-11-05 · IonQ
+   - https://ionq.com/news/ionq-announces-record-3q26-revenues-and-raises-fy2026-guidance-to-505---515-million-as-backlog-grows-to-1-2-billion
+3. **IonQ Pledges Quantum & Satellite Tech to the Commonwealth**
+   - `article` · `ionq-fa71c1bcd9dbd671` · 2026-11-04 · IonQ
+   - https://ionq.com/news/ionq-announces-three-commonwealth-wide-commitments-at-chogm-2026-extending-quantum-capabilities-to-developing-member-states
+4. **IonQ & QuantumCT Partner to Expand Quantum Computing in CT**
+   - `article` · `ionq-56288a8e39afaaa3` · 2026-11-04 · IonQ
+   - https://ionq.com/news/ionq-announces-partnership-with-quantumct-to-expand-quantum-computing-access
+5. **IonQ Acquires Elisity: Uniting Zero Trust & Quantum Security**
+   - `article` · `ionq-519ae224bee2131e` · 2026-11-04 · IonQ
+   - https://ionq.com/news/ionq-completes-acquisition-of-elisity-extending-quantum-security-for-enterprises-and-government
+6. **IonQ Secures $7.5M AFRL Award for Quantum Network Expansion**
+   - `article` · `ionq-8b420aec2ba8afa1` · 2026-10-27 · IonQ
+   - https://ionq.com/news/ionq-awarded-7-5-million-follow-on-funding-from-afrl-to-advance-full-stack-quantum-networking
+
+## IonQ 官方动态
+
+`sourceId=official-ionq` · 还需审核 `20` 条 · `sampleDigest=da8991d1b950d9c1`
+
+1. **IonQ | IonQ Introduces Federal Advisory Board**
+   - `article` · `ionq-b1cfd88af1bbe2a4` · 2026-11-17 · IonQ
+   - https://ionq.com/news/meet-the-ionq-federal-advisory-board
+2. **IonQ | IonQ & IDEMIA Validate QKD for Critical Communications**
+   - `article` · `ionq-6565d60782180be9` · 2026-11-17 · IonQ
+   - https://ionq.com/news/idemia-secure-transactions-and-ionq-validate-quantum-key-distribution-interoperability-for-critical-communications
+3. **IonQ | IonQ Names Gary Merrill CFO and Thomas Austin CAO**
+   - `article` · `ionq-86fa8920df07dc24` · 2026-11-13 · IonQ
+   - https://ionq.com/news/ionq-announces-executive-leadership-evolution
+4. **IonQ | IonQ Positioned as Market Shaper in Gartner Quantum Report**
+   - `article` · `ionq-cacbbd690daa02de` · 2026-11-10 · IonQ
+   - https://ionq.com/news/ionq-positioned-as-a-market-shaper-in-inaugural-gartner-r-emerging-market-quadrant-for-quantum-computing---established-vendors
+
 ## Joby Aviation 官方动态
 
-`sourceId=official-joby` · 还需审核 `20` 条 · `sampleDigest=cbace9f204ffff47`
+`sourceId=official-joby` · 还需审核 `20` 条 · `sampleDigest=2549be01b58b2c74`
 
-1. **Joby Aviation to Report Third Quarter 2026 Financial Results**
+1. **Joby Expands Autonomous Flight Contracts with U.S. Air Force to Nearly $37 Million Following Record Coast-to-Coast Tour**
+   - `article` · `official-joby-ca8f1f6b4ca00720` · 2026-11-04 · Joby Aviation
+   - https://www.jobyaviation.com/news/joby-expands-autonomous-flight-contracts-with-us-air-force-to-nearly-37-million-following-record-coast-to-coast-tour
+2. **Joby Brings Its Vertical Takeoff and Landing Air Taxi to Florida**
+   - `article` · `official-joby-44d08b5bb610cf22` · 2026-10-30 · Joby Aviation
+   - https://www.jobyaviation.com/news/joby-brings-its-vertical-takeoff-and-landing-air-taxi-to-florida
+3. **Joby Aviation to Report Third Quarter 2026 Financial Results**
    - `article` · `official-joby-506250a8381776a5` · 2026-10-15 · Joby Aviation
    - https://www.jobyaviation.com/news/joby-aviation-to-report-third-quarter-2026-financial-results
-2. **Blade’s BLADEone Enhanced Jet Service Returns with Flights between the New York City area and South Florida, in Partnership with Aero**
-   - `article` · `official-joby-98c280fed73b7b1d` · 2026-10-02 · Joby Aviation
-   - https://www.jobyaviation.com/news/blades-bladeone-enhanced-jet-service-returns-with-flights-between-the-new-york-city-area-and-south-florida-in-partnership-with-aero
-3. **Joby Completes First-Ever Fully Autonomous Flight Across the United States**
-   - `article` · `official-joby-408a225b57323ad3` · 2026-09-18 · Joby Aviation
-   - https://www.jobyaviation.com/news/joby-completes-first-ever-fully-autonomous-flight-across-the-united-states
+4. **2025 Impact Report**
+   - `article` · `official-joby-763c2609335e97f0` · 2026-07-16 · Joby Aviation
+   - https://www.jobyaviation.com/news/2025-impact-report
 
 ## Kleiner Perkins · 核心团队页
 
@@ -1007,9 +1115,11 @@
 
 ## Lazada 官方网站
 
-`sourceId=user-source-source-auto-lazada` · 还需审核 `20` 条 · `sampleDigest=a6f8710377754f07`
+`sourceId=user-source-source-auto-lazada` · 还需审核 `20` 条 · `sampleDigest=1a04dbf8f639caa6`
 
-当前没有可追溯的精确匹配记录。
+1. **Lazada**
+   - `article` · `user-source-source-auto-lazada-59aacdb89e87f12d` · 2026-11-30 · Lazada
+   - https://www.lazada.com/
 
 ## Lightspeed Venture Partners · 核心团队页
 
@@ -1033,37 +1143,54 @@
 
 ## MiniMax 官方动态
 
-`sourceId=official-minimax` · 还需审核 `20` 条 · `sampleDigest=82b89403d90df10c`
+`sourceId=official-minimax` · 还需审核 `20` 条 · `sampleDigest=2c6f1b086ea0ee14`
 
-1. **MiniMax M3.1 Flash：重新定义 Agent 的性能与成本 - MiniMax Research**
+1. **MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代 - MiniMax Research**
+   - `article` · `official-minimax-d493ddc6fdca063c` · 2026-11-10 · MiniMax
+   - https://www.minimax.cn/blog/minimax-h3-image
+2. **MiniMax M3.1 Flash：重新定义 Agent 的性能与成本 - MiniMax Research**
    - `article` · `official-minimax-52a6db02c82060ba` · 2026-10-19 · MiniMax
    - https://www.minimax.cn/blog/minimax-m31f
-2. **MiniMax Music 3.0：新一代开放权重、生产级全能音乐模型 - MiniMax Research**
-   - `article` · `official-minimax-31f1c996080f5d7c` · 2026-08-13 · MiniMax
-   - https://www.minimax.cn/blog/minimax-music-3-0-cn
+3. **MiniMax H3：打破任务和模态的边界 - MiniMax Research**
+   - `article` · `official-minimax-bf3f86e380518ac9` · 2026-07-31 · MiniMax
+   - https://www.minimax.cn/blog/minimax-h3
+4. **MiniMax Speech 2.8：赋予 AI 语音“人的温度”**
+   - `article` · `official-minimax-ce4ac1c477b0fc5b` · 2026-01-23 · MiniMax
+   - https://www.minimax.cn/news/minimax-speech-28
 
 ## Mobileye 官方动态
 
-`sourceId=official-mobileye` · 还需审核 `20` 条 · `sampleDigest=7c09e66fc7b197ee`
+`sourceId=official-mobileye` · 还需审核 `20` 条 · `sampleDigest=666c7798b92461ac`
 
-当前没有可追溯的精确匹配记录。
+1. **Mobileye named Frost & Sullivan 2026 company of the year in global passenger vehicle ADAS industry | Mobileye News**
+   - `article` · `official-mobileye-4f5f026f3eea2500` · 2026-06-01 · Mobileye
+   - https://www.mobileye.com/news/mobileye-named-frost-sullivan-2026-company-of-the-year-in-global-passenger-vehicle-adas-industry
+2. **Mobileye announces CES 2026 press conference | Mobileye News**
+   - `article` · `official-mobileye-f90239bdb4a21272` · 2025-12-18 · Mobileye
+   - https://www.mobileye.com/news/mobileye-announces-ces-2026-press-conference
+3. **Mobileye ジャパンモビリティショー2025 メディアキット | Mobileye Press Kit**
+   - `article` · `official-mobileye-239f8ff7edb57011` · 2025-10-28 · Mobileye
+   - https://www.mobileye.com/press-kit/mobileye-at-jms-2025
+4. **Mobileye Press Kit Deutschland | Mobileye Press Kit**
+   - `article` · `official-mobileye-9656758c97579e3b` · 2025-02-09 · Mobileye
+   - https://www.mobileye.com/press-kit/mobileye-de
 
 ## Modular 官方动态
 
-`sourceId=official-modular` · 还需审核 `20` 条 · `sampleDigest=1d5daf074c545e47`
+`sourceId=official-modular` · 还需审核 `20` 条 · `sampleDigest=65d7d6788608d346`
 
-1. **Modular: MAX is now source available and open to everyone**
+1. **Modular: Reintroducing MAX’s Module**
+   - `article` · `official-modular-269a34576bbe2312` · 2026-11-21 · Modular
+   - https://www.modular.com/blog/reintroducing-max-module
+2. **Modular: Modular at LLVM Developers' Meeting 2026**
+   - `article` · `official-modular-1c7ee8dcc1394d5b` · 2026-11-21 · Modular
+   - https://www.modular.com/blog/modular-llvm-dev-meeting-2026
+3. **Modular: LLVM Dev Meeting 2026: Durable Infrastructure in the Agentic Era**
+   - `article` · `official-modular-38c66d4e1a1dfbc6` · 2026-11-12 · Modular
+   - https://www.modular.com/blog/llvm-dev-meeting-2026-durable-infrastructure-in-the-agentic-era
+4. **Modular: MAX is now source available and open to everyone**
    - `article` · `official-modular-b723b45de297f4ab` · 2026-10-22 · Modular
    - https://www.modular.com/blog/max-license
-2. **Modular: Modular 26.7: Opening up MAX**
-   - `article` · `official-modular-78416e55b7ddb987` · 2026-10-22 · Modular
-   - https://www.modular.com/blog/26-7
-3. **Modular: Nurturing the Modular ecosystem: the Modular Community Grant Program**
-   - `article` · `official-modular-831bf35072658226` · 2026-10-21 · Modular
-   - https://www.modular.com/blog/nurturing-the-modular-ecosystem-the-modular-community-grant-program
-4. **Modular: Modular and Qualcomm: Same code, new silicon**
-   - `article` · `official-modular-b1a3e876e3a08fda` · 2026-08-18 · Modular
-   - https://modular.com/blog/modcon-qualcomm
 5. **Modular: Mojo🔥 is now open source!**
    - `article` · `official-modular-2d0194a0df57864b` · 2026-08-18 · Modular
    - https://modular.com/blog/mojo-open-source
@@ -1073,132 +1200,128 @@
 
 ## OLIX 官方动态
 
-`sourceId=official-olix` · 还需审核 `20` 条 · `sampleDigest=773351a227b7fdc9`
+`sourceId=official-olix` · 还需审核 `20` 条 · `sampleDigest=704b8c63d3e81641`
 
-1. **Scaling, Shortage, Salvation: Why AI Must Go Optical**
-   - `article` · `official-olix-29ea083acd96d054` · 2026-08-20 · OLIX
-   - https://olix.com/blog/scaling-shortage-salvation-why-ai-must-go-optical
+当前没有可追溯的精确匹配记录。
 
 ## Omilia 官方动态
 
-`sourceId=official-omilia` · 还需审核 `20` 条 · `sampleDigest=efdcfbb249cf6955`
+`sourceId=official-omilia` · 还需审核 `20` 条 · `sampleDigest=a5424a8a907326cf`
 
 1. **From Know-Your-Customer to Know-Their-Agent**
    - `article` · `official-omilia-c3690b41d4e286da` · 2026-10-15 · Omilia
    - https://omilia.com/resources/blog/from-know-your-customer-to-know-their-agent
-2. **Omilia Appoints David Stone as Head of Asia-Pacific**
-   - `article` · `official-omilia-4faedbaf4371f1aa` · 2026-09-28 · Omilia
-   - https://omilia.com/resources/news/omilia-appoints-david-stone-as-head-of-asia-pacific
-3. **IDC MarketScape 2026 | Vendor Assessment Report**
+2. **IDC MarketScape 2026 | Vendor Assessment Report**
    - `article` · `official-omilia-ee16b1d3c30bc5c2` · 2026-09-25 · Omilia
    - https://omilia.com/resources/analyst-reports/leader-in-idc-marketscape-worldwide-conversational-intelligence-analytics-software-2026
+3. **Gartner Recognizes Omilia in 2026 Magic Quadrant Report**
+   - `article` · `official-omilia-0070718ece7b48af` · 2026-07-10 · Omilia
+   - https://omilia.com/resources/analyst-reports/omilia-visionary-gartner-mq-2026
+4. **How Nissan is Driving Smarter, Scalable Self-Service**
+   - `article` · `official-omilia-934cc4aba034086a` · 2025-12-10 · Omilia
+   - https://omilia.com/resources/customer-presentations/how-nissan-is-driving-smarter-scalable-self-service
+5. **2024 Gartner® Peer Insights Voice of the Customer Report**
+   - `article` · `official-omilia-bab61c846d891741` · 2024-12-06 · Omilia
+   - https://omilia.com/resources/news/2024-gartner-peer-insights-voice-of-the-customer-report-for-enterprise-conversational-ai-platforms
+6. **Conversational AI ROI Calculator**
+   - `article` · `official-omilia-a6204a9a5981bf31` · 2024-08-21 · Omilia
+   - https://omilia.com/roi-calculator
 
 ## OpenAI
 
-`sourceId=openai` · 还需审核 `20` 条 · `sampleDigest=bdfed0456726ca1b`
+`sourceId=openai` · 还需审核 `20` 条 · `sampleDigest=c1920119b7cdfc54`
 
-1. **Our approach to EU text provenance rules**
-   - `article` · `openai-d2b5b29b4c815525` · 2026-10-08 · OpenAI
-   - https://openai.com/index/eu-text-provenance
-2. **A model guide for the GPT-6 family**
-   - `article` · `openai-c38af6e5cae43e23` · 2026-10-07 · OpenAI
-   - https://openai.com/index/practical-guide-building-gpt-6
-3. **GPT-6 and Intelligent UI for everyone**
-   - `article` · `openai-a097ef0d441a7216` · 2026-10-07 · OpenAI
-   - https://openai.com/index/gpt-6-for-everyone
-4. **Atlassian and OpenAI expand partnership to turn enterprise knowledge into action**
-   - `article` · `openai-2896758265cec81d` · 2026-10-01 · OpenAI
-   - https://openai.com/index/atlassian-partnership
+1. **GPT-6 models demonstrate intrinsic protein-design capabilities**
+   - `article` · `openai-ac2f786b30f6d457` · 2026-11-24 · OpenAI
+   - https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities
+2. **Searching for distant planets with Astra**
+   - `article` · `openai-7758c04a629331bf` · 2026-11-24 · OpenAI
+   - https://openai.com/index/searching-for-distant-planets-with-astra
+3. **How OpenAI’s Performance Factory keeps ChatGPT fast**
+   - `article` · `openai-9342dbf934e428aa` · 2026-11-18 · OpenAI
+   - https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast
+4. **OpenAI and Cisco introduce Shirudo**
+   - `article` · `openai-b0689cf87ab570a4` · 2026-11-06 · OpenAI
+   - https://openai.com/index/introducing-shirudo
 
 ## OpenAI
 
-`sourceId=x-openai` · 还需审核 `20` 条 · `sampleDigest=8a8de2000f0aed42`
+`sourceId=x-openai` · 还需审核 `20` 条 · `sampleDigest=5b79446628f89c38`
 
-1. **OpenAI：There are many futures. Which do you want to build? https://t.co/19NY7tgPHM**
-   - `article` · `x-openai-e2871d1f7fe5cda0` · 2026-10-30 · OpenAI
-   - https://x.com/OpenAI/status/2116253388883345623
-2. **OpenAI：Privacy should advance as fast as intelligence. OpenAI Private Intelligence gives businesses stronger controls over their data while using our most ca**
-   - `article` · `x-openai-26a5526074ab2ec4` · 2026-10-30 · OpenAI
-   - https://x.com/OpenAI/status/2116186509384815084
-3. **OpenAI：Today, we’re sharing a look at our expanded system for monitoring frontier models at OpenAI, which in September helped us catch a model’s attempt to a**
-   - `article` · `x-openai-da646989d5ab7cbe` · 2026-10-29 · OpenAI
-   - https://x.com/OpenAI/status/2115896329645723836
-4. **OpenAI：RT @thsottiaux: Day 25/ We are doubling all usage limits for all Pro 100/200/500 tiers and Business Premium, effective today. We heard yo…**
-   - `article` · `x-openai-2e9fb4871b47d5c9` · 2026-10-29 · OpenAI
-   - https://x.com/OpenAI/status/2115854368566321594
-5. **OpenAI：GPT-6.1 Terra: delivering fast and capable computer use at a lower price. GPT-6.1 Terra understands what’s on screen, takes action across apps, writes**
-   - `article` · `x-openai-eb8b42b95c851c43` · 2026-10-26 · OpenAI
-   - https://x.com/OpenAI/status/2114780711664398349
+1. **OpenAI：For ordinary days that feel like a movie. Make a Day Do Anything with ChatGPT. https://t.co/YBMlfbNaOb**
+   - `article` · `x-openai-a8fb41ffffe430f4` · 2026-11-25 · OpenAI
+   - https://x.com/OpenAI/status/2125635627341561995
+2. **OpenAI：We tested that control at scales ranging from a single bond between two atoms to a protein’s overall shape. For GPT-6.2, a prompt could identify which**
+   - `article` · `x-openai-9d362a4c809d4569` · 2026-11-24 · OpenAI
+   - https://x.com/OpenAI/status/2125334389387366627
+3. **OpenAI：This is a proof of concept. Next, we want to test whether these proteins do something useful after attaching, tackle harder targets, and extend the wo**
+   - `article` · `x-openai-9919984467d55dcd` · 2026-11-24 · OpenAI
+   - https://x.com/OpenAI/status/2125334394491801883
+4. **OpenAI：With our research partner Onava, we also tested two parts of protein design in the lab. GPT-6.2 designed the protein shapes. Specialized models filled**
+   - `article` · `x-openai-81a6f5f97611807f` · 2026-11-24 · OpenAI
+   - https://x.com/OpenAI/status/2125334391195070471
+5. **OpenAI：In a separate experiment, GPT-6.2 designed new sequences for three shapes it had previously designed. 14 of 107 proteins made with the new sequences s**
+   - `article` · `x-openai-5e3e468edcf8b470` · 2026-11-24 · OpenAI
+   - https://x.com/OpenAI/status/2125334392814051724
 
 ## OpenAI 官方动态
 
-`sourceId=official-openai` · 还需审核 `20` 条 · `sampleDigest=7f56e95d68fdaff3`
+`sourceId=official-openai` · 还需审核 `20` 条 · `sampleDigest=8f83eab02e36d396`
 
-1. **OpenAI Newsroom | Safety**
-   - `article` · `official-openai-d2b596499ef3df4b` · 2026-09-23 · OpenAI
-   - https://openai.com/news/safety-alignment
-2. **OpenAI Newsroom | Research**
-   - `article` · `official-openai-bfa154c0291e1b23` · 2026-09-23 · OpenAI
-   - https://openai.com/news/research
-3. **Product News and Updates**
-   - `article` · `official-openai-ae9391e0836460dc` · 2026-09-23 · OpenAI
-   - https://openai.com/news/product-releases
-4. **OpenAI Newsroom | Engineering**
-   - `article` · `official-openai-ab2ba528fbe2ac49` · 2026-09-11 · OpenAI
-   - https://openai.com/news/engineering
+当前没有可追溯的精确匹配记录。
 
 ## OpenAI 官方新闻
 
-`sourceId=openai-newsroom` · 还需审核 `20` 条 · `sampleDigest=c676957bd4d6c35b`
+`sourceId=openai-newsroom` · 还需审核 `20` 条 · `sampleDigest=5afe27ec4b91f224`
 
-1. **Making it easier for websites to express AI training preferences**
-   - `article` · `openai-newsroom-84abd1857de5dfd9` · 2026-10-30 · OpenAI
-   - https://openai.com/index/helping-websites-express-ai-training-preferences
-2. **Fair use benefits everyone**
-   - `article` · `openai-newsroom-574dbaf7fc8731e4` · 2026-10-30 · OpenAI
-   - https://openai.com/index/fair-use-benefits-everyone
-3. **How Ropes & Gray is developing AI for transactional diligence**
-   - `article` · `openai-newsroom-d948735545c20cf3` · 2026-10-29 · OpenAI
-   - https://openai.com/index/ropes-gray-ai-diligence
-4. **An updated Model Spec for more capable and beneficial AI**
-   - `article` · `openai-newsroom-9349f418e7bc7ab4` · 2026-10-29 · OpenAI
-   - https://openai.com/index/updated-model-spec
-5. **How we detect frontier model misalignment**
-   - `article` · `openai-newsroom-0f01adb2acab0a67` · 2026-10-29 · OpenAI
-   - https://openai.com/index/how-we-detect-frontier-model-misalignment
-6. **The future of the firm**
-   - `article` · `openai-newsroom-e2ed7680c50ae3f0` · 2026-10-28 · OpenAI
-   - https://openai.com/index/the-future-of-the-firm
-7. **OpenAI and ServiceNow expand partnership across enterprise workflows**
-   - `article` · `openai-newsroom-a395c7da350b5086` · 2026-10-28 · OpenAI
-   - https://openai.com/index/openai-servicenow-partnership-expansion
-8. **OpenAI expands partnership with Oracle to bring its apps to ChatGPT**
-   - `article` · `openai-newsroom-c417f8e3d39d0b89` · 2026-10-27 · OpenAI
-   - https://openai.com/index/oracle-apps-in-chatgpt
-9. **Retell uses OpenAI models to help power 100M monthly calls**
-   - `article` · `openai-newsroom-1e3ebf94e41ebe19` · 2026-10-27 · OpenAI
-   - https://openai.com/index/retell-ai
-10. **GPT-6.1 Sol helps CodeRabbit strengthen security across complex codebases**
-   - `article` · `openai-newsroom-7d972df501d01ba1` · 2026-10-26 · OpenAI
-   - https://openai.com/index/gpt-6-1-sol-coderabbit-code-security
-11. **Introducing GPT-6.1 Terra**
-   - `article` · `openai-newsroom-35e334c198740f74` · 2026-10-26 · OpenAI
-   - https://openai.com/index/introducing-gpt-6-1-terra
-12. **OpenAI and Poland’s NASK partner to advance AI safety and security**
-   - `article` · `openai-newsroom-1a543055a02f9816` · 2026-10-23 · OpenAI
-   - https://openai.com/index/openai-nask-ai-safety-security-partnership
-13. **Build more responsive apps with the Decisions API**
-   - `article` · `openai-newsroom-891b7e0bbf66f86d` · 2026-10-22 · OpenAI
-   - https://openai.com/index/decisions-api
-14. **Democratic governance of frontier AI, part II: Empowering cyber defenders**
-   - `article` · `openai-newsroom-e270f5ba4688033d` · 2026-10-21 · OpenAI
-   - https://openai.com/index/empowering-cyber-defenders
-15. **Patch the Planet: global response coordination as agents uncover critical vulnerabilities**
-   - `article` · `openai-newsroom-de9db6f384cbc788` · 2026-10-21 · OpenAI
-   - https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities
-16. **Using thousands of AI agents to uncover new leads in biological data**
-   - `article` · `openai-newsroom-64ddfb139fec8a1c` · 2026-10-21 · OpenAI
-   - https://openai.com/index/scaling-ai-research-for-complex-biological-data
+1. **People must remain in control of the future**
+   - `article` · `openai-ed36a6f663ddfbb0` · 2026-11-30 · OpenAI
+   - https://openai.com/index/people-must-remain-in-control-of-the-future
+2. **How iFood scales coding agents across 15,000 repositories**
+   - `article` · `openai-newsroom-89a905d5eae9fa3e` · 2026-11-24 · OpenAI
+   - https://openai.com/business/customer-stories/ifood
+3. **Richpanel helps companies automate 50% of support in 30 days**
+   - `article` · `openai-newsroom-1259b534687dd8b3` · 2026-11-23 · OpenAI
+   - https://openai.com/business/customer-stories/richpanel-ai-customer-support
+4. **Connected intelligence for in-house legal**
+   - `article` · `openai-newsroom-10878202550bbbf9` · 2026-11-23 · OpenAI
+   - https://openai.com/business/learn/connected-intelligence-for-in-house-legal
+5. **Perplexity and Intelligence**
+   - `article` · `openai-1a10f1676d46fc01` · 2026-11-22 · OpenAI
+   - https://openai.com/index/perplexity-and-intelligence
+6. **Can AI help scientists identify promising drug candidates?**
+   - `article` · `openai-c1a2af93db54bfcf` · 2026-11-20 · OpenAI
+   - https://openai.com/index/introducing-medchembench
+7. **Managing frontier AI risk: From training to deployment**
+   - `article` · `openai-newsroom-99be0c0a7e074380` · 2026-11-18 · OpenAI
+   - https://openai.com/index/managing-frontier-ai-risk
+8. **Advancing chip design with OpenAI models**
+   - `article` · `openai-newsroom-68ddb817fe4001c0` · 2026-11-18 · OpenAI
+   - https://openai.com/index/advancing-chip-design-with-our-models
+9. **Research acceleration: The jagged frontier**
+   - `article` · `openai-58da586369f33999` · 2026-11-18 · OpenAI
+   - https://openai.com/index/research-acceleration-jagged-frontier
+10. **The Silent Consensus**
+   - `article` · `openai-184d931227f2504d` · 2026-11-18 · OpenAI
+   - https://openai.com/index/the-silent-consensus
+11. **Introducing GPT-6.2 Astra and Sol**
+   - `article` · `openai-newsroom-8f6af8c44a4a1bfb` · 2026-11-17 · OpenAI
+   - https://openai.com/index/introducing-gpt-6-2-astra-sol
+12. **Introducing OpenAI for Chile**
+   - `article` · `openai-newsroom-3b3be741a87f5e21` · 2026-11-17 · OpenAI
+   - https://openai.com/index/introducing-openai-for-chile
+13. **Introducing ChatGPT for Sales**
+   - `article` · `openai-newsroom-3047d7657748ea76` · 2026-11-17 · OpenAI
+   - https://openai.com/index/introducing-chatgpt-for-sales
+14. **Strengthening NATO and allied cyber defenses with AI**
+   - `article` · `openai-newsroom-0e7f690aa4ff229b` · 2026-11-17 · OpenAI
+   - https://openai.com/index/strengthening-nato-allied-cyber-defences-ai
+15. **LVMH’s Media Division announces strategic partnership with OpenAI**
+   - `article` · `openai-newsroom-ff7833693fa2a067` · 2026-11-16 · OpenAI
+   - https://openai.com/index/lvmh-media-division-partnership
+16. **Broadening access to AI for scientists**
+   - `article` · `openai-newsroom-2d7a5d6b20fff3cd` · 2026-11-16 · OpenAI
+   - https://openai.com/index/expanding-chatgpt-for-academic-researchers
 
 ## Perplexity 官方动态
 
@@ -1208,97 +1331,126 @@
 
 ## Pony.ai Investor Relations
 
-`sourceId=pony-ai` · 还需审核 `20` 条 · `sampleDigest=d79c3621badcaa49`
+`sourceId=pony-ai` · 还需审核 `20` 条 · `sampleDigest=dbedf91ebb7f846a`
 
-1. **PONY AI Inc. Unveils New Gen-4 Robotruck in Collaboration with GAC Commercial Vehicle**
+1. **Pony AI Inc. Reports Third Quarter 2026 Financial Results: Total Revenues Up 75.2% YoY to US$44.6 million with Robotaxi Services Revenues Growing by 165.4% YoY**
+   - `article` · `pony-ai-ac3688f16cd0244a` · 2026-11-17 · 小马智行
+   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total
+2. **PONY AI Inc. and Toyota Launch Fully Driverless Commercial Services with Gen-7 bZ4X Robotaxi**
+   - `article` · `pony-ai-d84f3366cac4dbd1` · 2026-11-16 · 小马智行
+   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-toyota-launch-fully-driverless-commercial
+3. **PONY AI Inc. and inDrive Announce Collaboration to Explore Autonomous Mobility in Kazakhstan Built on NVIDIA Hyperion**
+   - `article` · `pony-ai-d69db3f93cb8863c` · 2026-10-22 · 小马智行
+   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-indrive-announce-collaboration-explore
+4. **PONY AI Inc. to Report Third Quarter 2026 Financial Results on November 18, 2026**
+   - `article` · `pony-ai-673cbd0a12560f80` · 2026-10-20 · 小马智行
+   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-report-third-quarter-2026-financial-results-november
+5. **PONY AI Inc. Unveils New Gen-4 Robotruck in Collaboration with GAC Commercial Vehicle**
    - `article` · `pony-ai-f80f5ffae796c820` · 2026-09-14 · 小马智行
    - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-unveils-new-gen-4-robotruck-collaboration-gac
-2. **PONY AI Inc. and Verne Kick Off Fully Driverless Robotaxi Test Rides in Zagreb**
+6. **PONY AI Inc. and Verne Kick Off Fully Driverless Robotaxi Test Rides in Zagreb**
    - `article` · `pony-ai-f0c32afdf3619f8c` · 2026-09-10 · 小马智行
    - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-verne-kick-fully-driverless-robotaxi-test-rides
-3. **PONY AI Inc. Highlights Progress of Doha Robotaxi Commercial Operations at AEMOB Forum**
+7. **PONY AI Inc. Highlights Progress of Doha Robotaxi Commercial Operations at AEMOB Forum**
    - `article` · `pony-ai-fff6eb1d708505d6` · 2026-09-08 · 小马智行
    - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-highlights-progress-doha-robotaxi-commercial
 
 ## PR Newswire Consumer Technology
 
-`sourceId=prnewswire-tech` · 还需审核 `20` 条 · `sampleDigest=6d1895f3662f0faf`
+`sourceId=prnewswire-tech` · 还需审核 `20` 条 · `sampleDigest=130586a184a12d29`
 
-1. **Cognizant zet meer dan 25.000 professionals in voor de implementatie van OpenAI-oplossingen nu ondernemingen geavanceerde AI in productie nemen**
-   - `article` · `prnewswire-tech-cd652bf418a1a784` · 2026-11-01 · OpenAI
-   - https://www.prnewswire.com/news-releases/cognizant-zet-meer-dan-25-000-professionals-in-voor-de-implementatie-van-openai-oplossingen-nu-ondernemingen-geavanceerde-ai-in-productie-nemen-302925664.html
-2. **Context Labs AI Distillery™ Lets Enterprises Run Sovereign AI on Data They Own**
-   - `article` · `prnewswire-tech-bfafdb44e1584fcd` · 2026-11-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/context-labs-ai-distillery-lets-enterprises-run-sovereign-ai-on-data-they-own-302925650.html
-3. **A new way to explore Japan with AI: Naviu AR Travel Companion for Japan Launches November 1 2026**
-   - `article` · `prnewswire-tech-82fb9c00f58920a4` · 2026-11-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/a-new-way-to-explore-japan-with-ai-naviu-ar-travel-companion-for-japan-launches-november-1-2026-302925556.html
-4. **ScienceOra Demonstrates AI-Assisted Hydrogen-Production Catalyst Design Workflow at Tencent Global Digital Ecosystem Summit**
-   - `article` · `prnewswire-tech-afd938da1a05aad2` · 2026-10-31 · 科技产业
-   - https://www.prnewswire.com/news-releases/scienceora-demonstrates-ai-assisted-hydrogen-production-catalyst-design-workflow-at-tencent-global-digital-ecosystem-summit-302925517.html
-5. **White Paper Outlining Strategies to Address Rural AI Skills Gaps and Support Workforce Retention Published by the University of Phoenix College of Doctoral Studies**
-   - `article` · `prnewswire-tech-a5f43758a0b42c66` · 2026-10-31 · 科技产业
-   - https://www.prnewswire.com/news-releases/white-paper-outlining-strategies-to-address-rural-ai-skills-gaps-and-support-workforce-retention-published-by-the-university-of-phoenix-college-of-doctoral-studies-302924623.html
-6. **ModelBest and OpenBMB Open-Source MiniCPM-OCR Series, Delivering High-Performance Document Parsing and AI-Powered Quality Control**
-   - `article` · `prnewswire-tech-9bcfb13f35c29651` · 2026-10-31 · 科技产业
-   - https://www.prnewswire.com/news-releases/modelbest-and-openbmb-open-source-minicpm-ocr-series-delivering-high-performance-document-parsing-and-ai-powered-quality-control-302925594.html
+1. **Legal AI Software Market worth $21.43 billion by 2031 - Report by MarketsandMarkets™**
+   - `article` · `prnewswire-tech-c3bcd9cf1ea297ff` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/legal-ai-software-market-worth-21-43-billion-by-2031--report-by-marketsandmarkets-302953554.html
+2. **"These Walls Can Talk": Strax Networks Unveils Patented AI-Powered Technology at Washington's Iconic Willard Hotel**
+   - `article` · `prnewswire-tech-4edf71a0d50b7584` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/these-walls-can-talk-strax-networks-unveils-patented-ai-powered-technology-at-washingtons-iconic-willard-hotel-302953996.html
+3. **Health and life sciences in 2027: AI gets to work as accountability sets the pace**
+   - `article` · `prnewswire-tech-4aa7c24a10a260bc` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/health-and-life-sciences-in-2027-ai-gets-to-work-as-accountability-sets-the-pace-302952942.html
+4. **2027 AFP FP&A Forum to Deliver Hands-On AI Learning for Finance Professionals**
+   - `article` · `prnewswire-tech-4a9bc8d24ac8e4fb` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/2027-afp-fpa-forum-to-deliver-hands-on-ai-learning-for-finance-professionals-302949969.html
+5. **Jones Walker Unveils 2026 AI and Cybersecurity Survey Highlighting AI Governance Gap in the Construction Industry**
+   - `article` · `prnewswire-tech-11856039eb1dc3ba` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/jones-walker-unveils-2026-ai-and-cybersecurity-survey-highlighting-ai-governance-gap-in-the-construction-industry-302954150.html
+6. **Automotive AI Market worth $60.43 billion by 2032 - Exclusive Report by MarketsandMarkets™**
+   - `article` · `prnewswire-tech-0b785db7837f9fdf` · 2026-12-01 · 科技产业
+   - https://www.prnewswire.com/news-releases/automotive-ai-market-worth-60-43-billion-by-2032---exclusive-report-by-marketsandmarkets-302953617.html
 
 ## PsiQuantum 官方动态
 
-`sourceId=official-psiquantum` · 还需审核 `20` 条 · `sampleDigest=96464ede6fd5727a`
+`sourceId=official-psiquantum` · 还需审核 `20` 条 · `sampleDigest=7b3da8f304a50308`
 
-1. **PsiQuantum Unveils Optical Circuit Switch Technology Built on Advanced, Low-Loss Silicon Photonics Platform**
+1. **PsiQuantum and AMD Collaborate to Build the Computing Foundation for Utility-Scale Quantum Computing**
+   - `article` · `official-psiquantum-c5a9007449034f8f` · 2026-11-12 · PsiQuantum
+   - https://www.psiquantum.com/news-import/psiquantum-amd-partnership-future-of-computing
+2. **PsiQuantum Unveils Optical Circuit Switch Technology Built on Advanced, Low-Loss Silicon Photonics Platform**
    - `article` · `official-psiquantum-1858db31aa988490` · 2026-10-28 · PsiQuantum
    - https://www.psiquantum.com/news-import/psiquantum-unveils-optical-circuit-switch-technology-built-on-advanced-low-loss-silicon-photonics-platform
-2. **PsiQuantum Receives Conditional $150 Million Loan Commitment from the U.S. Department of War to Advance Domestic Quantum Computing**
+3. **PsiQuantum Receives Conditional $150 Million Loan Commitment from the U.S. Department of War to Advance Domestic Quantum Computing**
    - `article` · `official-psiquantum-5c37624fec866b1d` · 2026-10-08 · PsiQuantum
    - https://www.psiquantum.com/news-import/psiquantum-receives-conditional-150-million-loan-commitment-from-the-us-department-of-war
-3. **PsiQuantum at IEEE Quantum Week 2026**
+4. **PsiQuantum at IEEE Quantum Week 2026**
    - `article` · `official-psiquantum-47acda46da768caa` · 2026-09-09 · PsiQuantum
    - https://www.psiquantum.com/news-import/psiquantum-at-ieee-quantum-week-2026
-4. **PsiQuantum Finalizes $100 Million Award with the U.S. Department of Commerce**
-   - `article` · `official-psiquantum-cb11d91d6241ac46` · 2026-09-08 · PsiQuantum
-   - https://www.psiquantum.com/news-import/psiquantum-finalizes-100-million-award-with-the-us-department-of-commerce
 
 ## Reach Capital 官方动态
 
-`sourceId=official-reach-capital` · 还需审核 `20` 条 · `sampleDigest=fcb4ee3993598530`
+`sourceId=official-reach-capital` · 还需审核 `20` 条 · `sampleDigest=f66cc7cbebabac03`
 
-1. **Help That Knows Your Home: Why We Invested in Rosie**
-   - `article` · `official-reach-capital-cf6fd4f6d91d1e22` · 2026-10-20 · Reach Capital
-   - https://www.reachcapital.com/resources/news/rosie-childcare-ai
-2. **Announcing Rich Yang as Reach’s Newest Venture Partner**
-   - `article` · `official-reach-capital-3e8a62376265cebe` · 2026-10-20 · Reach Capital
-   - https://www.reachcapital.com/resources/news/rich-yang-venture-partner
-3. **Investing in the Machinery of Human Judgment**
-   - `article` · `official-reach-capital-a66c8835086ab07a` · 2026-10-14 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/human-judgment-work-ai
-4. **Metabolic Health and Allergy: 2 Routes to Family-Based Pediatric Care**
-   - `article` · `official-reach-capital-9ea890c7f6f03b46` · 2026-09-03 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/metabolic-health-allergy-family-based-pediatric-care
-5. **The Family as Patient: Investing in the Next Wave of Pediatric Health**
-   - `article` · `official-reach-capital-c8af80ec9148b725` · 2026-08-31 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/family-pediatric-health
+1. **The Reach Holiday Gift Guide 2026**
+   - `article` · `official-reach-capital-eed38eeb4748e44f` · 2026-11-19 · Reach Capital
+   - https://www.reachcapital.com/resources/news/the-reach-holiday-gift-guide-2026
+2. **AI Tutoring Benchmarks**
+   - `article` · `official-reach-capital-e4009a7d97c04359` · 2026-11-16 · Reach Capital
+   - https://www.reachcapital.com/resources/news/ai-tutoring-benchmarks
+3. **As AI Reshapes Work, What Happens to Health Benefits?**
+   - `article` · `official-reach-capital-17073e96000593f4` · 2026-11-16 · Reach Capital
+   - https://www.reachcapital.com/resources/thought-leadership/ai-work-health-care-benefits
+4. **AI Tutors Can Teach. Who Will Learn?**
+   - `article` · `official-reach-capital-8a4605b863fc7733` · 2026-11-09 · Reach Capital
+   - https://www.reachcapital.com/resources/thought-leadership/ai-tutors-benchmarks
+5. **School Choice Has a Supply Problem. We Invested in KaiPod to Fix It.**
+   - `article` · `official-reach-capital-d08586f99b0adbc6` · 2026-11-02 · Reach Capital
+   - https://www.reachcapital.com/resources/news/microschool-kaipod-school-choice
+6. **How Reach Invests in Math, Wherever Learning Happens**
+   - `article` · `official-reach-capital-7974685bdb34a9df` · 2026-10-30 · Reach Capital
+   - https://www.reachcapital.com/resources/thought-leadership/how-reach-invests-in-math-wherever-learning-happens
 
 ## Recursion Pharmaceuticals 官方动态
 
-`sourceId=official-recursion` · 还需审核 `20` 条 · `sampleDigest=840715263d0f33f5`
+`sourceId=official-recursion` · 还需审核 `20` 条 · `sampleDigest=24716ff8c6ee157a`
 
-当前没有可追溯的精确匹配记录。
+1. **ADMET Predictions Get AI Boost, Federated Data Network Unites Pharma**
+   - `article` · `official-recursion-d45d876291d478c9` · 2026-02-25 · Recursion Pharmaceuticals
+   - https://recursion.com/news/admet-predictions-get-ai-boost-federated-data-network-unites-pharma
+2. **2025's Fiercest Women in Life Sciences**
+   - `article` · `official-recursion-ed0e5e2b6aaab21c` · 2025-11-17 · Recursion Pharmaceuticals
+   - https://recursion.com/news/2025s-fiercest-women-in-life-sciences
+3. **Accelerating AI Drug Discovery with Open Source Datasets**
+   - `article` · `official-recursion-69ae5ccefe62a81a` · 2025-05-28 · Recursion Pharmaceuticals
+   - https://recursion.com/news/accelerating-ai-drug-discovery-with-open-source-datasets
+4. **Active Learning on Synthons for Molecular Design (SALSA)**
+   - `article` · `official-recursion-861aed14ce78146e` · 2025-04-27 · Recursion Pharmaceuticals
+   - https://recursion.com/news/active-learning-on-synthons-for-molecular-design-salsa
 
 ## Redwood Materials 官方动态
 
-`sourceId=official-redwood-materials` · 还需审核 `20` 条 · `sampleDigest=326188fd424d0d8f`
+`sourceId=official-redwood-materials` · 还需审核 `20` 条 · `sampleDigest=99f94b286b25962b`
 
-1. **How Redwood is delivering energy faster and cheaper**
-   - `article` · `official-redwood-materials-dfee1b4edd6f4684` · 2026-10-23 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/how-redwood-is-delivering-energy-faster-and-cheaper
-2. **The Redwood Energy Ecosystem**
+1. **How we’re using computer vision to recycle batteries at scale**
+   - `article` · `official-redwood-materials-d219f2bb95239923` · 2026-11-19 · Redwood Materials
+   - https://www.redwoodmaterials.com/news/how-computer-vision-is-recycling-batteries-at-industrial-scale
+2. **Inside the Pack Manager: The power electronics behind Redwood's universal battery translator**
+   - `article` · `official-redwood-materials-305c7070e6a9d911` · 2026-11-04 · Redwood Materials
+   - https://www.redwoodmaterials.com/news/inside-the-pack-manager-the-power-electronics-behind-redwood-s-universal-battery-translator
+3. **The Redwood Energy Ecosystem**
    - `article` · `official-redwood-materials-18b125d82cea6c9f` · 2026-10-14 · Redwood Materials
    - https://www.redwoodmaterials.com/news/the-redwood-energy-ecosystem
-3. **Cal Lankton named Chief Operating Officer at Redwood Materials**
-   - `article` · `official-redwood-materials-e50c66af8e485bb5` · 2026-09-21 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/cal-lankton-named-chief-operating-officer-at-redwood-materials
+4. **2025: A defining year for Redwood**
+   - `article` · `official-redwood-materials-b7ed5c141929c00c` · 2025-12-29 · Redwood Materials
+   - https://www.redwoodmaterials.com/news/2025-a-defining-year-for-redwood
 
 ## Relativity Space 官方动态
 
@@ -1308,40 +1460,52 @@
 
 ## Rigetti Computing 官方动态
 
-`sourceId=official-rigetti` · 还需审核 `20` 条 · `sampleDigest=822cf84505e8c80a`
+`sourceId=official-rigetti` · 还需审核 `20` 条 · `sampleDigest=1bb80673d9fe1115`
 
-1. **Rigetti Signs Definitive Agreement for $100M with U.S. Government to Accelerate R&D for Superconducting Quantum Computing | Rigetti & Co, LLC**
+1. **Rigetti Computing Reports Third Quarter 2026 Financial Results | Rigetti & Co, LLC**
+   - `article` · `official-rigetti-d2edf1dce474cf5d` · 2026-11-10 · Rigetti Computing
+   - https://investors.rigetti.com/news-releases/news-release-details/rigetti-computing-reports-third-quarter-2026-financial-results
+2. **Rigetti Computing to Report Third Quarter 2026 Financial Results and Host Conference Call on November 10, 2026 | Rigetti & Co, LLC**
+   - `article` · `official-rigetti-b3be226bf3cf2b26` · 2026-10-27 · Rigetti Computing
+   - https://investors.rigetti.com/news-releases/news-release-details/rigetti-computing-report-third-quarter-2026-financial-results
+3. **Rigetti Signs Definitive Agreement for $100M with U.S. Government to Accelerate R&D for Superconducting Quantum Computing | Rigetti & Co, LLC**
    - `article` · `official-rigetti-4c37cef1e84de925` · 2026-09-08 · Rigetti Computing
    - https://investors.rigetti.com/news-releases/news-release-details/rigetti-signs-definitive-agreement-100m-us-government-accelerate
 
 ## Rocket Lab Investor Relations
 
-`sourceId=rocket-lab` · 还需审核 `20` 条 · `sampleDigest=37e84d65a19d6932`
+`sourceId=rocket-lab` · 还需审核 `20` 条 · `sampleDigest=41da5b0826d3d798`
 
-1. **Rocket Lab Secures Largest-Ever Electron Commercial Deal: 20-Launch Contract for Synspective**
-   - `article` · `rocket-lab-a930c8de646354b3` · 2026-09-30 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-secures-largest-ever-electron-commercial-deal-20
-2. **MISSION SUCCESS: Rocket Lab Launches 97th Electron Mission**
-   - `article` · `rocket-lab-6e1c589a66c51a0c` · 2026-09-25 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-97th-electron-mission
-3. **Iridium Stockholders Approve Acquisition by Rocket Lab**
-   - `article` · `rocket-lab-ed0c28b187e2d092` · 2026-09-24 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/iridium-stockholders-approve-acquisition-rocket-lab
-4. **MISSION SUCCESS: Rocket Lab Launches 96th Electron Mission**
-   - `article` · `rocket-lab-4f27a6a7a7ae0034` · 2026-09-19 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-96th-electron-mission
-5. **Rocket Lab Fully Funds Iridium Acquisition, Including Completion of $1.94 Billion ATM**
-   - `article` · `rocket-lab-486509f20f401ac4` · 2026-09-15 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-fully-funds-iridium-acquisition-including-completion
-6. **Rocket Lab Successfully Launches 16th Electron Mission Of The Year, Solidifies Status as World’s Leading Small Launch Provider**
-   - `article` · `rocket-lab-f254d91e1cab360b` · 2026-09-11 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-successfully-launches-16th-electron-mission-year
-7. **Rocket Lab Introduces High-Efficiency Solar Cell to Reduce Reliance on Supply-Constrained Critical Minerals**
-   - `article` · `rocket-lab-6c090fe614901594` · 2026-09-08 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-introduces-high-efficiency-solar-cell-reduce-reliance
-8. **MISSION SUCCESS: Rocket Lab Launches 94th Electron Mission**
-   - `article` · `rocket-lab-cb37be58fd2979f6` · 2026-09-02 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-94th-electron-mission
+1. **MISSION SUCCESS: Rocket Lab Launches 101st Electron Mission**
+   - `article` · `rocket-lab-131d96ad44577077` · 2026-11-26 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-101st-electron-mission
+2. **Rocket Lab Hits 100 Electron Launches, Fastest Commercial Rocket to Reach the Milestone**
+   - `article` · `rocket-lab-6c5c5de1d0e0f2f3` · 2026-11-14 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket
+3. **Rocket Lab To Launch Milestone 100th Electron Rocket This Week**
+   - `article` · `rocket-lab-3eb8926f790885a9` · 2026-11-12 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-launch-milestone-100th-electron-rocket-week
+4. **Twin Satellites Built by Rocket Lab for NASA's ESCAPADE Mission Complete Successful Trans-Mars Injection Burns, Setting Course for the Red Planet**
+   - `article` · `rocket-lab-1ee2a6aedf3284da` · 2026-11-10 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/twin-satellites-built-rocket-lab-nasas-escapade-mission-complete
+5. **Rocket Lab Announces Third Quarter 2026 Financial Results: Posts Record Revenue, $1.2 Billion or 52% Sequential Quarterly Backlog Growth, Positive GAAP Operating Cash Flow, and Guides to Record Revenue and Gross Margin E**
+   - `article` · `rocket-lab-fb59165a40cfab79` · 2026-11-09 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts
+6. **Rocket Lab Lands Over $515M in Neutron Launch Deals from Constellation Operators in Q3**
+   - `article` · `rocket-lab-347e0f0f6966258d` · 2026-11-09 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation
+7. **MISSION SUCCESS: Rocket Lab Launches 99th Electron Mission**
+   - `article` · `rocket-lab-7bede82cc47bd46d` · 2026-11-02 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-99th-electron-mission
+8. **MISSION SUCCESS: Rocket Lab Launches 98th Electron Mission**
+   - `article` · `rocket-lab-a411659bfb385606` · 2026-10-23 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-98th-electron-mission
+9. **Rocket Lab Announces Date of Third Quarter 2026 Financial Results**
+   - `article` · `rocket-lab-b13532fa750b25ed` · 2026-10-20 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-date-third-quarter-2026-financial-results
+10. **Rocket Lab Provides Update on Neutron Development and Adjusts Target Launch Timing**
+   - `article` · `rocket-lab-c2ba859c6a8efc96` · 2026-10-14 · Rocket Lab
+   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts
 
 ## Rocket Lab 官方动态
 
@@ -1351,45 +1515,60 @@
 
 ## SambaNova Systems 官方动态
 
-`sourceId=official-sambanova` · 还需审核 `20` 条 · `sampleDigest=16953aa327a5ffe8`
+`sourceId=official-sambanova` · 还需审核 `20` 条 · `sampleDigest=625cf1bc38c5c508`
 
-1. **MiniMax M3.1 Flash Now Available on SambaCloud**
-   - `article` · `official-sambanova-f742df6a4c5f9066` · 2026-10-24 · SambaNova Systems
-   - https://sambanova.ai/blog/minimax-m3.1-flash-now-available-on-sambacloud
+1. **The Air-Cooled Token Factory: Intel GPU D-Series + SambaRack SN50**
+   - `article` · `official-sambanova-c89dc45838899805` · 2026-11-16 · SambaNova Systems
+   - https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50
+2. **SambaNova Completes First Close of $1B Financing at $11B Valuation**
+   - `article` · `official-sambanova-d25d5c85a408bf76` · 2026-07-08 · SambaNova Systems
+   - https://sambanova.ai/press/sambanova-completes-first-close-of-1b-financing-at-11b-valuation
+3. **The First Disaggregated Inference Demo for AI Agents Is Live**
+   - `article` · `official-sambanova-ccd1ef4e005b7d9f` · 2026-06-03 · SambaNova Systems
+   - https://sambanova.ai/blog/first-disaggregated-inference-demo-for-ai-agents-live
+4. **SambaNova and TEPCO Systems Partner to Deliver Energy-Efficient AI Infrastructure to Japan’s Power Sector**
+   - `article` · `official-sambanova-38ee4d6c68bd6885` · 2026-04-21 · SambaNova Systems
+   - https://sambanova.ai/press/sambanova-and-tepco-systems-partner-to-deliver-energy-efficient-ai-infrastructure-to-japans-power-sector
 
 ## Scale AI
 
-`sourceId=scale-ai` · 还需审核 `20` 条 · `sampleDigest=0563ca0e6587836d`
-
-1. **Developed with UMSL and Lindbergh Schools, the new program advances Scale's White House commitment to help train 1,000 teachers and equip 500,000 students with AI skills by 2029.**
-   - `article` · `scale-ai-2f6624d28db9fe00` · 2026-10-30 · Scale AI
-   - https://scale.com/blog/ai-literacy-microcredential-launch
-2. **DualChem: Evaluating AI Safety in Dual-Use Chemistry**
-   - `article` · `scale-ai-abc825f73a91a01a` · 2026-10-28 · Scale AI
-   - https://scale.com/blog/dualchem-evaluating-ai-models-dual-use-chemistry-risks
-3. **Scale Expands in Qatar With a Long-Term Home at The Pearl**
-   - `article` · `scale-ai-65a4224ed91e84d8` · 2026-10-28 · Scale AI
-   - https://scale.com/blog/scales-long-term-investment-in-qatar
-4. **Scale Is Open for Business in the UAE**
-   - `article` · `scale-ai-cec2751441069dcb` · 2026-10-26 · Scale AI
-   - https://scale.com/blog/scale-in-uae
-
-## Scale AI 官方动态
-
-`sourceId=official-scale-ai` · 还需审核 `20` 条 · `sampleDigest=2f665fc1199b43e5`
+`sourceId=scale-ai` · 还需审核 `20` 条 · `sampleDigest=59c5204e6b81208b`
 
 当前没有可追溯的精确匹配记录。
 
+## Scale AI 官方动态
+
+`sourceId=official-scale-ai` · 还需审核 `20` 条 · `sampleDigest=8c779a20b6ea6a27`
+
+1. **Scale CFO**
+   - `article` · `scale-ai-82662626d9414fd2` · 2026-12-01 · Scale AI
+   - https://scale.com/blog/scale-appoints-paul-vogel-as-chief-financial-officer
+2. **Scale and NVIDIA Make Open Models Mission-Ready**
+   - `article` · `scale-ai-725ce13a120572c7` · 2026-12-01 · Scale AI
+   - https://scale.com/blog/scale-at-gtc-dc
+3. **Hardening Nemotron at the Model Layer: Safety Post-Training for Four Enterprise Model Risks**
+   - `article` · `scale-ai-2291dfe830801717` · 2026-12-01 · Scale AI
+   - https://scale.com/blog/hardening-nemotron-at-the-model-layer
+4. **The Anatomy of AI Deployment**
+   - `article` · `scale-ai-71401b34359320b6` · 2026-11-04 · Scale AI
+   - https://scale.com/blog/the-anatomy-of-ai-deployment
+
 ## Shield AI 官方动态
 
-`sourceId=official-shield-ai` · 还需审核 `20` 条 · `sampleDigest=3f3c717c9233392b`
+`sourceId=official-shield-ai` · 还需审核 `20` 条 · `sampleDigest=cb7d1c79ea7a5920`
 
-1. **X-BAT for Europe: A Conversation with Former RAF Typhoon Pilot Andrew “Geeky” Hawkes**
-   - `article` · `official-shield-ai-b87f179fb39211af` · 2026-10-29 · Shield AI
-   - https://shield.ai/x-bat-for-europe-a-conversation-with-former-raf-typhoon-pilot-andrew-geeky-hawkes
-2. **Shield AI and Rheinmetall Barzan Advanced Technologies to advance autonomy for ISR on Qatari Unmanned Surface Vessels (USVs)**
-   - `article` · `official-shield-ai-f8251f0ea8df8da0` · 2026-10-28 · Shield AI
-   - https://shield.ai/shield-ai-and-rheinmetall-barzan-advanced-technologies-to-advance-autonomy-for-isr-on-qatari-unmanned-surface-vessels-usvs
+1. **Shield opens Bengaluru engineering office to build autonomy in India, for India**
+   - `article` · `official-shield-ai-a3937530464ba0a1` · 2026-11-13 · Shield AI
+   - https://shield.ai/shield-opens-bengaluru-engineering-office-to-build-autonomy-in-india-for-india
+2. **Shield and NIPPI Corporation to establish local maintenance and training support for V-BAT in Japan**
+   - `article` · `official-shield-ai-42fccf745b183794` · 2026-11-11 · Shield AI
+   - https://shield.ai/shield-and-nippi-corporation-to-establish-local-maintenance-and-training-support-for-v-bat-in-japan
+3. **Shield to acquire Echodyne in a transaction valued at $5.3 billion and raise $2.5 billion at a $28.8 billion valuation**
+   - `article` · `official-shield-ai-48c3c027a510893f` · 2026-11-05 · Shield AI
+   - https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation
+4. **We Built the First X-BAT Prototype in One Year. Now We Put it to the Test.**
+   - `article` · `official-shield-ai-e2b96df8dec874c2` · 2026-11-04 · Shield AI
+   - https://shield.ai/we-built-the-first-x-bat-prototype-in-one-year-now-we-put-it-to-the-test
 
 ## Shopify 官方动态
 
@@ -1451,38 +1630,38 @@
 
 ## The Washington Post
 
-`sourceId=user-source-source-the-washington-post` · 还需审核 `20` 条 · `sampleDigest=e5f6b95e3e285dd3`
+`sourceId=user-source-source-the-washington-post` · 还需审核 `20` 条 · `sampleDigest=6875eba7ffcf8911`
 
-1. **The Washington Post：Ukrainian President Volodymyr Zelensky welcomed a U.S. deal for Kyiv to purchase $2.1 billion in Patriot missiles but pressed Washington to allow soon**
-   - `article` · `user-source-source-the-washington-post-f7bc04ceac87b416` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116647707422949519
-2. **The Washington Post：Democratic nominee Troy Jackson and Republican Sen. Susan Collins. are locked in one of the year’s tightest and most expensive races. Read more: https**
-   - `article` · `user-source-source-the-washington-post-ed4ed8ac04d2fdcf` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116666621150335481
-3. **The Washington Post：New York Judge Jennifer L. Rochon blocked the Trump administration from airing three ads that a lawsuit alleged violated restrictions on using taxpaye**
-   - `article` · `user-source-source-the-washington-post-e5118fb7ada82a3c` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116643886315474992
-4. **The Washington Post：Frustrations with President Trump are spreading in deeply red territories home to agriculture. Oklahoma has emerged as one of the most surprising late**
-   - `article` · `user-source-source-the-washington-post-aeb97b95c7e3e883` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116636367853699394
-5. **The Washington Post：As any spooky history tour guide will tell you, D.C. is no stranger to the supernatural. The only problem? Not all of the stories are true. We researc**
-   - `article` · `user-source-source-the-washington-post-ac6e1b71f2bfe051` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116674091734184122
-6. **The Washington Post：President Trump agreed to grant a visa to the mother of a 15-year-old boy who was fatally shot on his way to school, allowing her to travel to New Yor**
-   - `article` · `user-source-source-the-washington-post-4b082f87b47e6ad9` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116655205877989377
-7. **The Washington Post：A Florida sheriff’s office is investigating after several swastikas were found painted on trees near an early-voting site in Orlando. The swastikas ha**
-   - `article` · `user-source-source-the-washington-post-2466101f9bc3f1ba` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116658991702876250
-8. **The Washington Post：On Nov. 1, Dave Obelkevich, 83, will be running his 50th New York City Marathon. He holds the record for the longest streak and the most finishes in t**
-   - `article` · `user-source-source-the-washington-post-22bbdbb524b9f012` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116651445067841566
-9. **The Washington Post：Kennedy Center leaders jeopardized the institution’s operations by tying millions in funding to keeping President Trump’s name on its building, a Demo**
-   - `article` · `user-source-source-the-washington-post-0dca2334c31faeab` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116640109936173383
-10. **The Washington Post：Former vice president Kamala Harris spent the closing stretch of her midterms campaign blitz urging Georgia Democrats to turn out so many voters that**
-   - `article` · `user-source-source-the-washington-post-00db9e0c90464415` · 2026-10-31 · 科技产业
-   - https://x.com/washingtonpost/status/2116628799211143260
+1. **The Washington Post：Nvidia’s Jensen Huang will sit for a transcribed interview today with the leaders of the House’s Foreign Affairs and China select committees, two of h**
+   - `article` · `user-source-source-the-washington-post-e67781c90fae899f` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127764842828238982
+2. **The Washington Post：Haloti Ngata, a dominant defensive tackle and a 2013 Super Bowl champion with the Baltimore Ravens, died Monday. He was 42. The Ravens said the team i**
+   - `article` · `user-source-source-the-washington-post-ce7ec248eb6611c3` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127749709649309920
+3. **The Washington Post：Analysis: As Senate Democrats decide who should be their leader, they’re also debating what their party can get done in Congress these next two years**
+   - `article` · `user-source-source-the-washington-post-c34f27cc9afc08d7` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127734523030802463
+4. **The Washington Post：AI company Anthropic released a series of claimed breakthroughs in encryption that could one day force computer scientists to reevaluate how to secure**
+   - `article` · `user-source-source-the-washington-post-91990444ff906082` · 2026-12-01 · Anthropic
+   - https://x.com/washingtonpost/status/2127674123358810420
+5. **The Washington Post：Democrats will hold a closed vote later today on whether to reelect Sen. Chuck Schumer (D-New York) as the party’s leader in the Senate or replace him**
+   - `article` · `user-source-source-the-washington-post-8b038a10c0426958` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127757144309039439
+6. **The Washington Post：D.C. saw a decline in public school enrollment this fall, with Latino students disproportionately affected amid an increased federal presence that has**
+   - `article` · `user-source-source-the-washington-post-835abde620ca15e8` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127704319822635069
+7. **The Washington Post：A 2024 study that the long-lasting health consequences of flu eclipse by a large degree the symptoms when you first catch it, said Ziyad Al-Aly, a sen**
+   - `article` · `user-source-source-the-washington-post-59e4972235dcfa9f` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127689244067938559
+8. **The Washington Post：The National Weather Service issued its most intense warning for flash flooding and excessive rainfall across the entire Los Angeles region today. Thr**
+   - `article` · `user-source-source-the-washington-post-5183151d1c2ecb5a` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127768458146279778
+9. **The Washington Post：The top Republican and Democrat on the House Intelligence Committee will not attend a closed-door interview with Jensen Huang on Tuesday, the Nvidia C**
+   - `article` · `user-source-source-the-washington-post-4fd0b59439744741` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127719421879759300
+10. **The Washington Post：Column: As empty nesters, you finally have the time, energy and freedom to do whatever you put on the back burner. But, you might also find that life**
+   - `article` · `user-source-source-the-washington-post-1529e7fdf472c4ca` · 2026-12-01 · 科技产业
+   - https://x.com/washingtonpost/status/2127658988716093718
 
 ## The Washington Post
 
@@ -1493,101 +1672,5 @@
 ## Upstage 官方动态
 
 `sourceId=official-upstage` · 还需审核 `20` 条 · `sampleDigest=eaf4eef74aaa21d1`
-
-当前没有可追溯的精确匹配记录。
-
-## Varda Space Industries 官方动态
-
-`sourceId=official-varda` · 还需审核 `20` 条 · `sampleDigest=bb603f44803396fe`
-
-当前没有可追溯的精确匹配记录。
-
-## WeRide Investor Relations
-
-`sourceId=weride` · 还需审核 `20` 条 · `sampleDigest=7cc15f1a76941679`
-
-1. **WeRide Unveils Global Insurance Partnership Program to Scale Autonomous Vehicles Worldwide**
-   - `article` · `weride-645d6fcd3f237ec4` · 2026-10-27 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/weride-unveils-global-insurance-partnership-program-scale
-2. **From Physical AI to Scaled Deployment: WeRide Named Among WICV 2026's Top 10 Automotive AI Application Cases**
-   - `article` · `weride-307675065ceb10b6` · 2026-10-23 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/physical-ai-scaled-deployment-weride-named-among-wicv-2026s-top
-3. **WeRide Recognized on Fortune's 2026 Change the World List as the Only Autonomous Driving Company Honored**
-   - `article` · `weride-2d8c053724b5f015` · 2026-09-24 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/weride-recognized-fortunes-2026-change-world-list-only
-4. **WRD 3.0 Powers the AION i60 with Championship-Winning Technology Available from Delivery**
-   - `article` · `weride-80a91d205374a9e2` · 2026-09-15 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/wrd-30-powers-aion-i60-championship-winning-technology-available
-5. **WeRide, Uber, and AVOMO receive Spain’s First National Operating Permit for Level 4 Autonomous Passenger Vehicles**
-   - `article` · `weride-63722d0eac892015` · 2026-09-10 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/weride-uber-and-avomo-receive-spains-first-national-operating
-6. **WeRide Included in HKEX Tech 100 Index Following September 2026 Quarterly Review**
-   - `article` · `weride-f15807f8d1b64ad7` · 2026-08-31 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/weride-included-hkex-tech-100-index-following-september-2026
-7. **Accelerating European Expansion Through Proven Asset-Light Model, Driving Rapid Overseas Revenue Growth; 2Q2026 Total Revenue Reached RMB231.7 Million, Up 82.2% Year over Year**
-   - `article` · `weride-a38062677ff8081f` · 2026-08-12 · 文远知行
-   - https://ir.weride.ai/news-releases/news-release-details/accelerating-european-expansion-through-proven-asset-light-model
-
-## xAI
-
-`sourceId=xai` · 还需审核 `20` 条 · `sampleDigest=69709675610ace1a`
-
-1. **Your next sales teammate should be a Grok Bot**
-   - `article` · `xai-2cf69418651c9e4a` · 2026-10-27 · xAI
-   - https://x.ai/news/grok-bot-sales
-2. **Introducing the SpaceX Super Intelligence Partner Network**
-   - `article` · `xai-da5fa7cddb0bb321` · 2026-10-22 · xAI
-   - https://x.ai/news/partnernetworkannouncement
-3. **Using Grok Bot to detect and respond to incidents**
-   - `article` · `xai-0de9428d3548b15f` · 2026-10-20 · xAI
-   - https://x.ai/news/incident-sweep
-4. **Introducing Grok Voice 3.0**
-   - `article` · `xai-12251940b3b4d223` · 2026-10-14 · xAI
-   - https://x.ai/news/grok-voice-3
-5. **Introducing The X Subscription**
-   - `article` · `xai-ec0714e7c8ff9438` · 2026-10-12 · xAI
-   - https://x.ai/news/x-subscription
-6. **Team Bots: shared AI teammates that learn as they work**
-   - `article` · `xai-52b14ec01b86fb13` · 2026-09-28 · xAI
-   - https://x.ai/news/team-bots
-7. **How SpaceXSI is using Grok Bot to scale customer support**
-   - `article` · `xai-03d2992c5a1bb0eb` · 2026-09-22 · xAI
-   - https://x.ai/news/grok-bot-customer-support
-8. **Introducing Grok 4.7**
-   - `article` · `xai-39b901174b543376` · 2026-09-21 · xAI
-   - https://x.ai/news/grok-4-7
-9. **Introducing Grok Voice Transcribe 2.0**
-   - `article` · `xai-ce5508c16c0a4e20` · 2026-09-18 · xAI
-   - https://x.ai/news/grok-voice-transcribe-2
-10. **Memory in Grok Build**
-   - `article` · `xai-e3779e8809a662a0` · 2026-09-16 · xAI
-   - https://x.ai/news/grok-build-memory
-
-## xAI 官方动态
-
-`sourceId=official-xai` · 还需审核 `20` 条 · `sampleDigest=20a376500412b439`
-
-当前没有可追溯的精确匹配记录。
-
-## Y Combinator · 核心团队页
-
-`sourceId=user-source-source-auto-institution-team-y-combinator` · 还需审核 `20` 条 · `sampleDigest=4bf2ef81f7965993`
-
-1. **How Yair Alon went from building Portrait Mode at Google to founding researcher at Poetiq**
-   - `article` · `user-source-source-auto-institution-team-y-combinator-7f2ac422b8825a59` · 2026-10-30 · 科技产业
-   - https://www.ycombinator.com/blog/how-yair-alon-went-from-building-portrait-mode-at-google-to-founding-researcher-at-poetiq
-2. **Y Combinator**
-   - `article` · `user-source-source-auto-institution-team-y-combinator-1a75fc63d5c987c4` · 2026-10-22 · 科技产业
-   - https://www.ycombinator.com/events
-3. **Vivian Midha Shen and Raphael Schaad Join YC as General Partners**
-   - `article` · `user-source-source-auto-institution-team-y-combinator-6971eb1254dd814e` · 2026-10-01 · 科技产业
-   - https://www.ycombinator.com/blog/welcome-vivian-and-raphael
-4. **Vivian Midha Shen: YC Partner | Y Combinator**
-   - `article` · `user-source-source-auto-institution-team-y-combinator-bcfb26ff8de7a453` · 2026-09-03 · 科技产业
-   - https://www.ycombinator.com/people/vivian-midha%20shen
-
-## 东方财富 · 生物科技信源
-
-`sourceId=user-source-source-auto-item-ddee68df` · 还需审核 `20` 条 · `sampleDigest=d6eb8c097e4eaf9a`
 
 当前没有可追溯的精确匹配记录。
