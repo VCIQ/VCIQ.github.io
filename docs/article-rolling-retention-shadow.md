@@ -47,8 +47,12 @@ missing title/date and keyword mismatch. Primary and second-stage detail attempt
 generic/adaptive final selection and strict publisher handoffs are separate adapter
 events. The detailed parser record and the professional-media detail outcome may
 describe the same fetched page; do not add their counts as distinct articles.
-Structured-data, sitemap, native-search extraction internals and other dedicated
-adapters still require further coverage.
+Structured-data extraction, sitemap row/index screening and native-search
+destination extraction now record separate link-selection events, including
+duplicates, out-of-scope destinations, score exclusions and exhausted budgets.
+These are occurrence-level observations, not distinct published articles.
+The dedicated official-company, X and other specialized adapters still need
+further raw-parser coverage.
 Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly
@@ -64,6 +68,23 @@ remain rollout requirements. Tracking-quality decisions now record relevance,
 score, threshold, gate applicability, and stable rejection reason codes; repeated
 identities carry grouped evaluation counts rather than invented occurrence-level
 attributions. Reasons can overlap and are not mutually exclusive.
+
+## Private archive preflight
+
+Inspect an owner-only local directory without modifying its ledgers:
+
+```sh
+python -m tools.inspect_candidate_ledger_archive --archive-dir /path/to/private/ledgers --manifest /path/to/private/manifest-run.json
+```
+
+The manifest records file sizes, SHA-256 fingerprints, schema and reconciliation
+arithmetic; an unreconciled run remains explicitly unreconciled. A passing
+preflight is not proof that collection succeeded, that hashes were authenticated,
+or that a production backup exists. Use a new manifest filename each run.
+For production, provision a separately authorized private persistent store,
+least-privilege service identity, encrypted transport/storage and independent
+backup/restore verification. Set a reviewed retention policy and an alert for
+failed writes; do not auto-delete ledgers or enable public artifact uploads.
 
 Before production activation: independently review source authority and
 retention semantics; extend the same-input live pilot to the full configured

@@ -12,9 +12,9 @@ crawler.
 from __future__ import annotations
 
 try:
-    from .article_candidate_ledger import RAW_ACTIVE, record_html_attempt, record_url_selection
+    from .article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_html_attempt, record_url_selection
 except ImportError:
-    from article_candidate_ledger import RAW_ACTIVE, record_html_attempt, record_url_selection
+    from article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_html_attempt, record_url_selection
 
 import base64
 import html
@@ -44,17 +44,44 @@ MAX_SITEMAP_FETCHES = 5
 SITEMAP_UNSUITABLE_KINDS = {"youtube", "bilibili", "x"}
 
 
-def _unique(values: Iterable[str], limit: int = 80) -> list[str]:
+def _audit_link(stage: str, ordinal: int, url: str, decision: str) -> None:
+    context = DISCOVERY_ACTIVE.get()
+    if RAW_ACTIVE.get() is not None and context is not None:
+        source_id, prefix = context
+        record_adapter(f"{prefix}-{stage}", source_id, ordinal,
+                       {"sourceId": source_id, "source": {"url": url}}, decision)
+
+
+def _discover(source_id: str, stage: str, function: Any, *args: Any) -> Any:
+    token = DISCOVERY_ACTIVE.set((source_id, stage))
+    try:
+        return function(*args)
+    finally:
+        DISCOVERY_ACTIVE.reset(token)
+
+
+def _unique(values: Iterable[str], limit: int = 80, *, audit_stage: str = "") -> list[str]:
     result: list[str] = []
     seen: set[str] = set()
-    for raw in values:
+    audit = bool(audit_stage and RAW_ACTIVE.get() is not None and DISCOVERY_ACTIVE.get() is not None)
+    for ordinal, raw in enumerate(values, 1):
+        if result and len(result) >= limit:
+            if not audit:
+                break
+            _audit_link(audit_stage, ordinal, str(raw or ""), "link-budget-not-evaluated")
+            continue
         value = html.unescape(str(raw or "")).replace("\\/", "/").strip()
         if not value or value in seen:
+            if audit:
+                _audit_link(audit_stage, ordinal, value, "duplicate-url" if value else "missing-url")
             continue
         result.append(value)
         seen.add(value)
+        if audit:
+            _audit_link(audit_stage, ordinal, value, "selected")
         if len(result) >= limit:
-            break
+            if not audit:
+                break
     return result
 
 
@@ -145,24 +172,30 @@ def embedded_candidates(source_url: str, body: str, generic: Any) -> list[str]:
             values.append(f"https://www.bilibili.com/video/{bvid}")
 
     result: list[str] = []
-    for raw in _unique(values, 200):
+    for ordinal, raw in enumerate(_unique(values, 200, audit_stage="extracted-values"), 1):
         candidate = unwrap_search_result(urljoin(source_url, raw)).split("#", 1)[0]
         if not candidate.startswith(("http://", "https://")):
+            _audit_link("family-filter", ordinal, candidate, "non-http-link")
             continue
         if not _same_source_family(candidate, source_url, generic):
+            _audit_link("family-filter", ordinal, candidate, "outside-source-site")
             continue
         path = urlsplit(candidate).path.casefold()
         kind = generic.source_kind(source_url)
         if kind == "youtube" and not any(
             token in path for token in ("/watch", "/shorts/", "/live/")
         ):
+            _audit_link("family-filter", ordinal, candidate, "non-content-path")
             continue
         if kind == "bilibili" and "/video/" not in path:
+            _audit_link("family-filter", ordinal, candidate, "non-content-path")
             continue
         if candidate.rstrip("/") == source_url.rstrip("/"):
+            _audit_link("family-filter", ordinal, candidate, "source-index-url")
             continue
+        _audit_link("family-filter", ordinal, candidate, "eligible")
         result.append(candidate)
-    return _unique(result, MAX_SECOND_STAGE_CANDIDATES)
+    return _unique(result, MAX_SECOND_STAGE_CANDIDATES, audit_stage="final-selection")
 
 
 def _xml_local(tag: str) -> str:
@@ -173,9 +206,11 @@ def _sitemap_rows(body: str) -> tuple[list[tuple[str, str]], list[str]]:
     root = ET.fromstring(body)
     urls: list[tuple[str, str]] = []
     indexes: list[str] = []
+    ordinal = 0
     for node in root.iter():
         if _xml_local(node.tag) not in {"url", "sitemap"}:
             continue
+        ordinal += 1
         loc = ""
         lastmod = ""
         for child in node:
@@ -185,6 +220,7 @@ def _sitemap_rows(body: str) -> tuple[list[tuple[str, str]], list[str]]:
             elif local == "lastmod":
                 lastmod = " ".join(child.itertext()).strip()
         if not loc:
+            _audit_link("xml-row", ordinal, "", "missing-url")
             continue
         if _xml_local(node.tag) == "sitemap":
             indexes.append(loc)
@@ -233,31 +269,47 @@ def sitemap_candidates(
         if sitemap_url in seen_sitemaps:
             continue
         seen_sitemaps.add(sitemap_url)
+        attempt = len(seen_sitemaps)
+        parsed = False
         try:
             body = crawler.fetch_text(sitemap_url, user_agent, attempts=1)
             fetched += 1
             found_rows, child_indexes = _sitemap_rows(body)
+            parsed = True
             rows.extend(found_rows)
-            for child in child_indexes:
+            for ordinal, child in enumerate(child_indexes, 1):
                 if (
                     _same_source_family(child, source_url, generic)
                     and child not in seen_sitemaps
                 ):
                     queue.append(child)
+                    _audit_link("child-index", ordinal, child, "queued")
+                else:
+                    _audit_link("child-index", ordinal, child,
+                                "duplicate-url" if child in seen_sitemaps else "outside-source-site")
         except Exception as exc:
             errors.append(f"sitemap {type(exc).__name__}: {exc}")
+        _audit_link("document", attempt, sitemap_url, "parsed" if parsed else "fetch-or-parse-error")
+
+    if RAW_ACTIVE.get() is not None:
+        for ordinal, child in enumerate(queue, 1):
+            _audit_link("document-budget", ordinal, child, "not-fetched")
 
     scored: list[tuple[int, str, str]] = []
-    for raw_url, lastmod in rows:
+    for ordinal, (raw_url, lastmod) in enumerate(rows, 1):
         candidate = html.unescape(raw_url).strip()
         if not _same_source_family(candidate, source_url, generic):
+            _audit_link("row-filter", ordinal, candidate, "outside-source-site")
             continue
         score = _url_score(candidate, lastmod, keywords, generic)
         if score >= 4:
             scored.append((score, lastmod, candidate))
+            _audit_link("row-filter", ordinal, candidate, "eligible")
+        else:
+            _audit_link("row-filter", ordinal, candidate, "below-link-score")
     scored.sort(reverse=True)
     return (
-        _unique((url for _, _, url in scored), MAX_SECOND_STAGE_CANDIDATES),
+        _unique((url for _, _, url in scored), MAX_SECOND_STAGE_CANDIDATES, audit_stage="final-selection"),
         fetched,
         errors,
     )
@@ -313,16 +365,21 @@ def native_search_candidates(
     try:
         body = crawler.fetch_text(search_url, user_agent, attempts=1)
     except Exception as exc:
+        _audit_link("document", 1, search_url, "fetch-error")
         return [], 0, [f"search-page {type(exc).__name__}: {exc}"]
+    _audit_link("document", 1, search_url, "fetched")
 
     candidates = embedded_candidates(source_url, body, generic)
     parser = generic.PageParser()
     parser.feed(body)
-    for href, _label in parser.links:
+    for ordinal, (href, _label) in enumerate(parser.links, 1):
         destination = unwrap_search_result(urljoin(search_url, href))
         if _same_source_family(destination, source_url, generic):
             candidates.append(destination)
-    return _unique(candidates, MAX_SECOND_STAGE_CANDIDATES), 1, []
+            _audit_link("anchor-filter", ordinal, destination, "eligible")
+        else:
+            _audit_link("anchor-filter", ordinal, destination, "outside-source-site")
+    return _unique(candidates, MAX_SECOND_STAGE_CANDIDATES, audit_stage="merged-selection"), 1, []
 
 
 def crawl_with_second_stage(
@@ -367,12 +424,14 @@ def crawl_with_second_stage(
 
     candidates: list[str] = []
     if source_body:
-        structured = embedded_candidates(source_url, source_body, generic)
+        structured = _discover(spec["id"], "structured-data", embedded_candidates,
+                               source_url, source_body, generic)
         if structured:
             strategies.append("structured-data")
             candidates.extend(structured)
 
-    sitemap_urls, sitemap_scanned, sitemap_errors = sitemap_candidates(
+    sitemap_urls, sitemap_scanned, sitemap_errors = _discover(
+        spec["id"], "sitemap", sitemap_candidates,
         source_url,
         keywords,
         user_agent,
@@ -385,7 +444,8 @@ def crawl_with_second_stage(
         strategies.append("sitemap")
         candidates.extend(sitemap_urls)
 
-    search_urls, search_scanned, search_errors = native_search_candidates(
+    search_urls, search_scanned, search_errors = _discover(
+        spec["id"], "native-search", native_search_candidates,
         source_url,
         keywords,
         language,
@@ -409,7 +469,10 @@ def crawl_with_second_stage(
         )
         for item in items
     }
-    for ordinal, candidate in enumerate(_unique(candidates, MAX_SECOND_STAGE_CANDIDATES), 1):
+    selected_candidates = _discover(spec["id"], "second-stage",
+                                    lambda: _unique(candidates, MAX_SECOND_STAGE_CANDIDATES,
+                                                    audit_stage="merged-selection"))
+    for ordinal, candidate in enumerate(selected_candidates, 1):
         if len(items) >= max_items:
             if RAW_ACTIVE.get() is None:
                 break
