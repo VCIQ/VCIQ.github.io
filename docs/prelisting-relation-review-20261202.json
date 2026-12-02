@@ -1,0 +1,3027 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "notForAutomatedIngestion": true,
+  "summary": {
+    "companies": 42,
+    "researchTopicsNotTransactions": 69,
+    "sourceCatalogRecords": 165,
+    "sourcePairReviewRows": 65,
+    "crossTopicReviewRows": 38,
+    "ownerExactFrozenPairApprovals": 3,
+    "ownerSupplementalRelationScopes": 9,
+    "sourcePairStatuses": {
+      "owner_group_scope_not_pair_approval": 1,
+      "owner_scoped_same_event_pair": 3,
+      "owner_supplemental_relation_only": 6,
+      "same_research_topic_requires_review": 55
+    },
+    "crossTopicReasons": {
+      "aggregate_or_series_not_additive": 8,
+      "different_amount_scopes": 17,
+      "distinct_reported_round_labels_keep_separate": 15,
+      "event_identity_unresolved": 6,
+      "non_financing_or_non_applicable_scope": 4,
+      "shared_source_does_not_establish_event_identity": 5
+    },
+    "actualTransactionCount": null,
+    "actualFinancingAmount": null,
+    "productionWrites": 0,
+    "newFrozenTasks": 0,
+    "goldPromotions": 0,
+    "canonicalEventIdsAssigned": 0,
+    "approvedAliasesAdded": 0
+  },
+  "ownerRelationScopes": [
+    {
+      "scopeId": "review-027c43b9f71ed9cc589c2230",
+      "company": "墨芯人工智能",
+      "sourceIds": [
+        "fixed-19",
+        "fixed-20"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-9bf57a43ac725104",
+        "article-review-c7627548712aa9f8"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "separate_rounds_for_review",
+      "scopeText": "5月C与11月C+分列；累计不另计第三笔；不创建冻结跨媒体任务或生产事件。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+      "ownerCommentId": 7299575922,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-4538c1785cc59b1a1ac9ac3e",
+      "company": "脑虎科技",
+      "sourceIds": [
+        "fixed-37",
+        "fixed-38"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-124ecd449a92ec63",
+        "article-review-8dd4ed5988ab5f4a"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "historical_background_of_october_round_not_new_financing",
+      "scopeText": "Not a new frozen cross-media task; no production merge.",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+      "ownerCommentId": 7299489862,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-4c33f5abd68bdf75618140be",
+      "company": "共绩科技",
+      "sourceIds": [
+        "fixed-07",
+        "fixed-08"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-2ab83e1b10a8f2d4",
+        "article-review-3f29c7a0bae1506b"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_financing_candidate_for_review",
+      "scopeText": "Not one of three frozen cross-media tasks; no canonicalEventId or production merge.",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+      "ownerCommentId": 7299489862,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-51f806ed4572a9263dee5f1b",
+      "company": "蓝点触控",
+      "sourceIds": [
+        "fixed-44",
+        "fixed-45"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-8346a3acfd18fadd",
+        "article-review-ab1ce792437a6be6"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_financing_candidate_for_review",
+      "scopeText": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+      "ownerCommentId": 7299759062,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-a437c346a40f3fcd0313f572",
+      "company": "国测量子",
+      "sourceIds": [
+        "fixed-17",
+        "fixed-18"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-634cfa9730b44e62",
+        "article-review-9dd50b5425c0b28d"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "separate_rounds_for_review",
+      "scopeText": "7月Pre-B与11月B分列；不创建冻结跨媒体任务或生产事件。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+      "ownerCommentId": 7299575922,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-b2acac4ed26b86181e8e010c",
+      "company": "原力无限",
+      "sourceIds": [
+        "fixed-13",
+        "fixed-14"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-1e29369a21c68957",
+        "article-review-a99616dbc44fdd1c"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_financing_candidate_for_review",
+      "scopeText": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+      "ownerCommentId": 7299759062,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-c7ea6b8ef3f9ef12044b0e01",
+      "company": "艾利特机器人",
+      "sourceIds": [
+        "fixed-39",
+        "fixed-40"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-78e09283cf316951",
+        "article-review-7bf072fdb13d099b"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_publisher_resource_associated_evidence",
+      "scopeText": "保留原始URL与任务；不是两个独立正文来源。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+      "ownerCommentId": 7299870672,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-d3661171983c481463fe6598",
+      "company": "趋境科技",
+      "sourceIds": [
+        "fixed-50",
+        "fixed-51",
+        "fixed-52"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-913f230c049619a0",
+        "article-review-a78763303971b09a",
+        "article-review-ffc2e591ded8441b"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_financing_candidate_for_review",
+      "scopeText": "仅投资界、华尔街见闻及36氪桌面补充正文候选关联；移动版原URL未核验。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+      "ownerCommentId": 7299870672,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-e518999b76e7c5e5d411bc31",
+      "company": "亿铸科技",
+      "sourceIds": [
+        "fixed-04",
+        "fixed-05"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-429bfb40d0d5d5d3",
+        "article-review-b98dce0c5ccfdd61"
+      ],
+      "frozenPairApproval": false,
+      "recordedDecision": "same_financing_candidate_for_review",
+      "scopeText": "候选关联，不新增冻结跨媒体任务或生产事件。",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+      "ownerCommentId": 7299870672,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-lingchuan-b-202611",
+      "company": "凌川科技",
+      "sourceIds": [
+        "fixed-09",
+        "fixed-10"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-1e36b066e14642fe",
+        "article-review-857f9292846efda1"
+      ],
+      "frozenPairApproval": true,
+      "recordedDecision": "same_event",
+      "scopeText": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+      "ownerCommentId": 7299370481,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-sugarscience-d-202611",
+      "company": "杉数科技",
+      "sourceIds": [
+        "fixed-25",
+        "fixed-27"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "frozenPairApproval": true,
+      "recordedDecision": "same_event",
+      "scopeText": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+      "ownerCommentId": 7299277415,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "scopeId": "review-xinlian-c-202611",
+      "company": "芯联动力",
+      "sourceIds": [
+        "fixed-42",
+        "fixed-43"
+      ],
+      "sourceReviewWorkItemIds": [
+        "article-review-07d3e6d1a16c53e7",
+        "article-review-9c8bef2a8218c207"
+      ],
+      "frozenPairApproval": true,
+      "recordedDecision": "same_event",
+      "scopeText": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "ownerCommentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+      "ownerCommentId": 7299370481,
+      "canonicalEventId": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    }
+  ],
+  "sourcePairReviews": [
+    {
+      "reviewId": "review-09c7088f2986c325f99f3639",
+      "company": "亿铸科技",
+      "researchTopicId": "research-fixed-08-00",
+      "sourceIds": [
+        "fixed-04",
+        "fixed-05"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-e518999b76e7c5e5d411bc31"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8f6370bc44090f07cf3bb87d",
+      "company": "仁烁光能",
+      "researchTopicId": "research-renshine-b",
+      "sourceIds": [
+        "renshine_b",
+        "renshine_reprint"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-453b49c96a7eaf92d083cf6e",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_aggregator"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-784379a309a35f2bbee12729",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_dplus_aggregated_date"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6a23f7d0135c0bd7ef9a3e7e",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_20261103_zhangtong_weekly_e",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6e2b872e8dae5289e8580eda",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_aggregator",
+        "guangzi_dplus_aggregated_date"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0b38934062d9d38f39111879",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_aggregator",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b59a0573635c08d0c67fc97c",
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "sourceIds": [
+        "guangzi_dplus_aggregated_date",
+        "guangzi_tianyancha_derived_reprint"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-ad86e6033210fdba735db52b",
+      "company": "共绩科技",
+      "researchTopicId": "research-fixed-17-00",
+      "sourceIds": [
+        "fixed-07",
+        "fixed-08"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-4c33f5abd68bdf75618140be"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6df983e2714825b0aef3a572",
+      "company": "凌川科技",
+      "researchTopicId": "research-fixed-07-00",
+      "sourceIds": [
+        "fixed-09",
+        "fixed-10"
+      ],
+      "reviewStatus": "owner_scoped_same_event_pair",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-lingchuan-b-202611"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-91c13ed6bbdc311cd27febfc",
+      "company": "北辰航天",
+      "researchTopicId": "research-beichen-angelpp",
+      "sourceIds": [
+        "beichen_legal",
+        "beichen_media"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-96fce42254b1fad8f6454116",
+      "company": "原力无限",
+      "researchTopicId": "research-fixed-21-00",
+      "sourceIds": [
+        "fixed-13",
+        "fixed-14"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-b2acac4ed26b86181e8e010c"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-09d2d6bf05594a4f2ee44ccd",
+      "company": "天链测控",
+      "researchTopicId": "research-tianlian-bplus",
+      "sourceIds": [
+        "tianlian_bplus",
+        "tianlian_cls"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-1302fd45abf75c03da3d0fc3",
+      "company": "寒序科技",
+      "researchTopicId": "research-six-03",
+      "sourceIds": [
+        "hanxu_leiphone_attributed_reprint",
+        "hanxu_leiphone_original"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-9ee5747507b8856b7f4d384d",
+      "company": "寒序科技",
+      "researchTopicId": "research-six-06",
+      "sourceIds": [
+        "hanxu_pku_20250528_history",
+        "hanxu_pku_20260317_date_ambiguity"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-1edc09d298ab903f65b54dd6",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "fixed-25",
+        "fixed-27"
+      ],
+      "reviewStatus": "owner_scoped_same_event_pair",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-sugarscience-d-202611"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-e6834e05aa8a470f47294b87",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "fixed-25",
+        "remaining-five-shanshu-cenr"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8487cc7065fbc599d494ea19",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "fixed-25",
+        "remaining-five-shanshu-tmt"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b1b62091af94f9548b730ec1",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "fixed-27",
+        "remaining-five-shanshu-cenr"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-3a23d2854d46805528bb5f53",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "fixed-27",
+        "remaining-five-shanshu-tmt"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-335777b6136ca900b05d158d",
+      "company": "杉数科技",
+      "researchTopicId": "research-fixed-02-00",
+      "sourceIds": [
+        "remaining-five-shanshu-cenr",
+        "remaining-five-shanshu-tmt"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-4ec771b53f00b53b7faa60e2",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "sunwoda_c",
+        "t4_sunwoda_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b2b4bca4b67836fcccd1902f",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "sunwoda_c",
+        "t4_sunwoda_reserve_conversion_2026_039"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-3ba9d5bf8769f3addffb1708",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "sunwoda_c",
+        "t5_sunwoda_uwlaser_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6758207765b1d8b4bb980d03",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "sunwoda_c",
+        "t5_sunwoda_uwlaser_initial_2026_020"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0cb033fa820efaac6b8a4e76",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t4_sunwoda_h1_2026",
+        "t4_sunwoda_reserve_conversion_2026_039"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-d2e894f85acdde2fb20f1d69",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t4_sunwoda_h1_2026",
+        "t5_sunwoda_uwlaser_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-20e6bd2affe606467cc9c002",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t4_sunwoda_h1_2026",
+        "t5_sunwoda_uwlaser_initial_2026_020"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-45a0c05fa78161596823e521",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t4_sunwoda_reserve_conversion_2026_039",
+        "t5_sunwoda_uwlaser_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-ae9c99b17afb71c7dc55da27",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t4_sunwoda_reserve_conversion_2026_039",
+        "t5_sunwoda_uwlaser_initial_2026_020"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-405b41b4dadfd343a8a6c174",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "sourceIds": [
+        "t5_sunwoda_uwlaser_h1_2026",
+        "t5_sunwoda_uwlaser_initial_2026_020"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-e84722062820369e4611e7fa",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "sunwoda_cplus",
+        "t4_sunwoda_cplus_registration_secondary"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-cc49982f0f4af63252f2f6c9",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "sunwoda_cplus",
+        "t4_sunwoda_tianqi_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-9c832db8f7a0ee1857676956",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "sunwoda_cplus",
+        "t4_sunwoda_tianqi_initial_2026_052"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-07b3b0619916846481357efc",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "sunwoda_cplus",
+        "t4_sunwoda_tianqi_q3_2026_061"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b1ad4c20cb42979d677a230a",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_cplus_registration_secondary",
+        "t4_sunwoda_tianqi_h1_2026"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-56410cde174cee02a6aa07cc",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_cplus_registration_secondary",
+        "t4_sunwoda_tianqi_initial_2026_052"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-fa05961156f05af0001c5fa0",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_cplus_registration_secondary",
+        "t4_sunwoda_tianqi_q3_2026_061"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-23d873386a4f318a1e13f6bb",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_tianqi_h1_2026",
+        "t4_sunwoda_tianqi_initial_2026_052"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-d05a743d72f49492cf29c43e",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_tianqi_h1_2026",
+        "t4_sunwoda_tianqi_q3_2026_061"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-76b49e325da2ee173cde82d0",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "sourceIds": [
+        "t4_sunwoda_tianqi_initial_2026_052",
+        "t4_sunwoda_tianqi_q3_2026_061"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f5e64f44ae9c8fbe1bcc18aa",
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cppp",
+      "sourceIds": [
+        "sunwoda_cppp",
+        "sunwoda_progress"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-e942e5fd6806fb77a033cb70",
+      "company": "沐创集成电路",
+      "researchTopicId": "research-mucse-b",
+      "sourceIds": [
+        "mucse_b_report",
+        "mucse_profile"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-79aefebfecee26edeb683931",
+      "company": "脑虎科技",
+      "researchTopicId": "research-fixed-12-00",
+      "sourceIds": [
+        "fixed-37",
+        "fixed-38"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-4538c1785cc59b1a1ac9ac3e"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-d7f1c98f3dabff1b35397812",
+      "company": "艾利特机器人",
+      "researchTopicId": "research-fixed-03-00",
+      "sourceIds": [
+        "fixed-39",
+        "fixed-40"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-c7ea6b8ef3f9ef12044b0e01"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-3355971088a21d7721486b86",
+      "company": "艾利特机器人",
+      "researchTopicId": "research-fixed-03-00",
+      "sourceIds": [
+        "fixed-39",
+        "fixed-41"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-5b7e5a820874b1022591d9f6",
+      "company": "艾利特机器人",
+      "researchTopicId": "research-fixed-03-00",
+      "sourceIds": [
+        "fixed-40",
+        "fixed-41"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b69813013d4941db2355938a",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "fixed-42",
+        "fixed-43"
+      ],
+      "reviewStatus": "owner_scoped_same_event_pair",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-xinlian-c-202611"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-71a46953840a930c7e906c3d",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "fixed-42",
+        "xin_fundnews"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8999a4b41d6f3cdcd8912da6",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "fixed-42",
+        "xin_zhejiang"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-5db3bbd85f2e89480753482f",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "fixed-43",
+        "xin_fundnews"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0aab20e0d863fcc692ee34f7",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "fixed-43",
+        "xin_zhejiang"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-13b2ac0d2243ac36e891110f",
+      "company": "芯联动力",
+      "researchTopicId": "research-fixed-11-00",
+      "sourceIds": [
+        "xin_fundnews",
+        "xin_zhejiang"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-d9cdca0d1ab3c1d06e529c8b",
+      "company": "蓝点触控",
+      "researchTopicId": "research-fixed-01-00",
+      "sourceIds": [
+        "fixed-44",
+        "fixed-45"
+      ],
+      "reviewStatus": "owner_supplemental_relation_only",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [
+        "review-51f806ed4572a9263dee5f1b"
+      ],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8d0dfc38b07258f25a0586e8",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-00",
+      "sourceIds": [
+        "nuoding_20261113_aggregator",
+        "nuoding_c_20261120_tianyancha_derived"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-7867bc3275b7a0363d4f5c9c",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-01",
+      "sourceIds": [
+        "nuoding_official_history",
+        "nuoding_official_history_www"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f6dfe35b46622149853220c5",
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-02",
+      "sourceIds": [
+        "nuoding_official_history",
+        "nuoding_official_history_www"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-d3906b967e0fc8fc4f357971",
+      "company": "趋境科技",
+      "researchTopicId": "research-fixed-05-00",
+      "sourceIds": [
+        "fixed-51",
+        "fixed-52"
+      ],
+      "reviewStatus": "owner_group_scope_not_pair_approval",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [
+        "review-d3661171983c481463fe6598"
+      ],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-c7a86a3b5b03c26ac91887f9",
+      "company": "辉羲智能",
+      "researchTopicId": "research-fixed-10-00",
+      "sourceIds": [
+        "fixed-54",
+        "fixed-55"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-bd8b384c4b57a634839a4efa",
+      "company": "量晶科技",
+      "researchTopicId": "research-liangjing-series",
+      "sourceIds": [
+        "liangjing_multi",
+        "liangjing_ssn"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b8f549c932778e3e87bf8d44",
+      "company": "零一万物",
+      "researchTopicId": "research-fixed-19-00",
+      "sourceIds": [
+        "fixed-58",
+        "remaining-five-01ai-ithome"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-ddff8154568563820cbffa42",
+      "company": "零一万物",
+      "researchTopicId": "research-fixed-19-00",
+      "sourceIds": [
+        "fixed-58",
+        "remaining-five-01ai-xinhua"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0a52e0c3ae45fdf98cfa9fda",
+      "company": "零一万物",
+      "researchTopicId": "research-fixed-19-00",
+      "sourceIds": [
+        "remaining-five-01ai-ithome",
+        "remaining-five-01ai-xinhua"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f33038237c2d81368c9b5384",
+      "company": "霖鼎光学",
+      "researchTopicId": "research-six-13",
+      "sourceIds": [
+        "linding_2026_aggregator",
+        "linding_cplus_database_derived_story"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-e26d18c4ed0d556bd9ab6dce",
+      "company": "青禾晶元",
+      "researchTopicId": "research-qinghe-march",
+      "sourceIds": [
+        "qinghe_march",
+        "t5_qinghe_tianchuang_march_copy"
+      ],
+      "reviewStatus": "same_research_topic_requires_review",
+      "exactUrlEqual": false,
+      "ownerExactScopeIds": [],
+      "ownerContainingGroupIds": [],
+      "sourceIndependence": "not_adjudicated",
+      "canonicalEventId": null,
+      "goldEligible": false
+    }
+  ],
+  "crossTopicReviews": [
+    {
+      "reviewId": "review-1ecc8d618e14f6528394f042",
+      "company": "DeepSeek",
+      "researchTopicIds": [
+        "research-fixed-00-00",
+        "research-fixed-00-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-00-00",
+          "label": "知乎间接持股披露",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-23",
+            "2026-11-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-00-01",
+          "label": "匿名交易人士的融资金额主张",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "1000亿至1055亿元（匿名来源主张）",
+          "amountScope": "unverified_unnamed_source_financing_claim",
+          "disclosedDates": [
+            "2026-11-28"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-f26499fa81fd3a8de2b2c229",
+      "company": "九天睿芯",
+      "researchTopicIds": [
+        "research-fixed-15-00",
+        "research-fixed-15-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-15-00",
+          "label": "1月B+轮",
+          "roundAsReported": "B+",
+          "singleRoundLabel": "B+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-01-13"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-15-01",
+          "label": "半年累计融资披露",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "累计10亿元",
+          "amountScope": "multiple_rounds_cumulative",
+          "disclosedDates": [
+            "2026-10-22"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-5b39f36a38d2786d4ae0836b",
+      "company": "光梓科技",
+      "researchTopicIds": [
+        "research-six-07",
+        "research-six-08"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-07",
+          "label": "2026-10融资线索（D+／E轮次冲突）",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-27"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-08",
+          "label": "2022-10 C1 历史线索",
+          "roundAsReported": "C1轮",
+          "singleRoundLabel": "C1",
+          "amountAsReported": "数千万",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2022-10-10"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [
+        "guangzi_aggregator"
+      ],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "shared_source_does_not_establish_event_identity"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0f0feed46b409999f6979ebc",
+      "company": "共绩科技",
+      "researchTopicIds": [
+        "research-fixed-17-00",
+        "research-fixed-17-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-17-00",
+          "label": "9月完成的新一轮融资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "数亿元",
+          "amountScope": "single_reported_financing",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-17-01",
+          "label": "与开源中国等战略合作",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-08-22"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes",
+        "non_financing_or_non_applicable_scope"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-83c8b897ed04ae30f67c838f",
+      "company": "劢微机器人",
+      "researchTopicIds": [
+        "research-fixed-24-00",
+        "research-fixed-24-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-24-00",
+          "label": "2020年A轮历史报道",
+          "roundAsReported": "A",
+          "singleRoundLabel": "A",
+          "amountAsReported": "数千万元人民币",
+          "amountScope": "historical_single_round",
+          "disclosedDates": [
+            "2020-01-28"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-24-01",
+          "label": "2023年Telstar合作",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2023-06-07"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes",
+        "non_financing_or_non_applicable_scope"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-c8201e3b99e6f882c8980dcd",
+      "company": "国测量子",
+      "researchTopicIds": [
+        "research-fixed-13-00",
+        "research-fixed-13-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-13-00",
+          "label": "7月Pre-B轮",
+          "roundAsReported": "Pre-B（战略融资）",
+          "singleRoundLabel": "PRE-B",
+          "amountAsReported": "超亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-07-16"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-13-01",
+          "label": "11月B轮",
+          "roundAsReported": "B",
+          "singleRoundLabel": "B",
+          "amountAsReported": "超5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [
+        "review-a437c346a40f3fcd0313f572"
+      ],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-dc6a2969f07a4325f73e4711",
+      "company": "墨芯人工智能",
+      "researchTopicIds": [
+        "research-fixed-06-00",
+        "research-fixed-06-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-06-00",
+          "label": "5月C轮",
+          "roundAsReported": "C",
+          "singleRoundLabel": "C",
+          "amountAsReported": "近10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-05-28"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-06-01",
+          "label": "11月C+轮",
+          "roundAsReported": "C+",
+          "singleRoundLabel": "C+",
+          "amountAsReported": "近10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [
+        "review-027c43b9f71ed9cc589c2230"
+      ],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-eb0952cdb7a7aa7d5e093ace",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-03",
+        "research-six-04"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-03",
+          "label": "2026-03-09 数千万元融资报道",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "数千万元",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2026-03-09"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-04",
+          "label": "2026-08 A+ 轮线索",
+          "roundAsReported": "A+轮",
+          "singleRoundLabel": "A+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-a8ecb76b7c1cb19a9792c897",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-03",
+        "research-six-05"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-03",
+          "label": "2026-03-09 数千万元融资报道",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "数千万元",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2026-03-09"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-05",
+          "label": "2026-10 战略融资线索",
+          "roundAsReported": "战略融资",
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8f4b381c65b30e2458c83d06",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-03",
+        "research-six-06"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-03",
+          "label": "2026-03-09 数千万元融资报道",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "数千万元",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2026-03-09"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-06",
+          "label": "彼岸时代/源合资本千万级融资的时间归属",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "千万级",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2025-05-28",
+            "2026-03-17"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-320e17014df88120d9929d60",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-04",
+        "research-six-05"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-04",
+          "label": "2026-08 A+ 轮线索",
+          "roundAsReported": "A+轮",
+          "singleRoundLabel": "A+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-05",
+          "label": "2026-10 战略融资线索",
+          "roundAsReported": "战略融资",
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [
+        "hanxu_later_rounds_aggregator"
+      ],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "shared_source_does_not_establish_event_identity"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-137ac5275f85d5082eed0343",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-04",
+        "research-six-06"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-04",
+          "label": "2026-08 A+ 轮线索",
+          "roundAsReported": "A+轮",
+          "singleRoundLabel": "A+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-06",
+          "label": "彼岸时代/源合资本千万级融资的时间归属",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "千万级",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2025-05-28",
+            "2026-03-17"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-2dce63f963392323bbc674c5",
+      "company": "寒序科技",
+      "researchTopicIds": [
+        "research-six-05",
+        "research-six-06"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-05",
+          "label": "2026-10 战略融资线索",
+          "roundAsReported": "战略融资",
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-06",
+          "label": "彼岸时代/源合资本千万级融资的时间归属",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "千万级",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2025-05-28",
+            "2026-03-17"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "event_identity_unresolved"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-8e9fec0f88d485c98f6b8674",
+      "company": "开源中国",
+      "researchTopicIds": [
+        "research-fixed-20-00",
+        "research-fixed-20-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-20-00",
+          "label": "学大拟增资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "拟5000万元",
+          "amountScope": "single_investor_proposed_subscription",
+          "disclosedDates": [
+            "2026-11-17",
+            "2026-11-25"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-20-01",
+          "label": "与共绩等战略合作",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-08-22"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes",
+        "non_financing_or_non_applicable_scope"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-a3a721c6f67505ff8be5b890",
+      "company": "微纳核芯",
+      "researchTopicIds": [
+        "research-ncc-b3-b4",
+        "research-ncc-c1"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-ncc-b3-b4",
+          "label": "B3/B4系列披露",
+          "roundAsReported": "B3、B4",
+          "singleRoundLabel": null,
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "series_total",
+          "disclosedDates": [
+            "2026-06-15"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-ncc-c1",
+          "label": "C1轮",
+          "roundAsReported": "C1",
+          "singleRoundLabel": "C1",
+          "amountAsReported": "10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-09-09"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-59f3322059755db9a33a44fc",
+      "company": "微纳核芯",
+      "researchTopicIds": [
+        "research-ncc-b3-b4",
+        "research-ncc-c2"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-ncc-b3-b4",
+          "label": "B3/B4系列披露",
+          "roundAsReported": "B3、B4",
+          "singleRoundLabel": null,
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "series_total",
+          "disclosedDates": [
+            "2026-06-15"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-ncc-c2",
+          "label": "C2轮",
+          "roundAsReported": "C2",
+          "singleRoundLabel": "C2",
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-0b4081c4ef535049edcceaee",
+      "company": "微纳核芯",
+      "researchTopicIds": [
+        "research-ncc-c1",
+        "research-ncc-c2"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-ncc-c1",
+          "label": "C1轮",
+          "roundAsReported": "C1",
+          "singleRoundLabel": "C1",
+          "amountAsReported": "10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-09-09"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-ncc-c2",
+          "label": "C2轮",
+          "roundAsReported": "C2",
+          "singleRoundLabel": "C2",
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-72c49fc8e310199d753a6f12",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-c",
+        "research-sunwoda-cplus"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-c",
+          "label": "C轮增资",
+          "roundAsReported": "C",
+          "singleRoundLabel": "C",
+          "amountAsReported": "167,980万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-05-27",
+            "2026-08-27",
+            "2026-05-28",
+            "2026-08-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cplus",
+          "label": "C+轮增资",
+          "roundAsReported": "C+",
+          "singleRoundLabel": "C+",
+          "amountAsReported": "80,500万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-07-24",
+            "2026-07-25",
+            "2026-08-28",
+            "2026-10-26"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-9811b8fb38f281ba1d909a33",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-c",
+        "research-sunwoda-cpp"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-c",
+          "label": "C轮增资",
+          "roundAsReported": "C",
+          "singleRoundLabel": "C",
+          "amountAsReported": "167,980万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-05-27",
+            "2026-08-27",
+            "2026-05-28",
+            "2026-08-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cpp",
+          "label": "C++轮增资",
+          "roundAsReported": "C++",
+          "singleRoundLabel": "C++",
+          "amountAsReported": "265,000万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-09-05"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-84c98a29b9d356cefdd19a37",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-c",
+        "research-sunwoda-cppp"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-c",
+          "label": "C轮增资",
+          "roundAsReported": "C",
+          "singleRoundLabel": "C",
+          "amountAsReported": "167,980万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-05-27",
+            "2026-08-27",
+            "2026-05-28",
+            "2026-08-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cppp",
+          "label": "C+++轮增资",
+          "roundAsReported": "C+++",
+          "singleRoundLabel": "C+++",
+          "amountAsReported": "170,000万元人民币",
+          "amountScope": "single_transaction_cash_subscription_total",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-27"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-7fb9b03461284f15bdb59ab5",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-cplus",
+        "research-sunwoda-cpp"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-cplus",
+          "label": "C+轮增资",
+          "roundAsReported": "C+",
+          "singleRoundLabel": "C+",
+          "amountAsReported": "80,500万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-07-24",
+            "2026-07-25",
+            "2026-08-28",
+            "2026-10-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cpp",
+          "label": "C++轮增资",
+          "roundAsReported": "C++",
+          "singleRoundLabel": "C++",
+          "amountAsReported": "265,000万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-09-05"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-309f80407353c659c19dc63c",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-cplus",
+        "research-sunwoda-cppp"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-cplus",
+          "label": "C+轮增资",
+          "roundAsReported": "C+",
+          "singleRoundLabel": "C+",
+          "amountAsReported": "80,500万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-07-24",
+            "2026-07-25",
+            "2026-08-28",
+            "2026-10-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cppp",
+          "label": "C+++轮增资",
+          "roundAsReported": "C+++",
+          "singleRoundLabel": "C+++",
+          "amountAsReported": "170,000万元人民币",
+          "amountScope": "single_transaction_cash_subscription_total",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-27"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-43cfd8c63320bcd186790ab2",
+      "company": "欣旺达动力",
+      "researchTopicIds": [
+        "research-sunwoda-cpp",
+        "research-sunwoda-cppp"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-sunwoda-cpp",
+          "label": "C++轮增资",
+          "roundAsReported": "C++",
+          "singleRoundLabel": "C++",
+          "amountAsReported": "265,000万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-09-05"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-sunwoda-cppp",
+          "label": "C+++轮增资",
+          "roundAsReported": "C+++",
+          "singleRoundLabel": "C+++",
+          "amountAsReported": "170,000万元人民币",
+          "amountScope": "single_transaction_cash_subscription_total",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-27"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6e9a91413a6af74bcbb76e4b",
+      "company": "瑞启深空",
+      "researchTopicIds": [
+        "research-ruiqi-angel",
+        "research-ruiqi-angelplus"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-ruiqi-angel",
+          "label": "7月天使轮",
+          "roundAsReported": "天使",
+          "singleRoundLabel": "天使",
+          "amountAsReported": "2.2亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-07-09"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-ruiqi-angelplus",
+          "label": "10月天使+轮",
+          "roundAsReported": "天使+",
+          "singleRoundLabel": "天使+",
+          "amountAsReported": "超亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-23"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-03207a2a99103e89b8836d9c",
+      "company": "简智机器人",
+      "researchTopicIds": [
+        "research-fixed-16-00",
+        "research-fixed-16-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-16-00",
+          "label": "6月连续多轮合并披露",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "共数亿元",
+          "amountScope": "multiple_rounds_total",
+          "disclosedDates": [
+            "2026-06-02"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-16-01",
+          "label": "8月A轮",
+          "roundAsReported": "A",
+          "singleRoundLabel": "A",
+          "amountAsReported": null,
+          "amountScope": "round_amount_not_disclosed",
+          "disclosedDates": [
+            "2026-08-26"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-c04b90f8ad480b9786cf9bec",
+      "company": "诺瓦聚变",
+      "researchTopicIds": [
+        "research-fixed-18-00",
+        "research-fixed-18-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-18-00",
+          "label": "Pre-A系列",
+          "roundAsReported": "Pre-A、Pre-A+系列",
+          "singleRoundLabel": null,
+          "amountAsReported": "合计12亿元",
+          "amountScope": "round_series_total",
+          "disclosedDates": [
+            "2026-08-31"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-18-01",
+          "label": "华控历史投资与累计融资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "累计24亿元",
+          "amountScope": "cumulative_all_rounds",
+          "disclosedDates": [
+            "2026-11-04"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-128789a7530c7a5e493f4f3a",
+      "company": "诺顶智能",
+      "researchTopicIds": [
+        "research-six-00",
+        "research-six-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-00",
+          "label": "2026-11 C轮线索（数据库日期分列）",
+          "roundAsReported": "C轮",
+          "singleRoundLabel": "C",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-13"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-01",
+          "label": "2023 B 历史融资",
+          "roundAsReported": "B轮",
+          "singleRoundLabel": "B",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-9dd22fc447f6a43d3a23bf7a",
+      "company": "诺顶智能",
+      "researchTopicIds": [
+        "research-six-00",
+        "research-six-02"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-00",
+          "label": "2026-11 C轮线索（数据库日期分列）",
+          "roundAsReported": "C轮",
+          "singleRoundLabel": "C",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-13"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-02",
+          "label": "2024 B+ 历史融资",
+          "roundAsReported": "B＋轮",
+          "singleRoundLabel": "B+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b3117bd329f412583dcaab16",
+      "company": "诺顶智能",
+      "researchTopicIds": [
+        "research-six-01",
+        "research-six-02"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-01",
+          "label": "2023 B 历史融资",
+          "roundAsReported": "B轮",
+          "singleRoundLabel": "B",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-02",
+          "label": "2024 B+ 历史融资",
+          "roundAsReported": "B＋轮",
+          "singleRoundLabel": "B+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [
+        "nuoding_official_history",
+        "nuoding_official_history_www"
+      ],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "shared_source_does_not_establish_event_identity"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-85c449ad2125e137e488daea",
+      "company": "速显微",
+      "researchTopicIds": [
+        "research-six-10",
+        "research-six-11"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-10",
+          "label": "2026-08-26 D 轮线索",
+          "roundAsReported": "D轮",
+          "singleRoundLabel": "D",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-08-26"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-11",
+          "label": "2026-10-29 D+ 轮线索",
+          "roundAsReported": "D+轮",
+          "singleRoundLabel": "D+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-29"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [
+        "suxian_2026_aggregator"
+      ],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "shared_source_does_not_establish_event_identity"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6d2074f5456f96878ded7634",
+      "company": "零一万物",
+      "researchTopicIds": [
+        "research-fixed-19-00",
+        "research-fixed-19-01"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-fixed-19-00",
+          "label": "杭州/临平国资投资合作",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "数亿元",
+          "amountScope": "joint_investment_amount",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-03"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-fixed-19-01",
+          "label": "AI产品发布",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-07-07"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes",
+        "non_financing_or_non_applicable_scope"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-74bf6f908647df5042f136f4",
+      "company": "霖鼎光学",
+      "researchTopicIds": [
+        "research-six-12",
+        "research-six-13"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-six-12",
+          "label": "2026-07-30 C 轮线索",
+          "roundAsReported": "C轮",
+          "singleRoundLabel": "C",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-07-30"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-six-13",
+          "label": "2026-11-02 C+ 轮线索",
+          "roundAsReported": "C+轮",
+          "singleRoundLabel": "C+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-02"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [
+        "linding_2026_aggregator"
+      ],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "distinct_reported_round_labels_keep_separate",
+        "shared_source_does_not_establish_event_identity"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-6a7cbe735ee46c726823cb06",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-march",
+        "research-qinghe-preipo"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-march",
+          "label": "3月战略融资",
+          "roundAsReported": "战略融资（本篇未标C）",
+          "singleRoundLabel": null,
+          "amountAsReported": "约5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-03-24"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-preipo",
+          "label": "10月Pre-IPO",
+          "roundAsReported": "Pre-IPO",
+          "singleRoundLabel": "PRE-IPO",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-45ada279a502ad137e6ace76",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-march",
+        "research-qinghe-proposal"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-march",
+          "label": "3月战略融资",
+          "roundAsReported": "战略融资（本篇未标C）",
+          "singleRoundLabel": null,
+          "amountAsReported": "约5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-03-24"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-proposal",
+          "label": "中微临港等18方拟增资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "2.5亿元人民币（拟合计）",
+          "amountScope": "proposed_transaction_total",
+          "disclosedDates": [
+            "2026-10-13"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-206ec2f6e4df34832ef2ee2b",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-march",
+        "research-qinghe-year-series"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-march",
+          "label": "3月战略融资",
+          "roundAsReported": "战略融资（本篇未标C）",
+          "singleRoundLabel": null,
+          "amountAsReported": "约5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-03-24"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-year-series",
+          "label": "年度C/C+融资摘要",
+          "roundAsReported": "C、C+",
+          "singleRoundLabel": null,
+          "amountAsReported": "超6亿元人民币",
+          "amountScope": "annual_series_total",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-afd2ed34fe671807c358cc11",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-preipo",
+        "research-qinghe-proposal"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-preipo",
+          "label": "10月Pre-IPO",
+          "roundAsReported": "Pre-IPO",
+          "singleRoundLabel": "PRE-IPO",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-proposal",
+          "label": "中微临港等18方拟增资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "2.5亿元人民币（拟合计）",
+          "amountScope": "proposed_transaction_total",
+          "disclosedDates": [
+            "2026-10-13"
+          ],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-e68e66b1c1eaf0422e4748fb",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-preipo",
+        "research-qinghe-year-series"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-preipo",
+          "label": "10月Pre-IPO",
+          "roundAsReported": "Pre-IPO",
+          "singleRoundLabel": "PRE-IPO",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-year-series",
+          "label": "年度C/C+融资摘要",
+          "roundAsReported": "C、C+",
+          "singleRoundLabel": null,
+          "amountAsReported": "超6亿元人民币",
+          "amountScope": "annual_series_total",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    },
+    {
+      "reviewId": "review-b3885a65a7110e869168b0f2",
+      "company": "青禾晶元",
+      "researchTopicIds": [
+        "research-qinghe-proposal",
+        "research-qinghe-year-series"
+      ],
+      "topics": [
+        {
+          "researchTopicId": "research-qinghe-proposal",
+          "label": "中微临港等18方拟增资",
+          "roundAsReported": null,
+          "singleRoundLabel": null,
+          "amountAsReported": "2.5亿元人民币（拟合计）",
+          "amountScope": "proposed_transaction_total",
+          "disclosedDates": [
+            "2026-10-13"
+          ],
+          "exactClosingDate": null
+        },
+        {
+          "researchTopicId": "research-qinghe-year-series",
+          "label": "年度C/C+融资摘要",
+          "roundAsReported": "C、C+",
+          "singleRoundLabel": null,
+          "amountAsReported": "超6亿元人民币",
+          "amountScope": "annual_series_total",
+          "disclosedDates": [],
+          "exactClosingDate": null
+        }
+      ],
+      "sharedSourceIds": [],
+      "relatedOwnerPairScopeIds": [],
+      "reviewReasons": [
+        "aggregate_or_series_not_additive",
+        "different_amount_scopes"
+      ],
+      "reviewStatus": "keep_separate_pending_review",
+      "amountAdditionPermitted": false,
+      "canonicalEventId": null,
+      "goldEligible": false
+    }
+  ],
+  "limits": [
+    "Existing topic membership is research context, not a transaction identity.",
+    "Owner approvals apply only to their original exact scope; no transitive expansion.",
+    "Group notes are not expanded into pair approvals.",
+    "Publication dates are not closing dates; amounts are never added."
+  ],
+  "inputRefs": {
+    "catalog": {
+      "path": "docs/prelisting-company-event-review-20261130.json",
+      "blob": "99895aba29c1b97e07f3c6652d6819890313b513"
+    },
+    "overlay": {
+      "path": "docs/prelisting-owner-review-overlay-20261130.json",
+      "blob": "ba6d22481c80999210c2160b2725900c4bf32d4f"
+    },
+    "ref": "18909e029b0c1450ee2e6cec7973d50a26ea8e23"
+  }
+}
