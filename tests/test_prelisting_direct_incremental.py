@@ -44,6 +44,79 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(r["sites"][0]["newUrls"], 0)
         self.assertEqual(r["canonicalEventIdsAssigned"], 0)
 
+    def fingerprinted(self, day="2026-12-03"):
+        scan = fixture(day)
+        for site in scan["sites"]:
+            for row in site["articles"]:
+                row.update(bodySha256="a"*64, bodyFingerprintVersion=1)
+        return scan
+
+    def test_legacy_migration_does_not_assert_body_unchanged(self):
+        scan = self.fingerprinted()
+        scan["sites"][0]["articles"][0]["htmlSha256"] = "2"*64
+        result = inc.reconcile_scan(scan, self.state)
+        site = result["sites"][0]
+        self.assertEqual(site["bodyBaselineInitializedUrls"], 1)
+        self.assertEqual(site["newUrls"], 0)
+        self.assertEqual(site["unchangedUrls"], 0)
+        self.assertEqual(site["htmlOnlyChangedUrls"], 0)
+        self.assertEqual(site["changes"][0]["bodyComparison"], "unknown_before_baseline")
+        row = scan["sites"][0]["articles"][0]
+        stored = result["nextState"]["sites"][row["company"]]["entries"][row["url"]]
+        self.assertEqual(stored["bodySha256"], "a"*64)
+
+    def test_html_only_change_with_equal_body(self):
+        before = inc.reconcile_scan(self.fingerprinted())["nextState"]
+        scan = self.fingerprinted("2026-12-04")
+        scan["sites"][0]["articles"][0]["htmlSha256"] = "2"*64
+        result = inc.reconcile_scan(scan, before)
+        site = result["sites"][0]
+        self.assertEqual(site["htmlOnlyChangedUrls"], 1)
+        self.assertEqual(site["changedReceiptUrls"], 0)
+        self.assertEqual(site["newUrls"], 0)
+        self.assertEqual(site["changes"][0]["kind"], "html_changed_extracted_body_equal")
+
+    def test_actual_body_change_still_requires_review(self):
+        before = inc.reconcile_scan(self.fingerprinted())["nextState"]
+        scan = self.fingerprinted("2026-12-04")
+        scan["sites"][0]["articles"][0]["bodySha256"] = "b"*64
+        site = inc.reconcile_scan(scan, before)["sites"][0]
+        self.assertEqual(site["bodyChangedUrls"], 1)
+        self.assertEqual(site["changedReceiptUrls"], 1)
+        self.assertEqual(site["newUrls"], 0)
+        self.assertIs(site["changes"][0]["bodyChanged"], True)
+
+    def test_metadata_change_still_requires_review(self):
+        before = inc.reconcile_scan(self.fingerprinted())["nextState"]
+        scan = self.fingerprinted("2026-12-04")
+        scan["sites"][0]["articles"][0]["title"] += "更正"
+        site = inc.reconcile_scan(scan, before)["sites"][0]
+        self.assertEqual(site["metadataChangedUrls"], 1)
+        self.assertEqual(site["changedReceiptUrls"], 1)
+        self.assertEqual(site["htmlOnlyChangedUrls"], 0)
+
+    def test_migration_with_metadata_change_requires_review(self):
+        scan = self.fingerprinted()
+        scan["sites"][0]["articles"][0]["title"] += "更正"
+        site = inc.reconcile_scan(scan, self.state)["sites"][0]
+        self.assertEqual(site["bodyBaselineInitializedUrls"], 1)
+        self.assertEqual(site["metadataChangedUrls"], 1)
+        self.assertEqual(site["changedReceiptUrls"], 1)
+        self.assertIsNone(site["changes"][0]["bodyChanged"])
+
+    def test_fingerprint_downgrade_and_invalid_version_rejected(self):
+        before = inc.reconcile_scan(self.fingerprinted())["nextState"]
+        with self.assertRaises(ValueError):
+            inc.reconcile_scan(fixture("2026-12-04"), before)
+        scan = self.fingerprinted("2026-12-04")
+        scan["sites"][0]["articles"][0]["bodyFingerprintVersion"] = 2
+        with self.assertRaises(ValueError):
+            inc.reconcile_scan(scan, before)
+        scan = self.fingerprinted("2026-12-04")
+        del scan["sites"][0]["articles"][0]["bodySha256"]
+        with self.assertRaises(ValueError):
+            inc.reconcile_scan(scan, before)
+
     def test_new_distinct_url_is_only_article_candidate(self):
         scan = fixture("2026-12-03")
         row = scan["sites"][0]["articles"][0]

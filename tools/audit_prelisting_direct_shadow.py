@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import time
+import unicodedata
 import unittest
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
@@ -24,6 +25,7 @@ SITES = (
 WINDOW_DAYS = 45
 MAX_DETAILS = 12
 MAX_BYTES = 1500000
+BODY_FINGERPRINT_VERSION = 1
 DATE_RE = re.compile(r"(?<!\d)(20\d{2})[-./](\d{1,2})[-./](\d{1,2})(?!\d)")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr"}
@@ -32,6 +34,12 @@ SKIP = {"script", "style", "noscript", "svg", "template", "nav", "footer", "head
 
 def clean(value):
     return " ".join(value.split())
+
+
+def body_fingerprint(body):
+    """Fingerprint extracted text, not HTML, preserving numbers and punctuation."""
+    normalized = unicodedata.normalize("NFC", clean(body))
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def dates(value):
@@ -193,6 +201,8 @@ def verify(company, kind, row, html, as_of):
     return {**result, "status": "review_candidate", "title": title[:300],
             "publishedAt": row["indexDate"], "categoryHint": kind_hint,
             "bodyLength": len(body), "eventDate": None,
+            "bodySha256": body_fingerprint(body),
+            "bodyFingerprintVersion": BODY_FINGERPRINT_VERSION,
             "canonicalEventId": None, "financingFactsAdjudicated": False}
 
 
@@ -278,6 +288,23 @@ class ShadowTests(unittest.TestCase):
         self.assertFalse(got["goldEligible"])
         self.assertEqual(verify("微纳核芯", "nano", row, self.article.replace("2026-11-17", "2026-11-18"), self.day)["status"], "held")
         self.assertEqual(verify("微纳核芯", "nano", row, self.article.replace("微纳核芯", "别家公司"), self.day)["reason"], "entity_not_in_article")
+
+    def test_body_fingerprint_ignores_page_shell_but_not_body_edit(self):
+        row = {"url": self.detail, "indexDate": "2026-11-17"}
+        a = verify("微纳核芯", "nano", row, self.article, self.day)
+        b = verify("微纳核芯", "nano", row,
+                   "<nav>页面导航变化</nav><script>var n=2;</script>" + self.article, self.day)
+        c = verify("微纳核芯", "nano", row,
+                   self.article.replace("经营进展", "融资进展"), self.day)
+        self.assertNotEqual(a["htmlSha256"], b["htmlSha256"])
+        self.assertEqual(a["bodySha256"], b["bodySha256"])
+        self.assertNotEqual(a["bodySha256"], c["bodySha256"])
+        self.assertEqual(a["bodyFingerprintVersion"], BODY_FINGERPRINT_VERSION)
+
+    def test_fingerprint_normalizes_whitespace_and_unicode_not_amount(self):
+        self.assertEqual(body_fingerprint("Cafe\u0301  7亿元"),
+                         body_fingerprint("Café\n7亿元"))
+        self.assertNotEqual(body_fingerprint("7亿元"), body_fingerprint("7.0亿元"))
 
     def test_neuro_date_conflict_and_related_news(self):
         row = {"url": SITES[1][1]+"test-article/", "indexDate": "2026-10-28"}

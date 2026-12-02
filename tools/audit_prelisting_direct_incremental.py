@@ -21,6 +21,8 @@ SITES = {company: (url, kind) for company, url, kind in shadow.SITES}
 FLAGS = {"reviewOnly": True, "notForAutomatedIngestion": True}
 RECEIPT_FIELDS = ("url", "company", "publishedAt", "title", "htmlSha256",
                   "bodyLength", "categoryHint")
+BODY_FIELDS = ("bodySha256", "bodyFingerprintVersion")
+METADATA_FIELDS = ("title", "publishedAt", "categoryHint")
 CATEGORIES = {"business_or_technical_news", "capital_progress", "financing_report"}
 
 
@@ -59,7 +61,15 @@ def receipt(company, row, as_of, bounded):
                 row.get("eventDate") is None and row.get("canonicalEventId") is None and
                 row.get("financingFactsAdjudicated") is False,
                 "receipt violates research boundary")
-    return {k: row[k] for k in RECEIPT_FIELDS}
+    result = {k: row[k] for k in RECEIPT_FIELDS}
+    if any(k in row for k in BODY_FIELDS):
+        require(type(row.get("bodyFingerprintVersion")) is int and
+                row["bodyFingerprintVersion"] == shadow.BODY_FINGERPRINT_VERSION and
+                isinstance(row.get("bodySha256"), str) and
+                re.fullmatch(r"[0-9a-f]{64}", row["bodySha256"]) is not None,
+                "invalid or unsupported body fingerprint")
+        result.update({k: row[k] for k in BODY_FIELDS})
+    return result
 
 
 def empty_state():
@@ -139,7 +149,9 @@ def reconcile_scan(scan, previous=None):
         target = state["sites"][company]
         entries = target["entries"]
         counters = {"newUrls": 0, "unchangedUrls": 0, "changedReceiptUrls": 0,
-                    "heldOrFailedDetails": 0}
+                    "htmlOnlyChangedUrls": 0, "bodyBaselineInitializedUrls": 0,
+                    "bodyChangedUrls": 0, "metadataChangedUrls": 0,
+                    "legacyUncertainChangedUrls": 0, "heldOrFailedDetails": 0}
         changes, seen = [], set()
         for row in rows:
             url = row.get("url")
@@ -157,11 +169,45 @@ def reconcile_scan(scan, previous=None):
                 first = scan["asOf"]
             else:
                 first = old["firstSeenAsOf"]
-                if any(old[k] != verified[k] for k in RECEIPT_FIELDS):
+                old_body = old.get("bodySha256")
+                new_body = verified.get("bodySha256")
+                require(not old_body or new_body, "cannot replace fingerprinted receipt with legacy scan")
+                metadata_changed = any(old[k] != verified[k] for k in METADATA_FIELDS)
+                html_changed = old["htmlSha256"] != verified["htmlSha256"]
+                body_changed = bool(old_body and new_body and old_body != new_body)
+                baseline_initialized = bool(new_body and not old_body)
+                legacy_uncertain = bool(not old_body and not new_body and
+                                        (html_changed or old["bodyLength"] != verified["bodyLength"]))
+                if baseline_initialized:
+                    counters["bodyBaselineInitializedUrls"] += 1
+                if body_changed:
+                    counters["bodyChangedUrls"] += 1
+                if metadata_changed:
+                    counters["metadataChangedUrls"] += 1
+                if legacy_uncertain:
+                    counters["legacyUncertainChangedUrls"] += 1
+                if body_changed or metadata_changed or legacy_uncertain:
                     counters["changedReceiptUrls"] += 1
                     changes.append({"url": url, "kind": "changed_receipt_needs_review",
                                     "previousHtmlSha256": old["htmlSha256"],
-                                    "currentHtmlSha256": verified["htmlSha256"]})
+                                    "currentHtmlSha256": verified["htmlSha256"],
+                                    "previousBodySha256": old_body,
+                                    "currentBodySha256": new_body,
+                                    "bodyChanged": body_changed if old_body and new_body else None,
+                                    "metadataChanged": metadata_changed,
+                                    "legacyUncertain": legacy_uncertain})
+                elif baseline_initialized:
+                    changes.append({"url": url, "kind": "body_baseline_initialized",
+                                    "bodyComparison": "unknown_before_baseline",
+                                    "previousHtmlSha256": old["htmlSha256"],
+                                    "currentHtmlSha256": verified["htmlSha256"],
+                                    "currentBodySha256": new_body})
+                elif html_changed and old_body and new_body:
+                    counters["htmlOnlyChangedUrls"] += 1
+                    changes.append({"url": url, "kind": "html_changed_extracted_body_equal",
+                                    "previousHtmlSha256": old["htmlSha256"],
+                                    "currentHtmlSha256": verified["htmlSha256"],
+                                    "bodySha256": new_body})
                 else:
                     counters["unchangedUrls"] += 1
             entries[url] = {**verified, "firstSeenAsOf": first, "lastVerifiedAsOf": scan["asOf"]}
