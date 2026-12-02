@@ -1,0 +1,55 @@
+import unittest
+
+from tools import audit_prelisting_direct_evidence as pilot
+
+
+class DirectEvidencePilotTests(unittest.TestCase):
+    def test_qiming_explicit_date_and_event_in_title(self):
+        spec = pilot.EVIDENCE[0]
+        body = '<h2>凌川科技完成10亿元B轮融资，启明创投联合领投</h2><div class="news-source"><span class="date-display-single">04/11/2026</span> | 来源</div><div class="news-main">Body</div>'
+        result = pilot.extract_evidence(spec, body)
+        self.assertEqual(result["status"], "source-evidence-observed")
+        self.assertEqual(result["sourceDate"], "2026-11-04")
+        self.assertEqual(result["dateKind"], "publisher-publication-date")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("联合领投", "讨论"))["status"], "entity-or-event-marker-missing")
+
+    def test_nju_requires_explicit_date_and_headline(self):
+        spec = pilot.EVIDENCE[1]
+        body = '<h1>南京大学联合仁烁光能实现钙钛矿组件效率22%</h1><span class="arti_update">发布时间：2026-08-12</span>'
+        self.assertEqual(pilot.extract_evidence(spec, body)["sourceDate"], "2026-08-12")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("arti_update", "sidebar"))["status"], "date-unverified")
+        self.assertEqual(pilot.extract_evidence(spec, body + '<span class="arti_update">发布时间：2026-08-13</span>')["status"], "date-unverified")
+
+    def test_repository_update_not_article_date(self):
+        spec = pilot.EVIDENCE[2]
+        body = "- **2026.11.26 Update of Ascend Attention Kernels**: Ascend 950 prefill 98.5%."
+        result = pilot.extract_evidence(spec, body)
+        self.assertEqual(result["status"], "source-evidence-observed")
+        self.assertEqual(result["dateKind"], "repository-update-date")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("98.5%", "90%") + "\nOther update 98.5%")["status"], "entity-or-event-marker-missing")
+
+    def test_transport_failure_not_counted(self):
+        def fail(_):
+            raise TimeoutError()
+        row = pilot.observe(pilot.EVIDENCE[0], fail)
+        self.assertEqual(row["status"], "fetch-error")
+        self.assertNotIn("sourceDate", row)
+
+    def test_inventory_uses_exact_names_not_keyword_matches(self):
+        config = pilot.tracking.load_tracking()
+        report = pilot.inventory(config, {"companies": [
+            {"name": "DeepSeek", "aliases": [], "newsUrls": ["https://example.com/news"]},
+            {"name": "DeepSeek unrelated", "aliases": [], "newsUrls": ["https://example.com/news"]},
+            {"name": "仁烁光能", "aliases": [], "newsUrls": []},
+        ]})
+        self.assertEqual(report["watchlistCompanies"], 42)
+        self.assertEqual(report["selectedDirectEvidenceCompanies"], 3)
+        self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
+
+    def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
+        handler = pilot.SameDocumentRedirect(pilot.EVIDENCE[0]["url"])
+        for destination in ("https://other.example/en/node/7704",
+                            "https://www.qimingvc.com/en/node/7705",
+                            "http://www.qimingvc.com/en/node/7704"):
+            with self.assertRaises(ValueError):
+                handler.redirect_request(None, None, 302, "", {}, destination)

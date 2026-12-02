@@ -1,9 +1,28 @@
 import unittest
+from urllib.error import HTTPError
 
 from tools import audit_institution_news_live as pilot
 
 
 class InstitutionNewsShadowTests(unittest.TestCase):
+    def test_transient_retry_is_bounded_and_does_not_retry_403(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if url == "permanent":
+                raise HTTPError(url, 403, "forbidden", {}, None)
+            if calls.count(url) == 1:
+                raise HTTPError(url, 504, "timeout", {}, None)
+            return "body"
+        transport = pilot.BoundedNewsroomTransport(fetch, retry_transient=True,
+                                                    request_budget=3, sleep=lambda _: None)
+        self.assertEqual(transport("transient"), "body")
+        with self.assertRaises(HTTPError):
+            transport("permanent")
+        with self.assertRaises(TimeoutError):
+            transport("extra")
+        self.assertEqual(calls, ["transient", "transient", "permanent"])
+        self.assertEqual([r["status"] for r in transport.attempts], ["error", "ok", "error"])
     def test_qiming_discovers_only_real_news_links(self):
         body = (
             '<a href="/cn/newsroom?page=1">next</a>'

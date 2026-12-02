@@ -11,10 +11,12 @@ import os
 import hashlib
 import json
 import re
+import time
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 
 try:
@@ -273,6 +275,54 @@ def shadow_status(spec, report, articles):
     return status
 
 
+class BoundedNewsroomTransport:
+    """Shadow-only transient retry; never retry permanent access errors."""
+
+    def __init__(self, fetch, *, retry_transient=False, request_budget=12,
+                 elapsed_budget=45, sleep=time.sleep, clock=time.monotonic):
+        self.fetch = fetch
+        self.retry_transient = retry_transient
+        self.request_budget = request_budget
+        self.elapsed_budget = elapsed_budget
+        self.sleep = sleep
+        self.clock = clock
+        self.started = clock()
+        self.attempts = []
+
+    @staticmethod
+    def transient(exc):
+        if isinstance(exc, HTTPError):
+            return exc.code in {502, 503, 504}
+        return isinstance(exc, TimeoutError) or (
+            isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError)
+        )
+
+    def __call__(self, url):
+        for ordinal in range(2 if self.retry_transient else 1):
+            if (len(self.attempts) >= self.request_budget or
+                    self.clock() - self.started >= self.elapsed_budget):
+                raise TimeoutError("shadow transport budget exhausted")
+            started = self.clock()
+            record = {"urlSha256": hashlib.sha256(url.encode()).hexdigest(),
+                      "attempt": ordinal + 1}
+            try:
+                result = self.fetch(url)
+            except Exception as exc:
+                record.update(status="error", errorType=type(exc).__name__,
+                              httpStatus=getattr(exc, "code", None))
+                if isinstance(exc, HTTPError):
+                    exc.close()
+                if not self.transient(exc) or not self.retry_transient or ordinal:
+                    raise
+            else:
+                record["status"] = "ok"
+                return result
+            finally:
+                record["elapsedSeconds"] = round(self.clock() - started, 3)
+                self.attempts.append(record)
+            self.sleep(0.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=tuple(SOURCES), required=True)
@@ -280,6 +330,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--ledger", type=Path,
                         help="Also compare the captured proposed batch through the full retention pipeline")
+    parser.add_argument("--retry-transient", action="store_true",
+                        help="Shadow only: at most one retry for 502/503/504 or timeout")
     args = parser.parse_args()
     if args.ledger and args.ledger.resolve() == args.report.resolve():
         parser.error("report and candidate ledger must have separate paths")
@@ -296,15 +348,20 @@ def main():
         incoming = []
         observed_at = datetime.now(UTC).isoformat()
         ledger = audit.CandidateLedger(observed_at)
+        fetch = BoundedNewsroomTransport(
+            lambda url: transport.fetch_public_text(url, crawler.DEFAULT_USER_AGENT, timeout=8, attempts=1),
+            retry_transient=args.retry_transient,
+        )
         token = audit.RAW_ACTIVE.set(ledger if args.ledger else None)
         try:
             result.update(run_source(
                 args.source, spec, args.limit,
-                lambda url: transport.fetch_public_text(url, crawler.DEFAULT_USER_AGENT, timeout=6, attempts=1),
+                fetch,
                 accepted_rows=incoming,
             ))
         finally:
             audit.RAW_ACTIVE.reset(token)
+        result["transportAttempts"] = fetch.attempts
         if args.ledger:
             target = audit.private_ledger_path(args.ledger)
             with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(target)}):

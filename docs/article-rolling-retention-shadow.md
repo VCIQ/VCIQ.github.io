@@ -99,6 +99,28 @@ It does not modify the team-page routes, tracking list, published snapshot
 or event ledger. A passing comparison does not establish truth of each
 article's underlying event or the source's production reliability.
 Integration as dedicated news sources requires separate validation and approval.
+The optional `--retry-transient` shadow probe permits one retry for
+502/503/504 or timeout, never 403 or 429. It caps total attempted requests
+at 12 and stops starting requests after 45 seconds (an in-flight request
+may finish later). Per-attempt outcomes are retained; production transport
+and scheduling remain unchanged.
+
+## Prelisting direct-evidence pilot
+
+```sh
+python -m tools.audit_prelisting_direct_evidence --report /path/to/private/pilots/prelisting-evidence-run.json
+```
+
+The pilot uses three explicitly selected public documents, scoped
+publisher date containers and event/entity markers. A repository update
+date is a different evidence type from an article publication date. Requests
+are bounded and unexpected cross-document redirects are rejected. Exact
+name/alias matches in the existing official-company news registry are only
+configuration leads, not confirmed live coverage. A positive evidence
+observation does not prove an RSS redirect succeeded, a financing event is
+true, or an article should be published. Extend this selection only after
+verifying each additional source and keep reports separate from candidate
+ledgers. No production registry writes or event promotion.
 
 ## Private archive preflight
 
