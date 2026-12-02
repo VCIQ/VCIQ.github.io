@@ -182,6 +182,7 @@ def _install_source_governance() -> None:
     original_source = crawler._source
     original_repair = crawler.repair_media_company_attribution
     original_install_runtime = base.tracking._install_runtime_overrides
+    prelisting_metrics = {}
 
     def source(name, url, level, platform):
         return source_evidence.enrich_source_evidence(
@@ -216,6 +217,14 @@ def _install_source_governance() -> None:
                 report["temporaryWeChatHeld"] = max(
                     0, report["temporaryWeChatHeld"] - preserved_count
                 )
+                # Only the nine scoped search routes need this new accounting.
+                # The earlier batch-replacement metrics are before this gate.
+                pending = prelisting_metrics.pop("batch", None)
+                if pending is not None:
+                    incoming, statuses, withheld = pending
+                    source_performance.annotate_publication_metrics(
+                        incoming, publishable, statuses, withheld_source_ids=withheld
+                    )
                 print(
                     "Article publication gate: "
                     + json.dumps(report, ensure_ascii=False)
@@ -254,6 +263,14 @@ def _install_source_governance() -> None:
                 statuses,
                 withheld_source_ids=quarantined_ids,
             )
+            scoped_statuses = [
+                status for status in statuses
+                if source_evidence.is_prelisting_search_source(status.get("id"))
+            ]
+            if scoped_statuses:
+                prelisting_metrics["batch"] = (incoming, scoped_statuses, quarantined_ids)
+            else:
+                prelisting_metrics.pop("batch", None)
             return published
 
         setattr(replace_source_batches, "_source_publication_quarantine", True)

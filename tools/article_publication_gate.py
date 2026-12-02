@@ -15,9 +15,10 @@ from urllib.parse import urlsplit
 
 try:
     from .article_metadata_reviews import apply_article_metadata_review
-    from . import wechat_link_policy
+    from . import source_evidence, wechat_link_policy
 except ImportError:
     from article_metadata_reviews import apply_article_metadata_review
+    import source_evidence
     import wechat_link_policy
 
 
@@ -116,7 +117,15 @@ def _source(article: dict[str, Any]) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
+def _prelisting_search(article: dict[str, Any]) -> bool:
+    return not article.get("curated") and source_evidence.is_prelisting_search_source(
+        article.get("sourceId")
+    )
+
+
 def _role(article: dict[str, Any]) -> str:
+    if _prelisting_search(article):
+        return "discovery"
     source = _source(article)
     explicit = _fold(source.get("sourceRole") or article.get("sourceRole"))
     if explicit in VALID_SOURCE_ROLES:
@@ -264,6 +273,35 @@ def _corroborated(
     return any(_same_event(article, stronger) for stronger in stronger_articles)
 
 
+def _prelisting_event_candidate(article: dict[str, Any]) -> bool:
+    """Do not mistake a search-index timestamp or product/profile page for news.
+
+    This is a necessary screening rule, not proof of the original article date
+    or the truth of financing facts. The existing discovery gate still applies.
+    """
+    try:
+        url = urlsplit(_clean(_source(article).get("url")))
+        if url.scheme not in {"http", "https"} or not url.hostname:
+            return False
+    except ValueError:
+        return False
+    path = url.path.casefold().strip("/")
+    # Root and static product/navigation landing pages are not dated articles.
+    if not path or re.fullmatch(
+        r"(?:(?:en|zh|zh-cn|zh-tw)/)?(?:index(?:\.html?)?|platform|download|pricing|login|chat|api|docs|about|products?|app)(?:\.html?)?",
+        path,
+    ):
+        return False
+    title = _clean(article.get("title"))
+    action = re.search(
+        r"(?:融资|并购|收购|上市辅导|上市申请|递交招股书|获批|发布|推出|签约|中标|量产|交付|订单|研发突破|技术突破|论文发表|入选)"
+        r"|\b(?:announces?|announced|launch(?:es|ed)?|release(?:s|d)?|raises?|raised|secures?|secured|closes?|closed|completes?|completed|acquires?|acquired|wins?|won|signs?|signed|delivers?|delivered|ipo)\b",
+        title,
+        flags=re.IGNORECASE,
+    )
+    return bool(action) and _published_day(article) is not None and _title_mentions_entity(article)
+
+
 def filter_publishable_articles(
     articles: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -283,6 +321,8 @@ def filter_publishable_articles(
         "discoveryPublished": 0,
         "discoveryHeld": 0,
         "temporaryWeChatHeld": len(articles) - len(eligible),
+        "prelistingSearchSeen": 0,
+        "prelistingSearchHeld": 0,
     }
 
     for article in eligible:
@@ -297,6 +337,13 @@ def filter_publishable_articles(
             continue
 
         report["discoverySeen"] += 1
+        prelisting = _prelisting_search(article)
+        if prelisting:
+            report["prelistingSearchSeen"] += 1
+            if not _prelisting_event_candidate(article):
+                report["prelistingSearchHeld"] += 1
+                report["discoveryHeld"] += 1
+                continue
         has_entity = bool(_entity_keys(article))
         has_event = _explicit_event(article)
         allowed = has_entity and has_event and (
@@ -307,5 +354,7 @@ def filter_publishable_articles(
             published.append(apply_article_metadata_review(article))
         else:
             report["discoveryHeld"] += 1
+            if prelisting:
+                report["prelistingSearchHeld"] += 1
 
     return published, report
