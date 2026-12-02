@@ -9,11 +9,50 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import tempfile
 from collections import Counter
 from contextvars import ContextVar
 from pathlib import Path
 from threading import Lock
 from typing import Any
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+
+
+def private_ledger_path(path: str | Path) -> Path:
+    """Never write a detailed audit into the source checkout or a symlink."""
+    requested = Path(path).expanduser()
+    if requested.is_symlink():
+        raise ValueError("candidate ledger must not be a symbolic link")
+    target = requested.resolve()
+    if target.is_relative_to(REPOSITORY_ROOT):
+        raise ValueError("candidate ledger must be outside the repository checkout")
+    if target.exists() and not target.is_file():
+        raise ValueError("candidate ledger must be a regular file")
+    return target
+
+
+def write_private_ledger(path: str | Path, payload: dict[str, Any]) -> None:
+    """Owner-only, atomic replacement; preserve the last complete ledger on failure."""
+    target = private_ledger_path(path)
+    target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=target.parent,
+            prefix=".candidate-ledger-", suffix=".tmp", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            os.fchmod(handle.fileno(), 0o600)
+            json.dump(payload, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def identity(article: dict[str, Any]) -> tuple[str, str, str]:
@@ -38,6 +77,7 @@ class CandidateLedger:
         self.stages: list[dict[str, Any]] = []
         self.representatives: dict[tuple[str, str, str], tuple[str, str, str]] = {}
         self.raw_candidates: list[dict[str, Any]] = []
+        self.tracking_quality: dict[tuple[str, str, str], Counter[tuple[Any, ...]]] = {}
         self._raw_lock = Lock()
 
     def raw(self, source_id: str, ordinal: int, title: str, url: str,
@@ -97,6 +137,26 @@ class CandidateLedger:
         if key != target:
             self.representatives[key] = target
 
+    def quality(self, article: dict[str, Any], *, score: int, minimum_score: int,
+                relevant: bool, gate_applicable: bool, rejected: bool) -> None:
+        reasons = []
+        if rejected and not relevant:
+            reasons.append("irrelevant-to-track")
+        if rejected and score < minimum_score:
+            reasons.append("below-minimum-score")
+        decision = "rejected" if rejected else "accepted" if gate_applicable else "policy-exempt"
+        key = (score, minimum_score, relevant, gate_applicable, decision, tuple(reasons))
+        self.tracking_quality.setdefault(identity(article), Counter())[key] += 1
+
+    def quality_evaluations(self, key: tuple[str, str, str]) -> list[dict[str, Any]]:
+        return [
+            {"score": score, "minimumScore": minimum, "relevant": relevant,
+             "gateApplicable": applicable, "decision": decision,
+             "reasonCodes": list(reasons), "occurrences": count}
+            for (score, minimum, relevant, applicable, decision, reasons), count
+            in sorted(self.tracking_quality.get(key, {}).items())
+        ]
+
     def representative(self, key: tuple[str, str, str]) -> tuple[str, str, str]:
         visited = set()
         while key in self.representatives and key not in visited:
@@ -111,6 +171,9 @@ class CandidateLedger:
                          for row in self.rows)
         for row in self.rows:
             key = (row["articleId"], row["sourceId"], row["urlSha256"])
+            evaluations = self.quality_evaluations(key)
+            if evaluations:
+                row["trackingQualityEvaluations"] = evaluations
             row["retainedOccurrences"] = counts[key]
             if counts[key]:
                 row["finalStatus"] = (
@@ -152,9 +215,14 @@ class CandidateLedger:
                 )
         path = os.environ.get("VCIQ_CANDIDATE_LEDGER")
         if path:
-            target = Path(path)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(json.dumps({
+            decisions: Counter[str] = Counter()
+            reasons: Counter[str] = Counter()
+            for evaluations in self.tracking_quality.values():
+                for (_, _, _, _, decision, codes), count in evaluations.items():
+                    decisions[decision] += count
+                    for code in codes:
+                        reasons[code] += count
+            write_private_ledger(path, {
                 "schemaVersion": 2,
                 "observedAt": self.observed_at,
                 "snapshotStatus": status,
@@ -165,7 +233,9 @@ class CandidateLedger:
                 "rawParserDecisionCounts": dict(Counter(
                     row["parserDecision"] for row in raw_rows
                 )),
-            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                "trackingQualityDecisionCounts": dict(decisions),
+                "trackingQualityRejectionReasonCounts": dict(reasons),
+            })
 
 
 ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
@@ -193,6 +263,14 @@ def record_duplicate(article: dict[str, Any], representative: dict[str, Any]) ->
     ledger = ACTIVE.get()
     if ledger is not None:
         ledger.duplicate(article, representative)
+
+
+def record_tracking_quality(article: dict[str, Any], *, score: int, minimum_score: int,
+                            relevant: bool, gate_applicable: bool, rejected: bool) -> None:
+    ledger = ACTIVE.get()
+    if ledger is not None:
+        ledger.quality(article, score=score, minimum_score=minimum_score,
+                       relevant=relevant, gate_applicable=gate_applicable, rejected=rejected)
 
 
 def reconcile_snapshot(

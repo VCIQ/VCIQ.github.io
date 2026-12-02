@@ -1,5 +1,6 @@
 """Regression tests for the staged rolling-window news refresh."""
 import json
+import stat
 import tempfile
 import unittest
 from pathlib import Path
@@ -241,6 +242,78 @@ class CandidateRetentionTests(unittest.TestCase):
                     article_candidate_ledger.RAW_ACTIVE.reset(token)
                 self.assertTrue(ledger.raw_candidates)
                 self.assertTrue(all(item['sourceId'] == '' for item in ledger.raw_candidates))
+
+    def test_tracking_quality_audit_records_reasons_without_changing_gate(self):
+        weak = row("weak", "user-track-ai")
+        weak["source"]["level"] = "待交叉验证"
+        strong = row("strong", "user-track-ai")
+        strong["source"]["level"] = "待交叉验证"
+        other = row("irrelevant", "user-track-ai")
+        other["source"]["level"] = "待交叉验证"
+        exempt = row("exempt", "user-x-ai")
+        exempt["source"]["level"] = "待交叉验证"
+        inputs = [weak, strong, other, exempt, weak]
+        scores = {"weak": (12, [], False), "strong": (45, [], True),
+                  "irrelevant": (45, [], False), "exempt": (5, [], False)}
+        ledger = article_candidate_ledger.CandidateLedger(NOW)
+        ledger.add(inputs, "crawl-accepted")
+        with patch.object(tracking_quality, "score_tracking_article", side_effect=lambda a, s: scores[a["id"]]):
+            expected, expected_report = tracking_quality.apply_tracking_quality(inputs, {}, cluster=False)
+            token = article_candidate_ledger.ACTIVE.set(ledger)
+            try:
+                actual, report = tracking_quality.apply_tracking_quality(inputs, {}, cluster=False)
+            finally:
+                article_candidate_ledger.ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual(report, expected_report)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "quality.json"
+            with patch.dict("os.environ", {"VCIQ_CANDIDATE_LEDGER": str(target)}):
+                ledger.finish(actual, "test")
+            payload = json.loads(target.read_text())
+        self.assertEqual(payload["trackingQualityDecisionCounts"], {"rejected": 3, "accepted": 1, "policy-exempt": 1})
+        self.assertEqual(payload["trackingQualityRejectionReasonCounts"], {"irrelevant-to-track": 3, "below-minimum-score": 2})
+        evaluation = payload["candidates"][0]["trackingQualityEvaluations"][0]
+        self.assertEqual(evaluation["occurrences"], 2)
+        self.assertEqual(evaluation["score"], 12)
+        self.assertEqual(evaluation["minimumScore"], 31)
+        self.assertEqual(evaluation["reasonCodes"], ["irrelevant-to-track", "below-minimum-score"])
+        self.assertEqual(payload["candidates"][4]["trackingQualityEvaluations"], [evaluation])
+
+    def test_private_ledger_atomic_owner_only_write_and_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "private" / "ledger.json"
+            article_candidate_ledger.write_private_ledger(target, {"version": 1})
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE(target.parent.stat().st_mode), 0o700)
+            with patch.object(article_candidate_ledger.os, "replace", side_effect=OSError("simulated write failure")):
+                with self.assertRaises(OSError):
+                    article_candidate_ledger.write_private_ledger(target, {"version": 2})
+            self.assertEqual(json.loads(target.read_text()), {"version": 1})
+            self.assertEqual(list(target.parent.iterdir()), [target])
+            target.chmod(0o644)
+            article_candidate_ledger.write_private_ledger(target, {"version": 3})
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertEqual(json.loads(target.read_text()), {"version": 3})
+
+    def test_private_ledger_rejects_checkout_and_symlink(self):
+        target = article_candidate_ledger.REPOSITORY_ROOT / "diagnostics" / "article-retention-never-write.json"
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            article_candidate_ledger.private_ledger_path(target)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            linked = root / "link.json"
+            actual = root / "actual.json"
+            actual.write_text("original")
+            linked.symlink_to(actual)
+            with self.assertRaisesRegex(ValueError, "symbolic link"):
+                article_candidate_ledger.write_private_ledger(linked, {"changed": True})
+            self.assertEqual(actual.read_text(), "original")
+            checkout_link = root / "checkout"
+            checkout_link.symlink_to(article_candidate_ledger.REPOSITORY_ROOT, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "outside the repository"):
+                article_candidate_ledger.private_ledger_path(checkout_link / "public" / "ledger.json")
 
     def test_final_snapshot_reconciliation_distinguishes_downstream_removal(self):
         old, new = row("old"), row("new")

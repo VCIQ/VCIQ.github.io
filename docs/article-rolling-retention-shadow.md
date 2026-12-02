@@ -37,8 +37,17 @@ ledger at parsed acceptance. Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly
 reports downstream removals or identity changes. The detailed ledger is not
-committed or uploaded to a public artifact. A private persistent sink and
-parser-level coverage of the other adapters remain rollout requirements.
+committed or uploaded to a public artifact. Ledger writes require a path outside
+the repository checkout, use owner-only file permissions (0600), and atomically
+replace the last complete ledger after flushing its contents. Keep a persistent
+private directory under operator control for successive runs, use distinct run
+filenames, and restrict access to that directory. CI's runner temporary storage
+is intentionally ephemeral, not a long-term archive. Production provisioning
+of a persistent private sink and parser-level coverage of the other adapters
+remain rollout requirements. Tracking-quality decisions now record relevance,
+score, threshold, gate applicability, and stable rejection reason codes; repeated
+identities carry grouped evaluation counts rather than invented occurrence-level
+attributions. Reasons can overlap and are not mutually exclusive.
 
 Before production activation: independently review source authority and
 retention semantics; extend the same-input live pilot to the full configured

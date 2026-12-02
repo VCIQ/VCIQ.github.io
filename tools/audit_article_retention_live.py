@@ -117,6 +117,7 @@ def compare_batch(payload, incoming, statuses, observed_at, ledger):
 
 
 def capture_and_compare(source_ids: list[str], ledger_path: Path) -> dict:
+    ledger_path = article_candidate_ledger.private_ledger_path(ledger_path)
     result = {}
 
     def run() -> int:
@@ -158,7 +159,7 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path) -> dict:
         result.update(comparison)
         audit = json.loads(ledger_path.read_text())
         article_candidate_ledger.reconcile_snapshot(audit, rolling_final, stage="live-shadow-postprocessing")
-        ledger_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+        article_candidate_ledger.write_private_ledger(ledger_path, audit)
         result["reconciliation"] = audit["snapshotReconciliation"]
         roll = result["rolling"]
         result["passed"] = bool(
@@ -183,9 +184,10 @@ def main() -> int:
     args = parser.parse_args()
     if not args.source_id and not args.all_feeds:
         parser.error("select --source-id or --all-feeds")
-    if args.ledger.resolve().is_relative_to(crawler.ROOT / "public"):
-        parser.error("ledger output must be outside public/")
-    args.ledger.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        args.ledger = article_candidate_ledger.private_ledger_path(args.ledger)
+    except ValueError as exc:
+        parser.error(str(exc))
     result = capture_and_compare(args.source_id, args.ledger)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(not result["passed"])

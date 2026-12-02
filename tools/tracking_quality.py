@@ -10,10 +10,10 @@ from typing import Any, Iterable
 from urllib.parse import urlsplit
 
 try:
-    from .article_candidate_ledger import ACTIVE, record_duplicate
+    from .article_candidate_ledger import ACTIVE, record_duplicate, record_tracking_quality
     from .source_evidence import publication_priority
 except ImportError:
-    from article_candidate_ledger import ACTIVE, record_duplicate
+    from article_candidate_ledger import ACTIVE, record_duplicate, record_tracking_quality
     from source_evidence import publication_priority
 
 USER_SOURCE_PREFIXES = ("user-source-", "user-track-", "user-x-")
@@ -322,11 +322,11 @@ def apply_tracking_quality(
 
         is_x = _source_id(article).startswith("user-x-")
         source_level = _clean(article.get("source", {}).get("level"), 40)
-        should_reject = (
-            not is_x
-            and source_level == "待交叉验证"
-            and (not relevant or score < minimum_score)
-        )
+        gate_applicable = not is_x and source_level == "待交叉验证"
+        should_reject = gate_applicable and (not relevant or score < minimum_score)
+        record_tracking_quality(article, score=score, minimum_score=minimum_score,
+                                relevant=relevant, gate_applicable=gate_applicable,
+                                rejected=should_reject)
         if should_reject:
             rejected += 1
             continue

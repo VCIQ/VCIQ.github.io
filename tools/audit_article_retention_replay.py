@@ -42,6 +42,7 @@ def url_key(article: dict) -> str:
 
 
 def replay(before: dict, after: dict, ledger_path: Path) -> dict:
+    ledger_path = article_candidate_ledger.private_ledger_path(ledger_path)
     initial = {url_key(row) for row in before["articles"]}
     actual = {url_key(row) for row in after["articles"]}
     lost = initial - actual
@@ -72,7 +73,7 @@ def replay(before: dict, after: dict, ledger_path: Path) -> dict:
         final, _ = snapshot_retention.apply_retention(enriched)
         audit = json.loads(ledger_path.read_text())
         article_candidate_ledger.reconcile_snapshot(audit, final, stage="shadow-postprocessing")
-        ledger_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n")
+        article_candidate_ledger.write_private_ledger(ledger_path, audit)
         final_keys = {url_key(row) for row in final["articles"]}
         quality = crawler.evaluate_quality(
             final["articles"], final["sourceStatus"], crawler.load_config().get("qualityGate", {})
@@ -116,9 +117,10 @@ def main() -> int:
     parser.add_argument("--after", required=True)
     parser.add_argument("--ledger", type=Path, required=True)
     args = parser.parse_args()
-    if args.ledger.resolve().is_relative_to(crawler.ROOT / "public"):
-        parser.error("ledger output must be outside public/")
-    args.ledger.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        args.ledger = article_candidate_ledger.private_ledger_path(args.ledger)
+    except ValueError as exc:
+        parser.error(str(exc))
     result = replay(load_snapshot(args.before), load_snapshot(args.after), args.ledger)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(not (result["qualityPassed"] and result["uniqueArticleIds"]
