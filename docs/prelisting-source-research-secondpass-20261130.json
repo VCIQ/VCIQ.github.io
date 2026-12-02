@@ -1,0 +1,3768 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-source-research-remaining-five-followup",
+  "researchDate": "2026-11-30",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "baselineSourceHead": "7f20e1db9969d847d9a008b044fcee9db89fc647",
+  "sourceQueue": {
+    "path": "docs/prelisting-fixed-source-index-20261130.json",
+    "sourceHead": "e40ef30654447d17417e894e21a410a0aaa359fb",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
+    "sha256": "737c5a3779c16aeeb1da3eb6dc74432b5ea3899c509343daab7a3c88633b1508",
+    "queueIndices": [
+      26,
+      46,
+      47,
+      48,
+      57
+    ]
+  },
+  "priorResearch": {
+    "path": "docs/prelisting-source-research-followup-20261130.json",
+    "sha256": "8744827b06c767877e180d91662aa6156b65553795daf0021bb30e7a4a64c8dc",
+    "priorItemsPreservedWithinEachItem": true
+  },
+  "methodology": {
+    "originalAccessPolicy": "本轮五个精确原URL分别只复访一次。对本轮失败的原页不反复请求；先前已失败的JRJ桌面页、11/30 Stockstar新线索、FX168及Yetian英文页没有重复直取。",
+    "accessBoundary": "未登录、未破解验证码/反爬、未绕过会员、未禁用TLS、未请求受限API或使用旧乱码充作新正文。",
+    "resultMeaning": "web.open/click返回可读正文只作为该补充URL的可读证据；不等同原URL恢复、不自动算独立采编源、不作事件确认。",
+    "ordering": "accessAttempts中的batchOrder保留本轮调用批次顺序；同批并行操作不伪造先后时间。历史尝试在priorObservation原样保存。仅记录已知检查日期，不编造秒级访问时间。",
+    "searchCatalogMeaning": "sourceCatalog保存本轮所有被工具返回并可识别的来源引用，含无关搜索命中；只有reliedOnForFacts为true的5个正文页用于sourceClaims。搜索结果不是已读原文。",
+    "temporalBoundary": "发布、宣布、合作、技术目标与交割日分别记录；items.eventDate保持null。",
+    "noWorkflowMutation": "未修改人工队列、decision、canonicalID、Gold、正式数据库、代码、分支或PR；未重跑CI。",
+    "completionBoundary": "按父任务指示结束有界检索；无新A轮正文或泰尔公告时保留未读线索。"
+  },
+  "summary": {
+    "reviewedOriginalTasks": 5,
+    "originalExactUrlsRetriedOnce": 5,
+    "exactOriginalUrlBodyRecovered": 0,
+    "newCanonicalOrSamePageBodyRecovered": 0,
+    "newlyReadSupplementalArticleUrls": 5,
+    "newlyReadSameTopicFinancingOrInvestmentReportUrls": 4,
+    "newlyReadHistoricalInvestorStatementUrls": 1,
+    "tasksWithNewTargetedSupplementalReports": [
+      26,
+      57
+    ],
+    "tasksWithHistoricalContextOnly": [
+      47,
+      48
+    ],
+    "tasksWithOnlyNavigationIndexOrImageMetadata": [
+      46
+    ],
+    "sameTopicSupplementalBodyDoesNotResolveOriginalTasks": true,
+    "novaSharedHistoricalSourceCountedOnce": true,
+    "newARoundStillIndexOnly": true,
+    "taierDirectSubscriptionAnnouncementLocated": false,
+    "independentOriginCountsNotCalculated": true,
+    "originalTaskClassificationLeftUnresolved": [
+      26,
+      46,
+      47,
+      48,
+      57
+    ],
+    "sourceCatalogRecordCount": 100,
+    "notes": [
+      "五个原页均未恢复；不能用5篇新增补充正文改变原始全文可读分母。",
+      "杉数两篇补充页面中，中国企业报道明确转引北京商报；独立采编起源没有自动增加。",
+      "诺瓦华控材料为11/4历史股东及24亿元累计声明，供两个诺瓦任务共享背景，不是两个新独立来源，也不证明新A轮或泰尔认购。",
+      "蓝点目标年会文章仍未直读；组织者另一个议程帖只取得文本元数据及图片链接。",
+      "零一两篇正文有国资投资合作事实陈述；仍不替代多知原页、不确认正式轮次或交割日。"
+    ]
+  },
+  "items": [
+    {
+      "queueIndex": 26,
+      "taskId": "article-review-2e482e43a99e74d7",
+      "company": "杉数科技",
+      "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+      "originalQueueTitle": "决策式AI厂商杉数科技完成数亿元人民币D轮融资_公司新闻 - 证券之星",
+      "originalPriority": "P0",
+      "sourceObservationTaskIds": [
+        "run463334-article-05"
+      ],
+      "checkedOn": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "eventDate": null,
+      "originalExactUrlRetryCountThisPass": 1,
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "exactOriginalUrlBodyAvailable": false,
+      "newSamePageOrCanonicalBodyEvidence": false,
+      "originalRetry": {
+        "requestedUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "ref": "turn305339634view0",
+        "outcome": "Failed to fetch https://finance.stockstar.com/IG2026112300030631.shtml: TimeoutError"
+      },
+      "researchCategory": "original_unavailable_new_same_topic_financing_reports",
+      "originalRetryRef": "turn305339634view0",
+      "attempts": [
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 1,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+          "sourceRef": "turn305339634view0",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://finance.stockstar.com/IG2026112300030631.shtml: TimeoutError"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 2,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://x.stockstar.com/detail/20261123183445000039",
+          "sourceRef": "turn906023778view0",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://x.stockstar.com/detail/20261123183445000039: TimeoutError"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 4,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://shanshu.ai/",
+          "sourceRef": "turn329726518view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+          "sourceRef": "turn231057055view2",
+          "outcome": "supplemental_article_body_read",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://shanshu.ai/",
+          "sourceRef": "turn231057055view4",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 6,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://shanshu.ai/",
+          "sourceRef": "turn619828983view2",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 7,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://shanshu.ai/",
+          "sourceRef": "turn288605763view3",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 8,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.tmtpost.com/8214351.html",
+          "sourceRef": "turn599568869view0",
+          "outcome": "supplemental_article_body_read",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 9,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://shanshu.ai/",
+          "sourceRef": "turn821064499view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        }
+      ],
+      "newTargetedSupplementalEvidenceIds": [
+        "remaining-five-shanshu-cenr",
+        "remaining-five-shanshu-tmt"
+      ],
+      "historicalContextEvidenceIds": [],
+      "uriRelations": [
+        {
+          "from": "https://finance.stockstar.com/IG2026112300030631.shtml",
+          "to": "https://x.stockstar.com/detail/20261123183445000039",
+          "relationship": "alternative_Stockstar_contributor_lead_not_verified_canonical",
+          "bodyRetrieved": false,
+          "sourceRef": "turn906023778view0"
+        }
+      ],
+      "researchLeads": [
+        {
+          "url": "https://shanshu.ai/",
+          "refs": [
+            "turn329726518view1",
+            "turn821064499view1"
+          ],
+          "status": "company_site_read_no_target_financing_announcement_located"
+        },
+        {
+          "url": "https://api3.cls.cn/share/article/2542959?app=stib&os=android&sv=815",
+          "refs": [
+            "turn288605763search3"
+          ],
+          "status": "search_index_only_original_report_lead_not_opened"
+        }
+      ],
+      "sourceContentAssessment": {
+        "originalClassification": "unresolved_original_unread",
+        "supplementalAssessment": "两篇已读补充正文都明确报道D轮融资；不足以恢复证券之星全文或确认原页转载出处。"
+      },
+      "unresolved": [
+        "原IG URL全文和出处未恢复。",
+        "公司/基金第一方D轮认购公告未取得；各方具体出资载体、金额和交割日仍未知。",
+        "既有C轮投资方不能据其他聚合页混入D轮。",
+        "北京商报转载不新增独立原采编起源数，钛媒体也未验证与原Stockstar页的独立来源关系。"
+      ],
+      "priorObservation": {
+        "queueIndex": 26,
+        "taskId": "article-review-2e482e43a99e74d7",
+        "company": "杉数科技",
+        "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+        "sourceObservationTaskIds": [
+          "run463334-article-05"
+        ],
+        "exactOriginalUrlBodyEvidenceAdded": false,
+        "newEvidenceBasis": null,
+        "canonicalRelatedBodyEvidence": false,
+        "supplementalDirectBodyEvidence": false,
+        "earlierRetrieval": {
+          "method": "web.open",
+          "checkedOn": "2026-11-30",
+          "accessStatus": "live_unavailable"
+        },
+        "followUpRecord": {
+          "queueIndex": 26,
+          "taskId": "article-review-2e482e43a99e74d7",
+          "company": "杉数科技",
+          "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+          "originalQueueTitle": "决策式AI厂商杉数科技完成数亿元人民币D轮融资_公司新闻 - 证券之星",
+          "sourceObservationTaskIds": [
+            "run463334-article-05"
+          ],
+          "checkedOn": "2026-11-30",
+          "originalBodyRecovered": false,
+          "latestOriginalAccessStatus": "live_unavailable",
+          "attempts": [
+            {
+              "method": "web.open",
+              "ref": "turn943625668view1"
+            }
+          ],
+          "supplementalEvidenceIds": [],
+          "researchCategory": "original_body_still_unavailable",
+          "researchNotes": [
+            "证券之星原始IG URL再次超时。其他杉数D轮来源已由P0研究记录，不静默替换本URL。",
+            "本文全文、转载出处和与历史C轮污染的关系仍需另行核验。"
+          ],
+          "eventDate": null,
+          "unresolved": [
+            "未形成审核人签署的事件/机构结论。",
+            "原精确URL正文尚未取得或不可作为文章正文；新增来源不等于本任务已经人工通过。"
+          ],
+          "researchOnly": true
+        },
+        "additionalSourceEvidence": [],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true
+      },
+      "sourceClaims": [
+        {
+          "evidenceId": "remaining-five-shanshu-cenr",
+          "claims": [
+            "正文表示杉数于11月23日宣布近日完成数亿元人民币D轮融资。",
+            "列举国家绿色发展基金、上海集成电路产业投资基金、普陀资本等为投资方，没有划分领投或跟投。",
+            "正文署名来源北京商报；不能作为另一独立采编源重复计数。"
+          ],
+          "refs": [
+            "turn231057055view2"
+          ]
+        },
+        {
+          "evidenceId": "remaining-five-shanshu-tmt",
+          "claims": [
+            "文章融资段表示杉数近日完成数亿元人民币D轮融资，列举国家绿色发展基金、上海集成电路产业投资基金和普陀资本等。",
+            "页面署名TechPulse；这是已读的补充采编页面，不是杉数或投资基金的正式认购公告。"
+          ],
+          "refs": [
+            "turn599568869view0"
+          ]
+        }
+      ],
+      "historicalContextClaims": []
+    },
+    {
+      "queueIndex": 46,
+      "taskId": "article-review-75e96069c83babfb",
+      "company": "蓝点触控",
+      "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+      "originalQueueTitle": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Sohu",
+      "originalPriority": "P1",
+      "sourceObservationTaskIds": [
+        "run461531-article-02",
+        "run461552-article-02"
+      ],
+      "checkedOn": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "eventDate": null,
+      "originalExactUrlRetryCountThisPass": 1,
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "exactOriginalUrlBodyAvailable": false,
+      "newSamePageOrCanonicalBodyEvidence": false,
+      "originalRetry": {
+        "requestedUrl": "https://www.sohu.com/a/1107072528_489960",
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "ref": "turn305339634view1",
+        "outcome": "URL https://www.sohu.com/a/1107072528_489960 is not accessible via this tool."
+      },
+      "researchCategory": "original_unavailable_organizer_navigation_and_image_metadata_only",
+      "originalRetryRef": "turn305339634view1",
+      "attempts": [
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 1,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.sohu.com/a/1107072528_489960",
+          "sourceRef": "turn305339634view1",
+          "outcome": "unavailable",
+          "accessDiagnostic": "URL https://www.sohu.com/a/1107072528_489960 is not accessible via this tool."
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 4,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.leaderobot.com/",
+          "sourceRef": "turn329726518view0",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.yetianai.com/news/35384",
+          "sourceRef": "turn231057055view0",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://www.yetianai.com/news/35384: TimeoutError"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://www.leaderobot.com/",
+          "sourceRef": "turn231057055view5",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 7,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+          "sourceRef": "turn288605763view0",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 7,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+          "sourceRef": "turn288605763view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 8,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+          "sourceRef": "turn599568869view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 8,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+          "sourceRef": "turn599568869view2",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 8,
+          "checkedOn": "2026-11-30",
+          "method": "click",
+          "requestedOrReturnedUrl": "https://www.sohu.com/a/1107624378_489960?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "sourceRef": "turn599568869view3",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 9,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.sohu.com/a/1107624378_489960?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "sourceRef": "turn821064499view0",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 10,
+          "checkedOn": "2026-11-30",
+          "method": "click",
+          "requestedOrReturnedUrl": "https://q4.itc.cn/q_70/images01/20261128/6292124ee1b447999368182623b827c8.jpeg",
+          "sourceRef": "turn721120760view0",
+          "outcome": "image_link_observed_contents_not_used",
+          "accessDiagnostic": null
+        }
+      ],
+      "newTargetedSupplementalEvidenceIds": [],
+      "historicalContextEvidenceIds": [],
+      "uriRelations": [
+        {
+          "from": "https://www.yetianai.com/en/news/35384",
+          "to": "https://www.yetianai.com/news/35384",
+          "relationship": "same_third_party_site_article_number_and_same_indexed_title_not_verified_canonical",
+          "bodyRetrieved": false,
+          "refs": [
+            "turn329726518search1",
+            "turn329726518search3",
+            "turn231057055view0"
+          ]
+        }
+      ],
+      "researchLeads": [
+        {
+          "url": "https://www.yetianai.com/en/news/35384",
+          "refs": [
+            "turn906023778search1",
+            "turn329726518search1"
+          ],
+          "status": "same_title_search_index_only_prior_direct_timeout_not_repeated"
+        },
+        {
+          "url": "https://www.yetianai.com/news/35384",
+          "refs": [
+            "turn329726518search3",
+            "turn231057055view0"
+          ],
+          "status": "same_title_chinese_path_direct_timeout"
+        },
+        {
+          "url": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+          "refs": [
+            "turn288605763view1",
+            "turn599568869view1"
+          ],
+          "status": "organizer_account_article_list_only"
+        },
+        {
+          "url": "https://www.sohu.com/a/1107624378_489960?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+          "refs": [
+            "turn599568869view3",
+            "turn821064499view0"
+          ],
+          "status": "related_agenda_article_metadata_and_image_link_only",
+          "publicationDate": "2026-11-28",
+          "publisherShown": "机器人大讲堂",
+          "articleIdDiffersFromOriginal": true
+        },
+        {
+          "url": "https://q4.itc.cn/q_70/images01/20261128/6292124ee1b447999368182623b827c8.jpeg",
+          "refs": [
+            "turn721120760view0"
+          ],
+          "status": "image_url_returned_as_marker_no_inspected_image_text_claims"
+        },
+        {
+          "url": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+          "refs": [
+            "turn288605763view0",
+            "turn599568869view2"
+          ],
+          "status": "third_party_column_navigation_only_membership_not_bypassed"
+        },
+        {
+          "url": "https://reportify.cn/social-media/875242345247755",
+          "refs": [
+            "turn619828983search2"
+          ],
+          "status": "third_party_search_index_summary_only_not_original"
+        },
+        {
+          "url": "https://www.leaderobot.com/news/10828",
+          "refs": [
+            "turn215524669search0"
+          ],
+          "status": "different_financing_article_index_only_not_evidence_of_target_activity_post"
+        }
+      ],
+      "sourceContentAssessment": {
+        "originalClassification": "unresolved_original_unread",
+        "supplementalAssessment": "检索摘要和组织者账户存在年会/展商线索，但未取得本条原帖可核读全文。相关议程帖正文主要为图像，工具仅返回图片标记，未据其图像内容作事实判断。",
+        "nonFinancingDeterminationMade": false
+      },
+      "unresolved": [
+        "不能仅凭原标题、索引内容或另一个年会议程标题认定原帖非融资。",
+        "未取得目标年会原采编正文或同页可信副本。",
+        "第三方同题页不是原搜狐链接恢复，也未证实独立起源。",
+        "无融资金额、轮次、投资角色或融资日期可由本轮读到的导航文字确认。"
+      ],
+      "priorObservation": {
+        "queueIndex": 46,
+        "taskId": "article-review-75e96069c83babfb",
+        "company": "蓝点触控",
+        "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+        "sourceObservationTaskIds": [
+          "run461531-article-02",
+          "run461552-article-02"
+        ],
+        "exactOriginalUrlBodyEvidenceAdded": false,
+        "newEvidenceBasis": null,
+        "canonicalRelatedBodyEvidence": false,
+        "supplementalDirectBodyEvidence": false,
+        "earlierRetrieval": {
+          "method": "web.open",
+          "checkedOn": "2026-11-30",
+          "accessStatus": "live_unavailable"
+        },
+        "followUpRecord": {
+          "queueIndex": 46,
+          "taskId": "article-review-75e96069c83babfb",
+          "company": "蓝点触控",
+          "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+          "sourceObservationTaskIds": [
+            "run461531-article-02",
+            "run461552-article-02"
+          ],
+          "researchOnly": true,
+          "notForAutomatedIngestion": true,
+          "eventDate": null,
+          "originalUrlLatestWebAccess": "unavailable",
+          "exactOriginalUrlBodyAvailable": false,
+          "supplementalBodyAvailable": false,
+          "attempts": [
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.open",
+              "requestedUrl": "https://www.sohu.com/a/1107072528_489960",
+              "outcome": "unavailable",
+              "sourceRef": "turn753664739view4"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.search_then_open",
+              "requestedUrl": "https://www.yetianai.com/en/news/35384",
+              "outcome": "search_index_lead_only_open_timeout",
+              "sourceRefs": [
+                "turn457079996search2",
+                "turn990362158view2"
+              ]
+            }
+          ],
+          "sourceClaims": [],
+          "unresolved": [
+            "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+            "不以标题或搜索索引给搜狐原文作非融资裁决，需原发媒体或组织者可读正文及出处。"
+          ],
+          "researchLeads": [
+            {
+              "url": "https://www.yetianai.com/en/news/35384",
+              "sourceRef": "turn457079996search2",
+              "summary": "搜索索引出现同题展商/年会内容，原搜狐及该线索页面均未成功直接读取。",
+              "evidenceUsableForOriginalTask": false
+            }
+          ]
+        },
+        "additionalSourceEvidence": [],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true
+      },
+      "sourceClaims": [],
+      "historicalContextClaims": []
+    },
+    {
+      "queueIndex": 47,
+      "taskId": "article-review-f62c619b806b7f58",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+      "originalQueueTitle": "泰尔股份（002347.SZ）新增一起对外投资，被投资公司为诺瓦聚变能源科技（上海）有限公司_公司新闻 - 证券之星",
+      "originalPriority": "P1",
+      "sourceObservationTaskIds": [
+        "run463433-article-03"
+      ],
+      "checkedOn": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "eventDate": null,
+      "originalExactUrlRetryCountThisPass": 1,
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "exactOriginalUrlBodyAvailable": false,
+      "newSamePageOrCanonicalBodyEvidence": false,
+      "originalRetry": {
+        "requestedUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "ref": "turn305339634view2",
+        "outcome": "URL https://finance.stockstar.com/RB2026112700003271.shtml is not accessible via this tool."
+      },
+      "researchCategory": "original_unavailable_new_historical_investor_statement_only",
+      "originalRetryRef": "turn305339634view2",
+      "attempts": [
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 1,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+          "sourceRef": "turn305339634view2",
+          "outcome": "unavailable",
+          "accessDiagnostic": "URL https://finance.stockstar.com/RB2026112700003271.shtml is not accessible via this tool."
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://novafusionx.cn/",
+          "sourceRef": "turn231057055view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 6,
+          "checkedOn": "2026-11-30",
+          "method": "click",
+          "requestedOrReturnedUrl": "https://novafusion.cn/",
+          "sourceRef": "turn619828983view0",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://novafusion.cn/: TimeoutError"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 11,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.thcapital.com.cn/article/371.html",
+          "sourceRef": "turn374325786view0",
+          "outcome": "supplemental_article_body_read",
+          "accessDiagnostic": null
+        }
+      ],
+      "newTargetedSupplementalEvidenceIds": [],
+      "historicalContextEvidenceIds": [
+        "remaining-five-nova-huacontrol"
+      ],
+      "uriRelations": [
+        {
+          "from": "https://finance.stockstar.com/RB2026112700003271.shtml",
+          "to": "https://stock.stockstar.com/RB2026113000029394.shtml",
+          "relationship": "different_dated_article_and_article_id_unmerged",
+          "bodyRetrieved": false,
+          "refs": [
+            "turn906023778search4",
+            "turn599568869search0"
+          ]
+        }
+      ],
+      "researchLeads": [
+        {
+          "url": "https://stock.stockstar.com/RB2026113000029394.shtml",
+          "refs": [
+            "turn906023778search4",
+            "turn599568869search0"
+          ],
+          "status": "new_A_round_search_index_lead_only_prior_direct_access_failure_not_repeated",
+          "sourceClaimInIndex": {
+            "displayedPublicationDate": "2026-11-30",
+            "displayedPublicationTime": "19:27:57",
+            "attributedSource": "证券之星投融事件，据天眼查APP11月23日信息",
+            "roundText": "A轮",
+            "amountText": "未披露",
+            "reportedParticipantNames": [
+              "伟仕佳杰",
+              "新鼎资本",
+              "青岛城投集团",
+              "国中资本",
+              "厚纪资本",
+              "鸿富资产",
+              "泰尔股份",
+              "联想创投",
+              "中博聚力",
+              "一维创投",
+              "中科英智"
+            ]
+          },
+          "factualAcceptance": "unread_unverified_candidate_only",
+          "automaticMergePermitted": false
+        },
+        {
+          "url": "https://www.taiergroup.com/news",
+          "refs": [
+            "turn215524669search8"
+          ],
+          "status": "company_news_index_search_lead_no_specific_Nova_subscription_announcement_located"
+        },
+        {
+          "url": "https://novafusionx.cn/",
+          "refs": [
+            "turn329726518search0",
+            "turn231057055view1"
+          ],
+          "status": "self_labeled_official_test_homepage_no_financing_release",
+          "linkedHomepage": "https://novafusion.cn/"
+        },
+        {
+          "url": "https://novafusion.cn/",
+          "refs": [
+            "turn619828983view0"
+          ],
+          "status": "publisher_linked_homepage_timeout"
+        },
+        {
+          "url": "https://www.chinaventure.com.cn/news/112-20260831-393017.html",
+          "refs": [
+            "turn906023778search7"
+          ],
+          "status": "old_Pre_A_series_index_or_existing_context_only_not_new_A_round"
+        },
+        {
+          "url": "https://api3.cls.cn/share/subject/11389?app=stib&os=ios&selected=&source=&sv=206",
+          "refs": [
+            "turn599568869search5"
+          ],
+          "status": "historical_Pre_A_series_index_only_not_new_A_round"
+        }
+      ],
+      "sourceContentAssessment": {
+        "originalClassification": "unresolved_original_unread",
+        "oldCorruptSnapshotBecameValid": false,
+        "supplementalAssessment": "华控一手文章仅补充历史股东角色及累计融资口径；新A轮索引与泰尔新增投资原帖仍待原文或正式公告。"
+      },
+      "amountScopeBoundary": {
+        "huacontrolDirectBody": "24亿元是天使、天使+及Pre-A系列的累计融资，超百亿元是估值。",
+        "existingPreASeriesContext": "12亿元为既有Pre-A系列口径，本轮华控文章未单独披露该系列金额。",
+        "newARoundIndex": "融资额未披露；不能使用24亿累计或12亿旧系列代填。"
+      },
+      "unresolved": [
+        "旧乱码快照没有变成有效新证据；此次未重新解码或恢复原页。",
+        "本轮没有取得可连接泰尔股份直接认购诺瓦的正式公告。",
+        "未找到不等于不存在。",
+        "11/30索引所称A轮仅保留单独未读线索；不得与旧Pre-A系列自动合并或确认融资事件。",
+        "华控品牌投资历史不等于具体认购基金的规范身份。"
+      ],
+      "priorObservation": {
+        "queueIndex": 47,
+        "taskId": "article-review-f62c619b806b7f58",
+        "company": "诺瓦聚变",
+        "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+        "sourceObservationTaskIds": [
+          "run463433-article-03"
+        ],
+        "exactOriginalUrlBodyEvidenceAdded": false,
+        "newEvidenceBasis": null,
+        "canonicalRelatedBodyEvidence": false,
+        "supplementalDirectBodyEvidence": false,
+        "earlierRetrieval": {
+          "method": "web.open",
+          "checkedOn": "2026-11-30",
+          "accessStatus": "live_unavailable"
+        },
+        "followUpRecord": {
+          "queueIndex": 47,
+          "taskId": "article-review-f62c619b806b7f58",
+          "company": "诺瓦聚变",
+          "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+          "sourceObservationTaskIds": [
+            "run463433-article-03"
+          ],
+          "researchOnly": true,
+          "notForAutomatedIngestion": true,
+          "eventDate": null,
+          "originalUrlLatestWebAccess": "unavailable",
+          "exactOriginalUrlBodyAvailable": false,
+          "supplementalBodyAvailable": false,
+          "attempts": [
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.open",
+              "requestedUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+              "outcome": "unavailable",
+              "sourceRef": "turn753664739view5"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.search_then_open",
+              "requestedUrl": "https://stock.stockstar.com/RB2026113000029394.shtml",
+              "outcome": "search_index_lead_only_open_unavailable",
+              "sourceRefs": [
+                "turn712379506search0",
+                "turn667260063view1"
+              ]
+            }
+          ],
+          "sourceClaims": [],
+          "unresolved": [
+            "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+            "原诺瓦证券之星页本轮未恢复有效正文；旧乱码快照不能作为有效新证据。",
+            "本轮未定位到泰尔股份直接认购诺瓦的原始法定公告；不把未找到解释为不存在。",
+            "A轮线索与既有Pre-A系列记录可能属于不同进展，未核验不合并、不更改轮次或金额。"
+          ],
+          "researchLeads": [
+            {
+              "url": "https://stock.stockstar.com/RB2026113000029394.shtml",
+              "sourceRef": "turn712379506search0",
+              "summary": "另一篇11月30日证券之星投融资动态的搜索索引引用天眼查11月23日信息，标注A轮且提到泰尔股份；直接打开失败，不能替代11月27日固定URL。",
+              "evidenceUsableForOriginalTask": false
+            }
+          ]
+        },
+        "additionalSourceEvidence": [],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true
+      },
+      "sourceClaims": [],
+      "historicalContextClaims": [
+        {
+          "evidenceId": "remaining-five-nova-huacontrol",
+          "claims": [
+            "华控在自身官网表示从天使轮进入诺瓦，之后进行了多轮投资，属于早期股东。",
+            "页面把天使轮、天使+轮及Pre-A系列放在历史融资脉络中，合计金额为24亿元；超百亿元描述估值。",
+            "未来装置点亮、温度及净能量增益节点为技术目标，不是已完成的融资或技术成就。",
+            "此文没有出现对11月23日或11月27日新A轮的确认，也没有泰尔直接认购的公告连接。"
+          ],
+          "refs": [
+            "turn374325786view0"
+          ]
+        }
+      ]
+    },
+    {
+      "queueIndex": 48,
+      "taskId": "article-review-a1eb43100bd25479",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+      "originalQueueTitle": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证 - 金融界",
+      "originalPriority": "P1",
+      "sourceObservationTaskIds": [
+        "run463891-article-11"
+      ],
+      "checkedOn": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "eventDate": null,
+      "originalExactUrlRetryCountThisPass": 1,
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "exactOriginalUrlBodyAvailable": false,
+      "newSamePageOrCanonicalBodyEvidence": false,
+      "originalRetry": {
+        "requestedUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "ref": "turn305339634view3",
+        "outcome": "URL https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml is not accessible via this tool."
+      },
+      "researchCategory": "original_unavailable_historical_context_only_no_target_article_body",
+      "originalRetryRef": "turn305339634view3",
+      "attempts": [
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 1,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+          "sourceRef": "turn305339634view3",
+          "outcome": "unavailable",
+          "accessDiagnostic": "URL https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml is not accessible via this tool."
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 5,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://chtf.com/awardList/",
+          "sourceRef": "turn231057055view3",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 6,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://chtf.com/awardList/",
+          "sourceRef": "turn619828983view1",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 7,
+          "checkedOn": "2026-11-30",
+          "method": "find",
+          "requestedOrReturnedUrl": "https://chtf.com/awardList/",
+          "sourceRef": "turn288605763view2",
+          "outcome": "read_for_navigation_or_access_status",
+          "accessDiagnostic": null
+        }
+      ],
+      "newTargetedSupplementalEvidenceIds": [],
+      "historicalContextEvidenceIds": [
+        "remaining-five-nova-huacontrol"
+      ],
+      "uriRelations": [
+        {
+          "from": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+          "to": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+          "relationship": "previous_pass_publisher_observed_same_article_id_mobile_desktop_relation",
+          "bodyRetrieved": false,
+          "refs": [
+            "turn886710756view0",
+            "turn154093718view0"
+          ],
+          "currentPassRepeated": false
+        },
+        {
+          "from": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+          "to": "https://www.fx168news.com/article/1120694",
+          "relationship": "same_title_republication_attributing_JRJ_in_search_index_not_read_body",
+          "bodyRetrieved": false,
+          "refs": [
+            "turn906023778search5",
+            "turn599568869search1",
+            "turn721120760search0"
+          ]
+        }
+      ],
+      "researchLeads": [
+        {
+          "url": "https://www.fx168news.com/article/1120694",
+          "refs": [
+            "turn906023778search5",
+            "turn599568869search1",
+            "turn721120760search0"
+          ],
+          "status": "indexed_long_text_only_prior_direct_failure_not_repeated",
+          "contentSummary": "索引描述高交会、FRC-SMR模型、潜在客户询价与未来研发商业化目标。索引中的算力园区投资方不能自动视作诺瓦投资方。",
+          "bodyDirectlyRead": false
+        },
+        {
+          "url": "https://chtf.com/awardList/",
+          "refs": [
+            "turn215524669search3",
+            "turn231057055view3",
+            "turn619828983view1",
+            "turn288605763view2"
+          ],
+          "status": "official_list_opened_but_indexed_Nova_name_not_reproduced_in_visible_text",
+          "searchIndexHadTargetName": true,
+          "directFindMatchesForNova": false,
+          "evidenceUsableForTargetClaim": false
+        },
+        {
+          "url": "https://www.thcapital.com.cn/article/371.html",
+          "refs": [
+            "turn374325786view0"
+          ],
+          "status": "shared_historical_context_body_for_Nova_not_JRJ_original"
+        }
+      ],
+      "sourceContentAssessment": {
+        "originalClassification": "unresolved_original_unread",
+        "supplementalAssessment": "原金融界正文和同题FX168转载仍未直读。只见展会相关索引，不作非融资结论。华控历史融资声明与本篇展会采编内容不等同。",
+        "nonFinancingDeterminationMade": false
+      },
+      "unresolved": [
+        "移动原页未恢复，既有同ID桌面链接不重复算原文恢复或新独立来源。",
+        "FX168搜索抓取长文本不等同本轮直接读到转载页正文。",
+        "高交会官网搜索索引的名字未在当前可读清单中复现，不能确认参展/拟获奖/获奖。",
+        "不能以客户询价、算力园区投资方、技术目标或未来订单推导诺瓦融资事件。"
+      ],
+      "priorObservation": {
+        "queueIndex": 48,
+        "taskId": "article-review-a1eb43100bd25479",
+        "company": "诺瓦聚变",
+        "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+        "sourceObservationTaskIds": [
+          "run463891-article-11"
+        ],
+        "exactOriginalUrlBodyEvidenceAdded": false,
+        "newEvidenceBasis": null,
+        "canonicalRelatedBodyEvidence": false,
+        "supplementalDirectBodyEvidence": false,
+        "earlierRetrieval": {
+          "method": "web.open",
+          "checkedOn": "2026-11-30",
+          "accessStatus": "live_unavailable"
+        },
+        "followUpRecord": {
+          "queueIndex": 48,
+          "taskId": "article-review-a1eb43100bd25479",
+          "company": "诺瓦聚变",
+          "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+          "sourceObservationTaskIds": [
+            "run463891-article-11"
+          ],
+          "researchOnly": true,
+          "notForAutomatedIngestion": true,
+          "eventDate": null,
+          "originalUrlLatestWebAccess": "unavailable",
+          "exactOriginalUrlBodyAvailable": false,
+          "supplementalBodyAvailable": false,
+          "attempts": [
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.open",
+              "requestedUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+              "outcome": "unavailable",
+              "sourceRef": "turn531629553view0"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.open_publisher_index_then_click",
+              "requestedUrl": "https://www.jrj.com.cn/?mobile=2",
+              "outcome": "publisher_link_observed",
+              "linkedArticleUrl": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+              "sourceRef": "turn886710756view0"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.click",
+              "requestedUrl": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+              "outcome": "timeout",
+              "sourceRef": "turn154093718view0"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.search_then_open",
+              "requestedUrl": "https://www.fx168news.com/article/1120694",
+              "outcome": "search_index_lead_only_open_unavailable",
+              "sourceRefs": [
+                "turn457079996search0",
+                "turn667260063view0"
+              ]
+            }
+          ],
+          "sourceClaims": [],
+          "unresolved": [
+            "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+            "得到发布者提供的桌面URL，仍无有效正文；不凭展会标题作非融资裁决。"
+          ],
+          "researchLeads": [
+            {
+              "url": "https://finance.jrj.com.cn/2026/11/30110359319732.shtml",
+              "sourceRef": "turn886710756view0",
+              "summary": "金融界首页同标题明确链接到同文章ID桌面URL；移动与桌面均未取得正文。",
+              "evidenceUsableForOriginalTask": false
+            },
+            {
+              "url": "https://www.fx168news.com/article/1120694",
+              "sourceRef": "turn457079996search0",
+              "summary": "搜索索引为标注金融界来源的同题转载，但直接获取失败；不当作已读原文或独立来源。",
+              "evidenceUsableForOriginalTask": false
+            }
+          ]
+        },
+        "additionalSourceEvidence": [],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true
+      },
+      "sourceClaims": [],
+      "historicalContextClaims": [
+        {
+          "evidenceId": "remaining-five-nova-huacontrol",
+          "claims": [
+            "华控在自身官网表示从天使轮进入诺瓦，之后进行了多轮投资，属于早期股东。",
+            "页面把天使轮、天使+轮及Pre-A系列放在历史融资脉络中，合计金额为24亿元；超百亿元描述估值。",
+            "未来装置点亮、温度及净能量增益节点为技术目标，不是已完成的融资或技术成就。",
+            "此文没有出现对11月23日或11月27日新A轮的确认，也没有泰尔直接认购的公告连接。"
+          ],
+          "refs": [
+            "turn374325786view0"
+          ]
+        }
+      ]
+    },
+    {
+      "queueIndex": 57,
+      "taskId": "article-review-737d1273c3165cc3",
+      "company": "零一万物",
+      "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+      "originalQueueTitle": "零一万物获杭州数亿元投资，冲刺2027年上市 - 多知网",
+      "originalPriority": "P1",
+      "sourceObservationTaskIds": [
+        "run463418-article-12",
+        "run463433-article-05"
+      ],
+      "checkedOn": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "eventDate": null,
+      "originalExactUrlRetryCountThisPass": 1,
+      "exactOriginalUrlBodyEvidenceAdded": false,
+      "exactOriginalUrlBodyAvailable": false,
+      "newSamePageOrCanonicalBodyEvidence": false,
+      "originalRetry": {
+        "requestedUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+        "method": "web.open",
+        "checkedOn": "2026-11-30",
+        "ref": "turn305339634view4",
+        "outcome": "Failed to fetch https://www.duozhi.com/industry/insight/2026110318948.shtml: TimeoutError"
+      },
+      "researchCategory": "original_unavailable_new_same_topic_investment_cooperation_reports",
+      "originalRetryRef": "turn305339634view4",
+      "attempts": [
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 1,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+          "sourceRef": "turn305339634view4",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://www.duozhi.com/industry/insight/2026110318948.shtml: TimeoutError"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 3,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+          "sourceRef": "turn215524669view0",
+          "outcome": "supplemental_article_body_read",
+          "accessDiagnostic": null
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 3,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://www.eeo.com.cn/2026/1030/1079496.shtml",
+          "sourceRef": "turn215524669view1",
+          "outcome": "unavailable",
+          "accessDiagnostic": "Failed to fetch https://www.eeo.com.cn/2026/1030/1079496.shtml: (403) Forbidden"
+        },
+        {
+          "pass": "remaining_five_followup",
+          "batchOrder": 11,
+          "checkedOn": "2026-11-30",
+          "method": "open",
+          "requestedOrReturnedUrl": "https://m.ithome.com/html/1019877.htm",
+          "sourceRef": "turn374325786view1",
+          "outcome": "supplemental_article_body_read",
+          "accessDiagnostic": null
+        }
+      ],
+      "newTargetedSupplementalEvidenceIds": [
+        "remaining-five-01ai-xinhua",
+        "remaining-five-01ai-ithome"
+      ],
+      "historicalContextEvidenceIds": [],
+      "uriRelations": [
+        {
+          "from": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+          "to": "https://www.duozhi.com/industry/insight/2026110318948.shtml",
+          "relationship": "observed_fetch_redirect_or_normalized_transport_in_tool_error",
+          "bodyRetrieved": false,
+          "refs": [
+            "turn305339634view4"
+          ],
+          "notCanonicalBodyRecovery": true
+        }
+      ],
+      "researchLeads": [
+        {
+          "url": "https://www.eeo.com.cn/2026/1030/1079496.shtml",
+          "refs": [
+            "turn906023778search3",
+            "turn215524669view1",
+            "turn721120760search5"
+          ],
+          "status": "Beijing_Business_Daily_attributed_index_direct_403_no_body"
+        },
+        {
+          "url": "https://finance.eastmoney.com/a/202611023919046563.html",
+          "refs": [
+            "turn721120760search4"
+          ],
+          "status": "CLS_attributed_search_index_only_not_opened"
+        },
+        {
+          "url": "https://cn.technode.com/post/2026-10-30/01-ai-hangzhou-state-investment-linping-headquarters/",
+          "refs": [
+            "turn721120760search7"
+          ],
+          "status": "search_index_only_not_opened"
+        }
+      ],
+      "relatedExistingTaskIds": [
+        "article-review-b0df21c7bc2cf1bd"
+      ],
+      "sourceContentAssessment": {
+        "originalClassification": "unresolved_original_unread",
+        "supplementalAssessment": "已读新华网与IT之家正文明确有国资投资合作内容，同时有产业AI技术及商业化讨论。因此补充报道并非只有技术进展；不能将此判断冒充多知原文全文已读。"
+      },
+      "unresolved": [
+        "多知原URL仍未读取；不因标题或补充文章而标为恢复或人工通过。",
+        "没有发行方/投资方正式协议或具体认购基金名称。",
+        "媒体所述10/28为合作日期，10/30为宣布及报道日期，均未被当作精确交割日。",
+        "2027IPO、Pre-IPO规划与15亿元订单目标不能代填融资轮次、完成状态或金额。"
+      ],
+      "priorObservation": {
+        "queueIndex": 57,
+        "taskId": "article-review-737d1273c3165cc3",
+        "company": "零一万物",
+        "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+        "sourceObservationTaskIds": [
+          "run463418-article-12",
+          "run463433-article-05"
+        ],
+        "exactOriginalUrlBodyEvidenceAdded": false,
+        "newEvidenceBasis": null,
+        "canonicalRelatedBodyEvidence": false,
+        "supplementalDirectBodyEvidence": false,
+        "earlierRetrieval": {
+          "method": "web.open",
+          "checkedOn": "2026-11-30",
+          "accessStatus": "live_unavailable"
+        },
+        "followUpRecord": {
+          "queueIndex": 57,
+          "taskId": "article-review-737d1273c3165cc3",
+          "company": "零一万物",
+          "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+          "sourceObservationTaskIds": [
+            "run463418-article-12",
+            "run463433-article-05"
+          ],
+          "researchOnly": true,
+          "notForAutomatedIngestion": true,
+          "eventDate": null,
+          "originalUrlLatestWebAccess": "unavailable",
+          "exactOriginalUrlBodyAvailable": false,
+          "supplementalBodyAvailable": false,
+          "attempts": [
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.open",
+              "requestedUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+              "outcome": "unavailable",
+              "sourceRef": "turn531629553view4"
+            },
+            {
+              "checkedOn": "2026-11-30",
+              "method": "web.search_then_open",
+              "requestedUrl": "https://finance.sina.cn/stock/jdts/2026-10-30/detail-iniwyncw5535986.d.html?vt=4",
+              "outcome": "search_index_lead_only_open_unavailable",
+              "sourceRefs": [
+                "turn457079996search1",
+                "turn990362158view4"
+              ]
+            }
+          ],
+          "sourceClaims": [],
+          "unresolved": [
+            "固定人工任务保留pending；本记录不是人工裁决或Gold。",
+            "可关联既有投资界10月30日任务58，但本轮没有补到多知原文或正式投资协议。",
+            "2027年IPO为目标，订单数不是融资金额，Pre-IPO阶段不能代填正式轮次。"
+          ],
+          "researchLeads": [
+            {
+              "url": "https://finance.sina.cn/stock/jdts/2026-10-30/detail-iniwyncw5535986.d.html?vt=4",
+              "sourceRef": "turn457079996search1",
+              "summary": "搜索索引显示网易智能来源的10月28日杭州/临平国资合作报道，直接打开失败。",
+              "evidenceUsableForOriginalTask": false
+            }
+          ],
+          "relatedExistingTaskIds": [
+            "article-review-b0df21c7bc2cf1bd"
+          ]
+        },
+        "additionalSourceEvidence": [],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true
+      },
+      "sourceClaims": [
+        {
+          "evidenceId": "remaining-five-01ai-xinhua",
+          "claims": [
+            "正文同时包含投资合作及产业AI技术商业化讨论：杭州和临平市区国资合计投入数亿元，总部拟落地临平。",
+            "Pre-IPO在文中是战略布局阶段；2027年IPO及2026年15亿元订单均以目标表述。",
+            "据已读补充正文，相关投资合作不能一概归为纯技术进展；多知原文自身仍未读。"
+          ],
+          "refs": [
+            "turn215524669view0"
+          ]
+        },
+        {
+          "evidenceId": "remaining-five-01ai-ithome",
+          "claims": [
+            "报道明确称公司于10月30日宣布，10月28日与杭州市、临平区达成合作，市区国资合计投入数亿元。",
+            "总部落地和产业AI转型基地是合作内容，文章同时讨论产业AI方向。",
+            "上市与Pre-IPO段是发展规划的报道，不是已经完成上市或已确认本次轮次。"
+          ],
+          "refs": [
+            "turn374325786view1"
+          ]
+        }
+      ],
+      "historicalContextClaims": []
+    }
+  ],
+  "supplementalSources": [
+    {
+      "evidenceId": "remaining-five-shanshu-cenr",
+      "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+      "title": "杉数科技完成数亿元D轮融资",
+      "publisher": "中国企业报道",
+      "bylineSource": "北京商报",
+      "sourceType": "attributed_republication",
+      "publicationDate": "2026-11-24",
+      "articleBodyDirectlyAccessible": true,
+      "directlyReadRefs": [
+        "turn231057055view2"
+      ],
+      "searchRefs": [
+        "turn215524669search5",
+        "turn288605763search5"
+      ],
+      "claimedRelationshipToOriginal": "same_company_same_reported_financing_topic_not_original_page",
+      "independentOriginVerified": false,
+      "sourceClaims": [
+        "正文表示杉数于11月23日宣布近日完成数亿元人民币D轮融资。",
+        "列举国家绿色发展基金、上海集成电路产业投资基金、普陀资本等为投资方，没有划分领投或跟投。",
+        "正文署名来源北京商报；不能作为另一独立采编源重复计数。"
+      ],
+      "amountScope": {
+        "text": "数亿元人民币",
+        "currency": "CNY",
+        "scope": "reported_D_round",
+        "exactValue": null
+      },
+      "roles": [
+        {
+          "surfaceName": "国家绿色发展基金",
+          "roleText": "投资方"
+        },
+        {
+          "surfaceName": "上海集成电路产业投资基金",
+          "roleText": "投资方"
+        },
+        {
+          "surfaceName": "普陀资本",
+          "roleText": "投资方"
+        }
+      ],
+      "dateBoundary": {
+        "reportedAnnouncementDate": "2026-11-23",
+        "financingTimingText": "近日",
+        "exactClosingDate": null
+      },
+      "limitations": [
+        "证券之星IG原页未读。",
+        "未取得认购载体、各方金额或交割文件。",
+        "本文不应与既有北京商报转载作为独立原采编来源数累加。"
+      ]
+    },
+    {
+      "evidenceId": "remaining-five-shanshu-tmt",
+      "url": "https://www.tmtpost.com/8214351.html",
+      "title": "杉数完成数亿元D轮融资：十年“冷门创业”，走到AI产业的关键处",
+      "publisher": "钛媒体",
+      "bylineSource": "TechPulse",
+      "sourceType": "publisher_hosted_bylined_report",
+      "publicationDate": "2026-11-23",
+      "displayedPublicationTime": "2026.11.23 17:26",
+      "articleBodyDirectlyAccessible": true,
+      "directlyReadRefs": [
+        "turn599568869view0"
+      ],
+      "searchRefs": [
+        "turn288605763search2"
+      ],
+      "claimedRelationshipToOriginal": "same_company_same_reported_financing_topic_not_original_page",
+      "independentOriginVerified": false,
+      "sourceClaims": [
+        "文章融资段表示杉数近日完成数亿元人民币D轮融资，列举国家绿色发展基金、上海集成电路产业投资基金和普陀资本等。",
+        "页面署名TechPulse；这是已读的补充采编页面，不是杉数或投资基金的正式认购公告。"
+      ],
+      "amountScope": {
+        "text": "数亿元人民币",
+        "currency": "CNY",
+        "scope": "reported_D_round",
+        "exactValue": null
+      },
+      "roles": [
+        {
+          "surfaceName": "国家绿色发展基金",
+          "roleText": "投资方"
+        },
+        {
+          "surfaceName": "上海集成电路产业投资基金",
+          "roleText": "投资方"
+        },
+        {
+          "surfaceName": "普陀资本",
+          "roleText": "投资方"
+        }
+      ],
+      "dateBoundary": {
+        "publicationDate": "2026-11-23",
+        "financingTimingText": "近日",
+        "exactClosingDate": null
+      },
+      "limitations": [
+        "未证实和证券之星原文之间的转载关系。",
+        "没有把文中关于基金首投软件的表述扩展为已独立验证的历史结论。",
+        "未证实具体基金载体，未作领投/跟投或实体归一。"
+      ]
+    },
+    {
+      "evidenceId": "remaining-five-nova-huacontrol",
+      "url": "https://www.thcapital.com.cn/article/371.html",
+      "title": "科技生态建设｜聚变能源的“中国速度”，华控基金高层深度调研诺瓦聚变",
+      "publisher": "华控基金",
+      "sourceType": "investor_first_party_visit_statement",
+      "publicationDate": "2026-11-04",
+      "articleBodyDirectlyAccessible": true,
+      "directlyReadRefs": [
+        "turn374325786view0"
+      ],
+      "searchRefs": [
+        "turn721120760search2"
+      ],
+      "claimedRelationshipToOriginal": "historical_financing_and_investor_context_only",
+      "independentOriginVerified": true,
+      "sourceClaims": [
+        "华控在自身官网表示从天使轮进入诺瓦，之后进行了多轮投资，属于早期股东。",
+        "页面把天使轮、天使+轮及Pre-A系列放在历史融资脉络中，合计金额为24亿元；超百亿元描述估值。",
+        "未来装置点亮、温度及净能量增益节点为技术目标，不是已完成的融资或技术成就。",
+        "此文没有出现对11月23日或11月27日新A轮的确认，也没有泰尔直接认购的公告连接。"
+      ],
+      "amountScope": [
+        {
+          "text": "累计融资24亿元",
+          "currency": "CNY",
+          "scope": "cumulative_across_angel_angel_plus_and_Pre_A_series",
+          "value": 2400000000
+        },
+        {
+          "text": "估值超百亿元",
+          "currency": "CNY",
+          "scope": "valuation_not_new_financing_proceeds",
+          "exactValue": null
+        },
+        {
+          "text": "12亿元Pre-A系列",
+          "scope": "existing_research_or_search_context_not_amount_disclosed_in_this_Huacontrol_article",
+          "currentArticleSupportsThisAmount": false
+        }
+      ],
+      "roles": [
+        {
+          "surfaceName": "华控基金",
+          "roleText": "从天使轮入局、此后多轮投资的早期股东",
+          "scope": "investor_brand_historical_participation",
+          "specificSubscribingVehicle": null
+        }
+      ],
+      "dateBoundary": {
+        "publicationDate": "2026-11-04",
+        "exactVisitDate": null,
+        "exactInvestmentDates": null
+      },
+      "limitations": [
+        "24亿元不能写成本次A轮金额。",
+        "不把12亿元Pre-A系列扩成24亿元单轮，或自动合并为11/30索引中的A轮。",
+        "华控品牌不等于某一具体认购基金。",
+        "没有证明泰尔股份直接认购，也没有读到固定JRJ展会文章。"
+      ]
+    },
+    {
+      "evidenceId": "remaining-five-01ai-xinhua",
+      "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+      "title": "杭州国资投资，零一万物加速冲刺IPO",
+      "publisher": "新华网",
+      "bylineSource": "新华网",
+      "sourceType": "publisher_hosted_report",
+      "publicationDate": "2026-11-03",
+      "displayedPublicationTime": "2026-11-03 14:41:08",
+      "articleBodyDirectlyAccessible": true,
+      "directlyReadRefs": [
+        "turn215524669view0"
+      ],
+      "searchRefs": [
+        "turn906023778search2",
+        "turn721120760search3"
+      ],
+      "claimedRelationshipToOriginal": "same_company_investment_cooperation_topic_not_Duozhi_original_page",
+      "independentOriginVerified": false,
+      "sourceClaims": [
+        "正文同时包含投资合作及产业AI技术商业化讨论：杭州和临平市区国资合计投入数亿元，总部拟落地临平。",
+        "Pre-IPO在文中是战略布局阶段；2027年IPO及2026年15亿元订单均以目标表述。",
+        "据已读补充正文，相关投资合作不能一概归为纯技术进展；多知原文自身仍未读。"
+      ],
+      "amountScope": [
+        {
+          "text": "数亿元",
+          "currency": "CNY",
+          "scope": "combined_city_and_district_state_capital_investment",
+          "exactValue": null
+        },
+        {
+          "text": "15亿元",
+          "currency": "CNY",
+          "scope": "2026_order_target_not_financing",
+          "exactValue": null
+        }
+      ],
+      "roles": [
+        {
+          "surfaceName": "杭州市国资",
+          "roleText": "市级国资投资类别",
+          "specificSubscribingVehicle": null
+        },
+        {
+          "surfaceName": "临平区国资",
+          "roleText": "区级国资投资类别",
+          "specificSubscribingVehicle": null
+        }
+      ],
+      "dateBoundary": {
+        "publicationDate": "2026-11-03",
+        "investmentTimingText": "近日",
+        "exactClosingDate": null,
+        "ipoYearText": "2027年目标"
+      },
+      "limitations": [
+        "没有具体出资基金名称或交割日。",
+        "Pre-IPO不能代填正式融资轮次。",
+        "订单目标不能当融资额。",
+        "不能声称多知原页已恢复或全文已证实。"
+      ]
+    },
+    {
+      "evidenceId": "remaining-five-01ai-ithome",
+      "url": "https://m.ithome.com/html/1019877.htm",
+      "title": "李开复创立的零一万物总部将落地杭州临平区，获市区两级国资联动投资数亿元",
+      "publisher": "IT之家",
+      "bylineSource": "沁沧（实习）",
+      "sourceType": "publisher_report_attributing_company_announcement",
+      "publicationDate": "2026-10-30",
+      "displayedPublicationTime": "2026-10-30 09:40",
+      "articleBodyDirectlyAccessible": true,
+      "directlyReadRefs": [
+        "turn374325786view1"
+      ],
+      "searchRefs": [
+        "turn906023778search9",
+        "turn721120760search6"
+      ],
+      "claimedRelationshipToOriginal": "same_company_investment_cooperation_topic_not_Duozhi_original_page",
+      "independentOriginVerified": false,
+      "sourceClaims": [
+        "报道明确称公司于10月30日宣布，10月28日与杭州市、临平区达成合作，市区国资合计投入数亿元。",
+        "总部落地和产业AI转型基地是合作内容，文章同时讨论产业AI方向。",
+        "上市与Pre-IPO段是发展规划的报道，不是已经完成上市或已确认本次轮次。"
+      ],
+      "amountScope": {
+        "text": "数亿元",
+        "currency": "CNY",
+        "scope": "combined_city_and_district_state_capital_investment",
+        "exactValue": null
+      },
+      "roles": [
+        {
+          "surfaceName": "杭州市国资",
+          "roleText": "市级国资投资类别",
+          "specificSubscribingVehicle": null
+        },
+        {
+          "surfaceName": "临平区国资",
+          "roleText": "区级国资投资类别",
+          "specificSubscribingVehicle": null
+        }
+      ],
+      "dateBoundary": {
+        "publicationDate": "2026-10-30",
+        "reportedCompanyAnnouncementDate": "2026-10-30",
+        "reportedCooperationDate": "2026-10-28",
+        "exactClosingDate": null
+      },
+      "limitations": [
+        "公司公告经媒体转述，未取得原正式投资协议或基金公告。",
+        "10月28日是报道中的合作日期，不能推成精确融资交割日期。",
+        "与新华网可能源于同次公司消息，不自动增加独立起源数。",
+        "多知原页仍不可读。"
+      ]
+    }
+  ],
+  "sourceCatalog": [
+    {
+      "sequence": 1,
+      "batchIndex": 0,
+      "batchKey": "remaining5_original_retry",
+      "ref": "turn305339634view0",
+      "title": "Internal Error ()",
+      "url": "https://finance.stockstar.com/IG2026112300030631.shtml",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://finance.stockstar.com/IG2026112300030631.shtml\",\"lineno\":null}); ",
+      "failure": "Failed to fetch https://finance.stockstar.com/IG2026112300030631.shtml: TimeoutError",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://finance.stockstar.com/IG2026112300030631.shtml: TimeoutError",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "bba251618a11602a466f7cd48deef7f28d65bcf4976c86b59b97e7953aeb2790",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 2,
+      "batchIndex": 0,
+      "batchKey": "remaining5_original_retry",
+      "ref": "turn305339634view1",
+      "title": "Internal Error ()",
+      "url": "https://www.sohu.com/a/1107072528_489960",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.sohu.com/a/1107072528_489960\",\"lineno\":null}); ",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "URL https://www.sohu.com/a/1107072528_489960 is not accessible via this tool.",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "48d5bc708f2e0d44c61c7fdc6eba3882560f6a3708091fbe13c171f0a0ba283e",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 3,
+      "batchIndex": 0,
+      "batchKey": "remaining5_original_retry",
+      "ref": "turn305339634view2",
+      "title": "Internal Error ()",
+      "url": "https://finance.stockstar.com/RB2026112700003271.shtml",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://finance.stockstar.com/RB2026112700003271.shtml\",\"lineno\":null}); ",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "URL https://finance.stockstar.com/RB2026112700003271.shtml is not accessible via this tool.",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "7fc5b6a19bea131a27f25389e7839a2ad1f1ff2a37423c6ed665221ae8691787",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 4,
+      "batchIndex": 0,
+      "batchKey": "remaining5_original_retry",
+      "ref": "turn305339634view3",
+      "title": "Internal Error ()",
+      "url": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml\",\"lineno\":null}); ",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "URL https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml is not accessible via this tool.",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "fbf685eb883652dfb988819b934b31df49555a7c877ddc51ef6b6aaf092c1b48",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 5,
+      "batchIndex": 0,
+      "batchKey": "remaining5_original_retry",
+      "ref": "turn305339634view4",
+      "title": "Internal Error ()",
+      "url": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"http://www.duozhi.com/industry/insight/2026110318948.shtml\",\"lineno\":null}); ",
+      "failure": "Failed to fetch https://www.duozhi.com/industry/insight/2026110318948.shtml: TimeoutError",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://www.duozhi.com/industry/insight/2026110318948.shtml: TimeoutError",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "85804f2cd4b2a48c1d28452c4f1692eee6018f6ba3af343345cef53e3194682e",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 6,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search0",
+      "title": "腾讯控股 - 财报，业绩电话会，研报，新闻 - Reportify",
+      "url": "https://reportify.cn/companies/HK%3A00700/documents?page=2",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "0428d83b3137d2f990a2715c6f41b3cc554187f5ff4658e0b8ed3ea0e3d2fa3c",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 7,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search1",
+      "title": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Beijing Yetian Technology Co., Ltd. - Software Development in Beijing, Artificial Intelligence and AI Applications",
+      "url": "https://www.yetianai.com/en/news/35384",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "21525077c8adbaa59832932913fe3319c5da76cc3f5a7ca4e18728074bd29f9d",
+      "retrievalTimingMetadata": [
+        "Published: 3 days ago",
+        "Crawled: yesterday"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 8,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search2",
+      "title": "",
+      "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "d6978e6901ee2c99a8c4ee83e7258186e5ca27da809dd777e230cc688c16a0d0",
+      "retrievalTimingMetadata": [
+        "Published: 3 weeks ago",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 9,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search3",
+      "title": "零一万物总部将落地杭州临平区 - 经济观察网 － 专业财经新闻网站",
+      "url": "https://www.eeo.com.cn/2026/1030/1079496.shtml",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "402580c658680a7875eda98a52ffa90e88a4a4f06f17d373edf74cdae55fd382",
+      "retrievalTimingMetadata": [
+        "Published: last month",
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 10,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search4",
+      "title": "〖投融资动态〗诺瓦聚变A轮融资，投资方为伟仕佳杰、新鼎资本等_股票频道_证券之星",
+      "url": "https://stock.stockstar.com/RB2026113000029394.shtml",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "b473ad012698a0a507493113ef042131738818cdf5c581ddf543a7dbbe799a38",
+      "retrievalTimingMetadata": [
+        "Published: today",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 11,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search5",
+      "title": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证提供者FX168",
+      "url": "https://www.fx168news.com/article/1120694",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "343c885bf2daae4ada85b0458cdaec8058836f3d1f3b3c98bf88723840518aec",
+      "retrievalTimingMetadata": [
+        "Published: today",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 12,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search6",
+      "title": "诺瓦聚变 | 项目信息-36氪",
+      "url": "https://pitchhub.36kr.com/project/3405822897993224",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "7b2e842518b94bf1eec45f85918c2385582c29ddc69887b0198ffad5b965d93c",
+      "retrievalTimingMetadata": [
+        "Crawled: 4 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 13,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search7",
+      "title": "诺瓦聚变完成12亿Pre-A系列融资 | 投中网",
+      "url": "https://www.chinaventure.com.cn/news/112-20260831-393017.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "4f0cae8b9b4cc4e7805a31b077dcb111c106154ba2f6216cbb616737031c78ce",
+      "retrievalTimingMetadata": [
+        "Published: 3 months ago",
+        "Crawled: 2 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 14,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search8",
+      "title": "诺瓦聚变完成 12 亿 Pre-A 系列融资，刷新国内民营核聚变融资规模、速度与估值三纪录 - IT之家",
+      "url": "https://www.ithome.com/0/996/285.htm",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "29e10f0944480fb67fe0c83edbb974f1d54e5027939dd57c8831eab79fa6c4be",
+      "retrievalTimingMetadata": [
+        "Published: 3 months ago",
+        "Crawled: 2 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 15,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778search9",
+      "title": "李开复创立的零一万物总部将落地杭州临平区，获市区两级国资联动投资数亿元 - IT之家",
+      "url": "https://m.ithome.com/html/1019877.htm",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "4ed0841d9bc87cfb1c26ea8b8b935a9d020927eddbb546c813690ce00155e393",
+      "retrievalTimingMetadata": [
+        "Published: last month",
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 16,
+      "batchIndex": 1,
+      "batchKey": "remaining5_search1",
+      "ref": "turn906023778view0",
+      "title": "Internal Error ()",
+      "url": "https://x.stockstar.com/detail/20261123183445000039",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://x.stockstar.com/detail/20261123183445000039\",\"lineno\":null}); ",
+      "failure": "Failed to fetch https://x.stockstar.com/detail/20261123183445000039: TimeoutError",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://x.stockstar.com/detail/20261123183445000039: TimeoutError",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "19d7dce90b05eaf9d4586076273a4706f8145be9da38c900156d607f870f8237",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 17,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search0",
+      "title": "半年融资超10亿，机器人力传感器龙头再获资本集体押注 - 机器人大讲堂",
+      "url": "https://www.leaderobot.com/news/10828",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "342d99595299525f3dd577ebc7f0e77ce4c8747da64520ca545c41be4f590ebe",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: last week"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 18,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search1",
+      "title": "7天15笔融资约32亿元，机器人赛道按下了快进键 - 机器人大讲堂",
+      "url": "https://www.leaderobot.com/news/10913",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "4e0f6c6e14fe772c2c190d7986dce66fda4615c251d385f665db8d37fff8faa2",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: yesterday"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 19,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search2",
+      "title": "倒计时18天 | 展览亮点抢先看之，机器人如何“摸得到、抓得稳、学得会”？ - 机器人大讲堂",
+      "url": "https://leaderobot.com/news/8935",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "4fbed695e9e4e5c39e32cc7210e0040b1789cc4e88dc1acdfc4ceee6741b9035",
+      "retrievalTimingMetadata": [
+        "Published: 3 months ago",
+        "Crawled: 2 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 20,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search3",
+      "title": "第二十八届中国国际高新技术成果交易会奖项评选拟获奖名单公示_中国国际高新技术成果交易会_高交会官方网站",
+      "url": "https://chtf.com/awardList/",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "6aba02d40be42116aa3e6c02da183cccbc2df9a64d444e458aff5af3c2234a13",
+      "retrievalTimingMetadata": [
+        "Published: 2 weeks ago",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 21,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search4",
+      "title": "金融界-投资者信赖的金融信息服务平台",
+      "url": "https://jrj.com/?lang=en",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "597ce9dd1e8d0c0c9a82fcaba2ec642b0c1750a68a84597f3dca9f1829cc7f62",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 22,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search5",
+      "title": "杉数科技完成数亿元D轮融资-中国企业报道",
+      "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "473e8923a3574c952371b0d62ad94c399368974c046810ee60ba7c1c5acf48a2",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 23,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search6",
+      "title": "杉数科技于2026年11月23日完成数亿人民币D轮融资_投资界",
+      "url": "https://vc.pedaily.cn/invest/461163.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "285fe7cf36606884450651482dfdfc90e7f36cd77c2e2f6b2f56ddebb31d1dc5",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 24,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search7",
+      "title": "杉数科技 | 项目信息-36氪",
+      "url": "https://pitchhub.36kr.com/project/1678504537437190",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "9e13ed73aedcb23cc6b8131abfd76df59078d183428a727745c0c5c884bb0593",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 25,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669search8",
+      "title": "News",
+      "url": "https://www.taiergroup.com/news",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "e93079568a83de27edbe485f2be939d4ca3aff6c2d3329fcf721769136618709",
+      "retrievalTimingMetadata": [
+        "Crawled: last week"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 26,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669view0",
+      "title": "www.xinhuanet.com",
+      "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": true,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "supplemental_article_body_read",
+      "noMatch": null,
+      "retrievalMetadataSha256": "564e90dc20f2d1700dd4d0a6b7ea9d10b8a244b5a06b6c720da95928792b84b2",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 27,
+      "batchIndex": 2,
+      "batchKey": "remaining5_search2",
+      "ref": "turn215524669view1",
+      "title": "Internal Error ()",
+      "url": "https://www.eeo.com.cn/2026/1030/1079496.shtml",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.eeo.com.cn/2026/1030/1079496.shtml\",\"lineno\":null}); ",
+      "failure": "Failed to fetch https://www.eeo.com.cn/2026/1030/1079496.shtml: (403) Forbidden",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://www.eeo.com.cn/2026/1030/1079496.shtml: (403) Forbidden",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "94be589e25105fa46c78bd1606ba17328d7d6d7b49e975ce15abb30019915871",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 28,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search0",
+      "title": "Home - novafusionxcn",
+      "url": "https://novafusionx.cn/",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "fa6071f88c175a2e0b640265aa136b0d3dd0c404bf21b5839480dcbb4941b2f4",
+      "retrievalTimingMetadata": [
+        "Published: last year",
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 29,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search1",
+      "title": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Beijing Yetian Technology Co., Ltd. - Software Development in Beijing, Artificial Intelligence and AI Applications",
+      "url": "https://www.yetianai.com/en/news/35384",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "ab1b803a7b817f721eefe0907371766046539ad7ed04d6a2e583d2c99d2736f2",
+      "retrievalTimingMetadata": [
+        "Published: 3 days ago",
+        "Crawled: yesterday"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 30,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search2",
+      "title": "金融界-投资者信赖的金融信息服务平台",
+      "url": "https://jrj.com/?lang=en",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "8b2e68ab4d0d5596b32b3c4c98cfe9fc806faa8d27dc7ef4d73a5d429de27135",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 31,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search3",
+      "title": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - 北京业天科技有限公司 - 北京软件开发，人工智能，AI 应用",
+      "url": "https://www.yetianai.com/news/35384",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "c05a6da02fb9c5b484b4dc036c63fe72a7d8f4880ed5a971368f862d5f8ffb3e",
+      "retrievalTimingMetadata": [
+        "Published: 3 days ago",
+        "Crawled: 3 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 32,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search4",
+      "title": "工业操作系统 - 财报，业绩电话会，研报，新闻 - Reportify",
+      "url": "https://reportify.cn/tags/product?tagValue=%E5%B7%A5%E4%B8%9A%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "0428d83b3137d2f990a2715c6f41b3cc554187f5ff4658e0b8ed3ea0e3d2fa3c",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 33,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search5",
+      "title": "",
+      "url": "https://www.heneng.org.cn/home/zc/infotwo/id/77491/sid/11/catId/162.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "c2ca53092c1fb90d89154a4903b419fe22b857bdf73160678882f23add75f246",
+      "retrievalTimingMetadata": [
+        "Published: 2 months ago",
+        "Crawled: 2 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 34,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search6",
+      "title": "诺瓦聚变 | 项目信息-36氪",
+      "url": "https://pitchhub.36kr.com/project/3405822897993224",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "3cafb6f39b287a455992eddecbfa1f29b19d4d1e70a35702872e7d6c7a9f328e",
+      "retrievalTimingMetadata": [
+        "Crawled: 4 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 35,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search7",
+      "title": "诺瓦聚变16个月累计融资24亿元 领跑民营核聚变-经济参考网 _ 新华社《经济参考报》官方网站",
+      "url": "https://www.jjckb.cn/20260901/2ed7bb85015346b595627055bd401997/c.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "b195511a87fa3fb292aaef039b3ba6f349b3c72e6ce2078c0b5deefeb758410c",
+      "retrievalTimingMetadata": [
+        "Published: 3 months ago",
+        "Crawled: 3 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 36,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518search8",
+      "title": "抖音火热榜 - 实时热搜榜单_全网每日热门事件_短视频热点资讯",
+      "url": "https://douyinhuo.cn/",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "721354a993af728aca3a448b618f97f67aaead01b633e4be01a6e9403285ead3",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 37,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518view0",
+      "title": "机器人大讲堂,立德机器人平台,机器人,立德机器人,移动机器人,协作机器人,机器人媒体,机器人服务,机器人平台,leaderobot,工业机器人",
+      "url": "https://www.leaderobot.com/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.leaderobot.com/\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "6174a16e211fdbf216b25764f55f0c41c71b9c48d09e4e851db94295e9b8f72b",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 38,
+      "batchIndex": 3,
+      "batchKey": "remaining5_search3",
+      "ref": "turn329726518view1",
+      "title": "Cardinal Operations | Global Leader in Full-Stack Decision AI | COPT & Cardinal Optimization Decision Platform",
+      "url": "https://shanshu.ai/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://shanshu.ai/\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "d61c052e330a7c980bc20424f0e3a5be5651f366347d099462e813e98b761d2e",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 39,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search0",
+      "title": "杉数科技完成数亿元D轮融资：求解器国产替代，AI原生求解器能否在硬约束场景中稳定落地？ | RecodeX",
+      "url": "https://recodex.ai/startup/ai/985485.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "7e70e3d92d6db3fda0f5158dbaa5a655d2f99c25fcf0ec18e6dc9e6a2953ab50",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 40,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search1",
+      "title": "硬科技投向标|广东：鼓励算力中心优先使用国产芯片 中星微IPO辅导进入验收程序 _ 东方财富网",
+      "url": "https://finance.eastmoney.com/a/202611283942383527.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "6ea646a3d1b48b4a2ca053e02efb3dbbd4ba7413cfbfbd5d449c6901f9912df5",
+      "retrievalTimingMetadata": [
+        "Published: 2 days ago",
+        "Crawled: 2 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 41,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search2",
+      "title": "北京商报的个人主页",
+      "url": "https://mp.sohu.com/profile?_trans_=000014_bdss_dkgyxqsP3p%3ACP%3DGoogle+busca+extrapolaciones&xpt=c29odXptdHl5Z2ZkekBzb2h1LmNvbQ%3D%3D",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "3c75192427acb2f765315ef9908af236c497e7c9b3f3d1fa093574c7239a80a9",
+      "retrievalTimingMetadata": [
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 42,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search3",
+      "title": "通知详情",
+      "url": "https://www.sciedu.org/fnotice/noticeDetails/1516/favicon.ico",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "51e626e1b66bb5c34310f72d5ffcf2d9d17b756d69f79150c8dc40f314585c0a",
+      "retrievalTimingMetadata": [
+        "Published: 6 months ago",
+        "Crawled: 4 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 43,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search4",
+      "title": "2026海峡两岸（福州）青少年人工智能交流活动开始报名啦_城市福州_福州市政协委员会",
+      "url": "https://zx.fuzhou.gov.cn/zz/csfz/fzdt/202606/t20260630_5340655.htm",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "25654ec889b4e4699873a5d0baa725a37ed7d8d3cdb4a2eaaadc185e0c8edb01",
+      "retrievalTimingMetadata": [
+        "Published: 5 months ago",
+        "Crawled: 2 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 44,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search5",
+      "title": "关于举办第三十届江苏省青少年科技模型大赛——第六届海峡两岸青年学生机器人擂台争霸赛的通知 - 江苏省青少年科技教育协会",
+      "url": "https://www.sciedu.org/article/2331332.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "1303e4e50de190429943b00a5e26d237354a0b2ffd63c7f4d6637884aedf0f38",
+      "retrievalTimingMetadata": [
+        "Published: 3.4 years ago",
+        "Crawled: 2 weeks ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 45,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055search6",
+      "title": "新闻详情",
+      "url": "https://www.kwzn.cc/fnews/newsDetails/634/1",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "a8898ad4d833138289bf91940cfef8083de1756da19f00907d801222f845674e",
+      "retrievalTimingMetadata": [
+        "Published: 3.4 years ago",
+        "Crawled: 4 months ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 46,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view0",
+      "title": "Internal Error ()",
+      "url": "https://www.yetianai.com/news/35384",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.yetianai.com/news/35384\",\"lineno\":null}); ",
+      "failure": "Failed to fetch https://www.yetianai.com/news/35384: TimeoutError",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://www.yetianai.com/news/35384: TimeoutError",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "396ccba94bba4c56e2c7de86bdefeaf6868b15803005aa1f4c9ffeac988c610f",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 47,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view1",
+      "title": "Home - novafusionxcn",
+      "url": "https://novafusionx.cn/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://novafusionx.cn/\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "aca456a4be9ff8a8089883ff9f7d27b5f65b4f9f9f2d4af947cb4bb33578d917",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 48,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view2",
+      "title": "杉数科技完成数亿元D轮融资-中国企业报道",
+      "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": true,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "supplemental_article_body_read",
+      "noMatch": null,
+      "retrievalMetadataSha256": "fc25d9aa54c810158e039081a824246d72802665dd5352ffe9c58a551a04901d",
+      "retrievalTimingMetadata": [
+        "Crawled: 5 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 49,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view3",
+      "title": "第二十八届中国国际高新技术成果交易会奖项评选拟获奖名单公示_中国国际高新技术成果交易会_高交会官方网站",
+      "url": "https://chtf.com/awardList/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://chtf.com/awardList/\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "c034414e7f8f7978a9381b3e488a821c6203157da87a492523d9bb9b18b569b9",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 50,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view4",
+      "title": "Cardinal Operations | Global Leader in Full-Stack Decision AI | COPT & Cardinal Optimization Decision Platform",
+      "url": "https://shanshu.ai/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn329726518view1\",\"pattern\":\"news\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"news\"",
+      "retrievalMetadataSha256": "3242e804949a82d8e6c49e164364e82ff3eef9f1bdc12d65ddc9d3ac6b7c7276",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 51,
+      "batchIndex": 4,
+      "batchKey": "remaining5_search4",
+      "ref": "turn231057055view5",
+      "title": "机器人大讲堂,立德机器人平台,机器人,立德机器人,移动机器人,协作机器人,机器人媒体,机器人服务,机器人平台,leaderobot,工业机器人",
+      "url": "https://www.leaderobot.com/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn329726518view0\",\"pattern\":\"年会\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"年会\"",
+      "retrievalMetadataSha256": "91aeb6686a296f886d1a325e11f3379c5e560983fa8a296a42eee3d436404765",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 52,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search0",
+      "title": "机器人大讲堂 - 公众号 - 文章列表 - 历史文章",
+      "url": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "a5f90152b3f4ed28d61f350530b89559817784fb4e56c5008babafa670be19b5",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 53,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search1",
+      "title": "机器人大讲堂的个人主页",
+      "url": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "ea9e5c23b7a94cd17ef8d5a238e5346ee27269a21272c8b5438ec8882e006dc5",
+      "retrievalTimingMetadata": [
+        "Crawled: yesterday"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 54,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search2",
+      "title": "",
+      "url": "https://reportify.cn/social-media/875242345247755",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "8944af8cbe1ba0dcea0c3dbcd836826bfbce1db823b334f48fa2801238667e5a",
+      "retrievalTimingMetadata": [
+        "Published: 2 days ago",
+        "Crawled: 2 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 55,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search3",
+      "title": "全部嵌入式与具身智能动态 · EmbHot",
+      "url": "https://www.zhcmqtt.top/all?channel=firstParty&domain=robotics&tag=%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "97cfe52481ce8112a254d8a17a49eb015e1f6aff4ce3b93eb786b6129c6756e0",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 56,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search4",
+      "title": "工业操作系统 - 财报，业绩电话会，研报，新闻 - Reportify",
+      "url": "https://reportify.cn/tags/product?tagValue=%E5%B7%A5%E4%B8%9A%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "0428d83b3137d2f990a2715c6f41b3cc554187f5ff4658e0b8ed3ea0e3d2fa3c",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 57,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search5",
+      "title": "全部嵌入式与具身智能动态 · EmbHot",
+      "url": "https://www.zhcmqtt.top/all?domain=robotics&form=industry",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "9a3bb22014e2cf7ca0cd21cbc9108f7872b484d12b7e7ad075dae781e6fad538",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 58,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search6",
+      "title": "全部嵌入式与具身智能动态 · EmbHot",
+      "url": "https://www.zhcmqtt.top/all?channel=firstParty&domain=robotics",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "a5e6f522774d946cd918b558e3f55359c0b9381ca2467c7a2bf940541f7c6981",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 59,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search7",
+      "title": "全部嵌入式与具身智能动态 · EmbHot",
+      "url": "https://www.zhcmqtt.top/all?category=industry&page=2",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "97cfe52481ce8112a254d8a17a49eb015e1f6aff4ce3b93eb786b6129c6756e0",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 60,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search8",
+      "title": "热榜（2026年11月19日 07：45 北京时间）",
+      "url": "https://explain.nul-een.com/?post=4059",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "28548494a8c7e35e7ddaddf4c0bb770341a975ba15d8f433e93de3a7180ef6ab",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 61,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983search9",
+      "title": "热榜（2026年11月17日 10：45 北京时间）",
+      "url": "https://ai2022.vip/?post=4022",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "7e182732b115383e7eb202f9a2712798899628a6d6b1a15ddc1b3728d6081d18",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 62,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983view0",
+      "title": "Internal Error ()",
+      "url": "https://novafusion.cn/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "click({\"ref_id\":\"turn231057055view1\",\"id\":0}); ",
+      "failure": "Failed to fetch https://novafusion.cn/: TimeoutError",
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": "Failed to fetch https://novafusion.cn/: TimeoutError",
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "15cc677468959bb0f20f70a3a987e4ce6670b4c5157915d68bf969d28f30cbc4",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 63,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983view1",
+      "title": "第二十八届中国国际高新技术成果交易会奖项评选拟获奖名单公示_中国国际高新技术成果交易会_高交会官方网站",
+      "url": "https://chtf.com/awardList/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn231057055view3\",\"pattern\":\"诺瓦\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"诺瓦\"",
+      "retrievalMetadataSha256": "ae8aeb2138e441d6a38ae39ffb6dec7af2da33231108a69c0b5051be280953f0",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 64,
+      "batchIndex": 5,
+      "batchKey": "remaining5_search5",
+      "ref": "turn619828983view2",
+      "title": "Cardinal Operations | Global Leader in Full-Stack Decision AI | COPT & Cardinal Optimization Decision Platform",
+      "url": "https://shanshu.ai/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn329726518view1\",\"pattern\":\"中文\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"中文\"",
+      "retrievalMetadataSha256": "e9fde92781f16b481500b4d48cfcbdbf72d9b40685428fc8e53af7f8edded84e",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 65,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search0",
+      "title": "杉数科技完成数亿元D轮融资 - AI融业云",
+      "url": "https://www.rongyeyun.com/content/4/3551.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "606690fd2594eac90dda80b83db9af1349f2d9ac8c47114e34bce10662e2bc15",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 66,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search1",
+      "title": "杉数科技 | 项目信息-36氪",
+      "url": "https://pitchhub.36kr.com/project/1678504537437190",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "fe336da29d7d373aa004d1ddb2df652a0f18ea0de501254e9d40d56507ac751f",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 67,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search2",
+      "title": "杉数完成数亿元D轮融资：十年“冷门创业”，走到AI产业的关键处-钛媒体官方网站",
+      "url": "https://www.tmtpost.com/8214351.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "61bce4eb84f0be82ffacab8e28fd9810b332ad3cdc04406e6f1504c618fa0135",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: last week"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 68,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search3",
+      "title": "杉数科技完成D轮数亿元融资 上海集成电路产业投资基金投资",
+      "url": "https://api3.cls.cn/share/article/2542959?app=stib&os=android&sv=815",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "29fa7631062379badd2855d29b0d476a9f7bc96d272f0917ba38868b6f3a90ae",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 5 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 69,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search4",
+      "title": "",
+      "url": "https://api3.cls.cn/share/subject/1527?app=stib&os=android&selected=&source=&sv=241",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "bc3ed1464e8edc82f68a96d05f785313dc71b15ce5efdda40fe64408f76cd867",
+      "retrievalTimingMetadata": [
+        "Crawled: 3 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 70,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search5",
+      "title": "杉数科技完成数亿元D轮融资-中国企业报道",
+      "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "d0da63cab4c8347270e176118cb3607942c9fb6eff403be25cc3b28a6834a873",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 6 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 71,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search6",
+      "title": "杉数科技完成数亿元D轮融资 加码决策式AI 提供者 智通财经",
+      "url": "https://cn.investing.com/news/stock-market-news/article-3683396",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "507fd5061fa699b2b2a8dcf63743b47c373e30adb2da330869607c5ad10668f8",
+      "retrievalTimingMetadata": [
+        "Published: 6 days ago",
+        "Crawled: 2 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 72,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763search7",
+      "title": "杉数科技 D轮 未披露 - 投融资事件平台",
+      "url": "https://koocool.cn/event/11649",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "0c2b2b566881ad7e2c7f478f7f220c4778068a2ea5032bc1cc58aae09814a2a0",
+      "retrievalTimingMetadata": [
+        "Published: last week",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 73,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763view0",
+      "title": "机器人大讲堂 - 公众号 - 文章列表 - 历史文章",
+      "url": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "210aec75067d4cdc7c72ca258bb0830dd5bdb0a3fc5ba84bf35a1efcea3e9877",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 74,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763view1",
+      "title": "机器人大讲堂的个人主页",
+      "url": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "9c070f8f4cfae38bbff18b851ac6b018f54c3733e91236c435b1a4f1699386b8",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 75,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763view2",
+      "title": "第二十八届中国国际高新技术成果交易会奖项评选拟获奖名单公示_中国国际高新技术成果交易会_高交会官方网站",
+      "url": "https://chtf.com/awardList/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn231057055view3\",\"pattern\":\"聚变\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"聚变\"",
+      "retrievalMetadataSha256": "7aec5554ae9959b5356197531f4d764e611606be4becaf87ff33e17b85a43fac",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 76,
+      "batchIndex": 6,
+      "batchKey": "remaining5_search6",
+      "ref": "turn288605763view3",
+      "title": "Cardinal Operations | Global Leader in Full-Stack Decision AI | COPT & Cardinal Optimization Decision Platform",
+      "url": "https://shanshu.ai/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "find({\"ref_id\":\"turn329726518view1\",\"pattern\":\"https\"})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": "No matching text found for \"https\"",
+      "retrievalMetadataSha256": "87e44ce6c6047d600c051cb5ee12ef51f63d243b39ee8ed5874955d3f8986525",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 77,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search0",
+      "title": "〖投融资动态〗诺瓦聚变A轮融资，投资方为伟仕佳杰、新鼎资本等_股票频道_证券之星",
+      "url": "https://stock.stockstar.com/RB2026113000029394.shtml",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "b473ad012698a0a507493113ef042131738818cdf5c581ddf543a7dbbe799a38",
+      "retrievalTimingMetadata": [
+        "Published: today",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 78,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search1",
+      "title": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证提供者FX168",
+      "url": "https://www.fx168news.com/article/1120694",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "ebf3b0f41ac708d37bdbc72785f2e688208968bd6a9bc3dfe9b296b4b2ef08e5",
+      "retrievalTimingMetadata": [
+        "Published: today",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 79,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search2",
+      "title": "驱动AI未来 驾驭恒星能量 诺瓦聚变2026-2027届校招正式启动",
+      "url": "https://wyspider0.exp.newsmth.net/nForum/article/Career_Campus/643479",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "a13924f37638a256343ff2c56816d9eb24697726d7642bb71edd4c674b3fdab0",
+      "retrievalTimingMetadata": [
+        "Published: 2 months ago",
+        "Crawled: yesterday"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 80,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search3",
+      "title": "2026年投资事件_投资案例数据库_投资界",
+      "url": "https://vc.pedaily.cn/invest/f2747-b3081-y2026-c312",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "fbd5b2522d179603f4a60f6aee5bd6e2c93692b3b2ead4e610e21493b7d9873d",
+      "retrievalTimingMetadata": [
+        "Crawled: 2 weeks ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 81,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search4",
+      "title": "诺瓦聚变 融资历史 - 投融资事件平台",
+      "url": "https://www.koocool.cn/company/2741",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "b9149fc1caece6d524ffa7788bef84eae8ae02c2adc3b0a09684660f9604963d",
+      "retrievalTimingMetadata": [
+        "Crawled: 2 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 82,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search5",
+      "title": "",
+      "url": "https://api3.cls.cn/share/subject/11389?app=stib&os=ios&selected=&source=&sv=206",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "6712ac1d0823e0acd413ef3bc52e2772a7011e0b95d03119bf4e90f336910a9e",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 83,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869search6",
+      "title": "",
+      "url": "https://api3.cls.cn/share/subject/11389?app=stib&os=ios&selected=&source=&sv=815",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "9bf98a1530009ec6795f1f3656ec73a4dcf45a9397e8664860ff7e20e4810de3",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 84,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869view0",
+      "title": "杉数完成数亿元D轮融资：十年“冷门创业”，走到AI产业的关键处-钛媒体官方网站",
+      "url": "https://www.tmtpost.com/8214351.html",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.tmtpost.com/8214351.html\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": true,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "supplemental_article_body_read",
+      "noMatch": null,
+      "retrievalMetadataSha256": "5ff06619e18f3b27b5fb583c79e727bb51a7d317e438ebb2d7bf61df540ab478",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 85,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869view1",
+      "title": "机器人大讲堂的个人主页",
+      "url": "https://mp.sohu.com/profile?_f=index_pagemp_2&xpt=b1NlSFRzMmIxYUJldTE0aDdIcHNlM21veGVYOEB3ZWNoYXQuc29odS5jb20%3D",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"turn288605763view1\",\"lineno\":60})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "1adbfdd29d05d474ea6595ad4087d7a38521e5585bef43d33367ef021c3088da",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 86,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869view2",
+      "title": "机器人大讲堂 - 公众号 - 文章列表 - 历史文章",
+      "url": "https://www.jintiankansha.me/column/Zxejk8mnLx?page=1&type=recent",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"turn288605763view0\",\"lineno\":94})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "2818734a85303e835fd3a1d1de8138cdcd7782e288c8556ddbb92489ebe106c9",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 87,
+      "batchIndex": 7,
+      "batchKey": "remaining5_search7",
+      "ref": "turn599568869view3",
+      "title": "一图全览，第七届中国机器人行业年会活动议程抢先看！",
+      "url": "https://www.sohu.com/a/1107624378_489960?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "click({\"ref_id\":\"turn288605763view1\",\"id\":7})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "5e06b00219910985c86fac52652184ff48e79abb7d9471d5197c74f111498d90",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 88,
+      "batchIndex": 8,
+      "batchKey": "remaining5_search8",
+      "ref": "turn821064499view0",
+      "title": "一图全览，第七届中国机器人行业年会活动议程抢先看！",
+      "url": "https://www.sohu.com/a/1107624378_489960?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"turn599568869view3\",\"lineno\":0})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "53269e15f04d097982b329b964cea6dca8aa084c9a3a441b6e939e9976b63ecb",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 89,
+      "batchIndex": 8,
+      "batchKey": "remaining5_search8",
+      "ref": "turn821064499view1",
+      "title": "Cardinal Operations | Global Leader in Full-Stack Decision AI | COPT & Cardinal Optimization Decision Platform",
+      "url": "https://shanshu.ai/",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"turn329726518view1\",\"lineno\":260})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "read_for_navigation_or_access_status",
+      "noMatch": null,
+      "retrievalMetadataSha256": "203149091dffff2fd9b27cc07ccd3bee3759af546070557ff830b8ae3558c63b",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 90,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search0",
+      "title": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证提供者FX168",
+      "url": "https://www.fx168news.com/article/1120694",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "c875030a024163dfc0f156bd78f440c67b2dd46988e88524f8580e0aecec7265",
+      "retrievalTimingMetadata": [
+        "Published: today",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 91,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search1",
+      "title": "诺瓦聚变 | 项目信息-36氪",
+      "url": "https://pitchhub.36kr.com/project/3405822897993224",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "3cafb6f39b287a455992eddecbfa1f29b19d4d1e70a35702872e7d6c7a9f328e",
+      "retrievalTimingMetadata": [
+        "Crawled: 4 days ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 92,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search2",
+      "title": "科技生态建设｜聚变能源的\"中国速度\"，华控基金高层深度调研诺瓦聚变 - 华控基金 - 专注科技创新投资的私募基金管理公司",
+      "url": "https://www.thcapital.com.cn/article/371.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "c214ebf8e1d693a8de737bb51d8d4b9cfaebf6a8b7a62e814228cfd95b0e217c",
+      "retrievalTimingMetadata": [
+        "Published: 3 weeks ago",
+        "Crawled: last week"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 93,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search3",
+      "title": "",
+      "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "f0169bd3ec76f31790786d96f1f5f38aeaef23512fc46e6386abc05cc1d5cf9a",
+      "retrievalTimingMetadata": [
+        "Published: 3 weeks ago",
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 94,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search4",
+      "title": "零一万物完成数亿元股权融资 投资方为杭州及临平区国资 _ 东方财富网",
+      "url": "https://finance.eastmoney.com/a/202611023919046563.html",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "7efa9377063a87d547e96748002176b6fb1084a981df5eac315b18a66b807c18",
+      "retrievalTimingMetadata": [
+        "Published: 4 weeks ago",
+        "Crawled: 2 weeks ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 95,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search5",
+      "title": "零一万物总部将落地杭州临平区 - 经济观察网 － 专业财经新闻网站",
+      "url": "https://www.eeo.com.cn/2026/1030/1079496.shtml",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "499ceb896424f8149b5e59438c060acee33ce0f2b74d7cc37f640d17efcfd187",
+      "retrievalTimingMetadata": [
+        "Published: last month",
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 96,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search6",
+      "title": "李开复创立的零一万物总部将落地杭州临平区，获市区两级国资联动投资数亿元 - IT之家",
+      "url": "https://m.ithome.com/html/1019877.htm",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "0f9e4eff172f0a513bdf74b66e48e96eb4af91de74de3eb4fadaaf007479e74a",
+      "retrievalTimingMetadata": [
+        "Published: last month",
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 97,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760search7",
+      "title": "零一万物获杭州国资数亿元投资，总部将落地临平 - 动点科技",
+      "url": "https://cn.technode.com/post/2026-10-30/01-ai-hangzhou-state-investment-linping-headquarters/",
+      "retrievalType": "search_result_only",
+      "toolSource": null,
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "discovery_index_not_article_body",
+      "noMatch": null,
+      "retrievalMetadataSha256": "8482d969f6f35684cd4df41f0d280c5c04b88d9a0f246d99abb1fad05f811005",
+      "retrievalTimingMetadata": [
+        "Published: last month",
+        "Crawled: 3 weeks ago"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 98,
+      "batchIndex": 9,
+      "batchKey": "remaining5_search9",
+      "ref": "turn721120760view0",
+      "title": "Organizer agenda image URL",
+      "url": "https://q4.itc.cn/q_70/images01/20261128/6292124ee1b447999368182623b827c8.jpeg",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "click({\"ref_id\":\"turn821064499view0\",\"id\":0})",
+      "failure": null,
+      "reliedOnForFacts": false,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "image_link_observed_contents_not_used",
+      "noMatch": null,
+      "retrievalMetadataSha256": "5bc46b4020cfea68b5d4f49d767a60050536b2541a01614184fee59b25c54230",
+      "retrievalTimingMetadata": [],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 99,
+      "batchIndex": 10,
+      "batchKey": "remaining5_search10",
+      "ref": "turn374325786view0",
+      "title": "科技生态建设｜聚变能源的\"中国速度\"，华控基金高层深度调研诺瓦聚变 - 华控基金 - 专注科技创新投资的私募基金管理公司",
+      "url": "https://www.thcapital.com.cn/article/371.html",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://www.thcapital.com.cn/article/371.html\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": true,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "supplemental_article_body_read",
+      "noMatch": null,
+      "retrievalMetadataSha256": "d14a57b7443378b995583917df68de5ae9d3d00cd23ecc041f05996be3f74a8c",
+      "retrievalTimingMetadata": [
+        "Crawled: today"
+      ],
+      "retrievalTextOmitted": true
+    },
+    {
+      "sequence": 100,
+      "batchIndex": 10,
+      "batchKey": "remaining5_search10",
+      "ref": "turn374325786view1",
+      "title": "李开复创立的零一万物总部将落地杭州临平区，获市区两级国资联动投资数亿元 - IT之家",
+      "url": "https://m.ithome.com/html/1019877.htm",
+      "retrievalType": "direct_tool_output",
+      "toolSource": "open({\"ref_id\":\"https://m.ithome.com/html/1019877.htm\",\"lineno\":null})",
+      "failure": null,
+      "reliedOnForFacts": true,
+      "checkedOn": "2026-11-30",
+      "accessDiagnostic": null,
+      "disposition": "supplemental_article_body_read",
+      "noMatch": null,
+      "retrievalMetadataSha256": "e212f22eda399b541cac96618ea86b3e0164a617b32602af6a81eb461cf65295",
+      "retrievalTimingMetadata": [
+        "Crawled: last month"
+      ],
+      "retrievalTextOmitted": true
+    }
+  ],
+  "publicationPreparation": {
+    "rawRetrievalMetadataRemovedFromRecords": 100,
+    "reason": "只保留来源、访问状态、时间元数据、摘要和原元数据哈希，不发布整段检索正文。",
+    "originalScratchFileSha256": "d42f5e1113221fb0f986e27b1c5ba1d572e1e079d6977b061f3d91769a43f358",
+    "sourceTaskDecisionsChanged": 0
+  }
+}

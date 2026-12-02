@@ -1,0 +1,2344 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-30",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "title": "本轮原始披露与合成材料独立复核记录",
+  "baselineHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+  "scope": "证据提取、合成与资料完整性复核；不构成人工事件或机构身份裁决。",
+  "reviews": {
+    "qinghe": {
+      "schemaVersion": 1,
+      "reviewPacketId": "research-t4-qinghe-independent-review",
+      "reviewedAtUTC": "2026-12-01 01:09:32 UTC",
+      "researchDateLocal": "2026-11-30",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "reviewerTask": "/root/primary_nuoding_guangzi",
+      "reviewedFile": "docs/prelisting-primary-followup-20261130.json#/research/qinghe",
+      "reviewedFileSha256": "4249b41c8141769c892a72e9a0563451b63fb8930a0b1d11ee7522be584c1e29",
+      "earlierReviewedFileSha256": "a1f628196dca720cc590949943a3debf2792dbd31ef73b8c01cd514c661bad13",
+      "baselineHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+      "targetResearchTopicId": "research-qinghe-proposal",
+      "reviewConclusion": "pass_research_extraction_and_stage_controls_with_visual_access_limitation",
+      "materialExtractionErrorsFound": 0,
+      "unresolvedBlockingFindings": [],
+      "scope": "独立重读同一正式 PDF，核对协议甲方、增资前后股权表、金额类别、未签约与付款交割条件；未执行新搜索，未裁决融资事件。",
+      "primarySource": {
+        "sourceId": "t4_qinghe_amec_contract_parties",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-13/1225601964.PDF",
+        "publisher": "中微半导体设备（上海）股份有限公司／巨潮资讯",
+        "documentNumber": "2026-088",
+        "sourceRefs": [
+          "turn661683806view0",
+          "turn267868460view0"
+        ],
+        "accessStatus": "readable_parsed_pdf_text",
+        "totalPages": 17,
+        "boardApprovalDate": "2026-10-09",
+        "publicationDate": "2026-10-13",
+        "exactPaymentDate": null,
+        "exactClosingDate": null,
+        "agreementDate": null,
+        "evidenceLocations": {
+          "amountSummary": "P0 L7-L13、P1 L32-L39",
+          "priorInvestorExclusions": "P2-P4 L63-L95",
+          "legalIdentity": "P4 L101-L105",
+          "beforeShareholders": "P5-P8 L132-L225",
+          "afterShareholders": "P8-P12 L226-L348",
+          "valuation": "P13 L358-L360",
+          "proposedContractParties": "P13 L367-L378",
+          "proposedCapitalAndCash": "P14 L388-L392",
+          "paymentAndClosingDefinitions": "P14 L395-L396",
+          "agreementEffectiveness": "P14 L403",
+          "approvalAndPublicationDates": "P16 L435-L444"
+        },
+        "screenshotAttempts": [
+          {
+            "pageZeroBased": 11,
+            "ref": "turn267868460view1",
+            "result": "text_placeholder_only_no_inspectable_image"
+          },
+          {
+            "pageZeroBased": 12,
+            "ref": "turn267868460view2",
+            "result": "text_placeholder_only_no_inspectable_image"
+          },
+          {
+            "pageZeroBased": 13,
+            "ref": "turn267868460view3",
+            "result": "text_placeholder_only_no_inspectable_image"
+          },
+          {
+            "pageZeroBased": 14,
+            "ref": "turn267868460view4",
+            "result": "text_placeholder_only_no_inspectable_image"
+          }
+        ],
+        "visualReviewCompleted": false,
+        "visualReviewLimitation": "截图调用仅返回 ImageDisplayed 文本占位，没有可检视图像；本审阅不声称完成版式或图像核验。名单与数值基于独立重取的可读 PDF 文本，并交叉核对协议和前后表。",
+        "independentNewReportingOrigin": false
+      },
+      "checks": [
+        {
+          "checkId": "contract_party_membership_order_and_count",
+          "result": "pass",
+          "officialContractPartyCount": 18,
+          "recordedContractPartyCount": 18,
+          "allNamesAndOrderMatch": true,
+          "sourceContractShortName": "中微临港",
+          "disclosedLegalName": "中微半导体（上海）有限公司",
+          "shortNameBridge": "同一公告 P0 L7-L8 明确定义，协议第18方使用中微临港；不是跨来源品牌归一。",
+          "statement": "18 方均来自协议甲方段，不包含乙方目标公司及下属企业、丙方实控人及员工平台。"
+        },
+        {
+          "checkId": "before_after_shareholder_crosscheck",
+          "result": "pass",
+          "beforeTableRows": 51,
+          "afterTableRows": 66,
+          "newShareholderRows": 15,
+          "existingShareholdersIncreasingShares": 3,
+          "proposedAfterSharesAndPercentagesMatchForAll18": true,
+          "changesAmongExistingShareholders": [
+            {
+              "legalName": "厦门清科乐源创业投资基金合伙企业（有限合伙）",
+              "beforeSharesWanGu": "0.9121",
+              "proposedAfterSharesWanGu": "0.9457",
+              "calculatedIncrementWanGu": "0.0336",
+              "proposedAfterPercent": "0.52294"
+            },
+            {
+              "legalName": "北京清科和嘉二期投资管理合伙企业（有限合伙）",
+              "beforeSharesWanGu": "1.3018",
+              "proposedAfterSharesWanGu": "1.3499",
+              "calculatedIncrementWanGu": "0.0481",
+              "proposedAfterPercent": "0.74644"
+            },
+            {
+              "legalName": "中微半导体（上海）有限公司",
+              "beforeSharesWanGu": "11.8844",
+              "proposedAfterSharesWanGu": "12.7886",
+              "calculatedIncrementWanGu": "0.9042",
+              "proposedAfterPercent": "7.07183"
+            }
+          ],
+          "unmatchedContractNames": [],
+          "shareOrPercentMismatches": [],
+          "interpretation": "15 家在增资前表中未列、在增资后表新列；3 家原有股东持股数量增加。判定依据是持股数量，而非持股比例的方向。"
+        },
+        {
+          "checkId": "derived_zero_provenance",
+          "result": "pass_after_root_revision",
+          "earlierObservation": "15 家新列股东的投前 0.0000 是由增资前表未列席推导，不是原表逐行显示零。",
+          "latestFileBasisField": "beforeShareholdingValueBasis",
+          "newPartyBasisValue": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "newPartyBasisCount": 15,
+          "existingPartyBasisValue": "explicit_before_shareholder_table_value",
+          "existingPartyBasisCount": 3,
+          "remainingActionRequired": false
+        },
+        {
+          "checkId": "share_increment_arithmetic",
+          "result": "pass",
+          "newPartyIncrementWanGu": "5.4727",
+          "existingPartyIncrementWanGu": "0.9859",
+          "totalDisplayedIncrementWanGu": "6.4586",
+          "registeredCapitalDifferenceWanRmb": "6.4586",
+          "numericalDifferenceMatches": true,
+          "note": "这是显示数值和单位分别保留的算术一致性检查，不把万股当成现金融资额，也不据此推算各方实际付款。"
+        },
+        {
+          "checkId": "amount_scopes",
+          "result": "pass",
+          "proposedAggregateCashRmb": 250000000,
+          "proposedAggregateCashScope": "18 方本轮拟支付增资价款总额",
+          "singlePartyUpperBoundRmb": 35000000,
+          "singlePartyUpperBoundScope": "仅中微半导体（上海）有限公司；不是每名投资者共同上限，也不是已支付额",
+          "preMoneyValuationRmb": 6750000000,
+          "valuationScope": "投前估值，不是融资金额",
+          "beforeRegisteredCapitalRmb": 1743799,
+          "proposedAfterRegisteredCapitalRmb": 1808385,
+          "proposedRegisteredCapitalIncreaseRmb": 64586,
+          "amecProposedSubscribedNewRegisteredCapitalRmb": 9042,
+          "registeredCapitalScope": "股本／注册资本口径，与本轮现金增资价款区分",
+          "undisclosedIndividualCashAmountsRemainNull": true,
+          "individualCashNotBacksolvedFromShares": true
+        },
+        {
+          "checkId": "historical_related_investors_excluded",
+          "result": "pass",
+          "records": [
+            {
+              "legalName": "上海智微攀峰创业投资合伙企业（有限合伙）",
+              "priorInvestmentMonth": "2026-09",
+              "currentCoInvestorFieldRaw": "否",
+              "beforeSharesWanGu": "2.9088",
+              "proposedAfterSharesWanGu": "2.9088"
+            },
+            {
+              "legalName": "嘉兴智微厚德创业投资合伙企业（有限合伙）",
+              "priorInvestmentMonth": "2026-09",
+              "currentCoInvestorFieldRaw": "否",
+              "beforeSharesWanGu": "0.3491",
+              "proposedAfterSharesWanGu": "0.3491"
+            }
+          ],
+          "note": "公告明确排除本次共同投资角色；两者前后持股数量也不变，不能因在股东表出现而加入本轮18方。"
+        },
+        {
+          "checkId": "agreement_and_payment_stage",
+          "result": "pass",
+          "agreementSignedAtAnnouncement": false,
+          "sourceShortAnchor": "本次对外投资协议尚未签署",
+          "formalTermsStillSubjectToActualSignedAgreement": true,
+          "effectivenessCondition": "各方签署后生效",
+          "paymentCondition": "全部先决条件满足或被甲方书面豁免之日起五个工作日内付款",
+          "closingDefinition": "每名投资方缴付其增资价款之日为该名投资方交割日",
+          "observedDateForConditionSatisfaction": null,
+          "observedPaymentDate": null,
+          "observedClosingDate": null,
+          "roundLabelInAnnouncement": null,
+          "safeguards": "条件与定义不能转换为观察到的实际付款日或交割日；不能由10/9董事会日期、10/13公告日期推算加五个工作日，也不能假定18方共用同一交割日。",
+          "statusFieldInterpretation": "proposed_not_paid_or_closed_by_this_announcement 应读为该公告不能证实本轮已付款或交割，不作公告之后实际状态的断言。"
+        },
+        {
+          "checkId": "separate_reports_not_auto_merged",
+          "result": "pass_for_scope_controls",
+          "newApprovedEventId": null,
+          "otherRoundSameEventAssertionsCreated": 0,
+          "note": "仅核对本公告信息；未为10/28 Pre-IPO、3月战略轮或年度系列作同一交易裁决，也未累加关联报道金额。"
+        }
+      ],
+      "sourceExtractionAudit": {
+        "method": "按原 PDF 行号重新拼接独立返回文本；分别提取前表51行、后表66行与协议18方，将名称、顺序、投前投后万股、投后百分比与当前研究文件逐项比对。",
+        "numberOfPartyRowsChecked": 18,
+        "exactSourceTextFieldsCompared": [
+          "legalNameAsDisclosed / same-document short-name definition",
+          "contractPartyOrder",
+          "proposedAfterShareholdingWanGu",
+          "proposedAfterOwnershipPercent"
+        ],
+        "derivedOrCrossCheckedFieldsCompared": [
+          "existingShareholderInBeforeTable",
+          "beforeShareholdingWanGu",
+          "beforeShareholdingValueBasis",
+          "displayedShareIncrementWanGuCalculated"
+        ],
+        "mismatchCount": 0,
+        "noNewWebSearch": true,
+        "sourceIsSameOfficialAnnouncementAsPriorResearch": true
+      },
+      "recommendations": [
+        "当前文件可作为未裁决的研究证据并入主表，保留金额与阶段字段的既有区别。",
+        "保留18方拟认购角色，不将完整名单提取完成等同交易完成。",
+        "保留正文可读而截图不可检视的限制；不得写视觉核验已完成。",
+        "保留 beforeShareholdingValueBasis 新字段；后续呈现投前0时注明为表内未列席的算术处理。"
+      ],
+      "preservation": {
+        "inputFileModifiedByReviewer": false,
+        "otherExistingFilesModifiedByReviewer": false,
+        "remoteChanges": 0,
+        "newQueueTasks": 0,
+        "goldPromotions": 0,
+        "approvedAliasesAdded": 0,
+        "humanFinancingAdjudicationsAdded": 0,
+        "exactClosingDatesAssigned": 0
+      }
+    },
+    "sunwoda": {
+      "schemaVersion": "vciq_independent_research_review_v1",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "company": "欣旺达动力",
+      "researchDate": "2026-11-30",
+      "reviewedAtUTC": "2026-12-01T01:08:51Z",
+      "reviewerAgent": "/root/primary_suxian_linding",
+      "task": "独立复核research-t4-sunwoda-completion.json的C轮会计连接、C+射洪单方实施完成及数字和日期边界",
+      "input": {
+        "path": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda",
+        "sha256": "87c2753d0ade15cfd1681dab8e8c401b559711828e34db0dc34544e6f80f5f37",
+        "bytes": 31681,
+        "baselineHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132"
+      },
+      "verdict": {
+        "status": "pass_with_scope_preserved",
+        "blockingIssues": 0,
+        "requiredCorrections": [],
+        "mainConclusion": "目标文件已正确区分会计进展、签约、单笔实施完成与全轮到账。核心新增事实可作为研究字段追加；不得升级为C轮13方全部付款、C+整轮已付款或C++已完成。",
+        "noProductionWriteAuthorizedByReview": true,
+        "noNewFinancingTopic": true,
+        "annualPaidTotalRemainsNull": true
+      },
+      "reviewScope": {
+        "expandedSearchQueries": 0,
+        "method": "只打开已提供URL的官方PDF及两份已知公告镜像，并作金额/股份单位换算；未扩展搜索。",
+        "officialPdfsRead": 6,
+        "announcementMirrorsRead": 2,
+        "visualReviewPerformed": false,
+        "originalTextParsingOnly": true,
+        "limits": [
+          "未重新执行原研究者14条检索，不能独立认证其搜索的穷尽性。",
+          "C+++11/27进展属于已有独立修正输入，此次只检查新增文件是否保持不向前三轮外推，未重新打开C+++原件。",
+          "没有把中文或数字find无匹配当成文本不存在；本次65,500检索亦出现无匹配，但另一已知股数定位返回包含该金额的正文。"
+        ]
+      },
+      "primaryDocumentsReviewed": [
+        {
+          "id": "review_sunwoda_h1",
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-27/8f1098b0-d889-4603-96bc-188b064ceacf.PDF",
+          "title": "欣旺达电子股份有限公司2026年半年度报告全文",
+          "sourceKind": "official_exchange_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn946167944view0",
+            "turn850508168view1"
+          ],
+          "locations": [
+            {
+              "pdfPageIndex": 179,
+              "printedPage": 180,
+              "lines": "12655-12668"
+            },
+            {
+              "pdfPageIndex": 168,
+              "printedPage": 169,
+              "lines": "11597-11601"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "现金",
+              "numericValue": "1,679,800,000.00",
+              "purpose": "会计购买成本/处置对价现金项"
+            }
+          ],
+          "reviewerObservation": "权益变动表列目标全称、2026年6月、40.03%至27.18%；子公司表注册资本14,090,154,880元。"
+        },
+        {
+          "id": "review_tianqi_q3",
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-26/964491f1-4ee1-4d98-ad46-5177e6d5feaa.PDF",
+          "title": "天齐锂业股份有限公司2026年第三季度报告",
+          "sourceKind": "official_exchange_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn946167944view1"
+          ],
+          "locations": [
+            {
+              "pdfPageIndex": 5,
+              "printedPage": 6,
+              "lines": "280-287"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "本次交易已实施完成",
+              "purpose": "单笔投资完成阶段"
+            }
+          ],
+          "reviewerObservation": "本段对象明确为天齐锂业（射洪）有限公司，以1.5亿元认购7,921.8106万股；完成时间限定为截至报告披露日，持股0.4978%。"
+        },
+        {
+          "id": "review_tianqi_h1",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522276.PDF",
+          "title": "天齐锂业股份有限公司2026年半年度报告全文",
+          "sourceKind": "official_disclosure_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn946167944view2"
+          ],
+          "locations": [
+            {
+              "pdfPageIndices": [
+                51,
+                52
+              ],
+              "printedPages": [
+                52,
+                53
+              ],
+              "lines": "2318-2323"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "2026 年 8 月 13 日",
+              "purpose": "协议签署日期"
+            }
+          ],
+          "reviewerObservation": "披露期后射洪天齐签署协议，金额1.5亿元、股数7,921.8106万股；不是6月30日签约，也未直接声明已付款或实施完成。"
+        },
+        {
+          "id": "review_sunwoda_c_initial",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-05-27/1225332076.PDF",
+          "title": "欣旺达关于子公司欣旺达动力增资扩股的公告（2026-040）",
+          "sourceKind": "official_disclosure_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn946167944view3",
+            "turn850508168view0"
+          ],
+          "locations": [
+            {
+              "pdfPageIndices": [
+                0,
+                1
+              ],
+              "printedPages": [
+                1,
+                2
+              ],
+              "lines": "7-21;42-53"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "拟合计出资",
+              "numericValue": "167,980万元",
+              "purpose": "C轮初始计划金额"
+            }
+          ],
+          "reviewerObservation": "13家计划出资167,980万元，C后注册资本14,090,154,880元；现金C轮的预计持股变化明确为29.00%至27.18%，披露时仍拟签协议。"
+        },
+        {
+          "id": "review_sunwoda_cplus_initial",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-24/1225441674.PDF",
+          "title": "欣旺达关于子公司欣旺达动力增资扩股的公告（2026-068）",
+          "sourceKind": "official_disclosure_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn274970629view0",
+            "turn637298343view1"
+          ],
+          "locations": [
+            {
+              "pdfPageIndices": [
+                0,
+                1
+              ],
+              "printedPages": [
+                1,
+                2
+              ],
+              "lines": "5-29"
+            },
+            {
+              "pdfPageIndices": [
+                9,
+                10
+              ],
+              "printedPages": [
+                10,
+                11
+              ],
+              "lines": "269-285"
+            },
+            {
+              "pdfPageIndex": 12,
+              "printedPage": 13,
+              "lines": "348-362"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "C+轮增资",
+              "purpose": "轮次来源"
+            }
+          ],
+          "reviewerObservation": "全轮拟合计80,500万元；阳光电源协议条款65,500万元，射洪天齐15,000万元对应7,921.8106万股。披露时仍拟签协议。"
+        },
+        {
+          "id": "review_sunwoda_cpp_initial",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-09-05/1225549478.PDF",
+          "title": "欣旺达关于子公司欣旺达动力增资扩股的公告（2026-087）",
+          "sourceKind": "official_disclosure_pdf",
+          "access": "readable_pdf_text",
+          "sourceRefs": [
+            "turn274970629view1"
+          ],
+          "locations": [
+            {
+              "pdfPageIndices": [
+                0,
+                1
+              ],
+              "printedPages": [
+                1,
+                2
+              ],
+              "lines": "5-28"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "拟签署",
+              "purpose": "C++初始阶段仍为拟签"
+            }
+          ],
+          "reviewerObservation": "9/4董事会审议、9/5披露的北京理想汽车有限公司265,000万元C++增资，正文仍以拟签和完成后条件语态描述。"
+        },
+        {
+          "id": "review_tianqi_q3_date_mirror",
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12658935&stockid=002466",
+          "title": "天齐锂业2026年三季度报告—新浪公告镜像",
+          "sourceKind": "filing_mirror_for_publication_date",
+          "access": "readable_html",
+          "sourceRefs": [
+            "turn850508168view2"
+          ],
+          "locations": [
+            {
+              "lines": "50-53"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "公告日期:2026-10-26",
+              "purpose": "Q3披露日交叉核对"
+            }
+          ],
+          "reviewerObservation": "镜像明确10/26公告日期，与官方PDF路径一致；只能作为完成已获披露的上限日，不是精确实施完成日。"
+        },
+        {
+          "id": "review_sunwoda_reserve_mirror",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12355666&stockid=300207",
+          "title": "欣旺达资本公积定向转增暨关联交易公告（2026-039）—新浪公告镜像",
+          "sourceKind": "listed_company_announcement_mirror",
+          "access": "readable_html",
+          "sourceRefs": [
+            "turn850508168view3"
+          ],
+          "locations": [
+            {
+              "lines": "52-53"
+            }
+          ],
+          "anchors": [
+            {
+              "text": "资本公积定向转增",
+              "purpose": "非现金稀释来源"
+            }
+          ],
+          "reviewerObservation": "方案拟在现金C轮前定向转增363,739.0646万元；惠州新能源放弃参与，持股40.03%至29.00%。这是拟实施的非现金资本操作，非融资收款。"
+        }
+      ],
+      "checks": [
+        {
+          "id": "C01_cash_accounting_bridge",
+          "result": "pass",
+          "checkedPointers": [
+            "/sources/0/supportedFacts/accountingCashConsiderationCNY",
+            "/transactionBridgeReview/cAccountingBridge",
+            "/topicSuggestions/0/fieldUpdates/sameTransactionEvidence"
+          ],
+          "evidenceRefs": [
+            "turn946167944view0",
+            "turn850508168view1",
+            "turn850508168view0"
+          ],
+          "finding": "金额、目标法律名称、C后注册资本及27.18%持股相匹配，可以建立明确标注的研究连接；关键半年报表没有C轮标签、公告编号或13方逐笔收款名单。",
+          "safeInterpretation": "C轮已有相应会计进展连接。",
+          "prohibitedInterpretation": "全部13家C轮投资方已全额付款或各自付款日期已获确认。",
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "C02_cash_vs_noncash_dilution",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn850508168view3",
+            "turn850508168view0",
+            "turn946167944view0"
+          ],
+          "finding": "资本公积转增方案解释40.03%至29.00%；现金C轮方案解释29.00%至27.18%。半年报40.03%至27.18%为总体权益变化，不能全归因现金C轮。",
+          "noncashAmountCNY": 3637390646,
+          "noNoncashAmountAddedToFinancing": true,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "C03_accounting_month_vs_payment_date",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn946167944view0"
+          ],
+          "finding": "2026年6月是会计权益变动月份；未从该月或8/27披露日生成精确付款日、登记日或交割日。",
+          "expectedNullFields": [
+            "exactClosingDate",
+            "exactPaymentDate",
+            "registrationDateAsDisclosed",
+            "allSubscribersPaymentConfirmedByDate"
+          ],
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "CP01_signed_date",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn946167944view2"
+          ],
+          "finding": "8/13为射洪天齐明确签约日，8/28为半年报披露日期，6/30为报告期末；三者在输入中被正确区分。",
+          "subscriberLegalName": "天齐锂业（射洪）有限公司",
+          "agreementSignedDate": "2026-08-13",
+          "exactPaymentDate": null,
+          "exactClosingDate": null,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "CP02_implementation_by_disclosure",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn946167944view1",
+            "turn850508168view2"
+          ],
+          "finding": "Q3明确完成的是该1.5亿元认购；截至披露日对应10/26，不是季度末9/30，也不是说10/26当天才完成。",
+          "implementationCompletedByDisclosureDate": "2026-10-26",
+          "exactCompletionDate": null,
+          "exactPaymentDate": null,
+          "registrationDate": null,
+          "independentBankReceiptStatementPresent": false,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "CP03_single_subscriber_not_whole_round",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn946167944view1",
+            "turn274970629view0",
+            "turn637298343view1"
+          ],
+          "finding": "C+初始计划8.05亿元包含阳光电源6.55亿元及射洪天齐1.5亿元。Q3完成表述的明确主体仅为射洪天齐，不能覆盖阳光电源或整轮。",
+          "singleSubscriberAmountCNY": 150000000,
+          "sungrowProposedAmountCNY": 655000000,
+          "wholeRoundProposedAmountCNY": 805000000,
+          "wholeRoundPaidAmountCNY": null,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "CP04_share_and_percentage_units",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn946167944view1",
+            "turn946167944view2",
+            "turn637298343view1"
+          ],
+          "finding": "7,921.8106万股等于79,218,106股；0.4978%是披露时股权比例，数值字段0.4978的单位为百分比，不能当49.78%或比例0.4978。",
+          "newShares": 79218106,
+          "ownershipPctAtDisclosure": 0.4978,
+          "shareOfOneDerivedForUnitCheck": "0.004978",
+          "percentageNotBackfilledToInitialAgreement": true,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "CPP01_unresolved_status",
+          "result": "pass",
+          "evidenceRefs": [
+            "turn274970629view1"
+          ],
+          "finding": "已知9/5初始C++公告仍拟签协议。此次复核没有新后续完成或付款原件；输入继续将北京理想交易的精确付款、登记、交割和完成确认置为未解决。",
+          "scopeLimit": "仅确认保留未解决状态合理；未重新开展补充材料检索，未声称现实中没有付款。",
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "GLOBAL01_no_cross_round_paid_total",
+          "result": "pass",
+          "evidenceRefs": [],
+          "finding": "输入未将C会计现金项、C+单笔实施完成和继承的C+++付款信息合成年度实收总额；C+++股东表也未外推前三轮付款。",
+          "annualPaidTotal": null,
+          "CPlusAllRoundPaymentConfirmedByDate": null,
+          "CPlusAllRoundPaidAmountCNY": null,
+          "inputAlreadyPreservesBoundary": true
+        },
+        {
+          "id": "GLOBAL02_date_window_and_storage",
+          "result": "pass",
+          "evidenceRefs": [],
+          "finding": "研究窗仍为2025-12-01至2026-11-30；12/1 UTC仅作为复核时间。所评输入提供研究建议，没有直接更改现有生产事实。",
+          "newResearchTopicCount": 0,
+          "remoteWritesDuringReview": false,
+          "inputChangedDuringReview": false
+        }
+      ],
+      "unitChecks": [
+        {
+          "name": "C轮计划万元换元",
+          "expression": "167980 × 10000",
+          "actual": "1679800000",
+          "expected": "1679800000",
+          "pass": true
+        },
+        {
+          "name": "C轮计划万元换亿元",
+          "expression": "167980 ÷ 10000",
+          "actual": "16.798",
+          "expected": "16.798",
+          "pass": true
+        },
+        {
+          "name": "射洪亿元换元",
+          "expression": "1.5 × 100000000",
+          "actual": "150000000",
+          "expected": "150000000",
+          "pass": true
+        },
+        {
+          "name": "射洪万股换股",
+          "expression": "7921.8106 × 10000",
+          "actual": "79218106",
+          "expected": "79218106",
+          "pass": true
+        },
+        {
+          "name": "披露百分比换比例",
+          "expression": "0.4978 ÷ 100",
+          "actual": "0.004978",
+          "expected": "0.004978",
+          "pass": true
+        },
+        {
+          "name": "非现金转增万元换元",
+          "expression": "363739.0646 × 10000",
+          "actual": "3637390646",
+          "expected": "3637390646",
+          "pass": true
+        },
+        {
+          "name": "C轮注册资本连接",
+          "expression": "13203017713 + 88713.7167 × 10000",
+          "actual": "14090154880",
+          "expected": "14090154880",
+          "pass": true
+        }
+      ],
+      "integrationRecommendations": {
+        "decision": "可合并研究层补充，保留来源特定断言及现有未解决状态。",
+        "keepAssertions": [
+          "C轮：与初始计划金额和股本吻合的6月会计进展连接。",
+          "C+射洪天齐：8/13签约；截至10/26披露，1.5亿元对应交易已实施完成。",
+          "C+阳光电源及整轮：没有新增明确付款/实施完成原文。",
+          "C++：北京理想付款与完成仍待直接后续披露。",
+          "所有精确交割日保持null，年度实收合计保持null。"
+        ],
+        "suggestedOptionalWordingRefinement": {
+          "appliesTo": "面向用户的简短摘要和主表coverageSummary",
+          "wording": "C轮新增与既有计划相符的会计进展；C+仅射洪天齐1.5亿元认购已获实施完成披露，整轮到账仍未直接确认。",
+          "reason": "避免将会计现金对价和实施完成缩写成全款到账。",
+          "requiredCorrection": false
+        }
+      },
+      "preservation": {
+        "onlyNewScratchFileWritten": "research-t4-sunwoda-review.json",
+        "reviewedInputModified": false,
+        "priorResearchFilesModified": false,
+        "remoteModified": false,
+        "queueModified": false,
+        "goldModified": false,
+        "aliasesModified": false,
+        "humanAdjudicationsModified": false
+      }
+    },
+    "synthesis": {
+      "schemaVersion": 1,
+      "reviewType": "independent_synthesis_review",
+      "researchOnly": true,
+      "noNewWebResearch": true,
+      "reviewedAtUTCDate": "2026-12-01",
+      "reviewScope": "合成层来源对应、交易阶段与金额边界、未裁决事项、结构化与可读版一致性；仅列具体问题和风险。",
+      "reviewedFiles": [
+        {
+          "path": "docs/prelisting-company-event-review-20261130.json",
+          "sha256": "f66c9c26a2661f5ebf45638778b01f14f601a1d305265e485028e26c44d6c3c0"
+        },
+        {
+          "path": "docs/prelisting-company-event-review-20261130.md",
+          "sha256": "f67deee22a4239c6895219d076bf32d9225876ffbb01db48a27fad9babe07a57"
+        },
+        {
+          "path": "docs/prelisting-primary-followup-20261130.json",
+          "sha256": "84b6b208f36c980846f78a6d6beac356e5f1b7eabdc42087aa4d9eea134fe63a"
+        },
+        {
+          "path": "docs/prelisting-primary-followup-20261130.md",
+          "sha256": "b6368f4808682966118f23b1f9ee20248449dc4e261dd137157fac33309c9f74"
+        }
+      ],
+      "comparisonInputs": [
+        "docs/prelisting-primary-followup-20261130.json#/research/sunwoda",
+        "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi",
+        "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding",
+        "docs/prelisting-primary-followup-20261130.json#/research/qinghe"
+      ],
+      "findings": [
+        {
+          "findingId": "T4-SYN-01",
+          "severity": "medium",
+          "category": "readable_count_scope_mismatch",
+          "title": "主表总览仍以46条描述当前16家无固定任务公司的来源，未标明这是旧基础包口径",
+          "locations": [
+            {
+              "path": "docs/prelisting-company-event-review-20261130.md",
+              "line": 18,
+              "excerpt": "无固定任务的16家公司 | 46条来源记录"
+            },
+            {
+              "path": "docs/prelisting-company-event-review-20261130.json",
+              "pointer": "docs/prelisting-company-event-review-20261130.json#/sources"
+            },
+            {
+              "path": "docs/prelisting-company-event-review-20261130.json",
+              "pointer": "docs/prelisting-company-event-review-20261130.json#/companies"
+            },
+            {
+              "path": "docs/prelisting-primary-followup-20261130.json",
+              "pointer": "docs/prelisting-primary-followup-20261130.json#/summary/newSourceIds"
+            }
+          ],
+          "evidence": {
+            "currentlyRenderedSourceCount": 46,
+            "noFixedTaskCompanyCount": 16,
+            "uniqueRelatedSourceIdsForThoseCompanies": 64,
+            "sourceCatalogRecordsForThoseCompanies": 64,
+            "existingBaseResearchSourceCount": 46,
+            "newlyAddedSourceIdsInThisFollowup": 18,
+            "allCompaniesSourceCatalogCount": 143,
+            "method": "筛选主表companies中fixedSourceTaskCount为0的16家公司，去重其relatedSourceIds得64；主表sources按同一公司集合计数也得64。"
+          },
+          "consequence": "读者会把46误读为本次更新后的公司来源总量，和同一文档已经宣布新增18个ID及目录143的口径混淆。",
+          "suggestedResolution": "将该行明确标为此前16家公司基础研究包46条，或改为当前64条来源记录（基础包46＋本次18）；继续说明其不是独立报道数。不应把底部链接至旧基础研究包的46条说明一概替换。",
+          "doesNotChangeTransactionCounts": true,
+          "status": "resolved",
+          "resolutionVerifiedAtUTCDate": "2026-12-01",
+          "resolution": {
+            "verifiedChanges": [
+              "主表MD总览标明基础包46、本轮另18、当前合计64。",
+              "主表JSON countingNotes同步区分前轮基础包与当前目录。",
+              "链接旧基础包的说明保留46，并注明本轮18个新增ID另见补查。"
+            ],
+            "currentSourceCountForSixteenCompanies": 64
+          }
+        },
+        {
+          "findingId": "T4-SYN-02",
+          "severity": "low",
+          "category": "transformed_summary_overstated_as_original_wording",
+          "title": "霖鼎个别用途与可读表述仍把工具改写摘要称为原文或原词",
+          "locations": [
+            {
+              "path": "docs/prelisting-primary-followup-20261130.json",
+              "pointer": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/3/evidenceAnchors/0/purpose",
+              "excerpt": "原文未标C或C+"
+            },
+            {
+              "path": "docs/prelisting-primary-followup-20261130.json",
+              "pointer": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/3/access",
+              "relevantValues": {
+                "status": "web_tool_readable_rewritten_summary",
+                "directBodyAvailable": false
+              }
+            },
+            {
+              "path": "docs/prelisting-primary-followup-20261130.md",
+              "line": 81,
+              "excerpt": "霖鼎补充稿按原词列机构和角色"
+            }
+          ],
+          "evidence": {
+            "sourceId": "t4_linding_feheadline_unallocated_round_story",
+            "rawResearchInput": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding",
+            "sourceAccess": "只取得工具标明的rewritten summary，未取得未经转换的原始全文。",
+            "conflictingWording": [
+              "原文未标C或C+",
+              "按原词列机构和角色"
+            ],
+            "broaderBoundaryRetained": "公司级未分配线索、无绝对日期、无独立采编确认及未归入C/C+的限制均已保留；风险集中在这两处证据措辞。"
+          },
+          "consequence": "工具摘要中未见轮次标签，不能据此断言原始全文未标轮次；摘要中的机构名称也不能被描述为已经按原稿逐字提取。这会使后续证据审阅误判文本保真程度。",
+          "suggestedResolution": "把用途改为工具返回摘要未见C或C+标签，把可读版改为按工具返回摘要中的名称与角色保存，保留原始全文待核说明。若保留嵌入原始输入不改，应在合成层显式覆盖这一用途解释，勿将其继续显示为原文核验。",
+          "doesNotRequireNewRoundOrInvestorAdjudication": true,
+          "status": "resolved",
+          "resolutionVerifiedAtUTCDate": "2026-12-01",
+          "resolution": {
+            "verifiedChanges": [
+              "源记录rolesAsStated已改为rolesInReturnedSummary。",
+              "锚点shortQuote已改为summaryAnchor，用途改为返回摘要未见C或C+标签／角色待原文核对。",
+              "主表及补查MD均明确使用工具返回摘要中的名称和角色，未称按原稿逐字提取。",
+              "publicationEdits记录发布层改动，原代理研究文件SHA256未变。"
+            ],
+            "rawAgentFilePreservedAndHashVerified": true
+          }
+        }
+      ],
+      "editsPerformed": "仅创建并更新research-t4-synthesis-review.json，记录问题及修正复核；被审阅文件由根代理修改。",
+      "issueCount": 2,
+      "finalRecheckScope": "已复核两项修正；追加复核13项detailRefMeaning追溯字段及主表键序的metadata-only amendment，不改变原语义审阅结论。",
+      "finalReviewedFiles": [
+        {
+          "path": "docs/prelisting-company-event-review-20261130.json",
+          "sha256": "f0f36f0725fc46e627f51c763827103bbbae6cf3d47ab99f4c9897c0cb8d9006",
+          "bytes": 392259
+        },
+        {
+          "path": "docs/prelisting-company-event-review-20261130.md",
+          "sha256": "92b9da6e50cd67b76b5783f5d8e279f92cbaa73c299522a87ef3c72a5573ab05",
+          "bytes": 92683
+        },
+        {
+          "path": "docs/prelisting-primary-followup-20261130.json",
+          "sha256": "6650f8fe10c4c51f80df6bd57a3e71bac5147e91e8ddd82cd2f69ec93dd771d8",
+          "bytes": 196645
+        },
+        {
+          "path": "docs/prelisting-primary-followup-20261130.md",
+          "sha256": "fb7195d2c2967727dae8f15466ef077aebcd645227433c1ca87cdb2dc5c1700a",
+          "bytes": 11621
+        }
+      ],
+      "resolvedIssueCount": 2,
+      "openIssueCount": 0,
+      "metadataOnlyAmendments": [
+        {
+          "type": "metadata_only_traceability_amendment",
+          "verifiedAtUTCDate": "2026-12-01",
+          "scope": "补查topicUpdates13项补齐detailRefMeaning旧值与新值；未重新开展语义研究。",
+          "topicUpdateCount": 13,
+          "verification": {
+            "packetOnlyAddedOldAndNewDetailRefMeaning": true,
+            "packetPriorBytesReconstructedSha256": "9bac8e2356dc4a280f4bd7496ae4b7993755a8d65deb9836dda339c528117d97",
+            "masterOnlyChangedDetailRefMeaningKeyOrder": true,
+            "masterPriorBytesReconstructedSha256": "ca6f53d4d84bc2f0943bd6941537a7e37650cbf9c6e80b866ae6f4bc25cbd3c5",
+            "masterFieldValuesUnchanged": true,
+            "bothMarkdownFilesByteIdentical": true,
+            "allNewMeaningValuesMatchExistingMaster": true
+          },
+          "priorFinalReviewedFiles": [
+            {
+              "path": "docs/prelisting-company-event-review-20261130.json",
+              "sha256": "ca6f53d4d84bc2f0943bd6941537a7e37650cbf9c6e80b866ae6f4bc25cbd3c5",
+              "bytes": 392259
+            },
+            {
+              "path": "docs/prelisting-company-event-review-20261130.md",
+              "sha256": "92b9da6e50cd67b76b5783f5d8e279f92cbaa73c299522a87ef3c72a5573ab05",
+              "bytes": 92683
+            },
+            {
+              "path": "docs/prelisting-primary-followup-20261130.json",
+              "sha256": "9bac8e2356dc4a280f4bd7496ae4b7993755a8d65deb9836dda339c528117d97",
+              "bytes": 194955
+            },
+            {
+              "path": "docs/prelisting-primary-followup-20261130.md",
+              "sha256": "fb7195d2c2967727dae8f15466ef077aebcd645227433c1ca87cdb2dc5c1700a",
+              "bytes": 11621
+            }
+          ],
+          "openIssueCountAfterAmendment": 0
+        }
+      ]
+    },
+    "integrity": {
+      "schemaVersion": 1,
+      "reviewDateLocal": "2026-11-30",
+      "reviewedAtUTC": "2026-12-01T01:17:28.703660+00:00",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "reviewerTask": "/root/primary_nuoding_guangzi",
+      "scope": "本轮主表对照已提交 turn3 基线的数据完整性核对，以及 packet 变更字段正向重放；未搜新来源，不裁决融资事实。",
+      "result": "pass",
+      "issueCount": 0,
+      "issues": [],
+      "inputFiles": [
+        {
+          "path": "docs/prelisting-company-event-review-20261130.json",
+          "sha256": "b8d176ba839561d2986895a6d9cbcbccb49f6053d71a87649405c3a64b59550d",
+          "bytes": 350555
+        },
+        {
+          "path": "docs/prelisting-company-event-review-20261130.json",
+          "sha256": "f0f36f0725fc46e627f51c763827103bbbae6cf3d47ab99f4c9897c0cb8d9006",
+          "bytes": 392259
+        },
+        {
+          "path": "docs/prelisting-primary-followup-20261130.json",
+          "sha256": "6650f8fe10c4c51f80df6bd57a3e71bac5147e91e8ddd82cd2f69ec93dd771d8",
+          "bytes": 196645
+        }
+      ],
+      "baselineDocumentHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+      "researchMachineSourceHead": "7f20e1db9969d847d9a008b044fcee9db89fc647",
+      "summary": {
+        "companyCount": 42,
+        "researchTopicCount": 69,
+        "pendingHumanTasks": 63,
+        "exactOriginalBodyTasks": 44,
+        "fixedSourceTasks": 60,
+        "priorSourceIds": 125,
+        "sourceCatalogCount": 143,
+        "sourceObservations": 22,
+        "newSourceIds": 18,
+        "changedCompanies": [
+          "青禾晶元",
+          "诺顶智能",
+          "速显微",
+          "光梓科技",
+          "霖鼎光学",
+          "欣旺达动力"
+        ],
+        "changedTopics": 13,
+        "newResearchTopics": 0,
+        "relativeReferencesResolved": 543,
+        "uniqueRelativeReferencesResolved": 325,
+        "sourceIdReferencesChecked": 621,
+        "newNonNullCanonicalOrClosingValues": 0
+      },
+      "artifactLocalByteVerification": {
+        "archivePath": "/workspace/scratch/db9ef31952b2/prelisting-7f20e1db-46452672084.zip",
+        "archiveByteCount": 279083,
+        "archiveSha256": "d9ecbb89997e1ba6bb64e5924fcd88b989c4af85a55315fdef25dccb29642007",
+        "jsonMember": "prelisting-targeted-audit.json",
+        "jsonMemberSha256": "e2281eade42cb3280bafeeee64b0bcb635420dedda6042270ac7de60b1508d2c"
+      },
+      "topicReplay": {
+        "all13ExactlyReconstructed": true,
+        "allowedMainOnlyMetadataFields": [
+          "detailRef",
+          "priorDetailRef"
+        ],
+        "detailRefMeaningIsExplicitlyInEachDelta": true,
+        "baselineAbsentFieldsRepresentedAsNull": 62,
+        "missingVsNullBoundary": "旧值比对按baseline.get(key)核查；缺失字段被记作null。正向重放明确赋值updatedFields，全部主题可精确重建。",
+        "topics": [
+          {
+            "company": "青禾晶元",
+            "researchTopicId": "research-qinghe-proposal",
+            "updatedFieldCount": 7,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "proposedSubscriberDetailsRef",
+              "proposedAgreementConditionsRef",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "诺顶智能",
+            "researchTopicId": "research-six-00",
+            "updatedFieldCount": 9,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "followupDateEvidence",
+              "stageAsReported",
+              "organizationRolesBySource",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "诺顶智能",
+            "researchTopicId": "research-six-01",
+            "updatedFieldCount": 7,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "stageAsReported",
+              "organizationRolesBySource",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "诺顶智能",
+            "researchTopicId": "research-six-02",
+            "updatedFieldCount": 7,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "stageAsReported",
+              "organizationRolesBySource",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "速显微",
+            "researchTopicId": "research-six-10",
+            "updatedFieldCount": 2,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "速显微",
+            "researchTopicId": "research-six-11",
+            "updatedFieldCount": 2,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "光梓科技",
+            "researchTopicId": "research-six-07",
+            "updatedFieldCount": 15,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "roundLabelUnresolved",
+              "stageAsReported",
+              "roundAssertionsBySource",
+              "organizationRolesBySource",
+              "unresolvedConflictRef",
+              "sameOrDistinctTransactionDecision",
+              "participantUnionPermitted",
+              "newConfirmedEventAdded",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "霖鼎光学",
+            "researchTopicId": "research-six-12",
+            "updatedFieldCount": 2,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "霖鼎光学",
+            "researchTopicId": "research-six-13",
+            "updatedFieldCount": 2,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "欣旺达动力",
+            "researchTopicId": "research-sunwoda-c",
+            "updatedFieldCount": 13,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "sameTransactionEvidence",
+              "accountingEquityChangeMonth",
+              "exactPaymentDate",
+              "registrationDateAsDisclosed",
+              "allSubscribersPaymentConfirmedByDate",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "欣旺达动力",
+            "researchTopicId": "research-sunwoda-cplus",
+            "updatedFieldCount": 15,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "investorProgress",
+              "sameTransactionEvidence",
+              "allRoundPaidAmountCNY",
+              "allRoundPaymentConfirmedByDate",
+              "exactPaymentDate",
+              "registrationDateAsDisclosed",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "欣旺达动力",
+            "researchTopicId": "research-sunwoda-cpp",
+            "updatedFieldCount": 7,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "exactPaymentDate",
+              "registrationDateAsDisclosed",
+              "paymentConfirmedByDisclosureDate",
+              "remainingGaps",
+              "additionalLimits",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          },
+          {
+            "company": "欣旺达动力",
+            "researchTopicId": "research-sunwoda-cppp",
+            "updatedFieldCount": 9,
+            "baselineAbsentFieldsRepresentedAsNull": [
+              "exactPaymentDate",
+              "paymentConfirmedByDisclosureDate",
+              "linkedAmountSourceId",
+              "progressAmountAsReported",
+              "linkedPreviouslyDisclosedAmountCNY",
+              "paymentEvidenceScope",
+              "notProofOfOtherRoundsPayment",
+              "detailRefMeaning"
+            ],
+            "exactReplay": true
+          }
+        ]
+      },
+      "resolvedFindings": [
+        {
+          "findingId": "topic_delta_missing_detailRefMeaning",
+          "initialAffectedTopics": 13,
+          "status": "resolved_and_reverified",
+          "resolution": "根代理把detailRefMeaning加入每项priorFieldsForChangedKeys与updatedFields；仅detailRef、priorDetailRef作为允许的主表附加字段，13项现全部精确重放。"
+        }
+      ],
+      "companyChangeScopes": [
+        {
+          "company": "青禾晶元",
+          "changedKeys": [
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        },
+        {
+          "company": "诺顶智能",
+          "changedKeys": [
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "relatedSourceIds",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        },
+        {
+          "company": "速显微",
+          "changedKeys": [
+            "companyContextEvidenceRefs",
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "relatedSourceIds",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        },
+        {
+          "company": "光梓科技",
+          "changedKeys": [
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "relatedSourceIds",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        },
+        {
+          "company": "霖鼎光学",
+          "changedKeys": [
+            "companyContextEvidenceRefs",
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "relatedSourceIds",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        },
+        {
+          "company": "欣旺达动力",
+          "changedKeys": [
+            "coverageSummary",
+            "followupFindings",
+            "nextEvidenceAction",
+            "relatedSourceIds",
+            "researchTopics",
+            "supplementalRecordRefs"
+          ]
+        }
+      ],
+      "sourceCatalogAudit": {
+        "allPrior125IdsAndExactUrlsPreserved": true,
+        "allPreexistingSourceFieldsPreserved": true,
+        "newSourceIds": [
+          "nuoding_official_history_www",
+          "nuoding_c_20261120_tianyancha_derived",
+          "jolmo_official_home_identity",
+          "nuoding_official_news_202611_checked",
+          "nuoding_official_news_page2_checked",
+          "nuoding_official_news_page3_checked",
+          "guangzi_20261103_zhangtong_weekly_e",
+          "guangzi_zhangtong_weekly_sina_syndication_lead",
+          "t4_suxian_sse_investor_ownership_reply",
+          "t4_suxian_secondary_share_transfer_index",
+          "t4_suxian_halo_h1_vehicle_context_mirror",
+          "t4_linding_feheadline_unallocated_round_story",
+          "t4_sunwoda_h1_2026",
+          "t4_sunwoda_tianqi_initial_2026_052",
+          "t4_sunwoda_tianqi_h1_2026",
+          "t4_sunwoda_tianqi_q3_2026_061",
+          "t4_sunwoda_reserve_conversion_2026_039",
+          "t4_sunwoda_cplus_registration_secondary"
+        ],
+        "priorSourceIdsWithNewObservations": [
+          "nuoding_official_history",
+          "guangzi_tianyancha_derived_reprint",
+          "guangzi_official_home",
+          "qinghe_amec_proposal"
+        ],
+        "all143RecordRefsResolve": true,
+        "all22ObservationRecordsMatchIdsAndUrls": true,
+        "countsDoNotMeanIndependentSourcesOrTransactions": true
+      },
+      "referenceAudit": {
+        "resolutionMode": "turn4-deliverables overlay; unchanged turn3-deliverables docs; historical repo-staging docs fallback",
+        "relativeReferenceOccurrences": 543,
+        "uniqueRelativeReferences": 325,
+        "catalogPointerErrors": [],
+        "observationPointerErrors": [],
+        "brokenReferences": [],
+        "sourceIdErrors": [],
+        "historicalFallbackFiles": [
+          {
+            "path": "/workspace/scratch/db9ef31952b2/repo-staging/docs/prelisting-source-research-preparation-20261130.json",
+            "sha256": "278f97ea6d309eb2d0c8462927fe8a887cacc1293f86f825f725d02b5c4c36ff"
+          },
+          {
+            "path": "/workspace/scratch/db9ef31952b2/repo-staging/docs/prelisting-source-research-followup-20261130.json",
+            "sha256": "8744827b06c767877e180d91662aa6156b65553795daf0021bb30e7a4a64c8dc"
+          },
+          {
+            "path": "/workspace/scratch/db9ef31952b2/repo-staging/docs/prelisting-p0-event-review-packet-20261130.json",
+            "sha256": "511734d4532ade142c07525b4bf41df955b56f3e589e1438eef065c3c0dd7f53"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "checkId": "roster_42_names_and_order",
+          "result": "pass",
+          "details": [
+            "DeepSeek",
+            "蓝点触控",
+            "杉数科技",
+            "艾利特机器人",
+            "后摩智能",
+            "趋境科技",
+            "墨芯人工智能",
+            "凌川科技",
+            "亿铸科技",
+            "微纳核芯",
+            "辉羲智能",
+            "芯联动力",
+            "脑虎科技",
+            "国测量子",
+            "青禾晶元",
+            "九天睿芯",
+            "简智机器人",
+            "共绩科技",
+            "诺瓦聚变",
+            "零一万物",
+            "开源中国",
+            "原力无限",
+            "知行机器人",
+            "泉智博",
+            "劢微机器人",
+            "邦芯半导体",
+            "聚时科技",
+            "普莱信智能",
+            "诺顶智能",
+            "沐创集成电路",
+            "速显微",
+            "寒序科技",
+            "光梓科技",
+            "芯峰光电",
+            "霖鼎光学",
+            "北辰航天",
+            "瑞启深空",
+            "天链测控",
+            "量晶科技",
+            "中科卓尔",
+            "仁烁光能",
+            "欣旺达动力"
+          ]
+        },
+        {
+          "checkId": "roster_evidence_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "20_priority_22_watch",
+          "result": "pass"
+        },
+        {
+          "checkId": "date_window_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "preservation_exactly_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "pending_human_tasks_63",
+          "result": "pass"
+        },
+        {
+          "checkId": "frozen_queue_blob_identity",
+          "result": "pass"
+        },
+        {
+          "checkId": "no_new_approval_or_write_counts",
+          "result": "pass"
+        },
+        {
+          "checkId": "all_prior_count_fields_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "44_exact_of_60_fixed",
+          "result": "pass"
+        },
+        {
+          "checkId": "machine_source_head_7f20_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "machine_artifact_identity_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "machine_scope_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:DeepSeek",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:DeepSeek",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:蓝点触控",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:蓝点触控",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:杉数科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:杉数科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:艾利特机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:艾利特机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:后摩智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:后摩智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:趋境科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:趋境科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:墨芯人工智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:墨芯人工智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:凌川科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:凌川科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:亿铸科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:亿铸科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:微纳核芯",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:微纳核芯",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:辉羲智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:辉羲智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:芯联动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:芯联动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:脑虎科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:脑虎科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:国测量子",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:国测量子",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:青禾晶元",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:青禾晶元",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:九天睿芯",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:九天睿芯",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:简智机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:简智机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:共绩科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:共绩科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:诺瓦聚变",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:诺瓦聚变",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:零一万物",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:零一万物",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:开源中国",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:开源中国",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:原力无限",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:原力无限",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:知行机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:知行机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:泉智博",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:泉智博",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:劢微机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:劢微机器人",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:邦芯半导体",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:邦芯半导体",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:聚时科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:聚时科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:普莱信智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:普莱信智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:诺顶智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:诺顶智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:沐创集成电路",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:沐创集成电路",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:速显微",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:速显微",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:寒序科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:寒序科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:光梓科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:光梓科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:芯峰光电",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:芯峰光电",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:霖鼎光学",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:霖鼎光学",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:北辰航天",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:北辰航天",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:瑞启深空",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:瑞启深空",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:天链测控",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:天链测控",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:量晶科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:量晶科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:中科卓尔",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:中科卓尔",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:仁烁光能",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:仁烁光能",
+          "result": "pass"
+        },
+        {
+          "checkId": "machineSample:欣旺达动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "fixedCompanyFields:欣旺达动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "60_fixed_queue_indices_preserved",
+          "result": "pass"
+        },
+        {
+          "checkId": "local_artifact_zip_hash_and_size",
+          "result": "pass"
+        },
+        {
+          "checkId": "local_artifact_json_member_hash",
+          "result": "pass"
+        },
+        {
+          "checkId": "69_topic_ids_and_order_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "13_changed_topics_exactly_packet",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-qinghe-proposal",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-qinghe-proposal",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-qinghe-proposal",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-qinghe-proposal",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-qinghe-proposal",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-00",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-00",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-00",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-00",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-00",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-01",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-01",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-01",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-01",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-01",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-02",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-02",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-02",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-02",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-02",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-10",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-10",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-10",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-10",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-10",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-11",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-11",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-11",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-11",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-11",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-07",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-07",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-07",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-07",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-07",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-12",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-12",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-12",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-12",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-12",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-six-13",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-six-13",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-six-13",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-six-13",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-six-13",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-sunwoda-c",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-sunwoda-c",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-sunwoda-c",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-sunwoda-c",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-sunwoda-c",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-sunwoda-cplus",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-sunwoda-cplus",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-sunwoda-cplus",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-sunwoda-cplus",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-sunwoda-cplus",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-sunwoda-cpp",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-sunwoda-cpp",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-sunwoda-cpp",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-sunwoda-cpp",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-sunwoda-cpp",
+          "result": "pass"
+        },
+        {
+          "checkId": "same_old_new_field_keys:research-sunwoda-cppp",
+          "result": "pass"
+        },
+        {
+          "checkId": "old_values_match_baseline:research-sunwoda-cppp",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_detail_ref:research-sunwoda-cppp",
+          "result": "pass"
+        },
+        {
+          "checkId": "exact_forward_replay:research-sunwoda-cppp",
+          "result": "pass",
+          "details": {
+            "differences": []
+          }
+        },
+        {
+          "checkId": "detailRefMeaning_explicitly_tracked:research-sunwoda-cppp",
+          "result": "pass"
+        },
+        {
+          "checkId": "other_56_topics_unchanged",
+          "result": "pass"
+        },
+        {
+          "checkId": "only_six_companies_changed",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:青禾晶元",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:青禾晶元",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:诺顶智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:诺顶智能",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:速显微",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:速显微",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:光梓科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:光梓科技",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:霖鼎光学",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:霖鼎光学",
+          "result": "pass"
+        },
+        {
+          "checkId": "allowed_company_change_fields:欣旺达动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "company_readout_replays:欣旺达动力",
+          "result": "pass"
+        },
+        {
+          "checkId": "143_unique_source_catalog",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_125_ids_order_preserved",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_125_exact_urls_preserved",
+          "result": "pass"
+        },
+        {
+          "checkId": "prior_125_all_existing_fields_preserved",
+          "result": "pass"
+        },
+        {
+          "checkId": "22_source_observations_unique",
+          "result": "pass"
+        },
+        {
+          "checkId": "18_new_ids_exactly_observed",
+          "result": "pass"
+        },
+        {
+          "checkId": "4_prior_source_refreshes",
+          "result": "pass"
+        },
+        {
+          "checkId": "packet_source_count_143",
+          "result": "pass"
+        },
+        {
+          "checkId": "main_followup_summary_matches_packet",
+          "result": "pass"
+        },
+        {
+          "checkId": "packet_summary_6_13_0_69",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_official_history_www",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_official_history",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_c_20261120_tianyancha_derived",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:jolmo_official_home_identity",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_official_news_202611_checked",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_official_news_page2_checked",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:nuoding_official_news_page3_checked",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:guangzi_tianyancha_derived_reprint",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:guangzi_20261103_zhangtong_weekly_e",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:guangzi_zhangtong_weekly_sina_syndication_lead",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:guangzi_official_home",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_suxian_sse_investor_ownership_reply",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_suxian_secondary_share_transfer_index",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_suxian_halo_h1_vehicle_context_mirror",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_linding_feheadline_unallocated_round_story",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_h1_2026",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_tianqi_initial_2026_052",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_tianqi_h1_2026",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_tianqi_q3_2026_061",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_reserve_conversion_2026_039",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:t4_sunwoda_cplus_registration_secondary",
+          "result": "pass"
+        },
+        {
+          "checkId": "source_catalog_url:qinghe_amec_proposal",
+          "result": "pass"
+        },
+        {
+          "checkId": "all_relative_doc_and_json_pointer_refs_resolve",
+          "result": "pass",
+          "details": {
+            "count": 543,
+            "uniqueCount": 325,
+            "errors": []
+          }
+        },
+        {
+          "checkId": "all_143_catalog_record_refs_valid",
+          "result": "pass",
+          "details": {
+            "errors": []
+          }
+        },
+        {
+          "checkId": "22_observation_pointers_match_source_ids_and_urls",
+          "result": "pass",
+          "details": {
+            "errors": [],
+            "schemaVariantsHandled": [
+              "sourceId + url",
+              "key + sourceUrl",
+              "priorSourceId for same prior exact source"
+            ]
+          }
+        },
+        {
+          "checkId": "all_main_source_id_refs_valid",
+          "result": "pass",
+          "details": {
+            "count": 621,
+            "errors": []
+          }
+        },
+        {
+          "checkId": "no_new_canonical_or_exact_closing_value",
+          "result": "pass",
+          "details": {
+            "newNonNullValues": []
+          }
+        },
+        {
+          "checkId": "all_69_canonical_and_closing_fields_empty",
+          "result": "pass"
+        },
+        {
+          "checkId": "research_only_and_no_human_decision",
+          "result": "pass"
+        },
+        {
+          "checkId": "no_confirmed_transaction_or_amount_totals",
+          "result": "pass"
+        },
+        {
+          "checkId": "input_files_stable_during_run",
+          "result": "pass"
+        }
+      ],
+      "checkCount": 222,
+      "limitations": [
+        "未重取远端冻结队列；核查其既有blob身份、63待人工计数、各公司固定任务字段及60个固定队列索引不变。",
+        "原始7f20 ZIP和JSON成员按本地字节重算；未重新抓取网页或扩大来源事实审阅。",
+        "先前指针检查的本地缺文件与异构URL字段提醒已消解：历史文件已在repo-staging中逐指针验证，4条异构记录按key/sourceUrl验证。",
+        "审阅仅适用于inputFiles中的版本；将本文件嵌入packet后的自引用或路径转换应由最终打包校验另行验证。"
+      ],
+      "changesByReviewer": {
+        "mainFilesModified": false,
+        "baselineFilesModified": false,
+        "remoteChanges": 0,
+        "newQueueTasks": 0,
+        "humanAdjudications": 0,
+        "goldPromotions": 0,
+        "approvedAliases": 0
+      }
+    }
+  },
+  "reviewInputHashes": [
+    {
+      "review": "qinghe",
+      "sha256": "276b73a0aa8f162d2ef43e3595738ac3a892dad88956a0663cf94f196473b287"
+    },
+    {
+      "review": "sunwoda",
+      "sha256": "f2c83e46fe188efafda185f70aecaf0230bb096081a681f8253b4bd64168764c"
+    },
+    {
+      "review": "synthesis",
+      "sha256": "aea58cc830778bbfbe704b501a05d46dd5cca2f4af766c1495058f0cc2297306"
+    },
+    {
+      "review": "integrity",
+      "sha256": "ad0eb7e3e0be61b38162cba33961cdc35c23ee7f5e386783c18c30cf63438ecc"
+    }
+  ],
+  "humanDecisionsAdded": 0,
+  "goldPromotions": 0
+}

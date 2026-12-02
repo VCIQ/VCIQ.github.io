@@ -1,0 +1,4379 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-11-30",
+  "userTimezone": "America/New_York",
+  "researchOnly": true,
+  "notForAutomatedIngestion": true,
+  "title": "六家公司原始披露、法律认购方与完成进展补查",
+  "baselineHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+  "baselineReportPath": "docs/prelisting-company-event-review-20261130.json",
+  "dateWindow": {
+    "startInclusive": "2025-12-01",
+    "endInclusive": "2026-11-30",
+    "machineCountBasis": "machine_publishedAt",
+    "actualClosingDateSubstitutedFromPublication": false
+  },
+  "summary": {
+    "companyCount": 6,
+    "companies": [
+      "青禾晶元",
+      "诺顶智能",
+      "光梓科技",
+      "速显微",
+      "霖鼎光学",
+      "欣旺达动力"
+    ],
+    "existingTopicsUpdated": 13,
+    "newResearchTopics": 0,
+    "totalResearchTopicsStill": 69,
+    "sourceObservationsThisPacket": 22,
+    "newSourceIds": 18,
+    "sourceCatalogCountAfter": 143,
+    "noFixedTaskCompanyBaselineSourceRecords": 46,
+    "noFixedTaskCompanyCurrentSourceIds": 64,
+    "sourceObservationCountIsNotIndependentSourceOrTransactionCount": true,
+    "qingheProposedPartiesExtractedBefore": 1,
+    "qingheProposedPartiesExtractedAfter": 18,
+    "recentRoundPrimaryStillNotFound": [
+      "诺顶2026 C",
+      "光梓2026 D+/E关系",
+      "速显2026 D",
+      "速显2026 D+",
+      "霖鼎2026 C",
+      "霖鼎2026 C+"
+    ],
+    "targetedQueriesIssued": 61,
+    "targetedQueryResultsUsed": 59,
+    "queryCountBoundary": "青禾9；诺顶8；光梓10（其中2次输出未保留、未用于证据）；速显10；霖鼎10；欣旺达14。检索不证明来源穷尽。",
+    "fixedExactOriginalBodyTaskCount": 44,
+    "fixedSourceTaskCount": 60,
+    "confirmedActualTransactionCountInWindow": null,
+    "confirmedActualFinancingAmountInWindow": null
+  },
+  "preservation": {
+    "originalArticleObservations": 134,
+    "fixedArticleTasks": 60,
+    "fixedCrossMediaTasks": 3,
+    "fixedHumanWorkItems": 63,
+    "humanWorkItemsStillPending": 63,
+    "humanDecisionsAdded": 0,
+    "goldPromotions": 0,
+    "approvedCanonicalIdsAdded": 0,
+    "approvedAliasesAdded": 0,
+    "newQueueTasks": 0,
+    "frozenQueuePath": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "frozenQueueBlobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
+    "productionDataWrites": 0,
+    "runtimeCodeChanges": 0
+  },
+  "companyReadouts": {
+    "青禾晶元": {
+      "coverageSummary": "拟2.5亿元公告已完整提取18方；与Pre-IPO、3月及年度系列的对应仍待核。",
+      "nextEvidenceAction": "取得各方签署、缴款或完成文件，明确10/13方案与10/28 Pre-IPO及年度系列是否重叠。",
+      "findings": [
+        {
+          "sourceIds": [
+            "qinghe_amec_proposal"
+          ],
+          "text": "协议甲方18方提取完整，15家新列股东与3家原股东增资交叉吻合；仅代表拟认购名单。",
+          "scope": "proposed_contract_parties"
+        }
+      ]
+    },
+    "诺顶智能": {
+      "coverageSummary": "11月C仍为聚合/派生索引；www官网正文补实2023 B与2024 B+历史。",
+      "nextEvidenceAction": "取得诺顶或投资方针对2026 C轮的原始交易披露，核对金雨茂物实际出资基金、金额和日期。",
+      "findings": [
+        {
+          "sourceIds": [
+            "nuoding_official_history_www",
+            "nuoding_c_20261120_tianyancha_derived"
+          ],
+          "text": "官网可读内容仅支持历史B/B+，近期C的新增页仍是数据库派生索引；无精确交割日。",
+          "scope": "historical_body_and_recent_lead_separate"
+        }
+      ]
+    },
+    "光梓科技": {
+      "coverageSummary": "D+派生稿曾可读，另有数据库周报称E轮；标签和名单范围差异未解决。",
+      "nextEvidenceAction": "取得光梓或本轮投资方的原始文件，解决D+/E关系及参与机构范围，并确认实际认购载体。",
+      "findings": [
+        {
+          "sourceIds": [
+            "guangzi_tianyancha_derived_reprint",
+            "guangzi_20261103_zhangtong_weekly_e"
+          ],
+          "text": "D+链仅列财通资本；E周报列祥峰、九域、财通、交银国信私募。保留两组来源主张，不裁决同笔或另笔。",
+          "scope": "unresolved_round_label_and_participant_scope"
+        }
+      ]
+    },
+    "速显微": {
+      "coverageSummary": "D/D+原始交易披露仍缺；新增希荻微19.987%间接持股答复，轮次未分配。",
+      "nextEvidenceAction": "取得D、D+各自原始交易文件；另寻产权中心2.6106%老股转让原文，核对其与持股背景的关系。",
+      "findings": [
+        {
+          "sourceIds": [
+            "t4_suxian_sse_investor_ownership_reply"
+          ],
+          "text": "希荻微11/13答复通过佛山泓栖间接持有天津速显微19.987%（以登记为准）。9/17是问题日期，提问中的22%未被采用；答复不属法定披露，未分配给D或D+。",
+          "scope": "company_ownership_context_only"
+        },
+        {
+          "sourceIds": [
+            "t4_suxian_secondary_share_transfer_index"
+          ],
+          "text": "二次索引称6/9确定佛山泓栖为2.6106%老股转让成交人；精确价款被遮蔽，原始结果公告未取得。老股对价不计公司融资，成交人确定日不当作交割日。",
+          "scope": "secondary_share_transfer_lead_not_company_financing"
+        },
+        {
+          "sourceIds": [
+            "t4_suxian_halo_h1_vehicle_context_mirror"
+          ],
+          "text": "半年报镜像中的1亿元注册资本和99.99%持股属于佛山泓栖载体口径，不能记为速显融资金额或其股权比例。",
+          "scope": "investment_vehicle_context_only"
+        }
+      ]
+    },
+    "霖鼎光学": {
+      "coverageSummary": "7月C、11月C+仍为聚合/派生线索；新一轮媒体稿绝对日期及轮次未定。",
+      "nextEvidenceAction": "取得发行方或投资方原始披露，核实新一轮稿的绝对日期、C/C+对应关系和法律认购主体。",
+      "findings": [
+        {
+          "sourceIds": [
+            "t4_linding_feheadline_unallocated_round_story"
+          ],
+          "text": "工具返回摘要只称新一轮，并将君桐称为老股东继续跟投；未取得原始全文，绝对发布日期、轮次和独立采编均未核。作为公司级未分配线索保存。",
+          "scope": "unallocated_round_secondary_summary"
+        }
+      ]
+    },
+    "欣旺达动力": {
+      "coverageSummary": "C轮新增会计进展；C+天齐1.5亿已实施完成；C++待核；C+++已有付款及登记。",
+      "nextEvidenceAction": "补C轮各方付款或明确完成文件、阳光电源C+6.55亿元及北京理想汽车C++26.5亿元的原始完成披露。",
+      "findings": [
+        {
+          "sourceIds": [
+            "t4_sunwoda_h1_2026",
+            "t4_sunwoda_reserve_conversion_2026_039"
+          ],
+          "text": "半年报2026年6月权益变动表的16.798亿元现金对价与C轮匹配，但全部13方到账未直接证明；该月持股变化还可能含非现金定向转增。",
+          "scope": "accounting_progress_inference"
+        },
+        {
+          "sourceIds": [
+            "t4_sunwoda_tianqi_h1_2026",
+            "t4_sunwoda_tianqi_q3_2026_061"
+          ],
+          "text": "天齐C+单笔1.5亿元已由8/13签约连接至截至10/26披露实施完成；不将其扩展为整轮8.05亿元到账。",
+          "scope": "single_subscriber_implementation_progress"
+        }
+      ]
+    }
+  },
+  "research": {
+    "qinghe": {
+      "schemaVersion": 1,
+      "researchDate": "2026-11-30",
+      "company": "青禾晶元",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "baselineHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+      "targetResearchTopicId": "research-qinghe-proposal",
+      "primarySource": {
+        "sourceId": "t4_qinghe_amec_contract_parties",
+        "priorSourceId": "qinghe_amec_proposal",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-13/1225601964.PDF",
+        "title": "中微半导体设备（上海）股份有限公司关于公司对外投资暨关联交易的公告",
+        "documentNumber": "2026-088",
+        "publisher": "中微半导体设备（上海）股份有限公司／巨潮资讯",
+        "sourceKind": "official_statutory_announcement",
+        "accessEvidence": "live_parsed_pdf_text",
+        "publicationDate": "2026-10-13",
+        "boardApprovalDate": "2026-10-09",
+        "refs": [
+          "turn859502273view0",
+          "turn112628517view0"
+        ],
+        "visualPageInspectionCompleted": false,
+        "visualInspectionLimitation": "截图接口只返回ImageDisplayed文本占位，未获得可检视图像；名单以可读协议文本和前后表交叉核对。",
+        "independentNewReportingOrigin": false,
+        "sameExactUrlAsPriorSource": true,
+        "newEvidenceType": "previously_unextracted_contract_party_section_and_table_crosscheck"
+      },
+      "targetLegalName": "青禾晶元半导体科技（集团）股份有限公司",
+      "targetUnifiedSocialCreditCode": "91110113MA01TETA0G",
+      "proposedContractParties": [
+        {
+          "contractPartyOrder": 1,
+          "legalNameAsDisclosed": "厦门晶耀青元创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "1.5500",
+          "displayedShareIncrementWanGuCalculated": "1.5500",
+          "proposedAfterOwnershipPercent": "0.85714",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 2,
+          "legalNameAsDisclosed": "温州芯联智创股权投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.5167",
+          "displayedShareIncrementWanGuCalculated": "0.5167",
+          "proposedAfterOwnershipPercent": "0.28571",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 3,
+          "legalNameAsDisclosed": "四川发展科创股权投资基金合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.2583",
+          "displayedShareIncrementWanGuCalculated": "0.2583",
+          "proposedAfterOwnershipPercent": "0.14286",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 4,
+          "legalNameAsDisclosed": "北京英诺成长科创创业投资基金合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.1147",
+          "displayedShareIncrementWanGuCalculated": "0.1147",
+          "proposedAfterOwnershipPercent": "0.06343",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 5,
+          "legalNameAsDisclosed": "苏州同创战新创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.1938",
+          "displayedShareIncrementWanGuCalculated": "0.1938",
+          "proposedAfterOwnershipPercent": "0.10714",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 6,
+          "legalNameAsDisclosed": "宁波韦豪镇鑫一期创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.1292",
+          "displayedShareIncrementWanGuCalculated": "0.1292",
+          "proposedAfterOwnershipPercent": "0.07143",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 7,
+          "legalNameAsDisclosed": "上海襄聚昉硅创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "1.5500",
+          "displayedShareIncrementWanGuCalculated": "1.5500",
+          "proposedAfterOwnershipPercent": "0.85714",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 8,
+          "legalNameAsDisclosed": "天津滨海高新区海河清韦创芯股权投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.1292",
+          "displayedShareIncrementWanGuCalculated": "0.1292",
+          "proposedAfterOwnershipPercent": "0.07143",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 9,
+          "legalNameAsDisclosed": "海南锋喆投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0543",
+          "displayedShareIncrementWanGuCalculated": "0.0543",
+          "proposedAfterOwnershipPercent": "0.03000",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 10,
+          "legalNameAsDisclosed": "北京显智链二期创业投资基金（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0827",
+          "displayedShareIncrementWanGuCalculated": "0.0827",
+          "proposedAfterOwnershipPercent": "0.04571",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 11,
+          "legalNameAsDisclosed": "扬州正为嘉豪股权投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0723",
+          "displayedShareIncrementWanGuCalculated": "0.0723",
+          "proposedAfterOwnershipPercent": "0.04000",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 12,
+          "legalNameAsDisclosed": "深圳市星辰领航创业投资基金合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0465",
+          "displayedShareIncrementWanGuCalculated": "0.0465",
+          "proposedAfterOwnershipPercent": "0.02571",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 13,
+          "legalNameAsDisclosed": "上海沃赋启能创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0310",
+          "displayedShareIncrementWanGuCalculated": "0.0310",
+          "proposedAfterOwnershipPercent": "0.01714",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 14,
+          "legalNameAsDisclosed": "天津天创永钛海河智鑫创业投资基金合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.0465",
+          "displayedShareIncrementWanGuCalculated": "0.0465",
+          "proposedAfterOwnershipPercent": "0.02571",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 15,
+          "legalNameAsDisclosed": "厦门俱成秋实叁号创业投资合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": false,
+          "beforeShareholdingWanGu": "0.0000",
+          "beforeShareholdingValueBasis": "not_listed_in_before_table_interpreted_as_zero_for_arithmetic_only",
+          "proposedAfterShareholdingWanGu": "0.6975",
+          "displayedShareIncrementWanGuCalculated": "0.6975",
+          "proposedAfterOwnershipPercent": "0.38571",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 16,
+          "legalNameAsDisclosed": "厦门清科乐源创业投资基金合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": true,
+          "beforeShareholdingWanGu": "0.9121",
+          "beforeShareholdingValueBasis": "explicit_before_shareholder_table_value",
+          "proposedAfterShareholdingWanGu": "0.9457",
+          "displayedShareIncrementWanGuCalculated": "0.0336",
+          "proposedAfterOwnershipPercent": "0.52294",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 17,
+          "legalNameAsDisclosed": "北京清科和嘉二期投资管理合伙企业（有限合伙）",
+          "sourceShortName": null,
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": true,
+          "beforeShareholdingWanGu": "1.3018",
+          "beforeShareholdingValueBasis": "explicit_before_shareholder_table_value",
+          "proposedAfterShareholdingWanGu": "1.3499",
+          "displayedShareIncrementWanGuCalculated": "0.0481",
+          "proposedAfterOwnershipPercent": "0.74644",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": null,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        },
+        {
+          "contractPartyOrder": 18,
+          "legalNameAsDisclosed": "中微半导体（上海）有限公司",
+          "sourceShortName": "中微临港",
+          "roleAsReported": "本轮拟增资协议甲方／拟认购方",
+          "status": "proposed_not_paid_or_closed_by_this_announcement",
+          "existingShareholderInBeforeTable": true,
+          "beforeShareholdingWanGu": "11.8844",
+          "beforeShareholdingValueBasis": "explicit_before_shareholder_table_value",
+          "proposedAfterShareholdingWanGu": "12.7886",
+          "displayedShareIncrementWanGuCalculated": "0.9042",
+          "proposedAfterOwnershipPercent": "7.07183",
+          "cashSubscriptionRmb": null,
+          "cashSubscriptionUpperBoundRmb": 35000000,
+          "cashSubscriptionNotBacksolvedFromShares": true,
+          "approvedAlias": null,
+          "sourceLocators": [
+            "PDF印刷第14页／解析P13：协议主体甲方名单",
+            "增资前后股权表，印刷第6—13页／解析P5—P12"
+          ]
+        }
+      ],
+      "counterpartyCompleteness": {
+        "reportedCurrentParties": 18,
+        "extractedBeforeThisFollowup": 1,
+        "extractedAfterThisFollowup": 18,
+        "newlyExtractedNames": 17,
+        "remainingUnextractedNames": 0,
+        "basis": "协议主体明确列18方，前后股权表对应15家新列股东及3家原股东增资；不是从后来Pre-IPO品牌名单补齐。"
+      },
+      "amountAndStageAssertions": {
+        "proposedTotalCashRmb": 250000000,
+        "singlePartyUpperBoundRmb": 35000000,
+        "singlePartyLegalName": "中微半导体（上海）有限公司",
+        "preMoneyValuationRmb": 6750000000,
+        "valuationIsFinancingAmount": false,
+        "beforeRegisteredCapitalWanRmb": "174.3799",
+        "proposedAfterRegisteredCapitalWanRmb": "180.8385",
+        "proposedIncrementRegisteredCapitalWanRmb": "6.4586",
+        "registeredCapitalIsFinancingAmount": false,
+        "displayedShareIncrementTotalWanGu": "6.4586",
+        "displayedShareIncrementMatchesStatedRegisteredCapitalIncrement": true,
+        "shareDeltaIsArithmeticCheckNotPaymentEvidence": true,
+        "agreementSignedAtAnnouncement": false,
+        "agreementDate": null,
+        "exactPaymentDate": null,
+        "exactClosingDate": null,
+        "registrationDate": null,
+        "roundLabelInAnnouncement": null,
+        "closingConditionAsParaphrased": "满足或书面豁免全部先决条件后五个工作日内付款；协议约定以各投资方缴付增资款之日为该投资方交割日。",
+        "closingConditionIsNotObservedClosing": true
+      },
+      "excludedHistoricalInvestors": [
+        {
+          "legalName": "上海智微攀峰创业投资合伙企业（有限合伙）",
+          "reason": "公告明确此前2026年9月投资，不属于本次共同投资方"
+        },
+        {
+          "legalName": "嘉兴智微厚德创业投资合伙企业（有限合伙）",
+          "reason": "公告明确此前2026年9月投资，不属于本次共同投资方"
+        }
+      ],
+      "transactionLinkage": {
+        "sameTransactionWithOctober28PreIpoEstablished": false,
+        "sameTransactionWithMarchStrategicEstablished": false,
+        "annualCAndCPlusSeriesOverlapResolved": false,
+        "newApprovedEventId": null,
+        "newFinancingCount": null,
+        "doNotAggregateRelatedReportedAmounts": true,
+        "nameSimilarityIsNotApprovedBrandToFundMapping": true
+      },
+      "searchLog": {
+        "totalTargetedQueriesThisPass": 9,
+        "lastBoundedQueryBatch": [
+          "\"青禾晶元\" \"中微临港\" \"完成\" \"2026\" \"增资\"",
+          "\"青禾晶元\" \"2.5亿元\" \"Pre-IPO\" \"2026\"",
+          "site.isabersgroup.com \"增资\" \"2026\" \"10\""
+        ],
+        "priorBatchScope": "正式增资公告、Pre-IPO披露、韦豪投资方原页及增资完成/付款连接",
+        "outcome": "未取得明确将10/13拟增资、10/28Pre-IPO及年度系列对应为同笔交易的新增原始完成证据。",
+        "negativeResultIsNotNoFinancing": true,
+        "sameAnnouncementSearchFragmentsAndReprintsNotIndependentSources": true,
+        "currentInvestorPageRevisit": "https://www.inno-chip.cn/1186.html 本次直接访问失败；保留此前已读正文证据，不倒改历史访问状态。",
+        "secondaryConflictingDateLead": "一条10/20二次转载把约5亿元战略融资写为10月初，与公司3/24披露时间冲突；仅作日期风险线索，不新增10月5亿交易。"
+      },
+      "humanDecisionsAdded": 0,
+      "goldPromotions": 0,
+      "approvedAliasesAdded": 0,
+      "newQueueTasks": 0
+    },
+    "nuodingGuangzi": {
+      "schemaVersion": 1,
+      "researchPacketId": "research-t4-nuoding-guangzi-20261130",
+      "checkedAtUTC": "2026-12-01T01:02:59Z",
+      "researchDateLocal": "2026-11-30",
+      "researchTimezone": "America/New_York",
+      "baseline": {
+        "pullRequest": 693,
+        "head": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+        "priorResearchFile": "uncovered-six-research-20261130.json",
+        "mainReviewFile": "docs/prelisting-company-event-review-20261130.json"
+      },
+      "dateWindow": {
+        "start": "2025-12-01",
+        "end": "2026-11-30",
+        "inclusive": true
+      },
+      "scope": {
+        "companies": [
+          "诺顶智能",
+          "光梓科技"
+        ],
+        "researchOnly": true,
+        "notForAutomatedIngestion": true,
+        "humanReviewStatus": "not_adjudicated",
+        "primaryCurrentRoundDisclosuresLocated": 0,
+        "absenceOfFinancingClaimed": false,
+        "exactClosingDatesAssigned": 0,
+        "canonicalEventsCreated": 0,
+        "fixedSourceTasksAdded": 0,
+        "institutionAliasesChanged": 0,
+        "goldChanges": 0,
+        "remoteChanges": 0,
+        "oldFilesChanged": 0
+      },
+      "findings": [
+        {
+          "company": "诺顶智能",
+          "summary": "新取得 www 官网公司历史正文，可补 2023 B、2024 B+ 的发行方历史证据；原无 www URL 仍超时。2026 C 轮新增数据库派生稿索引，仍未定位发行方、金雨茂物或独立原采编正文。",
+          "recentRoundEvidenceState": "aggregator_and_database_derived_leads_primary_not_found",
+          "materialLimits": [
+            "11/12 天眼查信息日、11/13 聚合库披露日、11/20 转载页面日不能互换或用作交割日。",
+            "官网历史表述中的创立于 2016 年与 2020 年正式运营和销售不是同一日期类型。"
+          ]
+        },
+        {
+          "company": "光梓科技",
+          "summary": "AIGBK 原有 D+ 线索已取得正文，明确来自天眼查信息与证券之星整理；另发现张通社科技 11/3 周报把 10/27 光梓融资写为 E 轮，并列四家投资方。两链均自述依赖数据库，构成轮次与参与方范围冲突，不能自动判定为同一交易或独立新一轮。",
+          "recentRoundEvidenceState": "database_derived_reporting_with_round_label_conflict_primary_not_found",
+          "materialLimits": [
+            "D+ 与 E 不作人工裁决，不合并投资人名单。",
+            "未获得公司或投资方对本轮的原始披露；官网只有标题，没有可读正文。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "nuoding_official_history_www",
+          "company": "诺顶智能",
+          "proposedAction": "add_supplemental_source",
+          "url": "https://www.top-leading.com/about.html",
+          "publisherDomain": "www.top-leading.com",
+          "title": "公司简介-高精度固晶设备厂家-压合机厂家推荐-诺顶智能",
+          "sourceKind": "issuer_official_company_history",
+          "accessEvidence": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn346136326view0",
+              "turn933723644view2"
+            ],
+            "searchRefs": [
+              "turn409149472search0"
+            ],
+            "lineCount": 381,
+            "checkedAtUTC": "2026-12-01T01:02:59Z",
+            "note": "第二次点击联系我们仍回到同一公司简介 URL；输出为 382 行，含新增 URL 行。"
+          },
+          "dateEvidence": {
+            "publicationDate": null,
+            "reportedEventYears": [
+              "2022",
+              "2023",
+              "2024"
+            ],
+            "latestVisibleHistoryYear": "2025"
+          },
+          "shortAnchors": [
+            {
+              "text": "完成深创投、中车时代、复星等机构B轮融资",
+              "location": "turn346136326view0 L245-L251"
+            },
+            {
+              "text": "完成国投创业B＋轮融资",
+              "location": "turn346136326view0 L253-L260"
+            }
+          ],
+          "claims": [
+            {
+              "eventYear": "2022",
+              "roundRaw": "A轮",
+              "investorNamesRaw": [
+                "中芯聚源",
+                "政府产业基金"
+              ],
+              "roleRaw": "完成…A轮",
+              "amount": null,
+              "amountScope": "not_disclosed_in_history_item",
+              "stageRaw": "完成",
+              "exactClosingDate": null
+            },
+            {
+              "eventYear": "2023",
+              "roundRaw": "B轮",
+              "investorNamesRaw": [
+                "深创投",
+                "中车时代",
+                "复星等机构"
+              ],
+              "roleRaw": "完成…机构B轮融资",
+              "amount": null,
+              "amountScope": "not_disclosed_in_history_item",
+              "stageRaw": "完成",
+              "exactClosingDate": null
+            },
+            {
+              "eventYear": "2024",
+              "roundRaw": "B＋轮",
+              "investorNamesRaw": [
+                "国投创业"
+              ],
+              "roleRaw": "完成国投创业B＋轮融资",
+              "amount": null,
+              "amountScope": "not_disclosed_in_history_item",
+              "stageRaw": "完成",
+              "exactClosingDate": null
+            }
+          ],
+          "identityEvidence": {
+            "brandRaw": "诺顶智能",
+            "companyNamesRaw": [
+              "诺顶智能科技有限公司",
+              "广州诺顶智能科技有限公司长沙分公司"
+            ],
+            "locations": [
+              "turn346136326view0 L290",
+              "turn346136326view0 L296"
+            ],
+            "assessment": "发行方网页在同页呈现品牌、公司称谓与长沙分公司全称，是身份核对上下文；不能仅据分公司字符串裁定当前融资法律主体或投资载体。"
+          },
+          "windowStatus": "historical_financing_outside_window",
+          "independentReportingDecision": "not_adjudicated",
+          "limitations": [
+            "不是 2026 C 轮公告。",
+            "不得把 www URL 的成功访问回写为无 www 精确 URL 已取得正文。",
+            "未观察到两 URL 的 canonical 或重定向关系。",
+            "页面中的 2016 创立、2020 正式运营和销售只按原日期语义记录。"
+          ]
+        },
+        {
+          "sourceId": "nuoding_official_history",
+          "company": "诺顶智能",
+          "proposedAction": "append_access_attempt_only",
+          "url": "https://top-leading.com/about.html",
+          "sourceKind": "issuer_official_company_history",
+          "accessEvidence": {
+            "status": "timeout",
+            "directBodyAvailable": false,
+            "sourceRefs": [
+              "turn822195975view1"
+            ],
+            "checkedAtUTC": "2026-12-01T01:02:59Z"
+          },
+          "limitations": [
+            "旧记录仍为索引可用、精确 URL 正文超时；新增 www 来源单列。"
+          ]
+        },
+        {
+          "sourceId": "nuoding_c_20261120_tianyancha_derived",
+          "company": "诺顶智能",
+          "proposedAction": "add_supplemental_source",
+          "url": "https://www.aigbk.com/article/nuoding_intelligent_c_round_financing_jinyu_maowu/",
+          "publisherDomain": "www.aigbk.com",
+          "sourceKind": "third_party_reprint_of_database_derived_item",
+          "accessEvidence": {
+            "status": "search_index_text_available_direct_open_timeout",
+            "directBodyAvailable": false,
+            "sourceRefs": [
+              "turn346136326view1"
+            ],
+            "searchRefs": [
+              "turn622230246search6",
+              "turn346136326search2"
+            ],
+            "checkedAtUTC": "2026-12-01T01:02:59Z"
+          },
+          "dateEvidence": {
+            "pagePublicationDateTimeRaw": "2026-11-20 20:10:21",
+            "publicationTimezone": null,
+            "attributedDatabaseInformationDate": "2026-11-12",
+            "exactClosingDate": null
+          },
+          "roundRaw": "C轮",
+          "amount": null,
+          "amountScope": "not_disclosed",
+          "investorRolesRaw": [
+            {
+              "nameRaw": "金雨茂物",
+              "roleRaw": "参与投资的机构包括",
+              "roleNormalized": null
+            }
+          ],
+          "transactionStage": {
+            "stageRaw": null,
+            "note": "索引按融资信息转述，不据此标注已经交割。"
+          },
+          "shortAnchors": [
+            {
+              "text": "根据天眼查APP于11月12日公布的信息整理",
+              "location": "turn622230246search6"
+            }
+          ],
+          "identityEvidence": {
+            "trackingNameRaw": "诺顶智能",
+            "legalNameRaw": "广州诺顶智能科技有限公司",
+            "bridgeSource": "同一派生稿的标题与正文",
+            "status": "source_attributed_bridge_not_approved_identity"
+          },
+          "reportedOriginChain": [
+            "天眼查APP",
+            "证券之星据公开信息整理",
+            "AIGBK转载"
+          ],
+          "windowStatus": "within_window_lead",
+          "independentReportingDecision": "not_adjudicated",
+          "limitations": [
+            "这是新增索引线索，未取得精确页面正文。",
+            "不构成发行方或投资方独立原始披露。",
+            "金雨茂物只是该来源使用的机构称谓，实际法律出资主体不明。",
+            "不把 11/12 信息日、11/13 聚合披露日或 11/20 发布日赋为交割日。"
+          ]
+        },
+        {
+          "sourceId": "jolmo_official_home_identity",
+          "company": "诺顶智能",
+          "proposedAction": "research_context_only",
+          "url": "https://www.jolmo.net/",
+          "sourceKind": "investor_manager_official_homepage",
+          "accessEvidence": {
+            "status": "indexed_text_available_direct_open_502",
+            "directBodyAvailable": false,
+            "sourceRefs": [
+              "turn409149472view0",
+              "turn602232470view0"
+            ],
+            "searchRefs": [
+              "turn822195975search0"
+            ],
+            "attempts": [
+              {
+                "exactUrl": "https://www.jolmo.net/",
+                "status": "502_bad_gateway",
+                "ref": "turn409149472view0"
+              },
+              {
+                "exactUrl": "http://www.jolmo.net/",
+                "reportedFetchUrl": "https://www.jolmo.net/",
+                "status": "502_bad_gateway",
+                "ref": "turn602232470view0"
+              }
+            ]
+          },
+          "identityContext": {
+            "brandRaw": "金雨茂物",
+            "managerLegalNameRaw": "金雨茂物投资管理股份有限公司",
+            "formerManagerNameRaw": "江苏金茂投资管理股份有限公司",
+            "stockCodeRaw": "834960",
+            "actualSubscriptionEntity": null
+          },
+          "shortAnchors": [
+            {
+              "text": "金雨茂物投资管理股份有限公司",
+              "location": "turn822195975search0"
+            }
+          ],
+          "limitations": [
+            "官网索引的管理人身份信息不能证明诺顶 C 轮实际出资法律主体。",
+            "未在已返回官网索引中定位本次交易，不能推断没有参与。"
+          ]
+        },
+        {
+          "sourceId": "nuoding_official_news_202611_checked",
+          "company": "诺顶智能",
+          "proposedAction": "record_bounded_official_site_inspection",
+          "url": "https://www.top-leading.com/news.html",
+          "sourceKind": "issuer_official_news_directory",
+          "accessEvidence": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn602232470view1"
+            ],
+            "lineCount": 223
+          },
+          "shortAnchors": [
+            {
+              "text": "2026-11-20 SOC分选设备在封测自动化升级中的技术定位",
+              "location": "turn602232470view1 L157"
+            }
+          ],
+          "observedCoverage": "本页返回 11/20 与 11/13 产品工艺文章，未见 C 轮融资条目。",
+          "limitations": [
+            "目录有分页；这不是官网历史全部内容的穷尽证明。",
+            "不得把工艺文章日期当融资日期。"
+          ]
+        },
+        {
+          "sourceId": "nuoding_official_news_page2_checked",
+          "company": "诺顶智能",
+          "proposedAction": "record_bounded_official_site_inspection",
+          "url": "https://www.top-leading.com/news-8-2.html",
+          "sourceKind": "issuer_official_news_directory",
+          "accessEvidence": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn933723644view0"
+            ],
+            "lineCount": 224
+          },
+          "observedCoverage": "返回 11/13、11/06 产品工艺条目，未见 C 轮融资条目。",
+          "limitations": [
+            "没有从标题或目录缺失推断融资不存在。"
+          ]
+        },
+        {
+          "sourceId": "nuoding_official_news_page3_checked",
+          "company": "诺顶智能",
+          "proposedAction": "record_bounded_official_site_inspection",
+          "url": "https://www.top-leading.com/news-8-3.html",
+          "sourceKind": "issuer_official_news_directory",
+          "accessEvidence": {
+            "status": "readable_text_with_stale_crawl_warning",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn933723644view1"
+            ],
+            "lineCount": 258,
+            "crawlAgeRaw": "7 months ago"
+          },
+          "observedCoverage": "页面返回 2026/3/13 与 2/26 工艺条目，与邻页的 11 月内容衔接不完整。",
+          "limitations": [
+            "存在抓取版本或缓存不一致风险，不能断言已连续检查完整新闻时间线。"
+          ]
+        },
+        {
+          "sourceId": "guangzi_tianyancha_derived_reprint",
+          "company": "光梓科技",
+          "proposedAction": "supplement_existing_source_with_direct_body_access",
+          "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/",
+          "publisherDomain": "www.aigbk.com",
+          "sourceKind": "third_party_reprint_of_database_derived_item",
+          "accessEvidence": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn346136326view2"
+            ],
+            "searchRefs": [
+              "turn622230246search9",
+              "turn822195975search7"
+            ],
+            "lineCount": 35,
+            "previousStatus": "search_index_text_only"
+          },
+          "dateEvidence": {
+            "pagePublicationDateTimeRaw": "2026-11-03 20:06:01",
+            "publicationTimezone": null,
+            "attributedDatabaseInformationDate": "2026-10-26",
+            "exactClosingDate": null
+          },
+          "roundRaw": "D+轮",
+          "amount": null,
+          "amountScope": "not_disclosed",
+          "investorRolesRaw": [
+            {
+              "nameRaw": "财通资本",
+              "roleRaw": "参与投资的机构包括",
+              "roleNormalized": null
+            }
+          ],
+          "transactionStage": {
+            "stageRaw": null,
+            "note": "数据库融资条目转述；无独立签约或交割日期。"
+          },
+          "shortAnchors": [
+            {
+              "text": "根据天眼查APP于10月26日公布的信息整理",
+              "location": "turn346136326view2 L18"
+            },
+            {
+              "text": "证券之星据公开信息整理",
+              "location": "turn346136326view2 L21"
+            }
+          ],
+          "identityEvidence": {
+            "trackingNameRaw": "光梓科技",
+            "legalNameRaw": "光梓信息科技（上海）有限公司",
+            "bridgeSource": "同一页面标题与正文",
+            "status": "source_attributed_bridge_not_approved_identity"
+          },
+          "reportedOriginChain": [
+            "天眼查APP",
+            "证券之星据公开信息整理",
+            "AIGBK转载"
+          ],
+          "windowStatus": "within_window_lead",
+          "independentReportingDecision": "not_adjudicated",
+          "limitations": [
+            "正文可读的升级不改变其数据库派生性质。",
+            "没有获得证券之星精确原发 URL 或天眼查原始条目正文。",
+            "没有本轮实际出资基金、公司披露或交割证据。"
+          ]
+        },
+        {
+          "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+          "company": "光梓科技",
+          "proposedAction": "add_conflicting_source_no_event_adjudication",
+          "url": "https://m.sohu.com/a/1096504219_546816",
+          "publisherDomain": "m.sohu.com",
+          "publisherAccountRaw": "张通社科技",
+          "title": "上海交大教授，拿下数千万元融资 | 上海融资周报",
+          "sourceKind": "publisher_weekly_report_explicitly_based_on_financing_database",
+          "accessEvidence": {
+            "status": "readable_text",
+            "directBodyAvailable": true,
+            "sourceRefs": [
+              "turn822195975view0"
+            ],
+            "searchRefs": [
+              "turn622230246search5",
+              "turn822195975search6",
+              "turn409149472search2"
+            ]
+          },
+          "dateEvidence": {
+            "publicationDateTimeRaw": "2026-11-03 11:54",
+            "publicationTimezone": null,
+            "reportedTransactionNewsDate": "2026-10-27",
+            "reportedDateRole": "周报正文称 10 月 27 日完成融资，未明示精确交割日期",
+            "exactClosingDate": null
+          },
+          "roundRaw": "E轮",
+          "amount": null,
+          "amountScope": "not_disclosed_for_guangzi_item",
+          "investorRolesRaw": [
+            {
+              "nameRaw": "祥峰投资",
+              "roleRaw": "共同投资",
+              "roleNormalized": null
+            },
+            {
+              "nameRaw": "九域投资",
+              "roleRaw": "共同投资",
+              "roleNormalized": null
+            },
+            {
+              "nameRaw": "财通资本",
+              "roleRaw": "共同投资",
+              "roleNormalized": null
+            },
+            {
+              "nameRaw": "交银国信私募",
+              "roleRaw": "共同投资",
+              "roleNormalized": null
+            }
+          ],
+          "transactionStage": {
+            "stageRaw": "完成",
+            "stageEvidence": "周报转述融资数据库",
+            "exactClosingDate": null
+          },
+          "shortAnchors": [
+            {
+              "text": "光梓科技完成E轮融资",
+              "location": "turn822195975view0 L90-L91"
+            },
+            {
+              "text": "张通社Link数据库",
+              "location": "turn822195975view0 L10,L16"
+            }
+          ],
+          "reportedOrigin": [
+            "张通社Link数据库",
+            "加冕研究院"
+          ],
+          "identityEvidence": {
+            "trackingNameRaw": "光梓科技",
+            "legalNameApproved": null,
+            "status": "no_new_approved_identity_bridge"
+          },
+          "windowStatus": "within_window_conflicting_lead",
+          "independentReportingDecision": "not_adjudicated",
+          "limitations": [
+            "这是有署名账号的可读周报，但自述基于数据库，不能直接升级为独立原采编或交易当事方公告。",
+            "整篇标题的数千万元针对其他公司，不能赋给光梓。",
+            "与 D+ 记录是否同一交易未定，四家参与者不能与另链合并为已确认投资人。",
+            "共同投资不能进一步推定领投、跟投或各家金额。"
+          ]
+        },
+        {
+          "sourceId": "guangzi_zhangtong_weekly_sina_syndication_lead",
+          "company": "光梓科技",
+          "proposedAction": "lineage_context_only",
+          "url": "https://t.cj.sina.com.cn/articles/view/6517029999/18471fc6f00101icgi",
+          "sourceKind": "same_title_syndicated_weekly_report_search_result",
+          "accessEvidence": {
+            "status": "search_result_only_not_opened",
+            "directBodyAvailable": false,
+            "searchRefs": [
+              "turn409149472search1"
+            ]
+          },
+          "likelyRelatedSourceId": "guangzi_20261103_zhangtong_weekly_e",
+          "limitations": [
+            "同题周报的另一发布渠道线索，不计为第二条独立交易证据。",
+            "未直接打开确认正文或 canonical 关系。"
+          ]
+        },
+        {
+          "sourceId": "guangzi_official_home",
+          "company": "光梓科技",
+          "proposedAction": "append_access_attempt_only",
+          "url": "https://www.photonic-tech.cn/",
+          "title": "Photonic Tech | High-Speed Optical Interconnect ICs",
+          "sourceKind": "issuer_official_website",
+          "accessEvidence": {
+            "status": "no_readable_lines",
+            "directBodyAvailable": false,
+            "sourceRefs": [
+              "turn822195975view2"
+            ],
+            "lineCount": 0
+          },
+          "limitations": [
+            "英文站点标题不能单独完成与中文法律主体、跟踪简称的身份认定。",
+            "未取得公司融资公告正文。"
+          ]
+        }
+      ],
+      "identityResearch": [
+        {
+          "company": "诺顶智能",
+          "claimedLegalNameRaw": "广州诺顶智能科技有限公司",
+          "supportingSourceIds": [
+            "nuoding_c_20261120_tianyancha_derived",
+            "nuoding_official_history_www"
+          ],
+          "additionalContext": {
+            "url": "https://m.pedaily.cn/vc/company/663627.html",
+            "searchRef": "turn822195975search10",
+            "status": "search_index_only_not_opened",
+            "bridgeRaw": "广州诺顶智能科技有限公司（简称诺顶智能）"
+          },
+          "assessment": "数据库派生稿与聚合档案明确连接简称和法律全名；官网为品牌、公司称谓与分公司全名的补充上下文。未将该研究关系写成批准别名。",
+          "approvedIdentity": null
+        },
+        {
+          "company": "光梓科技",
+          "claimedLegalNameRaw": "光梓信息科技（上海）有限公司",
+          "supportingSourceIds": [
+            "guangzi_tianyancha_derived_reprint"
+          ],
+          "assessment": "可读派生稿同页连接简称和法律全名，但未取得发行方或登记机关对本次融资主体的披露。没有把同音、相似名称或英文站点标题自动归一。",
+          "approvedIdentity": null,
+          "actualSubscriptionEntities": null
+        }
+      ],
+      "conflicts": [
+        {
+          "conflictId": "guangzi_october2026_round_label_and_participant_scope",
+          "company": "光梓科技",
+          "linkedResearchTopicId": "research-six-07",
+          "sourceClaims": [
+            {
+              "sourceId": "guangzi_tianyancha_derived_reprint",
+              "roundRaw": "D+轮",
+              "date": "2026-10-26",
+              "dateType": "attributed_database_information_date",
+              "participantsRaw": [
+                "财通资本"
+              ]
+            },
+            {
+              "sourceId": "guangzi_dplus_aggregated_date",
+              "roundRaw": "D+轮",
+              "date": "2026-10-27",
+              "dateType": "prior_aggregate_directory_date",
+              "sourceFromPriorResearch": true
+            },
+            {
+              "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+              "roundRaw": "E轮",
+              "date": "2026-10-27",
+              "dateType": "reported_transaction_news_date_not_verified_closing",
+              "participantsRaw": [
+                "祥峰投资",
+                "九域投资",
+                "财通资本",
+                "交银国信私募"
+              ]
+            }
+          ],
+          "assessment": "日期与品牌接近，轮次标签和名单范围存在差异。现有证据不能决定其为同一融资不同标签、不同交易或数据库差错。",
+          "sameEventDecision": "not_adjudicated",
+          "roundDecision": "not_adjudicated",
+          "participantUnionPermitted": false,
+          "newConfirmedEventRecommended": false
+        },
+        {
+          "conflictId": "nuoding_founding_vs_operating_date_type",
+          "company": "诺顶智能",
+          "sourceClaims": [
+            {
+              "sourceId": "nuoding_official_history_www",
+              "value": "2016",
+              "dateType": "founded_as_stated_by_issuer"
+            },
+            {
+              "sourceId": "nuoding_official_history_www",
+              "value": "2020",
+              "dateType": "started_formal_operations_and_sales"
+            },
+            {
+              "url": "https://exhibitors.cioe.cn/jtycn/zs79968.html",
+              "searchRef": "turn822195975search3",
+              "status": "search_index_only_not_opened",
+              "value": "2020",
+              "dateType": "third_party_exhibitor_founded_claim"
+            }
+          ],
+          "assessment": "保留来源词义。第三方成立表述与发行方运营节点可能混用，不能据此改写工商成立时间，也不影响 C 轮交割日期为空。",
+          "identityOrDateAdjudication": "not_adjudicated"
+        }
+      ],
+      "topicUpdateProposals": [
+        {
+          "company": "诺顶智能",
+          "researchTopicId": "research-six-00",
+          "sourceIdsToAdd": [
+            "nuoding_c_20261120_tianyancha_derived"
+          ],
+          "proposedEvidenceState": "aggregator_and_database_derived_leads_primary_not_found",
+          "proposedDateEvidence": {
+            "existingAggregateDisclosureDate": "2026-11-13",
+            "attributedDatabaseInformationDate": "2026-11-12",
+            "laterDerivedPagePublicationDate": "2026-11-20",
+            "exactClosingDate": null
+          },
+          "investorRolePolicy": "仅按新来源保留金雨茂物／参与投资的机构包括，不增加领投、跟投或法律基金身份。",
+          "amount": null,
+          "humanReviewStatus": "not_adjudicated"
+        },
+        {
+          "company": "诺顶智能",
+          "researchTopicId": "research-six-01",
+          "sourceIdsToAdd": [
+            "nuoding_official_history_www"
+          ],
+          "proposedEvidenceState": "historical_issuer_statement_direct_body_available_on_supplemental_www_url",
+          "windowStatus": "outside_window",
+          "exactClosingDate": null,
+          "preserveOldSourceAccessStatus": true,
+          "humanReviewStatus": "not_adjudicated"
+        },
+        {
+          "company": "诺顶智能",
+          "researchTopicId": "research-six-02",
+          "sourceIdsToAdd": [
+            "nuoding_official_history_www"
+          ],
+          "proposedEvidenceState": "historical_issuer_statement_direct_body_available_on_supplemental_www_url",
+          "windowStatus": "outside_window",
+          "exactClosingDate": null,
+          "preserveOldSourceAccessStatus": true,
+          "humanReviewStatus": "not_adjudicated"
+        },
+        {
+          "company": "光梓科技",
+          "researchTopicId": "research-six-07",
+          "sourceIdsToAdd": [
+            "guangzi_20261103_zhangtong_weekly_e"
+          ],
+          "sourceAccessToSupplement": [
+            "guangzi_tianyancha_derived_reprint"
+          ],
+          "proposedEvidenceState": "database_derived_reporting_with_round_label_conflict_primary_not_found",
+          "proposedCoverageSummary": "D+ 派生稿取得正文；另有数据库周报称 10/27 E 轮及四家共同投资，轮次与参与方范围待核。",
+          "conflictIds": [
+            "guangzi_october2026_round_label_and_participant_scope"
+          ],
+          "preserveExistingRoundAsLead": "D+轮",
+          "alternativeRoundAsSourceAttributedClaim": "E轮",
+          "separateConfirmedEventRecommended": false,
+          "exactClosingDate": null,
+          "investorRolePolicy": "D+ 来源的财通资本与 E 来源四家共同投资分别保存，不作跨来源并集。",
+          "humanReviewStatus": "not_adjudicated"
+        }
+      ],
+      "additionalAccessAndExcludedContext": [
+        {
+          "url": "https://top-leading.com/",
+          "status": "timeout",
+          "sourceRef": "turn409149472view1",
+          "reason": "非 www 官网首页本次不可读。"
+        },
+        {
+          "url": "https://www.top-leading.com/en/news.html",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn409149472search6",
+          "reason": "多个不同标题重复国投历史融资摘要，疑似模板片段重复，不给每条标题赋融资事件。"
+        },
+        {
+          "url": "https://pitchhub.36kr.com/organization/1678252220904455",
+          "status": "search_index_only_not_opened",
+          "sourceRefs": [
+            "turn622230246search1",
+            "turn822195975search1",
+            "turn346136326search0"
+          ],
+          "reason": "金雨茂物档案含诺顶 C 轮组合项，仍是聚合库，不作为原始披露。"
+        },
+        {
+          "url": "https://www.vertexventures.cn/",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn409149472search3",
+          "reason": "祥峰官网检索返回首页，未定位光梓本轮原始披露；不把首页未出现等同没有投资。"
+        },
+        {
+          "url": "https://www.bocommtrust.com/contents/2025/12/10-df1f53624a734861bcdb9c9009c51f55.html",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn409149472search5",
+          "reason": "交银国信私募基金管理有限公司身份上下文，非光梓交易公告，不能据此确定出资载体。"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/app/sehk/2025/107750/documents/sehk25093002640.pdf#page=241",
+          "status": "search_result_only_not_opened",
+          "sourceRef": "turn409149472search8",
+          "reason": "其他公司的祥峰主体定义不能移植为光梓本轮出资主体。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-10-13/243963_20251013_B0Q9.pdf#page=155",
+          "status": "search_result_only_not_opened",
+          "sourceRef": "turn622230246search10",
+          "reason": "既有股权金融资产公允价值，不是 2026 光梓融资额，且披露日早于窗口。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-03-28/1219427333.PDF#page=107",
+          "status": "search_result_only_not_opened",
+          "sourceRef": "turn409149472search7",
+          "reason": "历史关联方定义，不能证明光梓本轮融资。"
+        },
+        {
+          "url": "https://gdstc.gd.gov.cn/attachment/0/592/592221/4769381.pdf#page=181",
+          "status": "search_result_only_not_opened",
+          "sourceRef": "turn622230246search11",
+          "reason": "政府名单中法律名称线索，非融资公告。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/attachment/7/7758/7758183/10106408.pdf#page=26",
+          "status": "search_result_only_not_opened",
+          "sourceRef": "turn346136326search8",
+          "reason": "高新企业名单不是 C 轮交易证据。"
+        },
+        {
+          "url": "https://huacheng.gz-cmc.com/pages/2026/06/16/00af56403c1c4cd5a79d37b9ca71a095.html",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn346136326search6",
+          "reason": "招商大会与项目展示不能代替签约、入股或交割证据。"
+        },
+        {
+          "url": "https://shangdaovc.icoc.me/h-nd-11047.html?m49pageno=2",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn346136326search4",
+          "reason": "历史 B 轮转述；搜索结果中的盖科／通州湾海金基金属于别家公司，不能移植到诺顶。"
+        },
+        {
+          "url": "https://m.sfccn.com/2023/12-27/1OMDE1MjVfMTg4NjE1OA.html",
+          "status": "search_index_only_not_opened",
+          "sourceRef": "turn346136326search5",
+          "reason": "2023 B 轮历史稿，非 2026 C 轮证据。"
+        }
+      ],
+      "searchLog": {
+        "engine": "system1_search_query",
+        "uniqueQueryCountByCompany": {
+          "诺顶智能": 8,
+          "光梓科技": 10
+        },
+        "queries": [
+          {
+            "id": "N1",
+            "company": "诺顶智能",
+            "q": "\"诺顶智能\" \"金雨茂物\" -site:vc.pedaily.cn -site:pitchhub.36kr.com",
+            "recency": 365,
+            "resultState": "inspected"
+          },
+          {
+            "id": "N2",
+            "company": "诺顶智能",
+            "q": "\"top-leading\" \"C轮\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G1",
+            "company": "光梓科技",
+            "q": "\"光梓\" \"财通资本\" -site:pitchhub.36kr.com -site:vc.pedaily.cn",
+            "recency": 365,
+            "resultState": "inspected"
+          },
+          {
+            "id": "G2",
+            "company": "光梓科技",
+            "q": "\"光梓信息科技\" \"财通\" 投资 基金",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N3",
+            "company": "诺顶智能",
+            "q": "\"金雨茂物\" 官网 诺顶",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N4",
+            "company": "诺顶智能",
+            "q": "\"广州诺顶智能科技有限公司\" \"2026\" 投资 金雨",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G3",
+            "company": "光梓科技",
+            "q": "\"光梓科技\" \"E轮\" \"祥峰\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G4",
+            "company": "光梓科技",
+            "q": "\"光梓\" \"财通\" \"基金\" \"2026\" -site:pedaily.cn -site:pitchhub.36kr.com -site:aigbk.com",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N5",
+            "company": "诺顶智能",
+            "q": "site:jolmo.net \"诺顶\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N6",
+            "company": "诺顶智能",
+            "q": "site:top-leading.com \"广州诺顶\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G5",
+            "company": "光梓科技",
+            "q": "\"光梓\" \"祥峰投资\" -site:sohu.com -site:pitchhub.36kr.com",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G6",
+            "company": "光梓科技",
+            "q": "\"光梓\" \"交银国信\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N7",
+            "company": "诺顶智能",
+            "q": "\"诺顶智能\" \"金雨茂物\" site:gov.cn",
+            "resultState": "inspected"
+          },
+          {
+            "id": "N8",
+            "company": "诺顶智能",
+            "q": "\"广州诺顶\" \"金茂\" 投资",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G7",
+            "company": "光梓科技",
+            "q": "site:ctsec.com \"光梓\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G8",
+            "company": "光梓科技",
+            "q": "site:vertexventures.cn \"光梓\"",
+            "resultState": "inspected"
+          },
+          {
+            "id": "G9",
+            "company": "光梓科技",
+            "q": "\"光梓\" \"财通创新\"",
+            "resultState": "executed_output_not_retained_due_context_truncation",
+            "usedAsEvidence": false
+          },
+          {
+            "id": "G10",
+            "company": "光梓科技",
+            "q": "site:photonic-tech.cn \"光梓信息\"",
+            "resultState": "executed_output_not_retained_due_context_truncation",
+            "usedAsEvidence": false
+          }
+        ],
+        "boundedFollowups": [
+          "诺顶官网 www 历史页直读与官方新闻目录第 1、2、3 页。",
+          "金雨茂物官方首页 HTTP/HTTPS 访问状态。",
+          "直接读取已有光梓 AIGBK 与新发现张通社周报。"
+        ],
+        "stopReason": "两家公司均完成 8 条可审阅的新定向检索；光梓另执行 2 条但输出未保留，未据其作结论。发行方与投资方检索未取得近期轮次原始披露，继续宽泛搜索重复聚合稿的边际收益有限，按研究预算收束。",
+        "coverageClaim": "bounded_research_not_exhaustive"
+      },
+      "outsideWindowNewPublicationSources": [],
+      "handoff": {
+        "prioritize": [
+          "将光梓 D+／E 差异写成来源冲突，保留未裁决状态。",
+          "补光梓原有转载来源的正文可读状态，不把来源质量同步升级。",
+          "诺顶新增 www 官网来源单列，用于历史 B／B+；保持原精确 URL 的超时记录。",
+          "C 轮日期链分栏、角色原词分来源保存；所有精确交割日期继续为空。"
+        ],
+        "pendingEvidence": [
+          "诺顶 C 轮发行方、金雨茂物或原采编正文。",
+          "光梓公司、财通资本或其他声称投资机构对本次轮次的明确披露，以及 E 与 D+ 的同异事件证据。"
+        ],
+        "rootCitationRequirement": "父代理若要引用本包网页，应自己打开相应 URL 或检索验证后再在最终面向用户答复中使用来源。"
+      }
+    },
+    "suxianLinding": {
+      "schemaVersion": "v1",
+      "researchDate": "2026-11-30",
+      "checkedAtUtc": "2026-12-01T01:03:36Z",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "title": "VCIQ #693 第四轮定向补证：速显微与霖鼎光学",
+      "baselineSourceHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132",
+      "dateWindow": {
+        "start": "2025-12-01",
+        "end": "2026-11-30",
+        "userTimezone": "America/New_York",
+        "windowBasis": "延用主表研究窗；UTC 已到12月1日不滚动主表窗口"
+      },
+      "priorFilesRead": [
+        "/workspace/scratch/db9ef31952b2/uncovered-six-research-20261130.json",
+        "docs/prelisting-company-event-review-20261130.json"
+      ],
+      "scope": [
+        "速显微",
+        "霖鼎光学"
+      ],
+      "summary": {
+        "directedSystem1Queries": 20,
+        "directedQueriesByCompany": {
+          "速显微": 10,
+          "霖鼎光学": 10
+        },
+        "stopReason": "各10条新定向查询后，尚未取得可分别确认四个目标轮次的发行方或投资方原始披露；停止扩充同一聚合库和数据库衍生转载。",
+        "roundSpecificPrimaryFound": 0,
+        "newReadableFirstPartyOwnershipStatement": 1,
+        "newFilingMirrorContext": 1,
+        "newSecondaryShareTransferLead": 1,
+        "newUnallocatedRoundMediaLead": 1,
+        "unresolvedRoundTopicIds": [
+          "research-six-10",
+          "research-six-11",
+          "research-six-12",
+          "research-six-13"
+        ],
+        "fixedSourceTaskCountForBothCompanies": 0,
+        "fixedExactOriginalBodyCountDelta": 0,
+        "confirmedFinancingTransactionCountDelta": 0,
+        "confirmedFinancingAmountDelta": 0,
+        "absenceOfFinancingClaimed": false
+      },
+      "sources": [
+        {
+          "key": "t4_suxian_sse_investor_ownership_reply",
+          "company": "速显微",
+          "sourceUrl": "https://sns.sseinfo.com/qadetail.do?weiboId=1790344",
+          "title": "上证e互动：希荻微答复速显微参股及业务合作问题",
+          "publisher": "上证e互动；答复主体希荻微",
+          "sourceType": "investor_first_party_statement_on_exchange_interactive_platform",
+          "sourceRefs": [
+            "turn113128058search6",
+            "turn264983195view0"
+          ],
+          "access": {
+            "status": "direct_readable_text",
+            "directBodyAvailable": true,
+            "totalLines": 55,
+            "checkedAtUtc": "2026-12-01",
+            "toolTransformation": null
+          },
+          "dates": {
+            "questionDate": "2026-09-17",
+            "questionTimeAsDisplayed": "14:43",
+            "replyDate": "2026-11-13",
+            "replyTimeAsDisplayed": "16:45",
+            "disclosureDateForThisClaim": "2026-11-13",
+            "preciseTransactionDate": null,
+            "closingDate": null,
+            "note": "9月17日是投资者提问日期；公司答复日期是11月13日，均按页面原样记录，未推断时区或交易完成日。"
+          },
+          "roundRaw": null,
+          "amountRaw": null,
+          "amountScope": "no_transaction_amount_disclosed",
+          "evidenceAnchors": [
+            {
+              "sourceRef": "turn264983195view0",
+              "location": "L25",
+              "shortQuote": "间接持有",
+              "numericAnchor": "19.987%",
+              "purpose": "公司答复的持股口径"
+            },
+            {
+              "sourceRef": "turn264983195view0",
+              "location": "L29",
+              "shortQuote": "2026年11月13日",
+              "purpose": "答复发布日期"
+            }
+          ],
+          "claims": [
+            "希荻微答复称，经子公司佛山泓栖科技合伙企业（有限合伙）间接持有天津速显微电子科技有限公司19.987%股权，数字以工商登记为准。",
+            "公司称对速显微未达到控制，速显微未纳入其合并财务报表。"
+          ],
+          "rolesAsStated": [
+            {
+              "nameRaw": "希荻微",
+              "roleRaw": "公司",
+              "roleScope": "答复主体及间接持股方"
+            },
+            {
+              "nameRaw": "佛山泓栖科技合伙企业（有限合伙）",
+              "roleRaw": "子公司",
+              "roleScope": "被答复指明的持股载体"
+            },
+            {
+              "nameRaw": "天津速显微电子科技有限公司",
+              "roleRaw": "速显微",
+              "roleScope": "该条答复明确使用的被投企业全称及简称"
+            }
+          ],
+          "limitations": [
+            "投资者提问中的22%不是公司确认数字。",
+            "这是投资方自身陈述，但上证e互动声明其内容不构成法定信息披露；不标成法定交易公告。",
+            "未说明投资采用新股增资还是老股受让，未给付款、交割、总金额或融资轮次。",
+            "不能据此把希荻微或佛山泓栖加入8月D轮或10月D+轮名单。",
+            "该原始陈述的简称使用只在本来源中成立，不批准跨历史苏州、合肥、天津主体的全局身份归并。"
+          ],
+          "relatedExistingTopicIds": [
+            "research-six-10",
+            "research-six-11"
+          ],
+          "topicRelation": "company_context_only_round_unassigned",
+          "relatedOriginalTaskIds": []
+        },
+        {
+          "key": "t4_suxian_secondary_share_transfer_index",
+          "company": "速显微",
+          "sourceUrl": "https://www.bidcenter.com.cn/newscontent-423812639-4.html",
+          "title": "合肥中科高新股权投资有限公司持有天津速显微电子科技有限公司2.6106%的股权转让—结果公告",
+          "publisher": "采招网；索引正文署合肥市产权交易中心",
+          "sourceType": "secondary_index_of_attributed_property_exchange_result",
+          "sourceRefs": [
+            "turn113128058search2",
+            "turn264983195search0",
+            "turn787884849search0",
+            "turn264983195view1"
+          ],
+          "access": {
+            "status": "search_index_text_only_direct_open_blocked",
+            "directBodyAvailable": false,
+            "checkedAtUtc": "2026-12-01",
+            "attemptedMethod": "web open of exact secondary URL",
+            "failure": "500 / redirect to HumanMachineVerification; Non-retryable error",
+            "originalAttributionRecovered": false,
+            "originalPropertyExchangeUrl": null,
+            "boundary": "保留索引线索；没有规避人机验证，也没有把二次转载视作产权中心原文。"
+          },
+          "dates": {
+            "attributedOriginalListingDate": "2026-05-10",
+            "attributedBuyerDeterminationDate": "2026-06-09",
+            "attributedResultAnnouncementDate": "2026-06-09",
+            "hostPublicationDateAsIndexed": "2026-06-09",
+            "exactClosingDate": null,
+            "note": "成交人确定日不是资金支付或工商交割完成日。"
+          },
+          "roundRaw": null,
+          "amountRaw": "843.*****万元",
+          "amountScope": "masked_secondary_share_transfer_consideration_not_company_financing",
+          "numericClaims": [
+            {
+              "value": "2.6106%",
+              "scope": "被转让的标的股权比例"
+            },
+            {
+              "value": "799.6289万元",
+              "scope": "转让标的评估值；不是融资额或成交额"
+            },
+            {
+              "value": "843.*****万元",
+              "scope": "索引中的转让底价及成交额，数字被遮蔽，精确值不可恢复"
+            }
+          ],
+          "evidenceAnchors": [
+            {
+              "sourceRef": "turn264983195search0",
+              "shortQuote": "股权转让项目结果公告",
+              "purpose": "交易性质"
+            },
+            {
+              "sourceRef": "turn787884849search0",
+              "shortQuote": "6月9日确定了成交人",
+              "purpose": "日期类型"
+            }
+          ],
+          "rolesAsStated": [
+            {
+              "nameRaw": "合肥中科高新股权投资有限公司",
+              "roleRaw": "进行公开转让",
+              "roleInterpretedForResearch": "转让方",
+              "roleScope": "出售其持有的标的股权；不是本轮公司融资投资方"
+            },
+            {
+              "nameRaw": "佛山泓栖科技合伙企业（有限合伙）",
+              "roleRaw": "成交人",
+              "roleScope": "二级股权转让买方"
+            },
+            {
+              "nameRaw": "天津速显微电子科技有限公司",
+              "roleRaw": "标的企业",
+              "roleScope": "其既有股份被转让"
+            },
+            {
+              "nameRaw": "合肥市产权交易中心",
+              "roleRaw": "受合肥中科高新股权投资有限公司委托",
+              "roleInterpretedForResearch": "受托方",
+              "roleScope": "该转载所称发布机构，原网未取得"
+            }
+          ],
+          "projectIdentifierAsVisible": "2026BFGCJ*****",
+          "limitations": [
+            "这是老股转让线索，不能记作公司获得融资，也不能将股权转让对价加到D或D+融资额。",
+            "不可用评估值替代成交额，不能猜测遮蔽数字或项目编号。",
+            "与11月13日持股比例陈述可形成调查线索，但没有材料证明全部19.987%来自该2.6106%受让，不能将两者合并成一次交易。",
+            "定向查找合肥公共资源交易及国资官网未取得原始结果公告；这是本次检索边界，不是原文不存在的结论。"
+          ],
+          "topicRelation": "separate_secondary_share_transfer_lead_not_round_evidence",
+          "relatedOriginalTaskIds": []
+        },
+        {
+          "key": "t4_suxian_halo_h1_vehicle_context_mirror",
+          "company": "速显微",
+          "sourceUrl": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12572938&stockid=688173",
+          "attachedPdfUrl": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2026/2026-8/2026-08-29/12572938.PDF",
+          "title": "希荻微电子集团股份有限公司2026年半年度报告",
+          "publisher": "希荻微；本次取得新浪公司公告镜像",
+          "sourceType": "listed_company_periodic_report_in_third_party_filing_mirror",
+          "sourceRefs": [
+            "turn264983195search2",
+            "turn787884849view1",
+            "turn718195804view2",
+            "turn718195804view0",
+            "turn718195804view1",
+            "turn874676110view0"
+          ],
+          "access": {
+            "status": "readable_html_filing_mirror_and_pdf_extracted_text",
+            "directBodyAvailable": true,
+            "originalExchangeFileRecovered": false,
+            "htmlTotalLines": 2467,
+            "pdfPages": 204,
+            "pdfVisualInspectionPerformed": false,
+            "pdfToolTransformation": "PDF return explicitly marked rewritten summary",
+            "checkedAtUtc": "2026-12-01"
+          },
+          "dates": {
+            "publicationDateAsMirror": "2026-08-29",
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-06-30",
+            "vehicleAdmissionMonth": "2026-02",
+            "speedDisplayTransactionDate": null
+          },
+          "roundRaw": null,
+          "amountScope": "investment_vehicle_registered_capital_and_holding_not_target_financing",
+          "evidenceAnchors": [
+            {
+              "sourceRef": "turn718195804view2",
+              "location": "L2131-L2132",
+              "shortQuote": "入伙",
+              "purpose": "佛山泓栖取得方式"
+            },
+            {
+              "sourceRef": "turn718195804view2",
+              "location": "L2131-L2132",
+              "shortQuote": "注册资本",
+              "numericAnchor": "100,000,000.00",
+              "purpose": "1亿元是载体注册资本"
+            }
+          ],
+          "claims": [
+            "镜像报告的合并范围变动表列佛山泓栖于2026年2月以入伙方式取得，表列注册资本1亿元、希荻微持股99.99%。",
+            "释义表把佛山泓栖对应为佛山泓栖科技合伙企业（有限合伙）。"
+          ],
+          "rolesAsStated": [
+            {
+              "nameRaw": "希荻微电子集团股份有限公司",
+              "roleRaw": "公司",
+              "roleScope": "报告主体"
+            },
+            {
+              "nameRaw": "佛山泓栖科技合伙企业（有限合伙）",
+              "roleRaw": "子公司",
+              "roleScope": "投资载体；报告简称佛山泓栖"
+            }
+          ],
+          "limitations": [
+            "表列1亿元是佛山泓栖注册资本，不能作速显微融资额或此次老股成交额。",
+            "本次对HTML及PDF提取文本find“速显”均无命中；不能由该报告单独确认速显微交易或轮次。",
+            "报告确认的载体关系与e互动对速显微的持股声明分开归因；不自行计算穿透比例，也不把99.99%误作速显微股权。",
+            "只取得第三方镜像，不能声明已恢复上交所或巨潮的同一半年报原始全文。"
+          ],
+          "topicRelation": "vehicle_structure_context_only",
+          "relatedOriginalTaskIds": []
+        },
+        {
+          "key": "t4_linding_feheadline_unallocated_round_story",
+          "company": "霖鼎光学",
+          "sourceUrl": "https://webapp.feheadline.com/news/10852131/57989?path=%5B%27%2Fscene%2Fnews%27%5D&ukey=b149be245ee32acd84aaf3aa2b0c1792",
+          "resolvedUrl": "https://webapp.feheadline.com/news/10852131/57989?path=%5B'/scene/news'%5D&ukey=b149be245ee32acd84aaf3aa2b0c1792",
+          "title": "加码原子级超精密光学制造！霖鼎光学完成新一轮融资",
+          "publisher": "财经头条",
+          "byline": "智车科技",
+          "sourceType": "bylined_secondary_story_tool_rewritten_summary_original_body_unverified",
+          "sourceRefs": [
+            "turn966681349search7",
+            "turn113128058search3",
+            "turn113128058view0"
+          ],
+          "access": {
+            "status": "web_tool_readable_rewritten_summary",
+            "directBodyAvailable": false,
+            "webReturnedTextAvailable": true,
+            "toolTransformation": "open结果明示rewritten summary，不能称未经转换的原始全文",
+            "totalReturnedLines": 43,
+            "checkedAtUtc": "2026-12-01"
+          },
+          "dates": {
+            "publicationDate": null,
+            "displayedRelativePublicationDate": "1周前",
+            "searchDisplayedRelativeDate": "6天前",
+            "eventDateRaw": "近日",
+            "exactClosingDate": null,
+            "windowStatus": "absolute_publication_and_event_dates_unresolved",
+            "note": "未将相对日期换算成绝对日期，未把抓取日期当发布日期。"
+          },
+          "roundRaw": "新一轮",
+          "roundLabelInTargetTaxonomy": null,
+          "amountRaw": "暂未披露",
+          "amountScope": "undisclosed_current_round_as_story_claim",
+          "evidenceAnchors": [
+            {
+              "sourceRef": "turn113128058view0",
+              "location": "L6",
+              "purpose": "返回摘要未见C或C+标签",
+              "summaryAnchor": "新一轮融资"
+            },
+            {
+              "sourceRef": "turn113128058view0",
+              "location": "L12",
+              "purpose": "返回摘要所示角色，待原文核对",
+              "summaryAnchor": "老股东君桐资本持续跟投"
+            }
+          ],
+          "claims": [
+            "返回文本报道霖鼎光学（上海）有限公司近期完成新一轮融资，金额没有给出；没有C或C+字样。",
+            "返回摘要对君桐资本给出老股东继续投资的角色，对其他十家名称只列为本轮投资阵容，没有领投或认购主体全称。",
+            "目前不能证明该稿来自独立采编、发行方声明或投资方公告，也未证明它与11月2日数据库C+记录指向同一笔交易。"
+          ],
+          "limitations": [
+            "不将此稿直接归入C+轮，不新增已确认第三轮交易；仅作为尚未分配轮次的补充线索。",
+            "保留国泰海通/海通创新证券、上海国鑫创投/国鑫创投、大零号湾创投/大零号湾投资、宁波集成电路产业基金/宁波集成电路等来源原词差异，不自动批准同义关系。",
+            "名单不同或未穷尽不能直接解释为撤资、漏投、不同交易或矛盾；不跨稿合并成统一投资人名单。",
+            "没有绝对日期、付款证据、交割日、法律认购主体或公司/投资方原始引用。",
+            "技术优势、份额预测等非融资描述未采用为核实事实。"
+          ],
+          "relatedExistingTopicIds": [
+            "research-six-12",
+            "research-six-13"
+          ],
+          "topicRelation": "possibly_related_unallocated_round_neither_same_nor_distinct_established",
+          "relatedOriginalTaskIds": [],
+          "rolesInReturnedSummary": [
+            {
+              "nameRaw": "国科嘉和",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "上海科创集团",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "上海国鑫创投",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "国泰海通",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "金浦投资",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "临港蓝湾",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "大零号湾创投",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "沃衍资本",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "宁波集成电路产业基金",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "海通开元",
+              "roleRaw": "本轮投资方阵容涵盖",
+              "sourceRef": "turn113128058view0"
+            },
+            {
+              "nameRaw": "君桐资本",
+              "roleRaw": "老股东持续跟投",
+              "sourceRef": "turn113128058view0"
+            }
+          ]
+        }
+      ],
+      "accessAttemptsAndBaselineRechecks": [
+        {
+          "company": "霖鼎光学",
+          "sourceUrl": "http://www.leading-optics.com/",
+          "resolvedUrl": "https://www.leading-optics.com/",
+          "discoverySourceUrl": "https://www.innohere.com/ir/128226/finance.html",
+          "discoverySourceRef": "turn264983195search6",
+          "method": "direct web open",
+          "sourceRef": "turn787884849view0",
+          "status": "TimeoutError",
+          "primarySourceBodyRead": false,
+          "note": "官网候选地址来自第三方企业资料；网站超时，未核实站内主体、文章或融资。"
+        },
+        {
+          "company": "速显微",
+          "existingSourceKey": "suxian_official_company",
+          "sourceUrl": "https://www.thorsianway.com/about/company",
+          "sourceRefs": [
+            "turn966681349view1",
+            "turn966681349search5",
+            "turn787884849search3"
+          ],
+          "status": "direct_readable_existing_source_recheck",
+          "newIndependentSource": false,
+          "note": "直接正文继续只支持投资/共建关系；搜索索引仍为另一版本机构集合，不合并两版名单，不桥接D/D+。"
+        },
+        {
+          "company": "霖鼎光学",
+          "existingSourceKey": "linding_cplus_database_derived_story",
+          "sourceUrl": "https://m.sohu.com/a/1096237354_121319643",
+          "sourceRefs": [
+            "turn966681349view0",
+            "turn787884849search7"
+          ],
+          "status": "direct_readable_existing_source_recheck",
+          "newIndependentSource": false,
+          "note": "仍明确据天眼查APP整理；11月1日为被引数据公布日，11月2日为文章日期，不是交割日。"
+        },
+        {
+          "company": "速显微",
+          "sourceUrls": [
+            "https://static.cninfo.com.cn/finalpage/2026-08-29/1225532542.PDF#page=2",
+            "https://static.cninfo.com.cn/finalpage/2026-08-29/1225532558.PDF#page=1"
+          ],
+          "sourceRefs": [
+            "turn718195804search5",
+            "turn718195804search6",
+            "turn718195804search7"
+          ],
+          "status": "search_results_for_adjacent_official_reports_only",
+          "note": "找到的是半年报摘要和行动方案评估，不等同取回同一半年度报告全文；未将其算作速显微原始融资证明。"
+        }
+      ],
+      "otherLeadsNotPromoted": [
+        {
+          "company": "速显微",
+          "sourceUrl": "https://m.sohu.com/a/983677349_121443915",
+          "sourceRef": "turn787884849search1",
+          "reportedPublicationDate": "2026-02-04",
+          "reportedSource": "天津北方网",
+          "summary": "活动报道提到津南国投与速显微签署投资落地协议。",
+          "reasonNotPromoted": "只取得二次稿索引，没有轮次、金额或交割信息，未取得北方网对应原文；不与8月、10月轮次绑定。"
+        },
+        {
+          "company": "速显微",
+          "sourceUrls": [
+            "https://www.sina.cn/news/detail/5326067046548391.html",
+            "https://jinwanbaoepaper.enorth.com.cn/jwb/html/2026-09/14/content_87646_3836170.htm",
+            "https://news.enorth.com.cn/system/2026/07/31/059615357.shtml"
+          ],
+          "sourceRefs": [
+            "turn113128058search7",
+            "turn113128058search8",
+            "turn787884849search6"
+          ],
+          "summary": "天津总部迁址、揭牌和产品发布报道。",
+          "reasonNotPromoted": "属于经营与地点背景，不能证明特定融资交易，未扩充融资证据数量。"
+        },
+        {
+          "company": "霖鼎光学",
+          "sourceUrl": "https://vc.pedaily.cn/vc/902384.html",
+          "sourceRef": "turn874676110search1",
+          "summary": "中新策源机构聚合页再次列出同一C/C+记录。",
+          "reasonNotPromoted": "仍为投资界公开资料聚合及AI洞察；不属于机构官网，不算第二个独立证明。"
+        }
+      ],
+      "outOfWindowMaterials": [
+        {
+          "company": "速显微",
+          "sourceUrl": "https://www.cnipa.gov.cn/art/2024/7/26/art_164_193980.html",
+          "sourceRef": "turn966681349search3",
+          "disclosureDate": "2024-07-26",
+          "materialType": "集成电路权利公告",
+          "reasonExcluded": "早于研究窗口且不是融资交易；合肥公司权利人记录不自动建立跨主体别名。"
+        },
+        {
+          "company": "霖鼎光学",
+          "sourceUrl": "https://www.innohere.com/ir/128226/finance.html",
+          "sourceRef": "turn264983195search6",
+          "displayedFinancingDate": "2025-08-28",
+          "materialType": "聚合库B轮历史记录",
+          "reasonExcluded": "早于研究窗口；只用作官网候选地址发现，不替代2026年轮次证据。"
+        },
+        {
+          "company": "霖鼎光学",
+          "sourceUrl": "https://wap.stockstar.com/detail/RB2025083000023340",
+          "sourceRef": "turn264983195search7",
+          "disclosureDate": "2025-08-30",
+          "materialType": "证券之星据天眼查整理的B轮报道",
+          "reasonExcluded": "早于研究窗口且仍是数据库衍生报道。"
+        },
+        {
+          "company": "速显微",
+          "sourceUrl": "https://vc.pedaily.cn/company/44757.html",
+          "sourceRef": "turn113128058search0",
+          "latestDisplayedRoundDate": "2024-03-25",
+          "materialType": "苏州主体聚合资料",
+          "reasonExcluded": "历史来源；不与天津当前D/D+自动合并，也不能仅凭开元集团同名推翻现有2026线索。"
+        }
+      ],
+      "proposedMainTableUpdates": [
+        {
+          "company": "速显微",
+          "jsonPointer": "/companies/30",
+          "action": "append_company_level_context_and_separate_secondary_transfer_lead",
+          "proposedCoverageSummary": "8月D、10月D+仍为聚合线索；新增投资方原始答复确认经佛山泓栖间接持股，但未连接轮次；另见6月老股转让二次索引。",
+          "proposedNextEvidenceAction": "分别取得D、D+认购原文；对6月2.6106%老股转让追索产权中心原始结果与交割信息，防止老股对价混入公司融资。",
+          "appendRelatedSourceIds": [
+            "t4_suxian_sse_investor_ownership_reply",
+            "t4_suxian_secondary_share_transfer_index",
+            "t4_suxian_halo_h1_vehicle_context_mirror"
+          ],
+          "topicUpdates": [
+            {
+              "researchTopicId": "research-six-10",
+              "evidenceState": "round_specific_primary_not_found",
+              "roundAsReported": "D轮",
+              "dateEvidence": {
+                "disclosureDate": "2026-08-26"
+              },
+              "roundSourcesUnchanged": true
+            },
+            {
+              "researchTopicId": "research-six-11",
+              "evidenceState": "round_specific_primary_not_found",
+              "roundAsReported": "D+轮",
+              "dateEvidence": {
+                "disclosureDate": "2026-10-29"
+              },
+              "roundSourcesUnchanged": true
+            }
+          ],
+          "supplementalRecords": [
+            {
+              "recordKind": "ownership_statement",
+              "sourceKey": "t4_suxian_sse_investor_ownership_reply",
+              "disclosureDate": "2026-11-13",
+              "round": null,
+              "amount": null,
+              "transactionDate": null,
+              "countAsFinancing": false
+            },
+            {
+              "recordKind": "secondary_share_transfer_lead",
+              "sourceKey": "t4_suxian_secondary_share_transfer_index",
+              "attributedResultDate": "2026-06-09",
+              "round": null,
+              "exactAmount": null,
+              "exactClosingDate": null,
+              "countAsCompanyFinancing": false,
+              "humanReviewStatus": "not_adjudicated"
+            }
+          ],
+          "doNotSet": [
+            "D/D+ investor roster additions from ownership page",
+            "new round amount",
+            "exactClosingDate",
+            "canonicalEventId",
+            "approved aliases",
+            "confirmedActualTransactionCountInWindow",
+            "confirmedActualFinancingAmountInWindow"
+          ]
+        },
+        {
+          "company": "霖鼎光学",
+          "jsonPointer": "/companies/34",
+          "action": "append_unallocated_round_secondary_lead_without_confirming_target_round",
+          "proposedCoverageSummary": "7月C仍为聚合线索；11月C+报道明确据天眼查。新增署名媒体稿仅称新一轮，日期及对应轮次未定，原始披露仍未取得。",
+          "proposedNextEvidenceAction": "优先取得发行方/君桐资本/国科嘉和等对具体轮次的原始公告，并核实财经头条稿的绝对发布日期和稿源；不将名单交集当同一事件证明。",
+          "appendRelatedSourceIds": [
+            "t4_linding_feheadline_unallocated_round_story"
+          ],
+          "topicUpdates": [
+            {
+              "researchTopicId": "research-six-12",
+              "evidenceState": "aggregator_only_primary_not_found",
+              "roundAsReported": "C轮",
+              "dateEvidence": {
+                "disclosureDate": "2026-07-30"
+              },
+              "roundSourcesUnchanged": true
+            },
+            {
+              "researchTopicId": "research-six-13",
+              "evidenceState": "database_derived_secondary_story_primary_not_found",
+              "roundAsReported": "C+轮",
+              "dateEvidence": {
+                "disclosureDate": "2026-11-02",
+                "attributedDatabaseDate": "2026-11-01"
+              },
+              "roundSourcesUnchanged": true
+            }
+          ],
+          "supplementalRecords": [
+            {
+              "recordKind": "unallocated_round_media_lead",
+              "sourceKey": "t4_linding_feheadline_unallocated_round_story",
+              "roundRaw": "新一轮",
+              "exactRound": null,
+              "publicationDate": null,
+              "exactClosingDate": null,
+              "relationToCPlus": "not_established",
+              "independentJournalismConfirmed": false,
+              "countAsConfirmedFinancing": false,
+              "humanReviewStatus": "not_adjudicated"
+            }
+          ],
+          "doNotSet": [
+            "C/C+ primary-confirmed status",
+            "media story assigned to C+ by assumption",
+            "additional confirmed third round",
+            "absolute date inferred from relative time",
+            "cross-source investor union",
+            "approved aliases"
+          ]
+        }
+      ],
+      "queryLog": {
+        "engine": "system1_search_query",
+        "batchingNote": "每批的工具合并返回结果，没有保留逐查询到逐结果的一对一映射；sourceRefs按批列示，不虚构精确归属。",
+        "queries": [
+          {
+            "n": 1,
+            "batch": 1,
+            "company": "速显微",
+            "q": "\"速显微\" \"开元\" 2026",
+            "recency": 366
+          },
+          {
+            "n": 2,
+            "batch": 1,
+            "company": "速显微",
+            "q": "\"速显微电子\" \"海河\" 投资",
+            "recency": 366
+          },
+          {
+            "n": 3,
+            "batch": 1,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" \"国科嘉和\" 融资",
+            "recency": 366
+          },
+          {
+            "n": 4,
+            "batch": 1,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" \"上海科创\" \"2026\"",
+            "recency": 366
+          },
+          {
+            "n": 5,
+            "batch": 2,
+            "company": "速显微",
+            "q": "\"天津速显微电子科技有限公司\" 投资 2026 -site:pedaily.cn -site:pitchhub.36kr.com",
+            "recency": 366
+          },
+          {
+            "n": 6,
+            "batch": 2,
+            "company": "速显微",
+            "q": "\"速显微\" \"开元集团\" -site:pedaily.cn -site:pitchhub.36kr.com",
+            "recency": 366
+          },
+          {
+            "n": 7,
+            "batch": 2,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" \"国科嘉和\" -site:pedaily.cn -site:pitchhub.36kr.com",
+            "recency": 366
+          },
+          {
+            "n": 8,
+            "batch": 2,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" \"君桐资本\" 公告 2026 -site:pedaily.cn -site:pitchhub.36kr.com",
+            "recency": 366
+          },
+          {
+            "n": 9,
+            "batch": 3,
+            "company": "速显微",
+            "q": "\"速显微\" \"2.6106\" site:ggzy.hefei.gov.cn",
+            "recency": 366
+          },
+          {
+            "n": 10,
+            "batch": 3,
+            "company": "速显微",
+            "q": "\"速显微\" \"佛山泓栖\" site:static.sse.com.cn",
+            "recency": 366
+          },
+          {
+            "n": 11,
+            "batch": 3,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎光学（上海）有限公司\" \"融资\" -site:pedaily.cn -site:pitchhub.36kr.com -site:sohu.com",
+            "recency": 366
+          },
+          {
+            "n": 12,
+            "batch": 3,
+            "company": "霖鼎光学",
+            "q": "\"琳鼎\" \"君桐\" 投资",
+            "recency": 366
+          },
+          {
+            "n": 13,
+            "batch": 4,
+            "company": "速显微",
+            "q": "\"速显微\" \"股权转让\" \"2026BFGCJ\"",
+            "domains": [
+              "ggzy.hefei.gov.cn",
+              "gzw.hefei.gov.cn"
+            ]
+          },
+          {
+            "n": 14,
+            "batch": 4,
+            "company": "速显微",
+            "q": "\"速显微\" \"津南国投\" 2026",
+            "recency": 366
+          },
+          {
+            "n": 15,
+            "batch": 4,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" site:leading-optics.com"
+          },
+          {
+            "n": 16,
+            "batch": 4,
+            "company": "霖鼎光学",
+            "q": "\"君桐资本\" \"霖鼎\" 融资 投资 新闻",
+            "recency": 366
+          },
+          {
+            "n": 17,
+            "batch": 5,
+            "company": "速显微",
+            "q": "\"希荻微\" \"2026年半年度报告\" \"速显\""
+          },
+          {
+            "n": 18,
+            "batch": 5,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎光学\" \"新一轮\" \"君桐\" -site:pedaily.cn -site:sohu.com -site:feheadline.com",
+            "recency": 366
+          },
+          {
+            "n": 19,
+            "batch": 6,
+            "company": "速显微",
+            "q": "\"希荻微\" \"佛山泓栖\" \"2026\"",
+            "domains": [
+              "static.sse.com.cn",
+              "static.cninfo.com.cn"
+            ]
+          },
+          {
+            "n": 20,
+            "batch": 6,
+            "company": "霖鼎光学",
+            "q": "\"霖鼎\" \"中新策源\" -site:sohu.com -site:pedaily.cn",
+            "recency": 366
+          }
+        ],
+        "batchResults": [
+          {
+            "batch": 1,
+            "sourceRefs": [
+              "turn966681349search0",
+              "turn966681349search1",
+              "turn966681349search2",
+              "turn966681349search3",
+              "turn966681349search4",
+              "turn966681349search5",
+              "turn966681349search6",
+              "turn966681349search7",
+              "turn966681349search8",
+              "turn966681349search9",
+              "turn966681349search10",
+              "turn966681349search11"
+            ],
+            "outcome": "大量既有聚合条目；新增财经头条署名新一轮稿线索。"
+          },
+          {
+            "batch": 2,
+            "sourceRefs": [
+              "turn113128058search0",
+              "turn113128058search1",
+              "turn113128058search2",
+              "turn113128058search3",
+              "turn113128058search4",
+              "turn113128058search5",
+              "turn113128058search6",
+              "turn113128058search7",
+              "turn113128058search8"
+            ],
+            "outcome": "找到e互动原始答复与采招网老股转让线索；霖鼎主要重复聚合与同稿。"
+          },
+          {
+            "batch": 3,
+            "sourceRefs": [
+              "turn264983195search0",
+              "turn264983195search1",
+              "turn264983195search2",
+              "turn264983195search3",
+              "turn264983195search4",
+              "turn264983195search5",
+              "turn264983195search6",
+              "turn264983195search7"
+            ],
+            "outcome": "未取得产权中心官网原件；找到希荻微半年报镜像、霖鼎官网候选与窗外B轮。"
+          },
+          {
+            "batch": 4,
+            "sourceRefs": [
+              "turn787884849search0",
+              "turn787884849search1",
+              "turn787884849search2",
+              "turn787884849search3",
+              "turn787884849search4",
+              "turn787884849search5",
+              "turn787884849search6",
+              "turn787884849search7"
+            ],
+            "outcome": "仍未取得股权转让原件；新增投资落地活动二次报道但无轮次金额；官网超时。"
+          },
+          {
+            "batch": 5,
+            "sourceRefs": [
+              "turn718195804search0",
+              "turn718195804search5",
+              "turn718195804search6",
+              "turn718195804search7"
+            ],
+            "outcome": "仅有希荻微相邻定期披露与e互动转载；霖鼎无新可采用原始披露。"
+          },
+          {
+            "batch": 6,
+            "sourceRefs": [
+              "turn874676110search0",
+              "turn874676110search1",
+              "turn874676110search2",
+              "turn874676110search3",
+              "turn874676110search4",
+              "turn874676110search5",
+              "turn874676110search6"
+            ],
+            "outcome": "正式域名搜索返回相邻公告，未取得速显特定轮次；霖鼎仍为投资界同一记录，不扩充独立证据计数。"
+          }
+        ],
+        "searchLimitations": [
+          "搜索中的域名限定或排除项并未使全部合并返回结果都符合域名；逐条按实际URL分类，没有把检索限定当来源认证。",
+          "查询未命中不代表材料不存在，报告只描述本次检索结果。",
+          "未对新一轮稿的相对时间、法律主体近似名称和名单重叠做自动推断。"
+        ]
+      },
+      "preservation": {
+        "existingFilesModified": false,
+        "remoteWrites": false,
+        "newScratchFiles": [
+          "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding"
+        ],
+        "fixedQueueChanged": false,
+        "newQueueTasks": 0,
+        "originalTaskStatusChanged": false,
+        "productionFinancingFactsChanged": false,
+        "goldChanged": false,
+        "approvedAliasesChanged": false,
+        "humanAdjudicationsChanged": false,
+        "notes": "这里只给主表字段建议；未执行任何合并、发布或生产写入。"
+      }
+    },
+    "sunwoda": {
+      "schemaVersion": "vciq_research_followup_v1",
+      "researchOnly": true,
+      "notForAutomatedIngestion": true,
+      "company": "欣旺达动力",
+      "researchDate": "2026-11-30",
+      "checkedAtUTC": "2026-12-01 01:04:39 UTC",
+      "window": {
+        "start": "2025-12-01",
+        "end": "2026-11-30",
+        "userResearchTimezone": "America/New_York",
+        "note": "UTC已跨12/1；没有把窗口延长到12/1。"
+      },
+      "task": "VCIQ #693 欣旺达动力前三轮付款、登记与完成阶段的定向追踪",
+      "input": {
+        "path": "docs/prelisting-uncovered-company-research-20261130.json",
+        "sha256": "9e1c231e350839630c32b0ab9814cffa48df09db4b6d762cde36a1a7025c5eb9",
+        "authoritativeSections": [
+          "tenCompanyResearch",
+          "independentReviewCorrections"
+        ],
+        "legacyInputNotUsedAsFinal": "uncovered-ten-research-20261130.json",
+        "prNumber": 693,
+        "baseHead": "3517ce4d2ffdec7a81249f006fe9febf07c8f132"
+      },
+      "executiveFindings": [
+        "新取得官方半年报的C轮会计进展连接：目标名、1,679,800,000元现金对价、C后注册资本及持股吻合；权益变动月份为2026年6月，仍不单独证明13家全额到账。",
+        "新取得C+射洪天齐的明确签约日2026-08-13，并由10/26三季报确认该笔1.5亿元交易截至披露日已实施完成；全轮8.05亿元与阳光电源6.55亿元不升级完成。",
+        "北京理想C++付款／完成、前三轮具体工商登记日期仍无直接原始证据。",
+        "11/27进展只严格连接瀚星C+++，不能从其股东表外推前三轮现金均已支付。"
+      ],
+      "searchAudit": {
+        "engine": "system1_search_query",
+        "queryCount": 14,
+        "recencyDays": 365,
+        "queries": [
+          "欣旺达 动力 2026 C轮 增资 完成 工商 登记 投资款 167980",
+          "欣旺达 2026 阳光电源 天齐 80500 投资款 缴付",
+          "欣旺达 动力 理想汽车 2026 265000 增资 完成 进展",
+          "site:cninfo.com.cn 欣旺达 2026 \"投资款已缴付\"",
+          "欣旺达 \"C轮\" \"工商\" \"2026\"",
+          "欣旺达 \"C+轮\" \"完成\" \"2026\"",
+          "欣旺达 \"理想汽车\" \"投资款\" \"2026\"",
+          "欣旺达 \"2026年半年度报告\" \"增资\"",
+          "site:cninfo.com.cn 天齐 2026 欣旺达 \"完成\" \"1.5\"",
+          "site:hkexnews.hk \"Li Auto\" \"2026\" \"Sunwoda\"",
+          "site:cninfo.com.cn 阳光电源 \"欣旺达\" \"2026\" \"支付\"",
+          "欣旺达 2026 第三季度报告 欣动力 增资 现金",
+          "天齐锂业 2026 第三季度报告 欣旺达 150000000",
+          "Li Auto 2026 third quarter Sunwoda investment"
+        ],
+        "boundedSearchComplete": true,
+        "scopeLimit": "定向检索并读取相关原始文件；未声称穷尽全网或所有后续公告。",
+        "findToolCaveat": "中文find出现假阴性：天齐三季报实施完成及半年报欣旺达检索曾无匹配；按已知金额／股数或直接行号读取可见正文，未用无匹配作为缺失证明。",
+        "unsupportedClaimsNotAdded": [
+          "所有13家C轮全额到账",
+          "C+全部8.05亿元已到账",
+          "北京理想C++全额到账",
+          "精确交割日",
+          "年度已实收合计"
+        ]
+      },
+      "inheritedSourceReferences": [
+        {
+          "sourceId": "sunwoda_c",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-05-27/1225332076.PDF",
+          "publishedAtAsDisplayed": "2026-05-27",
+          "webRefs": [
+            "turn728116492view0",
+            "turn104906373view2"
+          ],
+          "provenance": "corrected_turn3_input",
+          "thisTurnNewSource": false
+        },
+        {
+          "sourceId": "sunwoda_cplus",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-24/1225441674.PDF",
+          "publishedAtAsDisplayed": "2026-07-24",
+          "webRefs": [
+            "turn104906373view0"
+          ],
+          "provenance": "corrected_turn3_input",
+          "thisTurnNewSource": false
+        },
+        {
+          "sourceId": "sunwoda_cpp",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-09-05/1225549478.PDF",
+          "publishedAtAsDisplayed": "2026-09-05",
+          "webRefs": [
+            "turn104906373view1"
+          ],
+          "provenance": "corrected_turn3_input",
+          "thisTurnNewSource": false
+        },
+        {
+          "sourceId": "sunwoda_cppp",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225643820.PDF",
+          "publishedAtAsDisplayed": "2026-10-30",
+          "webRefs": [
+            "turn728116492view1",
+            "turn104906373view3"
+          ],
+          "provenance": "corrected_turn3_input",
+          "thisTurnNewSource": false
+        },
+        {
+          "sourceId": "sunwoda_progress",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-11-27/1225691694.PDF",
+          "publishedAtAsDisplayed": "2026-11-27",
+          "webRefs": [
+            "turn728116492view2"
+          ],
+          "provenance": "corrected_turn3_input",
+          "thisTurnNewSource": false
+        }
+      ],
+      "sources": [
+        {
+          "sourceId": "t4_sunwoda_h1_2026",
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-27/8f1098b0-d889-4603-96bc-188b064ceacf.PDF",
+          "title": "欣旺达电子股份有限公司2026年半年度报告全文",
+          "publisher": "欣旺达／深圳证券交易所",
+          "sourceKind": "issuer_periodic_financial_report",
+          "publishedAtAsDisplayed": "2026-08-27",
+          "publicationDateBasis": "官方PDF路径日期及检索公告记录",
+          "reportingPeriodStart": "2026-01-01",
+          "reportingPeriodEnd": "2026-06-30",
+          "access": "official_pdf_readable_text_available",
+          "visualReviewPerformed": false,
+          "pdfPageCount": 214,
+          "webRefs": [
+            "turn174179663view0",
+            "turn673036993view3",
+            "turn372408354view0",
+            "turn372408354view1"
+          ],
+          "evidenceLocations": [
+            {
+              "printedPage": 180,
+              "pdfPageIndex": 179,
+              "parsedLines": "L12655–L12668",
+              "openAtLine": 12650,
+              "section": "在子公司的所有者权益份额发生变化且仍控制子公司的交易"
+            },
+            {
+              "printedPage": 169,
+              "pdfPageIndex": 168,
+              "parsedLines": "L11597–L11601",
+              "section": "企业集团的构成"
+            }
+          ],
+          "evidenceSummary": "权益变动表将欣旺达动力科技股份有限公司的变动月份列为2026年6月，持股比例40.03%变为27.18%；对应交易现金对价和对价合计均为1,679,800,000元。子公司表列注册资本14,090,154,880元。",
+          "supportedFacts": {
+            "targetLegalName": "欣旺达动力科技股份有限公司",
+            "equityChangeMonth": "2026-06",
+            "ownershipBeforePct": 40.03,
+            "ownershipAfterPct": 27.18,
+            "accountingCashConsiderationCNY": 1679800000,
+            "registeredCapitalInSubsidiaryTableCNY": 14090154880
+          },
+          "limits": [
+            "关键表没有列明2026-040公告编号、C轮标签或13家逐笔付款。",
+            "会计现金对价与实收银行款项、法律交割、工商登记是不同字段；此处未直接给全额到账表述或具体付款日。",
+            "40.03%至27.18%的变化可能包括当月资本公积定向转增，不可把全部稀释归因现金C轮。",
+            "同额现金、目标法律名称及C后注册资本的连接是研究推断，单独不证明全部13方均已付款。"
+          ]
+        },
+        {
+          "sourceId": "t4_sunwoda_tianqi_initial_2026_052",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441710.PDF",
+          "title": "天齐锂业关于全资子公司对外投资暨签署《增资协议》的公告",
+          "publisher": "天齐锂业／巨潮资讯",
+          "sourceKind": "investor_listed_company_announcement",
+          "announcementNumber": "2026-052",
+          "publishedAtAsDisplayed": "2026-07-25",
+          "access": "official_pdf_readable_text_available",
+          "visualReviewPerformed": false,
+          "pdfPageCount": 7,
+          "webRefs": [
+            "turn278483458search5",
+            "turn673036993view1",
+            "turn372408354view4"
+          ],
+          "evidenceLocations": [
+            {
+              "printedPage": 1,
+              "pdfPageIndex": 0,
+              "parsedLines": "L7–L20"
+            },
+            {
+              "printedPage": 2,
+              "pdfPageIndex": 1,
+              "parsedLines": "L27–L48"
+            }
+          ],
+          "evidenceSummary": "天齐锂业（射洪）有限公司拟以1.5亿元自有资金认购欣旺达动力新增7,921.8106万股；该份初始公告仍是拟签约。交易标的注册资本列1,409,015.4880万元。",
+          "supportedFacts": {
+            "subscriberLegalName": "天齐锂业（射洪）有限公司",
+            "proposedSubscriptionCNY": 150000000,
+            "newShares": 79218106,
+            "initialStage": "proposed_agreement",
+            "targetRegisteredCapitalAtProposalCNY": 14090154880
+          },
+          "limits": [
+            "仅投资者自身1.5亿元认购；不能作为后续实际完成的证明，也不涵盖阳光电源。"
+          ]
+        },
+        {
+          "sourceId": "t4_sunwoda_tianqi_h1_2026",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522276.PDF",
+          "title": "天齐锂业股份有限公司2026年半年度报告全文",
+          "publisher": "天齐锂业／巨潮资讯",
+          "sourceKind": "investor_periodic_report",
+          "publishedAtAsDisplayed": "2026-08-28",
+          "publicationDateBasis": "PDF封面明确披露时间",
+          "reportingPeriodStart": "2026-01-01",
+          "reportingPeriodEnd": "2026-06-30",
+          "access": "official_pdf_readable_text_available",
+          "visualReviewPerformed": false,
+          "pdfPageCount": 188,
+          "webRefs": [
+            "turn673036993view0",
+            "turn223255345view1",
+            "turn223255345view2"
+          ],
+          "evidenceLocations": [
+            {
+              "printedPages": [
+                52,
+                53
+              ],
+              "pdfPageIndices": [
+                51,
+                52
+              ],
+              "parsedLines": "L2318–L2323",
+              "openAtLine": 2318
+            },
+            {
+              "printedPage": 71,
+              "pdfPageIndex": 70,
+              "parsedLines": "L3942–L3948",
+              "openAtLine": 3942
+            }
+          ],
+          "evidenceSummary": "报告披露射洪天齐于2026年8月13日与欣旺达动力及其控股股东、实际控制人签署增资协议，以1.5亿元认购7,921.8106万股。",
+          "supportedFacts": {
+            "subscriberLegalName": "天齐锂业（射洪）有限公司",
+            "agreementSignedDate": "2026-08-13",
+            "subscriptionCNY": 150000000,
+            "newShares": 79218106,
+            "stage": "agreement_signed"
+          },
+          "limits": [
+            "8月13日是明确签约日期，不是半年度期末日期，不是付款或交割日期。",
+            "半年报的此段后续事项未直接说全款已到或交易实施完成。",
+            "签约仅对射洪天齐该笔适用，不向C+另一认购方外推。"
+          ]
+        },
+        {
+          "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-26/964491f1-4ee1-4d98-ad46-5177e6d5feaa.PDF",
+          "title": "天齐锂业股份有限公司2026年第三季度报告",
+          "publisher": "天齐锂业／深圳证券交易所",
+          "sourceKind": "investor_periodic_report",
+          "announcementNumber": "2026-061",
+          "publishedAtAsDisplayed": "2026-10-26",
+          "publicationDateBasis": "官方PDF路径日期；同一原公告镜像页明确公告日期2026-10-26",
+          "reportingPeriodEnd": "2026-09-30",
+          "access": "official_pdf_readable_text_available",
+          "visualReviewPerformed": false,
+          "pdfPageCount": 11,
+          "webRefs": [
+            "turn902279901search4",
+            "turn658034362view0",
+            "turn900103414view0"
+          ],
+          "corroboratingDisclosureDateUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12658935&stockid=002466",
+          "evidenceLocations": [
+            {
+              "printedPage": 6,
+              "pdfPageIndex": 5,
+              "parsedLines": "L280–L287",
+              "openAtLine": 270
+            }
+          ],
+          "evidenceSummary": "第三项重要事项将射洪天齐的1.5亿元／7,921.8106万股认购写为截至报告披露日已实施完成，并披露其持有欣旺达动力0.4978%股权。",
+          "shortStageQuote": "本次交易已实施完成",
+          "supportedFacts": {
+            "subscriberLegalName": "天齐锂业（射洪）有限公司",
+            "subscriptionCNY": 150000000,
+            "newShares": 79218106,
+            "transactionImplementationCompletedByDisclosureDate": "2026-10-26",
+            "ownershipPctAtDisclosure": 0.4978
+          },
+          "limits": [
+            "截至本报告披露日并非截至2026-09-30；不能用季度期末替代完成上限日期。",
+            "未给具体完成日、付款日或登记日；保留null。",
+            "完成范围只有射洪天齐1.5亿元一笔，不能证明阳光电源6.55亿元或C+全部8.05亿元已付款。",
+            "阶段措辞为实施完成；本段没有另写银行款项全额到账，勿改写为独立资金到账原句。"
+          ]
+        },
+        {
+          "sourceId": "t4_sunwoda_reserve_conversion_2026_039",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12355666&stockid=300207",
+          "title": "欣旺达关于子公司欣旺达动力科技股份有限公司资本公积定向转增暨关联交易的公告",
+          "publisher": "欣旺达公告／新浪公告镜像",
+          "sourceKind": "listed_company_announcement_mirror",
+          "announcementNumber": "2026-039",
+          "publishedAtAsDisplayed": "2026-05-27",
+          "access": "official_announcement_mirror_readable_text",
+          "visualReviewPerformed": false,
+          "webRefs": [
+            "turn661089883search1",
+            "turn900103414view3"
+          ],
+          "evidenceLocations": [
+            {
+              "parsedLines": "L53",
+              "section": "特别风险提示及交易基本情况"
+            }
+          ],
+          "evidenceSummary": "现金C轮前，方案拟以资本公积定向转增363,739.0646万元，惠州新能源放弃参与；注册资本由956,562.7067万元变为1,320,301.7713万元，持股由40.03%变为29.00%。",
+          "supportedFacts": {
+            "proposedNoncashCapitalReserveConversionCNY": 3637390646,
+            "registeredCapitalBeforeCNY": 9565627067,
+            "registeredCapitalAfterCNY": 13203017713,
+            "ownershipBeforePct": 40.03,
+            "ownershipAfterPct": 29
+          },
+          "limits": [
+            "初始方案；不是新现金融资，不能计为融资收入。",
+            "解释C前后的股本桥接，但此公告自身不证明非现金转增已完成。"
+          ]
+        },
+        {
+          "sourceId": "t4_sunwoda_cplus_registration_secondary",
+          "url": "https://finance.sina.com.cn/roll/2026-09-03/doc-iniqpvfs4342328.shtml",
+          "title": "欣旺达动力增资至145.2亿元（电池工业网转载）",
+          "titleIsDescriptive": true,
+          "publisher": "新浪转载电池工业网",
+          "sourceKind": "secondary_media_republication",
+          "publishedAtAsDisplayed": "2026-09-03 16:54",
+          "access": "live_body_available",
+          "webRefs": [
+            "turn661089883search2",
+            "turn174179663view1"
+          ],
+          "evidenceLocations": [
+            {
+              "parsedLines": "L44–L57"
+            }
+          ],
+          "evidenceSummary": "报道称近日工商注册资本由约140.9亿元增至约145.2亿元，并将该变更与C+轮联系；随后复述两方原定认购安排。",
+          "limits": [
+            "属于二次工商变更报道，未提供登记机关原始凭据或确切登记日。",
+            "正文同时含增资完成后将变化的计划语态及单位错字，限作补充线索。",
+            "登记资本变化不证明两方各自实际付款；不把该文上升为C+全额到账证据。"
+          ]
+        }
+      ],
+      "excludedOrNonProbativeSources": [
+        {
+          "sourceId": "t4_sunwoda_early_completed_headline_excluded",
+          "url": "https://finance.sina.com.cn/stock/aigc/tzxm/2026-05-26/doc-inhzfshn1423611.shtml",
+          "title": "欣旺达子公司欣动力完成16.8亿元C轮增资 引入13家投资方估值250亿元",
+          "publisher": "新浪财经-鹰眼工作室",
+          "publishedAtAsDisplayed": "2026-05-26 21:20",
+          "access": "live_body_available",
+          "webRefs": [
+            "turn900557943search1",
+            "turn174179663view2",
+            "turn900103414view2"
+          ],
+          "reason": "标题和正文称完成，但同期初始2026-040正式公告仍拟签协议；文章自己也使用完成后将的计划语态。二次摘要不足以作为5/26付款或交割完成证据。"
+        },
+        {
+          "sourceId": "t4_sunwoda_outbound_fund_investment_excluded",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-10-20/1225612984.PDF",
+          "announcementNumber": "2026-096",
+          "publishedAtAsDisplayed": "2026-10-20",
+          "access": "search_index_excerpt_only",
+          "webRefs": [
+            "turn278483458search7"
+          ],
+          "reason": "欣旺达体系向外部基金出资，方向及主体与欣旺达动力C轮认购不同；即使含阳光电源名称也不能作为C+出资进展。"
+        },
+        {
+          "sourceId": "t4_sunwoda_database_round_tag_excluded",
+          "url": "https://pitchhub.36kr.com/project/1957101188990984?header=hide&specialWeb=1",
+          "access": "search_index_excerpt_only",
+          "webRefs": [
+            "turn661089883search0"
+          ],
+          "reason": "聚合数据库将理想这笔标战略融资，不覆盖正式公告明确C++轮的名称，也不证明付款。"
+        },
+        {
+          "sourceId": "t4_sunwoda_investor_relations_no_completion",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80172613&gather=1&id=12681111",
+          "title": "欣旺达2026年10月29日投资者关系活动记录表",
+          "publishedAtAsDisplayed": "2026-10-29",
+          "access": "official_announcement_mirror_readable_text",
+          "webRefs": [
+            "turn902279901search3",
+            "turn580776880view0"
+          ],
+          "reason": "该原始记录镜像未给前三轮付款或具体交割进展；未采用第三方电话会议扩展摘要填补完成状态。"
+        }
+      ],
+      "accessLimitations": [
+        {
+          "url": "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=300207",
+          "webRef": "turn580776880view1",
+          "access": "direct_open_dynamic_template_only",
+          "note": "检索结果可显示公告摘要，但直接网页主要是动态模板；不宣称完整检视公告列表。"
+        },
+        {
+          "scope": "all_official_pdfs_in_this_turn",
+          "mode": "readable_text_only",
+          "visualReviewPerformed": false,
+          "note": "未收到并审阅页面图像；所有页码与行号均来自PDF文本解析，不声称视觉审查。"
+        },
+        {
+          "scope": "Li Auto / Sungrow later payment documents",
+          "outcome": "no_specific_confirming_primary_followup_located_in_14_query_bounded_review",
+          "note": "不能将本轮未找到解释为现实中不存在付款或完成。"
+        }
+      ],
+      "transactionBridgeReview": {
+        "cAccountingBridge": {
+          "classification": "inference_from_specific_financial_disclosure",
+          "matchedCashCNY": 1679800000,
+          "matchedPostCapitalCNY": 14090154880,
+          "matchedPostOwnershipPct": 27.18,
+          "unmatchedAnnouncementNumberOrSubscriberList": true,
+          "equityChangeMonth": "2026-06",
+          "doNotEquateAccountingCashConsiderationToExplicitAllPaidStatement": true
+        },
+        "cplusTianqiBridge": {
+          "classification": "direct_named_subscriber_amount_share_count_match",
+          "subscriberLegalName": "天齐锂业（射洪）有限公司",
+          "subscriptionCNY": 150000000,
+          "newShares": 79218106,
+          "agreementSignedDate": "2026-08-13",
+          "completedByDisclosureDate": "2026-10-26",
+          "notQuarterEndCompletionDate": true,
+          "doesNotCompleteWholeRound": true
+        },
+        "capitalContinuityOnly": [
+          {
+            "fromSourceId": "sunwoda_c",
+            "toSourceId": "sunwoda_cplus",
+            "postToPreCapitalCNY": 14090154880
+          },
+          {
+            "fromSourceId": "sunwoda_cplus",
+            "toSourceId": "sunwoda_cpp",
+            "postToPreCapitalCNY": 14515292050
+          },
+          {
+            "fromSourceId": "sunwoda_cpp",
+            "toSourceId": "sunwoda_cppp",
+            "postToPreCapitalCNY": 15914811928
+          },
+          {
+            "fromSourceId": "sunwoda_cppp",
+            "toSourceId": "sunwoda_progress",
+            "postToRegisteredCapitalCNY": 16812617132
+          }
+        ],
+        "capitalContinuityBoundary": "上列资本链来自已修正的初始公告与进展资料，只作股本一致性；登记资本、股东列名或稀释比例均不能独立给前三轮填写付款完成。",
+        "cplusplusStatus": "unresolved_for_payment_or_implementation_completion",
+        "nov27ProgressScope": {
+          "sourceId": "sunwoda_progress",
+          "linkedInitialSourceId": "sunwoda_cppp",
+          "subscriberLegalName": "瀚星创业投资有限公司",
+          "amountRepeatedInProgress": false,
+          "linkedCashAmountCNY": 1700000000,
+          "paymentConfirmedByDate": "2026-11-27",
+          "registrationDate": "2026-11-27",
+          "exactPaymentDate": null,
+          "exactClosingDate": null,
+          "provesOtherRoundsPayment": false,
+          "newRound": false
+        }
+      },
+      "topicSuggestions": [
+        {
+          "researchTopicId": "research-sunwoda-c",
+          "company": "欣旺达动力",
+          "roundAsReported": "C",
+          "appendSourceIds": [
+            "t4_sunwoda_h1_2026",
+            "t4_sunwoda_reserve_conversion_2026_039"
+          ],
+          "fieldUpdates": {
+            "appendStageAssertionsBySource": [
+              {
+                "sourceId": "t4_sunwoda_h1_2026",
+                "stageAsReported": "半年度报表确认2026年6月权益变动及现金对价；与既有C轮存在金额与股本连接，非独立全额到账声明。",
+                "dateAsDisplayed": "2026-08-27",
+                "equityChangeMonth": "2026-06",
+                "dateType": "accounting_equity_change_month",
+                "allSubscribersPaidConfirmed": false
+              }
+            ],
+            "appendAmountAssertionsBySource": [
+              {
+                "sourceId": "t4_sunwoda_h1_2026",
+                "amountAsReported": "1,679,800,000.00元",
+                "currency": "CNY",
+                "amountCNY": 1679800000,
+                "amountScope": "accounting_cash_consideration_in_equity_change_note",
+                "linkedProposedAmountSourceId": "sunwoda_c",
+                "linkedProposedAmountCNY": 1679800000
+              }
+            ],
+            "sameTransactionEvidence": {
+              "sourceIds": [
+                "sunwoda_c",
+                "t4_sunwoda_h1_2026",
+                "t4_sunwoda_reserve_conversion_2026_039"
+              ],
+              "relationship": "accounting_progress_link_inferred_from_specific_match",
+              "basis": [
+                "目标法律名称相同。",
+                "半年报现金对价1,679,800,000元与C轮167,980万元精确一致。",
+                "半年报子公司注册资本14,090,154,880元与C后资本一致，27.18%与C后持股一致。"
+              ],
+              "limitations": [
+                "关键表未点名C轮协议编号或13家认购人。",
+                "40.03%至27.18%包含可能与定向转增有关的变化，不把全部稀释归因现金C轮。",
+                "不能据此给13家分别确认付款。"
+              ]
+            },
+            "accountingEquityChangeMonth": "2026-06",
+            "exactClosingDate": null,
+            "exactPaymentDate": null,
+            "registrationDateAsDisclosed": null,
+            "allSubscribersPaymentConfirmedByDate": null
+          },
+          "recommendedCurrentResearchStage": "原提案后已有同额现金对价／股权变动的会计进展证据；全额到账与法律交割日期仍未直接证明。",
+          "noNewFinancingTopic": true,
+          "keepExactClosingDateNull": true,
+          "changesAreResearchSuggestionsOnly": true
+        },
+        {
+          "researchTopicId": "research-sunwoda-cplus",
+          "company": "欣旺达动力",
+          "roundAsReported": "C+",
+          "appendSourceIds": [
+            "t4_sunwoda_tianqi_initial_2026_052",
+            "t4_sunwoda_tianqi_h1_2026",
+            "t4_sunwoda_tianqi_q3_2026_061",
+            "t4_sunwoda_cplus_registration_secondary"
+          ],
+          "fieldUpdates": {
+            "appendOrganizationRolesBySource": [
+              {
+                "sourceId": "t4_sunwoda_tianqi_h1_2026",
+                "names": [
+                  "天齐锂业（射洪）有限公司"
+                ],
+                "roleAsReported": "增资协议认购方，2026-08-13已签署",
+                "roundScope": "C+中单一认购人",
+                "legalNameAsDisclosed": true
+              },
+              {
+                "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+                "names": [
+                  "天齐锂业（射洪）有限公司"
+                ],
+                "roleAsReported": "该笔1.5亿元认购截至披露日已实施完成",
+                "roundScope": "C+中单一认购人",
+                "legalNameAsDisclosed": true
+              }
+            ],
+            "appendStageAssertionsBySource": [
+              {
+                "sourceId": "t4_sunwoda_tianqi_h1_2026",
+                "stageAsReported": "2026-08-13签署增资协议",
+                "dateAsDisplayed": "2026-08-28",
+                "dateType": "agreement_signed_date",
+                "agreementSignedDate": "2026-08-13",
+                "subscriberLegalName": "天齐锂业（射洪）有限公司"
+              },
+              {
+                "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+                "stageAsReported": "截至本报告披露日，该笔交易已实施完成",
+                "dateAsDisplayed": "2026-10-26",
+                "dateType": "completion_confirmed_by_disclosure_date",
+                "implementationCompletedByDisclosureDate": "2026-10-26",
+                "subscriberLegalName": "天齐锂业（射洪）有限公司",
+                "exactCompletionDate": null,
+                "exactPaymentDate": null,
+                "registrationDateAsDisclosed": null
+              }
+            ],
+            "appendAmountAssertionsBySource": [
+              {
+                "sourceId": "t4_sunwoda_tianqi_h1_2026",
+                "amountAsReported": "1.5亿元人民币",
+                "currency": "CNY",
+                "amountCNY": 150000000,
+                "amountScope": "single_subscriber_agreed_cash_subscription",
+                "newShares": 79218106
+              },
+              {
+                "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+                "amountAsReported": "1.5亿元人民币",
+                "currency": "CNY",
+                "amountCNY": 150000000,
+                "amountScope": "single_subscriber_transaction_reported_implemented",
+                "newShares": 79218106,
+                "notWholeRoundAmount": true
+              }
+            ],
+            "appendInvestorProgress": [
+              {
+                "subscriberLegalName": "天齐锂业（射洪）有限公司",
+                "agreementSignedDate": "2026-08-13",
+                "implementationCompletedByDisclosureDate": "2026-10-26",
+                "subscribedAmountCNY": 150000000,
+                "shareCount": 79218106,
+                "ownershipPctAtDisclosure": 0.4978,
+                "exactCompletionDate": null,
+                "exactPaymentDate": null,
+                "registrationDate": null,
+                "paymentExplicitlyStatedSeparately": false
+              },
+              {
+                "subscriberLegalName": "阳光电源股份有限公司",
+                "proposedSubscriptionCNY": 655000000,
+                "implementationCompletion": "not_confirmed_by_sources_in_this_bounded_review",
+                "paymentStatus": "not_confirmed",
+                "exactPaymentDate": null
+              }
+            ],
+            "sameTransactionEvidence": {
+              "sourceIds": [
+                "sunwoda_cplus",
+                "t4_sunwoda_tianqi_initial_2026_052",
+                "t4_sunwoda_tianqi_h1_2026",
+                "t4_sunwoda_tianqi_q3_2026_061"
+              ],
+              "relationship": "single_subscriber_agreement_and_completion",
+              "basis": [
+                "法律认购主体天齐锂业（射洪）有限公司一致。",
+                "1.5亿元金额和7,921.8106万股完全一致。",
+                "从7/25拟签、8/13实际签约到10/26披露已实施完成构成明确阶段链。"
+              ],
+              "doesNotEstablishSungrowPayment": true
+            },
+            "allRoundPaidAmountCNY": null,
+            "allRoundPaymentConfirmedByDate": null,
+            "exactClosingDate": null,
+            "exactPaymentDate": null,
+            "registrationDateAsDisclosed": null
+          },
+          "recommendedCurrentResearchStage": "C+中的射洪天齐1.5亿元认购已确认实施完成（by10/26）；阳光电源及整轮到账仍未直接确认。",
+          "noNewFinancingTopic": true,
+          "keepExactClosingDateNull": true,
+          "changesAreResearchSuggestionsOnly": true
+        },
+        {
+          "researchTopicId": "research-sunwoda-cpp",
+          "company": "欣旺达动力",
+          "roundAsReported": "C++",
+          "appendSourceIds": [],
+          "fieldUpdates": {
+            "exactClosingDate": null,
+            "exactPaymentDate": null,
+            "registrationDateAsDisclosed": null,
+            "paymentConfirmedByDisclosureDate": null,
+            "appendRemainingGaps": [
+              "未取得北京理想汽车有限公司265,000万元该笔明确付款或实施完成的后续原始披露。",
+              "相邻轮次的注册资本和股东比例连续性不等于现金付款证据。"
+            ]
+          },
+          "recommendedCurrentResearchStage": "保留9/5初始拟增资／拟签协议，补充标明付款与完成进展尚未直接核实。",
+          "noNewFinancingTopic": true,
+          "keepExactClosingDateNull": true,
+          "changesAreResearchSuggestionsOnly": true
+        },
+        {
+          "researchTopicId": "research-sunwoda-cppp",
+          "company": "欣旺达动力",
+          "roundAsReported": "C+++",
+          "appendSourceIds": [],
+          "fieldUpdates": {
+            "retainPriorCorrection": true,
+            "exactClosingDate": null,
+            "exactPaymentDate": null,
+            "registrationDateAsDisclosed": "2026-11-27",
+            "paymentConfirmedByDisclosureDate": "2026-11-27",
+            "linkedAmountSourceId": "sunwoda_cppp",
+            "progressAmountAsReported": null,
+            "linkedPreviouslyDisclosedAmountCNY": 1700000000,
+            "paymentEvidenceScope": "瀚星创业投资有限公司对应C+++单笔交易",
+            "notProofOfOtherRoundsPayment": true
+          },
+          "recommendedCurrentResearchStage": "继续使用已修正的C+++付款／登记进展；11/27无新增轮次，不据股东表外推前三轮全部付款。",
+          "evidenceProvenance": "从已独立修正的turn3主资料继承，此处不宣称新的PDF视觉复核。",
+          "noNewFinancingTopic": true,
+          "keepExactClosingDateNull": true,
+          "changesAreResearchSuggestionsOnly": true
+        }
+      ],
+      "companySuggestion": {
+        "company": "欣旺达动力",
+        "retainFourRoundTopics": true,
+        "newResearchTopicCount": 0,
+        "annualPaidTotal": null,
+        "appendRemainingGaps": [
+          "C轮13家付款范围及实际到账日；C轮具体登记日。",
+          "C+阳光电源认购完成／付款证据；整轮完成及具体登记日期。",
+          "C++北京理想认购签约、付款、完成与登记的直接后续披露。"
+        ],
+        "replaceStaleGapWordingWith": "前三轮初始公告均不直接确认付款；新报告增加C轮会计进展连接与C+射洪天齐单笔实施完成，仍不足计算前三轮或全年已实收金额。"
+      },
+      "outOfWindowEvidence": [],
+      "preservation": {
+        "onlyNewScratchFileWritten": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda",
+        "oldSourcesNotModified": true,
+        "remoteNotModified": true,
+        "prNotModified": true,
+        "goldNotModified": true,
+        "humanDecisionsNotModified": true,
+        "existingTopicCountUnchanged": true,
+        "amountsNotAggregated": true
+      },
+      "closeout": "已达14条定向检索上限并完成关键原文读取；可按source-specific追加字段合入研究主表，未解决事项保留待人工评审，不继续泛搜。"
+    }
+  },
+  "sourceCatalogUpdates": [
+    {
+      "sourceId": "nuoding_official_history_www",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0",
+      "url": "https://www.top-leading.com/about.html"
+    },
+    {
+      "sourceId": "nuoding_official_history",
+      "company": "诺顶智能",
+      "action": "append_evidence_to_existing_source_id",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/1",
+      "url": "https://top-leading.com/about.html"
+    },
+    {
+      "sourceId": "nuoding_c_20261120_tianyancha_derived",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/2",
+      "url": "https://www.aigbk.com/article/nuoding_intelligent_c_round_financing_jinyu_maowu/"
+    },
+    {
+      "sourceId": "jolmo_official_home_identity",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/3",
+      "url": "https://www.jolmo.net/"
+    },
+    {
+      "sourceId": "nuoding_official_news_202611_checked",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/4",
+      "url": "https://www.top-leading.com/news.html"
+    },
+    {
+      "sourceId": "nuoding_official_news_page2_checked",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/5",
+      "url": "https://www.top-leading.com/news-8-2.html"
+    },
+    {
+      "sourceId": "nuoding_official_news_page3_checked",
+      "company": "诺顶智能",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/6",
+      "url": "https://www.top-leading.com/news-8-3.html"
+    },
+    {
+      "sourceId": "guangzi_tianyancha_derived_reprint",
+      "company": "光梓科技",
+      "action": "append_evidence_to_existing_source_id",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/7",
+      "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/"
+    },
+    {
+      "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+      "company": "光梓科技",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8",
+      "url": "https://m.sohu.com/a/1096504219_546816"
+    },
+    {
+      "sourceId": "guangzi_zhangtong_weekly_sina_syndication_lead",
+      "company": "光梓科技",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/9",
+      "url": "https://t.cj.sina.com.cn/articles/view/6517029999/18471fc6f00101icgi"
+    },
+    {
+      "sourceId": "guangzi_official_home",
+      "company": "光梓科技",
+      "action": "append_evidence_to_existing_source_id",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/10",
+      "url": "https://www.photonic-tech.cn/"
+    },
+    {
+      "sourceId": "t4_suxian_sse_investor_ownership_reply",
+      "company": "速显微",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/0",
+      "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1790344"
+    },
+    {
+      "sourceId": "t4_suxian_secondary_share_transfer_index",
+      "company": "速显微",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/1",
+      "url": "https://www.bidcenter.com.cn/newscontent-423812639-4.html"
+    },
+    {
+      "sourceId": "t4_suxian_halo_h1_vehicle_context_mirror",
+      "company": "速显微",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/2",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12572938&stockid=688173"
+    },
+    {
+      "sourceId": "t4_linding_feheadline_unallocated_round_story",
+      "company": "霖鼎光学",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding/sources/3",
+      "url": "https://webapp.feheadline.com/news/10852131/57989?path=%5B%27%2Fscene%2Fnews%27%5D&ukey=b149be245ee32acd84aaf3aa2b0c1792"
+    },
+    {
+      "sourceId": "t4_sunwoda_h1_2026",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/0",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-27/8f1098b0-d889-4603-96bc-188b064ceacf.PDF"
+    },
+    {
+      "sourceId": "t4_sunwoda_tianqi_initial_2026_052",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/1",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441710.PDF"
+    },
+    {
+      "sourceId": "t4_sunwoda_tianqi_h1_2026",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/2",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522276.PDF"
+    },
+    {
+      "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/3",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-26/964491f1-4ee1-4d98-ad46-5177e6d5feaa.PDF"
+    },
+    {
+      "sourceId": "t4_sunwoda_reserve_conversion_2026_039",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/4",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12355666&stockid=300207"
+    },
+    {
+      "sourceId": "t4_sunwoda_cplus_registration_secondary",
+      "company": "欣旺达动力",
+      "action": "add_supplemental_source_record",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/5",
+      "url": "https://finance.sina.com.cn/roll/2026-09-03/doc-iniqpvfs4342328.shtml"
+    },
+    {
+      "sourceId": "qinghe_amec_proposal",
+      "company": "青禾晶元",
+      "action": "deeper_extraction_of_existing_exact_source",
+      "recordRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/primarySource",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-13/1225601964.PDF"
+    }
+  ],
+  "topicUpdates": [
+    {
+      "company": "青禾晶元",
+      "researchTopicId": "research-qinghe-proposal",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/1/researchTopics/2",
+      "priorFieldsForChangedKeys": {
+        "organizationRolesBySource": [
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "roleAsReported": "拟增资认购方",
+            "names": [
+              "中微半导体（上海）有限公司"
+            ],
+            "roundScope": "本篇拟增资交易，未标Pre-IPO",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "live_body_available",
+            "evidenceBasis": "review_direct_body_reread",
+            "refs": [
+              "turn698064097view3"
+            ],
+            "sourceShortName": "中微临港",
+            "legalNameAsDisclosed": true
+          },
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "roleAsReported": "此前投资方；公告明确不属于本次共同投资方",
+            "names": [
+              "上海智微攀峰创业投资合伙企业（有限合伙）",
+              "嘉兴智微厚德创业投资合伙企业（有限合伙）"
+            ],
+            "roundScope": "历史投资，排除本次共同投资名单",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "live_body_available",
+            "evidenceBasis": "review_direct_body_reread",
+            "refs": [
+              "turn698064097view3"
+            ],
+            "appliesToProposedTransaction": false
+          }
+        ],
+        "roleExtractionStatusBySource": [
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "status": "partially_extracted_with_explicit_gap",
+            "notes": "拟增资方明确读取中微临港1家；其余17方未在本次审阅完整提取，不能用Pre-IPO名单补齐。",
+            "reportedCurrentCounterparties": 18,
+            "extractedCurrentCounterparties": 1,
+            "unextractedCurrentCounterparties": 17
+          }
+        ],
+        "additionalLimits": [
+          "未将2.5亿元补给Pre-IPO主题；未将3500万元上限误作整轮融资。"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/6"
+        ],
+        "proposedSubscriberDetailsRef": null,
+        "proposedAgreementConditionsRef": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "organizationRolesBySource": [
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "roleAsReported": "拟增资认购方",
+            "names": [
+              "厦门晶耀青元创业投资合伙企业（有限合伙）",
+              "温州芯联智创股权投资合伙企业（有限合伙）",
+              "四川发展科创股权投资基金合伙企业（有限合伙）",
+              "北京英诺成长科创创业投资基金合伙企业（有限合伙）",
+              "苏州同创战新创业投资合伙企业（有限合伙）",
+              "宁波韦豪镇鑫一期创业投资合伙企业（有限合伙）",
+              "上海襄聚昉硅创业投资合伙企业（有限合伙）",
+              "天津滨海高新区海河清韦创芯股权投资合伙企业（有限合伙）",
+              "海南锋喆投资合伙企业（有限合伙）",
+              "北京显智链二期创业投资基金（有限合伙）",
+              "扬州正为嘉豪股权投资合伙企业（有限合伙）",
+              "深圳市星辰领航创业投资基金合伙企业（有限合伙）",
+              "上海沃赋启能创业投资合伙企业（有限合伙）",
+              "天津天创永钛海河智鑫创业投资基金合伙企业（有限合伙）",
+              "厦门俱成秋实叁号创业投资合伙企业（有限合伙）",
+              "厦门清科乐源创业投资基金合伙企业（有限合伙）",
+              "北京清科和嘉二期投资管理合伙企业（有限合伙）",
+              "中微半导体（上海）有限公司"
+            ],
+            "roundScope": "本篇拟增资交易，未标Pre-IPO",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "live_body_available",
+            "evidenceBasis": "explicit_contract_party_list_crosschecked_against_before_after_shareholder_tables",
+            "refs": [
+              "turn112628517view0"
+            ],
+            "legalNameAsDisclosed": true,
+            "shortNameDefinitionBySource": {
+              "中微临港": "中微半导体（上海）有限公司"
+            }
+          },
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "roleAsReported": "此前投资方；公告明确不属于本次共同投资方",
+            "names": [
+              "上海智微攀峰创业投资合伙企业（有限合伙）",
+              "嘉兴智微厚德创业投资合伙企业（有限合伙）"
+            ],
+            "roundScope": "历史投资，排除本次共同投资名单",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "live_body_available",
+            "evidenceBasis": "review_direct_body_reread",
+            "refs": [
+              "turn698064097view3"
+            ],
+            "appliesToProposedTransaction": false
+          }
+        ],
+        "roleExtractionStatusBySource": [
+          {
+            "sourceId": "qinghe_amec_proposal",
+            "status": "all_18_proposed_contract_parties_extracted",
+            "reportedCurrentCounterparties": 18,
+            "extractedCurrentCounterparties": 18,
+            "unextractedCurrentCounterparties": 0,
+            "notes": "协议主体甲方明确列18方；表格交叉核对为15家新列股东、3家原股东增资。",
+            "evidenceRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/proposedContractParties"
+          }
+        ],
+        "additionalLimits": [
+          "未将2.5亿元补给Pre-IPO主题；未将3500万元上限误作整轮融资。",
+          "本次已从协议甲方名单完整提取18家拟认购方，未依据Pre-IPO报道中的品牌称谓补名单。",
+          "67.5亿元是投前估值；新增注册资本6.4586万元不是现金融资金额；其他17家现金认购额未由股数倒算。",
+          "协议当时尚未签署；条款规定各投资方缴款日为各自交割日，只是合同条件，不证明已经付款或完成。",
+          "智微攀峰和智微厚德是此前9月投资方，公告明确不属于本次18家共同投资方。"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/6",
+          "docs/prelisting-primary-followup-20261130.json#/research/qinghe/primarySource"
+        ],
+        "proposedSubscriberDetailsRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/proposedContractParties",
+        "proposedAgreementConditionsRef": "docs/prelisting-primary-followup-20261130.json#/research/qinghe/amountAndStageAssertions",
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-00",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/0",
+      "priorFieldsForChangedKeys": {
+        "label": "2026-11-13 C 轮线索",
+        "sourceIds": [
+          "nuoding_20261113_aggregator"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/1"
+        ],
+        "evidenceState": "aggregator_only_primary_not_found",
+        "followupDateEvidence": null,
+        "stageAsReported": null,
+        "organizationRolesBySource": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "label": "2026-11 C轮线索（数据库日期分列）",
+        "sourceIds": [
+          "nuoding_20261113_aggregator",
+          "nuoding_c_20261120_tianyancha_derived"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/1",
+          "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/2"
+        ],
+        "evidenceState": "aggregator_and_database_derived_leads_primary_not_found",
+        "followupDateEvidence": {
+          "existingAggregateDisclosureDate": "2026-11-13",
+          "attributedDatabaseInformationDate": "2026-11-12",
+          "laterDerivedPagePublicationDate": "2026-11-20",
+          "exactClosingDate": null
+        },
+        "stageAsReported": "聚合与数据库派生索引，近期交易原始披露未找到",
+        "organizationRolesBySource": [
+          {
+            "sourceId": "nuoding_c_20261120_tianyancha_derived",
+            "names": [
+              "金雨茂物"
+            ],
+            "roleAsReported": "参与投资的机构包括",
+            "roundScope": "C轮索引线索",
+            "evidenceAccess": "search_index_only_direct_open_timeout",
+            "nameInterpretation": "本来源原词；未批准机构别名或跨来源实体归一"
+          }
+        ],
+        "additionalLimits": [
+          "11/12为天眼查信息日，11/13为既有聚合目录日，11/20为新派生页索引日期；均未赋为交割日。",
+          "新派生页直接访问超时，仅取得索引；未找到本轮当事方原始披露或实际出资基金。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-01",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/1",
+      "priorFieldsForChangedKeys": {
+        "sourceIds": [
+          "nuoding_official_history"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0"
+        ],
+        "evidenceState": "historical_issuer_indexed_statement_direct_access_blocked",
+        "stageAsReported": null,
+        "organizationRolesBySource": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "sourceIds": [
+          "nuoding_official_history",
+          "nuoding_official_history_www"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+          "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0"
+        ],
+        "evidenceState": "historical_issuer_statement_direct_body_available_on_supplemental_www_url",
+        "stageAsReported": "公司www官网历史称2023年完成B轮；窗口外历史",
+        "organizationRolesBySource": [
+          {
+            "sourceId": "nuoding_official_history_www",
+            "names": [
+              "深创投",
+              "中车时代",
+              "复星等机构"
+            ],
+            "roleAsReported": "历史页列示机构，未分领投跟投",
+            "roundScope": "2023年历史轮次",
+            "evidenceAccess": "readable_text",
+            "nameInterpretation": "本来源原词；未批准机构别名或跨来源实体归一"
+          }
+        ],
+        "additionalLimits": [
+          "www官网历史正文可读；原无www URL仍超时，未观察到重定向或canonical关系，两个精确URL的访问状态分别保留。",
+          "官网历史正文不证明2026年C轮，未给具体交割日或本轮金额。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "诺顶智能",
+      "researchTopicId": "research-six-02",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/2",
+      "priorFieldsForChangedKeys": {
+        "sourceIds": [
+          "nuoding_official_history"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0"
+        ],
+        "evidenceState": "historical_issuer_indexed_statement_direct_access_blocked",
+        "stageAsReported": null,
+        "organizationRolesBySource": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "sourceIds": [
+          "nuoding_official_history",
+          "nuoding_official_history_www"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+          "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0"
+        ],
+        "evidenceState": "historical_issuer_statement_direct_body_available_on_supplemental_www_url",
+        "stageAsReported": "公司www官网历史称2024年完成B+轮；窗口外历史",
+        "organizationRolesBySource": [
+          {
+            "sourceId": "nuoding_official_history_www",
+            "names": [
+              "国投创业"
+            ],
+            "roleAsReported": "历史页列示机构，未分领投跟投",
+            "roundScope": "2024年历史轮次",
+            "evidenceAccess": "readable_text",
+            "nameInterpretation": "本来源原词；未批准机构别名或跨来源实体归一"
+          }
+        ],
+        "additionalLimits": [
+          "www官网历史正文可读；原无www URL仍超时，未观察到重定向或canonical关系，两个精确URL的访问状态分别保留。",
+          "官网历史正文不证明2026年C轮，未给具体交割日或本轮金额。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "速显微",
+      "researchTopicId": "research-six-10",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/10",
+      "priorFieldsForChangedKeys": {
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "additionalLimits": [
+          "新增11/13希荻微持股答复未指明轮次或投资方式，未把希荻微/佛山泓栖加入D或D+名单；6月老股转让线索另存。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "速显微",
+      "researchTopicId": "research-six-11",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/11",
+      "priorFieldsForChangedKeys": {
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "additionalLimits": [
+          "新增11/13希荻微持股答复未指明轮次或投资方式，未把希荻微/佛山泓栖加入D或D+名单；6月老股转让线索另存。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "光梓科技",
+      "researchTopicId": "research-six-07",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/7",
+      "priorFieldsForChangedKeys": {
+        "label": "2026-10 D+ 轮线索",
+        "roundAsReported": "D+轮",
+        "sourceIds": [
+          "guangzi_aggregator",
+          "guangzi_dplus_aggregated_date",
+          "guangzi_tianyancha_derived_reprint"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11"
+        ],
+        "evidenceState": "primary_or_original_reporting_not_found",
+        "roundLabelUnresolved": null,
+        "stageAsReported": null,
+        "roundAssertionsBySource": null,
+        "organizationRolesBySource": null,
+        "unresolvedConflictRef": null,
+        "sameOrDistinctTransactionDecision": null,
+        "participantUnionPermitted": null,
+        "newConfirmedEventAdded": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "label": "2026-10融资线索（D+／E轮次冲突）",
+        "roundAsReported": null,
+        "sourceIds": [
+          "guangzi_aggregator",
+          "guangzi_dplus_aggregated_date",
+          "guangzi_tianyancha_derived_reprint",
+          "guangzi_20261103_zhangtong_weekly_e"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+          "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
+          "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8"
+        ],
+        "evidenceState": "database_derived_reporting_with_round_label_conflict_primary_not_found",
+        "roundLabelUnresolved": true,
+        "stageAsReported": "D+派生稿与E轮数据库周报有轮次和名单差异，待原始披露核对",
+        "roundAssertionsBySource": [
+          {
+            "sourceId": "guangzi_tianyancha_derived_reprint",
+            "roundAsReported": "D+轮",
+            "informationDate": "2026-10-26",
+            "publicationDate": "2026-11-03"
+          },
+          {
+            "sourceId": "guangzi_dplus_aggregated_date",
+            "roundAsReported": "D+轮",
+            "directoryDate": "2026-10-27"
+          },
+          {
+            "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+            "roundAsReported": "E轮",
+            "reportedNewsDate": "2026-10-27",
+            "publicationDate": "2026-11-03"
+          }
+        ],
+        "organizationRolesBySource": [
+          {
+            "sourceId": "guangzi_tianyancha_derived_reprint",
+            "names": [
+              "财通资本"
+            ],
+            "roleAsReported": "参与投资的机构包括",
+            "roundScope": "天眼查→证券之星整理→AIGBK所称D+轮",
+            "evidenceAccess": "earlier_direct_body_observed_later_root_timeout",
+            "nameInterpretation": "本来源原词；未批准机构别名或跨来源实体归一"
+          },
+          {
+            "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+            "names": [
+              "祥峰投资",
+              "九域投资",
+              "财通资本",
+              "交银国信私募"
+            ],
+            "roleAsReported": "共同投资",
+            "roundScope": "张通社Link数据库周报所称E轮",
+            "evidenceAccess": "readable_text",
+            "nameInterpretation": "本来源原词；未批准机构别名或跨来源实体归一"
+          }
+        ],
+        "unresolvedConflictRef": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/conflicts/0",
+        "sameOrDistinctTransactionDecision": "not_adjudicated",
+        "participantUnionPermitted": false,
+        "newConfirmedEventAdded": false,
+        "additionalLimits": [
+          "D+与E是否同笔、不同交易或数据库差错尚未确定；主轮次保持未定，来源各自标签保留，不新增确认E轮。",
+          "D+的财通资本与E周报的四家共同投资分别归因，不能跨来源合成获批投资人名单。",
+          "周报明确依据张通社Link数据库；D+稿明确天眼查→证券之星整理→转载链，正文可读不等于当事方原始披露。",
+          "AIGBK先有成功可读快照，根代理后续复访超时，两次访问状态并列。周报整篇标题的数千万元属于其他公司，未填入光梓金额。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "霖鼎光学",
+      "researchTopicId": "research-six-12",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/12",
+      "priorFieldsForChangedKeys": {
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "additionalLimits": [
+          "新增署名媒体稿的工具返回摘要仅称新一轮，未见C或C+标签、无绝对日期；未直接分配为C或C+，未合并其机构名单。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "霖鼎光学",
+      "researchTopicId": "research-six-13",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/events/13",
+      "priorFieldsForChangedKeys": {
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "additionalLimits": [
+          "新增署名媒体稿的工具返回摘要仅称新一轮，未见C或C+标签、无绝对日期；未直接分配为C或C+，未合并其机构名单。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-c",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/0",
+      "priorFieldsForChangedKeys": {
+        "sourceIds": [
+          "sunwoda_c"
+        ],
+        "stageAsReported": "拟增资／拟签协议",
+        "disclosedDates": [
+          "2026-05-27"
+        ],
+        "stageAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_c",
+            "stageAsReported": "董事会通过；拟签C轮增资协议；未在此公告确认付款"
+          }
+        ],
+        "amountAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_c",
+            "amountAsReported": "167,980万元人民币",
+            "amountScope": "proposed_cash_subscription_total",
+            "registrationCapitalAsReported": "88,713.7167万元人民币",
+            "registrationCapitalIsFinancingAmount": false
+          }
+        ],
+        "additionalLimits": [
+          "13方名单来自本篇拟认购列表，未从后续股东表添加股东。"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/21"
+        ],
+        "sameTransactionEvidence": null,
+        "accountingEquityChangeMonth": null,
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "allSubscribersPaymentConfirmedByDate": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "sourceIds": [
+          "sunwoda_c",
+          "t4_sunwoda_h1_2026",
+          "t4_sunwoda_reserve_conversion_2026_039"
+        ],
+        "stageAsReported": "原提案后已有同额现金对价／股权变动的会计进展证据；全额到账与法律交割日期仍未直接证明。",
+        "disclosedDates": [
+          "2026-05-27",
+          "2026-08-27"
+        ],
+        "stageAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_c",
+            "stageAsReported": "董事会通过；拟签C轮增资协议；未在此公告确认付款"
+          },
+          {
+            "sourceId": "t4_sunwoda_h1_2026",
+            "stageAsReported": "半年度报表确认2026年6月权益变动及现金对价；与既有C轮存在金额与股本连接，非独立全额到账声明。",
+            "dateAsDisplayed": "2026-08-27",
+            "equityChangeMonth": "2026-06",
+            "dateType": "accounting_equity_change_month",
+            "allSubscribersPaidConfirmed": false
+          }
+        ],
+        "amountAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_c",
+            "amountAsReported": "167,980万元人民币",
+            "amountScope": "proposed_cash_subscription_total",
+            "registrationCapitalAsReported": "88,713.7167万元人民币",
+            "registrationCapitalIsFinancingAmount": false
+          },
+          {
+            "sourceId": "t4_sunwoda_h1_2026",
+            "amountAsReported": "1,679,800,000.00元",
+            "currency": "CNY",
+            "amountCNY": 1679800000,
+            "amountScope": "accounting_cash_consideration_in_equity_change_note",
+            "linkedProposedAmountSourceId": "sunwoda_c",
+            "linkedProposedAmountCNY": 1679800000
+          }
+        ],
+        "additionalLimits": [
+          "13方名单来自本篇拟认购列表，未从后续股东表添加股东。",
+          "半年报在2026年6月权益变动项下列同额现金对价；与C轮的连接是金额、目标名称及增资后股本匹配的研究推断。",
+          "半年报关键表未写C轮公告编号或13家认购人，未直接确认全部认购款到账；精确付款、交割和登记日仍为空。",
+          "40.03%→27.18%的股权变化可能包括资本公积定向转增，不全部归因现金C轮；非现金转增不计融资现金。"
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/21",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/0",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/4"
+        ],
+        "sameTransactionEvidence": {
+          "sourceIds": [
+            "sunwoda_c",
+            "t4_sunwoda_h1_2026",
+            "t4_sunwoda_reserve_conversion_2026_039"
+          ],
+          "relationship": "accounting_progress_link_inferred_from_specific_match",
+          "basis": [
+            "目标法律名称相同。",
+            "半年报现金对价1,679,800,000元与C轮167,980万元精确一致。",
+            "半年报子公司注册资本14,090,154,880元与C后资本一致，27.18%与C后持股一致。"
+          ],
+          "limitations": [
+            "关键表未点名C轮协议编号或13家认购人。",
+            "40.03%至27.18%包含可能与定向转增有关的变化，不把全部稀释归因现金C轮。",
+            "不能据此给13家分别确认付款。"
+          ]
+        },
+        "accountingEquityChangeMonth": "2026-06",
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "allSubscribersPaymentConfirmedByDate": null,
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cplus",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/1",
+      "priorFieldsForChangedKeys": {
+        "sourceIds": [
+          "sunwoda_cplus"
+        ],
+        "stageAsReported": "拟增资／拟签协议",
+        "disclosedDates": [
+          "2026-07-24"
+        ],
+        "organizationRolesBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "roleAsReported": "拟增资方",
+            "names": [
+              "阳光电源股份有限公司",
+              "天齐锂业（射洪）有限公司"
+            ],
+            "roundScope": "C+",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "pdf_body_available",
+            "evidenceBasis": "review_direct_body_reread",
+            "refs": [
+              "turn606850951view0"
+            ],
+            "legalNameAsDisclosed": true
+          }
+        ],
+        "stageAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "stageAsReported": "董事会通过；拟签增资协议；未在此公告确认付款"
+          }
+        ],
+        "amountAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "amountAsReported": "80,500万元人民币",
+            "amountScope": "proposed_cash_subscription_total"
+          }
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/22"
+        ],
+        "investorProgress": null,
+        "sameTransactionEvidence": null,
+        "allRoundPaidAmountCNY": null,
+        "allRoundPaymentConfirmedByDate": null,
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "sourceIds": [
+          "sunwoda_cplus",
+          "t4_sunwoda_tianqi_initial_2026_052",
+          "t4_sunwoda_tianqi_h1_2026",
+          "t4_sunwoda_tianqi_q3_2026_061",
+          "t4_sunwoda_cplus_registration_secondary"
+        ],
+        "stageAsReported": "C+中的射洪天齐1.5亿元认购已确认实施完成（by10/26）；阳光电源及整轮到账仍未直接确认。",
+        "disclosedDates": [
+          "2026-07-24",
+          "2026-07-25",
+          "2026-08-28",
+          "2026-10-26"
+        ],
+        "organizationRolesBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "roleAsReported": "拟增资方",
+            "names": [
+              "阳光电源股份有限公司",
+              "天齐锂业（射洪）有限公司"
+            ],
+            "roundScope": "C+",
+            "nameInterpretation": "原来源表面名称，未作法律实体归一",
+            "evidenceAccess": "pdf_body_available",
+            "evidenceBasis": "review_direct_body_reread",
+            "refs": [
+              "turn606850951view0"
+            ],
+            "legalNameAsDisclosed": true
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_h1_2026",
+            "names": [
+              "天齐锂业（射洪）有限公司"
+            ],
+            "roleAsReported": "增资协议认购方，2026-08-13已签署",
+            "roundScope": "C+中单一认购人",
+            "legalNameAsDisclosed": true
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+            "names": [
+              "天齐锂业（射洪）有限公司"
+            ],
+            "roleAsReported": "该笔1.5亿元认购截至披露日已实施完成",
+            "roundScope": "C+中单一认购人",
+            "legalNameAsDisclosed": true
+          }
+        ],
+        "stageAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "stageAsReported": "董事会通过；拟签增资协议；未在此公告确认付款"
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_h1_2026",
+            "stageAsReported": "2026-08-13签署增资协议",
+            "dateAsDisplayed": "2026-08-28",
+            "dateType": "agreement_signed_date",
+            "agreementSignedDate": "2026-08-13",
+            "subscriberLegalName": "天齐锂业（射洪）有限公司"
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+            "stageAsReported": "截至本报告披露日，该笔交易已实施完成",
+            "dateAsDisplayed": "2026-10-26",
+            "dateType": "completion_confirmed_by_disclosure_date",
+            "implementationCompletedByDisclosureDate": "2026-10-26",
+            "subscriberLegalName": "天齐锂业（射洪）有限公司",
+            "exactCompletionDate": null,
+            "exactPaymentDate": null,
+            "registrationDateAsDisclosed": null
+          }
+        ],
+        "amountAssertionsBySource": [
+          {
+            "sourceId": "sunwoda_cplus",
+            "amountAsReported": "80,500万元人民币",
+            "amountScope": "proposed_cash_subscription_total"
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_h1_2026",
+            "amountAsReported": "1.5亿元人民币",
+            "currency": "CNY",
+            "amountCNY": 150000000,
+            "amountScope": "single_subscriber_agreed_cash_subscription",
+            "newShares": 79218106
+          },
+          {
+            "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+            "amountAsReported": "1.5亿元人民币",
+            "currency": "CNY",
+            "amountCNY": 150000000,
+            "amountScope": "single_subscriber_transaction_reported_implemented",
+            "newShares": 79218106,
+            "notWholeRoundAmount": true
+          }
+        ],
+        "sourceEvidenceRefs": [
+          "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/22",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/1",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/2",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/3",
+          "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/5"
+        ],
+        "investorProgress": [
+          {
+            "subscriberLegalName": "天齐锂业（射洪）有限公司",
+            "agreementSignedDate": "2026-08-13",
+            "implementationCompletedByDisclosureDate": "2026-10-26",
+            "subscribedAmountCNY": 150000000,
+            "shareCount": 79218106,
+            "ownershipPctAtDisclosure": 0.4978,
+            "exactCompletionDate": null,
+            "exactPaymentDate": null,
+            "registrationDate": null,
+            "paymentExplicitlyStatedSeparately": false
+          },
+          {
+            "subscriberLegalName": "阳光电源股份有限公司",
+            "proposedSubscriptionCNY": 655000000,
+            "implementationCompletion": "not_confirmed_by_sources_in_this_bounded_review",
+            "paymentStatus": "not_confirmed",
+            "exactPaymentDate": null
+          }
+        ],
+        "sameTransactionEvidence": {
+          "sourceIds": [
+            "sunwoda_cplus",
+            "t4_sunwoda_tianqi_initial_2026_052",
+            "t4_sunwoda_tianqi_h1_2026",
+            "t4_sunwoda_tianqi_q3_2026_061"
+          ],
+          "relationship": "single_subscriber_agreement_and_completion",
+          "basis": [
+            "法律认购主体天齐锂业（射洪）有限公司一致。",
+            "1.5亿元金额和7,921.8106万股完全一致。",
+            "从7/25拟签、8/13实际签约到10/26披露已实施完成构成明确阶段链。"
+          ],
+          "doesNotEstablishSungrowPayment": true
+        },
+        "allRoundPaidAmountCNY": null,
+        "allRoundPaymentConfirmedByDate": null,
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "additionalLimits": [
+          "天齐1.5亿元、7,921.8106万股对应同一认购：8/13签约，截至10/26三季报披露日已实施完成。",
+          "10/26是完成披露上限，不是精确完成日，也不能用9/30报告期末替代；付款和登记具体日期未给出。",
+          "完成范围仅天齐锂业（射洪）有限公司；阳光电源6.55亿元和C+整轮8.05亿元的全额到账仍待核。",
+          "9/3工商变更二次报道仅为补充线索，不能替代两方各自付款凭据。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cpp",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/2",
+      "priorFieldsForChangedKeys": {
+        "stageAsReported": "拟增资／拟签协议",
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "paymentConfirmedByDisclosureDate": null,
+        "remainingGaps": null,
+        "additionalLimits": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "stageAsReported": "保留9/5初始拟增资／拟签协议，补充标明付款与完成进展尚未直接核实。",
+        "exactPaymentDate": null,
+        "registrationDateAsDisclosed": null,
+        "paymentConfirmedByDisclosureDate": null,
+        "remainingGaps": [
+          "未取得北京理想汽车有限公司265,000万元该笔明确付款或实施完成的后续原始披露。",
+          "相邻轮次的注册资本和股东比例连续性不等于现金付款证据。"
+        ],
+        "additionalLimits": [
+          "本轮有界补查仍未取得北京理想汽车有限公司26.5亿元该笔明确付款或实施完成的原始后续披露；股本连续和股东列名不作为付款证明。"
+        ],
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    },
+    {
+      "company": "欣旺达动力",
+      "researchTopicId": "research-sunwoda-cppp",
+      "priorDetailRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/companies/9/researchTopics/3",
+      "priorFieldsForChangedKeys": {
+        "additionalLimits": [
+          "不把11/27再建一笔融资。",
+          "11/27页没有重述170,000万元，金额沿用明确关联的10/30原方案，不能将其写成11/27直接报出的数字。",
+          "初始公告是已签协议状态，不能继续统一写拟签协议；后续付款状态不倒灌到初始披露日。"
+        ],
+        "exactPaymentDate": null,
+        "paymentConfirmedByDisclosureDate": null,
+        "linkedAmountSourceId": null,
+        "progressAmountAsReported": null,
+        "linkedPreviouslyDisclosedAmountCNY": null,
+        "paymentEvidenceScope": null,
+        "notProofOfOtherRoundsPayment": null,
+        "detailRefMeaning": null
+      },
+      "updatedFields": {
+        "additionalLimits": [
+          "不把11/27再建一笔融资。",
+          "11/27页没有重述170,000万元，金额沿用明确关联的10/30原方案，不能将其写成11/27直接报出的数字。",
+          "初始公告是已签协议状态，不能继续统一写拟签协议；后续付款状态不倒灌到初始披露日。",
+          "11/27付款与登记进展仅覆盖瀚星C+++该笔，不用于证明C、C+或C++均已付款。"
+        ],
+        "exactPaymentDate": null,
+        "paymentConfirmedByDisclosureDate": "2026-11-27",
+        "linkedAmountSourceId": "sunwoda_cppp",
+        "progressAmountAsReported": null,
+        "linkedPreviouslyDisclosedAmountCNY": 1700000000,
+        "paymentEvidenceScope": "瀚星创业投资有限公司对应C+++单笔交易",
+        "notProofOfOtherRoundsPayment": true,
+        "detailRefMeaning": "research_field_delta_with_prior_values; not_a_human_adjudication"
+      },
+      "researchOnly": true,
+      "humanDecisionAdded": false
+    }
+  ],
+  "rootIndependentRechecks": [
+    {
+      "sourceId": "guangzi_tianyancha_derived_reprint",
+      "url": "https://www.aigbk.com/article/guangzi_tech_d_plus_financing_by_caitong_capital/",
+      "status": "later_root_revisit_timeout",
+      "ref": "turn553321088view1",
+      "doesNotEraseEarlierSuccessfulBodyObservation": true
+    },
+    {
+      "sourceId": "nuoding_official_history_www",
+      "url": "https://www.top-leading.com/about.html",
+      "status": "root_direct_body_read",
+      "ref": "turn553321088view0"
+    },
+    {
+      "sourceId": "guangzi_20261103_zhangtong_weekly_e",
+      "url": "https://m.sohu.com/a/1096504219_546816",
+      "status": "root_direct_body_read",
+      "ref": "turn859502273view2"
+    },
+    {
+      "sourceId": "t4_suxian_sse_investor_ownership_reply",
+      "url": "https://sns.sseinfo.com/qadetail.do?weiboId=1790344",
+      "status": "root_direct_body_read",
+      "ref": "turn412279765view2"
+    },
+    {
+      "sourceId": "t4_sunwoda_h1_2026",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-27/8f1098b0-d889-4603-96bc-188b064ceacf.PDF",
+      "status": "root_official_pdf_text_read",
+      "ref": "turn887202809view0",
+      "parsedLocation": "P179 L12655–L12668"
+    },
+    {
+      "sourceId": "t4_sunwoda_tianqi_h1_2026",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225522276.PDF",
+      "status": "root_official_pdf_text_read",
+      "ref": "turn475773641view0",
+      "parsedLocation": "P51–P52 L2318–L2323"
+    },
+    {
+      "sourceId": "t4_sunwoda_tianqi_q3_2026_061",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-26/964491f1-4ee1-4d98-ad46-5177e6d5feaa.PDF",
+      "status": "root_official_pdf_text_read",
+      "ref": "turn350224941view0",
+      "parsedLocation": "P5 L280–L287"
+    },
+    {
+      "sourceId": "t4_sunwoda_reserve_conversion_2026_039",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12355666&stockid=300207",
+      "status": "root_announcement_mirror_text_read",
+      "ref": "turn475773641view1"
+    },
+    {
+      "sourceId": "qinghe_amec_proposal",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-13/1225601964.PDF",
+      "status": "root_official_pdf_text_read",
+      "ref": "turn112628517view0",
+      "parsedLocation": "P13–P14 L367–L396; P5–P12 before/after tables"
+    }
+  ],
+  "rawInputHashes": [
+    {
+      "section": "qinghe",
+      "sha256": "4249b41c8141769c892a72e9a0563451b63fb8930a0b1d11ee7522be584c1e29",
+      "originalScratchFilename": "docs/prelisting-primary-followup-20261130.json#/research/qinghe"
+    },
+    {
+      "section": "nuodingGuangzi",
+      "sha256": "6ca1bc8e5b25234e0e272dff65699377eaac6d47694b8851ac432d1261992804",
+      "originalScratchFilename": "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi"
+    },
+    {
+      "section": "suxianLinding",
+      "sha256": "e90d744ee556c0ba15965c6edf0451b532767ce99d4c33065c98707b40f1af12",
+      "originalScratchFilename": "docs/prelisting-primary-followup-20261130.json#/research/suxianLinding"
+    },
+    {
+      "section": "sunwoda",
+      "sha256": "87c2753d0ade15cfd1681dab8e8c401b559711828e34db0dc34544e6f80f5f37",
+      "originalScratchFilename": "docs/prelisting-primary-followup-20261130.json#/research/sunwoda"
+    }
+  ],
+  "independentReviewRefs": [
+    "docs/prelisting-primary-followup-review-20261130.json#/reviews/qinghe",
+    "docs/prelisting-primary-followup-review-20261130.json#/reviews/sunwoda"
+  ],
+  "publicationLimits": [
+    "所有新增记录为研究证据及建议，不批准事实、身份或事件合并。",
+    "PDF仅可读文本已复核；截图接口未提供可检视图像，不声称视觉页核验。",
+    "当前机器基线仍固定7f20，后续CI动态样本另列，不倒灌研究分母。"
+  ],
+  "publicationEdits": [
+    {
+      "section": "research/suxianLinding/sources/3",
+      "reason": "只取得工具改写摘要，明确摘要词语并非已核原文逐字引述。",
+      "changes": [
+        "rolesAsStated改名rolesInReturnedSummary",
+        "shortQuote改名summaryAnchor",
+        "原文未标C或C+改为返回摘要未见C或C+标签"
+      ],
+      "rawAgentFilePreserved": true
+    }
+  ]
+}

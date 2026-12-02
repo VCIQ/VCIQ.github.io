@@ -1,0 +1,3467 @@
+{
+  "schemaVersion": 1,
+  "title": "42家公司融资候选台账与63项站长意见阶段验收",
+  "researchDate": "2026-11-30",
+  "reviewOnly": true,
+  "notForAutomatedIngestion": true,
+  "sourceQueue": {
+    "path": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4"
+  },
+  "sourceResearch": {
+    "path": "docs/prelisting-company-event-review-20261130.json",
+    "blobSha": "99895aba29c1b97e07f3c6652d6819890313b513",
+    "sourceRecordCount": 165,
+    "topicCount": 69
+  },
+  "ownerOverlayPath": "docs/prelisting-owner-review-overlay-20261130.json",
+  "ownerOverlayBlobSha": "ba6d22481c80999210c2160b2725900c4bf32d4f",
+  "sourceCommentIds": [
+    7299277415,
+    7299370481,
+    7299489862,
+    7299575922,
+    7299759062,
+    7299870672,
+    7300024054,
+    7300115722,
+    7300192578
+  ],
+  "summary": {
+    "companies": 42,
+    "companiesWithFixedSourceTasks": 26,
+    "companiesWithoutFixedSourceTasks": 16,
+    "articleSourceTasks": 60,
+    "crossMediaTasks": 3,
+    "workItemsWithOwnerOpinion": 63,
+    "acceptedSourceFieldScope": 43,
+    "acceptedCrossMediaIdentityScope": 3,
+    "acceptedSupplementOnlyOriginalArticlePending": 8,
+    "explicitlyDeferredNoAcceptedOriginalClaims": 9,
+    "noOwnerOpinion": 0,
+    "sourceTasksWithExactOriginalBody": 44,
+    "sourceTasksWithoutExactOriginalBody": 16,
+    "researchTopicsNotConfirmedTransactions": 69,
+    "canonicalEventIdsAssigned": 0,
+    "fullyAdjudicatedWorkItems": 0,
+    "goldPromotions": 0,
+    "approvedAliases": 0,
+    "productionWrites": 0,
+    "confirmedActualTransactionCountInWindow": null,
+    "confirmedActualFinancingAmountInWindow": null
+  },
+  "relationships": [
+    {
+      "company": "杉数科技",
+      "reviewTaskId": "review-sugarscience-d-202611",
+      "decision": "owner_accepted_same_event_for_frozen_pair",
+      "sourceReviewWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "ownerCommentId": 7299277415,
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "凌川科技",
+      "reviewTaskId": "review-lingchuan-b-202611",
+      "decision": "owner_accepted_same_event_for_frozen_pair",
+      "sourceReviewWorkItemIds": [
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe"
+      ],
+      "ownerCommentId": 7299370481,
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "芯联动力",
+      "reviewTaskId": "review-xinlian-c-202611",
+      "decision": "owner_accepted_same_event_for_frozen_pair",
+      "sourceReviewWorkItemIds": [
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "ownerCommentId": 7299370481,
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "共绩科技",
+      "decision": "same_financing_candidate_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-2ab83e1b10a8f2d4",
+        "article-review-3f29c7a0bae1506b"
+      ],
+      "ownerCommentId": 7299489862,
+      "scope": "Not one of three frozen cross-media tasks; no canonicalEventId or production merge.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "脑虎科技",
+      "decision": "historical_background_of_october_round_not_new_financing",
+      "sourceReviewWorkItemIds": [
+        "article-review-8dd4ed5988ab5f4a",
+        "article-review-124ecd449a92ec63"
+      ],
+      "ownerCommentId": 7299489862,
+      "scope": "Not a new frozen cross-media task; no production merge.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "墨芯人工智能",
+      "decision": "separate_rounds_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-c7627548712aa9f8",
+        "article-review-9bf57a43ac725104"
+      ],
+      "ownerCommentId": 7299575922,
+      "scope": "5月C与11月C+分列；累计不另计第三笔；不创建冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "国测量子",
+      "decision": "separate_rounds_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-9dd50b5425c0b28d",
+        "article-review-634cfa9730b44e62"
+      ],
+      "ownerCommentId": 7299575922,
+      "scope": "7月Pre-B与11月B分列；不创建冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "蓝点触控",
+      "decision": "same_financing_candidate_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-ab1ce792437a6be6",
+        "article-review-8346a3acfd18fadd"
+      ],
+      "ownerCommentId": 7299759062,
+      "scope": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "原力无限",
+      "decision": "same_financing_candidate_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-1e29369a21c68957",
+        "article-review-a99616dbc44fdd1c"
+      ],
+      "ownerCommentId": 7299759062,
+      "scope": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "亿铸科技",
+      "decision": "same_financing_candidate_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-b98dce0c5ccfdd61",
+        "article-review-429bfb40d0d5d5d3"
+      ],
+      "ownerCommentId": 7299870672,
+      "scope": "候选关联，不新增冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "艾利特机器人",
+      "decision": "same_publisher_resource_associated_evidence",
+      "sourceReviewWorkItemIds": [
+        "article-review-7bf072fdb13d099b",
+        "article-review-78e09283cf316951"
+      ],
+      "ownerCommentId": 7299870672,
+      "scope": "保留原始URL与任务；不是两个独立正文来源。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "趋境科技",
+      "decision": "same_financing_candidate_for_review",
+      "sourceReviewWorkItemIds": [
+        "article-review-913f230c049619a0",
+        "article-review-a78763303971b09a",
+        "article-review-ffc2e591ded8441b"
+      ],
+      "ownerCommentId": 7299870672,
+      "scope": "仅投资界、华尔街见闻及36氪桌面补充正文候选关联；移动版原URL未核验。",
+      "canonicalEventId": null
+    }
+  ],
+  "sourceRecoveryBacklog": [
+    {
+      "taskId": "article-review-d8cb373a1a2e4148",
+      "company": "后摩智能",
+      "sourceId": "fixed-15",
+      "title": "后摩智能拿下数十亿元融资 存算一体芯片押注具身算力 - 机器人大讲堂",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "原始URL正文、融资金额及轮次原始确认、实际投资方、估值、交割日期；历史投资方不迁入本轮"
+      ]
+    },
+    {
+      "taskId": "article-review-09b4d3aa8ae5c77e",
+      "company": "后摩智能",
+      "sourceId": "fixed-16",
+      "title": "后摩智能完成数十亿元B轮融资，“端侧芯”M50获超百家客户青睐 - 上观新闻",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "有效原页正文、融资金额及轮次原始确认、实际投资方、估值、交割日期；历史投资方不迁入本轮"
+      ]
+    },
+    {
+      "taskId": "article-review-3a43c4e8a7d38378",
+      "company": "墨芯人工智能",
+      "sourceId": "fixed-21",
+      "title": "墨芯人工智能完成近10亿元C+轮融资 - ParkWorld",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7299575922,
+      "unresolvedFields": [
+        "精确原URL正文及全部文章级字段待核"
+      ]
+    },
+    {
+      "taskId": "article-review-2e482e43a99e74d7",
+      "company": "杉数科技",
+      "sourceId": "fixed-26",
+      "title": "决策式AI厂商杉数科技完成数亿元人民币D轮融资_公司新闻 - 证券之星",
+      "accessEvidence": "unavailable",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "原页全文、转载出处及与历史C轮资料的关系"
+      ]
+    },
+    {
+      "taskId": "article-review-a5f78c0c07194b91",
+      "company": "知行机器人",
+      "sourceId": "fixed-29",
+      "title": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7300115722,
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "中文原始URL全文及转载关系待核"
+      ]
+    },
+    {
+      "taskId": "article-review-04aac4e902a2acac",
+      "company": "知行机器人",
+      "sourceId": "fixed-30",
+      "title": "2连板柯力传感：近期投资知行机器人金额仅800万元 取得其1.1976%的股权 - TradingView",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7300115722,
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "西语原始URL全文及转载关系待核"
+      ]
+    },
+    {
+      "taskId": "article-review-7d205550c5cffd1a",
+      "company": "知行机器人",
+      "sourceId": "fixed-32",
+      "title": "柯力传感战略投资知行机器人，打通“感知—控制—执行”链路 - 东方财富网",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7300115722,
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "东方财富原始URL正文及署名/转载关系待核"
+      ]
+    },
+    {
+      "taskId": "article-review-e07d1d46cf42cb30",
+      "company": "聚时科技",
+      "sourceId": "fixed-36",
+      "title": "聚时科技完成数亿元C轮融资，财通资本、日联科技等联合参投 - QQ News",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300024054,
+      "unresolvedFields": [
+        "原始URL正文及文章级字段待核"
+      ]
+    },
+    {
+      "taskId": "article-review-78e09283cf316951",
+      "company": "艾利特机器人",
+      "sourceId": "fixed-40",
+      "title": "Seeds | 艾利特机器人完成6亿元D+轮融资 - 盖世汽车",
+      "accessEvidence": "canonical_related",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7299870672,
+      "unresolvedFields": [
+        "中文原始URL单独正文仍待核；交割日期、法律主体、各方出资金额"
+      ]
+    },
+    {
+      "taskId": "article-review-75e96069c83babfb",
+      "company": "蓝点触控",
+      "sourceId": "fixed-46",
+      "title": "飞阔科技、伽利略机器人、超维动力、当虹科技、蓝点触控等企业亮相第七届中国机器人行业年会，早鸟票即将售罄！ - Sohu",
+      "accessEvidence": "unavailable",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7299759062,
+      "unresolvedFields": [
+        "原始URL正文及全部文章级字段待核"
+      ]
+    },
+    {
+      "taskId": "article-review-f62c619b806b7f58",
+      "company": "诺瓦聚变",
+      "sourceId": "fixed-47",
+      "title": "泰尔股份（002347.SZ）新增一起对外投资，被投资公司为诺瓦聚变能源科技（上海）有限公司_公司新闻 - 证券之星",
+      "accessEvidence": "unavailable",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "有效原页、泰尔股份直接投资的原始披露、实际认购主体、轮次、金额及交割"
+      ]
+    },
+    {
+      "taskId": "article-review-a1eb43100bd25479",
+      "company": "诺瓦聚变",
+      "sourceId": "fixed-48",
+      "title": "高光｜诺瓦聚变亮相高交会：FRC-SMR路线下，三个判断正在被市场验证 - 金融界",
+      "accessEvidence": "unavailable",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "原始有效正文及文章相关性、角色、融资字段待核"
+      ]
+    },
+    {
+      "taskId": "article-review-913f230c049619a0",
+      "company": "趋境科技",
+      "sourceId": "fixed-50",
+      "title": "AI推理风口上的稀缺玩家：趋境科技再获超13亿融资 - 36Kr",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7299870672,
+      "unresolvedFields": [
+        "移动版原始URL正文未取得；待补签访问限制及累计金额、估值、其他未决字段；不作原文完整裁决"
+      ]
+    },
+    {
+      "taskId": "article-review-91ffcebd2291e1a2",
+      "company": "辉羲智能",
+      "sourceId": "fixed-53",
+      "title": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设 - 新浪财经",
+      "accessEvidence": "supplemental",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7300115722,
+      "unresolvedFields": [
+        "具体基金名称、融资轮次、金额、精确交割日期、原始公告及来源关系",
+        "清洁移动URL正文及同文关系待核"
+      ]
+    },
+    {
+      "taskId": "article-review-9e22a64bf4cea326",
+      "company": "辉羲智能",
+      "sourceId": "fixed-54",
+      "title": "首程控股投资辉羲智能 推进其核心产品迭代升级及产业生态建设",
+      "accessEvidence": "canonical_related",
+      "ownerScopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "ownerCommentId": 7300115722,
+      "unresolvedFields": [
+        "具体基金名称、融资轮次、金额、精确交割日期、原始公告及来源关系",
+        "原始URL精确正文及与清洁移动页的对应关系待核"
+      ]
+    },
+    {
+      "taskId": "article-review-737d1273c3165cc3",
+      "company": "零一万物",
+      "sourceId": "fixed-57",
+      "title": "零一万物获杭州数亿元投资，冲刺2027年上市 - 多知网",
+      "accessEvidence": "unavailable",
+      "ownerScopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "ownerCommentId": 7300192578,
+      "unresolvedFields": [
+        "原始正文、转载关系及具体交易字段待核"
+      ]
+    }
+  ],
+  "companyResearchLedger": [
+    {
+      "company": "DeepSeek",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/0",
+      "coverageSummary": "间接持股披露与匿名融资报道分开；尚缺本轮一手认购证据。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-e36a362ed194d4cc",
+        "article-review-de2999d0f2e9a96f"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-00-00",
+          "label": "知乎间接持股披露",
+          "topicKind": "indirect_holding_disclosure",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-23",
+            "2026-11-26"
+          ],
+          "sourceIds": [
+            "fixed-00"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/0"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/0/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-e36a362ed194d4cc",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-00-01",
+          "label": "匿名交易人士的融资金额主张",
+          "topicKind": "unverified_financing_report",
+          "roundAsReported": null,
+          "amountAsReported": "1000亿至1055亿元（匿名来源主张）",
+          "amountScope": "unverified_unnamed_source_financing_claim",
+          "disclosedDates": [
+            "2026-11-28"
+          ],
+          "sourceIds": [
+            "fixed-01"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/0/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-de2999d0f2e9a96f",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "追溯知乎公告及被引用的原融资披露，查明增资/老股、最终认购载体和交易日期。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "蓝点触控",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/1",
+      "coverageSummary": "D3数亿元；近半年超10亿元为累计，年会原帖仍不可读。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-ab1ce792437a6be6",
+        "article-review-8346a3acfd18fadd",
+        "article-review-75e96069c83babfb"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_deferred_original_article_no_accepted_claims": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-01-00",
+          "label": "D3轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "D3",
+          "amountAsReported": "数亿元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-17",
+            "2026-11-18"
+          ],
+          "sourceIds": [
+            "fixed-44",
+            "fixed-45"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/44",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/45"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/1/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-ab1ce792437a6be6",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            },
+            {
+              "taskId": "article-review-8346a3acfd18fadd",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_financing_candidate_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-ab1ce792437a6be6",
+            "article-review-8346a3acfd18fadd"
+          ],
+          "ownerCommentId": 7299759062
+        }
+      ],
+      "nextEvidenceAction": "核对D3原始认购披露及各机构角色；单独处理不可读年会原帖，不预设其融资类别。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "杉数科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/2",
+      "coverageSummary": "D轮数亿元；5月官方增资与11月报道是否同笔仍待连接。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c",
+        "review-sugarscience-d-202611",
+        "article-review-2e482e43a99e74d7"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_same_event_accepted": 1,
+        "owner_comment_deferred_original_article_no_accepted_claims": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-02-00",
+          "label": "D轮及5月官方增资的待核关系",
+          "topicKind": "reported_financing",
+          "roundAsReported": "D",
+          "amountAsReported": "数亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-23",
+            "2026-11-24"
+          ],
+          "sourceIds": [
+            "fixed-25",
+            "fixed-27",
+            "remaining-five-shanshu-cenr",
+            "remaining-five-shanshu-tmt"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/25",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/27",
+            "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/0",
+            "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/2/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-886d208a2ee8c09e",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299277415
+            },
+            {
+              "taskId": "article-review-a88d71299284518c",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299277415
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "owner_accepted_same_event_for_frozen_pair",
+          "sourceReviewWorkItemIds": [
+            "article-review-886d208a2ee8c09e",
+            "article-review-a88d71299284518c"
+          ],
+          "ownerCommentId": 7299277415
+        }
+      ],
+      "nextEvidenceAction": "取得D轮交易连接文件，核实国家绿色发展基金、上海集成电路基金、普陀资本实际认购载体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "艾利特机器人",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/3",
+      "coverageSummary": "3月D+轮6亿元；盖世两种编码URL有同页关系。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-7bf072fdb13d099b",
+        "article-review-78e09283cf316951",
+        "article-review-7bdc8f5954e054d0"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_supplemental_disclosure_accepted_original_article_pending": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-03-00",
+          "label": "3月D+轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "D+",
+          "amountAsReported": "6亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-03-25",
+            "2026-03-31"
+          ],
+          "sourceIds": [
+            "fixed-39",
+            "fixed-40",
+            "fixed-41"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/39",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/40",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/41"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/3/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-7bf072fdb13d099b",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            },
+            {
+              "taskId": "article-review-78e09283cf316951",
+              "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+              "ownerCommentId": 7299870672
+            },
+            {
+              "taskId": "article-review-7bdc8f5954e054d0",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_publisher_resource_associated_evidence",
+          "sourceReviewWorkItemIds": [
+            "article-review-7bf072fdb13d099b",
+            "article-review-78e09283cf316951"
+          ],
+          "ownerCommentId": 7299870672
+        }
+      ],
+      "nextEvidenceAction": "保留两个盖世原任务，审核同页及转载关系；补全实际认购主体和交割日期。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "后摩智能",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/4",
+      "coverageSummary": "补充转载称B轮数十亿元；固定两原页不可读，融资主张来自知情人士。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-d8cb373a1a2e4148",
+        "article-review-09b4d3aa8ae5c77e"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_deferred_original_article_no_accepted_claims": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-04-00",
+          "label": "B轮匿名融资报道的补充证据",
+          "topicKind": "supplemental_unverified_financing_report",
+          "roundAsReported": "B",
+          "amountAsReported": "数十亿元",
+          "amountScope": "unnamed_source_single_round_claim",
+          "disclosedDates": [
+            "2026-11-04"
+          ],
+          "sourceIds": [
+            "prior-supplement-01"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/supplementalEvidenceRegistry/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/4/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得发行方、投资方或原采编可复读披露，核实匿名融资金额和投资方；不拿历史轮名单补入。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "趋境科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/5",
+      "coverageSummary": "B轮超13亿元；年内24亿元累计另列，移动原页仍被检测页阻断。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-913f230c049619a0",
+        "article-review-a78763303971b09a",
+        "article-review-ffc2e591ded8441b"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_supplemental_disclosure_accepted_original_article_pending": 1,
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-05-00",
+          "label": "B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B",
+          "amountAsReported": "超13亿元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-26"
+          ],
+          "sourceIds": [
+            "fixed-51",
+            "fixed-52"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/51",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/52"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/5/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-a78763303971b09a",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            },
+            {
+              "taskId": "article-review-ffc2e591ded8441b",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_financing_candidate_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-913f230c049619a0",
+            "article-review-a78763303971b09a",
+            "article-review-ffc2e591ded8441b"
+          ],
+          "ownerCommentId": 7299870672
+        }
+      ],
+      "nextEvidenceAction": "核验36氪首发与转载链，逐来源确认投资方及本轮追加，补实际认购载体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "墨芯人工智能",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/6",
+      "coverageSummary": "5月C与11月C+分列，各近10亿元；SEMI机器日期与正文日期冲突。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-c7627548712aa9f8",
+        "article-review-9bf57a43ac725104",
+        "article-review-3a43c4e8a7d38378"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_deferred_original_article_no_accepted_claims": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-06-00",
+          "label": "5月C轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "C",
+          "amountAsReported": "近10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-05-28"
+          ],
+          "sourceIds": [
+            "fixed-20"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/20"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/6/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-9bf57a43ac725104",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-06-01",
+          "label": "11月C+轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "C+",
+          "amountAsReported": "近10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "sourceIds": [
+            "fixed-19"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/19"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/6/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-c7627548712aa9f8",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "separate_rounds_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-c7627548712aa9f8",
+            "article-review-9bf57a43ac725104"
+          ],
+          "ownerCommentId": 7299575922
+        }
+      ],
+      "nextEvidenceAction": "以原始融资披露补交割时间和载体；保留SEMI 11/29字段与正文5/28差异；未读园区页不强行分轮。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "凌川科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/7",
+      "coverageSummary": "B轮10亿元；联合领投、参与、产业方、追加与财务顾问逐来源区分。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe",
+        "review-lingchuan-b-202611"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_same_event_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-07-00",
+          "label": "B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B",
+          "amountAsReported": "10亿元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-04"
+          ],
+          "sourceIds": [
+            "fixed-09",
+            "fixed-10"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/9",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/10"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/7/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-1e36b066e14642fe",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299370481
+            },
+            {
+              "taskId": "article-review-857f9292846efda1",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299370481
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "owner_accepted_same_event_for_frozen_pair",
+          "sourceReviewWorkItemIds": [
+            "article-review-857f9292846efda1",
+            "article-review-1e36b066e14642fe"
+          ],
+          "ownerCommentId": 7299370481
+        }
+      ],
+      "nextEvidenceAction": "核查屹唐盛和等实际认购主体；引用既有P0审阅包处理角色差异和华兴证券财务顾问。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "亿铸科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/8",
+      "coverageSummary": "10月新一轮超10亿元；本轮标准轮次及具名投资者未披露。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-b98dce0c5ccfdd61",
+        "article-review-429bfb40d0d5d5d3"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-08-00",
+          "label": "10月新一轮融资",
+          "topicKind": "reported_financing",
+          "roundAsReported": null,
+          "amountAsReported": "超10亿元",
+          "amountScope": "single_reported_financing",
+          "disclosedDates": [
+            "2026-10-23"
+          ],
+          "sourceIds": [
+            "fixed-04",
+            "fixed-05"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/4",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/5"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/8/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-b98dce0c5ccfdd61",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            },
+            {
+              "taskId": "article-review-429bfb40d0d5d5d3",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299870672
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_financing_candidate_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-b98dce0c5ccfdd61",
+            "article-review-429bfb40d0d5d5d3"
+          ],
+          "ownerCommentId": 7299870672
+        }
+      ],
+      "nextEvidenceAction": "寻找该轮公司或投资方公告，补具体投资方与轮次；2024/2025机构不迁入当前轮。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "微纳核芯",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/9",
+      "coverageSummary": "B3/B4合计超10亿、C1为10亿、C2超10亿；系列和累计额分开。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-ncc-b3-b4",
+          "label": "B3/B4系列披露",
+          "topicKind": null,
+          "roundAsReported": "B3、B4",
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "series_total",
+          "disclosedDates": [
+            "2026-06-15"
+          ],
+          "sourceIds": [
+            "ncc_b3_b4"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/0"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/9/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-ncc-c1",
+          "label": "C1轮",
+          "topicKind": null,
+          "roundAsReported": "C1",
+          "amountAsReported": "10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-09-09"
+          ],
+          "sourceIds": [
+            "ncc_c1"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/9/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-ncc-c2",
+          "label": "C2轮",
+          "topicKind": null,
+          "roundAsReported": "C2",
+          "amountAsReported": "超10亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "sourceIds": [
+            "ncc_c2"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/2"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/9/researchTopics/2",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补B3/B4各轮金额及分轮参与者；四个轮次标签不等于已审核四笔交易。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "辉羲智能",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/10",
+      "coverageSummary": "首程体系所管理基金投资；基金名称、轮次和金额仍未披露。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-91ffcebd2291e1a2",
+        "article-review-9e22a64bf4cea326",
+        "article-review-3acc62fb0ba05711"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_supplemental_disclosure_accepted_original_article_pending": 2,
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-10-00",
+          "label": "首程体系管理基金投资",
+          "topicKind": "managed_fund_investment",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-26"
+          ],
+          "sourceIds": [
+            "fixed-54",
+            "fixed-55"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/54",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/55"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/10/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-9e22a64bf4cea326",
+              "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+              "ownerCommentId": 7300115722
+            },
+            {
+              "taskId": "article-review-3acc62fb0ba05711",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300115722
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "追溯首程原公告及具体基金，区分集团、管理平台与法律认购人；保持原URL访问差异。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "芯联动力",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/11",
+      "coverageSummary": "既有P0连写/分列冲突复访并接入主表；新增历史穿透持有上下文，C轮实际认购法律主体仍缺。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7",
+        "review-xinlian-c-202611"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2,
+        "owner_comment_same_event_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-11-00",
+          "label": "C轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "C",
+          "amountAsReported": "近20亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-02"
+          ],
+          "sourceIds": [
+            "fixed-42",
+            "fixed-43",
+            "xin_zhejiang",
+            "xin_fundnews"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/42",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/43",
+            "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+            "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/11/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-9c8bef2a8218c207",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299370481
+            },
+            {
+              "taskId": "article-review-07d3e6d1a16c53e7",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299370481
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "owner_accepted_same_event_for_frozen_pair",
+          "sourceReviewWorkItemIds": [
+            "article-review-9c8bef2a8218c207",
+            "article-review-07d3e6d1a16c53e7"
+          ],
+          "ownerCommentId": 7299370481
+        }
+      ],
+      "nextEvidenceAction": "取得点名芯联动力本次C增资及认购法律主体的协议、上市公司公告或交易当事方披露；继续保留原文连写/分列差异。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "脑虎科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/12",
+      "coverageSummary": "10月B轮7亿元；11月技术稿回顾同一轮，不新增11月融资。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-8dd4ed5988ab5f4a",
+        "article-review-124ecd449a92ec63"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-12-00",
+          "label": "10月B轮及11月背景回顾",
+          "topicKind": "reported_financing_with_background",
+          "roundAsReported": "B",
+          "amountAsReported": "7亿元人民币",
+          "amountScope": "single_round_with_later_background_mention",
+          "disclosedDates": [
+            "2026-10-28",
+            "2026-11-20"
+          ],
+          "sourceIds": [
+            "fixed-37",
+            "fixed-38"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/37",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/38"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/12/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-8dd4ed5988ab5f4a",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            },
+            {
+              "taskId": "article-review-124ecd449a92ec63",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "historical_background_of_october_round_not_new_financing",
+          "sourceReviewWorkItemIds": [
+            "article-review-8dd4ed5988ab5f4a",
+            "article-review-124ecd449a92ec63"
+          ],
+          "ownerCommentId": 7299489862
+        }
+      ],
+      "nextEvidenceAction": "补公司/投资方交易文件与交割日，逐来源核对投资角色及原采编关系。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "国测量子",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/13",
+      "coverageSummary": "7月Pre-B超亿元与11月B超5亿元分列。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-9dd50b5425c0b28d",
+        "article-review-634cfa9730b44e62"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-13-00",
+          "label": "7月Pre-B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "Pre-B（战略融资）",
+          "amountAsReported": "超亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-07-16"
+          ],
+          "sourceIds": [
+            "fixed-17"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/17"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/13/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-9dd50b5425c0b28d",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-13-01",
+          "label": "11月B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B",
+          "amountAsReported": "超5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "sourceIds": [
+            "fixed-18"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/18"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/13/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-634cfa9730b44e62",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "separate_rounds_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-9dd50b5425c0b28d",
+            "article-review-634cfa9730b44e62"
+          ],
+          "ownerCommentId": 7299575922
+        }
+      ],
+      "nextEvidenceAction": "补两轮精确交割时间和认购载体，不把累计融资或估值加入单轮。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "青禾晶元",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/14",
+      "coverageSummary": "新增中微H1具名会计增资与公司自述沿革；金额单位保守保留，四项披露的交易连接仍未解决。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-qinghe-march",
+          "label": "3月战略融资",
+          "topicKind": null,
+          "roundAsReported": "战略融资（本篇未标C）",
+          "amountAsReported": "约5亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-03-24"
+          ],
+          "sourceIds": [
+            "qinghe_march",
+            "t5_qinghe_tianchuang_march_copy"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/3",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/3",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/4"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/14/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-qinghe-preipo",
+          "label": "10月Pre-IPO",
+          "topicKind": null,
+          "roundAsReported": "Pre-IPO",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-28"
+          ],
+          "sourceIds": [
+            "qinghe_preipo"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/5"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/14/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-qinghe-proposal",
+          "label": "中微临港等18方拟增资",
+          "topicKind": null,
+          "roundAsReported": null,
+          "amountAsReported": "2.5亿元人民币（拟合计）",
+          "amountScope": "proposed_transaction_total",
+          "disclosedDates": [
+            "2026-10-13"
+          ],
+          "sourceIds": [
+            "qinghe_amec_proposal"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/6",
+            "docs/prelisting-primary-followup-20261130.json#/research/qinghe/primarySource"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/14/researchTopics/2",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-qinghe-year-series",
+          "label": "年度C/C+融资摘要",
+          "topicKind": null,
+          "roundAsReported": "C、C+",
+          "amountAsReported": "超6亿元人民币",
+          "amountScope": "annual_series_total",
+          "disclosedDates": [],
+          "sourceIds": [
+            "qinghe_timeline"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/4",
+            "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/5"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/14/researchTopics/3",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "核实H1具名发生额的单位与认购法律主体，取得各笔协议或付款文件，解决3月、10/13方案、Pre-IPO和年度系列对应。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "九天睿芯",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/15",
+      "coverageSummary": "1月B+与10月半年累计10亿元分开。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-e7892edda7718c10",
+        "article-review-efc0ad18b49e7881"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-15-00",
+          "label": "1月B+轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-01-13"
+          ],
+          "sourceIds": [
+            "fixed-02"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/2"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/15/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-e7892edda7718c10",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-15-01",
+          "label": "半年累计融资披露",
+          "topicKind": "cumulative_financing_context",
+          "roundAsReported": null,
+          "amountAsReported": "累计10亿元",
+          "amountScope": "multiple_rounds_cumulative",
+          "disclosedDates": [
+            "2026-10-22"
+          ],
+          "sourceIds": [
+            "fixed-03"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/3"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/15/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-efc0ad18b49e7881",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299575922
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "为累计披露补各轮名称、时间、金额及机构分轮对应关系。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "简智机器人",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/16",
+      "coverageSummary": "6月多轮合计与8月A轮分开；超2亿美元为7轮累计。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-335eaaf0240597da",
+        "article-review-ab11c5f8f3753c3c"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-16-00",
+          "label": "6月连续多轮合并披露",
+          "topicKind": "series_financing_report",
+          "roundAsReported": null,
+          "amountAsReported": "共数亿元",
+          "amountScope": "multiple_rounds_total",
+          "disclosedDates": [
+            "2026-06-02"
+          ],
+          "sourceIds": [
+            "fixed-33"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/33"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/16/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-335eaaf0240597da",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-16-01",
+          "label": "8月A轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "A",
+          "amountAsReported": null,
+          "amountScope": "round_amount_not_disclosed",
+          "disclosedDates": [
+            "2026-08-26"
+          ],
+          "sourceIds": [
+            "fixed-34"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/34"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/16/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-ab11c5f8f3753c3c",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补逐轮时间与金额；分别领投不合成联合领投，未具名旧股东不从前稿名单回填。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "共绩科技",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/17",
+      "coverageSummary": "新一轮数亿元报道明确9月完成月份；8月合作另列。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-e8e9e067438f9cc9",
+        "article-review-2ab83e1b10a8f2d4",
+        "article-review-3f29c7a0bae1506b"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 3
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-17-00",
+          "label": "9月完成的新一轮融资",
+          "topicKind": "reported_financing",
+          "roundAsReported": null,
+          "amountAsReported": "数亿元",
+          "amountScope": "single_reported_financing",
+          "disclosedDates": [
+            "2026-11-03"
+          ],
+          "sourceIds": [
+            "fixed-07",
+            "fixed-08"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/7",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/8"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/17/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-2ab83e1b10a8f2d4",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            },
+            {
+              "taskId": "article-review-3f29c7a0bae1506b",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-17-01",
+          "label": "与开源中国等战略合作",
+          "topicKind": "non_financing_cooperation",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-08-22"
+          ],
+          "sourceIds": [
+            "fixed-06"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/6"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/17/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-e8e9e067438f9cc9",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_financing_candidate_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-2ab83e1b10a8f2d4",
+            "article-review-3f29c7a0bae1506b"
+          ],
+          "ownerCommentId": 7299489862
+        }
+      ],
+      "nextEvidenceAction": "查9月具体交割日及各机构角色；与开源中国共享合作URL保留两个公司观察。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "诺瓦聚变",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/18",
+      "coverageSummary": "Pre-A系列12亿元与历史累计24亿元分列；新A轮、泰尔线索仍未读。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-f62c619b806b7f58",
+        "article-review-a1eb43100bd25479",
+        "article-review-a3d711a62369acc8"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_deferred_original_article_no_accepted_claims": 2,
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-18-00",
+          "label": "Pre-A系列",
+          "topicKind": "series_financing_report",
+          "roundAsReported": "Pre-A、Pre-A+系列",
+          "amountAsReported": "合计12亿元",
+          "amountScope": "round_series_total",
+          "disclosedDates": [
+            "2026-08-31"
+          ],
+          "sourceIds": [
+            "fixed-49"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/49"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/18/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-a3d711a62369acc8",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300192578
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-18-01",
+          "label": "华控历史投资与累计融资",
+          "topicKind": "historical_investor_context",
+          "roundAsReported": null,
+          "amountAsReported": "累计24亿元",
+          "amountScope": "cumulative_all_rounds",
+          "disclosedDates": [
+            "2026-11-04"
+          ],
+          "sourceIds": [
+            "remaining-five-nova-huacontrol"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/2"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/18/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得11月A轮及泰尔直接认购原始公告；不得从8月系列或11/4历史访问稿外推。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "零一万物",
+      "track": "拟上市重点企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/19",
+      "coverageSummary": "市区国资合计数亿元投资合作；Pre-IPO是布局阶段，正式轮次未定。",
+      "fixedSourceTaskCount": 3,
+      "ownerWorkItemIds": [
+        "article-review-737d1273c3165cc3",
+        "article-review-b0df21c7bc2cf1bd",
+        "article-review-3bedbd7a7b36221b"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_deferred_original_article_no_accepted_claims": 1,
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-19-00",
+          "label": "杭州/临平国资投资合作",
+          "topicKind": "investment_cooperation",
+          "roundAsReported": null,
+          "amountAsReported": "数亿元",
+          "amountScope": "joint_investment_amount",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-03"
+          ],
+          "sourceIds": [
+            "fixed-58",
+            "remaining-five-01ai-xinhua",
+            "remaining-five-01ai-ithome"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/58",
+            "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/3",
+            "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/4"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/19/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-b0df21c7bc2cf1bd",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300192578
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-19-01",
+          "label": "AI产品发布",
+          "topicKind": "non_financing_product",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-07-07"
+          ],
+          "sourceIds": [
+            "fixed-59"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/59"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/19/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-3bedbd7a7b36221b",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300192578
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "查具体基金、投资协议及交割证据；多知原页继续保留不可读状态。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "开源中国",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/20",
+      "coverageSummary": "学大拟单方增资5000万元，已签约待条件；战略合作不作融资。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-d76cbda4f43d350e",
+        "article-review-fdc8c414d94474e0"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 1,
+        "owner_comment_supplemental_disclosure_accepted_original_article_pending": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-20-00",
+          "label": "学大拟增资",
+          "topicKind": "signed_subscription_pending_conditions",
+          "roundAsReported": null,
+          "amountAsReported": "拟5000万元",
+          "amountScope": "single_investor_proposed_subscription",
+          "disclosedDates": [
+            "2026-11-17",
+            "2026-11-25"
+          ],
+          "sourceIds": [
+            "fixed-23"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/23"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/20/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-fdc8c414d94474e0",
+              "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+              "ownerCommentId": 7299489862
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-20-01",
+          "label": "与共绩等战略合作",
+          "topicKind": "non_financing_cooperation",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2026-08-22"
+          ],
+          "sourceIds": [
+            "fixed-22"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/22"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/20/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-d76cbda4f43d350e",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299489862
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "追溯学大正式签约及后续完成公告，补整轮金额与交割条件执行情况。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "原力无限",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/21",
+      "coverageSummary": "11月Pre-B数千万元；旧轮近10亿元及估值另列。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-1e29369a21c68957",
+        "article-review-a99616dbc44fdd1c"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-21-00",
+          "label": "Pre-B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "Pre-B",
+          "amountAsReported": "数千万元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-19"
+          ],
+          "sourceIds": [
+            "fixed-13",
+            "fixed-14"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/13",
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/14"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/21/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-1e29369a21c68957",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            },
+            {
+              "taskId": "article-review-a99616dbc44fdd1c",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [
+        {
+          "decision": "same_financing_candidate_for_review",
+          "sourceReviewWorkItemIds": [
+            "article-review-1e29369a21c68957",
+            "article-review-a99616dbc44fdd1c"
+          ],
+          "ownerCommentId": 7299759062
+        }
+      ],
+      "nextEvidenceAction": "补首发/转载链、法律认购主体及交割时间。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "知行机器人",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/22",
+      "coverageSummary": "柯力单方800万元、1.1976%股权；整轮金额及标准轮次未知。",
+      "fixedSourceTaskCount": 4,
+      "ownerWorkItemIds": [
+        "article-review-a5f78c0c07194b91",
+        "article-review-04aac4e902a2acac",
+        "article-review-bbfbff84e8381d37",
+        "article-review-7d205550c5cffd1a"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_supplemental_disclosure_accepted_original_article_pending": 3,
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-22-00",
+          "label": "柯力单方投资",
+          "topicKind": "single_investor_investment",
+          "roundAsReported": null,
+          "amountAsReported": "800万元",
+          "amountScope": "single_investor_contribution",
+          "disclosedDates": [
+            "2026-11-24",
+            "2026-11-25"
+          ],
+          "sourceIds": [
+            "fixed-31"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/31"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/22/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-bbfbff84e8381d37",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300115722
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "用交易所原公告补投资性质和实际日期，核实与两个TradingView不可读来源的关系。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "泉智博",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/23",
+      "coverageSummary": "9月B轮数亿元；具体交割日待补。",
+      "fixedSourceTaskCount": 1,
+      "ownerWorkItemIds": [
+        "article-review-4300b5b0a63cb778"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-23-00",
+          "label": "B轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B",
+          "amountAsReported": "数亿元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-09-05"
+          ],
+          "sourceIds": [
+            "fixed-28"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/28"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/23/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-4300b5b0a63cb778",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "追溯本轮原始投资披露，逐来源确认机构角色和法律认购主体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "劢微机器人",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/24",
+      "coverageSummary": "固定样本只有2020年A轮及2023年合作；不能据此判断近一年无融资。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-b05b4c11f464b272",
+        "article-review-bfc08edb268c1d79"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 2
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-24-00",
+          "label": "2020年A轮历史报道",
+          "topicKind": "historical_financing_outside_window",
+          "roundAsReported": "A",
+          "amountAsReported": "数千万元人民币",
+          "amountScope": "historical_single_round",
+          "disclosedDates": [
+            "2020-01-28"
+          ],
+          "sourceIds": [
+            "fixed-11"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/11"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/24/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-b05b4c11f464b272",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-fixed-24-01",
+          "label": "2023年Telstar合作",
+          "topicKind": "non_financing_cooperation_outside_window",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_applicable",
+          "disclosedDates": [
+            "2023-06-07"
+          ],
+          "sourceIds": [
+            "fixed-12"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/12"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/24/researchTopics/1",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-bfc08edb268c1d79",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补近12个月主体融资原始来源，旧稿留作历史与非融资对照。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "邦芯半导体",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/25",
+      "coverageSummary": "11月B+超6亿元。",
+      "fixedSourceTaskCount": 1,
+      "ownerWorkItemIds": [
+        "article-review-804336776a35beca"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-25-00",
+          "label": "B+轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "B+",
+          "amountAsReported": "超6亿元",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-05"
+          ],
+          "sourceIds": [
+            "fixed-56"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/56"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/25/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-804336776a35beca",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7299759062
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补本轮实际认购主体、来源起源及交割文件。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "聚时科技",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/26",
+      "coverageSummary": "11月C轮数亿元；腾讯原页未读，补充投中为相关版本。",
+      "fixedSourceTaskCount": 2,
+      "ownerWorkItemIds": [
+        "article-review-7e37e7314eb7558c",
+        "article-review-e07d1d46cf42cb30"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 1,
+        "owner_comment_deferred_original_article_no_accepted_claims": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-26-00",
+          "label": "C轮",
+          "topicKind": "reported_financing",
+          "roundAsReported": "C",
+          "amountAsReported": "数亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-05"
+          ],
+          "sourceIds": [
+            "fixed-35"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/35"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/26/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-7e37e7314eb7558c",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300024054
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得腾讯署名/出处与本轮原始认购文件，不按不同域名增加独立证据数。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "普莱信智能",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/27",
+      "coverageSummary": "固定D轮稿发布于2024年，属于窗口外历史；近期融资待补。",
+      "fixedSourceTaskCount": 1,
+      "ownerWorkItemIds": [
+        "article-review-7f9613aa8b3d745c"
+      ],
+      "scopeStatusCounts": {
+        "owner_comment_scoped_fields_accepted": 1
+      },
+      "noFixedOwnerQueue": false,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-fixed-27-00",
+          "label": "2024年D轮历史线索",
+          "topicKind": "historical_financing_outside_window",
+          "roundAsReported": "D",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2024-05-29"
+          ],
+          "sourceIds": [
+            "fixed-24"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-company-evidence-cards-20261130.json#/cards/24"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/27/researchTopics/0",
+          "linkedOwnerWorkItems": [
+            {
+              "taskId": "article-review-7f9613aa8b3d745c",
+              "scopeStatus": "owner_comment_scoped_fields_accepted",
+              "ownerCommentId": 7300115722
+            }
+          ],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "寻找近12个月公司或投资方融资披露，不将旧D轮进入当前交易统计。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "诺顶智能",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/28",
+      "coverageSummary": "11月C仍为聚合/派生索引；www官网正文补实2023 B与2024 B+历史。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-00",
+          "label": "2026-11 C轮线索（数据库日期分列）",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "C轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-13"
+          ],
+          "sourceIds": [
+            "nuoding_20261113_aggregator",
+            "nuoding_c_20261120_tianyancha_derived"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/1",
+            "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/2"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/28/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-01",
+          "label": "2023 B 历史融资",
+          "topicKind": "historical_context",
+          "roundAsReported": "B轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "sourceIds": [
+            "nuoding_official_history",
+            "nuoding_official_history_www"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+            "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/28/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-02",
+          "label": "2024 B+ 历史融资",
+          "topicKind": "historical_context",
+          "roundAsReported": "B＋轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "sourceIds": [
+            "nuoding_official_history",
+            "nuoding_official_history_www"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/0",
+            "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/0"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/28/researchTopics/2",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得诺顶或投资方针对2026 C轮的原始交易披露，核对金雨茂物实际出资基金、金额和日期。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "沐创集成电路",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/29",
+      "coverageSummary": "B轮数亿元有公司年度记录与财联社报道；11月B+仍为目录线索。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-mucse-b",
+          "label": "B轮",
+          "topicKind": null,
+          "roundAsReported": "B",
+          "amountAsReported": "数亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-08-26"
+          ],
+          "sourceIds": [
+            "mucse_b_report",
+            "mucse_profile"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/8",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/7"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/29/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补B+原始披露与B轮精确交割时间；元禾控股/元禾资本标签不强行归一。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "速显微",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/30",
+      "coverageSummary": "D/D+原始交易披露仍缺；新增希荻微19.987%间接持股答复，轮次未分配。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-10",
+          "label": "2026-08-26 D 轮线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "D轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-08-26"
+          ],
+          "sourceIds": [
+            "suxian_2026_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/17"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/30/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-11",
+          "label": "2026-10-29 D+ 轮线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "D+轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-29"
+          ],
+          "sourceIds": [
+            "suxian_2026_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/17"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/30/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得D、D+各自原始交易文件；另寻产权中心2.6106%老股转让原文，核对其与持股背景的关系。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "寒序科技",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/31",
+      "coverageSummary": "3月数千万元原采编链可读；源合为该轮顾问；后续A+/战略融资仍为线索。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-03",
+          "label": "2026-03-09 数千万元融资报道",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": null,
+          "amountAsReported": "数千万元",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2026-03-09"
+          ],
+          "sourceIds": [
+            "hanxu_leiphone_original",
+            "hanxu_leiphone_attributed_reprint"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/2",
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/4"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/31/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-04",
+          "label": "2026-08 A+ 轮线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "A+轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "sourceIds": [
+            "hanxu_later_rounds_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/7"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/31/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-05",
+          "label": "2026-10 战略融资线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "战略融资",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "sourceIds": [
+            "hanxu_later_rounds_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/7"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/31/researchTopics/2",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-06",
+          "label": "彼岸时代/源合资本千万级融资的时间归属",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": null,
+          "amountAsReported": "千万级",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2025-05-28",
+            "2026-03-17"
+          ],
+          "sourceIds": [
+            "hanxu_pku_20250528_history",
+            "hanxu_pku_20260317_date_ambiguity"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/5",
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/6"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/31/researchTopics/3",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补原站正文与后续轮次原始披露；核对北大2025/2026页面的旧融资时间归属。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "光梓科技",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/32",
+      "coverageSummary": "D+/E冲突仍未解决；新增财通官方主体、九域管理人定义及官网检查范围，均未连接本轮认购。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-07",
+          "label": "2026-10融资线索（D+／E轮次冲突）",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-10-27"
+          ],
+          "sourceIds": [
+            "guangzi_aggregator",
+            "guangzi_dplus_aggregated_date",
+            "guangzi_tianyancha_derived_reprint",
+            "guangzi_20261103_zhangtong_weekly_e"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9",
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/10",
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/11",
+            "docs/prelisting-primary-followup-20261130.json#/research/nuodingGuangzi/sources/8"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/32/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-08",
+          "label": "2022-10 C1 历史线索",
+          "topicKind": "historical_context",
+          "roundAsReported": "C1轮",
+          "amountAsReported": "数千万",
+          "amountScope": "source_reported_or_lead_amount_not_confirmed",
+          "disclosedDates": [
+            "2022-10-10"
+          ],
+          "sourceIds": [
+            "guangzi_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/9"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/32/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得当事方原始交易材料及具体认购基金，明确D+与E对应关系；财通Q3主图仍待可读原件。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "芯峰光电",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/33",
+      "coverageSummary": "最新机器样本无命中；新一手文件属于芯峰对外参与三木重整。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-09",
+          "label": "2026-11-07 对三木集团重整投资",
+          "topicKind": "outbound_investment_not_own_financing",
+          "roundAsReported": null,
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [],
+          "sourceIds": [
+            "xinfeng_outbound_restructuring_primary"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/13"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/33/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "继续寻找芯峰自身获投来源；不得把对外重整投资转为自身融资。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "霖鼎光学",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/34",
+      "coverageSummary": "7月C、11月C+仍为聚合/派生线索；新一轮媒体稿绝对日期及轮次未定。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-six-12",
+          "label": "2026-07-30 C 轮线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "C轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-07-30"
+          ],
+          "sourceIds": [
+            "linding_2026_aggregator"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/18"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/34/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-six-13",
+          "label": "2026-11-02 C+ 轮线索",
+          "topicKind": "research_lead_or_report",
+          "roundAsReported": "C+轮",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-02"
+          ],
+          "sourceIds": [
+            "linding_2026_aggregator",
+            "linding_cplus_database_derived_story"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/18",
+            "docs/prelisting-uncovered-company-research-20261130.json#/sixCompanyResearch/sources/19"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/34/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得发行方或投资方原始披露，核实新一轮稿的绝对日期、C/C+对应关系和法律认购主体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "北辰航天",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/35",
+      "coverageSummary": "11月天使++数千万元有交易律师披露；参与机构未区分领投。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-beichen-angelpp",
+          "label": "11月天使++轮",
+          "topicKind": null,
+          "roundAsReported": "天使++",
+          "amountAsReported": "数千万元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-11-16",
+            "2026-11-21"
+          ],
+          "sourceIds": [
+            "beichen_legal",
+            "beichen_media"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/10",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/11"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/35/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补5月历史候选正文、各方实际认购载体及具体交割日期。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "瑞启深空",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/36",
+      "coverageSummary": "7月天使2.2亿、10月天使+超亿分别有36氪原采编正文。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-ruiqi-angel",
+          "label": "7月天使轮",
+          "topicKind": null,
+          "roundAsReported": "天使",
+          "amountAsReported": "2.2亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-07-09"
+          ],
+          "sourceIds": [
+            "ruiqi_angel"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/12"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/36/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-ruiqi-angelplus",
+          "label": "10月天使+轮",
+          "topicKind": null,
+          "roundAsReported": "天使+",
+          "amountAsReported": "超亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-23"
+          ],
+          "sourceIds": [
+            "ruiqi_angelplus"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/13"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/36/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补精确交割日和法律认购主体；累计近3.5亿不作为第三笔。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "天链测控",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/37",
+      "coverageSummary": "B+轮金额未披露；火星人领投，2021年B及同业融资另列。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-tianlian-bplus",
+          "label": "B+轮",
+          "topicKind": null,
+          "roundAsReported": "B+",
+          "amountAsReported": null,
+          "amountScope": "not_disclosed",
+          "disclosedDates": [
+            "2026-11-02",
+            "2026-11-03"
+          ],
+          "sourceIds": [
+            "tianlian_bplus",
+            "tianlian_cls"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/14",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/15"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/37/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得火星人原始投资公告与具体交割、基金载体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "量晶科技",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/38",
+      "coverageSummary": "天使/天使+/Pre-A三轮共数亿元；最新Pre-A角色与天使投资方分开。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-liangjing-series",
+          "label": "天使／天使+／Pre-A三轮合并披露",
+          "topicKind": null,
+          "roundAsReported": "天使、天使+、Pre-A",
+          "amountAsReported": "数亿元人民币",
+          "amountScope": "series_total",
+          "disclosedDates": [
+            "2026-10-26",
+            "2026-10-28"
+          ],
+          "sourceIds": [
+            "liangjing_multi",
+            "liangjing_ssn"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/16",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/17"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/38/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "补各轮日期及分轮金额；不能把三轮都归到10月报道日。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "中科卓尔",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/39",
+      "coverageSummary": "B+数亿元有官网完整检索正文；官网直接打开仍超时。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-zeit-bplus",
+          "label": "B+轮",
+          "topicKind": null,
+          "roundAsReported": "B+",
+          "amountAsReported": "数亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-26"
+          ],
+          "sourceIds": [
+            "zeit_bplus"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/18"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/39/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得官网可复读正文或投资方原始公告，补法律认购载体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "仁烁光能",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/40",
+      "coverageSummary": "B轮超亿元，财联社称完成交割；具体交割日未披露。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-renshine-b",
+          "label": "B轮",
+          "topicKind": null,
+          "roundAsReported": "B",
+          "amountAsReported": "超亿元人民币",
+          "amountScope": "single_round",
+          "disclosedDates": [
+            "2026-10-22",
+            "2026-10-23"
+          ],
+          "sourceIds": [
+            "renshine_b",
+            "renshine_reprint"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/19",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/20"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/40/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "保留10/23页头与10/22电头日期差异，核查本轮法律认购主体。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    },
+    {
+      "company": "欣旺达动力",
+      "track": "拟上市观察企业",
+      "sourceCompanyRef": "docs/prelisting-company-event-review-20261130.json#/companies/41",
+      "coverageSummary": "C轮新增联赢5000万元单方会计记录；C全额到账、C+阳光电源和C++北京理想完成缺口保留。",
+      "fixedSourceTaskCount": 0,
+      "ownerWorkItemIds": [],
+      "scopeStatusCounts": {},
+      "noFixedOwnerQueue": true,
+      "researchTopics": [
+        {
+          "researchTopicId": "research-sunwoda-c",
+          "label": "C轮增资",
+          "topicKind": null,
+          "roundAsReported": "C",
+          "amountAsReported": "167,980万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-05-27",
+            "2026-08-27",
+            "2026-05-28",
+            "2026-08-26"
+          ],
+          "sourceIds": [
+            "sunwoda_c",
+            "t4_sunwoda_h1_2026",
+            "t4_sunwoda_reserve_conversion_2026_039",
+            "t5_sunwoda_uwlaser_initial_2026_020",
+            "t5_sunwoda_uwlaser_h1_2026"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/21",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/0",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/4",
+            "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/0",
+            "docs/prelisting-targeted-followup-20261130.json#/research/sunwoda/sources/1"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/41/researchTopics/0",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-sunwoda-cplus",
+          "label": "C+轮增资",
+          "topicKind": null,
+          "roundAsReported": "C+",
+          "amountAsReported": "80,500万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-07-24",
+            "2026-07-25",
+            "2026-08-28",
+            "2026-10-26"
+          ],
+          "sourceIds": [
+            "sunwoda_cplus",
+            "t4_sunwoda_tianqi_initial_2026_052",
+            "t4_sunwoda_tianqi_h1_2026",
+            "t4_sunwoda_tianqi_q3_2026_061",
+            "t4_sunwoda_cplus_registration_secondary"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/22",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/1",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/2",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/3",
+            "docs/prelisting-primary-followup-20261130.json#/research/sunwoda/sources/5"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/41/researchTopics/1",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-sunwoda-cpp",
+          "label": "C++轮增资",
+          "topicKind": null,
+          "roundAsReported": "C++",
+          "amountAsReported": "265,000万元人民币",
+          "amountScope": "proposed_cash_subscription_total",
+          "disclosedDates": [
+            "2026-09-05"
+          ],
+          "sourceIds": [
+            "sunwoda_cpp"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/23"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/41/researchTopics/2",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        },
+        {
+          "researchTopicId": "research-sunwoda-cppp",
+          "label": "C+++轮增资",
+          "topicKind": null,
+          "roundAsReported": "C+++",
+          "amountAsReported": "170,000万元人民币",
+          "amountScope": "single_transaction_cash_subscription_total",
+          "disclosedDates": [
+            "2026-10-30",
+            "2026-11-27"
+          ],
+          "sourceIds": [
+            "sunwoda_cppp",
+            "sunwoda_progress"
+          ],
+          "sourceEvidenceRefs": [
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/24",
+            "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/25"
+          ],
+          "researchTopicRef": "docs/prelisting-company-event-review-20261130.json#/companies/41/researchTopics/3",
+          "linkedOwnerWorkItems": [],
+          "exactClosingDate": null,
+          "canonicalEventId": null,
+          "confirmedActualTransaction": false,
+          "goldEligible": false,
+          "approvalBoundary": "关联到任务不代表整个研究主题及全部字段获批；按overlay逐字段核对。"
+        }
+      ],
+      "relatedRelationships": [],
+      "nextEvidenceAction": "取得C轮13方的逐笔或整轮到账证明，以及阳光电源6.55亿元、北京理想26.5亿元的原始完成披露。",
+      "confirmedActualTransactionCountInWindow": null,
+      "confirmedActualFinancingAmountInWindow": null
+    }
+  ],
+  "gateEvaluation": {
+    "scope": "Current overlay only; no independent final adjudication or actual transaction import performed.",
+    "goldCurrentlyApproved": 0,
+    "goldEvaluation": "All 63 records explicitly have goldEligible=false; do not infer ineligibility forever from missing undisclosed fields. Complete article evidence, source-specific relevance/role/amount/round/identity, preserve null for undisclosed dates and roles, adjudicate disagreements and satisfy explicit approval before promotion.",
+    "recommendations": [
+      "Keep 16 original-URL recovery cases separate from the 9 deferred and 8 supplemental-only approval scopes; different denominators.",
+      "Verify actual subscriber legal identity and stage of transaction before canonicalizing a financing fact.",
+      "Keep 16 additional research companies outside the scope of this owner-review queue; prepare separate review as needed.",
+      "Do not compute confirmed financing totals from approximate, cumulative, proposed, valuation or single-contribution amounts."
+    ]
+  },
+  "publicationGate": {
+    "pr692": {
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/692",
+      "head": "6e7e2f52c774b3775649d4fc34bbf410c7a366cb",
+      "recommendation": "Tracking configuration and intents only; separate explicit approval, refresh checks against current main and conduct controlled production verification after merge."
+    },
+    "pr693": {
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693",
+      "previousHead": "ec2a7f23aeff1c5fa6deba94d3ff5ecd6d1dee1c",
+      "recommendation": "Keep Draft; after #692 approval/merge, reassess base, current CI and staging read-only behavior. Financing facts, Gold and alias approvals remain separate."
+    },
+    "mergeAuthorized": false,
+    "productionWriteAuthorized": false
+  },
+  "verification": {
+    "checks": [
+      "frozen queue identity",
+      "exact frozen task coverage",
+      "all review records retain zero promotion",
+      "counts reconcile",
+      "every deferred row has no accepted claims",
+      "scope supplement retained",
+      "nine owner comments",
+      "owner comment id, author and body 7299277415",
+      "owner comment id, author and body 7299370481",
+      "owner comment id, author and body 7299489862",
+      "owner comment id, author and body 7299575922",
+      "owner comment id, author and body 7299759062",
+      "owner comment id, author and body 7299870672",
+      "owner comment id, author and body 7300024054",
+      "owner comment id, author and body 7300115722",
+      "owner comment id, author and body 7300192578",
+      "research baseline identity",
+      "fixed source directory coverage",
+      "16 fixed tasks without exact original body",
+      "relationship references valid",
+      "topic source ids and task mapping research-fixed-00-00",
+      "topic source ids and task mapping research-fixed-00-01",
+      "topic source ids and task mapping research-fixed-01-00",
+      "topic source ids and task mapping research-fixed-02-00",
+      "topic source ids and task mapping research-fixed-03-00",
+      "topic source ids and task mapping research-fixed-04-00",
+      "topic source ids and task mapping research-fixed-05-00",
+      "topic source ids and task mapping research-fixed-06-00",
+      "topic source ids and task mapping research-fixed-06-01",
+      "topic source ids and task mapping research-fixed-07-00",
+      "topic source ids and task mapping research-fixed-08-00",
+      "topic source ids and task mapping research-ncc-b3-b4",
+      "topic source ids and task mapping research-ncc-c1",
+      "topic source ids and task mapping research-ncc-c2",
+      "topic source ids and task mapping research-fixed-10-00",
+      "topic source ids and task mapping research-fixed-11-00",
+      "topic source ids and task mapping research-fixed-12-00",
+      "topic source ids and task mapping research-fixed-13-00",
+      "topic source ids and task mapping research-fixed-13-01",
+      "topic source ids and task mapping research-qinghe-march",
+      "topic source ids and task mapping research-qinghe-preipo",
+      "topic source ids and task mapping research-qinghe-proposal",
+      "topic source ids and task mapping research-qinghe-year-series",
+      "topic source ids and task mapping research-fixed-15-00",
+      "topic source ids and task mapping research-fixed-15-01",
+      "topic source ids and task mapping research-fixed-16-00",
+      "topic source ids and task mapping research-fixed-16-01",
+      "topic source ids and task mapping research-fixed-17-00",
+      "topic source ids and task mapping research-fixed-17-01",
+      "topic source ids and task mapping research-fixed-18-00",
+      "topic source ids and task mapping research-fixed-18-01",
+      "topic source ids and task mapping research-fixed-19-00",
+      "topic source ids and task mapping research-fixed-19-01",
+      "topic source ids and task mapping research-fixed-20-00",
+      "topic source ids and task mapping research-fixed-20-01",
+      "topic source ids and task mapping research-fixed-21-00",
+      "topic source ids and task mapping research-fixed-22-00",
+      "topic source ids and task mapping research-fixed-23-00",
+      "topic source ids and task mapping research-fixed-24-00",
+      "topic source ids and task mapping research-fixed-24-01",
+      "topic source ids and task mapping research-fixed-25-00",
+      "topic source ids and task mapping research-fixed-26-00",
+      "topic source ids and task mapping research-fixed-27-00",
+      "topic source ids and task mapping research-six-00",
+      "topic source ids and task mapping research-six-01",
+      "topic source ids and task mapping research-six-02",
+      "topic source ids and task mapping research-mucse-b",
+      "topic source ids and task mapping research-six-10",
+      "topic source ids and task mapping research-six-11",
+      "topic source ids and task mapping research-six-03",
+      "topic source ids and task mapping research-six-04",
+      "topic source ids and task mapping research-six-05",
+      "topic source ids and task mapping research-six-06",
+      "topic source ids and task mapping research-six-07",
+      "topic source ids and task mapping research-six-08",
+      "topic source ids and task mapping research-six-09",
+      "topic source ids and task mapping research-six-12",
+      "topic source ids and task mapping research-six-13",
+      "topic source ids and task mapping research-beichen-angelpp",
+      "topic source ids and task mapping research-ruiqi-angel",
+      "topic source ids and task mapping research-ruiqi-angelplus",
+      "topic source ids and task mapping research-tianlian-bplus",
+      "topic source ids and task mapping research-liangjing-series",
+      "topic source ids and task mapping research-zeit-bplus",
+      "topic source ids and task mapping research-renshine-b",
+      "topic source ids and task mapping research-sunwoda-c",
+      "topic source ids and task mapping research-sunwoda-cplus",
+      "topic source ids and task mapping research-sunwoda-cpp",
+      "topic source ids and task mapping research-sunwoda-cppp",
+      "all research topics preserved exactly once",
+      "26 fixed and 16 supplemental companies"
+    ],
+    "scope": "Repository-document and owner-comment identity/body consistency checks only, not full code CI or independent evidence recrawl."
+  }
+}

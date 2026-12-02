@@ -1,0 +1,2987 @@
+{
+  "schemaVersion": 1,
+  "dataset": "prelisting-owner-review-overlay",
+  "purpose": "Versioned, scoped transcription of owner comments, not a replacement for the immutable generated queue. Human approval is recorded for the expressly accepted claims and pair identity only. No Gold or production ingestion.",
+  "sourceQueue": {
+    "path": "tests/fixtures/prelisting_manual_adjudication_queue_20261128.json",
+    "head": "c451df8920c9c038ee98ad40074618093c7ee895",
+    "blobSha": "c1d1741ac25f45f9d57092379045b35e6636d5e4",
+    "articleObservations": 134,
+    "articleWorkItems": 60,
+    "crossMediaWorkItems": 3,
+    "workItems": 63
+  },
+  "sourcePacket": {
+    "path": "docs/prelisting-p0-event-review-packet-20261130.md",
+    "head": "c451df8920c9c038ee98ad40074618093c7ee895",
+    "blobSha": "e1cc5e8e0a55a07f077a2780c64a4bb679ca1817"
+  },
+  "sourceComments": [
+    {
+      "commentId": 7299277415,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:03:35Z",
+      "updatedAt": "2026-12-01T03:03:35Z",
+      "body": "**审核对象：杉数科技2026年11月D轮融资**\r\n\r\n**报道A（中华网）：**同意审核材料中的融资主体、D轮融资、数亿元人民币融资金额及所披露的投资方信息，相关内容符合报道原文。\r\n\r\n**报道B（园区世界）：**根据已保存的正文快照，同意上述融资主体、轮次、金额及投资方信息。\r\n\r\n**两篇是否描述同一次融资：**是，同意归并为同一融资事件，避免重复统计。\r\n\r\n**其他审核意见：**\r\n\r\n- 确认报道所列投资方包括国家绿色发展基金、上海集成电路产业投资基金、普陀资本。\r\n- 具体融资金额、精确交割日期、领投与跟投关系、实际法律认购主体尚未明确，继续保留待核状态。\r\n- 两篇报道的来源独立性暂不确认。\r\n\r\n同意上述审核结论，并请继续推进其余融资事件的核验工作。"
+    },
+    {
+      "commentId": 7299370481,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:08:32Z",
+      "updatedAt": "2026-12-01T03:08:32Z",
+      "body": "### 一、凌川科技2026年11月B轮融资审核意见\r\n\r\n报道A（启明创投）：同意审阅材料中关于融资主体、B轮融资、10亿元人民币融资金额及投资方角色的结论。\r\n\r\n报道B（华尔街见闻）：同意审阅材料中关于融资主体、融资轮次、融资金额及联合领投机构的结论。\r\n\r\n两篇是否描述同一次融资：是，同意归并为同一融资事件，避免重复统计。\r\n\r\n其他审核意见：\r\n\r\n1. 确认报道所列联合领投机构为亦庄国投屹唐盛和基金、启明创投、朝晖资本。\r\n2. 其他参与投资机构、产业投资方及追加投资的老股东，按照各来源披露的名称和角色分别记录。\r\n3. 华兴证券作为财务顾问记录，不列为本轮投资方。\r\n4. 精确交割日期、估值、各机构实际认购金额及法律认购主体继续保留待核状态。\r\n5. 两篇报道的来源独立性暂不确认。\r\n\r\n### 二、芯联动力2026年11月C轮融资审核意见\r\n\r\n报道A（新浪财经）：同意审阅材料中关于融资主体、C轮融资、近20亿元人民币融资金额及中国移动链长基金领投的结论。\r\n\r\n报道B（投资界）：同意上述核心融资信息，并将该报道披露的20亿美元投后估值单独记录，不与融资金额混淆。\r\n\r\n两篇是否描述同一次融资：是，同意归并为同一融资事件，避免重复统计。\r\n\r\n其他审核意见：\r\n\r\n1. 确认报道所列领投机构为中国移动链长基金，具体法律认购主体继续核实。\r\n2. 其他参与投资机构按照各来源原文分别记录。\r\n3. 北方华创与诺华资本的名称连写、分列差异暂不作最终裁决。\r\n4. 中石化资本旗下基金的投资披露与本轮融资的对应关系继续核实。\r\n5. 精确交割日期、各投资方实际出资金额、估值的一手确认及来源独立性继续保留待核状态。\r\n\r\n同意上述两组融资事件的审核结论，请将审核意见记录至对应任务，并继续推进其余融资事件的核验工作。暂不批准PR合并、未经核实的机构别名及正式融资数据写入。"
+    },
+    {
+      "commentId": 7299489862,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:14:10Z",
+      "updatedAt": "2026-12-01T03:14:10Z",
+      "body": "### 第二批融资事件审核意见：共绩科技、开源中国、脑虎科技\r\n\r\n**一、共绩科技**\r\n\r\n1. 同意投资界及华尔街见闻关于共绩科技完成新一轮数亿元人民币融资的核心结论，两篇报道按同一融资候选事件处理，避免重复统计。\r\n2. 根据投资界报道，融资完成月份记录为2026年9月，11月3日为报道日期。具体融资轮次、精确金额及交割日期继续待核。\r\n3. 投资机构名称及角色按照各来源分别记录。春华创投与春华资本的名称差异、力合创投的投资角色差异继续核实。\r\n4. 光源资本作为华尔街见闻披露的财务顾问记录，不列为投资方。\r\n5. 不将宁德时代的关联投资关系直接认定为宁德时代自身认购。\r\n6. 同意将8月22日中青在线报道的战略合作归为非融资事件。\r\n\r\n**二、开源中国**\r\n\r\n1. 同意将与超智算科技、共绩科技的战略合作归为非融资事件。\r\n2. 根据学大教育2026年11月19日正式公告，确认11月17日签署增资协议，学大教育拟出资5000万元人民币。\r\n3. 5000万元为学大教育单方出资金额，不作为整轮融资总额。1.23%为增资完成后的持股比例。\r\n4. 根据该公告披露时的交易状态，记录为已签约、待交割，不提前认定融资完成。\r\n5. 证券之星原页本次未能重新访问，保留此前研究记录及本次访问限制。\r\n\r\n**三、脑虎科技**\r\n\r\n1. 同意投资界及公司官方公告关于2026年10月披露的7亿元人民币B轮融资信息。\r\n2. 确认国投聚力、深创投、勤智资本为联合领投机构，其他投资方按照原文所列角色分别记录。\r\n3. 盛大、中平资本的持续支持不直接认定为本轮新增认购。\r\n4. 根据此前保存的21财经正文快照，11月20日技术报道中提到的10月B轮融资属于历史背景回顾，不新增一笔11月融资。\r\n5. 精确交割日期、投资机构实际认购主体及各自出资金额继续待核。\r\n\r\n同意上述范围内的审核意见，请记录至对应文章来源任务并继续后续核验。尚未明确的字段继续保留待核状态，不批准未经核实的机构别名、Gold晋级、正式融资数据写入或PR合并。"
+    },
+    {
+      "commentId": 7299575922,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:19:03Z",
+      "updatedAt": "2026-12-01T03:19:03Z",
+      "body": "### 第三批融资事件审核意见：墨芯人工智能、国测量子、九天睿芯\r\n\r\n**一、墨芯人工智能**\r\n\r\n1. 根据已保存的SEMI及投资界正文快照，同意将2026年5月C轮和11月C+轮分别记录，两轮融资金额均为近10亿元人民币。\r\n2. 两轮累计近20亿元人民币属于累计融资金额，不另计为第三笔融资。\r\n3. 各轮投资方及投资角色按照对应来源分别记录，不将上一轮投资机构自动加入下一轮。\r\n4. SEMI报道的正文日期为2026年5月28日，不采用机器采集记录中的11月29日作为新增融资日期。\r\n5. 园区世界原始报道仍缺可核验正文，暂缓该文章来源的完整审核。\r\n6. 精确融资金额、交割日期、实际法律认购主体及来源独立性继续待核。\r\n\r\n**二、国测量子**\r\n\r\n1. 同意将2026年7月披露的超亿元人民币Pre-B轮战略融资与11月披露的超5亿元人民币B轮融资分别记录，不作重复归并。\r\n2. Pre-B轮投资方按照报道所列的湖州锦坤股权投资合伙企业（有限合伙）、湖州南太湖聚创股权投资合伙企业（有限合伙）记录，不将基金管理人直接认定为投资主体。\r\n3. B轮联合领投机构为中金资本、浙财创新，其他投资方及老股东追加投资按照原文分别记录。\r\n4. 超50亿元估值、累计10亿元融资与本轮超5亿元融资金额分别记录，不混淆或重复累计。\r\n5. 精确交割日期、实际认购金额及法律主体继续待核。\r\n\r\n**三、九天睿芯**\r\n\r\n1. 同意投资界关于2026年1月披露B+轮融资的核心结论，融资金额未披露，继续保留空缺。\r\n2. 该轮报道所列投资方为深圳市长胜产业协同私募股权投资基金合伙企业（有限合伙）。\r\n3. 投中网10月22日报道的半年融资10亿元属于累计融资口径，不直接认定为单轮10亿元融资。\r\n4. 各投资机构按照原文披露的参与时间和角色分别记录，不将不同轮次的投资机构自动归入同一笔交易。\r\n5. 一苇资本作为财务顾问记录，不列为投资方。\r\n\r\n同意上述范围内的审核意见，请记录至对应任务，并继续推进剩余融资事件的审核。证据不足的字段继续保留待核状态，不批准未经核实的机构别名、Gold晋级、正式融资数据写入或PR合并。"
+    },
+    {
+      "commentId": 7299759062,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:29:25Z",
+      "updatedAt": "2026-12-01T03:29:25Z",
+      "body": "### 第四批融资事件审核意见：蓝点触控、原力无限、泉智博、邦芯半导体\r\n\r\n**一、蓝点触控**\r\n\r\n1. 同意财联社及投资界关于2026年11月披露蓝点触控完成数亿元人民币D3轮融资的核心结论，两篇报道按同一融资候选事件处理。\r\n2. 近半年融资超10亿元属于累计融资金额，不作为D3轮单轮融资金额。\r\n3. 投资方名称和角色按照各来源原文分别记录，奥普特的老股东追加投资关系单独保留。\r\n4. 不将其他同行企业的融资及投资方信息计入蓝点触控本轮融资。\r\n5. 搜狐年会报道原页仍缺可核验正文，暂缓该文章来源审核，不凭标题作最终裁决。\r\n\r\n**二、原力无限**\r\n\r\n1. 同意投资界及华尔街见闻关于2026年11月19日披露原力无限完成数千万元人民币Pre-B轮融资的核心结论，两篇报道按同一融资候选事件处理。\r\n2. 确认报道所列杭州资本为本轮独家投资方，具体法律认购主体继续待核。\r\n3. 此前A轮、A+轮及10月融资分别记录，不计入本轮融资金额。\r\n4. 近百亿元估值与融资金额分别记录，投前或投后估值口径继续核实。\r\n5. 三个月连续四轮融资属于阶段性融资频次，不作为本次新增四笔融资。\r\n\r\n**三、泉智博**\r\n\r\n1. 同意投资界关于2026年9月披露泉智博完成数亿元B轮融资的核心结论。\r\n2. 确认毅达资本、国泰海通开元为报道所列领投机构，西证股权为参投机构。\r\n3. 历史轮次投资方、产业合作伙伴和地方资源支持机构不自动计入本轮投资方。\r\n4. 9月5日为报道披露日期，精确交割日期及融资金额继续待核。\r\n\r\n**四、邦芯半导体**\r\n\r\n1. 同意投资界关于2026年11月披露邦芯半导体完成超6亿元人民币B+轮融资的核心结论。\r\n2. 确认报道所列江夏科投集团为领投机构，中银资本、长江创投为跟投机构。\r\n3. 融资轮次以新闻正文中的B+轮为准，不采用页面自动摘要中的B轮简写。\r\n4. 精确融资金额、交割日期、各机构实际出资金额及法律认购主体继续待核。\r\n\r\n同意上述范围内的审核意见，请记录至对应任务，并继续推进剩余融资事件的审核。来源独立性及其他证据不足的字段继续保留待核状态，不批准未经核实的机构别名、Gold晋级、正式融资数据写入或PR合并。"
+    },
+    {
+      "commentId": 7299870672,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:35:53Z",
+      "updatedAt": "2026-12-01T03:35:53Z",
+      "body": "### 第五批融资事件审核意见：亿铸科技、艾利特机器人、趋境科技\r\n\r\n**一、亿铸科技**\r\n\r\n1. 同意DoNews及雷峰网正文研究关于2026年10月披露亿铸科技完成超10亿元融资的核心结论，两篇报道按同一融资候选事件处理。\r\n2. 本轮具体融资轮次及具名投资方未披露，继续保留空缺。\r\n3. 不将2024年、2025年历史融资中的投资机构自动计入本轮投资方。\r\n4. 融资金额按各来源原文口径保留，精确金额、币种未明确的字段及实际交割日期继续待核。\r\n\r\n**二、艾利特机器人**\r\n\r\n1. 同意盖世汽车已保存的正文快照及苏州工业园区官网关于2026年3月披露艾利特机器人完成6亿元人民币D+轮融资的核心结论。\r\n2. 同意将盖世汽车的两种URL作为同一来源页面的关联证据处理，保留原始任务编号，不重复统计独立报道。\r\n3. 盖世汽车中文URL尚未单独取得正文，保留该访问限制。\r\n4. 投资方名称按照各来源分别记录，不将联合投资直接认定为联合领投。\r\n5. 多家AIDC产业链CVC基金属于未具名投资方的集合描述，不建立单独机构实体。\r\n6. 精确交割日期、实际法律认购主体及各投资方出资金额继续待核。\r\n\r\n**三、趋境科技**\r\n\r\n1. 同意投资界、华尔街见闻及36氪桌面版正文关于2026年10月披露趋境科技完成超13亿元人民币B轮融资的核心结论，按同一融资候选事件处理。\r\n2. 确认报道所列联合领投机构为浙财创新、萧山资本、工银投资、中关村科学城、星连资本、钱江世纪城。\r\n3. 其他跟投机构按照各来源原文分别记录，尚势资本作为老股东本轮追加投资单独保留。\r\n4. 年内",
+      "completeness": "truncated_mid_item",
+      "missingScope": "趋境科技第4至6点及末尾；不推断缺失授权"
+    },
+    {
+      "commentId": 7300024054,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:44:57Z",
+      "updatedAt": "2026-12-01T03:44:57Z",
+      "body": "### 第六批融资事件审核意见及第五批补充\r\n\r\n**一、趋境科技补充审核意见**\r\n\r\n年内累计融资24亿元、B轮融资超13亿元及估值分别记录。接受36氪桌面版补充正文，但不认定移动版原页已完成核验。精确融资金额、交割日期、法律认购主体及来源独立性继续待核。\r\n\r\n**二、DeepSeek**\r\n\r\n知乎的间接股权投资披露不直接认定为DeepSeek新增融资。虎嗅正文包含融资报道，但1000亿至1055亿元融资及约6155亿元投后估值来自知情人士，继续作为待核线索，不认定为公司正式确认数据。工商变更日期不等于融资交割日期。\r\n\r\n**三、简智机器人**\r\n\r\n6月披露的多轮融资合计数亿元，不作为单轮融资金额。蚂蚁集团、滴滴、德联资本分别领投不同轮次。8月A轮由Momenta领投，本轮金额未披露。超2亿美元为七轮累计融资金额，不作为A轮金额。\r\n\r\n**四、聚时科技**\r\n\r\n同意投中网关于2026年11月披露C轮数亿元人民币融资的结论。投资方按原文记录，不擅自指定领投机构或拆分复合机构名称。腾讯新闻原页缺可核验正文，暂缓该项完整审核。\r\n\r\n**五、劢微机器人**\r\n\r\n2020年A轮数千万元人民币融资属于历史融资，梅花创投领投、Plug and Play跟投，不计入最近12个月融资统计。2023年与Telstar-Hommel战略合作归为非融资事件。\r\n\r\n同意上述审核意见，请归档并继续核验。未明确字段继续待核，不批准Gold晋级、未经核实的机构别名、正式数据写入或PR合并。\r\n\r\n**第六批审核意见结束。**",
+      "completeness": "complete_explicit_end_marker"
+    },
+    {
+      "commentId": 7300115722,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:50:24Z",
+      "updatedAt": "2026-12-01T03:50:24Z",
+      "body": "### 第七批融资事件审核意见\r\n\r\n**一、知行机器人**\r\n\r\n同意柯力传感公告披露的800万元投资及取得1.1976%股权的信息。800万元为单方投资金额，不作为整轮融资总额，也不据此推算确认估值。融资轮次、整轮金额和精确交割日期继续待核。接受公告及新京报补充证据，TradingView两个原页及东方财富原页暂缓完整审核。\r\n\r\n**二、辉羲智能**\r\n\r\n同意相关报道关于首程资本旗下公司所管理基金投资北京辉羲科技股份有限公司的结论。首程控股、首程资本与实际认购基金分别记录，不认定集团直接出资。具体基金名称、融资轮次、金额及交割日期继续待核。接受新浪桌面版及已保存的关联正文证据，两个移动版原始URL保留访问限制，不重复统计独立报道。\r\n\r\n**三、普莱信智能**\r\n\r\n腾讯新闻所载D轮融资及复朴投资信息属于2024年历史报道，融资金额未披露，不计入最近12个月融资统计。保留数据平台转载及算法生成来源属性，不认定为独立的一手融资公告。\r\n\r\n同意上述范围内的审核意见，请归档并继续核验。不批准Gold晋级、未经核实的机构别名、正式数据写入或PR合并。\r\n\r\n**第七批审核意见结束。**",
+      "completeness": "complete_explicit_end_marker"
+    },
+    {
+      "commentId": 7300192578,
+      "url": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+      "author": "VCIQ",
+      "authorAssociation": "OWNER",
+      "createdAt": "2026-12-01T03:55:00Z",
+      "updatedAt": "2026-12-01T03:55:00Z",
+      "body": "### 第八批融资事件审核意见\r\n\r\n**一、后摩智能**\r\n\r\n数十亿元B轮融资为媒体援引知情人士的报道，继续作为待核线索，不认定为公司正式确认数据。具体投资方、估值及交割日期继续待核。机器人大讲堂及上观新闻原页暂缓审核，不将历史投资方计入本轮。\r\n\r\n**二、杉数科技**\r\n\r\n证券之星原始报道缺可核验正文，暂缓该文章来源审核，不影响此前已确认的D轮核心报道信息，不新增融资事件。\r\n\r\n**三、诺瓦聚变**\r\n\r\n同意投资界关于Pre-A系列融资合计12亿元人民币的报道。成立以来累计融资24亿元、超百亿元投后估值分别记录，不重复统计。美团龙珠、高瓴创投为老股东跟投，联想创投、国中资本为新战略投资方。证券之星及金融界原页暂缓审核，泰尔股份投资及新A轮线索继续核实。\r\n\r\n**四、零一万物**\r\n\r\n同意投资界关于杭州、临平两级国资合计数亿元投资的报道。实际认购主体、正式融资轮次及交割状态继续待核。2027年上市为目标，不认定为已完成上市。多知网原页暂缓审核。中国科技网7月7日产品发布报道归为非融资事件。\r\n\r\n同意上述范围内的审核意见，请归档并汇总全部63项人工工作单元。未决事项继续待核，不批准Gold晋级、未经核实的机构别名、正式数据写入或PR合并。\r\n\r\n**第八批审核意见结束。**",
+      "completeness": "complete_explicit_end_marker"
+    }
+  ],
+  "summary": {
+    "ownerComments": 9,
+    "articleWorkItemsWithScopedOwnerReview": 60,
+    "crossMediaWorkItemsWithSameEventApproval": 3,
+    "workItemsWithScopedOwnerReview": 63,
+    "workItemsWithoutRecordedOwnerReviewInThisOverlay": 0,
+    "fullyAdjudicatedWorkItemsInOverlay": 0,
+    "goldPromotions": 0,
+    "canonicalEventIdsAssigned": 0,
+    "approvedInstitutionAliases": 0,
+    "productionWrites": 0,
+    "articleWorkItemsWithOriginalArticleStillPendingButSupplementAccepted": 8,
+    "articleWorkItemsDeferredWithoutAcceptedSourceClaims": 9,
+    "workItemsWithSubstantiveOwnerAcceptance": 54,
+    "workItemsWithIncompleteCommentScope": 0,
+    "historicalWorkItemsWithTruncatedComment": 3,
+    "workItemsWithTruncatedCommentScopeSupplemented": 3
+  },
+  "policy": {
+    "frozenQueueUnchanged": true,
+    "notForAutomatedIngestion": true,
+    "sourceIndependenceNotApproved": true,
+    "requiresCompletionOfUnresolvedFieldsAndAnyRequiredFurtherReview": true,
+    "noMergeAuthorization": true,
+    "sourceCommentsAreOwnerApprovalNotProofOfIndependentReview": true
+  },
+  "records": [
+    {
+      "taskId": "article-review-886d208a2ee8c09e",
+      "taskType": "unique_article_source_review",
+      "company": "杉数科技",
+      "sourceUrl": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-03",
+        "run461552-article-03",
+        "run461621-article-03"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为杉数科技",
+        "D轮",
+        "数亿元人民币",
+        "报道所列国家绿色发展基金、上海集成电路产业投资基金、普陀资本；未明确领投/跟投"
+      ],
+      "sourceBasis": "中华网/北京商报报道；站长评论明确同意报道字段并称符合原文。",
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a88d71299284518c",
+      "taskType": "unique_article_source_review",
+      "company": "杉数科技",
+      "sourceUrl": "https://www.parkworld.net/post/8df4a195bd0f092",
+      "sourceObservationTaskIds": [
+        "run461531-article-04",
+        "run461552-article-04",
+        "run461621-article-04",
+        "run463334-article-04"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为杉数科技",
+        "D轮",
+        "数亿元人民币",
+        "报道所列国家绿色发展基金、上海集成电路产业投资基金、普陀资本；未明确领投/跟投"
+      ],
+      "sourceBasis": "园区世界既有CI正文快照；站长评论明确依据保存快照同意，不声明本次重新访问。",
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-sugarscience-d-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "杉数科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:03:35Z",
+        "commentId": 7299277415,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299277415",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "D轮",
+      "reportedAmountText": "数亿元人民币",
+      "notes": [],
+      "unresolvedFields": [
+        "精确融资金额",
+        "精确交割日期",
+        "领投/跟投分工",
+        "实际法律认购主体",
+        "来源独立性",
+        "5月官方增资与11月D轮关系仍未获本评论裁决",
+        "历史轮次投资方及公司沿革/别名未获批准"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "taskId": "article-review-857f9292846efda1",
+      "taskType": "unique_article_source_review",
+      "company": "凌川科技",
+      "sourceUrl": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E5%BF%AB%E6%89%8B%E7%B3%BB%E8%8A%AF%E7%89%87%E5%85%AC%E5%8F%B8%E5%87%8C%E5%B7%9D%E7%A7%91%E6%8A%80%E5%AE%8C%E6%88%9010%E4%BA%BF%E5%85%83b%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E8%81%94%E5%90%88%E9%A2%86%E6%8A%95",
+      "sourceObservationTaskIds": [
+        "run461531-article-13",
+        "run461552-article-13",
+        "run461621-article-12",
+        "run463334-article-13"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为凌川科技",
+        "B轮",
+        "10亿元人民币",
+        "联合领投：亦庄国投屹唐盛和基金、启明创投、朝晖资本",
+        "其他参与机构、产业投资方及老股东追加依来源原文分别记录"
+      ],
+      "sourceBasis": "站长同意审阅材料中启明创投报道的融资主体、轮次、金额及投资方角色。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-1e36b066e14642fe",
+      "taskType": "unique_article_source_review",
+      "company": "凌川科技",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785164",
+      "sourceObservationTaskIds": [
+        "run461531-article-14",
+        "run461552-article-14",
+        "run461621-article-13",
+        "run463334-article-14"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为凌川科技",
+        "B轮",
+        "10亿元人民币",
+        "联合领投：亦庄国投屹唐盛和基金、启明创投、朝晖资本"
+      ],
+      "sourceBasis": "站长同意审阅材料中华尔街见闻的融资主体、轮次、金额及联合领投机构。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-lingchuan-b-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "凌川科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-857f9292846efda1",
+        "article-review-1e36b066e14642fe"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "B轮",
+      "reportedAmountText": "10亿元人民币",
+      "notes": [
+        "华兴证券按财务顾问记录，不列为投资方。",
+        "其他机构的角色按来源保留，不生成名单并集。"
+      ],
+      "unresolvedFields": [
+        "精确交割日期",
+        "估值",
+        "各机构实际认购金额",
+        "实际法律认购主体",
+        "来源独立性",
+        "机构别名未获批准"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "taskId": "article-review-9c8bef2a8218c207",
+      "taskType": "unique_article_source_review",
+      "company": "芯联动力",
+      "sourceUrl": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-18",
+        "run461552-article-18",
+        "run461621-article-16",
+        "run463334-article-19"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为芯联动力",
+        "C轮",
+        "近20亿元人民币",
+        "中国移动链长基金领投"
+      ],
+      "sourceBasis": "站长同意审阅材料中新浪财经报道的融资主体、轮次、金额及领投标签。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-07d3e6d1a16c53e7",
+      "taskType": "unique_article_source_review",
+      "company": "芯联动力",
+      "sourceUrl": "https://news.pedaily.cn/202611/571179.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-19",
+        "run461552-article-19",
+        "run461621-article-17",
+        "run463334-article-20"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "融资主体为芯联动力",
+        "C轮",
+        "近20亿元人民币",
+        "中国移动链长基金领投",
+        "报道披露20亿美元投后估值，单列且待一手确认"
+      ],
+      "sourceBasis": "站长同意投资界报道的核心融资信息，并明确估值单列。",
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "review-xinlian-c-202611",
+      "taskType": "cross_media_event_identity_review",
+      "company": "芯联动力",
+      "sourceReviewWorkItemIds": [
+        "article-review-9c8bef2a8218c207",
+        "article-review-07d3e6d1a16c53e7"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:08:32Z",
+        "commentId": 7299370481,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299370481",
+        "reviewBasis": "Owner approval posted on PR #693; no claim of separate reviewer or of independently re-fetching every page."
+      },
+      "scopeStatus": "owner_comment_same_event_accepted",
+      "sameEventDecision": "same_event",
+      "scope": "Only this frozen pair of source work items; do not merge production events or additional articles.",
+      "reportedRound": "C轮",
+      "reportedAmountText": "近20亿元人民币",
+      "notes": [
+        "其他参与机构按各来源原文分别记录。",
+        "北方华创/诺华资本连写分列不作最终裁决；中石化旗下基金对应关系待核。"
+      ],
+      "unresolvedFields": [
+        "精确交割日期",
+        "各投资方实际出资金额",
+        "估值的一手确认",
+        "中国移动链长基金及其他实际认购主体",
+        "北方华创/诺华资本分词及实体映射",
+        "中石化旗下基金与C轮的关联",
+        "来源独立性"
+      ],
+      "sourceIndependence": "unknown",
+      "canonicalEventId": null,
+      "eventDate": null,
+      "fullyAdjudicated": false,
+      "goldEligible": false
+    },
+    {
+      "taskId": "article-review-e8e9e067438f9cc9",
+      "taskType": "unique_article_source_review",
+      "company": "共绩科技",
+      "sourceUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+      "sourceObservationTaskIds": [
+        "run463433-article-01",
+        "run463433-article-02"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "8月22日中青在线报道为战略合作，不作为融资事件。"
+      ],
+      "articleRelevance": "non_financing",
+      "companyRole": "partner",
+      "sourceBasis": "站长评论共绩科技第6点；既有正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 6
+        }
+      ],
+      "unresolvedFields": [
+        "保留转载归属及重复观察，不据此创建融资事件。"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-2ab83e1b10a8f2d4",
+      "taskType": "unique_article_source_review",
+      "company": "共绩科技",
+      "sourceUrl": "https://news.pedaily.cn/202611/571247.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-09",
+        "run463891-article-10"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "新一轮数亿元人民币融资",
+        "投资界报道明确完成月份为2026-09；报道日期2026-11-03",
+        "与华尔街见闻对应报道按同一融资候选处理",
+        "投资机构和角色按来源保存，不将宁德时代关联投资当作自身认购"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论共绩科技第1至5点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 7
+        }
+      ],
+      "unresolvedFields": [
+        "具体轮次、精确金额、精确交割日期",
+        "春华创投/春华资本名称差异",
+        "力合创投角色差异",
+        "法律认购主体及来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-3f29c7a0bae1506b",
+      "taskType": "unique_article_source_review",
+      "company": "共绩科技",
+      "sourceUrl": "https://wallstreetcn.com/articles/3785058",
+      "sourceObservationTaskIds": [
+        "run463418-article-08",
+        "run463891-article-09"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "新一轮数亿元人民币融资",
+        "与投资界对应报道按同一融资候选处理",
+        "光源资本按财务顾问记录，不作投资方",
+        "投资方名称和角色按本来源保存，不将宁德时代关联投资当作自身认购"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论共绩科技第1至5点；既有华尔街见闻正文研究。9月完成月份来自投资界，不暗填至本来源。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 8
+        }
+      ],
+      "unresolvedFields": [
+        "具体轮次、精确金额、精确交割日期",
+        "春华创投/春华资本名称差异",
+        "力合创投角色差异",
+        "实际认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-d76cbda4f43d350e",
+      "taskType": "unique_article_source_review",
+      "company": "开源中国",
+      "sourceUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+      "sourceObservationTaskIds": [
+        "run463418-article-13",
+        "run463433-article-06",
+        "run463891-article-14"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "同一中青在线战略合作报道中开源中国为合作方，不作为融资事件。"
+      ],
+      "articleRelevance": "non_financing",
+      "companyRole": "partner",
+      "sourceBasis": "站长评论开源中国第1点；与共绩科技任务为同一URL、不同公司工作项。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 22
+        }
+      ],
+      "unresolvedFields": [
+        "保留两项公司视角，不把它们当两份独立报道。"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-fdc8c414d94474e0",
+      "taskType": "unique_article_source_review",
+      "company": "开源中国",
+      "sourceUrl": "https://stock.stockstar.com/RB2026112500043294.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-14",
+        "run463433-article-07",
+        "run463891-article-15"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "依据学大教育2026-11-19正式公告，确认2026-11-17签署增资协议",
+        "学大教育拟单方出资5000万元人民币，不代表整轮融资额",
+        "1.23%为增资完成后预期持股",
+        "以该公告披露时为准：已签约、待交割"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论开源中国第2至5点；以补充一手公告为依据。证券之星本次未重新访问，未批准该原页全部字段。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 23
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225677086.PDF",
+          "scope": "Supplemental announcement, not article substitution"
+        }
+      ],
+      "unresolvedFields": [
+        "原证券之星页面本次未访问；完整文章级裁决待核",
+        "后续交割进展、精确交割日、整轮金额、轮次及原文字段"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-8dd4ed5988ab5f4a",
+      "taskType": "unique_article_source_review",
+      "company": "脑虎科技",
+      "sourceUrl": "https://news.pedaily.cn/202610/570968.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-21",
+        "run463418-article-02",
+        "run463891-article-02"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年10月披露7亿元人民币B轮融资",
+        "联合领投：国投聚力、深创投、勤智资本",
+        "其他投资方按本来源角色记录；盛大、中平资本持续支持不直接认定新增认购"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论脑虎科技第1至3及5点；投资界与公司官方公告研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 37
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、实际认购主体、各自出资金额、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-124ecd449a92ec63",
+      "taskType": "unique_article_source_review",
+      "company": "脑虎科技",
+      "sourceUrl": "https://www.21jingji.com/article/20261120/herald/617d8bf7b4ecd701a729e8bd4c73631d.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-20",
+        "run463418-article-01",
+        "run463891-article-01"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "11月20日技术报道中的10月7亿元B轮融资为历史背景回顾，不新增11月融资"
+      ],
+      "articleRelevance": "historical_financing_mention",
+      "companyRole": "mentioned",
+      "sourceBasis": "站长评论脑虎科技第4点；精确原URL已保存的CI正文快照（恢复记录queueIndex38），本次未重新访问；非独立新融资。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 38
+        },
+        {
+          "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
+          "blobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e",
+          "queueIndex": 38
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、实际认购主体、各自出资金额；不从其他来源搬入机构角色"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-c7627548712aa9f8",
+      "taskType": "unique_article_source_review",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://news.pedaily.cn/202611/571246.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-11",
+        "run461552-article-11",
+        "run461621-article-10",
+        "run463334-article-12"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月C+轮，近10亿元人民币",
+        "两轮累计近20亿元，不另计第三笔",
+        "各轮投资方和角色按来源分别记录"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论墨芯第1至3及6点；已保存的投资界精确原URL CI正文快照。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 19
+        },
+        {
+          "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
+          "blobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e",
+          "queueIndex": 19
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-9bf57a43ac725104",
+      "taskType": "unique_article_source_review",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://semi.org.cn/news_details.html?id=7751",
+      "sourceObservationTaskIds": [
+        "run463334-article-11"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年5月C轮，近10亿元人民币；与11月C+轮分列",
+        "正文日期2026-05-28；机器publishedAt 2026-11-29不作为新增融资日期",
+        "投资方和角色按对应轮次和来源分别记录"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论墨芯第1至4及6点；已保存的SEMI精确原URL CI正文快照。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 20
+        },
+        {
+          "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
+          "blobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e",
+          "queueIndex": 20
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-3a43c4e8a7d38378",
+      "taskType": "unique_article_source_review",
+      "company": "墨芯人工智能",
+      "sourceUrl": "https://www.parkworld.net/post/8df39c245e3c520",
+      "sourceObservationTaskIds": [
+        "run461531-article-12",
+        "run461552-article-12",
+        "run461621-article-11"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论墨芯第5点明确暂缓该文章来源完整审核；原始园区世界URL缺可核验正文。补充报道不替代原页，不接受该源的融资字段。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 21
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 21
+        }
+      ],
+      "unresolvedFields": [
+        "精确原URL正文及全部文章级字段待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-9dd50b5425c0b28d",
+      "taskType": "unique_article_source_review",
+      "company": "国测量子",
+      "sourceUrl": "https://finance.sina.com.cn/tech/roll/2026-07-16/doc-inihycsk4488707.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-04",
+        "run463891-article-04"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年7月披露Pre-B轮战略融资超亿元人民币；与11月B轮分列",
+        "报道所列投资方：湖州锦坤股权投资合伙企业（有限合伙）、湖州南太湖聚创股权投资合伙企业（有限合伙）",
+        "不将基金管理人直接认定为投资主体"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论国测量子第1、2、5点；既有新浪转载正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 17
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、实际认购金额、法律主体"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-634cfa9730b44e62",
+      "taskType": "unique_article_source_review",
+      "company": "国测量子",
+      "sourceUrl": "https://news.pedaily.cn/202611/571269.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-03",
+        "run463891-article-03"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月披露B轮超5亿元人民币；与7月Pre-B分列",
+        "联合领投：中金资本、浙财创新；其他投资方及老股东追加按原文记录",
+        "超50亿元估值、累计10亿元融资、本轮超5亿元分列，不重复累计"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论国测量子第1、3、4、5点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 18
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、实际认购金额、法律主体"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-e7892edda7718c10",
+      "taskType": "unique_article_source_review",
+      "company": "九天睿芯",
+      "sourceUrl": "https://news.pedaily.cn/202601/559828.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-05",
+        "run463891-article-05"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年1月披露B+轮；融资金额未披露",
+        "报道所列投资方：深圳市长胜产业协同私募股权投资基金合伙企业（有限合伙）"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论九天睿芯第1、2点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 2
+        }
+      ],
+      "unresolvedFields": [
+        "融资金额、精确交割日期；不得将基金上属平台当作认购人"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-efc0ad18b49e7881",
+      "taskType": "unique_article_source_review",
+      "company": "九天睿芯",
+      "sourceUrl": "https://www.chinaventure.com.cn/flash/20261022-90191.html",
+      "sourceObservationTaskIds": [
+        "run463418-article-06",
+        "run463891-article-06"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "10月22日报道的半年融资10亿元为累计口径，不作单轮金额",
+        "各投资机构按原文参与时间及角色记录，不跨轮合并",
+        "一苇资本为财务顾问，不列投资方"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论九天睿芯第3至5点；既有投中网正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 3
+        }
+      ],
+      "unresolvedFields": [
+        "具体轮次、各轮金额及交割日期、各机构与具体交易对应关系"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-ab1ce792437a6be6",
+      "taskType": "unique_article_source_review",
+      "company": "蓝点触控",
+      "sourceUrl": "https://m.cls.cn/detail/2538325",
+      "sourceObservationTaskIds": [
+        "run461621-article-02",
+        "run463334-article-02"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月披露D3轮融资数亿元人民币；与投资界对应报道按同一融资候选事件处理",
+        "近半年融资超10亿元为累计金额，不作D3轮单轮融资额",
+        "投资方名称、角色按各来源原文记录；奥普特老股东追加关系单列",
+        "不将同行企业的融资及投资方计入蓝点本轮"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论蓝点触控第1至4点；既有财联社正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 44
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-8346a3acfd18fadd",
+      "taskType": "unique_article_source_review",
+      "company": "蓝点触控",
+      "sourceUrl": "https://news.pedaily.cn/202611/571956.shtml",
+      "sourceObservationTaskIds": [
+        "run463334-article-03"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月披露D3轮融资数亿元人民币；与财联社对应报道按同一融资候选事件处理",
+        "近半年融资超10亿元为累计金额",
+        "投资方名称和角色按本来源原文记录，不跨来源暗填领投或跟投"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论蓝点触控第1至4点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 45
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性；奥普特追加关系保留来源范围"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-75e96069c83babfb",
+      "taskType": "unique_article_source_review",
+      "company": "蓝点触控",
+      "sourceUrl": "https://www.sohu.com/a/1107072528_489960",
+      "sourceObservationTaskIds": [
+        "run461531-article-02",
+        "run461552-article-02"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论蓝点触控第5点明确暂缓；搜狐年会原页缺可核验正文，不凭标题裁决。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 46
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 46
+        }
+      ],
+      "unresolvedFields": [
+        "原始URL正文及全部文章级字段待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-1e29369a21c68957",
+      "taskType": "unique_article_source_review",
+      "company": "原力无限",
+      "sourceUrl": "https://news.pedaily.cn/202611/572086.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-15",
+        "run463433-article-08",
+        "run463891-article-16"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月19日披露Pre-B轮数千万元人民币；与华尔街见闻对应报道按同一融资候选事件处理",
+        "报道所列独家投资方为杭州资本",
+        "此前A轮、A+轮及10月融资分列；三个月连续四轮为阶段性融资频次"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论原力无限第1至3及5点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 13
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a99616dbc44fdd1c",
+      "taskType": "unique_article_source_review",
+      "company": "原力无限",
+      "sourceUrl": "https://wallstreetcn.com/articles/3786294",
+      "sourceObservationTaskIds": [
+        "run463418-article-16",
+        "run463433-article-09",
+        "run463891-article-17"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月19日披露Pre-B轮数千万元人民币；与投资界对应报道按同一融资候选事件处理",
+        "报道所列独家投资方为杭州资本",
+        "此前A轮、A+轮及10月融资分列；近百亿元估值另列，不作融资额",
+        "三个月连续四轮为阶段性融资频次，不作本次新增四笔"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论原力无限第1至5点；既有华尔街见闻正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 14
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、估值投前/投后口径、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-4300b5b0a63cb778",
+      "taskType": "unique_article_source_review",
+      "company": "泉智博",
+      "sourceUrl": "https://news.pedaily.cn/202609/568555.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-19",
+        "run463433-article-12",
+        "run463891-article-20"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年9月披露B轮融资数亿元；9月5日为报道日期",
+        "报道所列领投机构为毅达资本、国泰海通开元；西证股权参投",
+        "历史投资方、产业合作伙伴和地方资源支持机构不自动列入本轮"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论泉智博第1至4点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 28
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-804336776a35beca",
+      "taskType": "unique_article_source_review",
+      "company": "邦芯半导体",
+      "sourceUrl": "https://news.pedaily.cn/202611/571384.shtml",
+      "sourceObservationTaskIds": [
+        "run463433-article-15"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月披露B+轮超6亿元人民币；正文B+优先于自动摘要B",
+        "报道所列江夏科投集团领投；中银资本、长江创投跟投"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论邦芯半导体第1至4点；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 56
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、各机构出资金额、实际法律认购主体、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-b98dce0c5ccfdd61",
+      "taskType": "unique_article_source_review",
+      "company": "亿铸科技",
+      "sourceUrl": "https://www.donews.com/news/detail/1/6752119.html",
+      "sourceObservationTaskIds": [
+        "run463334-article-15"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年10月披露完成超10亿元融资；与雷峰网按同一候选处理",
+        "具体轮次及具名投资方未披露；不迁入2024、2025历史投资方",
+        "金额按本来源原文口径记录"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论亿铸科技第1至4点；既有DoNews正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 4
+        }
+      ],
+      "unresolvedFields": [
+        "精确金额、币种未明确字段、实际交割日期、来源独立性、法律认购主体"
+      ],
+      "commentIncomplete": false,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-429bfb40d0d5d5d3",
+      "taskType": "unique_article_source_review",
+      "company": "亿铸科技",
+      "sourceUrl": "https://www.leiphone.com/category/industrynews/ADXEXKrCVSzoJ36i.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-15",
+        "run461552-article-15",
+        "run461621-article-14",
+        "run463334-article-16"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年10月披露超10亿元融资；与DoNews按同一候选处理",
+        "本轮标准轮次及具名投资方未披露；不迁入历史投资方",
+        "金额保留正文10亿+元，币种未明确字段不补填"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论亿铸科技第1至4点；已保存雷峰网精确原URL CI正文。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 5
+        },
+        {
+          "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
+          "blobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e",
+          "queueIndex": 5
+        }
+      ],
+      "unresolvedFields": [
+        "精确金额、币种、交割日期、法律认购主体、来源独立性"
+      ],
+      "commentIncomplete": false,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-7bf072fdb13d099b",
+      "taskType": "unique_article_source_review",
+      "company": "艾利特机器人",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+      "sourceObservationTaskIds": [
+        "run461621-article-06"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年3月披露D+轮6亿元人民币",
+        "与中文URL作为同一来源页面关联证据，原任务不合并",
+        "投资方按来源记录，不升级为联合领投；未具名CVC集合不建立机构实体"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论艾利特第1至6点；盖世汽车编码URL的CI精确正文快照。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 39
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 39
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、法律认购主体、各投资方出资金额、来源独立性"
+      ],
+      "commentIncomplete": false,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-78e09283cf316951",
+      "taskType": "unique_article_source_review",
+      "company": "艾利特机器人",
+      "sourceUrl": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+      "sourceObservationTaskIds": [
+        "run461531-article-06",
+        "run461552-article-06",
+        "run463334-article-07"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "同意与编码URL作为同一来源页面关联证据；不重复统计独立报道",
+        "关联快照支持3月D+轮6亿元人民币；中文原URL未单独取得正文"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论艾利特第1至3点；canonical及URI编码关联证据，仅接受关联范围，未接受该原URL的独立正文核验。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 40
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 40
+        }
+      ],
+      "unresolvedFields": [
+        "中文原始URL单独正文仍待核；交割日期、法律主体、各方出资金额"
+      ],
+      "commentIncomplete": false,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-7bdc8f5954e054d0",
+      "taskType": "unique_article_source_review",
+      "company": "艾利特机器人",
+      "sourceUrl": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+      "sourceObservationTaskIds": [
+        "run461531-article-05",
+        "run461552-article-05",
+        "run461621-article-05",
+        "run463334-article-06"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年3月披露D+轮6亿元人民币",
+        "投资方名称按本来源原文分别记录；联合投资不认作联合领投",
+        "多家AIDC产业链CVC基金为未具名集合，不建立单独机构实体"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论艾利特第1、4至6点；既有苏州工业园区政府官网正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 41
+        }
+      ],
+      "unresolvedFields": [
+        "精确交割日期、法律认购主体、各方出资金额、来源独立性"
+      ],
+      "commentIncomplete": false,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-913f230c049619a0",
+      "taskType": "unique_article_source_review",
+      "company": "趋境科技",
+      "sourceUrl": "https://m.36kr.com/p/4042597516399751",
+      "sourceObservationTaskIds": [
+        "run461531-article-09",
+        "run461552-article-09"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "接受36氪桌面版正文支持2026年10月披露B轮超13亿元人民币；与投资界、华尔街见闻对应报道不重复计数",
+        "桌面版报道所列联合领投6家：浙财创新、萧山资本、工银投资、中关村科学城、星连资本、钱江世纪城；其他跟投按来源保留，尚势资本为老股东追加"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论趋境第1至3点仅同意桌面版正文；固定移动版URL安全检测未取得正文为研究限制，评论在第4点截断，未收到第5点明确访问限制签核。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 50
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 50
+        }
+      ],
+      "unresolvedFields": [
+        "移动版原始URL正文未取得；待补签访问限制及累计金额、估值、其他未决字段；不作原文完整裁决"
+      ],
+      "commentIncomplete": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a78763303971b09a",
+      "taskType": "unique_article_source_review",
+      "company": "趋境科技",
+      "sourceUrl": "https://news.pedaily.cn/202610/570810.shtml",
+      "sourceObservationTaskIds": [
+        "run463334-article-10"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年10月披露B轮超13亿元人民币；与对应华尔街见闻、36氪桌面版按同一候选处理",
+        "联合领投：浙财创新、萧山资本、工银投资、中关村科学城、星连资本、钱江世纪城",
+        "其他跟投按各来源记录，尚势资本为老股东本轮追加"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论趋境第1至3点；既有投资界正文研究。第4点起截断，仅记录明确提交内容。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 51
+        }
+      ],
+      "unresolvedFields": [
+        "累计24亿元和估值分列待补签；精确金额、交割日期、法律主体、来源独立性未决"
+      ],
+      "commentIncomplete": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-ffc2e591ded8441b",
+      "taskType": "unique_article_source_review",
+      "company": "趋境科技",
+      "sourceUrl": "https://wallstreetcn.com/articles/3784449",
+      "sourceObservationTaskIds": [
+        "run461531-article-10",
+        "run461552-article-10",
+        "run461621-article-09",
+        "run463334-article-09"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年10月披露B轮超13亿元人民币；与对应投资界、36氪桌面版按同一候选处理",
+        "联合领投：浙财创新、萧山资本、工银投资、中关村科学城、星连资本、钱江世纪城",
+        "其他跟投按来源记录，尚势资本为老股东本轮追加"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论趋境第1至3点；既有华尔街见闻正文研究，标题13亿元与正文超13亿元分开保留。第4点起截断。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 52
+        }
+      ],
+      "unresolvedFields": [
+        "累计24亿元和估值分列待补签；精确金额、交割日期、法律主体、来源独立性未决"
+      ],
+      "commentIncomplete": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-e36a362ed194d4cc",
+      "taskType": "unique_article_source_review",
+      "company": "DeepSeek",
+      "sourceUrl": "https://www.donews.com/news/detail/1/6782282.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-01",
+        "run463334-article-01"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "知乎间接股权投资披露不直接认定为DeepSeek新增融资"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第二节；既有DoNews正文研究，仅接受不直接计入新增融资的边界，不将候选交易或法律主体认定为已确认。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 0
+        }
+      ],
+      "unresolvedFields": [
+        "交易方式、新增融资或老股转让性质、实际认购主体、金额、轮次、交割日期"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-de2999d0f2e9a96f",
+      "taskType": "unique_article_source_review",
+      "company": "DeepSeek",
+      "sourceUrl": "https://www.huxiu.com/article/4909224.html",
+      "sourceObservationTaskIds": [
+        "run461552-article-01",
+        "run461621-article-01"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "虎嗅正文确含融资报道；1000亿至1055亿元融资与约6155亿元投后估值为知情人士口径，仅作待核线索",
+        "工商变更日期不等于融资交割日期"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第二节；已恢复的虎嗅原页正文研究。非公司确认数据，不因技术标题作非融资裁决。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 1
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 1
+        }
+      ],
+      "unresolvedFields": [
+        "企业正式确认、精确金额、轮次、实际认购主体、交割日期、转载原文"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-335eaaf0240597da",
+      "taskType": "unique_article_source_review",
+      "company": "简智机器人",
+      "sourceUrl": "https://finance.sina.com.cn/roll/2026-06-02/doc-inhzzqck3071485.shtml",
+      "sourceObservationTaskIds": [
+        "run463891-article-08"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "6月披露连续多轮融资共数亿元，非单轮金额",
+        "蚂蚁集团、滴滴、德联资本分别领投不同轮次，不作同轮联合领投"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第三节；既有新浪转载正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 33
+        }
+      ],
+      "unresolvedFields": [
+        "逐轮名称、各轮金额、机构对应具体轮次、精确交割日期、法律认购主体"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-ab11c5f8f3753c3c",
+      "taskType": "unique_article_source_review",
+      "company": "简智机器人",
+      "sourceUrl": "https://news.pedaily.cn/202608/568128.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-07",
+        "run463891-article-07"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "8月A轮由Momenta领投，本轮金额未披露",
+        "超2亿美元为七轮累计融资金额，非A轮金额"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第三节；既有投资界正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 34
+        }
+      ],
+      "unresolvedFields": [
+        "单轮金额、精确交割日期、实际认购主体、其他投资方角色、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-7e37e7314eb7558c",
+      "taskType": "unique_article_source_review",
+      "company": "聚时科技",
+      "sourceUrl": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
+      "sourceObservationTaskIds": [
+        "run463433-article-16"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2026年11月披露C轮数亿元人民币融资",
+        "投资方按原文记录，不擅自指定领投或拆分复合机构名称"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第四节；既有投中网正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 35
+        }
+      ],
+      "unresolvedFields": [
+        "精确融资金额、交割日期、法律认购主体、领投关系、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-e07d1d46cf42cb30",
+      "taskType": "unique_article_source_review",
+      "company": "聚时科技",
+      "sourceUrl": "https://news.qq.com/rain/a/20261105A04PKC00",
+      "sourceObservationTaskIds": [
+        "run463433-article-17"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第四节明确暂缓腾讯新闻原页；投中报道不替代原页正文。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 36
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 36
+        }
+      ],
+      "unresolvedFields": [
+        "原始URL正文及文章级字段待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-b05b4c11f464b272",
+      "taskType": "unique_article_source_review",
+      "company": "劢微机器人",
+      "sourceUrl": "https://startup.aliyun.com/info/105528.html",
+      "sourceObservationTaskIds": [
+        "run463433-article-14"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2020年A轮数千万元人民币历史融资",
+        "梅花创投领投、Plug and Play跟投",
+        "不计入最近12个月融资统计"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第五节；既有阿里云转载正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 11
+        }
+      ],
+      "unresolvedFields": [
+        "精确历史融资金额、交割日期、认购主体、转载来源链不作独立计数"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-bfc08edb268c1d79",
+      "taskType": "unique_article_source_review",
+      "company": "劢微机器人",
+      "sourceUrl": "https://www.leaderobot.com/news/1468",
+      "sourceObservationTaskIds": [
+        "run463433-article-13"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2023年与Telstar-Hommel战略合作归为非融资事件"
+      ],
+      "articleRelevance": "non_financing",
+      "companyRole": "partner",
+      "sourceBasis": "站长评论第五节；既有机器人大讲堂正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 12
+        }
+      ],
+      "unresolvedFields": [
+        "原始合作报道保留，不创建融资事件"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a5f78c0c07194b91",
+      "taskType": "unique_article_source_review",
+      "company": "知行机器人",
+      "sourceUrl": "https://cn.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "sourceObservationTaskIds": [
+        "run463418-article-18"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "接受柯力传感公告披露的单方投资800万元、取得1.1976%股权",
+        "不将单方投资金额作为整轮金额，不据此推算确认估值"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第一节；接受补充公告等证据，不批准TradingView中文原页全文；原页不可读。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 29
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 29
+        }
+      ],
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "中文原始URL全文及转载关系待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-04aac4e902a2acac",
+      "taskType": "unique_article_source_review",
+      "company": "知行机器人",
+      "sourceUrl": "https://es.tradingview.com/news/gelonghui:95c35803ae3f9:0/",
+      "sourceObservationTaskIds": [
+        "run463433-article-11"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "接受柯力传感公告披露的单方投资800万元、取得1.1976%股权",
+        "不将单方投资金额作为整轮金额，不据此推算确认估值"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第一节；接受补充公告等证据，不批准TradingView西语原页全文；不凭相同slug合并两项。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 30
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 30
+        }
+      ],
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "西语原始URL全文及转载关系待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-bbfbff84e8381d37",
+      "taskType": "unique_article_source_review",
+      "company": "知行机器人",
+      "sourceUrl": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
+      "sourceObservationTaskIds": [
+        "run463418-article-17",
+        "run463433-article-10",
+        "run463891-article-18"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "接受柯力传感公告披露的单方投资800万元、取得1.1976%股权",
+        "不将单方投资金额作为整轮金额，不据此推算确认估值"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "investee",
+      "sourceBasis": "站长评论第一节；既有新浪原页正文研究与柯力公告补充证据相符。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 31
+        },
+        {
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722013&stockid=603662",
+          "scope": "Issuer announcement display mirror"
+        }
+      ],
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "实际法律认购主体及来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-7d205550c5cffd1a",
+      "taskType": "unique_article_source_review",
+      "company": "知行机器人",
+      "sourceUrl": "https://wap.eastmoney.com/a/202611193934924025.html",
+      "sourceObservationTaskIds": [
+        "run463891-article-19"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "接受柯力传感公告披露的单方投资800万元、取得1.1976%股权",
+        "不将单方投资金额作为整轮金额，不据此推算确认估值",
+        "接受新京报同题报道作为补充证据，不替代东方财富原页"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第一节；新京报11月19日未披露金额，800万元与1.1976%由后续公告支持；东方财富原页未读。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 32
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 32
+        }
+      ],
+      "unresolvedFields": [
+        "整轮融资金额、标准轮次、精确交割日期未披露",
+        "公告展示镜像与交易所原文件未作字节一致性核验",
+        "东方财富原始URL正文及署名/转载关系待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-91ffcebd2291e1a2",
+      "taskType": "unique_article_source_review",
+      "company": "辉羲智能",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-16"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "报道所列北京辉羲科技股份有限公司受首程资本旗下公司所管理基金投资",
+        "首程控股、首程资本与实际认购基金分别记录，不认定集团直接出资",
+        "接受新浪桌面版补充正文，不认定移动原页已核验"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第二节；同文章标识的桌面版正文作为补充；清洁移动URL仍不可读，不判定为独立报道。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 53
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 53
+        }
+      ],
+      "unresolvedFields": [
+        "具体基金名称、融资轮次、金额、精确交割日期、原始公告及来源关系",
+        "清洁移动URL正文及同文关系待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-9e22a64bf4cea326",
+      "taskType": "unique_article_source_review",
+      "company": "辉羲智能",
+      "sourceUrl": "https://finance.sina.cn/hkstock/gsxw/2026-10-26/detail-iniwnzec5768814.d.html?oid=iOS16下载安装『需要联系TG:@HHCH8撞库数据渗透数据海外支付通道』RTN5&vt=4",
+      "sourceObservationTaskIds": [
+        "run461552-article-16",
+        "run461621-article-15",
+        "run463334-article-17"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_supplemental_disclosure_accepted_original_article_pending",
+      "acceptedSourceClaims": [
+        "报道所列北京辉羲科技股份有限公司受首程资本旗下公司所管理基金投资",
+        "首程控股、首程资本与实际认购基金分别记录，不认定集团直接出资",
+        "接受已保存的规范URL关联正文证据；保留原始访问限制，不重复统计独立报道"
+      ],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第二节；既有CI规范URL关联证据，不计作精确原始字符串URL正文恢复；原异常参数仅保留为历史数据，不执行、不改写。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 54
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 54
+        },
+        {
+          "path": "docs/prelisting-latest-ci-source-recovery-20261130.json",
+          "blobSha": "12f6166997954a4174c4f726d62b2e3b7290b18e",
+          "queueIndex": 54
+        }
+      ],
+      "unresolvedFields": [
+        "具体基金名称、融资轮次、金额、精确交割日期、原始公告及来源关系",
+        "原始URL精确正文及与清洁移动页的对应关系待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-3acc62fb0ba05711",
+      "taskType": "unique_article_source_review",
+      "company": "辉羲智能",
+      "sourceUrl": "https://wap.eastmoney.com/a/202610263907416054.html",
+      "sourceObservationTaskIds": [
+        "run461531-article-17",
+        "run461552-article-17",
+        "run463334-article-18"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "报道所列北京辉羲科技股份有限公司受首程资本旗下公司所管理基金投资",
+        "首程控股、首程资本与实际认购基金分别记录，不认定集团直接出资"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "investee",
+      "sourceBasis": "站长评论第二节；既有东方财富原页正文研究，来源为南方财经网转载。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 55
+        }
+      ],
+      "unresolvedFields": [
+        "具体基金名称、融资轮次、金额、精确交割日期、原始公告及来源关系"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-7f9613aa8b3d745c",
+      "taskType": "unique_article_source_review",
+      "company": "普莱信智能",
+      "sourceUrl": "https://news.qq.com/rain/a/20240529A0927500",
+      "sourceObservationTaskIds": [
+        "run463433-article-18"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:50:24Z",
+        "commentId": 7300115722,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300115722",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "2024年D轮历史融资报道，投资方复朴投资；金额未披露",
+        "不计入固定近12个月披露窗口；保留数据平台转载及算法生成属性，不作独立一手公告"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第三节；既有腾讯原页正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 24
+        }
+      ],
+      "unresolvedFields": [
+        "历史融资精确金额、实际交割日期、法律认购主体及一手披露待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-d8cb373a1a2e4148",
+      "taskType": "unique_article_source_review",
+      "company": "后摩智能",
+      "sourceUrl": "https://www.leaderobot.com/news/preview/11011",
+      "sourceObservationTaskIds": [
+        "run461531-article-07",
+        "run461552-article-07",
+        "run461621-article-07",
+        "run463334-article-08"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第一节明确暂缓机器人大讲堂原页；数十亿元B轮仅为补充媒体知情人士线索，不认定原页或公司正式确认数据。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 15
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 15
+        }
+      ],
+      "unresolvedFields": [
+        "原始URL正文、融资金额及轮次原始确认、实际投资方、估值、交割日期；历史投资方不迁入本轮"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-09b4d3aa8ae5c77e",
+      "taskType": "unique_article_source_review",
+      "company": "后摩智能",
+      "sourceUrl": "https://www.shobserver.cn/news/detail?id=1206993",
+      "sourceObservationTaskIds": [
+        "run461531-article-08",
+        "run461552-article-08",
+        "run461621-article-08"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第一节明确暂缓上观新闻原页；已知返回模板及不可用提示，非正文；补充媒体只支持待核线索。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 16
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 16
+        }
+      ],
+      "unresolvedFields": [
+        "有效原页正文、融资金额及轮次原始确认、实际投资方、估值、交割日期；历史投资方不迁入本轮"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-2e482e43a99e74d7",
+      "taskType": "unique_article_source_review",
+      "company": "杉数科技",
+      "sourceUrl": "https://finance.stockstar.com/IG2026112300030631.shtml",
+      "sourceObservationTaskIds": [
+        "run463334-article-05"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第二节明确暂缓证券之星原始报道；此前D轮核心报道审批范围不变，不新增事件。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 26
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 26
+        }
+      ],
+      "unresolvedFields": [
+        "原页全文、转载出处及与历史C轮资料的关系"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-f62c619b806b7f58",
+      "taskType": "unique_article_source_review",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://finance.stockstar.com/RB2026112700003271.shtml",
+      "sourceObservationTaskIds": [
+        "run463433-article-03"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第三节明确暂缓证券之星；泰尔股份投资及新A轮仅为待核线索，不并入Pre-A系列。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 47
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 47
+        }
+      ],
+      "unresolvedFields": [
+        "有效原页、泰尔股份直接投资的原始披露、实际认购主体、轮次、金额及交割"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a1eb43100bd25479",
+      "taskType": "unique_article_source_review",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://m.jrj.com.cn/madapter/finance/2026/11/30110359319732.shtml",
+      "sourceObservationTaskIds": [
+        "run463891-article-11"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第三节明确暂缓金融界；移动/桌面均缺可核验正文，不凭展会标题分类。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 48
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 48
+        }
+      ],
+      "unresolvedFields": [
+        "原始有效正文及文章相关性、角色、融资字段待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-a3d711a62369acc8",
+      "taskType": "unique_article_source_review",
+      "company": "诺瓦聚变",
+      "sourceUrl": "https://news.pedaily.cn/202608/568316.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-10"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "Pre-A系列融资合计12亿元人民币；不拆成每轮各12亿元",
+        "成立以来累计融资24亿元、超百亿元投后估值分别记录，不重复统计",
+        "美团龙珠、高瓴创投为老股东跟投；联想创投、国中资本为新战略投资方"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第三节；既有投资界原页正文研究。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 49
+        }
+      ],
+      "unresolvedFields": [
+        "Pre-A与Pre-A+各轮金额、各轮认购人、交割日期及来源独立性；不从泰尔或新A轮未核线索扩展"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-737d1273c3165cc3",
+      "taskType": "unique_article_source_review",
+      "company": "零一万物",
+      "sourceUrl": "http://www.duozhi.com/industry/insight/2026110318948.shtml",
+      "sourceObservationTaskIds": [
+        "run463418-article-12",
+        "run463433-article-05"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_deferred_original_article_no_accepted_claims",
+      "acceptedSourceClaims": [],
+      "articleRelevance": null,
+      "companyRole": null,
+      "sourceBasis": "站长评论第四节明确暂缓多知网；已有投资界报道不替代原页。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 57
+        },
+        {
+          "path": "docs/prelisting-source-research-followup-20261130.json",
+          "blobSha": "88162b289be63d6201dad362bc48cd47deed6b4e",
+          "queueIndex": 57
+        }
+      ],
+      "unresolvedFields": [
+        "原始正文、转载关系及具体交易字段待核"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-b0df21c7bc2cf1bd",
+      "taskType": "unique_article_source_review",
+      "company": "零一万物",
+      "sourceUrl": "https://news.pedaily.cn/202610/571098.shtml",
+      "sourceObservationTaskIds": [
+        "run463891-article-13"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "接受投资界关于杭州、临平两级国资合计数亿元投资的报道",
+        "2027年上市仅为目标，不认定已上市"
+      ],
+      "articleRelevance": "financing_event",
+      "companyRole": "funding_subject",
+      "sourceBasis": "站长评论第四节；既有投资界正文，未确认正式融资轮次或交割。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 58
+        }
+      ],
+      "unresolvedFields": [
+        "实际认购主体、正式轮次、交割状态、精确金额、来源独立性"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    },
+    {
+      "taskId": "article-review-3bedbd7a7b36221b",
+      "taskType": "unique_article_source_review",
+      "company": "零一万物",
+      "sourceUrl": "https://www.stdaily.com/web/gdxw/2026-07/07/content_543374.html",
+      "sourceObservationTaskIds": [
+        "run463418-article-11",
+        "run463433-article-04",
+        "run463891-article-12"
+      ],
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:55:00Z",
+        "commentId": 7300192578,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300192578",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "scopeStatus": "owner_comment_scoped_fields_accepted",
+      "acceptedSourceClaims": [
+        "中国科技网7月7日产品发布报道归为非融资事件"
+      ],
+      "articleRelevance": "non_financing",
+      "companyRole": "mentioned",
+      "sourceBasis": "站长评论第四节；既有中国科技网正文研究，产品与合作不作为融资。",
+      "researchRefs": [
+        {
+          "path": "docs/prelisting-source-research-preparation-20261130.json",
+          "blobSha": "52687c38b8070553fa5e5afbee16d5c00feb6907",
+          "queueIndex": 59
+        }
+      ],
+      "unresolvedFields": [
+        "保留原报道及观察，不创建融资事件"
+      ],
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEntityId": null,
+      "sourceIndependence": "unknown",
+      "eventDate": null
+    }
+  ],
+  "supplementalOwnerRelationNotes": [
+    {
+      "company": "共绩科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-2ab83e1b10a8f2d4",
+        "article-review-3f29c7a0bae1506b"
+      ],
+      "decision": "same_financing_candidate_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "Not one of three frozen cross-media tasks; no canonicalEventId or production merge.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "脑虎科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-8dd4ed5988ab5f4a",
+        "article-review-124ecd449a92ec63"
+      ],
+      "decision": "historical_background_of_october_round_not_new_financing",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:14:10Z",
+        "commentId": 7299489862,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299489862",
+        "reviewBasis": "Owner approval posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "Not a new frozen cross-media task; no production merge.",
+      "canonicalEventId": null
+    },
+    {
+      "company": "墨芯人工智能",
+      "sourceReviewWorkItemIds": [
+        "article-review-c7627548712aa9f8",
+        "article-review-9bf57a43ac725104"
+      ],
+      "decision": "separate_rounds_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "5月C与11月C+分列；累计不另计第三笔；不创建冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "国测量子",
+      "sourceReviewWorkItemIds": [
+        "article-review-9dd50b5425c0b28d",
+        "article-review-634cfa9730b44e62"
+      ],
+      "decision": "separate_rounds_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:19:03Z",
+        "commentId": 7299575922,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299575922",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "7月Pre-B与11月B分列；不创建冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "蓝点触控",
+      "sourceReviewWorkItemIds": [
+        "article-review-ab1ce792437a6be6",
+        "article-review-8346a3acfd18fadd"
+      ],
+      "decision": "same_financing_candidate_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "原力无限",
+      "sourceReviewWorkItemIds": [
+        "article-review-1e29369a21c68957",
+        "article-review-a99616dbc44fdd1c"
+      ],
+      "decision": "same_financing_candidate_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:29:25Z",
+        "commentId": 7299759062,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299759062",
+        "reviewBasis": "Owner approval/deferral posted on PR #693; scope limited to express comments, no claim of independent review or fresh access."
+      },
+      "scope": "仅候选归并；不增加冻结跨媒体任务，不生成规范事件ID或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "亿铸科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-b98dce0c5ccfdd61",
+        "article-review-429bfb40d0d5d5d3"
+      ],
+      "decision": "same_financing_candidate_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scope": "候选关联，不新增冻结跨媒体任务或生产事件。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "艾利特机器人",
+      "sourceReviewWorkItemIds": [
+        "article-review-7bf072fdb13d099b",
+        "article-review-78e09283cf316951"
+      ],
+      "decision": "same_publisher_resource_associated_evidence",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scope": "保留原始URL与任务；不是两个独立正文来源。",
+      "canonicalEventId": null
+    },
+    {
+      "company": "趋境科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-913f230c049619a0",
+        "article-review-a78763303971b09a",
+        "article-review-ffc2e591ded8441b"
+      ],
+      "decision": "same_financing_candidate_for_review",
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:35:53Z",
+        "commentId": 7299870672,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7299870672",
+        "reviewBasis": "Owner comment posted on PR #693; actual comment ends mid-item 4 of 趋境科技. Only expressly submitted claims are transcribed; no claim of independent review or fresh access."
+      },
+      "scope": "仅投资界、华尔街见闻及36氪桌面补充正文候选关联；移动版原URL未核验。",
+      "canonicalEventId": null
+    }
+  ],
+  "ownerCommentScopeSupplements": [
+    {
+      "company": "趋境科技",
+      "sourceReviewWorkItemIds": [
+        "article-review-913f230c049619a0",
+        "article-review-a78763303971b09a",
+        "article-review-ffc2e591ded8441b"
+      ],
+      "priorCommentId": 7299870672,
+      "ownerReview": {
+        "reviewer": "VCIQ",
+        "reviewedAt": "2026-12-01T03:44:57Z",
+        "commentId": 7300024054,
+        "commentUrl": "https://github.com/VCIQ/VCIQ.github.io/pull/693#issuecomment-7300024054",
+        "reviewBasis": "Owner comment posted on PR #693 with explicit end marker; scope limited to express comments, no independent review or fresh access asserted."
+      },
+      "decision": "complete_missing_owner_comment_scope_without_rewriting_prior_record",
+      "acceptedAdditionalScope": [
+        "年内累计融资24亿元、B轮融资超13亿元及估值分别记录",
+        "接受36氪桌面版补充正文，不认定移动版原页已完成核验",
+        "精确融资金额、交割日期、法律认购主体及来源独立性继续待核"
+      ],
+      "remainingEvidenceGaps": [
+        "移动版原页正文仍缺",
+        "精确融资金额、交割日期、法律认购主体及来源独立性未决"
+      ],
+      "historicalCommentPreserved": true,
+      "canonicalEventId": null
+    }
+  ]
+}

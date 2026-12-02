@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "notForAutomatedIngestion": true,
+  "reviewDate": "2026-12-02 UTC",
+  "priorReport": {
+    "path": "docs/prelisting-direct-entrypoint-shadow-pilot-20261202.json",
+    "blobSha": "188a73192d07e71af1c94ae163a7aac365e6006b"
+  },
+  "productionBaseline": {
+    "commit": "241bd6e7451ac41f3216f6bbf24e3cfabdae37bc",
+    "articlesBlob": "cbc13f546b85155d404c920b9e1b9853e05cc460",
+    "articleCount": 681,
+    "generatedAt": "2026-12-02T01:47:22+00:00"
+  },
+  "summary": {
+    "additionalCompanySites": 6,
+    "readableHtml": 5,
+    "rateLimited": 1,
+    "staticArticleLinkEvidence": 4,
+    "originalArticlesRead": 3,
+    "newFinancingEvents": 0,
+    "totalDirectSourceCandidateCompanies": 14,
+    "cumulativeReadableEntries": 13
+  },
+  "lanes": [
+    {
+      "company": "蓝点触控",
+      "url": "https://www.link-touch.com/aboutnews",
+      "kind": "company_news",
+      "http": 429,
+      "status": "rate_limited",
+      "staticArticleLinks": null,
+      "next": "停止即时重试，后续仅在合规低频条件下复测。官网可识别，但本次Mac未验证栏目正文。"
+    },
+    {
+      "company": "艾利特机器人",
+      "url": "https://www.elibot.com/about/news",
+      "kind": "company_news",
+      "http": 200,
+      "status": "readable_static_links",
+      "staticArticleLinks": 5,
+      "next": "限定 /about/news/ 详情路径，过滤旧置顶、导航，原文刊发日与正文核验。"
+    },
+    {
+      "company": "后摩智能",
+      "url": "https://www.houmoai.com/News.html",
+      "kind": "company_news",
+      "http": 200,
+      "status": "readable_static_links",
+      "staticArticleLinks": 5,
+      "next": "限定 NewsDetails.html 详情；筛除历史新闻，不把产品合作当融资。"
+    },
+    {
+      "company": "辉羲智能",
+      "url": "https://www.huixi.tech/news.html",
+      "kind": "company_news",
+      "http": 200,
+      "status": "html_readable_no_static_event_links",
+      "staticArticleLinks": 0,
+      "next": "网页文字可读，但静态链接未得到新闻详情；需核验公开链接/正常浏览器渲染，不绕过限制。"
+    },
+    {
+      "company": "仁烁光能",
+      "url": "https://www.renshinesolar.com/article",
+      "kind": "company_news",
+      "http": 200,
+      "status": "readable_static_links",
+      "staticArticleLinks": 2,
+      "next": "限定 /article/detail?id=…；正文标题和显式发布日期必要，区分拟认定与正式认定。"
+    },
+    {
+      "company": "杉数科技",
+      "url": "https://www.cardopt.com/news",
+      "kind": "company_news",
+      "http": 200,
+      "status": "readable_static_links",
+      "staticArticleLinks": 4,
+      "next": "限定 /news/detail?id=…；区分公司原创、转载媒体与事件同源，不把报道日期写成交割日期。"
+    }
+  ],
+  "articles": [
+    {
+      "company": "杉数科技",
+      "url": "https://www.cardopt.com/news/detail?id=545",
+      "publishedAt": "2026-11-23",
+      "type": "融资报道",
+      "round": "D轮",
+      "amountText": "数亿元人民币",
+      "reportedInvestors": [
+        "国家绿色发展基金",
+        "上海集成电路产业投资基金",
+        "普陀资本"
+      ],
+      "sourceType": "公司官网转载钛媒体",
+      "sourceIndependence": "not_established",
+      "eventDate": null,
+      "relatedFrozenTaskIds": [
+        "article-review-886d208a2ee8c09e",
+        "article-review-a88d71299284518c",
+        "review-sugarscience-d-202611",
+        "article-review-2e482e43a99e74d7"
+      ],
+      "relatedReviewId": "review-sugarscience-d-202611",
+      "finding": "原文所述主体、轮次、金额及三家机构与已有范围审核相符；补充文章级来源，不新增交易、不推断领投、不解决5月增资关系。",
+      "http": 200,
+      "visibleChars": 8103,
+      "exactUrlInCurrentSnapshot": false,
+      "reviewOnly": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEventId": null
+    },
+    {
+      "company": "艾利特机器人",
+      "url": "https://www.elibot.com/about/news/195",
+      "publishedAt": "2026-10-29",
+      "type": "展会及技术应用",
+      "finding": "正文提及10月27日深圳NEPCON ASIA展会现场微型电子产线展示；非融资，报道日期与开展日期分别保留。",
+      "http": 200,
+      "visibleChars": 4435,
+      "exactUrlInCurrentSnapshot": false,
+      "reviewOnly": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEventId": null
+    },
+    {
+      "company": "仁烁光能",
+      "url": "https://www.renshinesolar.com/article/detail?id=89",
+      "publishedAt": "2026-09-10",
+      "type": "技术产品拟认定",
+      "finding": "原文称产品进入2026年江苏省三首两新拟认定名单；不得表述为最终认定。窗口外历史经营线索，非融资。",
+      "http": 200,
+      "visibleChars": 1784,
+      "exactUrlInCurrentSnapshot": false,
+      "reviewOnly": true,
+      "fullyAdjudicated": false,
+      "goldEligible": false,
+      "canonicalEventId": null
+    }
+  ],
+  "proposedPilot": {
+    "scope": "两家公司已有原文闭环的微纳核芯、脑虎科技先做受控只读增量采集，再逐批考虑扩展。当前只记录候选，不修改官方企业注册表、生产采集配置或名单。",
+    "existingConstraint": "当前 official_company_sources 与正式 company_registry slug 集合需完全一致；新增追踪公司的直接新闻入口应先采用独立影子清单并经审核，而非绕过注册规则。",
+    "acceptance": [
+      "入口及详情限同一核验域名和明确详情路径",
+      "原文标题、实体、实际发布日期及正文同时核验",
+      "保持检索线索与原文证据等级边界；转载不算独立来源",
+      "每次扫描有界，429/403停止，不以传输失败计零命中",
+      "排除导航和过期文章；事件日、刊发日、金额原文分离",
+      "先通过影子实跑、独立评审和回归，再考虑正式接入"
+    ]
+  },
+  "preservation": {
+    "frozen63TasksUnchanged": true,
+    "original134ObservationsUnchanged": true,
+    "ownerOverlayUnchanged": true,
+    "productionWrites": 0,
+    "goldPromotions": 0,
+    "approvedAliases": 0,
+    "canonicalEventIdsAssigned": 0
+  },
+  "limits": "Mac1100有界GET，首屏HTML及三个原文详情。站内链接标题计数只是候选，未全部复访。杉数官网为钛媒体转载，来源独立性未确认；不是新增交易。蓝点触控429不重试，辉羲静态链接为0不代表无报道。14家公司为历次累计入口候选，并非生产已配置覆盖。"
+}

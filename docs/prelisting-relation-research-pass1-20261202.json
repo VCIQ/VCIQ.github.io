@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "notForAutomatedIngestion": true,
+  "asOf": "2026-12-02 UTC",
+  "inputs": {
+    "ref": "6edf6a02748aa490defe78cfd3a14c4574f570cf",
+    "companyCatalogBlob": "99895aba29c1b97e07f3c6652d6819890313b513",
+    "relationMatrixBlob": "660a1ec7ff3390ad766c2f21774721375bfb65e8"
+  },
+  "summary": {
+    "originalUnassessedPairs": 55,
+    "newResearchAssessments": 19,
+    "remainingWithoutAssessment": 36,
+    "companies": 8,
+    "liveRequests": 6,
+    "http200": 5,
+    "newReadableBodies": 4,
+    "tlsErrors": 1,
+    "http200BodyNotReverified": 1,
+    "byStatus": {
+      "same_reported_financing_candidate": 12,
+      "same_attributed_reporting_origin": 1,
+      "possible_same_round_timeline_needs_linkage": 1,
+      "canonical_related_candidate_not_independent_body": 1,
+      "same_reported_investment_cooperation_candidate": 3,
+      "same_text_republication_archived": 1
+    },
+    "ownerApprovalsAdded": 0,
+    "newFrozenTasks": 0,
+    "canonicalEventIdsAssigned": 0,
+    "approvedAliasesAdded": 0,
+    "goldPromotions": 0,
+    "productionWrites": 0,
+    "actualTransactionCount": null,
+    "actualFinancingAmount": null
+  },
+  "liveReceipts": {
+    "beichen_media": {
+      "http": 200,
+      "curl": 0,
+      "bytes": 36886,
+      "sha256": "299fa314f27070f3a12a66f6bedd7fad697db017edb932ed146412af7094a778",
+      "status": "readable_text",
+      "finding": "11月16日，青岛北辰航天科技有限公司披露数千万元天使++轮；高信资本、天鹰资本、西海岸创投等联合投资。",
+      "url": "https://www.chinaventure.com.cn/news/108-20261116-394057.html"
+    },
+    "tianlian_cls": {
+      "http": 200,
+      "curl": 0,
+      "bytes": 47813,
+      "sha256": "52a77dc3fbfaa3792d45d90204f9087635a80d0389014098a8659d0e1a8f13bb",
+      "status": "readable_text",
+      "finding": "11月3日，B+轮，火星人领投、财通创新和广科创投跟投，金额未披露；报道指火星人为火星人厨具股份有限公司，工商持股约8.11%。",
+      "url": "https://api3.cls.cn/share/article/2523626?app=stib&os=ios&sv=201"
+    },
+    "qinghe_march": {
+      "http": 200,
+      "curl": 0,
+      "bytes": 35074,
+      "sha256": "9070091183348d0e2e37d84379bd9d63f6407086911e1784b0e828b7517e3af7",
+      "status": "readable_text",
+      "finding": "3月24日，公司正文称约5亿元战略融资；中微半导体设备（上海）股份有限公司及孚腾资本联合领投，北汽产投跟投，英诺基金追加。",
+      "url": "https://www.isabersgroup.com/newsshow-1724"
+    },
+    "t5_qinghe_tianchuang_march_copy": {
+      "http": 0,
+      "curl": 60,
+      "bytes": 0,
+      "status": "tls_error",
+      "finding": "证书验证失败；不降低TLS验证，不声称新获取正文。",
+      "url": "https://www.tjvcm.com/GSDT/Content.aspx?ID=393&iTypeID=4"
+    },
+    "mucse_b_report": {
+      "http": 200,
+      "curl": 0,
+      "bytes": 23199,
+      "sha256": "292822e779f2148baddaebc02d7542d6e0d149a4f502d6fe28da139f27d7cb67",
+      "status": "body_not_reverified",
+      "finding": "返回HTTP200，但本轮未通过HTML内容类型检查，未重新取得可核正文。",
+      "url": "https://www.cls.cn/detail/2465470"
+    },
+    "remaining-five-shanshu-cenr": {
+      "http": 200,
+      "curl": 0,
+      "bytes": 20342,
+      "sha256": "3232938184b94bb818953086cd4006e12736fe71575ea7c0e0348df89caf81d5",
+      "status": "readable_text",
+      "finding": "11月24日，署名北京商报，11月23日宣布近日完成D轮数亿元人民币；国家绿色发展基金、上海集成电路产业投资基金、普陀资本等。",
+      "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html"
+    }
+  },
+  "relationAssessments": [
+    {
+      "reviewId": "review-91c13ed6bbdc311cd27febfc",
+      "researchTopicId": "research-beichen-angelpp",
+      "company": "北辰航天",
+      "sourceIds": [
+        "beichen_legal",
+        "beichen_media"
+      ],
+      "sources": [
+        {
+          "sourceId": "beichen_legal",
+          "url": "https://deheheng.com/zhCN/dynamic/news/2124702525044858881",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/10",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "beichen_media",
+          "url": "https://www.chinaventure.com.cn/news/108-20261116-394057.html",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/11",
+          "archivedAccess": "indexed_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 36886,
+            "sha256": "299fa314f27070f3a12a66f6bedd7fad697db017edb932ed146412af7094a778",
+            "status": "readable_text",
+            "finding": "11月16日，青岛北辰航天科技有限公司披露数千万元天使++轮；高信资本、天鹰资本、西海岸创投等联合投资。",
+            "url": "https://www.chinaventure.com.cn/news/108-20261116-394057.html"
+          }
+        }
+      ],
+      "finding": "11月16日投中网此次已读正文，与11月21日交易律师披露同一主体、天使++、数千万元及三家重合机构。律师另列青岛财通集团（青创投），媒体名单含等字，不以缺项推断矛盾或自动补全。联合投资不等于联合领投。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "青岛财通及青创投实体关系和法律认购载体",
+        "具体金额",
+        "交割日期",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-09d2d6bf05594a4f2ee44ccd",
+      "researchTopicId": "research-tianlian-bplus",
+      "company": "天链测控",
+      "sourceIds": [
+        "tianlian_bplus",
+        "tianlian_cls"
+      ],
+      "sources": [
+        {
+          "sourceId": "tianlian_bplus",
+          "url": "https://news.pedaily.cn/202611/571210.shtml",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/14",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "tianlian_cls",
+          "url": "https://api3.cls.cn/share/article/2523626?app=stib&os=ios&sv=201",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/15",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 47813,
+            "sha256": "52a77dc3fbfaa3792d45d90204f9087635a80d0389014098a8659d0e1a8f13bb",
+            "status": "readable_text",
+            "finding": "11月3日，B+轮，火星人领投、财通创新和广科创投跟投，金额未披露；报道指火星人为火星人厨具股份有限公司，工商持股约8.11%。",
+            "url": "https://api3.cls.cn/share/article/2523626?app=stib&os=ios&sv=201"
+          }
+        }
+      ],
+      "finding": "11月2日投资界与11月3日科创板日报一致报道B+，火星人领投、财通创新及广科创投跟投，金额未披露。后者明确称火星人为火星人厨具股份有限公司并报道持股约8.11%；不是认购金额或精确交割证明。2021年B轮与模型预测不计本轮。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "上市公司/工商原始交易证据",
+        "法律认购主体及金额",
+        "交割日期",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-e6834e05aa8a470f47294b87",
+      "researchTopicId": "research-fixed-02-00",
+      "company": "杉数科技",
+      "sourceIds": [
+        "fixed-25",
+        "remaining-five-shanshu-cenr"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-25",
+          "url": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/25",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-shanshu-cenr",
+          "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/0",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 20342,
+            "sha256": "3232938184b94bb818953086cd4006e12736fe71575ea7c0e0348df89caf81d5",
+            "status": "readable_text",
+            "finding": "11月24日，署名北京商报，11月23日宣布近日完成D轮数亿元人民币；国家绿色发展基金、上海集成电路产业投资基金、普陀资本等。",
+            "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html"
+          }
+        }
+      ],
+      "finding": "D轮、数亿元人民币及三家披露投资方一致；具体交割、精确金额、法律认购主体和领跟投未明。11月报道与5月增资关系未裁决。 中华网存档注明北京商报，中国企业报道本轮原文明确同一来源；不计两份独立原采编。",
+      "status": "same_attributed_reporting_origin",
+      "origin": "both_attributed_to_beijing_business_today",
+      "missing": [
+        "法律认购主体",
+        "精确金额及交割",
+        "来源独立性",
+        "5月增资关系"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-8487cc7065fbc599d494ea19",
+      "researchTopicId": "research-fixed-02-00",
+      "company": "杉数科技",
+      "sourceIds": [
+        "fixed-25",
+        "remaining-five-shanshu-tmt"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-25",
+          "url": "https://finance.china.com/TMT/13004688/20261124/49902817.html",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/25",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-shanshu-tmt",
+          "url": "https://www.tmtpost.com/8214351.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/1",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "D轮、数亿元人民币及三家披露投资方一致；具体交割、精确金额、法律认购主体和领跟投未明。11月报道与5月增资关系未裁决。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "法律认购主体",
+        "精确金额及交割",
+        "来源独立性",
+        "5月增资关系"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-b1b62091af94f9548b730ec1",
+      "researchTopicId": "research-fixed-02-00",
+      "company": "杉数科技",
+      "sourceIds": [
+        "fixed-27",
+        "remaining-five-shanshu-cenr"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-27",
+          "url": "https://www.parkworld.net/post/8df4a195bd0f092",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/27",
+          "archivedAccess": "ci_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-shanshu-cenr",
+          "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/0",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 20342,
+            "sha256": "3232938184b94bb818953086cd4006e12736fe71575ea7c0e0348df89caf81d5",
+            "status": "readable_text",
+            "finding": "11月24日，署名北京商报，11月23日宣布近日完成D轮数亿元人民币；国家绿色发展基金、上海集成电路产业投资基金、普陀资本等。",
+            "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html"
+          }
+        }
+      ],
+      "finding": "D轮、数亿元人民币及三家披露投资方一致；具体交割、精确金额、法律认购主体和领跟投未明。11月报道与5月增资关系未裁决。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "法律认购主体",
+        "精确金额及交割",
+        "来源独立性",
+        "5月增资关系"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-3a23d2854d46805528bb5f53",
+      "researchTopicId": "research-fixed-02-00",
+      "company": "杉数科技",
+      "sourceIds": [
+        "fixed-27",
+        "remaining-five-shanshu-tmt"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-27",
+          "url": "https://www.parkworld.net/post/8df4a195bd0f092",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/27",
+          "archivedAccess": "ci_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-shanshu-tmt",
+          "url": "https://www.tmtpost.com/8214351.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/1",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "D轮、数亿元人民币及三家披露投资方一致；具体交割、精确金额、法律认购主体和领跟投未明。11月报道与5月增资关系未裁决。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "法律认购主体",
+        "精确金额及交割",
+        "来源独立性",
+        "5月增资关系"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-335777b6136ca900b05d158d",
+      "researchTopicId": "research-fixed-02-00",
+      "company": "杉数科技",
+      "sourceIds": [
+        "remaining-five-shanshu-cenr",
+        "remaining-five-shanshu-tmt"
+      ],
+      "sources": [
+        {
+          "sourceId": "remaining-five-shanshu-cenr",
+          "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/0",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 20342,
+            "sha256": "3232938184b94bb818953086cd4006e12736fe71575ea7c0e0348df89caf81d5",
+            "status": "readable_text",
+            "finding": "11月24日，署名北京商报，11月23日宣布近日完成D轮数亿元人民币；国家绿色发展基金、上海集成电路产业投资基金、普陀资本等。",
+            "url": "https://www.cenr.com.cn/qyyw/myqy/2026/11/24/237269.html"
+          }
+        },
+        {
+          "sourceId": "remaining-five-shanshu-tmt",
+          "url": "https://www.tmtpost.com/8214351.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/1",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "D轮、数亿元人民币及三家披露投资方一致；具体交割、精确金额、法律认购主体和领跟投未明。11月报道与5月增资关系未裁决。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "法律认购主体",
+        "精确金额及交割",
+        "来源独立性",
+        "5月增资关系"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-e942e5fd6806fb77a033cb70",
+      "researchTopicId": "research-mucse-b",
+      "company": "沐创集成电路",
+      "sourceIds": [
+        "mucse_b_report",
+        "mucse_profile"
+      ],
+      "sources": [
+        {
+          "sourceId": "mucse_b_report",
+          "url": "https://www.cls.cn/detail/2465470",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/8",
+          "archivedAccess": "indexed_body_and_raw_html_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 23199,
+            "sha256": "292822e779f2148baddaebc02d7542d6e0d149a4f502d6fe28da139f27d7cb67",
+            "status": "body_not_reverified",
+            "finding": "返回HTTP200，但本轮未通过HTML内容类型检查，未重新取得可核正文。",
+            "url": "https://www.cls.cn/detail/2465470"
+          }
+        },
+        {
+          "sourceId": "mucse_profile",
+          "url": "https://mucse.com/about/about.aspx",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/7",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "官网2026年历程与8月26日报道均提B轮，沐曦、联想称谓存在对应线索；官网另列东方算芯但媒体名单不同，不能自动合并。官网年度条目不提供精确日期或金额；媒体原页本轮未重新取得可读正文。",
+      "status": "possible_same_round_timeline_needs_linkage",
+      "origin": "unknown",
+      "missing": [
+        "年度历程与8月具体交易的连接证据",
+        "东方算芯角色",
+        "沐曦/联想等法律实体",
+        "轮次金额及交割"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-3355971088a21d7721486b86",
+      "researchTopicId": "research-fixed-03-00",
+      "company": "艾利特机器人",
+      "sourceIds": [
+        "fixed-39",
+        "fixed-41"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-39",
+          "url": "https://www.gasgoo.com/robot/news/70451384-seeds-%E8%89%BE%E5%88%A9%E7%89%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AE%8C%E6%88%906%E4%BA%BF%E5%85%83d-%E8%BD%AE%E8%9E%8D%E8%B5%84/",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/39",
+          "archivedAccess": "ci_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "fixed-41",
+          "url": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/41",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "盖世汽车编码URL既有CI正文与园区政府稿均为3月D+轮6亿元；多家披露机构重合。LHCP在前者出现、政府稿非穷尽名单中未列，不能认定冲突或自动补入。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "跨发布者来源独立性",
+        "LHCP实际认购及角色",
+        "法律认购主体",
+        "精确交割"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-5b7e5a820874b1022591d9f6",
+      "researchTopicId": "research-fixed-03-00",
+      "company": "艾利特机器人",
+      "sourceIds": [
+        "fixed-40",
+        "fixed-41"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-40",
+          "url": "https://www.gasgoo.com/robot/news/70451384-seeds-艾利特机器人完成6亿元d-轮融资/",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/40",
+          "archivedAccess": "canonical_related",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "fixed-41",
+          "url": "https://www.sipac.gov.cn/kjzszx/jqhd/202603/b5bbcb080f674eeabf75e8ad5b360d1e.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/41",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "原未编码URL未获得独立正文；仅沿用已明确关联到任务39的编码版本正文与政府稿比较，不补原始URL正文覆盖。盖世汽车编码URL既有CI正文与园区政府稿均为3月D+轮6亿元；多家披露机构重合。LHCP在前者出现、政府稿非穷尽名单中未列，不能认定冲突或自动补入。",
+      "status": "canonical_related_candidate_not_independent_body",
+      "origin": "unknown",
+      "missing": [
+        "跨发布者来源独立性",
+        "LHCP实际认购及角色",
+        "法律认购主体",
+        "精确交割"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-71a46953840a930c7e906c3d",
+      "researchTopicId": "research-fixed-11-00",
+      "company": "芯联动力",
+      "sourceIds": [
+        "fixed-42",
+        "xin_fundnews"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-42",
+          "url": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/42",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "xin_fundnews",
+          "url": "https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "C轮、近20亿元及中国移动链长基金领投属于同一轮次候选；20亿美元为估值。原浙江投资方报道中的自身投资为2024年A轮，不能加入C轮。中国基金报拆分北方华创和诺华资本，其他来源保留复合标签。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "北方华创诺华资本标签裁决",
+        "中石化旗下基金对应关系",
+        "各法律认购主体",
+        "精确交割",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-8999a4b41d6f3cdcd8912da6",
+      "researchTopicId": "research-fixed-11-00",
+      "company": "芯联动力",
+      "sourceIds": [
+        "fixed-42",
+        "xin_zhejiang"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-42",
+          "url": "https://finance.sina.com.cn/tech/2026-11-02/doc-inixiuey2879252.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/42",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "xin_zhejiang",
+          "url": "https://www.zjfh.cn/newsDetail_6_1410",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "C轮、近20亿元及中国移动链长基金领投属于同一轮次候选；20亿美元为估值。原浙江投资方报道中的自身投资为2024年A轮，不能加入C轮。中国基金报拆分北方华创和诺华资本，其他来源保留复合标签。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "北方华创诺华资本标签裁决",
+        "中石化旗下基金对应关系",
+        "各法律认购主体",
+        "精确交割",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-5db3bbd85f2e89480753482f",
+      "researchTopicId": "research-fixed-11-00",
+      "company": "芯联动力",
+      "sourceIds": [
+        "fixed-43",
+        "xin_fundnews"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-43",
+          "url": "https://news.pedaily.cn/202611/571179.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/43",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "xin_fundnews",
+          "url": "https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "C轮、近20亿元及中国移动链长基金领投属于同一轮次候选；20亿美元为估值。原浙江投资方报道中的自身投资为2024年A轮，不能加入C轮。中国基金报拆分北方华创和诺华资本，其他来源保留复合标签。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "北方华创诺华资本标签裁决",
+        "中石化旗下基金对应关系",
+        "各法律认购主体",
+        "精确交割",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-0aab20e0d863fcc692ee34f7",
+      "researchTopicId": "research-fixed-11-00",
+      "company": "芯联动力",
+      "sourceIds": [
+        "fixed-43",
+        "xin_zhejiang"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-43",
+          "url": "https://news.pedaily.cn/202611/571179.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/43",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "xin_zhejiang",
+          "url": "https://www.zjfh.cn/newsDetail_6_1410",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "C轮、近20亿元及中国移动链长基金领投属于同一轮次候选；20亿美元为估值。原浙江投资方报道中的自身投资为2024年A轮，不能加入C轮。中国基金报拆分北方华创和诺华资本，其他来源保留复合标签。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "北方华创诺华资本标签裁决",
+        "中石化旗下基金对应关系",
+        "各法律认购主体",
+        "精确交割",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-13b2ac0d2243ac36e891110f",
+      "researchTopicId": "research-fixed-11-00",
+      "company": "芯联动力",
+      "sourceIds": [
+        "xin_fundnews",
+        "xin_zhejiang"
+      ],
+      "sources": [
+        {
+          "sourceId": "xin_fundnews",
+          "url": "https://www.chnfund.com/article/AR667b735b-a819-6546-38d4-3a24ad054aed",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/1",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "xin_zhejiang",
+          "url": "https://www.zjfh.cn/newsDetail_6_1410",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/xinlian/sources/0",
+          "archivedAccess": "direct_body_read",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "C轮、近20亿元及中国移动链长基金领投属于同一轮次候选；20亿美元为估值。原浙江投资方报道中的自身投资为2024年A轮，不能加入C轮。中国基金报拆分北方华创和诺华资本，其他来源保留复合标签。",
+      "status": "same_reported_financing_candidate",
+      "origin": "unknown",
+      "missing": [
+        "北方华创诺华资本标签裁决",
+        "中石化旗下基金对应关系",
+        "各法律认购主体",
+        "精确交割",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-b8f549c932778e3e87bf8d44",
+      "researchTopicId": "research-fixed-19-00",
+      "company": "零一万物",
+      "sourceIds": [
+        "fixed-58",
+        "remaining-five-01ai-ithome"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-58",
+          "url": "https://news.pedaily.cn/202610/571098.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/58",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-01ai-ithome",
+          "url": "https://m.ithome.com/html/1019877.htm",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/4",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "三篇描述2026年10月市区两级国资合计数亿元投资合作、总部拟落地临平；10月28日为报道中的合作日，10月30日为公告/报道日，不等于交割。Pre-IPO只是战略阶段、15亿元订单及2027年IPO为目标。",
+      "status": "same_reported_investment_cooperation_candidate",
+      "origin": "unknown",
+      "missing": [
+        "实际出资主体",
+        "投资协议及完成条件",
+        "交割时间",
+        "正式轮次",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-ddff8154568563820cbffa42",
+      "researchTopicId": "research-fixed-19-00",
+      "company": "零一万物",
+      "sourceIds": [
+        "fixed-58",
+        "remaining-five-01ai-xinhua"
+      ],
+      "sources": [
+        {
+          "sourceId": "fixed-58",
+          "url": "https://news.pedaily.cn/202610/571098.shtml",
+          "archivedEvidenceRef": "docs/prelisting-company-evidence-cards-20261130.json#/cards/58",
+          "archivedAccess": "baseline_exact",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-01ai-xinhua",
+          "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/3",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "三篇描述2026年10月市区两级国资合计数亿元投资合作、总部拟落地临平；10月28日为报道中的合作日，10月30日为公告/报道日，不等于交割。Pre-IPO只是战略阶段、15亿元订单及2027年IPO为目标。",
+      "status": "same_reported_investment_cooperation_candidate",
+      "origin": "unknown",
+      "missing": [
+        "实际出资主体",
+        "投资协议及完成条件",
+        "交割时间",
+        "正式轮次",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-0a52e0c3ae45fdf98cfa9fda",
+      "researchTopicId": "research-fixed-19-00",
+      "company": "零一万物",
+      "sourceIds": [
+        "remaining-five-01ai-ithome",
+        "remaining-five-01ai-xinhua"
+      ],
+      "sources": [
+        {
+          "sourceId": "remaining-five-01ai-ithome",
+          "url": "https://m.ithome.com/html/1019877.htm",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/4",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        },
+        {
+          "sourceId": "remaining-five-01ai-xinhua",
+          "url": "https://www.xinhuanet.com/finance/20261103/f0f5ac9357904733a86cc7cbc5180165/c.html",
+          "archivedEvidenceRef": "docs/prelisting-source-research-secondpass-20261130.json#/supplementalSources/3",
+          "archivedAccess": "direct_body_available",
+          "latestLiveReceipt": null
+        }
+      ],
+      "finding": "三篇描述2026年10月市区两级国资合计数亿元投资合作、总部拟落地临平；10月28日为报道中的合作日，10月30日为公告/报道日，不等于交割。Pre-IPO只是战略阶段、15亿元订单及2027年IPO为目标。",
+      "status": "same_reported_investment_cooperation_candidate",
+      "origin": "unknown",
+      "missing": [
+        "实际出资主体",
+        "投资协议及完成条件",
+        "交割时间",
+        "正式轮次",
+        "来源独立性"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    },
+    {
+      "reviewId": "review-e26d18c4ed0d556bd9ab6dce",
+      "researchTopicId": "research-qinghe-march",
+      "company": "青禾晶元",
+      "sourceIds": [
+        "qinghe_march",
+        "t5_qinghe_tianchuang_march_copy"
+      ],
+      "sources": [
+        {
+          "sourceId": "qinghe_march",
+          "url": "https://www.isabersgroup.com/newsshow-1724",
+          "archivedEvidenceRef": "docs/prelisting-uncovered-company-research-20261130.json#/tenCompanyResearch/sources/3",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": {
+            "http": 200,
+            "curl": 0,
+            "bytes": 35074,
+            "sha256": "9070091183348d0e2e37d84379bd9d63f6407086911e1784b0e828b7517e3af7",
+            "status": "readable_text",
+            "finding": "3月24日，公司正文称约5亿元战略融资；中微半导体设备（上海）股份有限公司及孚腾资本联合领投，北汽产投跟投，英诺基金追加。",
+            "url": "https://www.isabersgroup.com/newsshow-1724"
+          }
+        },
+        {
+          "sourceId": "t5_qinghe_tianchuang_march_copy",
+          "url": "https://www.tjvcm.com/GSDT/Content.aspx?ID=393&iTypeID=4",
+          "archivedEvidenceRef": "docs/prelisting-targeted-followup-20261130.json#/research/qinghe/sources/3",
+          "archivedAccess": "live_body_available",
+          "latestLiveReceipt": {
+            "http": 0,
+            "curl": 60,
+            "bytes": 0,
+            "status": "tls_error",
+            "finding": "证书验证失败；不降低TLS验证，不声称新获取正文。",
+            "url": "https://www.tjvcm.com/GSDT/Content.aspx?ID=393&iTypeID=4"
+          }
+        }
+      ],
+      "finding": "3月24日发行方融资段与天创项目转载的既有档案同文；同一战略融资的重复传播，不将天创列为本轮投资人。天创本轮TLS失败，沿用此前存档而非复访成功。年度C/C+摘要、10月拟增资和Pre-IPO另行核查，不相加。",
+      "status": "same_text_republication_archived",
+      "origin": "not_independent_origin_based_on_archived_same_text",
+      "missing": [
+        "天创原页本轮TLS异常",
+        "战略融资与C/C+关系",
+        "实际认购载体",
+        "交割日期"
+      ],
+      "reviewStatus": "research_assessed_pending_owner",
+      "ownerApprovalExpanded": false,
+      "sourceIndependenceConfirmed": false,
+      "canonicalEventId": null,
+      "goldEligible": false,
+      "confirmedActualTransactionCount": null,
+      "confirmedActualFinancingAmount": null
+    }
+  ],
+  "limits": [
+    "研究意见不是最终人工裁决；旧3组明确审批仅原两篇范围。",
+    "历史档案与当轮实网访问分别记录；原冻结任务及覆盖率不改变。",
+    "同一报道来源不等同同一法律交易已经确认；不可相加金额或合并投资者名单。",
+    "未批准法律主体归一、别名或新事件ID。"
+  ]
+}
