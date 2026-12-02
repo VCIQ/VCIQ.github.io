@@ -107,6 +107,18 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(result["report"]["publishedSlugs"], ["infineon", "verizon"])
         self.assertEqual(result["report"]["profileQualityHolds"], {})
 
+    def test_known_raw_crawl_projection_and_unexpected_metadata(self):
+        data = fixture(existing=True)
+        data["base_snapshot"]["researchModelVersion"] = 3
+        data["staged_snapshot"]["schemaVersion"] = 1
+        result = isolate_first_profile_quality(**data)
+        self.assertEqual(result["report"]["publishedSlugs"], ["verizon"])
+        self.assertEqual(result["snapshot"]["schemaVersion"], 1)
+        self.assertNotIn("researchModelVersion", result["snapshot"])
+        data["base_snapshot"]["unexpectedMetadata"] = "must not drop"
+        with self.assertRaisesRegex(IsolationError, "metadata"):
+            isolate_first_profile_quality(**data)
+
     def test_global_gate_failure_aborts(self):
         data = fixture()
         data["staged_snapshot"]["qualityGate"]["passed"] = False

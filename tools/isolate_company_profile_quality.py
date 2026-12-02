@@ -137,8 +137,14 @@ def isolate_first_profile_quality(
     require(all(statuses[k] == v for k, v in old_status.items()),
             "unrelated existing source status changed")
     meta = {"companies", "institutions", "sourceStatus", "qualityGate", "generatedAt"}
-    require({k: v for k, v in base_snapshot.items() if k not in meta} ==
-            {k: v for k, v in staged_snapshot.items() if k not in meta},
+    base_meta = {k: v for k, v in base_snapshot.items() if k not in meta}
+    staged_meta = {k: v for k, v in staged_snapshot.items() if k not in meta}
+    # The current per-slug crawler emits the raw schema-1 projection, even
+    # when the prior enriched snapshot is schema 2 / research model 3.
+    # Accept only that documented transition, not arbitrary metadata loss.
+    known_raw_projection = (base_meta == {"schemaVersion": 2, "researchModelVersion": 3}
+                            and staged_meta == {"schemaVersion": 1})
+    require(base_meta == staged_meta or known_raw_projection,
             "unrelated snapshot metadata changed")
 
     filtered = deepcopy(prepared)

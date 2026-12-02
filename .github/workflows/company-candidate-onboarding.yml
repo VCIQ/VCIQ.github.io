@@ -12,6 +12,8 @@ on:
       - tools/prepare_company_candidate_onboarding.py
       - tools/prepare_company_candidate_onboarding_v2.py
       - tools/onboard_company_candidates.py
+      - tools/isolate_company_profile_quality.py
+      - tools/candidate_quality_transaction.py
       - tools/company_registry.py
       - tools/ensure_venture_profile_coverage.py
       - .github/workflows/company-candidate-onboarding.yml
@@ -83,6 +85,8 @@ jobs:
             tools/prepare_company_candidate_onboarding.py \
             tools/prepare_company_candidate_onboarding_v2.py \
             tools/onboard_company_candidates.py \
+            tools/isolate_company_profile_quality.py \
+            tools/candidate_quality_transaction.py \
             tools/build_company_candidates.py \
             tools/ensure_venture_profile_coverage.py \
             tools/research_agent.py
@@ -93,7 +97,9 @@ jobs:
             tests.test_onboard_company_candidates \
             tests.test_company_candidates \
             tests.test_ensure_venture_profile_coverage \
-            tests.test_company_candidate_onboarding_publication
+            tests.test_company_candidate_onboarding_publication \
+            tests.test_isolate_company_profile_quality \
+            tests.test_candidate_quality_transaction
           node --import tsx --test \
             tests/company-candidate-onboarding.test.ts \
             tests/company-candidate-review.test.ts
@@ -149,6 +155,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python -m tools.candidate_quality_transaction checkpoint \
+            --base "$ONBOARDING_BASE_SHA" \
+            --checkpoint "$RUNNER_TEMP/company-onboarding-quality.json"
           python tools/onboard_company_candidates.py \
             --candidates "$CANDIDATE_QUEUE" \
             --report "$ONBOARDING_STATE" \
@@ -201,30 +210,33 @@ jobs:
           done
           python tools/ensure_venture_profile_coverage.py --check
           python tools/crawl_venture_profiles.py --validate-only
+      - name: Reconcile candidate profile quality and verify final publication
+        id: quality
+        env:
+          STAGED_PUBLISHED_COUNT: ${{ steps.onboarding.outputs.published_count }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m tools.candidate_quality_transaction reconcile \
+            --base "$ONBOARDING_BASE_SHA" \
+            --checkpoint "$RUNNER_TEMP/company-onboarding-quality.json"
+          if [ "$STAGED_PUBLISHED_COUNT" != "0" ]; then
+            python tools/ensure_venture_profile_coverage.py --check
+            python tools/crawl_venture_profiles.py --validate-only
+          fi
           python - <<'PY'
           import json
           import os
           from pathlib import Path
-          from tools.ensure_venture_profile_coverage import validate_onboarded_company_profile
 
-          slugs = [slug for slug in os.environ['PUBLISHED_SLUGS'].split() if slug]
-          snapshot = json.loads(Path('public/data/venture_profiles.json').read_text())
-          companies = snapshot.get('companies', {})
-          registry = json.loads(Path('config/company_registry.json').read_text())
-          registry_by_slug = {
-              row.get('slug'): row for row in registry.get('companies', []) if isinstance(row, dict)
-          }
-          for slug in slugs:
-              company = registry_by_slug.get(slug)
-              if not isinstance(company, dict):
-                  raise SystemExit(f"Unknown newly published company: {slug}")
-              issues = validate_onboarded_company_profile(
-                  company, companies.get(slug), snapshot,
-              )
-              if issues:
-                  raise SystemExit(json.dumps({
-                      "slug": slug, "publicationErrors": issues,
-                  }, ensure_ascii=False))
+          report = json.loads(Path(os.environ["ONBOARDING_STATE"]).read_text(encoding="utf-8"))
+          if report.get("failedCount") != 0:
+              raise SystemExit("Final onboarding report contains failures")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("published_count=" + str(report["publishedCount"]) + "\n")
+              out.write("merged_count=" + str(report["mergedCount"]) + "\n")
+          for slug, hold in report.get("profileQualityHolds", {}).items():
+              print("::notice title=First profile held::" + slug + ": " + "; ".join(hold["issues"]))
           PY
 
       - name: Rebuild private candidate status snapshot
@@ -252,8 +264,8 @@ jobs:
 
       - name: Commit published profiles and continue the requested handoff
         env:
-          PUBLISHED_COUNT: ${{ steps.onboarding.outputs.published_count }}
-          MERGED_COUNT: ${{ steps.onboarding.outputs.merged_count }}
+          PUBLISHED_COUNT: ${{ steps.quality.outputs.published_count }}
+          MERGED_COUNT: ${{ steps.quality.outputs.merged_count }}
           UNATTEMPTED_REMAINING: ${{ steps.preparation.outputs.unattempted_remaining }}
         shell: bash
         run: |
