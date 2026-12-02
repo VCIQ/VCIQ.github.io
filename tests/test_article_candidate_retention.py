@@ -224,6 +224,24 @@ class CandidateRetentionTests(unittest.TestCase):
         ])
         self.assertEqual({r["parser"] for r in ledger.raw_candidates}, {"mittrchina-json"})
 
+    def test_raw_audit_rejected_rows_without_source_id(self):
+        cases = [
+            (crawler.parse_feed_items, '<rss><channel><item><title>missing link</title></item></channel></rss>'),
+            (crawler.parse_sina_items, json.dumps({'data': [None, {'title': 'missing link'}]})),
+            (crawler.parse_mittrchina_items, json.dumps({'code': 10000, 'data': {'items': [None, {'id': 'bad'}]}})),
+        ]
+        for parse, body in cases:
+            with self.subTest(parser=parse.__name__):
+                self.assertEqual(parse(body, {}), [])
+                ledger = article_candidate_ledger.CandidateLedger(NOW)
+                token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+                try:
+                    self.assertEqual(parse(body, {}), [])
+                finally:
+                    article_candidate_ledger.RAW_ACTIVE.reset(token)
+                self.assertTrue(ledger.raw_candidates)
+                self.assertTrue(all(item['sourceId'] == '' for item in ledger.raw_candidates))
+
     def test_final_snapshot_reconciliation_distinguishes_downstream_removal(self):
         old, new = row("old"), row("new")
         retained, ledger = self.process([old], [new], [status()])

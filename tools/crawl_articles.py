@@ -1377,7 +1377,7 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         url = _xml_link(node)
         def audit(reason: str, article: dict[str, Any] | None = None) -> None:
             article_candidate_ledger.record_raw(
-                spec["id"], ordinal, title, url, reason, article
+                str(spec.get("id") or ""), ordinal, title, url, reason, article
             )
         if at_capacity:
             audit("source-item-cap-not-evaluated")
@@ -1445,13 +1445,13 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     at_capacity = False
     for ordinal, row in enumerate(rows if isinstance(rows, list) else [], 1):
         if not isinstance(row, dict):
-            article_candidate_ledger.record_raw(spec["id"], ordinal, "", "",
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, "", "",
                                                 "invalid-json-row", parser="sina-json")
             continue
         title = clean_title(str(row.get("title") or ""))
         url = str(row.get("url") or row.get("wapurl") or "")
         def audit(reason: str, article: dict[str, Any] | None = None) -> None:
-            article_candidate_ledger.record_raw(spec["id"], ordinal, title, url,
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, title, url,
                                                 reason, article, parser="sina-json")
         if at_capacity:
             audit("source-item-cap-not-evaluated")
@@ -1523,7 +1523,7 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
         if ordinal > 100 and article_candidate_ledger.RAW_ACTIVE.get() is None:
             break
         if not isinstance(row, dict):
-            article_candidate_ledger.record_raw(spec["id"], ordinal, "", "",
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, "", "",
                                                 "invalid-json-row", parser="mittrchina-json")
             continue
         article_id = row.get("id")
@@ -1532,7 +1532,7 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
         valid_id = type(article_id) is int and 0 < article_id < 1_000_000_000
         url = f"https://www.mittrchina.com/news/detail/{article_id}" if valid_id else ""
         def audit(reason: str, article: dict[str, Any] | None = None) -> None:
-            article_candidate_ledger.record_raw(spec["id"], ordinal, title, url,
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, title, url,
                                                 reason, article, parser="mittrchina-json")
         if ordinal > 100:
             audit("source-scan-cap-not-evaluated")
