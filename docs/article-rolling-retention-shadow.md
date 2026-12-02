@@ -345,6 +345,40 @@ their individual final article counts as one production snapshot.
 Complete coverage still requires every shard, separate group capture,
 private persistence, and a combined same-input retention comparison.
 
+### Built-in company and X group trials
+
+Inspect or select the built-in newsroom and configured X groups separately:
+
+```sh
+python -m tools.audit_article_retention_live --group company --all-group --plan-only
+python -m tools.audit_article_retention_live --group x --all-group --plan-only
+```
+
+Use explicit `--source-id` selections or bounded shards for live trials
+and an authorized private ledger path. The built-in newsroom group has
+20 sources; it is not the separate registry-driven official-company crawl.
+The X group has 17 source IDs and 13 distinct handles (four shared-handle
+groups). Different tracking IDs are not collapsed merely because a handle
+matches. The report distinguishes status completeness, source health,
+raw-parser identity coverage and successful same-input retention comparison.
+Empty or failed groups retain an explicit nonpassing comparison status,
+even when every selected source has a status row.
+
+The default newsroom HTML detail parser and X JSON/HTML parser paths record
+observed parser outcomes and propagate the audit context into worker threads.
+These receipts cover attempted/examined candidates, not every possible
+index link or post after the existing item cap. X's legacy HTML heuristic
+is labelled separately; a matched identity does not validate the association
+of a post URL with its text/date, nor establish independent evidence.
+Specialized company adapters, registry-wide official collection, papers
+and SEC still need separate scope/coverage validation.
+
+DeepMind's existing RSS returned valid XML (100 items, ten accepted)
+on a bounded recheck after the earlier parse error. The configured
+DeepSeek built-in newsroom returned HTTP 404; no alternative endpoint
+was silently substituted. Its dated official changelog requires a
+distinct, reviewed integration contract.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

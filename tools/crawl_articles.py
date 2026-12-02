@@ -943,13 +943,22 @@ def crawl_news_source(
     urls = discover_news_urls(source, index_body)
     articles: list[dict[str, Any]] = []
     failures = 0
-    for url in urls:
+    for ordinal, url in enumerate(urls, 1):
         try:
             parsed = parse_news_article(source, url, fetch_text(url, user_agent))
             if parsed:
                 articles.append(parsed)
+            article_candidate_ledger.record_raw(
+                source.id, ordinal, str(parsed.get("title") or "") if parsed else "", url,
+                "parser-accepted" if parsed else "detail-parse-rejected",
+                parsed, parser="builtin-company-html",
+            )
         except (HTTPError, URLError, TimeoutError, OSError, ValueError):
             failures += 1
+            article_candidate_ledger.record_html_attempt(
+                source.id, ordinal, url, "detail-fetch-or-parse-error",
+                parser="builtin-company-detail",
+            )
     if not articles:
         raise RuntimeError(f"no dated articles parsed from {len(urls)} discovered links")
     elapsed = time.monotonic() - started
@@ -977,7 +986,7 @@ def crawl_company_news(
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=min(6, len(NEWS_SOURCES))) as executor:
         future_map = {
-            executor.submit(crawl_news_source, source, user_agent): source
+            executor.submit(copy_context().run, crawl_news_source, source, user_agent): source
             for source in NEWS_SOURCES
         }
         for future in as_completed(future_map):
@@ -1675,7 +1684,7 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 .get("timeline", {})
                 .get("entries", [])
             )
-            for entry in entries:
+            for ordinal, entry in enumerate(entries, 1):
                 tweet = entry.get("content", {}).get("tweet", {})
                 tweet_id = str(
                     tweet.get("id_str")
@@ -1692,6 +1701,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                     or len(visible_text) < 20
                     or not published_at
                 ):
+                    article_candidate_ledger.record_raw(
+                        spec["id"], ordinal, text_value, "",
+                        "missing-id-short-text-or-invalid-date", parser="x-timeline-json",
+                    )
                     continue
                 url = normalize_url(
                     f"https://x.com/{spec.get('handle', spec['id'])}/status/{tweet_id}"
@@ -1714,6 +1727,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                     )
                 )
                 seen.add(url)
+                article_candidate_ledger.record_raw(
+                    spec["id"], ordinal, text_value, url, "parser-accepted",
+                    accepted[-1], parser="x-timeline-json",
+                )
                 if len(accepted) >= int(spec.get("maxItems", 6)):
                     return accepted
         except (json.JSONDecodeError, AttributeError, TypeError):
@@ -1722,9 +1739,12 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         r'href=["\'](https?://(?:x|twitter)\.com/[^"\']+/status/\d+[^"\']*)["\']',
         flags=re.IGNORECASE,
     )
-    for match in status_pattern.finditer(body):
+    for ordinal, match in enumerate(status_pattern.finditer(body), 1):
         url = normalize_url(html.unescape(match.group(1)))
         if url in seen:
+            article_candidate_ledger.record_raw(
+                spec["id"], ordinal, "", url, "duplicate-url", parser="x-timeline-html-heuristic",
+            )
             continue
         window = body[max(0, match.start() - 4500) : min(len(body), match.end() + 4500)]
         text_matches = re.findall(
@@ -1742,6 +1762,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             None,
         )
         if len(visible_text) < 20 or not published_at:
+            article_candidate_ledger.record_raw(
+                spec["id"], ordinal, text_value, url, "short-text-or-invalid-date",
+                parser="x-timeline-html-heuristic",
+            )
             continue
         name = spec["name"]
         title = f"{name}：{text_value[:150]}"
@@ -1763,6 +1787,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             )
         )
         seen.add(url)
+        article_candidate_ledger.record_raw(
+            spec["id"], ordinal, text_value, url, "parser-accepted",
+            accepted[-1], parser="x-timeline-html-heuristic",
+        )
         if len(accepted) >= int(spec.get("maxItems", 6)):
             break
     return accepted
@@ -1795,7 +1823,7 @@ def crawl_x(
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=min(5, len(specs))) as executor:
         future_map = {
-            executor.submit(crawl_x_profile, spec, user_agent): spec
+            executor.submit(copy_context().run, crawl_x_profile, spec, user_agent): spec
             for spec in specs
             if spec.get("enabled", True)
         }

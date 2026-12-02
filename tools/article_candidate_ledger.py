@@ -262,7 +262,7 @@ class CandidateLedger:
                 "schemaVersion": 2,
                 "observedAt": self.observed_at,
                 "snapshotStatus": status,
-                "scope": "parsed-accepted-and-baseline-plus-rss-json-professional-media-and-generic-web-audit",
+                "scope": "parsed-accepted-and-baseline-plus-observed-parser-and-adapter-audit",
                 "stages": self.stages,
                 "candidates": self.rows,
                 "rawCandidates": raw_rows,

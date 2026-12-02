@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 from collections import Counter
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -175,11 +176,65 @@ def source_status_coverage(specs, statuses):
     }
 
 
-def inspect_plan(source_ids, *, shard_size=None, shard_index=None):
+def plan_capture_sources(config, source_ids=(), *, group="feeds", shard_size=None, shard_index=None):
+    if group == "feeds":
+        specs, plan = plan_feed_sources(config, source_ids, shard_size=shard_size,
+                                        shard_index=shard_index)
+        plan["captureGroup"] = group
+        return specs, plan
+    if group == "company":
+        # The standard crawler's built-in newsroom group, not the separate
+        # registry-driven official-company crawler.
+        rows = [asdict(source) for source in crawler.NEWS_SOURCES]
+    elif group == "x":
+        rows = config.get("xProfiles", [])
+    else:
+        raise ValueError("unsupported shadow capture group")
+    specs, plan = plan_feed_sources({"feeds": rows}, source_ids,
+                                    shard_size=shard_size, shard_index=shard_index)
+    summary = {
+        "captureGroup": group, "planSha256": plan["planSha256"],
+        "configuredEntries": plan["configuredFeedEntries"],
+        "uniqueEnabledSources": plan["uniqueEnabledFeedSources"],
+        "identicalDuplicateEntries": plan["identicalDuplicateEntries"],
+        **{key: plan[key] for key in (
+            "plannedSources", "selectedSources", "shardCount", "shardIndex",
+            "shardSize", "selectedSourceIds",
+        )},
+        "scopeLimit": ("built-in NEWS_SOURCES, not separate official company registry"
+                       if group == "company" else "configured public X profiles only"),
+    }
+    if group == "x":
+        # Same handle can carry distinct tracking semantics. Report reuse
+        # without removing or merging different source IDs.
+        handles = Counter(str(row.get("handle") or "").casefold()
+                          for row in rows if row.get("enabled", True) and row.get("handle"))
+        summary["sharedHandleGroups"] = sum(n > 1 for n in handles.values())
+        summary["uniqueHandles"] = len(handles)
+    return specs, summary
+
+
+def collect_group(group, specs, user_agent):
+    if group == "feeds":
+        return crawler._crawl_config_group(specs, user_agent)
+    if group == "x":
+        return crawler.crawl_x(specs, user_agent)
+    if group == "company":
+        wanted = {spec["id"] for spec in specs}
+        sources = tuple(s for s in crawler.NEWS_SOURCES if s.id in wanted)
+        if len(sources) != len(specs):
+            raise ValueError("company source plan does not match runtime sources")
+        # Do not call the production main/write path.
+        with patch.object(crawler, "NEWS_SOURCES", sources):
+            return crawler.crawl_company_news(user_agent)
+    raise ValueError("unsupported shadow capture group")
+
+
+def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None):
     result = {}
     def run():
-        _, plan = plan_feed_sources(crawler.load_config(), source_ids,
-                                    shard_size=shard_size, shard_index=shard_index)
+        _, plan = plan_capture_sources(crawler.load_config(), source_ids, group=group,
+                                       shard_size=shard_size, shard_index=shard_index)
         result.update(plan)
         return 0
     with patch.object(crawler, "main", side_effect=run):
@@ -188,29 +243,33 @@ def inspect_plan(source_ids, *, shard_size=None, shard_index=None):
 
 
 def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
-                        shard_size=None, shard_index=None, expected_plan_sha256=None) -> dict:
+                        group="feeds", shard_size=None, shard_index=None,
+                        expected_plan_sha256=None) -> dict:
     ledger_path = article_candidate_ledger.private_ledger_path(ledger_path)
     result = {}
 
     def run() -> int:
         config = crawler.load_config()
         payload = crawler.load_existing_payload()
-        specs, plan = plan_feed_sources(config, source_ids,
-                                       shard_size=shard_size, shard_index=shard_index)
+        specs, plan = plan_capture_sources(config, source_ids, group=group,
+                                          shard_size=shard_size, shard_index=shard_index)
         if expected_plan_sha256 and plan["planSha256"] != expected_plan_sha256:
-            raise ValueError("feed plan changed; capture cancelled")
+            raise ValueError("source plan changed; capture cancelled")
         observed_at = datetime.now(UTC).replace(microsecond=0).isoformat()
         ledger = article_candidate_ledger.CandidateLedger(observed_at)
         token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
         try:
-            incoming, statuses, errors = crawler._crawl_config_group(
-                specs, os.environ.get("SEC_USER_AGENT") or crawler.DEFAULT_USER_AGENT
+            incoming, statuses, errors = collect_group(
+                group, specs, os.environ.get("SEC_USER_AGENT") or crawler.DEFAULT_USER_AGENT
             )
         finally:
             article_candidate_ledger.RAW_ACTIVE.reset(token)
         result.update({
-            "mode": "same-input-live-feed-shadow",
-            "scope": "bounded-feed-shard" if shard_size is not None else "configured-feed-and-discovery-sources" if not source_ids else "explicit-source-subset",
+            "mode": "same-input-live-feed-shadow" if group == "feeds" else "same-input-live-group-shadow",
+            "scope": ("bounded-feed-shard" if shard_size is not None else
+                      "configured-feed-and-discovery-sources" if not source_ids else "explicit-source-subset")
+                      if group == "feeds" else "configured-" + group + "-subset",
+            "captureGroup": group,
             "feedPlan": plan,
             "statusCoverage": source_status_coverage(specs, statuses),
             "observedAt": observed_at, "selectedSources": len(specs),
@@ -221,8 +280,17 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             "rawParserCounts": dict(Counter(row["parser"] for row in ledger.raw_candidates)),
             "rawDecisionCounts": dict(Counter(row["parserDecision"] for row in ledger.raw_candidates)),
         })
+        result["allSelectedSourcesHealthy"] = bool(
+            result["statusCoverage"]["allSelectedStatusRowsPresent"]
+            and not errors and all(s["status"] in {"ok", "empty"} and not s.get("failed", 0)
+                                   for s in statuses)
+        )
         if not incoming:
             ledger.finish([], "live-shadow-no-accepted-candidates")
+            audit = json.loads(ledger_path.read_text())
+            result["adapterDecisionCounts"] = audit["adapterDecisionCounts"]
+            result["rawParserIdentityCoverage"] = audit["rawParserIdentityCoverage"]
+            result["rawParserCoverageComplete"] = False
             result["passed"] = False
             result["blocker"] = "no accepted candidates; comparison not performed"
             return 1
@@ -233,6 +301,10 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
         article_candidate_ledger.write_private_ledger(ledger_path, audit)
         result["reconciliation"] = audit["snapshotReconciliation"]
         result["rawParserIdentityCoverage"] = audit["rawParserIdentityCoverage"]
+        raw = result["rawParserIdentityCoverage"]
+        result["rawParserCoverageComplete"] = bool(
+            raw["uniqueCrawlAcceptedIdentities"] > 0 and raw["unmatchedRawParserIdentities"] == 0
+        )
         result["adapterDecisionCounts"] = audit["adapterDecisionCounts"]
         roll = result["rolling"]
         result["passed"] = bool(
@@ -243,10 +315,6 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
         )
         # A valid comparison is not proof that every source was healthy or
         # that every accepted crawler identity has a raw parser receipt.
-        result["allSelectedSourcesHealthy"] = bool(
-            result["statusCoverage"]["allSelectedStatusRowsPresent"]
-            and not errors and all(s["status"] in {"ok", "empty"} for s in statuses)
-        )
         return int(not result["passed"])
 
     with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(ledger_path.resolve())}), \
@@ -260,27 +328,29 @@ def main() -> int:
     parser.add_argument("--source-id", action="append", default=[])
     parser.add_argument("--all-feeds", action="store_true",
                         help="Explicitly authorize all configured feed/discovery sources")
+    parser.add_argument("--group", choices=("feeds", "company", "x"), default="feeds")
+    parser.add_argument("--all-group", action="store_true", help="Explicitly select all sources in the chosen group")
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--plan-only", action="store_true", help="Inventory only; no network collection")
     parser.add_argument("--shard-size", type=int)
     parser.add_argument("--shard-index", type=int)
     parser.add_argument("--expected-plan-sha256")
     args = parser.parse_args()
-    if not args.source_id and not args.all_feeds:
-        parser.error("select --source-id or --all-feeds")
-    if args.source_id and args.all_feeds:
-        parser.error("choose explicit source IDs or all feeds")
+    if sum(bool(v) for v in (args.source_id, args.all_feeds, args.all_group)) != 1:
+        parser.error("choose one of --source-id, --all-feeds or --all-group")
+    if args.all_feeds and args.group != "feeds":
+        parser.error("--all-feeds is only valid for the feeds group")
     if not args.plan_only and args.ledger is None:
         parser.error("live capture requires a private ledger path")
     if args.plan_only:
-        result = inspect_plan(args.source_id, shard_size=args.shard_size, shard_index=args.shard_index)
+        result = inspect_plan(args.source_id, group=args.group, shard_size=args.shard_size, shard_index=args.shard_index)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     try:
         args.ledger = article_candidate_ledger.private_ledger_path(args.ledger)
     except ValueError as exc:
         parser.error(str(exc))
-    result = capture_and_compare(args.source_id, args.ledger, shard_size=args.shard_size,
+    result = capture_and_compare(args.source_id, args.ledger, group=args.group, shard_size=args.shard_size,
                                  shard_index=args.shard_index, expected_plan_sha256=args.expected_plan_sha256)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(not result["passed"])

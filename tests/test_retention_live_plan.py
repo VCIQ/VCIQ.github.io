@@ -1,6 +1,13 @@
 """Inventory and bounded capture contracts; no live network calls."""
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+from tools import audit_article_retention_live as live
+from tools import article_candidate_ledger as audit
+from tools import crawl_articles as crawler
 from tools.audit_article_retention_live import plan_feed_sources, source_status_coverage
 
 
@@ -48,3 +55,76 @@ class LivePlanTests(unittest.TestCase):
         self.assertEqual(coverage["unexpectedStatusIds"], ["unexpected"])
         self.assertFalse(coverage["allSelectedStatusRowsPresent"])
         self.assertTrue(source_status_coverage(specs, [{"id": s["id"], "status": "error"} for s in specs])["allSelectedStatusRowsPresent"])
+
+    def test_company_group_only_collects_explicit_sources(self):
+        original = crawler.NEWS_SOURCES
+        specs, plan = live.plan_capture_sources({}, ["openai"], group="company")
+        self.assertEqual(plan["selectedSourceIds"], ["openai"])
+        self.assertIn("not separate official company registry", plan["scopeLimit"])
+        def collect(_):
+            self.assertEqual([s.id for s in crawler.NEWS_SOURCES], ["openai"])
+            return [], [], []
+        with patch.object(crawler, "crawl_company_news", side_effect=collect):
+            live.collect_group("company", specs, "test")
+        self.assertIs(crawler.NEWS_SOURCES, original)
+
+    def test_shared_x_handle_does_not_merge_tracking_ids(self):
+        cfg = {"xProfiles": [{"id": "one", "handle": "Example"},
+                             {"id": "two", "handle": "example"}]}
+        specs, plan = live.plan_capture_sources(cfg, group="x")
+        self.assertEqual(len(specs), 2)
+        self.assertEqual(plan["sharedHandleGroups"], 1)
+        self.assertEqual(plan["uniqueHandles"], 1)
+
+    def test_empty_capture_has_explicit_health_and_no_comparison(self):
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(live.entry, "main", side_effect=lambda: crawler.main()), \
+             patch.object(crawler, "load_config", return_value={"feeds": [{"id": "a"}]}), \
+             patch.object(crawler, "load_existing_payload", return_value={"articles": [], "sourceStatus": []}), \
+             patch.object(live, "collect_group", return_value=([], [{"id": "a", "status": "error", "failed": 1}], [])):
+            result = live.capture_and_compare(["a"], Path(folder) / "ledger.json")
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["allSelectedSourcesHealthy"])
+        self.assertFalse(result["rawParserCoverageComplete"])
+        self.assertTrue(result["statusCoverage"]["allSelectedStatusRowsPresent"])
+        self.assertIn("comparison not performed", result["blocker"])
+
+    def test_company_detail_parser_receipts_preserve_output(self):
+        source = crawler.NewsSource("example", "Example", "https://example.com/news",
+                                    "Example", "example", "美国", "AI / AGI", ("/news/",))
+        pages = {"https://example.com/news": '<a href="/news/one">One</a><a href="/news/two">Two</a>',
+                 "https://example.com/news/one": '<meta property="og:title" content="Example launches model"><meta property="article:published_time" content="2026-07-23T12:00:00Z">',
+                 "https://example.com/news/two": '<h1>Undated article example</h1>'}
+        with patch.object(crawler, "fetch_text", side_effect=lambda url, *_: pages[url]), \
+             patch.object(crawler, "NEWS_SOURCES", (source,)):
+            expected = crawler.crawl_company_news("test")
+            ledger = audit.CandidateLedger("2026-12-02T00:00:00Z")
+            token = audit.RAW_ACTIVE.set(ledger)
+            try:
+                actual = crawler.crawl_company_news("test")
+            finally:
+                audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual([r["parserDecision"] for r in ledger.raw_candidates],
+                         ["parser-accepted", "detail-parse-rejected"])
+        self.assertEqual(ledger.raw_candidates[0]["acceptedIdentity"]["articleId"], actual[0][0]["id"])
+
+    def test_x_json_receipt_survives_worker_context(self):
+        spec = {"id": "x-test", "name": "Example", "handle": "example",
+                "region": "美国", "maxItems": 2}
+        entries = [{"content": {"tweet": {"id_str": "1", "created_at": "Thu Jul 23 12:00:00 +0000 2026",
+                                          "full_text": "A new research result for developers."}}},
+                   {"content": {"tweet": {"id_str": "2", "full_text": "Short"}}}]
+        body = '<script id="__NEXT_DATA__">' + json.dumps({"props": {"pageProps": {"timeline": {"entries": entries}}}}) + '</script>'
+        with patch.object(crawler, "fetch_text", return_value=body):
+            expected = crawler.crawl_x([spec], "test")
+            ledger = audit.CandidateLedger("2026-12-02T00:00:00Z")
+            token = audit.RAW_ACTIVE.set(ledger)
+            try:
+                actual = crawler.crawl_x([spec], "test")
+            finally:
+                audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual[0]), 1)
+        self.assertEqual([r["parserDecision"] for r in ledger.raw_candidates],
+                         ["parser-accepted", "missing-id-short-text-or-invalid-date"])
