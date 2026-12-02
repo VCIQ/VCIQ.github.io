@@ -19,6 +19,13 @@ NAVIGATION_ROWS = (
     ("DeepSeek | API Platform", "https://www.deepseek.com/en/platform", "公司动态"),
     ("DeepSeek | 探索未至之境 - DeepSeek官网", "https://deepseekmc.net/", "公司动态"),
     ("Download DeepSeek", "https://www.deepseek.com/en/download", "公司动态"),
+    ("DeepSeek · GitHub", "https://github.com/deepseek-ai", "公司动态"),
+    ("DeepSeek App", "https://download.deepseek.com/", "公司动态"),
+    ("DeepSeek V4 Pro 0813 - API Pricing & Benchmarks | OpenRouter", "https://openrouter.ai/deepseek/deepseek-v4-pro-0813", "技术突破"),
+    ("DeepSeek - Wikipedia", "https://en.wikipedia.org/wiki/DeepSeek", "公司动态"),
+    ("DeepSeek - AI Assistant - Apps on Google Play", "https://play.google.com/store/apps/details?hl=en&id=com.deepseek.chat", "公司动态"),
+    ("DeepSeek - AI Assistant - App Store", "https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349", "公司动态"),
+    ("deepseek-ai/DeepSeek-V4-Pro-0813 · Hugging Face", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813", "公司动态"),
 )
 
 
@@ -49,7 +56,7 @@ def row(title, url, event_type="公司动态", **overrides):
 
 class PrelistingSearchPublicationTests(unittest.TestCase):
     def test_actual_navigation_rows_are_held_even_with_legacy_media_role(self):
-        self.assertGreaterEqual(len(NAVIGATION_ROWS), 8)
+        self.assertEqual(len(NAVIGATION_ROWS), 15)
         rows = [row(*fixture) for fixture in NAVIGATION_ROWS]
         published, report = gate.filter_publishable_articles(rows)
         self.assertEqual(published, [])
