@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T14:10:49+00:00",
+  "updatedAt": "2026-12-02T08:44:18+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -25465,6 +25465,71 @@
       "sourceType": "rss",
       "sourceCategory": "media",
       "region": "中国"
+    },
+    {
+      "id": "company-fd3b19baa13a54f77480",
+      "kind": "company",
+      "name": "EMAG",
+      "aliases": [],
+      "keywords": [
+        "EMAG",
+        "德国工业设备制造商"
+      ],
+      "state": "active",
+      "resolutionSource": "unresolved",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-02T08:44:18+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-cc7c0a9448646f60e975",
+      "kind": "company",
+      "name": "宇树",
+      "aliases": [],
+      "keywords": [
+        "宇树",
+        "Unitree",
+        "四足机器人"
+      ],
+      "state": "active",
+      "resolutionSource": "unresolved",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-02T08:44:18+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-620e30b380b5c91e16a2",
+      "kind": "company",
+      "name": "智元",
+      "aliases": [],
+      "keywords": [
+        "智元",
+        "Agibot",
+        "具身智能"
+      ],
+      "state": "active",
+      "resolutionSource": "unresolved",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-02T08:44:18+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company:tesla",
+      "kind": "company",
+      "name": "特斯拉",
+      "aliases": [],
+      "keywords": [
+        "特斯拉",
+        "Tesla",
+        "Optimus",
+        "马斯克",
+        "弗里蒙特工厂"
+      ],
+      "state": "active",
+      "resolutionSource": "human-decision",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-02T08:44:18+00:00",
+      "createdBy": "VCIQ"
     }
   ],
   "memberships": [
@@ -153938,6 +154003,438 @@
         "source": "authenticated-manual-intent",
         "reason": "由 allowlist 内的管理员显式提交。",
         "decisionKey": "拟上市观察企业专项检索5",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-b2fc1e77c962ac25450d",
+      "trackId": "track:robotics",
+      "entityId": "company-fd3b19baa13a54f77480",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-df0057dfe6d6433a51db",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-68051e814411304b66c64fcd",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:robotics",
+        "entityId": "company-fd3b19baa13a54f77480",
+        "requestedName": "EMAG",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "EMAG",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "emag",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-1201583c9c9f6310e86d",
+      "trackId": "track:ai",
+      "entityId": "company-fd3b19baa13a54f77480",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-df0057dfe6d6433a51db",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-c2221112f56d56e6ca83d302",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:ai",
+        "entityId": "company-fd3b19baa13a54f77480",
+        "requestedName": "EMAG",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "EMAG",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "emag",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-887592126eddb4ebc414",
+      "trackId": "track:robotics",
+      "entityId": "company-cc7c0a9448646f60e975",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-248feee8b40a391ac667",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-0881d55f312f9554240bec72",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:robotics",
+        "entityId": "company-cc7c0a9448646f60e975",
+        "requestedName": "宇树",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "宇树",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "宇树",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-7d0164744eedb3a238aa",
+      "trackId": "track:ai",
+      "entityId": "company-cc7c0a9448646f60e975",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-248feee8b40a391ac667",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-dc4a8bddca08f3137a6c179c",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:ai",
+        "entityId": "company-cc7c0a9448646f60e975",
+        "requestedName": "宇树",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "宇树",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "宇树",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-eb8a04df26a2f74915ef",
+      "trackId": "track:robotics",
+      "entityId": "company-620e30b380b5c91e16a2",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-15d434a8f400183c0a3c",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-08af57ac35e63a74342b9101",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:robotics",
+        "entityId": "company-620e30b380b5c91e16a2",
+        "requestedName": "智元",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "智元",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "智元",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-6a47592b6a5a8c10279d",
+      "trackId": "track:ai-3",
+      "entityId": "company-620e30b380b5c91e16a2",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-15d434a8f400183c0a3c",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-c51d074cd601a503243956c1",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:ai-3",
+        "entityId": "company-620e30b380b5c91e16a2",
+        "requestedName": "智元",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "智元",
+        "targetId": "",
+        "confidence": "low",
+        "source": "unresolved",
+        "reason": "缺少正式目录命中或明确公司语境，暂存到实体解析审核队列。",
+        "decisionKey": "智元",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-303eb3a0c0eae53b2c09",
+      "trackId": "track:robotics",
+      "entityId": "company:tesla",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-86a7393bb8d9f0d15eb7",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-0a30e8df9713a416cacfa51e",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:robotics",
+        "entityId": "company:tesla",
+        "requestedName": "特斯拉",
+        "kind": "company"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "特斯拉",
+        "targetId": "company:tesla",
+        "confidence": "verified",
+        "source": "company-registry",
+        "reason": "名称唯一命中正式公司注册表。",
+        "decisionKey": "特斯拉",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-0a79b031b0ea064f2368",
+      "trackId": "track:ai",
+      "entityId": "company:tesla",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-86a7393bb8d9f0d15eb7",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-14148c40d376372a9d721087",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:ai",
+        "entityId": "company:tesla",
+        "requestedName": "特斯拉",
+        "kind": "company"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "特斯拉",
+        "targetId": "company:tesla",
+        "confidence": "verified",
+        "source": "company-registry",
+        "reason": "名称唯一命中正式公司注册表。",
+        "decisionKey": "特斯拉",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-21edcb0530b3ef9f3bc9",
+      "trackId": "track:manufacturing",
+      "entityId": "company:tesla",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-86a7393bb8d9f0d15eb7",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T08:44:18+00:00",
+          "evidenceUrl": "https://www.tmtpost.com/8225135.html",
+          "reasons": [
+            "个人研究兴趣",
+            "市场竞争"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-2b274b6f72cb17c97a429a89",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T08:44:18+00:00",
+        "trackId": "track:manufacturing",
+        "entityId": "company:tesla",
+        "requestedName": "特斯拉",
+        "kind": "company"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "特斯拉",
+        "targetId": "company:tesla",
+        "confidence": "verified",
+        "source": "company-registry",
+        "reason": "名称唯一命中正式公司注册表。",
+        "decisionKey": "特斯拉",
         "reclassified": false
       },
       "executionState": "applied"
