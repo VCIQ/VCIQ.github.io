@@ -225,30 +225,35 @@ def _normalized_title(title: Any) -> str:
     return re.sub(r"[^a-z0-9\u3400-\u9fff]+", "", _clean(title, 300).casefold())
 
 
-def _same_event(left: dict[str, Any], right: dict[str, Any]) -> bool:
-    if not (is_user_article(left) or is_user_article(right)):
+def _event_features(article: dict[str, Any]) -> tuple:
+    return (
+        is_user_article(article),
+        _clean(article.get("sector"), 80),
+        _date_ordinal(article.get("publishedAt")),
+        _normalized_title(article.get("title")),
+        _title_tokens(article.get("title")),
+        _clean(article.get("company"), 100).casefold(),
+    )
+
+
+def _same_event_features(left: tuple, right: tuple) -> bool:
+    left_user, left_sector, left_day, left_title, left_tokens, left_company = left
+    right_user, right_sector, right_day, right_title, right_tokens, right_company = right
+    if not (left_user or right_user):
         return False
-    if _clean(left.get("sector"), 80) != _clean(right.get("sector"), 80):
+    if left_sector != right_sector:
         return False
 
-    left_day = _date_ordinal(left.get("publishedAt"))
-    right_day = _date_ordinal(right.get("publishedAt"))
     if left_day is not None and right_day is not None and abs(left_day - right_day) > 3:
         return False
 
-    left_title = _normalized_title(left.get("title"))
-    right_title = _normalized_title(right.get("title"))
     if not left_title or not right_title:
         return False
     sequence = SequenceMatcher(None, left_title, right_title).ratio()
 
-    left_tokens = _title_tokens(left.get("title"))
-    right_tokens = _title_tokens(right.get("title"))
     union = left_tokens | right_tokens
     jaccard = len(left_tokens & right_tokens) / len(union) if union else 0.0
 
-    left_company = _clean(left.get("company"), 100).casefold()
-    right_company = _clean(right.get("company"), 100).casefold()
     same_company = (
         bool(left_company)
         and bool(right_company)
@@ -256,6 +261,10 @@ def _same_event(left: dict[str, Any], right: dict[str, Any]) -> bool:
         and left_company == right_company
     )
     return sequence >= 0.9 or jaccard >= 0.76 or (same_company and sequence >= 0.72 and jaccard >= 0.45)
+
+
+def _same_event(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    return _same_event_features(_event_features(left), _event_features(right))
 
 
 def _source_snapshot(article: dict[str, Any]) -> dict[str, Any]:
@@ -354,11 +363,18 @@ def cluster_tracking_articles(
         rank = lambda row: (*publication_priority(row), *_article_rank(row), row.get("id", ""))
     ranked = sorted(accepted, key=rank, reverse=True)
     representatives: list[dict[str, Any]] = []
+    by_sector: dict[str, list[tuple[dict[str, Any], tuple]]] = {}
     clustered = 0
     for article in ranked:
-        duplicate_of = next((candidate for candidate in representatives if _same_event(candidate, article)), None)
+        features = _event_features(article)
+        # The original predicate cannot match across sectors. Retain the
+        # insertion order within each sector and thus the same first match.
+        bucket = by_sector.setdefault(features[1], [])
+        duplicate_of = next((candidate for candidate, candidate_features in bucket
+                             if _same_event_features(candidate_features, features)), None)
         if duplicate_of is None:
             representatives.append(article)
+            bucket.append((article, features))
             continue
         _merge_related(duplicate_of, article)
         record_duplicate(article, duplicate_of)

@@ -162,39 +162,33 @@ def assign_track_slugs(
     matched_counts = Counter[str]()
     backfilled_counts = Counter[str]()
 
+    # Track-side data does not depend on the article. Prepare it once per
+    # assignment call; preserve all old matching rules and track order.
+    def normalized_terms(values):
+        return tuple(key for value in values
+                     if (key := taxonomy.normalize_term(value)))
+
+    prepared = []
+    for track in person_values:
+        aliases = {taxonomy.normalize_term(value)
+                   for value in taxonomy.name_aliases(track["name"])}
+        terms = (
+            *normalized_terms(_matchable_name_terms(track["name"])),
+            *normalized_terms(_unique_terms(track, "keywords", keyword_counts)),
+            *normalized_terms(_unique_terms(track, "sampleCompanies", company_counts)),
+            *normalized_terms(value for value in track["personSearchTerms"]
+                              if person_counts[taxonomy.normalize_term(value)] == 1),
+        )
+        prepared.append((track["slug"], aliases, tuple(dict.fromkeys(terms))))
+
     for article in articles:
         normalized_text = taxonomy.normalize_term(article_text(article))
         sector_key = taxonomy.normalize_term(article.get("sector"))
         assigned: list[str] = []
 
-        for track in person_values:
-            slug = track["slug"]
-            name_alias_keys = {
-                taxonomy.normalize_term(value)
-                for value in taxonomy.name_aliases(track["name"])
-            }
+        for slug, name_alias_keys, terms in prepared:
             direct = sector_key in name_alias_keys
-            name_hit = any(
-                _contains(normalized_text, value)
-                for value in _matchable_name_terms(track["name"])
-            )
-            keyword_hit = any(
-                _contains(normalized_text, value)
-                for value in _unique_terms(track, "keywords", keyword_counts)
-            )
-            company_hit = any(
-                _contains(normalized_text, value)
-                for value in _unique_terms(
-                    track, "sampleCompanies", company_counts
-                )
-            )
-            person_hit = any(
-                _contains(normalized_text, value)
-                for value in track["personSearchTerms"]
-                if person_counts[taxonomy.normalize_term(value)] == 1
-            )
-
-            if direct or name_hit or keyword_hit or company_hit or person_hit:
+            if direct or any(term in normalized_text for term in terms):
                 assigned.append(slug)
                 matched_counts[slug] += 1
                 if not direct:

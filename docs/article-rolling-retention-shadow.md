@@ -423,6 +423,41 @@ fingerprint was held while all 25 original receipts were preserved.
 These are same-capture and simulated-change checks, not independent
 multi-day or durable private storage acceptance.
 
+## Retention comparison performance
+
+The 674-row checked-out snapshot and 30 enabled tracking tracks were
+profiled offline. With profiling enabled, assignment took 55.64 seconds
+and clustering took 14.77 seconds; term normalization was called about
+1.87 million times and event matching about 226,801 times.
+Track-side aliases and unique match terms are now precomputed once per
+assignment call. Event features are precomputed once per article and
+representatives are indexed by sector, preserving ranked first-match
+order, the existing date filter, similarity thresholds and winner policy.
+No thresholds, source authority, track definitions or publication
+rules were changed.
+
+A separate unprofiled same-machine comparison loaded the previous
+implementation directly from Git and compared complete results on that
+same snapshot. Track assignment: 12.986 s to 0.229 s (56.8x);
+event clustering: 5.037 s to 1.543 s (3.26x). Article fields, ordering,
+track counters and cluster results matched exactly. These are local
+single-run component measurements, not production end-to-end timings.
+The regression suite also checks shared terms, direct/name/person
+matches, invalid date handling, winner order and audit representative
+links. Live comparison now reports elapsed seconds per completed stage
+without exposing candidate contents.
+
+The subsequent fresh third-shard recheck (six sources, shard index 2,
+unchanged plan fingerprint) completed in 48.106 seconds. All six sources
+returned accepted candidates; 245 raw entries produced 46 accepted
+identities, all traced. All 46 new discoveries were held by the publication
+gate. The legacy result retained 670 of 674 baseline URLs and rolling
+retention preserved all 674; final reconciliation matched 674/674.
+This is a fresh capture, not a replay of the earlier timed-out 44-candidate
+batch. Migration remained the largest measured stage (16.487 s legacy,
+6.274 s rolling); track enrichment took 0.744 s and 0.621 s.
+The temporary ledger is not durable production evidence.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

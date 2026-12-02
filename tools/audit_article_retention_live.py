@@ -12,6 +12,8 @@ import copy
 import hashlib
 import json
 import os
+import sys
+import time
 from collections import Counter
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -44,34 +46,43 @@ def compare_batch(payload, incoming, statuses, observed_at, ledger):
             separators=(",", ":"),
         ).encode("utf-8")).hexdigest()
     frozen_digest = batch_digest()
+    timings = {}
+
+    def measured(stage, operation):
+        started = time.perf_counter()
+        value = operation()
+        timings[stage] = round(time.perf_counter() - started, 3)
+        print(f"shadow-stage={stage} seconds={timings[stage]:.3f}",
+              file=sys.stderr, flush=True)
+        return value
+
     tracking = json.loads(migrate_article_entities.TRACKING_PATH.read_text())
     route_slugs = migrate_article_entities.load_company_route_slugs()
     quality_settings = crawler.load_config().get("qualityGate", {})
 
     def run_path(rolling):
+        mode = "rolling" if rolling else "legacy"
         old, new, status = copy.deepcopy((existing, observed, statuses))
         if rolling:
-            rows, _ = crawler.process_refresh_candidates(
-                old, new, status, observed_at, ledger=ledger
-            )
+            rows, _ = measured(mode + ".process", lambda: crawler.process_refresh_candidates(
+                old, new, status, observed_at, ledger=ledger))
         else:
-            rows = crawler.replace_source_batches(old, new, status)
-            rows = crawler.repair_media_company_attribution(rows)
+            rows = measured(mode + ".replace", lambda: crawler.replace_source_batches(old, new, status))
+            rows = measured(mode + ".classification", lambda: crawler.repair_media_company_attribution(rows))
         source_status = crawler.merge_source_status(payload["sourceStatus"], status)
         candidate = {
             **copy.deepcopy(payload), "articles": rows, "articleCount": len(rows),
             "sourceStatus": source_status,
         }
-        crawler_quality = crawler.evaluate_quality(rows, source_status, quality_settings)
-        migrated, migration = migrate_article_entities.migrate(
-            candidate, tracking, company_route_slugs=route_slugs, remove_invalid_dates=True
-        )
-        final, _ = snapshot_retention.apply_retention(
-            enrich_tracking_snapshot.enrich(migrated, tracking)
-        )
-        quality = crawler.evaluate_quality(
-            final["articles"], final["sourceStatus"], quality_settings
-        )
+        crawler_quality = measured(mode + ".crawler-quality",
+                                   lambda: crawler.evaluate_quality(rows, source_status, quality_settings))
+        migrated, migration = measured(mode + ".migration", lambda: migrate_article_entities.migrate(
+            candidate, tracking, company_route_slugs=route_slugs, remove_invalid_dates=True))
+        enriched = measured(mode + ".track-enrichment",
+                            lambda: enrich_tracking_snapshot.enrich(migrated, tracking))
+        final, _ = measured(mode + ".retention", lambda: snapshot_retention.apply_retention(enriched))
+        quality = measured(mode + ".final-quality", lambda: crawler.evaluate_quality(
+            final["articles"], final["sourceStatus"], quality_settings))
         summary = {
             "crawlerRows": len(rows),
             "crawlerQualityPassed": crawler_quality["passed"],
@@ -103,9 +114,10 @@ def compare_batch(payload, incoming, statuses, observed_at, ledger):
             "newObservedUrlsRetained": len((observed_urls - baseline_urls) & urls),
             "observedUrlsRepresented": len(observed_urls & urls),
         })
-    ledger.finish(rolling_rows, "live-shadow-not-published")
+    measured("ledger-finish", lambda: ledger.finish(rolling_rows, "live-shadow-not-published"))
     return {
         "inputSha256": frozen_digest,
+        "comparisonStageSeconds": timings,
         "baselineRows": len(existing), "acceptedOccurrences": len(observed),
         "acceptedUniqueUrls": len(observed_urls),
         "newObservedUniqueUrls": len(observed_urls - baseline_urls),
