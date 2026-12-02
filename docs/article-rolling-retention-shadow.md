@@ -458,6 +458,37 @@ batch. Migration remained the largest measured stage (16.487 s legacy,
 6.274 s rolling); track enrichment took 0.744 s and 0.621 s.
 The temporary ledger is not durable production evidence.
 
+### Entity migration performance
+
+The current 674-row snapshot has 104 registry entities and 230 alias
+keys. Profiling the old resolver identified approximately 401,393
+identity normalizations and 125,392 text-alias checks. The optimized
+resolver precomputes unambiguous, allowed, safe alias matching rules
+once per payload; Latin token boundaries and case-sensitive CJK
+substring semantics remain unchanged. No process-global registry cache,
+source authority changes or new entity admission rules were introduced.
+Unprofiled comparisons against the previous Git implementation on the
+same snapshot: entity resolution 4.575 to 1.136 seconds (4.03x),
+complete migration 5.064 to 1.346 seconds (3.76x). Complete payloads and
+report fields were equal, with the migration-generated timestamp fixed
+for the comparison. These are local component timings, not production
+end-to-end timings.
+
+The first expanded trial selected the next 18 previously untested source
+IDs (positions 18–35 in the same 877-source fingerprinted plan, shard
+size 18/index 1). It completed in 16.865 seconds: 15 sources returned
+accepted candidates, three were empty, zero errors. All 18 status IDs
+were accounted for; 818 raw entries yielded 127 accepted identities
+and 121 unique URLs. Raw identity coverage was 127/127. All 127
+candidate occurrences were held at the publication gate. Legacy
+retained 670/674 baseline URLs; rolling retained 674/674, with full
+reconciliation. Entity migration took 0.933 and 0.909 seconds in
+the two paths. The cumulative indexed trials now cover 36/877 source
+IDs, not all-source health or complete recall. The trial was temporary,
+not durable production evidence. Different live batches and network
+conditions prevent interpreting the 16.865 versus prior 48.106 seconds
+as a controlled end-to-end speedup.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
