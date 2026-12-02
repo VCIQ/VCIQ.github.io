@@ -81,6 +81,16 @@ PROFESSIONAL_PLATFORM_MARKERS = (
     "openalex",
     "arxiv",
 )
+# These nine owner-configured RSS routes query a search engine, not a publisher.
+# Stable runtime IDs keep the stricter contract scoped to the prelisting watchlist.
+PRELISTING_SEARCH_SOURCE_IDS = frozenset(
+    "user-source-source-manual-" + suffix for suffix in (
+        "814ff35f231b01e5", "f4ea52554ed07f4c", "3cd364f46747a497",
+        "e10a0e7db2bbad1d", "50545e3b9f035b27", "0a0910e3da58cda9",
+        "faf0de93dde12081", "646682ab6cf606f3", "200bd3611d5cb54a",
+    )
+)
+
 DISCOVERY_SOURCE_IDS = {
     "finance-media-index",
     "wechat-public-index",
@@ -95,6 +105,10 @@ DISCOVERY_SOURCE_ID_MARKERS = (
 
 def _fold(value: Any) -> str:
     return str(value or "").strip().casefold()
+
+
+def is_prelisting_search_source(source_id: Any) -> bool:
+    return _fold(source_id) in PRELISTING_SEARCH_SOURCE_IDS
 
 
 def _host(value: Any) -> str:
@@ -167,6 +181,9 @@ def classify_source_role(
     source_name: Any = "",
     explicit_role: Any = "",
 ) -> str:
+    # A previously assigned media role must not grandfather a search result.
+    if is_prelisting_search_source(source_id):
+        return "discovery"
     explicit = _fold(explicit_role)
     if explicit in VALID_SOURCE_ROLES:
         return explicit
@@ -210,6 +227,8 @@ def enrich_source_evidence(
         source_name=result.get("name"),
         source_category=source_category,
     )
+    if is_prelisting_search_source(source_id):
+        grade = "D"
     # `_source()` creates a preliminary evidence envelope before the article has
     # a sourceId. Once source_id is known, recompute the role from that stable
     # runtime identity unless an upstream portfolio adapter explicitly supplied
@@ -240,6 +259,11 @@ def enrich_article_sources(articles: list[dict[str, Any]]) -> list[dict[str, Any
         article = dict(raw)
         source = article.get("source")
         if isinstance(source, dict):
+            # Preserve an explicitly curated record's existing evidence contract.
+            # The new restriction is for automated search candidates only.
+            if article.get("curated") and is_prelisting_search_source(article.get("sourceId")):
+                enriched.append(article)
+                continue
             article["source"] = enrich_source_evidence(
                 source,
                 source_category=article.get("sourceCategory", ""),
