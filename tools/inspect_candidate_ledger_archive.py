@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import stat
 from pathlib import Path
 from typing import Any
@@ -25,21 +26,43 @@ def _owner_only(info: os.stat_result) -> bool:
     return info.st_uid == os.geteuid() and not (stat.S_IMODE(info.st_mode) & 0o077)
 
 
+MAX_PRIVATE_FILE_BYTES = 128 * 1024 * 1024
+
+
+def _read_private_file(path: Path) -> bytes:
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or not _owner_only(info) or info.st_nlink != 1:
+        raise ValueError("not-owner-only-regular-file")
+    # O_NONBLOCK prevents a substituted FIFO from blocking the recheck.
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(path, flags), "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        if (not stat.S_ISREG(opened.st_mode) or not _owner_only(opened)
+                or opened.st_nlink != 1):
+            raise ValueError("not-owner-only-regular-file")
+        if (info.st_dev, info.st_ino) != (opened.st_dev, opened.st_ino):
+            raise ValueError("file-changed-during-check")
+        if opened.st_size > MAX_PRIVATE_FILE_BYTES:
+            raise ValueError("file-exceeds-check-budget")
+        data = handle.read(MAX_PRIVATE_FILE_BYTES + 1)
+        final = os.fstat(handle.fileno())
+        if len(data) > MAX_PRIVATE_FILE_BYTES:
+            raise ValueError("file-exceeds-check-budget")
+        if (len(data) != opened.st_size or
+                (final.st_size, final.st_mtime_ns, final.st_ctime_ns, final.st_nlink)
+                != (opened.st_size, opened.st_mtime_ns, opened.st_ctime_ns, opened.st_nlink)):
+            raise ValueError("file-changed-during-check")
+    return data
+
+
 def _inspect_file(path: Path) -> dict[str, Any]:
     entry: dict[str, Any] = {"name": path.name, "errors": []}
     errors = entry["errors"]
-    info = path.lstat()
-    if not stat.S_ISREG(info.st_mode) or not _owner_only(info):
-        errors.append("not-owner-only-regular-file")
+    try:
+        data = _read_private_file(path)
+    except ValueError as exc:
+        errors.append(str(exc))
         return entry
-    # Refuse symlinks even if swapped between listing and open.
-    flags = os.O_RDONLY | os.O_NOFOLLOW
-    with os.fdopen(os.open(path, flags), "rb") as handle:
-        opened = os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode) or not _owner_only(opened):
-            errors.append("not-owner-only-regular-file")
-            return entry
-        data = handle.read()
     entry.update(sizeBytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     try:
         payload = json.loads(data)
@@ -63,10 +86,15 @@ def _inspect_file(path: Path) -> dict[str, Any]:
         total = reconciliation["articleCount"]
         matched = reconciliation["matchedArticleCount"]
         unmatched = reconciliation["unmatchedArticleCount"]
+        identities = reconciliation["unmatchedIdentities"]
+        outcomes = reconciliation["candidateOutcomes"]
         if (any(type(n) is not int or n < 0 for n in (total, matched, unmatched))
                 or matched + unmatched != total
-                or len(reconciliation["unmatchedIdentities"]) != unmatched
-                or sum(reconciliation["candidateOutcomes"].values()) != len(candidates)):
+                or not isinstance(identities, list)
+                or len(identities) != unmatched
+                or not isinstance(outcomes, dict)
+                or any(type(n) is not int or n < 0 for n in outcomes.values())
+                or sum(outcomes.values()) != len(candidates)):
             errors.append("inconsistent-reconciliation")
         entry["reconciliation"] = "inconsistent" if errors else "matched" if unmatched == 0 else "unmatched"
         entry["articleCount"] = total
@@ -97,19 +125,90 @@ def inspect_archive(directory: Path) -> dict[str, Any]:
         "validFiles": sum(not item["errors"] for item in entries),
         "reconciledFiles": sum(item.get("reconciliation") == "matched" for item in entries),
         "unreconciledFiles": sum(item.get("reconciliation") == "not-reconciled" for item in entries),
+        "unmatchedFiles": sum(item.get("reconciliation") == "unmatched" for item in entries),
+        "fullyReconciled": bool(entries) and all(item.get("reconciliation") == "matched" for item in entries),
         "totalBytes": sum(item.get("sizeBytes", 0) for item in entries),
         "passed": bool(entries) and all(not item["errors"] for item in entries),
         "files": entries,
     }
 
 
+def manifest_entries(manifest: dict[str, Any]) -> dict[str, tuple[int, str]]:
+    """Validate a separately trusted preflight manifest, not a self-made restore claim."""
+    if (not isinstance(manifest, dict)
+            or manifest.get("schemaVersion") != 1
+            or manifest.get("kind") != "candidate-ledger-archive-preflight"
+            or manifest.get("passed") is not True):
+        raise ValueError("expected a successful preflight manifest")
+    rows = manifest.get("files")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("empty-or-invalid-manifest")
+    expected = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("invalid-manifest-entry")
+        name, size, digest = row.get("name"), row.get("sizeBytes"), row.get("sha256")
+        if (not isinstance(name, str) or not name.endswith(".json")
+                or Path(name).name != name or "\\" in name or "\x00" in name or name == ".json"
+                or name in expected or row.get("errors") != []
+                or type(size) is not int or not 0 < size <= MAX_PRIVATE_FILE_BYTES
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            raise ValueError("invalid-manifest-entry")
+        expected[name] = size, digest
+    if (manifest.get("fileCount") != len(expected)
+            or manifest.get("validFiles") != len(expected)
+            or manifest.get("totalBytes") != sum(size for size, _ in expected.values())):
+        raise ValueError("inconsistent-manifest-totals")
+    return expected
+
+
+def verify_restored_archive(directory: Path, manifest: dict[str, Any]) -> dict[str, Any]:
+    """Verify an independently restored directory without changing any bytes."""
+    expected = manifest_entries(manifest)
+    actual = inspect_archive(directory)
+    rows = {row["name"]: row for row in actual["files"]}
+    missing = sorted(expected.keys() - rows.keys())
+    unexpected = sorted(rows.keys() - expected.keys())
+    mismatched = []
+    matched = 0
+    for name in sorted(expected.keys() & rows.keys()):
+        row = rows[name]
+        if row["errors"] or (row.get("sizeBytes"), row.get("sha256")) != expected[name]:
+            mismatched.append(name)
+        else:
+            matched += 1
+    return {
+        "schemaVersion": 1,
+        "kind": "candidate-ledger-restore-verification",
+        "expectedFiles": len(expected), "restoredFiles": len(rows),
+        "matchedFiles": matched, "missingFiles": len(missing),
+        "unexpectedFiles": len(unexpected), "mismatchedFiles": len(mismatched),
+        "restoredReconciledFiles": actual["reconciledFiles"],
+        "restoredUnreconciledFiles": actual["unreconciledFiles"],
+        "restoredUnmatchedFiles": actual["unmatchedFiles"],
+        "fullyReconciled": actual["fullyReconciled"],
+        "passed": bool(actual["passed"] and not missing and not unexpected and not mismatched),
+        "details": {"missing": missing, "unexpected": unexpected, "mismatched": mismatched},
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", type=Path, required=True)
-    parser.add_argument("--manifest", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--manifest", type=Path, help="Write a new preflight manifest")
+    mode.add_argument("--verify-manifest", type=Path,
+                      help="Compare a restored directory to a separately trusted private manifest")
     args = parser.parse_args()
     try:
-        result = inspect_archive(args.archive_dir)
+        if args.verify_manifest:
+            manifest_path = private_ledger_path(args.verify_manifest)
+            if manifest_path.is_relative_to(args.archive_dir.resolve()):
+                raise ValueError("trusted manifest must be outside the inspected archive")
+            manifest = json.loads(_read_private_file(manifest_path))
+            result = verify_restored_archive(args.archive_dir, manifest)
+        else:
+            result = inspect_archive(args.archive_dir)
         if args.manifest:
             target = private_ledger_path(args.manifest)
             if target.is_relative_to(args.archive_dir.resolve()):
@@ -119,7 +218,7 @@ def main() -> int:
             write_private_ledger(target, result)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    print(json.dumps({k: v for k, v in result.items() if k != "files"}, indent=2))
+    print(json.dumps({k: v for k, v in result.items() if k not in {"files", "details"}}, indent=2))
     return int(not result["passed"])
 
 

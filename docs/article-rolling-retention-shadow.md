@@ -321,6 +321,34 @@ The manifest records file sizes, SHA-256 fingerprints, schema and reconciliation
 arithmetic; an unreconciled run remains explicitly unreconciled. A passing
 preflight is not proof that collection succeeded, that hashes were authenticated,
 or that a production backup exists. Use a new manifest filename each run.
+
+### Verify a separately restored archive
+
+After restoring a backup into a separate owner-only directory, compare
+it with a preflight manifest saved and authenticated separately from the backup:
+
+```sh
+python -m tools.inspect_candidate_ledger_archive --archive-dir /path/to/private/restored-ledgers --verify-manifest /path/to/private/trusted-manifest.json
+```
+
+The comparison requires the exact set of top-level JSON ledger filenames,
+sizes, SHA-256 hashes and valid ledger structures. Missing, unexpected or
+mismatched files fail the comparison; symlinks, hardlinks, non-owner-only
+files and files exceeding the 128 MiB per-file inspection budget are rejected.
+Unreconciled and unmatched snapshots are counted separately from successful
+byte restoration. Do not interpret a passing restore comparison as fully
+reconciled data. Use a quiescent operator-controlled directory and a trusted
+manifest from the intended backup generation; this check does not authenticate
+the manifest, implement remote storage, or defend against every concurrent
+directory replacement. No files are restored, overwritten or deleted by the
+verification command.
+
+The regression suite rehearses copying two synthetic ledgers into a separate
+temporary directory, verifies exact restoration and retained incomplete status,
+then demonstrates rejection of altered, missing, unexpected and hardlinked
+files and malformed manifests. This is a local rehearsal, not an actual
+production backup/restore test.
+
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent
 backup/restore verification. Set a reviewed retention policy and an alert for
