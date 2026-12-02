@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T08:44:18+00:00",
+  "updatedAt": "2026-12-02T09:03:27+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -25529,6 +25529,22 @@
       "resolutionSource": "human-decision",
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-02T08:44:18+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-7569cacea717cb6eec42",
+      "kind": "company",
+      "name": "果栗智造(上海)技术股份有限公司",
+      "aliases": [],
+      "keywords": [
+        "果栗智造",
+        "IPO",
+        "辅导验收"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-02T09:03:27+00:00",
       "createdBy": "VCIQ"
     }
   ],
@@ -154435,6 +154451,100 @@
         "source": "company-registry",
         "reason": "名称唯一命中正式公司注册表。",
         "decisionKey": "特斯拉",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f97cf3e681ac866b67e8",
+      "trackId": "track:innovation-capital",
+      "entityId": "company-7569cacea717cb6eec42",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-7ca98c399643ebcb7b05",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T09:03:27+00:00",
+          "evidenceUrl": "https://www.cls.cn/detail/2550297",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-18c9878aa99ec0fdfcd30944",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T09:03:27+00:00",
+        "trackId": "track:innovation-capital",
+        "entityId": "company-7569cacea717cb6eec42",
+        "requestedName": "果栗智造(上海)技术股份有限公司",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "果栗智造(上海)技术股份有限公司",
+        "targetId": "",
+        "confidence": "low",
+        "source": "source-context",
+        "reason": "原文邻近语境更像技术、项目或工具，不能直接作为公司写入。",
+        "decisionKey": "果栗智造上海技术股份有限公司",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-61621d4f613c3519c830",
+      "trackId": "track:robotics",
+      "entityId": "company-7569cacea717cb6eec42",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-7ca98c399643ebcb7b05",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-02T09:03:27+00:00",
+          "evidenceUrl": "https://www.cls.cn/detail/2550297",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-36ff00ad73d1f8c137f9e2c5",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-02T09:03:27+00:00",
+        "trackId": "track:robotics",
+        "entityId": "company-7569cacea717cb6eec42",
+        "requestedName": "果栗智造(上海)技术股份有限公司",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "果栗智造(上海)技术股份有限公司",
+        "targetId": "",
+        "confidence": "low",
+        "source": "source-context",
+        "reason": "原文邻近语境更像技术、项目或工具，不能直接作为公司写入。",
+        "decisionKey": "果栗智造上海技术股份有限公司",
         "reclassified": false
       },
       "executionState": "applied"
