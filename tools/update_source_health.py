@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from datetime import UTC, datetime
@@ -186,41 +185,6 @@ def _inactive_days(value: Any, current_time: datetime) -> int:
     if parsed is None:
         return 0
     return max(0, (current_time.date() - parsed.date()).days)
-
-
-def _annotate_retained_snapshot_counts(
-    result: dict[str, Any], article_payload: dict[str, Any]
-) -> None:
-    """Describe exact sourceId rows in the supplied snapshot, not crawl yield.
-
-    Historical and currently missing sources may still have retained rows.
-    Do not feed this descriptive count into failure or recovery accounting.
-    A missing article array means unknown, rather than zero.
-    """
-    articles = article_payload.get("articles")
-    counts: dict[str, int] | None = None
-    if isinstance(articles, list) and all(isinstance(row, dict) for row in articles):
-        counts = {}
-        for row in articles:
-            source_id = row.get("sourceId")
-            if isinstance(source_id, str) and source_id:
-                counts[source_id] = counts.get(source_id, 0) + 1
-
-    generated_at = article_payload.get("generatedAt")
-    result["retainedSnapshotGeneratedAt"] = (
-        generated_at if counts is not None and isinstance(generated_at, str) else None
-    )
-    # Detect changes to exact-source membership counts even if a later writer
-    # preserves the original snapshot timestamp. This is not a full file hash.
-    result["retainedSnapshotSourceFingerprint"] = (
-        hashlib.sha256(
-            json.dumps(sorted(counts.items()), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
-        if counts is not None
-        else None
-    )
-    for source_id, entry in result["sources"].items():
-        entry["retainedCount"] = counts.get(source_id, 0) if counts is not None else None
 
 
 def update_health(
@@ -486,8 +450,7 @@ def update_health(
         "monitorSources": monitor_ids,
         "sources": dict(sorted(next_sources.items())),
     }
-    _annotate_retained_snapshot_counts(result, article_payload)
-    result = rebuild_source_health_summary(result)
+    result = rebuild_source_health_summary(result, article_payload=article_payload)
     summary = {
         "activeAlerts": active_alerts,
         "newAlerts": sorted(new_alerts),

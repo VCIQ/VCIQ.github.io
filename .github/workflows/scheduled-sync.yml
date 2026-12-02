@@ -320,7 +320,7 @@ jobs:
         run: python tools/update_source_health.py
       - name: Require canonical source health summary
         if: steps.locked-base.outputs.current == 'true'
-        run: python tools/source_health_summary.py --check
+        run: python tools/source_health_summary.py --check --articles public/data/articles.json
       - name: Validate rolling article retention
         if: steps.locked-base.outputs.current == 'true'
         run: python tools/snapshot_retention.py --check
@@ -462,7 +462,9 @@ jobs:
             python tools/person_research_scheduler.py
             python tools/refresh_article_quality_gate.py
             python tools/finalize_full_refresh.py
-            python tools/source_health_summary.py --check
+            # Reproject final counts only; never advance this crawl's health history again.
+            python tools/source_health_summary.py --articles public/data/articles.json
+            python tools/source_health_summary.py --check --articles public/data/articles.json
             python tools/tracking_source_governance.py --check
             python tools/snapshot_retention.py --check
             python -m tools.us_ir_baseline_disclosures --check --require-events

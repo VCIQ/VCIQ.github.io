@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 from datetime import UTC, datetime, timedelta
 
+from tools.source_health_summary import main as reconcile_summary_cli
 from tools.source_health_summary import rebuild_source_health_summary
 from tools.update_source_health import DEFAULT_POLICY, update_health
 
@@ -19,6 +21,40 @@ def graded_article(source_id: str, grade: str) -> dict:
 
 
 class SourceHealthTest(unittest.TestCase):
+    def test_post_rebase_projection_recounts_without_advancing_health(self) -> None:
+        old = {"sources": {
+            "a": {"publishedCount": 8, "retainedCount": 8, "consecutiveFailures": 2,
+                  "performance": {"samples": [{"published": 8}]}},
+            "b": {"publishedCount": 0, "retainedCount": 0, "collectionState": "quarantined"},
+        }, "generatedAt": "2026-12-02T03:31:36+00:00"}
+        articles = {"generatedAt": "2026-12-02T03:33:22+00:00",
+                    "articles": [graded_article("b", "C")]}
+        result = rebuild_source_health_summary(old, article_payload=articles)
+        self.assertEqual(result["sources"]["a"]["retainedCount"], 0)
+        self.assertEqual(result["sources"]["b"]["retainedCount"], 1)
+        for key, row in old["sources"].items():
+            self.assertEqual({k: v for k, v in result["sources"][key].items()
+                              if k != "retainedCount"},
+                             {k: v for k, v in row.items() if k != "retainedCount"})
+        self.assertEqual(result["generatedAt"], old["generatedAt"])
+        self.assertEqual(old["sources"]["a"]["retainedCount"], 8)
+        self.assertEqual(rebuild_source_health_summary(result, article_payload=articles), result)
+
+    def test_summary_cli_checks_requested_snapshot_without_writing(self) -> None:
+        old = {"sources": {"a": {"retainedCount": 3}}}
+        articles = {"articles": []}
+        args = ["--state", "health.json", "--articles", "articles.json", "--check"]
+        fixed = rebuild_source_health_summary(old, article_payload=articles)
+        with patch("tools.source_health_summary._read", side_effect=[old, articles]), \
+             patch("tools.source_health_summary.Path.write_text") as write:
+            with self.assertRaises(SystemExit):
+                reconcile_summary_cli(args)
+            write.assert_not_called()
+        with patch("tools.source_health_summary._read", side_effect=[fixed, articles]), \
+             patch("tools.source_health_summary.Path.write_text") as write:
+            self.assertEqual(reconcile_summary_cli(args), 0)
+            write.assert_not_called()
+
     def test_retained_count_is_separate_from_stage_publication(self) -> None:
         state, _ = update_health(
             {},
