@@ -8,6 +8,7 @@ article URL normalizers. Never mint query parameters or publish articles.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -36,6 +37,145 @@ def digest(text):
 
 def clean(parts):
     return " ".join(" ".join(parts).replace("\u200b", "").split())
+
+
+def section_identity(row):
+    """Stable publisher-section identity; date and content are evidence, not keys."""
+    anchor = row.get("sectionAnchor")
+    if (not isinstance(anchor, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", anchor)
+            or row.get("sectionUrl") != URL + "#" + anchor):
+        raise ValueError("invalid section identity")
+    return "deepseek-section-" + digest(URL + "#" + anchor)
+
+
+def section_evidence(row):
+    if row.get("status") != "source-section-observed":
+        raise ValueError("section not observed")
+    day = row.get("sectionDate")
+    if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
+        raise ValueError("invalid section date")
+    hashes = (row.get("titleSha256"), row.get("bodySha256"))
+    if not all(isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v) for v in hashes):
+        raise ValueError("invalid section fingerprints")
+    if type(row.get("bodyCharacters")) is not int or row["bodyCharacters"] <= 0:
+        raise ValueError("invalid section body size")
+    return day, *hashes
+
+
+def observation_stamp(value):
+    try:
+        stamp = datetime.fromisoformat(value)
+        if stamp.utcoffset() is None:
+            raise ValueError
+        return stamp
+    except (TypeError, ValueError):
+        raise ValueError("expected timezone-aware observation timestamp") from None
+
+
+def merge_section_receipts(previous, report, *, observed_at):
+    """In-memory incremental shadow history. Never promote changed evidence.
+
+    Only a complete parser pass is eligible to add new receipts. Missing
+    sections remain retained; changed date/title/body or alias-like duplicate
+    evidence is held, not overwritten. This is not the article snapshot.
+    """
+    stamp = observation_stamp(observed_at)
+    if previous is None:
+        previous = {"schemaVersion": 1, "kind": "deepseek-section-receipt-history",
+                    "pageUrl": URL, "receipts": []}
+    if (not isinstance(previous, dict) or previous.get("schemaVersion") != 1
+            or previous.get("kind") != "deepseek-section-receipt-history"
+            or previous.get("pageUrl") != URL or not isinstance(previous.get("receipts"), list)):
+        raise ValueError("invalid prior section history")
+    if (not isinstance(report, dict) or report.get("kind") != "official-changelog-section-shadow"
+            or report.get("pageUrl") != URL or not isinstance(report.get("sections"), list)):
+        raise ValueError("invalid section report")
+    receipts = {}
+    for old in previous["receipts"]:
+        key = section_identity(old)
+        section_evidence(old)
+        if old.get("sectionId") != key or key in receipts:
+            raise ValueError("duplicate or inconsistent prior receipt")
+        first = observation_stamp(old.get("firstObservedAt"))
+        last = observation_stamp(old.get("lastObservedAt"))
+        if first > last or last > stamp:
+            raise ValueError("prior receipt timestamp inconsistent with capture")
+        receipts[key] = copy.deepcopy(old)
+    prior_keys = set(receipts)
+    observed = set()
+    decisions = []
+    pending = []
+    pending_history = {}
+    prior_pending = previous.get("pendingReceipts", [])
+    if not isinstance(prior_pending, list):
+        raise ValueError("invalid pending receipt history")
+    for old in prior_pending:
+        key = (section_identity(old), section_evidence(old))
+        if (old.get("sectionId") != key[0] or key in pending_history
+                or old.get("decision") not in {"changed-section-needs-review",
+                                               "possible-anchor-alias-needs-review",
+                                               "pending-section-needs-review"}):
+            raise ValueError("invalid pending receipt")
+        if observation_stamp(old.get("firstObservedAt")) > observation_stamp(old.get("lastObservedAt")) or observation_stamp(old.get("lastObservedAt")) > stamp:
+            raise ValueError("pending receipt timestamp inconsistent with capture")
+        pending_history[key] = copy.deepcopy(old)
+    pending_anchors = {key[0] for key in pending_history}
+    complete = (report.get("passed") is True
+                and report.get("sectionCount") == len(report["sections"])
+                and report.get("observedSections") == len(report["sections"])
+                and bool(report["sections"]))
+    if complete:
+        candidates = {}
+        for row in report["sections"]:
+            key = section_identity(row)
+            section_evidence(row)
+            if date.fromisoformat(row["sectionDate"]) > stamp.astimezone(crawler.PUBLICATION_TIMEZONE).date():
+                raise ValueError("observed section date is in the future")
+            if key in candidates:
+                raise ValueError("duplicate observed section ID")
+            candidates[key] = row
+        by_evidence = {}
+        for key, row in [*receipts.items(), *candidates.items()]:
+            by_evidence.setdefault(section_evidence(row), set()).add(key)
+        for key, row in candidates.items():
+            observed.add(key)
+            old = receipts.get(key)
+            if old and section_evidence(old) != section_evidence(row):
+                decision = "changed-section-needs-review"
+            elif len(by_evidence[section_evidence(row)]) > 1:
+                decision = "possible-anchor-alias-needs-review"
+            elif old is None and key in pending_anchors:
+                decision = "pending-section-needs-review"
+            elif old:
+                decision = "unchanged"
+                if datetime.fromisoformat(old["lastObservedAt"]) < stamp:
+                    old["lastObservedAt"] = observed_at
+            else:
+                decision = "new-section"
+                receipts[key] = {**copy.deepcopy(row), "sectionId": key,
+                                 "firstObservedAt": observed_at, "lastObservedAt": observed_at}
+            decisions.append({"sectionId": key, "decision": decision})
+            if decision.endswith("needs-review"):
+                item = {**copy.deepcopy(row), "sectionId": key, "decision": decision}
+                pending.append(item)
+                pending_key = (key, section_evidence(row))
+                if pending_key in pending_history:
+                    pending_history[pending_key]["lastObservedAt"] = observed_at
+                else:
+                    pending_history[pending_key] = {**item, "firstObservedAt": observed_at,
+                                                    "lastObservedAt": observed_at}
+    return {
+        "schemaVersion": 1, "kind": "deepseek-section-receipt-history",
+        "pageUrl": URL, "receipts": [receipts[key] for key in sorted(receipts)],
+        "pendingReceipts": [pending_history[key] for key in sorted(pending_history)],
+        "lastRun": {"observedAt": observed_at, "completeScan": complete,
+                    "decisions": decisions, "pendingObservations": pending,
+                    "decisionCounts": dict(Counter(row["decision"] for row in decisions)),
+                    "retainedReceipts": len(receipts),
+                    "retainedPendingReceipts": len(pending_history),
+                    "previousReceiptsNotObserved": len(prior_keys - observed) if complete else None,
+                    "snapshotPublished": False},
+    }
 
 
 class ChangelogParser(HTMLParser):
@@ -171,9 +311,22 @@ def fetch_changelog():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stdout-only", required=True, action="store_true")
+    parser.add_argument("--rehearse-history", action="store_true",
+                        help="Replay this same capture through a fresh in-memory section history")
     parser.parse_args()
     report = inspect_changelog(fetch_changelog(), as_of=datetime.now(crawler.PUBLICATION_TIMEZONE).date())
     report.update(observedAt=datetime.now(UTC).isoformat(), reportPersisted=False)
+    if args.rehearse_history and report["passed"]:
+        initial = merge_section_receipts(None, report, observed_at=report["observedAt"])
+        replay = merge_section_receipts(initial, report, observed_at=report["observedAt"])
+        report["historyRehearsal"] = {
+            "initialDecisions": initial["lastRun"]["decisionCounts"],
+            "replayDecisions": replay["lastRun"]["decisionCounts"],
+            "retainedReceipts": len(replay["receipts"]),
+            "retainedPendingReceipts": len(replay["pendingReceipts"]),
+            "sameReceiptHistory": initial["receipts"] == replay["receipts"],
+            "scope": "same-capture in-memory replay, not persistent history",
+        }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return int(not report["passed"])
 

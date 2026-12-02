@@ -402,6 +402,27 @@ and downstream deduplication contract is required before registration
 or replacement of the broken newsroom. No official registry or production
 normalizer was changed. The stdout-only report is not a private archive.
 
+The separate incremental section receipt contract now derives a stable ID
+from the exact reviewed document URL and observed anchor (not date or body).
+The date, heading and body fingerprints remain evidence fields. Same-capture
+replay is idempotent; missing sections do not delete prior receipts. Changed
+date/title/body and identical-evidence anchor aliases are held, with distinct
+pending fingerprints retained across in-memory merges. An unapproved
+pending anchor cannot become a new receipt merely by changing its body.
+Incomplete parser scans add no receipts. This is an isolated evidence
+history contract, not a production article normalizer or approved event
+ledger.
+
+```sh
+python -m tools.audit_deepseek_changelog --stdout-only --rehearse-history
+```
+
+The 2026-12-02 real-page rehearsal retained 25 unique section IDs, replayed
+all 25 as unchanged and added zero receipts. A synthetic changed-body
+fingerprint was held while all 25 original receipts were preserved.
+These are same-capture and simulated-change checks, not independent
+multi-day or durable private storage acceptance.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
