@@ -32,8 +32,17 @@ python -m tools.audit_article_retention_live --source-id openai-newsroom --sourc
 ```
 
 Raw RSS/Atom, Sina JSON and MITTR China JSON parser entries record reason
-codes and hashed title/URL identities; other adapters currently enter the
-ledger at parsed acceptance. Indistinguishable
+codes and hashed title/URL identities. Professional media also records bounded
+HTML detail candidates (fetch failure, combined detail-parse rejection,
+accepted or not evaluated after the source item cap), RSS registry attribution,
+and final adapter selection, including duplicates and registry exclusions.
+Discovery-tier media remain search-only. Adapter decisions are separate from
+raw parser occurrences: the same candidate can pass several stages, and the
+counts must not be summed as distinct articles. Raw-parser identity coverage
+compares unique accepted crawler identities to exact parser-accepted identities;
+it does not assert coverage of every fetched page link or every occurrence.
+Generic HTML link discovery and other adapters still require further coverage.
+Indistinguishable
 repeated identities are recorded as occurrences, not falsely assigned a unique
 winner. Post-processing reconciliation uses exact identities and explicitly
 reports downstream removals or identity changes. The detailed ledger is not

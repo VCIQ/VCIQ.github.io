@@ -77,6 +77,7 @@ class CandidateLedger:
         self.stages: list[dict[str, Any]] = []
         self.representatives: dict[tuple[str, str, str], tuple[str, str, str]] = {}
         self.raw_candidates: list[dict[str, Any]] = []
+        self.adapter_decisions: list[dict[str, Any]] = []
         self.tracking_quality: dict[tuple[str, str, str], Counter[tuple[Any, ...]]] = {}
         self._raw_lock = Lock()
 
@@ -114,6 +115,20 @@ class CandidateLedger:
                 "initialClassification": classification(article),
                 "stages": [],
             })
+
+    def adapter(self, stage: str, source_id: str, ordinal: int,
+                article: dict[str, Any], decision: str,
+                representative: dict[str, Any] | None = None) -> None:
+        def encoded(row: dict[str, Any]) -> dict[str, str]:
+            article_id, article_source, url_hash = identity(row)
+            return {"articleId": article_id, "sourceId": article_source,
+                    "urlSha256": url_hash}
+        entry = {"stage": stage, "sourceId": source_id, "ordinal": ordinal,
+                 "inputIdentity": encoded(article), "decision": decision}
+        if representative is not None:
+            entry["representativeIdentity"] = encoded(representative)
+        with self._raw_lock:
+            self.adapter_decisions.append(entry)
 
     def stage(self, name: str, before: list[dict[str, Any]],
               after: list[dict[str, Any]]) -> None:
@@ -206,12 +221,28 @@ class CandidateLedger:
             if row["origin"] == "crawl-accepted":
                 key = (row["articleId"], row["sourceId"], row["urlSha256"])
                 outcomes.setdefault(key, set()).add(row["finalStatus"])
+        raw_accepted_keys = set()
         for raw in raw_rows:
             accepted = raw.get("acceptedIdentity")
             if accepted:
                 key = (accepted["articleId"], accepted["sourceId"], accepted["urlSha256"])
+                raw_accepted_keys.add(key)
                 raw["crawlerOutcomes"] = sorted(
                     outcomes.get(key, {"not-returned-under-parser-identity"})
+                )
+        adapter_rows = sorted(self.adapter_decisions, key=lambda row: (
+            row["sourceId"], row["stage"], row["ordinal"],
+            row["inputIdentity"]["urlSha256"], row["decision"],
+        ))
+        adapter_counts: dict[str, Counter[str]] = {}
+        for entry in adapter_rows:
+            adapter_counts.setdefault(entry["stage"], Counter())[entry["decision"]] += 1
+            representative = entry.get("representativeIdentity")
+            if representative:
+                key = (representative["articleId"], representative["sourceId"],
+                       representative["urlSha256"])
+                entry["representativeCrawlerOutcomes"] = sorted(
+                    outcomes.get(key, {"not-returned-under-adapter-identity"})
                 )
         path = os.environ.get("VCIQ_CANDIDATE_LEDGER")
         if path:
@@ -226,10 +257,17 @@ class CandidateLedger:
                 "schemaVersion": 2,
                 "observedAt": self.observed_at,
                 "snapshotStatus": status,
-                "scope": "parsed-accepted-and-baseline-articles-plus-rss-atom-and-supported-json-parser-decisions",
+                "scope": "parsed-accepted-and-baseline-plus-rss-json-and-professional-media-audit",
                 "stages": self.stages,
                 "candidates": self.rows,
                 "rawCandidates": raw_rows,
+                "rawParserIdentityCoverage": {
+                    "uniqueCrawlAcceptedIdentities": len(outcomes),
+                    "matchedRawParserIdentities": len(set(outcomes) & raw_accepted_keys),
+                    "unmatchedRawParserIdentities": len(set(outcomes) - raw_accepted_keys),
+                },
+                "adapterDecisions": adapter_rows,
+                "adapterDecisionCounts": {stage: dict(counts) for stage, counts in adapter_counts.items()},
                 "rawParserDecisionCounts": dict(Counter(
                     row["parserDecision"] for row in raw_rows
                 )),
@@ -257,6 +295,14 @@ def record_stage(name: str, before: list[dict[str, Any]],
     ledger = ACTIVE.get()
     if ledger is not None:
         ledger.stage(name, before, after)
+
+
+def record_adapter(stage: str, source_id: str, ordinal: int,
+                   article: dict[str, Any], decision: str,
+                   representative: dict[str, Any] | None = None) -> None:
+    ledger = RAW_ACTIVE.get()
+    if ledger is not None:
+        ledger.adapter(stage, source_id, ordinal, article, decision, representative)
 
 
 def record_duplicate(article: dict[str, Any], representative: dict[str, Any]) -> None:

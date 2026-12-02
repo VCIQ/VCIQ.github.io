@@ -12,6 +12,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+try:
+    from .article_candidate_ledger import RAW_ACTIVE
+except ImportError:
+    from article_candidate_ledger import RAW_ACTIVE
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_HEALTH_PATH = ROOT / "public" / "data" / "source_health.json"
@@ -162,7 +167,11 @@ def install_professional_media(module: Any) -> None:
             failures = 1
             errors.append(f"search {type(exc).__name__}: {exc}")
 
-        attributed = module._dedupe_attributed(collected, rows, crawler, max_items)
+        if RAW_ACTIVE.get() is not None:
+            attributed = module._dedupe_attributed(collected, rows, crawler, max_items,
+                                                   audit=True, source_id=spec["id"])
+        else:
+            attributed = module._dedupe_attributed(collected, rows, crawler, max_items)
         if attributed and failures == 0:
             status_name = "ok"
         elif attributed:

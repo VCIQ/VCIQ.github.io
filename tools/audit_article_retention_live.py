@@ -161,6 +161,8 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path) -> dict:
         article_candidate_ledger.reconcile_snapshot(audit, rolling_final, stage="live-shadow-postprocessing")
         article_candidate_ledger.write_private_ledger(ledger_path, audit)
         result["reconciliation"] = audit["snapshotReconciliation"]
+        result["rawParserIdentityCoverage"] = audit["rawParserIdentityCoverage"]
+        result["adapterDecisionCounts"] = audit["adapterDecisionCounts"]
         roll = result["rolling"]
         result["passed"] = bool(
             roll["crawlerQualityPassed"] and roll["finalQualityPassed"]

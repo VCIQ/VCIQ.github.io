@@ -315,6 +315,32 @@ class CandidateRetentionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside the repository"):
                 article_candidate_ledger.private_ledger_path(checkout_link / "public" / "ledger.json")
 
+    def test_raw_and_adapter_identity_coverage_is_not_occurrence_count(self):
+        matched, unmatched = row("matched"), row("unmatched")
+        ledger = article_candidate_ledger.CandidateLedger(NOW)
+        ledger.add([matched, matched, unmatched], "crawl-accepted")
+        for ordinal in (1, 2):
+            ledger.raw("feed-a", ordinal, matched["title"], matched["source"]["url"],
+                       "parser-accepted", matched)
+        ledger.adapter("professional-media-final-selection", "feed-a", 1, matched,
+                       "selected", matched)
+        ledger.adapter("professional-media-final-selection", "feed-a", 2, matched,
+                       "duplicate-url", matched)
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "coverage.json"
+            with patch.dict("os.environ", {"VCIQ_CANDIDATE_LEDGER": str(target)}):
+                ledger.finish([matched, unmatched], "test")
+            payload = json.loads(target.read_text())
+        self.assertEqual(payload["rawParserIdentityCoverage"], {
+            "uniqueCrawlAcceptedIdentities": 2, "matchedRawParserIdentities": 1,
+            "unmatchedRawParserIdentities": 1,
+        })
+        self.assertEqual(payload["adapterDecisionCounts"], {
+            "professional-media-final-selection": {"selected": 1, "duplicate-url": 1},
+        })
+        self.assertEqual(payload["adapterDecisions"][1]["representativeCrawlerOutcomes"], ["shared-identity-retained"])
+        self.assertNotIn("https://example.com", json.dumps(payload["adapterDecisions"]))
+
     def test_final_snapshot_reconciliation_distinguishes_downstream_removal(self):
         old, new = row("old"), row("new")
         retained, ledger = self.process([old], [new], [status()])
