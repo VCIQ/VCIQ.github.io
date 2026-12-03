@@ -29,6 +29,7 @@ import time
 import xml.etree.ElementTree as ET
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -37,6 +38,8 @@ from pathlib import Path
 from typing import Any, Iterable, Sequence
 
 try:
+    from . import article_candidate_ledger
+    from .source_evidence import publication_priority
     from .article_observation import (
         apply_incoming_observations,
         prepare_existing_articles,
@@ -44,6 +47,8 @@ try:
     )
     from .article_publication_gate import financing_event_supported
 except ImportError:
+    import article_candidate_ledger
+    from source_evidence import publication_priority
     from article_observation import (
         apply_incoming_observations,
         prepare_existing_articles,
@@ -938,13 +943,22 @@ def crawl_news_source(
     urls = discover_news_urls(source, index_body)
     articles: list[dict[str, Any]] = []
     failures = 0
-    for url in urls:
+    for ordinal, url in enumerate(urls, 1):
         try:
             parsed = parse_news_article(source, url, fetch_text(url, user_agent))
             if parsed:
                 articles.append(parsed)
+            article_candidate_ledger.record_raw(
+                source.id, ordinal, str(parsed.get("title") or "") if parsed else "", url,
+                "parser-accepted" if parsed else "detail-parse-rejected",
+                parsed, parser="builtin-company-html",
+            )
         except (HTTPError, URLError, TimeoutError, OSError, ValueError):
             failures += 1
+            article_candidate_ledger.record_html_attempt(
+                source.id, ordinal, url, "detail-fetch-or-parse-error",
+                parser="builtin-company-detail",
+            )
     if not articles:
         raise RuntimeError(f"no dated articles parsed from {len(urls)} discovered links")
     elapsed = time.monotonic() - started
@@ -972,7 +986,7 @@ def crawl_company_news(
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=min(6, len(NEWS_SOURCES))) as executor:
         future_map = {
-            executor.submit(crawl_news_source, source, user_agent): source
+            executor.submit(copy_context().run, crawl_news_source, source, user_agent): source
             for source in NEWS_SOURCES
         }
         for future in as_completed(future_map):
@@ -1366,23 +1380,35 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     ]
     accepted: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for node in entries:
+    at_capacity = False
+    for ordinal, node in enumerate(entries, 1):
         title = clean_title(_xml_text(node, ("title",)))
-        summary = strip_html(_xml_text(node, ("description", "summary", "content")))
         url = _xml_link(node)
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(
+                str(spec.get("id") or ""), ordinal, title, url, reason, article
+            )
+        if at_capacity:
+            audit("source-item-cap-not-evaluated")
+            continue
+        summary = strip_html(_xml_text(node, ("description", "summary", "content")))
         published_at = normalize_date(
             _xml_text(node, ("pubdate", "published", "updated", "date"))
         )
         if not title or not url or not published_at:
+            audit("missing-title" if not title else "missing-url" if not url
+                  else "invalid-or-missing-date")
             continue
         normalized = normalize_url(url)
         if normalized in seen:
+            audit("duplicate-url")
             continue
         allowed_hosts = tuple(spec.get("allowedHosts", []))
         hostname = (urlsplit(normalized).hostname or "").lower()
         if allowed_hosts and not any(
             hostname == host or hostname.endswith(f".{host}") for host in allowed_hosts
         ):
+            audit("host-not-allowed")
             continue
         if not _matches_keywords(
             title,
@@ -1390,6 +1416,7 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("keywords", []),
             title_only=bool(spec.get("strictTitleKeywords")),
         ):
+            audit("keyword-mismatch")
             continue
         if not _matches_required_keywords(
             title,
@@ -1397,6 +1424,7 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("requiredKeywords", []),
             title_only=bool(spec.get("strictRequiredTitleKeywords")),
         ):
+            audit("required-keyword-mismatch")
             continue
         accepted.append(
             _external_article(
@@ -1408,9 +1436,12 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 forced_type=spec.get("eventType"),
             )
         )
+        audit("parser-accepted", accepted[-1])
         seen.add(normalized)
         if len(accepted) >= int(spec.get("maxItems", 12)):
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 
@@ -1420,14 +1451,27 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     if isinstance(rows, dict):
         rows = rows.get("data", rows.get("list", []))
     accepted: list[dict[str, Any]] = []
-    for row in rows if isinstance(rows, list) else []:
+    at_capacity = False
+    for ordinal, row in enumerate(rows if isinstance(rows, list) else [], 1):
+        if not isinstance(row, dict):
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, "", "",
+                                                "invalid-json-row", parser="sina-json")
+            continue
         title = clean_title(str(row.get("title") or ""))
-        summary = strip_html(str(row.get("intro") or row.get("summary") or ""))
         url = str(row.get("url") or row.get("wapurl") or "")
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, title, url,
+                                                reason, article, parser="sina-json")
+        if at_capacity:
+            audit("source-item-cap-not-evaluated")
+            continue
+        summary = strip_html(str(row.get("intro") or row.get("summary") or ""))
         published_at = normalize_date(
             row.get("createtime") or row.get("ctime") or row.get("time")
         )
         if not title or not url or not published_at:
+            audit("missing-title" if not title else "missing-url" if not url
+                  else "invalid-or-missing-date")
             continue
         if not _matches_keywords(
             title,
@@ -1435,6 +1479,7 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("keywords", []),
             title_only=True,
         ):
+            audit("keyword-mismatch")
             continue
         if not _matches_required_keywords(
             title,
@@ -1442,6 +1487,7 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("requiredKeywords", []),
             title_only=bool(spec.get("strictRequiredTitleKeywords")),
         ):
+            audit("required-keyword-mismatch")
             continue
         accepted.append(
             _external_article(
@@ -1455,8 +1501,11 @@ def parse_sina_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 platform=spec.get("platform", "新浪"),
             )
         )
+        audit("parser-accepted", accepted[-1])
         if len(accepted) >= int(spec.get("maxItems", 15)):
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 
@@ -1474,28 +1523,51 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
     if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise ValueError("mittrchina public news list schema changed")
     limit = max(0, min(int(spec.get("maxItems", 12)), 20))
-    if limit == 0:
+    if limit == 0 and article_candidate_ledger.RAW_ACTIVE.get() is None:
         return []
     accepted: list[dict[str, Any]] = []
     seen: set[int] = set()
-    for row in data["items"][:100]:
+    at_capacity = limit == 0
+    for ordinal, row in enumerate(data["items"], 1):
+        if ordinal > 100 and article_candidate_ledger.RAW_ACTIVE.get() is None:
+            break
         if not isinstance(row, dict):
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, "", "",
+                                                "invalid-json-row", parser="mittrchina-json")
             continue
         article_id = row.get("id")
-        if type(article_id) is not int or not 0 < article_id < 1_000_000_000 or article_id in seen:
-            continue
         raw_title = row.get("name")
+        title = clean_title(raw_title) if isinstance(raw_title, str) else ""
+        valid_id = type(article_id) is int and 0 < article_id < 1_000_000_000
+        url = f"https://www.mittrchina.com/news/detail/{article_id}" if valid_id else ""
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(str(spec.get("id") or ""), ordinal, title, url,
+                                                reason, article, parser="mittrchina-json")
+        if ordinal > 100:
+            audit("source-scan-cap-not-evaluated")
+            continue
+        if at_capacity:
+            audit("source-item-cap-not-evaluated")
+            continue
+        if not valid_id:
+            audit("invalid-publisher-id")
+            continue
+        if article_id in seen:
+            audit("duplicate-publisher-id")
+            continue
         raw_summary = row.get("summary")
         timestamp = row.get("start_time")
         if not isinstance(raw_title, str) or type(timestamp) not in (int, float) or timestamp <= 0:
+            audit("missing-title" if not isinstance(raw_title, str) else "invalid-or-missing-date")
             continue
-        title = clean_title(raw_title)
         summary = strip_html(raw_summary) if isinstance(raw_summary, str) else ""
         published_at = normalize_date(timestamp)
         if not title or not published_at:
+            audit("missing-title" if not title else "invalid-or-missing-date")
             continue
         if not _matches_keywords(title, summary, spec.get("keywords", []),
                                  title_only=bool(spec.get("strictTitleKeywords"))):
+            audit("keyword-mismatch")
             continue
         accepted.append(_external_article(
             spec, title=title, summary=summary,
@@ -1504,9 +1576,12 @@ def parse_mittrchina_items(body: str, spec: dict[str, Any]) -> list[dict[str, An
             source_name=spec.get("name", "麻省理工科技评论中文网"),
             source_level="媒体报道", platform="专业媒体",
         ))
+        audit("parser-accepted", accepted[-1])
         seen.add(article_id)
         if len(accepted) >= limit:
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 
@@ -1563,7 +1638,7 @@ def _crawl_config_group(
         return articles, statuses, errors
     with ThreadPoolExecutor(max_workers=min(6, len(specs))) as executor:
         future_map = {
-            executor.submit(_crawl_config_source, spec, user_agent): spec
+            executor.submit(copy_context().run, _crawl_config_source, spec, user_agent): spec
             for spec in specs
             if spec.get("enabled", True)
         }
@@ -1609,7 +1684,7 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 .get("timeline", {})
                 .get("entries", [])
             )
-            for entry in entries:
+            for ordinal, entry in enumerate(entries, 1):
                 tweet = entry.get("content", {}).get("tweet", {})
                 tweet_id = str(
                     tweet.get("id_str")
@@ -1626,6 +1701,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                     or len(visible_text) < 20
                     or not published_at
                 ):
+                    article_candidate_ledger.record_raw(
+                        spec["id"], ordinal, text_value, "",
+                        "missing-id-short-text-or-invalid-date", parser="x-timeline-json",
+                    )
                     continue
                 url = normalize_url(
                     f"https://x.com/{spec.get('handle', spec['id'])}/status/{tweet_id}"
@@ -1648,6 +1727,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                     )
                 )
                 seen.add(url)
+                article_candidate_ledger.record_raw(
+                    spec["id"], ordinal, text_value, url, "parser-accepted",
+                    accepted[-1], parser="x-timeline-json",
+                )
                 if len(accepted) >= int(spec.get("maxItems", 6)):
                     return accepted
         except (json.JSONDecodeError, AttributeError, TypeError):
@@ -1656,9 +1739,12 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         r'href=["\'](https?://(?:x|twitter)\.com/[^"\']+/status/\d+[^"\']*)["\']',
         flags=re.IGNORECASE,
     )
-    for match in status_pattern.finditer(body):
+    for ordinal, match in enumerate(status_pattern.finditer(body), 1):
         url = normalize_url(html.unescape(match.group(1)))
         if url in seen:
+            article_candidate_ledger.record_raw(
+                spec["id"], ordinal, "", url, "duplicate-url", parser="x-timeline-html-heuristic",
+            )
             continue
         window = body[max(0, match.start() - 4500) : min(len(body), match.end() + 4500)]
         text_matches = re.findall(
@@ -1676,6 +1762,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             None,
         )
         if len(visible_text) < 20 or not published_at:
+            article_candidate_ledger.record_raw(
+                spec["id"], ordinal, text_value, url, "short-text-or-invalid-date",
+                parser="x-timeline-html-heuristic",
+            )
             continue
         name = spec["name"]
         title = f"{name}：{text_value[:150]}"
@@ -1697,6 +1787,10 @@ def parse_x_timeline(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             )
         )
         seen.add(url)
+        article_candidate_ledger.record_raw(
+            spec["id"], ordinal, text_value, url, "parser-accepted",
+            accepted[-1], parser="x-timeline-html-heuristic",
+        )
         if len(accepted) >= int(spec.get("maxItems", 6)):
             break
     return accepted
@@ -1729,7 +1823,7 @@ def crawl_x(
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=min(5, len(specs))) as executor:
         future_map = {
-            executor.submit(crawl_x_profile, spec, user_agent): spec
+            executor.submit(copy_context().run, crawl_x_profile, spec, user_agent): spec
             for spec in specs
             if spec.get("enabled", True)
         }
@@ -1917,7 +2011,8 @@ def _title_fingerprint(article: dict[str, Any]) -> str:
 
 
 def merge_articles(
-    existing: list[dict[str, Any]], incoming: list[dict[str, Any]]
+    existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
+    *, apply_capacity: bool = True,
 ) -> list[dict[str, Any]]:
     merged: dict[str, dict[str, Any]] = {}
     for article in existing:
@@ -1951,6 +2046,14 @@ def merge_articles(
             }
         else:
             merged[key] = article
+    article_candidate_ledger.record_stage(
+        "canonical-url-dedup", [*existing, *incoming], list(merged.values())
+    )
+    if article_candidate_ledger.ACTIVE.get() is not None:
+        for row in [*existing, *incoming]:
+            url = row.get("source", {}).get("url")
+            if url and normalize_url(url) in merged:
+                article_candidate_ledger.record_duplicate(row, merged[normalize_url(url)])
     deduplicated: dict[str, dict[str, Any]] = {}
     for article in sorted(
         merged.values(),
@@ -1964,7 +2067,15 @@ def merge_articles(
         fingerprint = _title_fingerprint(article)
         if fingerprint not in deduplicated:
             deduplicated[fingerprint] = article
-    return list(deduplicated.values())[:MAX_ARTICLES]
+        else:
+            article_candidate_ledger.record_duplicate(article, deduplicated[fingerprint])
+    unique = list(deduplicated.values())
+    article_candidate_ledger.record_stage("title-dedup", list(merged.values()), unique)
+    if not apply_capacity:
+        return unique
+    retained = unique[:MAX_ARTICLES]
+    article_candidate_ledger.record_stage("capacity-retention", unique, retained)
+    return retained
 
 
 def repair_media_company_attribution(
@@ -1987,7 +2098,7 @@ def repair_media_company_attribution(
         is_primary = source_role == "primary" or str(
             source.get("evidenceGrade") or ""
         ).upper() in {"A", "B"}
-        if article.get("curated") or source.get("level") != "媒体报道":
+        if article.get("curated") or is_primary or source.get("level") != "媒体报道":
             repaired.append(article)
             continue
         company, company_slug, _ = infer_company(
@@ -2022,6 +2133,25 @@ def replace_source_batches(
     incoming: list[dict[str, Any]],
     statuses: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
+    if article_candidate_ledger.ACTIVE.get() is not None:
+        # A rolling source window is not an authoritative deletion manifest.
+        # Keep previously published rows until the normal quality gate, unless
+        # the source was explicitly disabled. Do not deduplicate or truncate
+        # before quality and classification have been evaluated.
+        disabled_ids = {
+            status["id"] for status in statuses
+            if status.get("status") == "disabled"
+        }
+        preserved = [
+            article for article in existing
+            if article.get("curated") or article.get("sourceId") not in disabled_ids
+        ]
+        staged = [*preserved, *(article for article in incoming
+                                if article.get("sourceId") not in disabled_ids)]
+        article_candidate_ledger.record_stage(
+            "source-window-preservation", [*existing, *incoming], staged
+        )
+        return staged
     successful_ids = {
         status["id"]
         for status in statuses
@@ -2039,6 +2169,170 @@ def replace_source_batches(
         or article.get("sourceId") not in successful_ids
     ]
     return merge_articles(preserved, incoming)
+
+
+def post_publication_dedup(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The tracking adapter installs its event-clustering implementation."""
+    return articles
+
+
+def merge_approved_articles(
+    old: list[dict[str, Any]], new: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Select an approved whole record, never blend weaker source metadata.
+
+    Keep a baseline ID only for the same source and URL. Cross-source winners
+    keep their own IDs and the ledger links the displaced candidate to them.
+    """
+    try:
+        from .snapshot_retention import canonical_article_url
+    except ImportError:
+        from snapshot_retention import canonical_article_url
+    def rank(row: dict[str, Any]) -> tuple:
+        return (*publication_priority(row), row.get("lastVerifiedAt", ""),
+                int(row.get("qualityScore", 0)), int(row.get("importance", 0)),
+                row.get("id", ""))
+
+    # Use both the historic crawler key and the final snapshot URL key;
+    # the latter prevents another deduplication from leaving spare capacity.
+    merged: dict[str, dict[str, Any]] = {}
+    for article in [*old, *new]:
+        key = normalize_url(article["source"]["url"])
+        previous = merged.get(key)
+        if previous is None:
+            merged[key] = article
+            continue
+        winner = article if rank(article) >= rank(previous) else previous
+        if winner is article and article.get("sourceId") == previous.get("sourceId"):
+            winner = {**article, "id": previous["id"]}
+        article_candidate_ledger.record_duplicate(previous, winner)
+        article_candidate_ledger.record_duplicate(article, winner)
+        merged[key] = winner
+    unique_urls = list(merged.values())
+    article_candidate_ledger.record_stage("canonical-url-dedup", [*old, *new], unique_urls)
+    by_url: dict[str, dict[str, Any]] = {}
+    for article in sorted(unique_urls, key=rank, reverse=True):
+        key = canonical_article_url(article)
+        if key in by_url:
+            article_candidate_ledger.record_duplicate(article, by_url[key])
+        else:
+            by_url[key] = article
+    canonical = list(by_url.values())
+    article_candidate_ledger.record_stage("snapshot-url-dedup", unique_urls, canonical)
+    by_title: dict[str, dict[str, Any]] = {}
+    for article in sorted(canonical, key=rank, reverse=True):
+        key = _title_fingerprint(article)
+        if key in by_title:
+            article_candidate_ledger.record_duplicate(article, by_title[key])
+        else:
+            by_title[key] = article
+    unique = list(by_title.values())
+    article_candidate_ledger.record_stage("title-dedup", canonical, unique)
+    return unique
+
+
+def apply_adaptive_source_limits(
+    articles: list[dict[str, Any]], incoming: list[dict[str, Any]],
+    statuses: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Apply existing adaptive-source history bounds to eligible rows only."""
+    try:
+        from .adaptive_public_sources import DEFAULT_HISTORY_LIMIT
+    except ImportError:
+        from adaptive_public_sources import DEFAULT_HISTORY_LIMIT
+    limits = {}
+    for status in statuses:
+        if (status.get("adapter") == "adaptive-public-v1"
+                and not status.get("publisherHandoff")
+                and not status.get("publicationWithheld")
+                and status.get("status") in {"ok", "partial"}
+                and int(status.get("accepted", 0) or 0) > 0):
+            try:
+                limit = int(status.get("historyLimit", DEFAULT_HISTORY_LIMIT) or DEFAULT_HISTORY_LIMIT)
+            except (TypeError, ValueError):
+                limit = DEFAULT_HISTORY_LIMIT
+            limits[status["id"]] = max(1, min(60, limit))
+    seen: Counter[str] = Counter()
+    retained = []
+    for article in articles:
+        source_id = article.get("sourceId", "")
+        if source_id in limits and not article.get("curated"):
+            if seen[source_id] >= limits[source_id]:
+                continue
+            seen[source_id] += 1
+        retained.append(article)
+    return retained
+
+
+def process_refresh_candidates(
+    existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
+    statuses: list[dict[str, Any]], observation_at: str,
+    *, ledger: article_candidate_ledger.CandidateLedger | None = None,
+) -> tuple[list[dict[str, Any]], article_candidate_ledger.CandidateLedger]:
+    """Process rolling source windows before applying global retention."""
+    ledger = ledger or article_candidate_ledger.CandidateLedger(observation_at)
+    ledger.add(existing, "baseline")
+    ledger.add(incoming, "crawl-accepted")
+    token = article_candidate_ledger.ACTIVE.set(ledger)
+    try:
+        staged = replace_source_batches(existing, incoming, statuses)
+        ledger.stage("source-policy", [*existing, *incoming], staged)
+        approved = repair_media_company_attribution(staged)
+        ledger.stage("classification-and-publication", staged, approved)
+        baseline_keys = {
+            article_candidate_ledger.identity(row) for row in existing
+        }
+        old = [row for row in approved
+               if article_candidate_ledger.identity(row) in baseline_keys
+               and row.get("lastVerifiedAt") != observation_at]
+        new = [row for row in approved
+               if article_candidate_ledger.identity(row) not in baseline_keys
+               or row.get("lastVerifiedAt") == observation_at]
+        unique = merge_approved_articles(old, new)
+        clustered = post_publication_dedup(unique)
+        ledger.stage("event-dedup", unique, clustered)
+        ranked = sorted(
+            clustered,
+            key=lambda row: (
+                row.get("publishedAt", ""), int(row.get("importance", 0)),
+                row.get("id", ""),
+            ),
+            reverse=True,
+        )
+        bounded = apply_adaptive_source_limits(ranked, incoming, statuses)
+        ledger.stage("adaptive-source-retention", ranked, bounded)
+        retained = bounded[:MAX_ARTICLES]
+        ledger.stage("capacity-retention", bounded, retained)
+        for status in statuses:
+            if status.get("adapter") == "adaptive-public-v1" and not status.get("publisherHandoff"):
+                source_id = status.get("id")
+                source_incoming = [row for row in incoming if row.get("sourceId") == source_id]
+                source_retained = [row for row in retained if row.get("sourceId") == source_id]
+                incoming_urls = {normalize_url(row["source"]["url"]) for row in source_incoming}
+                previous = sum(normalize_url(row["source"]["url"]) not in incoming_urls
+                               for row in source_retained)
+                status["newAccepted"] = len(source_incoming)
+                status["retainedCount"] = len(source_retained)
+                if previous:
+                    status["retainedPrevious"] = True
+                    status["retainedPreviousCount"] = previous
+                else:
+                    status.pop("retainedPrevious", None)
+                    status.pop("retainedPreviousCount", None)
+        if any("candidateCount" in row for row in statuses):
+            try:
+                from .source_performance import annotate_publication_metrics
+            except ImportError:
+                from source_performance import annotate_publication_metrics
+            annotate_publication_metrics(
+                incoming, retained, statuses,
+                withheld_source_ids={
+                    row["id"] for row in statuses if row.get("publicationWithheld")
+                },
+            )
+        return retained, ledger
+    finally:
+        article_candidate_ledger.ACTIVE.reset(token)
 
 
 def merge_source_status(
@@ -2253,6 +2547,11 @@ def main() -> int:
         action="store_true",
         help="Validate the current snapshot without fetching or writing.",
     )
+    parser.add_argument(
+        "--rolling-retention",
+        action="store_true",
+        help="Use the staged rolling-window pipeline; initially for frequent news refresh.",
+    )
     args = parser.parse_args()
 
     config = load_config()
@@ -2276,6 +2575,9 @@ def main() -> int:
     errors: list[str] = []
     selected = _selected_groups(args.source)
     user_agent = os.environ.get("SEC_USER_AGENT", "").strip() or DEFAULT_USER_AGENT
+    raw_ledger = (article_candidate_ledger.CandidateLedger(observation_at)
+                  if args.rolling_retention and not args.offline else None)
+    raw_token = article_candidate_ledger.RAW_ACTIVE.set(raw_ledger)
 
     if not args.offline:
         for group in selected:
@@ -2308,16 +2610,24 @@ def main() -> int:
             except Exception as exc:
                 errors.append(f"{group}: {type(exc).__name__}: {exc}")
 
+    article_candidate_ledger.RAW_ACTIVE.reset(raw_token)
+    ledger = None
     if args.offline:
         merged = merge_articles([], existing_articles)
     else:
         incoming = apply_incoming_observations(
             existing_articles, incoming, observation_at
         )
-        merged = replace_source_batches(
-            existing_articles, incoming, new_statuses
-        )
-    merged = repair_media_company_attribution(merged)
+        if args.rolling_retention:
+            merged, ledger = process_refresh_candidates(
+                existing_articles, incoming, new_statuses, observation_at, ledger=raw_ledger
+            )
+        else:
+            merged = replace_source_batches(
+                existing_articles, incoming, new_statuses
+            )
+    if ledger is None:
+        merged = repair_media_company_attribution(merged)
     source_status = merge_source_status(
         payload.get("sourceStatus", []), new_statuses
     )
@@ -2337,6 +2647,8 @@ def main() -> int:
         "errors": errors,
     }
     if not quality["passed"]:
+        if ledger is not None:
+            ledger.finish(existing_articles, "quality-gate-failed-baseline-retained")
         print("Quality gate failed; previous snapshot retained.", file=sys.stderr)
         print(json.dumps({"result": result, "qualityGate": quality}, ensure_ascii=False))
         return 1
@@ -2347,6 +2659,8 @@ def main() -> int:
         source_status=source_status,
         quality_gate=quality,
     )
+    if ledger is not None:
+        ledger.finish(merged, "crawler-snapshot-written")
     print(json.dumps(result, ensure_ascii=False))
     if not args.offline and not incoming:
         return 1

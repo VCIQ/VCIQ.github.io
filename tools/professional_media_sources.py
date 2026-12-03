@@ -10,10 +10,16 @@ a section path, against that path as well.
 from __future__ import annotations
 
 import copy
+from functools import wraps
 import json
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 from urllib.parse import urlsplit
+
+try:
+    from .article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_raw
+except ImportError:
+    from article_candidate_ledger import RAW_ACTIVE, DISCOVERY_ACTIVE, record_adapter, record_raw
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "config" / "professional_technology_media_sources.json"
@@ -264,20 +270,34 @@ def _dedupe_attributed(
     rows: Sequence[dict[str, Any]],
     crawler: Any,
     limit: int,
+    *, audit: bool = False, source_id: str = "",
 ) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for article in articles:
+    seen: dict[str, dict[str, Any]] = {}
+    decisions: list[tuple[int, dict[str, Any], str, dict[str, Any] | None]] = []
+    for ordinal, article in enumerate(articles, 1):
+        if len(result) >= limit:
+            if not audit:
+                break
+            decisions.append((ordinal, article, "adapter-cap-not-evaluated", None))
+            continue
         attributed = attribute_article(article, rows)
         if not attributed:
+            if audit:
+                decisions.append((ordinal, article, "outside-registry", None))
             continue
         url = crawler.normalize_url(_article_url(attributed))
         if not url or url in seen:
+            if audit:
+                decisions.append((ordinal, article, "duplicate-url" if url else "missing-url", seen.get(url)))
             continue
         result.append(attributed)
-        seen.add(url)
-        if len(result) >= limit:
-            break
+        seen[url] = attributed
+        if audit:
+            decisions.append((ordinal, article, "selected", attributed))
+    for ordinal, article, decision, representative in decisions:
+        record_adapter("professional-media-final-selection", source_id, ordinal,
+                       article, decision, representative)
     return result
 
 
@@ -387,38 +407,64 @@ def crawl_professional_source(
                 failures += 1
                 errors.append(f"feed {type(exc).__name__}: {exc}")
 
-        candidates = generic.discover_candidates(
-            source_url,
-            body,
-            keywords,
-            limit=candidate_limit,
-        )
+        token = DISCOVERY_ACTIVE.set((spec["id"], "professional-media-link-discovery"))
+        try:
+            candidates = generic.discover_candidates(
+                source_url,
+                body,
+                keywords,
+                limit=candidate_limit,
+            )
+        finally:
+            DISCOVERY_ACTIVE.reset(token)
         if candidates:
             strategies.append("original-articles")
-        for candidate in candidates:
+        for ordinal, candidate in enumerate(candidates, 1):
             if len(attributed) >= max_items:
-                break
+                if RAW_ACTIVE.get() is None:
+                    break
+                record_raw(spec["id"], ordinal, "", candidate,
+                           "source-item-cap-not-evaluated", parser="professional-media-html")
+                continue
+            fetched = False
+            article = None
+            decision = "detail-fetch-error"
             try:
+                detail_body = crawler.fetch_text(candidate, user_agent, timeout=timeout, attempts=attempts)
+                fetched = True
                 article = generic.parse_article(
                     runtime_spec,
                     candidate,
-                    crawler.fetch_text(
-                        candidate,
-                        user_agent,
-                        timeout=timeout,
-                        attempts=attempts,
-                    ),
+                    detail_body,
                     crawler,
                     keywords,
                 )
                 scanned += 1
+                decision = "parser-accepted" if article else "detail-parse-rejected"
                 if article:
                     collected.append(article)
                     attributed = _dedupe_attributed(collected, rows, crawler, max_items)
             except Exception as exc:
                 failures += 1
                 errors.append(f"article {type(exc).__name__}: {exc}")
+                if not article:
+                    decision = "detail-processing-error" if fetched else "detail-fetch-error"
+            record_raw(spec["id"], ordinal, str(article.get("title") or "") if article else "",
+                       candidate, decision, article, parser="professional-media-html")
 
+    if RAW_ACTIVE.get() is not None:
+        # Audit the final collected batch only once. Never replace the actual
+        # selection if this observation pass encounters an unexpected error.
+        try:
+            audit_result = _dedupe_attributed(collected, rows, crawler, max_items,
+                                              audit=True, source_id=spec["id"])
+        except Exception:
+            for ordinal, article in enumerate(collected, 1):
+                record_adapter("professional-media-final-selection", spec["id"], ordinal,
+                               article, "selection-audit-error")
+        else:
+            if audit_result != attributed:
+                raise RuntimeError("professional media audit selection differs from actual selection")
     rejected = max(0, len(collected) - len(attributed))
     if attributed and failures == 0:
         status_name = "ok"
@@ -468,16 +514,21 @@ def install(crawler: Any, generic: Any | None = None) -> None:
 
     original_parse = crawler.parse_feed_items
     if not getattr(original_parse, "_professional_media_attribution", False):
+        @wraps(original_parse)
         def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             articles = original_parse(body, spec)
             rows = spec.get("professionalMedia")
             if not isinstance(rows, list):
                 return articles
-            return [
-                attributed
-                for article in articles
-                if (attributed := attribute_article(article, rows)) is not None
-            ]
+            result = []
+            for ordinal, article in enumerate(articles, 1):
+                attributed = attribute_article(article, rows)
+                record_adapter("professional-media-rss-attribution", str(spec.get("id") or ""),
+                               ordinal, article, "selected" if attributed is not None else "outside-registry",
+                               attributed)
+                if attributed is not None:
+                    result.append(attributed)
+            return result
 
         setattr(parse_feed_items, "_professional_media_attribution", True)
         crawler.parse_feed_items = parse_feed_items

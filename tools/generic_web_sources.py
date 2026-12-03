@@ -11,8 +11,16 @@ from urllib.parse import quote_plus, urljoin, urlsplit
 
 try:
     from .article_body_summary import article_body_summary
+    from .article_candidate_ledger import (
+        RAW_ACTIVE, DISCOVERY_ACTIVE, record_discovery, record_raw,
+        record_html_attempt, record_url_selection,
+    )
 except ImportError:
     from article_body_summary import article_body_summary
+    from article_candidate_ledger import (
+        RAW_ACTIVE, DISCOVERY_ACTIVE, record_discovery, record_raw,
+        record_html_attempt, record_url_selection,
+    )
 
 LANGUAGES = {"zh-Hans", "zh-Hant", "en", "multi"}
 PUBLIC_SUFFIXES = {
@@ -373,19 +381,25 @@ def discover_candidates(
     for order, (href, label) in enumerate(parser.links):
         url = urljoin(source_url, html.unescape(href)).split("#", 1)[0].rstrip("/")
         path = urlsplit(url).path.casefold()
-        if (
-            not url.startswith(("http://", "https://"))
-            or not _same_site(url, source_url)
-            or url in seen
-        ):
+        if not url.startswith(("http://", "https://")):
+            record_discovery(order + 1, url, "non-http-link")
+            continue
+        if not _same_site(url, source_url):
+            record_discovery(order + 1, url, "outside-source-site")
+            continue
+        if url in seen:
+            record_discovery(order + 1, url, "duplicate-url")
             continue
         if any(value in path for value in BAD_PATHS):
+            record_discovery(order + 1, url, "non-content-path")
             continue
         if kind == "youtube" and not any(
             value in path for value in ("/watch", "/shorts/", "/live/")
         ):
+            record_discovery(order + 1, url, "non-content-path")
             continue
         if kind == "bilibili" and "/video/" not in path:
+            record_discovery(order + 1, url, "non-content-path")
             continue
         combined = f"{label} {path}".casefold()
         score = 6 if any(value in path for value in ARTICLE_PATHS) else 0
@@ -398,7 +412,13 @@ def discover_candidates(
         if score >= 4:
             scored.append((score, -order, url))
             seen.add(url)
+        else:
+            record_discovery(order + 1, url, "below-link-score")
     scored.sort(reverse=True)
+    if RAW_ACTIVE.get() is not None:
+        for index, (_, order, url) in enumerate(scored):
+            record_discovery(-order + 1, url,
+                             "selected" if index < limit else "link-budget-not-selected")
     return [url for _, _, url in scored[:limit]]
 
 
@@ -448,18 +468,17 @@ def parse_article(
     )
     summary = article_body_summary(body, 700)
     published = crawler.normalize_date(crawler._published_value(parser, body))
-    if (
-        not title
-        or not published
-        or not crawler._matches_keywords(
+    if not title or not published or not crawler._matches_keywords(
             title,
             summary,
             keywords,
             title_only=bool(spec.get("strictTitleKeywords")),
-        )
-    ):
+        ):
+        record_raw(str(spec.get("id") or ""), 0, title, url,
+                   "missing-title" if not title else "invalid-or-missing-date" if not published else "keyword-mismatch",
+                   parser="generic-html-parser")
         return None
-    return crawler._external_article(
+    article = crawler._external_article(
         spec,
         title=title,
         summary=summary,
@@ -471,6 +490,9 @@ def parse_article(
         company=spec.get("company") or None,
         company_slug=spec.get("companySlug") or None,
     )
+    record_raw(str(spec.get("id") or ""), 0, title, url, "parser-accepted",
+               article, parser="generic-html-parser")
+    return article
 
 
 def search_feed_url(
@@ -645,24 +667,44 @@ def crawl_generic_source(
                 scanned += 1
             except Exception as exc:
                 errors.append(f"feed {type(exc).__name__}: {exc}")
-        for candidate in discover_candidates(source_url, body, keywords):
+        token = DISCOVERY_ACTIVE.set((spec["id"], "generic-web-link-discovery"))
+        try:
+            candidates = discover_candidates(source_url, body, keywords)
+        finally:
+            DISCOVERY_ACTIVE.reset(token)
+        for ordinal, candidate in enumerate(candidates, 1):
             if len(items) >= max_items:
-                break
+                if RAW_ACTIVE.get() is None:
+                    break
+                record_html_attempt(spec["id"], ordinal, candidate, "source-item-cap-not-evaluated",
+                                    parser="generic-web-html-attempt")
+                continue
+            fetched = False
+            article = None
+            decision = "detail-fetch-error"
             try:
+                detail_body = crawler.fetch_text(candidate, user_agent, attempts=1)
+                fetched = True
                 article = parse_article(
                     runtime_spec,
                     candidate,
-                    crawler.fetch_text(candidate, user_agent, attempts=1),
+                    detail_body,
                     crawler,
                     keywords,
                 )
                 scanned += 1
+                decision = "detail-accepted" if article else "detail-parse-rejected"
                 if article:
                     items.append(article)
             except Exception as exc:
                 errors.append(f"article {type(exc).__name__}: {exc}")
+                decision = "detail-processing-error" if fetched else "detail-fetch-error"
+            record_html_attempt(spec["id"], ordinal, candidate, decision, article,
+                                parser="generic-web-html-attempt")
 
+    before = items
     items = _dedupe(items, crawler)
+    record_url_selection("generic-web-pre-search-selection", spec["id"], before, items, crawler)
     if len(items) < max_items:
         try:
             fallback = search_feed_url(source_url, keywords, language)
@@ -683,7 +725,9 @@ def crawl_generic_source(
         except Exception as exc:
             errors.append(f"search {type(exc).__name__}: {exc}")
 
+    before = items
     items = _dedupe(items, crawler)[:max_items]
+    record_url_selection("generic-web-final-selection", spec["id"], before, items, crawler)
     status = (
         "ok"
         if items and not errors

@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""Read-only direct-evidence pilot for reviewed watchlist source URLs.
+
+These are explicitly selected evidence documents, not an automatically
+resolved RSS batch, an exhaustive news crawl or verified financing events.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+try:
+    from . import crawl_articles as crawler
+    from . import crawl_with_tracking as tracking
+    from . import audit_institution_news_live as institution
+    from . import adaptive_public_sources as transport
+    from .article_candidate_ledger import private_ledger_path, write_private_ledger
+    from .validate_prelisting_track_routes import TARGETS, validate
+except ImportError:
+    import crawl_articles as crawler
+    import crawl_with_tracking as tracking
+    import audit_institution_news_live as institution
+    import adaptive_public_sources as transport
+    from article_candidate_ledger import private_ledger_path, write_private_ledger
+    from validate_prelisting_track_routes import TARGETS, validate
+
+
+EVIDENCE = (
+    {"company": "凌川科技", "kind": "publisher-article", "parser": "qiming",
+     "url": "https://www.qimingvc.com/en/node/7704",
+     "markers": ("凌川科技", "10亿元", "B轮融资", "联合领投")},
+    {"company": "仁烁光能", "kind": "university-article", "parser": "nju",
+     "url": "https://eng.nju.edu.cn/d5/e5/c4967a841189/page.htm",
+     "markers": ("仁烁光能", "钙钛矿", "22%")},
+    {"company": "DeepSeek", "kind": "repository-update", "parser": "readme",
+     "url": "https://raw.githubusercontent.com/DeepSeek-ai/FlashMLA/main/README.md",
+     "markers": ("Update of Ascend Attention Kernels", "98.5%", "Ascend 950")},
+    {"company": "北辰航天", "kind": "transaction-adviser-article", "parser": "deheheng",
+     "url": "https://deheheng.com/zhCN/dynamic/news/2124702525044858881",
+     "markers": ("北辰航天", "数千万元", "天使++轮融资"),
+     "expectedDate": "2026-11-21", "scope": "reported-financing-not-closing-date",
+     "priorSourceId": "beichen_legal"},
+    {"company": "诺瓦聚变", "kind": "investor-visit-article", "parser": "huacontrol",
+     "url": "https://www.thcapital.com.cn/article/371.html",
+     "markers": ("诺瓦聚变", "华控基金", "深度调研"),
+     "bodyMarkers": ("累计融资24亿元", "此后多轮投资"),
+     "expectedDate": "2026-11-04", "scope": "historical-portfolio-context-not-new-round",
+     "priorSourceId": "remaining-five-nova-huacontrol"},
+    {"company": "芯联动力", "kind": "investor-financing-report", "parser": "zjfh",
+     "url": "https://www.zjfh.cn/newsDetail_6_1410",
+     "markers": ("芯联动力", "近20亿元", "C轮融资"),
+     "bodyMarkers": ("芯联动力科技（绍兴）有限公司", "近20亿元", "C轮"),
+     "expectedDate": "2026-11-04", "scope": "reported-round-not-new-investor-participation",
+     "priorSourceId": "xin_zhejiang"},
+    {"company": "蓝点触控", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571956.shtml",
+     "markers": ("蓝点触控", "D3轮", "数亿元"),
+     "bodyMarkers": ("蓝点触控", "D3轮", "数亿元"),
+     "expectedDate": "2026-11-17", "scope": "reported-round-separate-from-cumulative-financing",
+     "priorSourceId": "fixed-45"},
+    {"company": "趋境科技", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202610/570810.shtml",
+     "markers": ("趋境科技", "超13亿", "B轮融资"),
+     "bodyMarkers": ("趋境科技", "超13亿", "B轮融资"),
+     "expectedDate": "2026-10-26", "scope": "reported-round-separate-from-annual-total",
+     "priorSourceId": "fixed-51"},
+    {"company": "九天睿芯", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202601/559828.shtml",
+     "markers": ("九天睿芯", "B+轮融资"),
+     "bodyMarkers": ("九天睿芯", "B+轮融资", "长胜产业协同"),
+     "expectedDate": "2026-01-13", "scope": "reported-round-amount-undisclosed",
+     "priorSourceId": "fixed-02"},
+    {"company": "墨芯人工智能", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571246.shtml",
+     "markers": ("墨芯人工智能", "近10亿", "C+轮融资"),
+     "bodyMarkers": ("墨芯", "近10亿元人民币C+轮融资", "两轮累计融资近20亿元"),
+     "expectedDate": "2026-11-03", "scope": "reported-cplus-not-earlier-c-round-or-cumulative",
+     "priorSourceId": "fixed-19"},
+    {"company": "零一万物", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202610/571098.shtml",
+     "markers": ("零一万物", "国资"),
+     "bodyMarkers": ("零一万物与杭州市、临平区达成合作", "向零一万物投资数亿元"),
+     "expectedDate": "2026-10-30", "scope": "reported-investment-cooperation-not-confirmed-closing-or-round",
+     "priorSourceId": "fixed-58"},
+    {"company": "天链测控", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571210.shtml",
+     "markers": ("天链测控", "B+轮融资"),
+     "bodyMarkers": ("天链测控", "B+轮融资", "火星人领投", "财通创新", "广科创投"),
+     "expectedDate": "2026-11-02", "scope": "reported-round-amount-undisclosed",
+     "priorSourceId": "tianlian_bplus"},
+    {"company": "泉智博", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202609/568555.shtml",
+     "markers": ("泉智博", "数亿元B轮融资"),
+     "bodyMarkers": ("泉智博", "数亿元B轮融资", "毅达资本", "国泰海通开元", "西证股权"),
+     "expectedDate": "2026-09-05", "scope": "reported-round-not-prior-round-investors",
+     "priorSourceId": "fixed-28"},
+    {"company": "寒序科技", "kind": "university-article", "parser": "pku",
+     "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm",
+     "markers": ("寒序科技", "千万级融资"),
+     "bodyMarkers": ("寒序科技", "千万级融资", "彼岸时代", "源合资本"),
+     "expectedDate": "2026-03-17", "scope": "historical-retelling-possible-event-date-unresolved",
+     "priorSourceId": "hanxu_pku_20260317_date_ambiguity"},
+    {"company": "亿铸科技", "kind": "professional-media-article", "parser": "donews",
+     "url": "https://www.donews.com/news/detail/1/6752119.html",
+     "markers": ("亿铸科技", "超10亿元融资"),
+     "bodyMarkers": ("亿铸科技", "宣布完成超10亿元融资"),
+     "expectedDate": "2026-10-23", "scope": "reported-financing-round-and-current-investors-undisclosed",
+     "priorSourceId": "fixed-04"},
+    {"company": "聚时科技", "kind": "professional-media-article", "parser": "chinaventure",
+     "url": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
+     "markers": ("聚时科技", "数亿元人民币股权融资"),
+     "bodyMarkers": ("聚时科技完成数亿元C轮融资", "财通资本", "益华资本", "日联科技", "吉力创投"),
+     "expectedDate": "2026-11-05", "scope": "reported-c-round-not-prior-b-round-or-closing-date",
+     "priorSourceId": "fixed-35"},
+    {"company": "瑞启深空", "kind": "professional-media-article", "parser": "36kr",
+     "url": "https://www.36kr.com/p/4038309503997065",
+     "markers": ("瑞启深空", "超亿元天使+轮融资"),
+     "bodyMarkers": ("瑞启深空", "超亿元天使+轮融资", "东吴创新领投"),
+     "expectedDate": "2026-10-23", "scope": "reported-angel-plus-not-cumulative-or-prior-angel",
+     "priorSourceId": "ruiqi_angelplus"},
+    {"company": "开源中国", "kind": "republication", "parser": "cyol",
+     "url": "https://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html",
+     "markers": ("开源中国", "战略合作"),
+     "bodyMarkers": ("超智算科技", "共绩科技", "开源中国", "战略合作"),
+     "expectedDate": "2026-08-22", "scope": "nonfinancing-cooperation-shared-resource",
+     "priorSourceId": "fixed-22", "evidenceClass": "republication-context",
+     "priorUrl": "http://news.cyol.com/gb/keji/articles/2026-08/22/content_Q4mM8QfpM0.html"},
+    {"company": "普莱信智能", "kind": "database-derived-republication", "parser": "qq",
+     "url": "https://news.qq.com/rain/a/20240529A0927500",
+     "markers": ("普莱信智能", "D轮融资", "复朴投资"),
+     "bodyMarkers": ("普莱信智能", "D轮融资", "天眼查APP", "融资额未披露"),
+     "expectedDate": "2024-05-29", "scope": "historical-outside-window-database-derived",
+     "priorSourceId": "fixed-24", "evidenceClass": "database-derived-context"},
+    {"company": "沐创集成电路", "kind": "professional-media-article", "parser": "cls",
+     "url": "https://www.cls.cn/detail/2465470",
+     "markers": ("沐创集成电路", "数亿元B轮融资"),
+     "bodyMarkers": ("沐创集成电路", "数亿元B轮融资", "联想创投", "清控银杏"),
+     "expectedDate": "2026-08-26", "scope": "reported-b-round-not-bplus-lead",
+     "priorSourceId": "mucse_b_report", "evidenceClass": "media-report"},
+    {"company": "知行机器人", "kind": "media-report-of-disclosure", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
+     "markers": ("知行机器人", "800万元", "1.1976%"),
+     "bodyMarkers": ("知行机器人", "800万元", "1.1976%"),
+     "expectedDate": "2026-11-24", "scope": "single-investor-contribution-not-round-total",
+     "priorSourceId": "fixed-31", "evidenceClass": "media-report"},
+    {"company": "辉羲智能", "kind": "media-report-of-disclosure", "parser": "sina-desktop",
+     "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-10-26/doc-iniwnzec5768814.shtml",
+     "markers": ("辉羲智能", "首程控股"),
+     "bodyMarkers": ("首程资本", "所管理的基金", "北京辉羲科技股份有限公司"),
+     "expectedDate": "2026-10-26", "scope": "managed-fund-not-parent-direct-subscription",
+     "priorSourceId": "prior-supplement-13", "evidenceClass": "media-report"},
+    {"company": "量晶科技", "kind": "republication", "parser": "sina-desktop",
+     "url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuqvs6568319.shtml",
+     "markers": ("量晶科技", "数亿元多轮融资"),
+     "bodyMarkers": ("上海量晶万维科技有限公司", "天使轮", "天使+轮", "Pre-A轮", "东方嘉富"),
+     "expectedDate": "2026-10-28", "scope": "multi-round-cumulative-not-single-round",
+     "priorSourceId": "liangjing_ssn", "evidenceClass": "republication-context"},
+    {"company": "霖鼎光学", "kind": "database-derived-republication", "parser": "sohu",
+     "url": "https://m.sohu.com/a/1096237354_121319643",
+     "markers": ("霖鼎光学", "C+轮融资"),
+     "bodyMarkers": ("霖鼎光学", "C+轮融资", "天眼查APP", "融资额未披露"),
+     "expectedDate": "2026-11-02", "scope": "database-derived-unconfirmed-round",
+     "priorSourceId": "linding_cplus_database_derived_story", "evidenceClass": "database-derived-context"},
+    {"company": "光梓科技", "kind": "database-derived-weekly-report", "parser": "sohu",
+     "url": "https://m.sohu.com/a/1096504219_546816",
+     "markers": ("上海融资周报",),
+     "bodyMarkers": ("光梓科技完成E轮融资", "张通社Link数据库", "10月27日，光梓科技"),
+     "expectedDate": "2026-11-03", "scope": "database-derived-e-vs-dplus-conflict-no-amount",
+     "priorSourceId": "guangzi_20261103_zhangtong_weekly_e", "evidenceClass": "database-derived-context"},
+    {"company": "诺顶智能", "kind": "issuer-technical-article", "parser": "top-leading",
+     "url": "https://www.top-leading.com/newsinfo-284.html",
+     "markers": ("SOC分选设备", "封测自动化"),
+     "bodyMarkers": ("SOC分选设备", "半导体封装与测试"),
+     "expectedDate": "2026-11-20", "scope": "technical-background-not-financing",
+     "priorSourceId": "nuoding_official_news_202611_checked", "evidenceClass": "issuer-technical-context",
+     "priorUrl": "https://www.top-leading.com/news.html"},
+)
+MAX_BYTES = 2_000_000
+
+
+def watched_names(config):
+    validate(config)
+    return {name for track in config["tracks"]
+            if track.get("slug") in TARGETS and track.get("enabled", True)
+            for name in track["sampleCompanies"]}
+
+
+def inventory(config, official):
+    """Exact registry-name/alias matches are leads, not verified live coverage."""
+    names = watched_names(config)
+    matches = set()
+    for row in official.get("companies", []):
+        if not row.get("newsUrls"):
+            continue
+        aliases = {str(v).strip().casefold() for v in [row.get("name"), *row.get("aliases", [])]}
+        matches.update(name for name in names if name.casefold() in aliases)
+    seeded = {row["company"] for row in EVIDENCE} & names
+    return {"watchlistCompanies": len(names), "selectedDirectEvidenceCompanies": len(seeded),
+            "registryExactMatchCompanies": len(matches),
+            "registryExactMatchNames": sorted(matches),
+            "remainingWithoutSelectedEvidence": len(names - seeded)}
+
+
+class NjuDateParser(crawler.ArticleHTMLParser):
+    DATE_CONTAINER_NAMES = {"arti_update"}
+
+
+def valid_date(value):
+    return value if crawler.normalize_date(value) == value else None
+
+
+def scoped_text(body, marker, *, required_classes=()):
+    """One unique text field from an explicit class token; never page-wide dates."""
+    class FieldParser(crawler.ArticleHTMLParser):
+        DATE_CONTAINER_NAMES = {marker.casefold()}
+        def handle_starttag(self, tag, attrs):
+            if required_classes:
+                classes = set((dict(attrs).get("class") or "").split())
+                if not {marker, *required_classes}.issubset(classes):
+                    attrs = [(key, " ".join(token for token in (value or "").split()
+                                           if token.casefold() != marker.casefold()))
+                             if key in {"class", "id"} else (key, value)
+                             for key, value in attrs]
+            super().handle_starttag(tag, attrs)
+    parser = FieldParser()
+    parser.feed(body)
+    values = set(parser.date_values)
+    return next(iter(values)) if len(values) == 1 else ""
+
+
+def adviser_fields(body):
+    """Read the publisher's Next.js article data without executing JavaScript."""
+    scripts = re.findall(
+        r'<script\b[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script\s*>',
+        body, re.S | re.I,
+    )
+    if len(scripts) != 1:
+        return "", None, ""
+    try:
+        stack = [json.loads(scripts[0])]
+    except ValueError:
+        return "", None, ""
+    found = []
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if all(isinstance(node.get(k), str) for k in ("articleTitle", "sendTime", "articleBody")):
+                found.append(node)
+            stack.extend(node.values())
+        elif isinstance(node, list):
+            stack.extend(node)
+    if len(found) != 1:
+        return "", None, ""
+    row = found[0]
+    title = scoped_text(body, "print-sub-title")
+    if not title or title != crawler.clean_title(row["articleTitle"]):
+        return "", None, ""
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", row["sendTime"])
+    date_value = valid_date(match[1]) if match else None
+    return title, date_value, scoped_text(body, "print-body")
+
+
+def participant_fields(parser, body):
+    if parser == "deheheng":
+        return adviser_fields(body)
+    if parser == "huacontrol":
+        title = scoped_text(body, "newsDetTit")
+        date_text = scoped_text(body, "newsDeTime")
+        match = re.fullmatch(r"发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2})(?:\s*分享\s*[：:])?", date_text)
+        return title, valid_date(match[1]) if match else None, scoped_text(body, "newsDeBot")
+    title = scoped_text(body, "t1", required_classes=("f_32", "fbd"))
+    date_text = scoped_text(body, "tim")
+    match = re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_text)
+    return title, valid_date(date_text) if match else None, scoped_text(body, "edit")
+
+
+def pedaily_fields(body):
+    """Original publisher metadata and news-content only, never AI summaries."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    title = scoped_text(body, "newstitle")
+    if not title or title != page.text("h1"):
+        return "", None, ""
+    # Require the actual publication-time metadata and a valid timezone-aware
+    # timestamp, not modified_time, the URL path, or a date in the AI summary.
+    try:
+        timestamp = datetime.fromisoformat(page.meta.get("article:published_time", ""))
+        date_value = valid_date(timestamp.date().isoformat()) if timestamp.tzinfo else None
+    except ValueError:
+        date_value = None
+    return title, date_value, scoped_text(body, "news-content")
+
+
+def compact(value):
+    return re.sub(r"\s+", "", value).casefold()
+
+
+def explicit_timestamp_date(value):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?", value):
+        return None
+    try:
+        return valid_date(datetime.fromisoformat(value).date().isoformat())
+    except ValueError:
+        return None
+
+
+def final_cohort_fields(parser, body):
+    """Use only the observed publisher's headline, publication field and body."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    if parser == "cyol":
+        shown = scoped_text(body, "NewsArticlePubDay")
+        meta = page.meta.get("publishdate", "")
+        return page.text("h1"), valid_date(meta) if meta and meta == shown else None, scoped_text(body, "art_geshi")
+    if parser == "cls":
+        class DateFields(crawler.ArticleHTMLParser):
+            DATE_CONTAINER_NAMES = {"m-r-10"}
+        dates = DateFields()
+        dates.feed(body)
+        values = set()
+        for value in dates.date_values:
+            match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2} 星期[一二三四五六日天]", value)
+            if match:
+                values.add(valid_date(match[1]))
+        return scoped_text(body, "article-title"), next(iter(values)) if len(values) == 1 else None, scoped_text(body, "detail-content")
+    if parser == "top-leading":
+        stamp = scoped_text(body, "newsDate")
+        return scoped_text(body, "newsTit"), valid_date(stamp) if stamp else None, scoped_text(body, "newsTextBox")
+    title_field, body_field, metadata = {
+        "qq": ("article-title", "article-content", "article:published_time"),
+        "sina-mobile": ("art_tit_h1", "art_content", "article:published_time"),
+        "sina-desktop": ("main-title", "artibody", "article:published_time"),
+        "sohu": ("title-info", "articleContent", "og:release_date"),
+    }[parser]
+    title = scoped_text(body, title_field)
+    stamp = explicit_timestamp_date(page.meta.get(metadata, ""))
+    # A second explicitly labelled publication date, when present, must agree
+    # at day granularity. Modified timestamps are deliberately not used.
+    if parser.startswith("sina"):
+        alternate = page.meta.get("og:published_time" if parser == "sina-mobile" else "bytedance:published_time")
+        if alternate and explicit_timestamp_date(alternate) != stamp:
+            stamp = None
+    return title if title == page.text("h1") else "", stamp, scoped_text(body, body_field)
+
+
+def additional_publisher_fields(parser, body):
+    """Read explicit publisher fields, keeping conflicting timestamps held."""
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    if parser == "pku":
+        title = scoped_text(body, "shareTitle")
+        date_text = scoped_text(body, "date")
+        visible = re.fullmatch(r"\|\s*日期\s*[：:]\s*(\d{4}-\d{2}-\d{2})", date_text)
+        metadata = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", page.meta.get("pubdate", ""))
+        if not title or title != page.meta.get("articletitle") or not visible or not metadata:
+            return "", None, "", None
+        return title, valid_date(visible[1]), scoped_text(body, "articleDiv"), valid_date(metadata[1])
+    if parser == "donews":
+        date_text = scoped_text(body, "general-info-left")
+        match = re.fullmatch(r"[^\d]+\s+(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}", date_text)
+        return scoped_text(body, "general-content-title"), valid_date(match[1]) if match else None, scoped_text(body, "general-article"), None
+    if parser == "chinaventure":
+        date_text = scoped_text(body, "article_resource")
+        match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}\s+分钟\s+\d+\s+阅读需\s+\d+\s+字数", date_text)
+        return page.text("h1"), valid_date(match[1]) if match else None, scoped_text(body, "article_container"), None
+    if parser == "36kr":
+        title = scoped_text(body, "article-title")
+        if title != page.text("h1"):
+            return "", None, "", None
+        visible = re.fullmatch(r"·\s*(\d{4})年(\d{2})月(\d{2})日 \d{2}:\d{2}", scoped_text(body, "item-time"))
+        date_value = valid_date("-".join(visible.groups())) if visible else None
+        try:
+            stamp = datetime.fromisoformat(page.meta.get("article:published_time", ""))
+            metadata_date = valid_date(stamp.date().isoformat()) if stamp.tzinfo else None
+        except ValueError:
+            metadata_date = None
+        return title, date_value, scoped_text(body, "articleDetailContent"), metadata_date
+    raise ValueError("unsupported additional publisher")
+
+
+def extract_evidence(spec, body):
+    """Require explicit source-specific date and marker evidence; fail closed."""
+    parser = spec["parser"]
+    date_value = None
+    text = ""
+    title = ""
+    detail = ""
+    if parser in {"qiming", "nju"}:
+        page = NjuDateParser() if parser == "nju" else crawler.ArticleHTMLParser()
+        page.feed(body)
+        title = page.text("h1") or page.text("h2")
+        if parser == "qiming":
+            date_value = institution.qiming_date(spec["url"], body)
+        else:
+            dates = set()
+            for value in page.date_values:
+                match = re.fullmatch(r"发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2})", value)
+                if not match or not valid_date(match[1]):
+                    return {"status": "date-unverified"}
+                dates.add(match[1])
+            date_value = next(iter(dates)) if len(dates) == 1 else None
+        # The selected cases carry their entity and event in the actual
+        # article heading, not just a site-wide sidebar or keyword footer.
+        text = title
+        date_kind = "publisher-publication-date"
+    elif parser == "readme":
+        # Check a single dated update block in the authoritative README.
+        # Do not use repository metadata, crawl time or an unrelated release.
+        match = re.search(
+            r"(?m)^\s*[-*]\s+\*\*(2026\.11\.26) Update of Ascend Attention Kernels\*\*[^\n]*",
+            body,
+        )
+        if match:
+            date_value = valid_date(match[1].replace(".", "-"))
+            text = match.group(0)
+        date_kind = "repository-update-date"
+    elif parser in {"deheheng", "huacontrol", "zjfh"}:
+        title, date_value, detail = participant_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(marker.casefold() in detail.casefold()
+                                 for marker in spec.get("bodyMarkers", (spec["company"],))):
+            return {"status": "detail-body-unverified"}
+    elif parser == "pedaily":
+        title, date_value, detail = pedaily_fields(body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail)
+                                 for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+    elif parser in {"cyol", "qq", "cls", "sina-mobile", "sina-desktop", "sohu", "top-leading"}:
+        title, date_value, detail = final_cohort_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+    elif parser in {"pku", "donews", "chinaventure", "36kr"}:
+        title, date_value, detail, metadata_date = additional_publisher_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(marker) in compact(detail)
+                                 for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+        if parser in {"pku", "36kr"} and date_value != metadata_date:
+            return {"status": "date-metadata-conflict-needs-review",
+                    "displayedPublicationDate": date_value,
+                    "metadataPublicationDate": metadata_date,
+                    "expectedPublicationDate": spec.get("expectedDate"),
+                    "scopedBodySha256": hashlib.sha256(detail.encode()).hexdigest()}
+    else:
+        raise ValueError("unsupported direct-evidence parser")
+    if not date_value:
+        return {"status": "date-unverified"}
+    if spec.get("expectedDate") and date_value != spec["expectedDate"]:
+        return {"status": "date-changed-needs-review", "sourceDate": date_value,
+                "dateKind": date_kind}
+    if not all(marker.casefold() in text.casefold() for marker in spec["markers"]):
+        return {"status": "entity-or-event-marker-missing", "sourceDate": date_value,
+                "dateKind": date_kind}
+    result = {"status": "source-evidence-observed", "sourceDate": date_value, "dateKind": date_kind,
+              "titleSha256": hashlib.sha256(title.encode()).hexdigest() if title else None,
+              "matchedMarkers": len(spec["markers"])}
+    if detail:
+        result["scopedBodySha256"] = hashlib.sha256(detail.encode()).hexdigest()
+    return result
+
+
+class SameDocumentRedirect(HTTPRedirectHandler):
+    def __init__(self, original):
+        self.original = urlsplit(original)
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if (target.scheme, target.netloc.casefold(), target.path, target.query, target.fragment) != (
+            "https", self.original.netloc.casefold(), self.original.path, self.original.query, ""
+        ):
+            raise ValueError("unexpected evidence-document redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_document(url):
+    # Only the exact reviewed public documents may be fetched by this CLI.
+    if url not in {row["url"] for row in EVIDENCE}:
+        raise ValueError("unreviewed evidence URL")
+    opener = build_opener(SameDocumentRedirect(url))
+    request = Request(url, headers={"User-Agent": transport.BROWSER_USER_AGENT})
+    with opener.open(request, timeout=8) as response:
+        payload = response.read(MAX_BYTES + 1)
+        if len(payload) > MAX_BYTES:
+            raise ValueError("evidence response exceeds byte budget")
+        return transport.decode_public_bytes(payload, url, response.headers.get_content_charset())
+
+
+def observe(spec, fetch):
+    row = {key: spec[key] for key in ("company", "kind", "parser", "url")}
+    for key in ("scope", "priorSourceId", "evidenceClass", "priorUrl"):
+        if key in spec:
+            row[key] = spec[key]
+    try:
+        body = fetch(spec["url"])
+    except Exception as exc:
+        row.update(status="fetch-error", errorType=type(exc).__name__)
+        return row
+    row["bodySha256"] = hashlib.sha256(body.encode()).hexdigest()
+    row.update(extract_evidence(spec, body))
+    return row
+
+
+def select_evidence(companies):
+    """Explicit bounded sub-batches avoid repeated fetches of verified cases."""
+    wanted = set(companies)
+    selected = [spec for spec in EVIDENCE if not wanted or spec["company"] in wanted]
+    if wanted - {spec["company"] for spec in selected}:
+        raise ValueError("requested company is not in the reviewed direct-evidence pilot")
+    return selected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    output = parser.add_mutually_exclusive_group(required=True)
+    output.add_argument("--report", type=Path)
+    output.add_argument("--stdout-only", action="store_true",
+                        help="Read-only diagnostic; no report is persisted")
+    parser.add_argument("--company", action="append", default=[],
+                        help="Select a reviewed company (repeat for a bounded batch)")
+    args = parser.parse_args()
+    target = private_ledger_path(args.report) if args.report else None
+    if target is not None and target.exists():
+        parser.error("use a new diagnostic report filename")
+    try:
+        selected = select_evidence(args.company)
+    except ValueError as exc:
+        parser.error(str(exc))
+    config = tracking.load_tracking()
+    official = json.loads((crawler.ROOT / "config/official_company_sources.json").read_text())
+    coverage = inventory(config, official)
+    names = watched_names(config)
+    if not all(row["company"] in names for row in selected):
+        raise ValueError("selected evidence outside current watchlist")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        rows = list(pool.map(lambda spec: observe(spec, fetch_document), selected))
+    report = {"kind": "direct-evidence-shadow-pilot", "observedAt": datetime.now(UTC).isoformat(),
+              "coverage": coverage, "observations": rows, "snapshotPublished": False,
+              "attemptedEvidence": len(selected), "reportPersisted": target is not None,
+              "observedEvidence": sum(r["status"] == "source-evidence-observed" for r in rows),
+              "note": "Direct evidence observations, not automated RSS resolution, event truth verification or published articles."}
+    if target is not None:
+        write_private_ledger(target, report)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return int(report["observedEvidence"] != len(selected))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

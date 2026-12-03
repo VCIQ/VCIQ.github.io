@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""Append a prepared candidate ledger to the dedicated private PostgreSQL archive.
+
+Run as a module. Only stdlib and psql are required. Credentials are accepted only
+through VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL; the PEM trust file is supplied through
+VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT. Neither credentials nor SQL enter argv/logs.
+
+Connection policy: one postgres/postgresql URI, database postgres, port 5432,
+the fixed project direct endpoint or its Supabase session pooler, and the
+vciq_archive_writer role. The only optional URI query is sslmode=verify-full.
+Other libpq options are rejected rather than overriding security controls.
+
+References:
+https://supabase.com/docs/guides/database/psql
+https://www.postgresql.org/docs/current/libpq-connect.html
+https://www.postgresql.org/docs/current/libpq-ssl.html
+https://www.postgresql.org/docs/current/app-psql.html
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import secrets
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Callable, Mapping
+from urllib.parse import parse_qsl, unquote, urlsplit
+
+from .article_candidate_ledger import private_ledger_path
+from .inspect_candidate_ledger_archive import _owner_only, _read_private_file
+from .private_candidate_archive_store import (
+    MAX_COMPRESSED_BYTES, TABLE, build_insert_sql, build_select_sql,
+    prepare_archive_payload, restore_archive_row, restore_archive_to_file,
+)
+
+EXPECTED_ROLE = "vciq_archive_writer"
+PROJECT_REF = "myittypubjaztfakecwc"
+DATABASE_URL_ENV = "VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL"
+ROOT_CERT_ENV = "VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"
+CONNECT_TIMEOUT_SECONDS = 8
+PROCESS_TIMEOUT_SECONDS = 25
+MAX_SQL_BYTES = 2 * 1024 * 1024
+MAX_RESULT_BYTES = 4 * ((MAX_COMPRESSED_BYTES + 2) // 3) + 16384
+MAX_CERT_BYTES = 1024 * 1024
+
+# All values must be literal true. No database identifiers or credentials are
+# taken from caller input. Check the actual login, not just an assumed SET ROLE.
+PREFLIGHT_SELECT = f"""
+SELECT jsonb_build_object(
+    'identity', current_user = '{EXPECTED_ROLE}' AND session_user = '{EXPECTED_ROLE}',
+    'role_restricted', NOT (r.rolsuper OR r.rolinherit OR r.rolcreatedb
+        OR r.rolcreaterole OR r.rolreplication OR r.rolbypassrls),
+    'no_memberships', NOT EXISTS (
+        SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid),
+    'schema_usage', pg_catalog.has_schema_privilege(current_user, 'vciq_private_audit', 'USAGE'),
+    'no_schema_create', NOT pg_catalog.has_schema_privilege(current_user, 'vciq_private_audit', 'CREATE'),
+    'read_insert', pg_catalog.has_table_privilege(current_user, c.oid, 'SELECT')
+        AND pg_catalog.has_table_privilege(current_user, c.oid, 'INSERT'),
+    'no_mutation_privileges', NOT (
+        pg_catalog.has_table_privilege(current_user, c.oid, 'UPDATE')
+        OR pg_catalog.has_table_privilege(current_user, c.oid, 'DELETE')
+        OR pg_catalog.has_table_privilege(current_user, c.oid, 'TRUNCATE')
+        OR pg_catalog.has_table_privilege(current_user, c.oid, 'REFERENCES')
+        OR pg_catalog.has_table_privilege(current_user, c.oid, 'TRIGGER')),
+    'not_owner', c.relowner <> r.oid,
+    'forced_rls', c.relkind = 'r' AND c.relrowsecurity AND c.relforcerowsecurity,
+    'select_policy', EXISTS (
+        SELECT 1 FROM pg_catalog.pg_policy p WHERE p.polrelid = c.oid
+        AND p.polcmd = 'r' AND p.polpermissive AND p.polroles = ARRAY[r.oid]),
+    'insert_policy', EXISTS (
+        SELECT 1 FROM pg_catalog.pg_policy p WHERE p.polrelid = c.oid
+        AND p.polcmd = 'a' AND p.polpermissive AND p.polroles = ARRAY[r.oid]),
+    'mutation_triggers', (
+        SELECT count(*) = 2 FROM pg_catalog.pg_trigger t
+        JOIN pg_catalog.pg_proc f ON f.oid = t.tgfoid
+        JOIN pg_catalog.pg_namespace n ON n.oid = f.pronamespace
+        WHERE t.tgrelid = c.oid AND NOT t.tgisinternal AND t.tgenabled IN ('O', 'A')
+        AND n.nspname = 'vciq_private_audit' AND f.proname = 'reject_archive_mutation'
+        AND NOT f.prosecdef
+        AND ((t.tgname = 'candidate_ledger_no_update_delete' AND t.tgtype = 27)
+          OR (t.tgname = 'candidate_ledger_no_truncate' AND t.tgtype = 34))),
+    'row_security_on', pg_catalog.current_setting('row_security') = 'on',
+    'write_transaction', pg_catalog.current_setting('transaction_read_only') = 'off'
+) AS checks
+FROM pg_catalog.pg_roles r
+JOIN pg_catalog.pg_class c ON c.oid = '{TABLE}'::pg_catalog.regclass
+WHERE r.rolname = current_user
+""".strip()
+PREFLIGHT_KEYS = {
+    "identity", "role_restricted", "no_memberships", "schema_usage",
+    "no_schema_create", "read_insert", "no_mutation_privileges", "not_owner",
+    "forced_rls", "select_policy", "insert_policy", "mutation_triggers",
+    "row_security_on", "write_transaction",
+}
+# Recheck in the same database session before each write/read, so a separate
+# preflight process cannot stand in for the identity that handles the payload.
+SESSION_GUARD_SQL = """
+DO $vciq_archive_guard$
+DECLARE archive_checks jsonb;
+BEGIN
+    SELECT checked.checks INTO archive_checks FROM (
+""" + PREFLIGHT_SELECT + """
+    ) checked;
+    IF archive_checks IS NULL OR EXISTS (
+        SELECT 1 FROM pg_catalog.jsonb_each(archive_checks) item
+        WHERE item.value IS DISTINCT FROM 'true'::jsonb
+    ) THEN
+        RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'archive preflight rejected';
+    END IF;
+END;
+$vciq_archive_guard$;
+"""
+
+
+class ArchiveUploadError(ValueError):
+    """A safe, fixed error message that never includes private tool output."""
+
+
+def _uri_part(value: str | None) -> str:
+    if value is None or re.search(r"%(?![0-9a-fA-F]{2})", value):
+        raise ArchiveUploadError("invalid archive connection configuration")
+    try:
+        decoded = unquote(value, encoding="utf-8", errors="strict")
+    except UnicodeError:
+        raise ArchiveUploadError("invalid archive connection configuration") from None
+    if not decoded or any(ord(c) < 32 or ord(c) == 127 for c in decoded):
+        raise ArchiveUploadError("invalid archive connection configuration")
+    return decoded
+
+
+def connection_environment(source: Mapping[str, str]) -> dict[str, str]:
+    """Parse a narrow URI; never give libpq the caller's raw connection string."""
+    uri = source.get(DATABASE_URL_ENV, "")
+    if (not uri or len(uri) > 8192 or any(c.isspace() or ord(c) < 32 for c in uri)
+            or uri.count("@") != 1):
+        raise ArchiveUploadError("missing or invalid archive connection configuration")
+    try:
+        parsed = urlsplit(uri)
+        host = parsed.hostname or ""
+        port = 5432 if parsed.port is None else parsed.port
+        username = _uri_part(parsed.username)
+        password = _uri_part(parsed.password)
+        database = _uri_part(parsed.path.removeprefix("/"))
+        query = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True)
+    except (ValueError, UnicodeError):
+        raise ArchiveUploadError("invalid archive connection configuration") from None
+    if (parsed.scheme not in {"postgres", "postgresql"} or parsed.fragment
+            or database != "postgres" or port != 5432
+            or query not in ([], [("sslmode", "verify-full")])):
+        raise ArchiveUploadError("archive connection options are not permitted")
+    direct = host == f"db.{PROJECT_REF}.supabase.co" and username == EXPECTED_ROLE
+    pooler = (re.fullmatch(r"[a-z0-9][a-z0-9-]*\.pooler\.supabase\.com", host)
+              and username == f"{EXPECTED_ROLE}.{PROJECT_REF}")
+    if not (direct or pooler):
+        raise ArchiveUploadError("archive endpoint or database role is not permitted")
+    # Do not inherit PG*, SSL key logging, startup/loader hooks or other service
+    # credentials. psql receives only a minimal process and libpq environment.
+    return {
+        "PATH": source.get("PATH", os.defpath),
+        "LANG": "C", "LC_ALL": "C",
+        "PGHOST": host, "PGPORT": str(port), "PGDATABASE": database,
+        "PGUSER": username, "PGPASSWORD": password,
+        "PGSSLMODE": "verify-full", "PGGSSENCMODE": "disable",
+        "PGCONNECT_TIMEOUT": str(CONNECT_TIMEOUT_SECONDS),
+        "PGAPPNAME": "vciq-private-candidate-archive",
+        "PGCLIENTENCODING": "UTF8",
+        "PGOPTIONS": (
+            "-c statement_timeout=15000 -c lock_timeout=5000 "
+            "-c idle_in_transaction_session_timeout=15000 "
+            "-c row_security=on -c search_path=pg_catalog -c client_min_messages=warning"
+        ),
+    }
+
+
+def _read_root_certificate(source: Mapping[str, str]) -> bytes:
+    try:
+        path = Path(source.get(ROOT_CERT_ENV, ""))
+        if not path.is_absolute():
+            raise ValueError
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as handle:
+            before = os.fstat(handle.fileno())
+            if (not stat.S_ISREG(before.st_mode) or before.st_mode & 0o022
+                    or before.st_uid not in {0, os.geteuid()}
+                    or not 0 < before.st_size <= MAX_CERT_BYTES):
+                raise ValueError
+            data = handle.read(MAX_CERT_BYTES + 1)
+            after = os.fstat(handle.fileno())
+            if ((before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+                    != (after.st_size, after.st_mtime_ns, after.st_ctime_ns)
+                    or len(data) != before.st_size
+                    or b"-----BEGIN CERTIFICATE-----" not in data
+                    or b"-----END CERTIFICATE-----" not in data
+                    or b"PRIVATE KEY" in data):
+                raise ValueError
+            return data
+    except (OSError, ValueError):
+        raise ArchiveUploadError("invalid archive root certificate file") from None
+
+
+def _json_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ArchiveUploadError("invalid archive database response")
+        obj[key] = value
+    return obj
+
+
+def decode_database_row(data: bytes) -> dict:
+    """Accept exactly one bounded JSON object, with no duplicate keys/NaN."""
+    if not isinstance(data, bytes) or not 0 < len(data) <= MAX_RESULT_BYTES:
+        raise ArchiveUploadError("invalid archive database response")
+    try:
+        obj = json.loads(
+            data, object_pairs_hook=_json_object,
+            parse_constant=lambda _: (_ for _ in ()).throw(ValueError()),
+        )
+    except (ValueError, UnicodeError, RecursionError):
+        raise ArchiveUploadError("invalid archive database response") from None
+    if not isinstance(obj, dict):
+        raise ArchiveUploadError("invalid archive database response")
+    return obj
+
+
+class PsqlArchiveClient:
+    """Bounded, noninteractive psql calls with no raw output in exceptions."""
+
+    def __init__(self, source: Mapping[str, str] | None = None, *,
+                 runner: Callable | None = None):
+        source = os.environ if source is None else source
+        self._env = connection_environment(source)
+        self._certificate = _read_root_certificate(source)
+        self._runner = subprocess.run if runner is None else runner
+        self._psql = shutil.which("psql", path=self._env["PATH"])
+        if not self._psql:
+            raise ArchiveUploadError("PostgreSQL psql client is required")
+
+    def query(self, sql: str, *, guarded: bool = False) -> dict:
+        if guarded:
+            sql = SESSION_GUARD_SQL + "\n" + sql
+        data = (sql + "\n").encode("utf-8")
+        if len(data) > MAX_SQL_BYTES:
+            raise ArchiveUploadError("archive query exceeds the private payload limit")
+        argv = [
+            self._psql, "--no-psqlrc", "--no-password", "--no-readline",
+            "--quiet", "--tuples-only", "--no-align",
+            "--set=ON_ERROR_STOP=1", "--set=ECHO=none",
+            "--set=ECHO_HIDDEN=off", "--set=VERBOSITY=terse",
+            "--pset=pager=off",
+        ]
+        try:
+            # Snapshot the trusted CA into a private directory so a caller's
+            # mutable file cannot change the trust roots between connections.
+            with tempfile.TemporaryDirectory(prefix="vciq-archive-client-") as directory:
+                cert = Path(directory) / "root.crt"
+                fd = os.open(cert, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+                with os.fdopen(fd, "wb") as handle:
+                    handle.write(self._certificate)
+                env = {**self._env, "PGSSLROOTCERT": str(cert)}
+                # Disk-backed private output avoids unbounded subprocess PIPE
+                # buffering. stderr is discarded, never copied to CI logs.
+                with tempfile.TemporaryFile(mode="w+b", dir=directory) as output:
+                    result = self._runner(
+                        argv, input=data, stdout=output, stderr=subprocess.DEVNULL,
+                        env=env, timeout=PROCESS_TIMEOUT_SECONDS, check=False,
+                        shell=False,
+                    )
+                    if result.returncode != 0:
+                        raise ArchiveUploadError("archive database command failed")
+                    output.seek(0, os.SEEK_END)
+                    if output.tell() > MAX_RESULT_BYTES:
+                        raise ArchiveUploadError("archive database response exceeds the limit")
+                    output.seek(0)
+                    return decode_database_row(output.read(MAX_RESULT_BYTES + 1))
+        except subprocess.TimeoutExpired:
+            raise ArchiveUploadError("archive database command timed out") from None
+        except OSError:
+            raise ArchiveUploadError("archive database client could not run") from None
+
+    def preflight(self) -> dict:
+        checks = self.query(PREFLIGHT_SELECT + ";")
+        if set(checks) != PREFLIGHT_KEYS or any(value is not True for value in checks.values()):
+            raise ArchiveUploadError("archive database authorization preflight failed")
+        return {
+            "schemaVersion": 1, "kind": "private-candidate-archive-connection-check",
+            "databaseRole": EXPECTED_ROLE, "tlsMode": "verify-full",
+            "preflightPassed": True, "publicationVerified": False,
+        }
+
+    def insert(self, payload: dict) -> None:
+        insert = build_insert_sql(payload).rstrip(";")
+        row = self.query(
+            "WITH inserted AS (" + insert + ") "
+            "SELECT json_build_object('inserted', count(*)) FROM inserted;",
+            guarded=True,
+        )
+        if (set(row) != {"inserted"} or type(row["inserted"]) is not int
+                or row["inserted"] not in (0, 1)):
+            raise ArchiveUploadError("invalid archive insert acknowledgement")
+
+    def read(self, raw_sha256: str) -> dict:
+        select = build_select_sql(raw_sha256).rstrip(";")
+        return self.query("SELECT row_to_json(archived) FROM (" + select + ") archived;",
+                          guarded=True)
+
+
+def _private_output(path: Path) -> Path:
+    target = private_ledger_path(path)
+    info = target.parent.stat()
+    if not stat.S_ISDIR(info.st_mode) or not _owner_only(info):
+        raise ArchiveUploadError("archive output directory must be owner-only")
+    return target
+
+
+def _write_receipt(path: Path, receipt: dict) -> None:
+    """Install an immutable 0600 receipt, preserving prior evidence on failure."""
+    path = _private_output(path)
+    data = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    directory_info = path.parent.stat()
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    staged = None
+    try:
+        opened = os.fstat(fd)
+        if (not _owner_only(opened)
+                or (directory_info.st_dev, directory_info.st_ino) != (opened.st_dev, opened.st_ino)):
+            raise ArchiveUploadError("archive receipt directory changed")
+        staged = ".upload-receipt-" + secrets.token_hex(16) + ".tmp"
+        out = os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                      0o600, dir_fd=fd)
+        with os.fdopen(out, "wb") as handle:
+            os.fchmod(handle.fileno(), 0o600)
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        current = path.parent.stat()
+        if (not _owner_only(current)
+                or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino)):
+            raise ArchiveUploadError("archive receipt directory changed")
+        try:
+            os.link(staged, path.name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False)
+        except FileExistsError:
+            if _read_private_file(path.name, dir_fd=fd) != data:
+                raise ArchiveUploadError("archive receipt conflicts with existing evidence")
+        os.unlink(staged, dir_fd=fd)
+        staged = None
+        os.fsync(fd)
+        if _read_private_file(path.name, dir_fd=fd) != data:
+            raise ArchiveUploadError("archive receipt verification failed")
+        current = path.parent.stat()
+        if (not _owner_only(current)
+                or (current.st_dev, current.st_ino) != (opened.st_dev, opened.st_ino)):
+            raise ArchiveUploadError("archive receipt directory changed")
+    finally:
+        if staged is not None:
+            try:
+                os.unlink(staged, dir_fd=fd)
+            except FileNotFoundError:
+                pass
+        os.close(fd)
+
+
+def upload_ledger(ledger: Path, restore_dir: Path, receipt_path: Path, *,
+                  client: PsqlArchiveClient) -> dict:
+    """Only a separately fetched, exact-byte restored ledger earns a receipt."""
+    ledger = private_ledger_path(ledger)
+    original = _read_private_file(ledger)
+    original_sha = hashlib.sha256(original).hexdigest()
+    payload = prepare_archive_payload(original)
+    restore_path = _private_output(Path(restore_dir) / (original_sha + ".json"))
+    receipt_path = _private_output(receipt_path)
+    if receipt_path in {ledger, restore_path}:
+        raise ArchiveUploadError("archive receipt must be separate from ledger files")
+    if payload["raw_sha256"] != original_sha:
+        raise ArchiveUploadError("archive preparation changed the expected digest")
+    client.preflight()
+    client.insert(payload)
+    # A distinct subprocess/connection must read the committed row, including
+    # ON CONFLICT retries. An INSERT response is never used as restore evidence.
+    readback = client.read(original_sha)
+    restored = restore_archive_row(readback)
+    if (readback["raw_sha256"] != original_sha
+            or hashlib.sha256(restored).hexdigest() != original_sha
+            or restored != original):
+        raise ArchiveUploadError("archive readback differs from the original ledger")
+    restore_archive_to_file(readback, restore_path)
+    if _read_private_file(restore_path) != original:
+        raise ArchiveUploadError("archive restored file differs from the original ledger")
+    receipt = {
+        "schemaVersion": 1, "kind": "private-candidate-archive-upload",
+        "databaseRole": EXPECTED_ROLE, "tlsMode": "verify-full",
+        "rawSha256": original_sha, "compressedSha256": readback["compressed_sha256"],
+        "sizeBytes": len(original), "compressedSizeBytes": readback["compressed_size_bytes"],
+        "articleCount": readback["article_count"],
+        "publicationBinding": readback["publication_binding"],
+        "remoteReadbackVerified": True, "exactBytesVerified": True,
+        "publicationVerified": False,
+    }
+    _write_receipt(receipt_path, receipt)
+    return receipt
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--restore-dir", type=Path)
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--check-connection", action="store_true")
+    args = parser.parse_args(argv)
+    if args.check_connection:
+        if any((args.ledger, args.restore_dir, args.receipt)):
+            parser.error("--check-connection cannot be combined with upload paths")
+    elif not all((args.ledger, args.restore_dir, args.receipt)):
+        parser.error("--ledger, --restore-dir and --receipt are required")
+    try:
+        client = PsqlArchiveClient()
+        result = (client.preflight() if args.check_connection else
+                  upload_ledger(args.ledger, args.restore_dir, args.receipt, client=client))
+    except ArchiveUploadError as exc:
+        print("Private archive failed: " + str(exc), file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError):
+        # Codec/filesystem exceptions can include private paths or data. Keep
+        # the public error fixed and leave any prior receipt unchanged.
+        print("Private archive failed: invalid private archive input or evidence", file=sys.stderr)
+        return 1
+    # Print only fixed status flags. The complete receipt remains private.
+    print(json.dumps({
+        "kind": result["kind"],
+        "preflightPassed": True,
+        "remoteReadbackVerified": result.get("remoteReadbackVerified", False),
+        "exactBytesVerified": result.get("exactBytesVerified", False),
+        "publicationVerified": False,
+    }, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

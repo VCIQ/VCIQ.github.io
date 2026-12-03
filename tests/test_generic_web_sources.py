@@ -7,9 +7,55 @@ from urllib.parse import parse_qs, urlsplit
 from tools import crawl_articles as crawler
 from tools import crawl_with_source_categories as categories
 from tools import generic_web_sources as generic
+from tools import article_candidate_ledger as audit
 
 
 class LanguageAwareSourceTests(unittest.TestCase):
+    def test_link_discovery_audit_does_not_change_selection(self) -> None:
+        source = "https://example.com/"
+        body = ('<a href="/news/ai-launch">AI product launch announced</a>'
+                '<a href="/news/ai-launch">AI product launch announced</a>'
+                '<a href="https://other.example/news/ai">AI outside source</a>'
+                '<a href="/login">Login</a><a href="/x">X</a>'
+                '<a href="/news/ai-other">AI other article</a>')
+        expected = generic.discover_candidates(source, body, ["AI"], limit=1)
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        context = audit.DISCOVERY_ACTIVE.set(("test-source", "generic-web-link-discovery"))
+        try:
+            actual = generic.discover_candidates(source, body, ["AI"], limit=1)
+        finally:
+            audit.DISCOVERY_ACTIVE.reset(context)
+            audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(ledger.adapter_decisions), 6)
+        self.assertCountEqual([row["decision"] for row in ledger.adapter_decisions],
+                              ["selected", "duplicate-url", "outside-source-site",
+                               "non-content-path", "below-link-score", "link-budget-not-selected"])
+
+    def test_html_parser_audit_records_distinct_rejection_reasons(self) -> None:
+        spec = {"id": "user-source-test", "name": "Example", "region": "全球",
+                "sector": "半导体", "sourceLevel": "媒体报道",
+                "sourceUrl": "https://example.com/", "strictTitleKeywords": True}
+        dated = '<meta property="article:published_time" content="2026-11-30T08:00:00Z">'
+        cases = [
+            ("missing-title", dated),
+            ("invalid-or-missing-date", "<h1>AI semiconductor</h1>"),
+            ("keyword-mismatch", dated + "<h1>Football championship</h1>"),
+            ("parser-accepted", dated + "<h1>AI semiconductor</h1>"),
+        ]
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            for i, (_, body) in enumerate(cases):
+                article = generic.parse_article(spec, f"https://example.com/news/{i}", body, crawler, ["AI"])
+                self.assertEqual(bool(article), i == 3)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        self.assertEqual([row["parserDecision"] for row in ledger.raw_candidates],
+                         [reason for reason, _ in cases])
+        self.assertIn("acceptedIdentity", ledger.raw_candidates[-1])
+
     def test_language_detection_and_keyword_expansion(self) -> None:
         self.assertEqual(generic.detect_language("https://tw.yahoo.com/?p=us"), "zh-Hant")
         self.assertEqual(generic.detect_language("https://www.youtube.com/"), "en")

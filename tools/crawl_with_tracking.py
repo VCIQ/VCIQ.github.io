@@ -462,11 +462,25 @@ def _install_runtime_overrides(
         articles: list[dict[str, Any]],
     ) -> list[dict[str, Any]]:
         repaired = original_repair_attribution(articles)
-        filtered, report = tracking_quality.apply_tracking_quality(repaired, merged)
+        active = crawler.article_candidate_ledger.ACTIVE.get() is not None
+        crawler.article_candidate_ledger.record_stage(
+            "classification-repair", articles, repaired
+        )
+        filtered, report = tracking_quality.apply_tracking_quality(
+            repaired, merged, cluster=not active
+        )
+        crawler.article_candidate_ledger.record_stage(
+            "tracking-quality", repaired, filtered
+        )
         tracking_report.clear()
         tracking_report.update(report)
         print(f"Tracking quality: {json.dumps(report, ensure_ascii=False)}")
         return filtered
+
+    def post_publication_dedup(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        clustered, count = tracking_quality.cluster_tracking_articles(articles)
+        tracking_report["clusteredDuplicates"] = count
+        return clustered
 
     def evaluate_quality(
         articles: list[dict[str, Any]],
@@ -481,6 +495,7 @@ def _install_runtime_overrides(
     crawler.load_existing_payload = load_payload
     crawler._external_article = external_article
     crawler.repair_media_company_attribution = repair_media_company_attribution
+    crawler.post_publication_dedup = post_publication_dedup
     crawler.evaluate_quality = evaluate_quality
     crawler.SEC_TRACKED.update(sec_specs)
 
@@ -489,8 +504,23 @@ def main() -> int:
     base = crawler.load_config()
     tracking = load_tracking()
     merged, sec_specs, active_ids = build_merged_config(base, tracking)
-    _install_runtime_overrides(merged, sec_specs, active_ids)
-    return crawler.main()
+    # Runtime adapters capture the current merged plan in closures. Do not
+    # feed those closures back into the next initialization, especially
+    # when a read-only plan inspection is followed by a shadow capture.
+    runtime_names = (
+        "load_config", "load_existing_payload", "_external_article",
+        "repair_media_company_attribution", "post_publication_dedup",
+        "evaluate_quality", "_crawl_config_source", "replace_source_batches",
+        "SEC_TRACKED",
+    )
+    previous = {name: getattr(crawler, name) for name in runtime_names}
+    crawler.SEC_TRACKED = dict(crawler.SEC_TRACKED)
+    try:
+        _install_runtime_overrides(merged, sec_specs, active_ids)
+        return crawler.main()
+    finally:
+        for name, value in previous.items():
+            setattr(crawler, name, value)
 
 
 if __name__ == "__main__":

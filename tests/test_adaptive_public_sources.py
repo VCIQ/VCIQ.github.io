@@ -4,6 +4,7 @@ import unittest
 from urllib.parse import urlsplit
 
 from tools import adaptive_public_sources as adaptive
+from tools import article_candidate_ledger as audit
 
 
 class FakeCrawler:
@@ -233,13 +234,15 @@ class AdaptivePublicSourceTests(unittest.TestCase):
             "maxItems": 5,
         }
 
-        items, status = adaptive.crawl_adaptive_source(
-            spec,
-            "test-agent",
-            FakeCrawler(),
-            FakeGeneric(),
-            FakeRobust(),
-        )
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            items, status = adaptive.crawl_adaptive_source(
+                spec, "test-agent", FakeCrawler(), FakeGeneric(), FakeRobust(),
+            )
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        self.assertIn("handed-off-not-published", [row["decision"] for row in ledger.adapter_decisions])
 
         self.assertEqual(items, [])
         self.assertEqual(status["adapter"], "adaptive-public-v1")

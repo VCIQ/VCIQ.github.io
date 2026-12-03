@@ -11,6 +11,7 @@ with bounded fallbacks and small domain profiles.
 from __future__ import annotations
 
 import re
+from functools import wraps
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -306,6 +307,7 @@ def _install_generic_adapter() -> None:
     if getattr(original_install, "_generic_web_adapter", False):
         return
 
+    @wraps(original_install)
     def install(
         merged: dict[str, Any],
         sec_specs: dict[str, tuple[str, str, str, str]],
@@ -347,6 +349,10 @@ def _install_generic_adapter() -> None:
             incoming: list[dict[str, Any]],
             statuses: list[dict[str, Any]],
         ) -> list[dict[str, Any]]:
+            if tracking.crawler.article_candidate_ledger.ACTIVE.get() is not None:
+                # The rolling pipeline applies the adaptive history limit
+                # after classification and publication filtering.
+                return original_replace_batches(existing, incoming, statuses)
             history_aware = adaptive_public_sources.merge_adaptive_history(
                 existing,
                 incoming,

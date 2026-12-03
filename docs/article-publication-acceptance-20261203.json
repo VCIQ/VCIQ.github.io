@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-article-publication-acceptance",
+  "scope": "fresh-yc-shadow-cloud-restore-and-existing-production-baseline",
+  "observedAt": "2026-12-03T12:48:22.955497+00:00",
+  "planSha256": "8ead0365a85218da6755b10f8f3297d9fc20411f6e9080adc32d0063cbc41f96",
+  "capture": {
+    "rawCandidateRecords": 30,
+    "acceptedOccurrences": 2,
+    "acceptedUniqueUrls": 1,
+    "newObservedUniqueUrls": 0
+  },
+  "finalShadow": {
+    "baselineCommit": "d25d25af09734b1be5a8509dc277142b1758ca04",
+    "baselineSnapshotSha256": "fec244dad8515c827a6ac0d2b81d6305e851542194719136ba0d3d2658d59c5f",
+    "baselineRows": 680,
+    "finalRows": 676,
+    "finalization": {
+      "archiveOutcome": "archived",
+      "archiveVerified": true,
+      "articleCount": 676,
+      "commitSha": "be19951e1e6864697f22948aa1c34841f7adc1cb",
+      "deploymentVerified": false,
+      "inputLedgerBytesSha256": "5659bc1ae4f07e8fab2c22c22c43cd13b68f062af64c2c69c2d7048af92b1282",
+      "kind": "final-candidate-ledger-receipt",
+      "ledgerBytesSha256": "ee753938d9ad8d0f222090c5b6e126d971b022c3190f1c1796c97551587a74ce",
+      "productionStorageVerified": false,
+      "publicationVerified": false,
+      "rawParserCoverageComplete": true,
+      "rawParserIdentityCoverage": {
+        "matchedRawParserIdentities": 2,
+        "uniqueCrawlAcceptedIdentities": 2,
+        "unmatchedRawParserIdentities": 0
+      },
+      "schemaVersion": 1,
+      "sizeBytes": 4127465,
+      "snapshotBytesSha256": "87f1986339aed1f62087a39138c2dd3b7d86e431f9e866ad9cca81cc00b064de",
+      "snapshotGitBlobOid": "814c12f71659e80feb08d22a540b193c652f44da",
+      "state": "prepared",
+      "treeSha": "43146850986702edb5c962ba06e1206bd2d3993f",
+      "unmatchedArticleCount": 0
+    },
+    "identicalRetryVerified": true,
+    "legacy": {
+      "baselineUrlsMissing": 5,
+      "baselineUrlsRetained": 675,
+      "crawlerQualityPassed": true,
+      "finalQualityPassed": true,
+      "finalRows": 675,
+      "newObservedUrlsRetained": 0,
+      "observedUrlsRepresented": 0,
+      "uniqueArticleIds": true
+    },
+    "rolling": {
+      "baselineUrlsMissing": 4,
+      "baselineUrlsRetained": 676,
+      "crawlerQualityPassed": true,
+      "finalQualityPassed": true,
+      "finalRows": 676,
+      "newObservedUrlsRetained": 0,
+      "observedUrlsRepresented": 1,
+      "uniqueArticleIds": true
+    },
+    "baselineMissingResolution": {
+      "missingUrls": 4,
+      "representativesRetained": 4,
+      "policy": "same-company-same-date-equal-title",
+      "sourcePair": "official-amd -> amd-newsroom",
+      "unexplainedLosses": 0
+    }
+  },
+  "primaryAttributionRegression": {
+    "detectedInRealShadow": true,
+    "beforeFixFinalRows": 679,
+    "beforeFixCrossCompanyTitleMergeCount": 1,
+    "authoredCompanyGuardRestored": true,
+    "originalPrimaryPairRetainedAfterFix": 2,
+    "independentReviewPassed": true,
+    "syntheticRegressionTestsAdded": 3
+  },
+  "privateCloudArchive": {
+    "backend": "isolated-private-postgres-schema",
+    "rawSha256": "ee753938d9ad8d0f222090c5b6e126d971b022c3190f1c1796c97551587a74ce",
+    "compressedSha256": "e89c8dfc3e56797693e2f23733e891458b6512fc52b977dbd2bfbbba8b731c42",
+    "rawSizeBytes": 4127465,
+    "compressedSizeBytes": 141965,
+    "remoteReadbackVerified": true,
+    "exactBytesRestored": true,
+    "identicalRestoreRetryVerified": true,
+    "earlierPilotInsertRetryAddedRows": 0,
+    "rlsEnabled": true,
+    "rlsForced": true,
+    "browserAndExistingServiceRoleAccessGranted": false,
+    "productionCiConfigured": false,
+    "independentBackupVerified": false
+  },
+  "existingProductionBaseline": {
+    "schemaVersion": 1,
+    "kind": "article-publication-verification",
+    "observedAt": "2026-12-03T12:32:25.963205+00:00",
+    "expected": {
+      "sourceSha": "d25d25af09734b1be5a8509dc277142b1758ca04",
+      "snapshotSha256": "fec244dad8515c827a6ac0d2b81d6305e851542194719136ba0d3d2658d59c5f",
+      "articleCount": 680
+    },
+    "publicationAuthorized": false,
+    "rollingRetentionEnabledVerified": false,
+    "browserInteractionTested": false,
+    "canonicalSnapshotVerified": true,
+    "stableDeploymentVerified": true,
+    "errors": [],
+    "deploymentBefore": {
+      "path": "/build-provenance.json",
+      "sizeBytes": 947,
+      "sha256": "47d2aa1a3aeffb70c6001a10c0adaa6029085bfb2852ee939ce21c52012c0bbb",
+      "sourceSha": "d25d25af09734b1be5a8509dc277142b1758ca04",
+      "runId": "gha:47094789552:1:pages-deploy",
+      "generatedAt": "2026-12-03T11:24:38Z"
+    },
+    "snapshot": {
+      "path": "/data/articles.json",
+      "sizeBytes": 2051147,
+      "sha256": "fec244dad8515c827a6ac0d2b81d6305e851542194719136ba0d3d2658d59c5f",
+      "articleCount": 680,
+      "uniqueIds": 680,
+      "uniqueCanonicalUrls": 680,
+      "generatedAt": "2026-12-03T10:41:55+00:00",
+      "lastNewsCrawlAt": "2026-12-03T10:41:51+00:00",
+      "pipelineCompleted": true
+    },
+    "homepage": {
+      "path": "/",
+      "sizeBytes": 1005393,
+      "sha256": "6fc517e1e0de821746446b32c4035df72313a2fd1e9ad23e47c82fc5d9c89aeb",
+      "staticLinkCount": 27,
+      "matchingSnapshotArticleLinks": 10,
+      "displayedCombinedArticleCount": 716,
+      "displayedCountComparedToCanonicalCount": false,
+      "browserInteractionTested": false
+    },
+    "projection": {
+      "path": "/data/ranked-intelligence.json",
+      "sizeBytes": 30423,
+      "sha256": "85b16a078b2eb418c50e423f7e4d330f310df0245308629378ed932dd99f37df",
+      "status": "observed",
+      "itemCount": 36,
+      "generatedAt": "2026-12-03T11:18:04.567Z",
+      "includedInCanonicalLedgerCount": false
+    },
+    "deploymentAfter": {
+      "path": "/build-provenance.json",
+      "sizeBytes": 947,
+      "sha256": "47d2aa1a3aeffb70c6001a10c0adaa6029085bfb2852ee939ce21c52012c0bbb",
+      "sourceSha": "d25d25af09734b1be5a8509dc277142b1758ca04",
+      "runId": "gha:47094789552:1:pages-deploy",
+      "generatedAt": "2026-12-03T11:24:38Z"
+    },
+    "passed": true
+  },
+  "browserSmoke": {
+    "url": "https://vciq.github.io/",
+    "observedDate": "2026-12-03",
+    "observedBeforeUtc": "2026-12-03T12:47:39Z",
+    "checks": [
+      "homepage hydrated",
+      "recommendation channel selected and cards rendered",
+      "OpenAI query entered and results changed",
+      "query cleared",
+      "initial focus channel restored"
+    ],
+    "passed": true,
+    "appliesTo": "existing production deployment",
+    "newRollingCodeDeployed": false
+  },
+  "regression": {
+    "testsPassed": 384,
+    "groups": [
+      290,
+      23,
+      47,
+      24
+    ]
+  },
+  "acceptance": {
+    "finalCommitBindingRehearsalVerified": true,
+    "privateCloudPersistenceAndRestorePilotVerified": true,
+    "existingProductionStaticVerificationPassed": true,
+    "existingProductionBrowserSmokePassed": true,
+    "productionRuntimeIdentityVerified": false,
+    "newRollingProductionRefreshVerified": false,
+    "allSourcesCompared": false,
+    "simultaneousFullSourceSnapshotVerified": false,
+    "productionActivationAuthorized": false
+  }
+}

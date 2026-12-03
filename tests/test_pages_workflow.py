@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 
@@ -138,7 +139,57 @@ class PagesWorkflowTests(unittest.TestCase):
         self.assertLess(deployment, research)
         self.assertIn("inputs.run_research_after_deploy == true", deploy)
         self.assertIn(research_command, deploy)
-        self.assertNotIn("uses: actions/checkout@", deploy)
+
+        # Audited acceptance reads verifier code from the archived exact commit.
+        # It must not resolve a moving branch or rerun a data-producing pipeline
+        # after the artifact has already been deployed.
+        steps = re.split(r"(?m)^      - ", deploy)[1:]
+        checkouts = [step for step in steps if "uses: actions/checkout@" in step]
+        self.assertEqual(len(checkouts), 1)
+        checkout = checkouts[0]
+        audit_condition = "needs.build.outputs.candidate_ledger_sha256 != ''"
+        self.assertEqual(re.findall(r"(?m)^\s+if:\s*(.+)$", checkout), [audit_condition])
+        self.assertEqual(
+            re.findall(r"(?m)^\s+ref:\s*(.+)$", checkout),
+            ["${{ needs.archive-candidate-ledger.outputs.source_sha }}"],
+        )
+        acceptance = next(step for step in steps
+                          if "id: publication_acceptance" in step)
+        self.assertEqual(re.findall(r"(?m)^\s+if:\s*(.+)$", acceptance), [audit_condition])
+        self.assertIn(
+            "EXPECTED_COMMIT: ${{ needs.archive-candidate-ledger.outputs.source_sha }}",
+            acceptance,
+        )
+        self.assertLess(deployment, deploy.index(checkout))
+        self.assertLess(deploy.index(checkout), deploy.index(acceptance))
+        self.assertLess(deploy.index(acceptance), research)
+        research_step = next(step for step in steps if research_command in step)
+        self.assertEqual(
+            re.findall(r"(?m)^\s+if:\s*(.+)$", research_step),
+            ["github.event_name == 'workflow_dispatch' && inputs.run_research_after_deploy == true "
+             "&& (needs.build.outputs.candidate_ledger_sha256 == '' || "
+             "steps.publication_acceptance.outputs.verified == 'true')"],
+        )
+
+        self.assertEqual(
+            [line.strip() for line in deploy.splitlines() if "gh workflow run " in line],
+            ["run: " + research_command],
+        )
+        self.assertEqual(
+            re.findall(r"(?m)^\s*(?:if\s+)?python(?:3)?\s+([^\n]+)", deploy),
+            ["-m tools.verify_article_publication \\"],
+        )
+        for forbidden in (
+            "tools/crawl", "tools/enrich_tracking_snapshot.py",
+            "tools/migrate_article_entities.py", "tools/snapshot_retention.py",
+            "tools/run_pipeline.py finalize", "tools/run_pipeline.py refresh",
+            "git fetch", "git pull", "git checkout", "git reset", "git restore",
+            "git add", "git commit", "git push", "public/data/", "out/data/",
+            "company-candidate-discovery.yml", "company-candidate-onboarding.yml",
+            "frequent-intelligence-refresh.yml", "scheduled-sync.yml",
+        ):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, deploy)
 
     def test_tracking_hash_mismatch_exposes_only_safe_short_hashes(self):
         self.assertIn("expected=${expectedHash.slice(0, 12)}", self.tracking_validator)

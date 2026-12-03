@@ -29,6 +29,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote_plus, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
+try:
+    from .article_candidate_ledger import RAW_ACTIVE, record_adapter, record_url_selection
+except ImportError:
+    from article_candidate_ledger import RAW_ACTIVE, record_adapter, record_url_selection
+
 
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -513,6 +518,7 @@ def crawl_adaptive_source(
                 strategies.append(strategy)
 
     items = _dedupe_articles(all_items, crawler)[:max_items]
+    record_url_selection("adaptive-public-final-selection", spec["id"], all_items, items, crawler)
     transport_requests = sum(
         int(status.get("transportRequests", status.get("scanned", 0)) or 0)
         for status in statuses
@@ -570,6 +576,10 @@ def crawl_adaptive_source(
     )
 
     if profile.publisher_handoff:
+        if RAW_ACTIVE.get() is not None:
+            for ordinal, item in enumerate(items, 1):
+                record_adapter("adaptive-publisher-handoff", spec["id"], ordinal,
+                               item, "handed-off-not-published")
         discovered_count = len(items)
         result["discoveredAccepted"] = discovered_count
         result["accepted"] = 0

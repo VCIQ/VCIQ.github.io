@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from tools import crawl_with_tracking as tracking
 from tools import professional_media_sources as media
+from tools import article_candidate_ledger, crawl_articles
 
 
 class ProfessionalMediaSourcesTest(unittest.TestCase):
@@ -96,6 +98,50 @@ class ProfessionalMediaSourcesTest(unittest.TestCase):
         self.assertIsNone(
             media.match_media("https://medium.com/another-publication/story", [row])
         )
+
+    def test_final_selection_audit_distinguishes_duplicate_registry_and_cap(self) -> None:
+        registry = [{"id": "example", "name": "Example", "url": "https://example.com/",
+                     "host": "example.com", "pathPrefix": "/news", "region": "全球"}]
+        def item(identifier, url):
+            return {"id": identifier, "sourceId": "professional-media-example", "source": {"url": url}}
+        rows = [item("first", "https://example.com/news/one"),
+                item("duplicate", "https://example.com/news/one/"),
+                item("outside", "https://example.com/other/story"),
+                item("second", "https://example.com/news/two"),
+                item("unexamined", "https://example.com/news/three")]
+        expected = media._dedupe_attributed(rows, registry, crawl_articles, 2)
+        ledger = article_candidate_ledger.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+        try:
+            actual = media._dedupe_attributed(rows, registry, crawl_articles, 2,
+                                             audit=True, source_id="professional-media-example")
+        finally:
+            article_candidate_ledger.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual([entry["decision"] for entry in ledger.adapter_decisions],
+                         ["selected", "duplicate-url", "outside-registry", "selected", "adapter-cap-not-evaluated"])
+        self.assertEqual(ledger.adapter_decisions[1]["representativeIdentity"]["articleId"], "first")
+        self.assertNotIn("representativeIdentity", ledger.adapter_decisions[-1])
+
+    def test_rss_attribution_audits_rejected_registry_rows(self) -> None:
+        class FakeCrawler:
+            @staticmethod
+            def parse_feed_items(_body, _spec):
+                return [{"id": "good", "sourceId": "media", "source": {"url": "https://example.com/news/story"}},
+                        {"id": "bad", "sourceId": "media", "source": {"url": "https://example.com/other/story"}}]
+        spec = {"id": "media", "professionalMedia": [{"id": "example", "name": "Example",
+                "url": "https://example.com/news", "host": "example.com", "pathPrefix": "/news"}]}
+        media.install(FakeCrawler)
+        expected = FakeCrawler.parse_feed_items("", spec)
+        ledger = article_candidate_ledger.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+        try:
+            self.assertEqual(FakeCrawler.parse_feed_items("", spec), expected)
+        finally:
+            article_candidate_ledger.RAW_ACTIVE.reset(token)
+        self.assertEqual([row["id"] for row in expected], ["good"])
+        self.assertEqual([entry["decision"] for entry in ledger.adapter_decisions], ["selected", "outside-registry"])
+        self.assertTrue(all(entry["stage"] == "professional-media-rss-attribution" for entry in ledger.adapter_decisions))
 
     def test_empty_search_falls_back_to_registered_original_site(self) -> None:
         class FakeCrawler:
@@ -251,6 +297,39 @@ class ProfessionalMediaSourcesTest(unittest.TestCase):
         self.assertGreaterEqual(status["transportRequests"], 3)
         self.assertIn("original-site", status["strategies"])
         self.assertIn("original-articles", status["strategies"])
+
+        # The same fallback batch with and without auditing must be identical.
+        # Exercise the existing request cap without fetching extra detail pages.
+        urls = ["https://techcrunch.com/news/rejected", "https://techcrunch.com/news/fetch-error",
+                "https://techcrunch.com/news/accepted", "https://techcrunch.com/news/unexamined"]
+        original_fetch = FakeCrawler.fetch_text
+        original_parse = FakeGeneric.parse_article
+        def fetch(url, *args, **kwargs):
+            if url.endswith("/fetch-error"):
+                raise OSError("fixture transport failure")
+            return original_fetch(url, *args, **kwargs)
+        def parse(spec, url, *args):
+            if url.endswith("/rejected"):
+                return None
+            return original_parse(spec, url, *args)
+        bounded = {**spec, "maxItems": 1}
+        ledger = article_candidate_ledger.CandidateLedger("2026-12-02T00:00:00+00:00")
+        with patch.object(FakeGeneric, "discover_candidates", return_value=urls), \
+             patch.object(FakeGeneric, "parse_article", side_effect=parse), \
+             patch.object(FakeCrawler, "fetch_text", side_effect=fetch) as fetch_mock:
+            expected = media.crawl_professional_source(bounded, "test-agent", FakeCrawler(), FakeGeneric(), empty_primary)
+            expected_requests = list(fetch_mock.call_args_list)
+            fetch_mock.reset_mock()
+            token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
+            try:
+                actual = media.crawl_professional_source(bounded, "test-agent", FakeCrawler(), FakeGeneric(), empty_primary)
+            finally:
+                article_candidate_ledger.RAW_ACTIVE.reset(token)
+            self.assertEqual(actual, expected)
+            self.assertEqual(fetch_mock.call_args_list, expected_requests)
+        self.assertEqual([entry["parserDecision"] for entry in ledger.raw_candidates],
+                         ["detail-parse-rejected", "detail-fetch-error", "parser-accepted", "source-item-cap-not-evaluated"])
+        self.assertEqual([entry["decision"] for entry in ledger.adapter_decisions], ["selected"])
 
 
 if __name__ == "__main__":

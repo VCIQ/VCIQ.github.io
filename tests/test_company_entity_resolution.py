@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
+from tools import resolve_company_entities as resolver
 from tools.resolve_company_entities import build_registry, resolve_article, resolve_payload
 
 
@@ -133,6 +135,50 @@ class CompanyEntityResolutionTests(unittest.TestCase):
         self.assertEqual(first_report["changedArticles"], 1)
         self.assertEqual(second_report["changedArticles"], 0)
         self.assertEqual(first, second)
+
+    def test_prepared_aliases_preserve_ambiguity_boundaries_and_allowed_slugs(self):
+        registry = build_registry({"companies": [
+            {"slug": "a", "name": "Example AI", "aliases": ["Shared Name", "中科示例", "ABC-DEF"]},
+            {"slug": "b", "name": "Another Company", "aliases": ["Shared Name", "Short", "AI示例公司"]},
+        ]})
+        rows = [
+            article(title="Example AI announces update"),
+            article(title="XExample AICompany"),
+            article(title="Shared Name reported an update"),
+            article(title="中科示例公布产品"),
+            article(title="abc-def 和 AI示例公司"),
+            article(title="Short"),
+            article(title="ai示例公司"),
+            article(title="中科示例", company="Example AI"),
+        ]
+        for allowed in (None, {"a"}, set()):
+            with self.subTest(allowed=allowed):
+                payload = {"articles": rows, "articleCount": len(rows)}
+                with patch.object(resolver, "_prepare_text_aliases",
+                                  wraps=resolver._prepare_text_aliases) as prepare:
+                    result, report = resolve_payload(payload, registry, allowed)
+                self.assertEqual(prepare.call_count, 1)
+                self.assertEqual(result["articleCount"], len(rows))
+                for raw, resolved in zip(rows, result["articles"]):
+                    text = " ".join([resolver.clean(raw.get("title"), 500),
+                                     resolver.clean(raw.get("summary"), 2000)])
+                    accepted = set(resolved.get("companySlugs", []))
+                    expected = set()
+                    for key, entities in registry.by_alias.items():
+                        if len(entities) != 1:
+                            continue
+                        entity = entities[0]
+                        if entity.slug in accepted or not resolver._entity_allowed(entity, allowed):
+                            continue
+                        if any(resolver.normalize_identity(alias) == key
+                               and resolver._safe_text_alias(alias)
+                               and resolver._text_contains_alias(text, alias)
+                               for alias in entity.aliases):
+                            expected.add(entity.slug)
+                    self.assertEqual(resolved.get("companyCandidateSlugs", []),
+                                     sorted(expected, key=lambda slug: registry.by_slug[slug].order))
+                self.assertEqual(report["changedArticles"],
+                                 sum(a != b for a, b in zip(rows, result["articles"])))
 
 
 if __name__ == "__main__":

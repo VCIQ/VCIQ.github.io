@@ -125,7 +125,7 @@ class SourcePortfolioTests(unittest.TestCase):
                     "sourceId": spec["id"],
                     "source": {"url": "https://source0.example/story"},
                 }
-            ], {"scanned": 1, "failed": 0}
+            ], {"scanned": 1, "failed": 0, "rssRawEntries": 3}
 
         articles, status = FakeModule.crawl_professional_source(
             spec, "agent", FakeCrawler(), object(), primary
@@ -135,6 +135,18 @@ class SourcePortfolioTests(unittest.TestCase):
         self.assertEqual(articles[0]["source"]["sourceRole"], "discovery")
         self.assertEqual(status["adapter"], "professional-media-v2-discovery")
         self.assertEqual(status["strategies"], ["public-search-rss"])
+        self.assertEqual(status["rssRawEntries"], 3)
+        empty, empty_status = FakeModule.crawl_professional_source(
+            spec, "agent", FakeCrawler(), object(),
+            lambda *_: ([], {"scanned": 0, "failed": 0, "rssRawEntries": 0}),
+        )
+        self.assertEqual(empty, [])
+        self.assertEqual(empty_status["rssRawEntries"], 0)
+        _, unknown_status = FakeModule.crawl_professional_source(
+            spec, "agent", FakeCrawler(), object(),
+            lambda *_: ([], {"scanned": 0, "failed": 0}),
+        )
+        self.assertNotIn("rssRawEntries", unknown_status)
 
 
 if __name__ == "__main__":

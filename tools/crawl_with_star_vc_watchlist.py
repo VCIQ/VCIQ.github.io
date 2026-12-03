@@ -15,6 +15,7 @@ Google News source while retaining the same verified institution membership.
 from __future__ import annotations
 
 import json
+from functools import wraps
 from pathlib import Path
 from typing import Any
 
@@ -93,6 +94,7 @@ def install() -> None:
     if getattr(original_build, "_star_vc_watchlist", False):
         return
 
+    @wraps(original_build)
     def build_merged_config(
         base_config: dict[str, Any], tracking_config: dict[str, Any]
     ) -> tuple[dict[str, Any], dict[str, tuple[str, str, str, str]], set[str]]:

@@ -177,6 +177,30 @@ def _text_contains_alias(text: str, alias: str) -> bool:
     return bool(re.search(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", text.casefold()))
 
 
+def _prepare_text_aliases(
+    registry: CompanyRegistry,
+    allowed_slugs: set[str] | None,
+) -> tuple[tuple[CompanyEntity, str, re.Pattern[str] | None], ...]:
+    """Prepare only the exact, unambiguous aliases used by the old resolver."""
+    rules = []
+    for alias_key, entities in registry.by_alias.items():
+        if len(entities) != 1:
+            continue
+        entity = entities[0]
+        if not _entity_allowed(entity, allowed_slugs):
+            continue
+        for alias in entity.aliases:
+            if normalize_identity(alias) != alias_key or not _safe_text_alias(alias):
+                continue
+            # Preserve case-sensitive CJK substring matching and the existing
+            # case-folded Latin token boundaries, including punctuation.
+            pattern = None if re.search(r"[\u3400-\u9fff]", alias) else re.compile(
+                rf"(?<![a-z0-9]){re.escape(alias.casefold())}(?![a-z0-9])"
+            )
+            rules.append((entity, alias, pattern))
+    return tuple(rules)
+
+
 def _structured_values(article: dict[str, Any]) -> list[tuple[str, str, float]]:
     values: list[tuple[str, str, float]] = []
     company = clean(article.get("company"), 200)
@@ -222,6 +246,8 @@ def resolve_article(
     raw: dict[str, Any],
     registry: CompanyRegistry,
     allowed_slugs: set[str] | None = None,
+    *,
+    _text_aliases: tuple[tuple[CompanyEntity, str, re.Pattern[str] | None], ...] | None = None,
 ) -> tuple[dict[str, Any], bool]:
     article = copy.deepcopy(raw)
     matches: dict[str, dict[str, Any]] = {}
@@ -276,14 +302,14 @@ def resolve_article(
         [clean(article.get("title"), 500), clean(article.get("summary"), 2000)]
     )
     candidate_slugs: list[str] = []
-    for alias_key, entities in registry.by_alias.items():
-        if len(entities) != 1:
+    rules = (_prepare_text_aliases(registry, allowed_slugs)
+             if _text_aliases is None else _text_aliases)
+    folded_text = text.casefold()
+    for entity, alias, pattern in rules:
+        if entity.slug in matches:
             continue
-        entity = entities[0]
-        if entity.slug in matches or not _entity_allowed(entity, allowed_slugs):
-            continue
-        aliases = [alias for alias in entity.aliases if normalize_identity(alias) == alias_key]
-        if any(_safe_text_alias(alias) and _text_contains_alias(text, alias) for alias in aliases):
+        found = alias in text if pattern is None else bool(pattern.search(folded_text))
+        if found:
             candidate_slugs.append(entity.slug)
     candidate_slugs = sorted(
         set(candidate_slugs), key=lambda slug: registry.by_slug[slug].order
@@ -316,6 +342,7 @@ def resolve_payload(
     allowed_slugs: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     active_registry = registry or load_registry()
+    text_aliases = _prepare_text_aliases(active_registry, allowed_slugs)
     result = copy.deepcopy(payload)
     changed_articles = 0
     resolved_articles = 0
@@ -325,7 +352,8 @@ def resolve_payload(
     for raw in payload.get("articles", []):
         if not isinstance(raw, dict):
             continue
-        resolved, changed = resolve_article(raw, active_registry, allowed_slugs)
+        resolved, changed = resolve_article(raw, active_registry, allowed_slugs,
+                                            _text_aliases=text_aliases)
         articles.append(resolved)
         changed_articles += int(changed)
         resolved_articles += int(bool(resolved.get("companySlugs")))

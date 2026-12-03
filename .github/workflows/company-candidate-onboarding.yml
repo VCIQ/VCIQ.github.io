@@ -30,6 +30,11 @@ on:
           - none
           - refresh
           - publish-with-research
+      candidate_ledger_sha256:
+        description: Optional private archive digest for an audited publication chain
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -38,7 +43,7 @@ permissions:
 concurrency:
   # Only equivalent onboarding requests may collapse. A refresh or terminal
   # publish-with-research handoff has a distinct key and cannot be evicted by none.
-  group: vciq-candidate-onboarding-${{ github.ref }}-${{ inputs.post_onboarding_handoff || 'none' }}
+  group: vciq-candidate-onboarding-${{ github.ref }}-${{ inputs.post_onboarding_handoff || 'none' }}-${{ inputs.candidate_ledger_sha256 || 'no-ledger' }}
   queue: single
 
 jobs:
@@ -54,7 +59,23 @@ jobs:
       CANDIDATE_QUEUE: config/company_candidate_review_queue.json
       ONBOARDING_STATE: config/company_candidate_onboarding_state.json
       POST_ONBOARDING_HANDOFF: ${{ inputs.post_onboarding_handoff }}
+      CANDIDATE_LEDGER_SHA256: ${{ inputs.candidate_ledger_sha256 }}
+      VCIQ_ROLLING_RETENTION_ENABLED: ${{ vars.VCIQ_ROLLING_RETENTION_ENABLED }}
     steps:
+      - name: Validate candidate ledger publication handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            if [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::An audited publication requires a lowercase SHA256 digest and main."
+              exit 1
+            fi
+            if [ "${POST_ONBOARDING_HANDOFF:-none}" = "refresh" ] && [ "${VCIQ_ROLLING_RETENTION_ENABLED:-false}" != "true" ]; then
+              echo "::error::An audited tracking refresh requires rolling retention to remain enabled."
+              exit 1
+            fi
+          fi
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -260,6 +281,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ledger_args=()
+          recrawl_args=()
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            ledger_args=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
+            recrawl_args=(-f require_candidate_ledger=true)
+          fi
           git add \
             config/company_registry.json \
             config/company_candidate_decisions.json \
@@ -289,8 +316,14 @@ jobs:
                ! git diff --quiet "$ONBOARDING_BASE_SHA" "$target" -- . ':(exclude)diagnostics/pages-latest-status.json'; then
               echo "::error::main advanced outside the Pages observer metadata; refusing stale onboarding publication."
               git diff --name-only "$ONBOARDING_BASE_SHA" "$target" --
-              gh workflow run company-candidate-onboarding.yml --ref main \
-                -f post_onboarding_handoff="${POST_ONBOARDING_HANDOFF:-none}"
+              if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+                gh workflow run company-candidate-onboarding.yml --ref main \
+                  -f post_onboarding_handoff="${POST_ONBOARDING_HANDOFF:-none}" \
+                  -f candidate_ledger_sha256="$CANDIDATE_LEDGER_SHA256"
+              else
+                gh workflow run company-candidate-onboarding.yml --ref main \
+                  -f post_onboarding_handoff="${POST_ONBOARDING_HANDOFF:-none}"
+              fi
               return 1
             fi
           }
@@ -333,20 +366,25 @@ jobs:
           handoff="${POST_ONBOARDING_HANDOFF:-none}"
           case "$handoff" in
             refresh)
+              if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ] && [ "${VCIQ_ROLLING_RETENTION_ENABLED:-false}" != "true" ]; then
+                echo "::error::An audited tracking refresh requires rolling retention to remain enabled."
+                exit 1
+              fi
               echo "Verified onboarding finished; force the lightweight public refresh required for publication recovery."
+              # The next crawl supplies a fresh ledger for its own article bytes.
               gh workflow run frequent-intelligence-refresh.yml --ref main \
-                -f force_crawl=true
+                -f force_crawl=true ${recrawl_args[@]+"${recrawl_args[@]}"}
               ;;
             publish-with-research)
               echo "Verified onboarding finished at the terminal fixed point; publish Pages, then generate research."
               gh workflow run pages.yml --ref main \
-                -f run_research_after_deploy=true
+                -f run_research_after_deploy=true ${ledger_args[@]+"${ledger_args[@]}"}
               ;;
             none|"")
               if [ "$pushed" = "true" ] && [ "$public_changed" = "true" ]; then
                 echo "Onboarding changed public company profiles; publish the terminal Pages snapshot and regenerate research."
                 gh workflow run pages.yml --ref main \
-                  -f run_research_after_deploy=true
+                  -f run_research_after_deploy=true ${ledger_args[@]+"${ledger_args[@]}"}
               elif [ "$pushed" = "true" ]; then
                 echo "Only private candidate/onboarding metadata changed; no Pages dispatch required."
               fi
@@ -360,7 +398,7 @@ jobs:
           if [ "${UNATTEMPTED_REMAINING:-0}" -gt 0 ]; then
             echo "Accepted candidate backlog still has ${UNATTEMPTED_REMAINING} never-attempted rows; queue one bounded continuation pass."
             gh workflow run company-candidate-onboarding.yml --ref main \
-              -f post_onboarding_handoff=none
+              -f post_onboarding_handoff=none ${ledger_args[@]+"${ledger_args[@]}"}
           else
             echo "Every accepted unresolved candidate has received at least one automatic onboarding attempt; no continuation is needed."
           fi
@@ -376,9 +414,20 @@ jobs:
       - name: Publish the unchanged fixed-point snapshot after isolated onboarding failure
         env:
           GH_TOKEN: ${{ github.token }}
+          CANDIDATE_LEDGER_SHA256: ${{ inputs.candidate_ledger_sha256 }}
+        shell: bash
         run: |
+          set -euo pipefail
+          ledger_args=()
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            if [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::An audited publication requires a lowercase SHA256 digest and main."
+              exit 1
+            fi
+            ledger_args=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
+          fi
           echo "Candidate onboarding failed closed; publish the unchanged fixed-point repository state through the normal Pages gate."
           gh workflow run pages.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref main \
-            -f run_research_after_deploy=true
+            -f run_research_after_deploy=true ${ledger_args[@]+"${ledger_args[@]}"}

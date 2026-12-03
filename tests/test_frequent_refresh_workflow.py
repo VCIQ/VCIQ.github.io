@@ -22,6 +22,34 @@ class FrequentRefreshWorkflowTests(unittest.TestCase):
         self.assertIn("queue: max", text)
         self.assertNotIn("cancel-in-progress:", text)
 
+    def test_rolling_retention_requires_main_and_the_protected_opt_in_job(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        legacy, rolling = text.split("  crawl-with-retention:\n", 1)
+        self.assertIn("if: vars.VCIQ_ROLLING_RETENTION_ENABLED != 'true'", legacy)
+        self.assertNotIn("    environment:", legacy)
+        self.assertIn("steps: &refresh_steps", legacy)
+        self.assertIn(
+            "if: vars.VCIQ_ROLLING_RETENTION_ENABLED == 'true' && github.ref == 'refs/heads/main'",
+            rolling,
+        )
+        self.assertIn("name: candidate-ledger-production", rolling)
+        self.assertIn("deployment: false", rolling)
+        self.assertIn("steps: *refresh_steps", rolling)
+        for line in text.splitlines():
+            if "secrets.VCIQ_CANDIDATE_ARCHIVE_" in line:
+                self.assertIn("env.VCIQ_ROLLING_RETENTION_ENABLED == 'true' &&", line)
+        self.assertNotIn("upload-artifact", text)
+        self.assertNotIn("GITHUB_STEP_SUMMARY", text)
+
+    def test_private_archive_preflight_precedes_the_enabled_crawl(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        setup = text.index("name: Prepare the private rolling-retention archive")
+        preflight = text.index("--check-connection", setup)
+        crawl = text.index("--source news --rolling-retention", preflight)
+        self.assertLess(setup, preflight)
+        self.assertLess(preflight, crawl)
+        self.assertIn("tests.test_frequent_refresh_retention_workflow", text)
+
     def test_due_check_uses_the_real_news_crawl_clock(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("python tools/frequent_refresh_due.py", text)

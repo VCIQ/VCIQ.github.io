@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "article-retention-production-integration-review",
+  "recordedAtUtc": "2026-12-03 13:50:36 UTC",
+  "repository": "VCIQ/VCIQ.github.io",
+  "pullRequest": 711,
+  "reviewBaseHead": "7b288b47e1df470a28b01a766a4f7c157a141a92",
+  "state": "prepared-for-credential-configuration",
+  "validation": {
+    "distinctLocalTestsPassed": 482,
+    "initialLocalFourGroupInvocationsPassed": 484,
+    "pagesContractAdditionalCasesPassed": 10,
+    "duplicateWorkflowModuleRemovedFromFinalCi": true,
+    "configuredCiGroupCounts": [292, 23, 143, 24],
+    "realGitConcurrencyRehearsalsPassed": 2,
+    "rehearsalCloudTransport": "isolated-local-adapter",
+    "dedicatedDatabaseLoginInTests": false,
+    "independentCodeAndDocumentationReviewsPassed": true
+  },
+  "production": {
+    "rollingEnabledByThisWork": false,
+    "mergedByThisWork": false,
+    "productionRefreshExecuted": false,
+    "newDeploymentAccepted": false
+  },
+  "implemented": {
+    "defaultOffFrequentWorkflow": true,
+    "archiveBeforeEachPush": true,
+    "articleBaselineDriftStopsPush": true,
+    "successfulPushDigestHandoff": true,
+    "metadataOnlyDigestPropagation": true,
+    "newCrawlRequiresNewLedger": true,
+    "terminalAncestorAndExactBytesCheck": true,
+    "builtArtifactExactByteCheck": true,
+    "archiveGatedPagesDeploy": true,
+    "fixedExpectationPostDeployVerification": true,
+    "legacyPublicationsWithoutDigestAudited": false
+  },
+  "database": {
+    "migration": "prepare_private_candidate_archive_writer",
+    "role": "vciq_archive_writer",
+    "loginEnabled": false,
+    "roleMemberships": 0,
+    "publicBusinessRelationsAccessible": 0,
+    "privateSchemaCreate": false,
+    "publicSchemaCreate": false,
+    "extensionsSchemaCreate": false,
+    "archiveSelect": true,
+    "archiveInsert": true,
+    "archiveUpdate": false,
+    "archiveDelete": false,
+    "archiveTruncate": false,
+    "archiveReferences": false,
+    "archiveTrigger": false,
+    "rlsEnabled": true,
+    "rlsForced": true,
+    "exactRoleSelectAndInsertPolicies": true,
+    "mutationGuardsEnabled": true,
+    "archiveObjectsAfterMigration": 2,
+    "catalogNonIdentityChecksPassed": 13,
+    "dedicatedLoginVerified": false,
+    "administratorSetRoleAttempt": "permission-denied",
+    "roleMembershipsAddedToBypassDenial": false,
+    "existingUnrelatedSecurityWarnings": 2
+  },
+  "configurationRequired": {
+    "protectedEnvironment": "candidate-ledger-production",
+    "selectedBranch": "main",
+    "secrets": [
+      "VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL",
+      "VCIQ_CANDIDATE_ARCHIVE_CA_PEM"
+    ],
+    "repositoryVariable": "VCIQ_ROLLING_RETENTION_ENABLED",
+    "dedicatedLoginAndTlsReadbackPending": true
+  },
+  "scope": {
+    "configuredFeedDiscoverySources": 877,
+    "comparedSources": 318,
+    "remainingSources": 559,
+    "fullSourceComparisonVerified": false,
+    "simultaneousFullSourceSnapshotVerified": false,
+    "durablePrivateProductionArchiveVerified": false
+  }
+}

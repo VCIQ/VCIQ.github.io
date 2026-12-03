@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from functools import wraps
 
 try:  # Imported by tests as tools.crawl_with_wechat_registry.
     from . import article_publication_gate
@@ -97,6 +98,9 @@ def _install_snapshot_quality() -> None:
             or wechat_link_policy.historical_signed_wechat_key(article) is not None
         ]
         clean_incoming = [article for article in incoming if _publishable_article(article)]
+        base.tracking.crawler.article_candidate_ledger.record_stage(
+            "wechat-link-policy", [*existing, *incoming], [*clean_existing, *clean_incoming]
+        )
         wechat_rows = [
             article
             for article in clean_incoming
@@ -195,7 +199,9 @@ def _install_source_governance() -> None:
         # runtime wrapper has attached qualityScore and tracking signals.
         return source_evidence.enrich_article_sources(original_repair(articles))
 
+    @wraps(original_install_runtime)
     def install_runtime(merged, sec_specs, active_ids):
+        prelisting_metrics.clear()
         original_install_runtime(merged, sec_specs, active_ids)
 
         runtime_repair = crawler.repair_media_company_attribution
@@ -216,6 +222,9 @@ def _install_source_governance() -> None:
                 report["historicalSignedWeChatPreserved"] = preserved_count
                 report["temporaryWeChatHeld"] = max(
                     0, report["temporaryWeChatHeld"] - preserved_count
+                )
+                crawler.article_candidate_ledger.record_stage(
+                    "article-publication-gate", enriched, publishable
                 )
                 # Only the nine scoped search routes need this new accounting.
                 # The earlier batch-replacement metrics are before this gate.
@@ -246,6 +255,9 @@ def _install_source_governance() -> None:
                     statuses,
                     quarantined_ids,
                 )
+            )
+            crawler.article_candidate_ledger.record_stage(
+                "source-quarantine", [*existing, *incoming], [*existing, *publishable]
             )
             if quarantined_ids:
                 print(

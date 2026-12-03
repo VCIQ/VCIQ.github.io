@@ -2,11 +2,33 @@ import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import unquote_plus
+from unittest.mock import patch
 
 from tools import crawl_with_innovation_listing_watchlist as bridge
 
 
 class InnovationListingWatchlistBridgeTests(unittest.TestCase):
+    def test_nested_installation_preserves_star_vc_idempotence(self):
+        def empty_build(_base, _tracking):
+            return {"publicDiscovery": []}, {}, set()
+
+        star = {"queryShards": [{"id": "one", "institutionNames": ["启明创投"]}]}
+        with patch.object(bridge.tracking, "build_merged_config", new=empty_build), \
+             patch.object(bridge.tracking, "USER_SOURCE_PREFIXES", ()), \
+             patch.object(bridge.base, "load_watchlist", return_value=star), \
+             patch.object(bridge, "load_watchlist", return_value={"brokers": [], "projects": [], "policyThemes": []}), \
+             patch.object(bridge, "load_capital_seeds", return_value={"institutions": []}):
+            bridge.install()
+            original = bridge.tracking.build_merged_config
+            # main() of the inner adapter invokes install() again.
+            bridge.base.install()
+            bridge.install()
+            self.assertIs(bridge.tracking.build_merged_config, original)
+            config, _, _ = original({}, {})
+            ids = [row["id"] for row in config["publicDiscovery"]]
+            self.assertEqual(len(ids), 2)
+            self.assertEqual(len(ids), len(set(ids)))
+
     def test_load_watchlist_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / "missing.json"

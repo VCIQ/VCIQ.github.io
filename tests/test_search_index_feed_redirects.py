@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from tools import search_index_feed_redirects as redirects
+from tools import article_candidate_ledger as audit
 
 
 class SearchIndexFeedRedirectTests(unittest.TestCase):
@@ -78,6 +79,38 @@ class SearchIndexFeedRedirectTests(unittest.TestCase):
             ),
             body,
         )
+
+    def test_redirect_audit_preserves_resolution_budget_and_output(self) -> None:
+        import hashlib
+        body = "<rss><channel>" + "".join(
+            f"<item><title>AI update</title><link>https://news.google.com/rss/articles/CBM{i}</link></item>"
+            for i in range(6)
+        ) + "<item><link>https://example.com/news/direct</link></item></channel></rss>"
+        spec = {"id": "fixture", "url": "https://news.google.com/rss/search",
+                "allowedHosts": ["example.com"], "maxItems": 1}
+        crawler = self._crawler()
+        def resolve(url, *_args):
+            return "https://example.com/news/one" if url.endswith("CBM0") else ""
+        with patch.object(redirects, "resolve_google_news_url", side_effect=resolve) as resolver:
+            expected = redirects._resolved_feed_body(body, spec, "test", crawler)
+            self.assertEqual(resolver.call_count, 4)
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            with patch.object(redirects, "resolve_google_news_url", side_effect=resolve) as resolver:
+                actual = redirects._resolved_feed_body(body, spec, "test", crawler)
+                self.assertEqual(resolver.call_count, 4)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual([r["decision"] for r in ledger.adapter_decisions],
+                         ["resolved-allowlisted", "unresolved-or-host-not-allowed",
+                          "unresolved-or-host-not-allowed", "unresolved-or-host-not-allowed",
+                          "redirect-budget-not-evaluated", "redirect-budget-not-evaluated",
+                          "already-allowlisted"])
+        self.assertEqual(ledger.adapter_decisions[0]["destinationUrlSha256"],
+                         hashlib.sha256(b"https://example.com/news/one").hexdigest())
+        self.assertNotIn("https://", str(ledger.adapter_decisions))
 
     def test_only_allowlisted_final_hosts_are_accepted(self) -> None:
         article = "https://news.google.com/rss/articles/CBMtest?oc=5"

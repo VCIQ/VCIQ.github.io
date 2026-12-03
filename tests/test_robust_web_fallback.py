@@ -7,9 +7,26 @@ from urllib.parse import parse_qs, urlsplit
 from tools import crawl_articles as crawler
 from tools import generic_web_sources as generic
 from tools import robust_web_fallback as robust
+from tools import article_candidate_ledger as audit
 
 
 class RobustWebFallbackTests(unittest.TestCase):
+    def test_extraction_audit_preserves_bounded_selection(self) -> None:
+        body = '<script>{"url":"/news/ai-launch","target":"https://other.example/news/ai"}</script>'
+        source = "https://example.com/"
+        expected = robust.embedded_candidates(source, body, generic)
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            actual = robust._discover("fixture", "structured-data",
+                                      robust.embedded_candidates, source, body, generic)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertIn("outside-source-site", [row["decision"] for row in ledger.adapter_decisions])
+        self.assertIn("structured-data-final-selection", [row["stage"] for row in ledger.adapter_decisions])
+        self.assertNotIn("https://other.example", str(ledger.adapter_decisions))
+
     def test_embedded_candidates_extract_js_video_identifiers(self) -> None:
         body = (
             '<script>var data={"videoId":"abc123def45",'
@@ -72,6 +89,19 @@ class RobustWebFallbackTests(unittest.TestCase):
             urls,
             ["https://example.com/news/2026/ai-chip-launch"],
         )
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            with patch.object(crawler, "fetch_text", side_effect=fetch):
+                actual = robust._discover("fixture", "sitemap", robust.sitemap_candidates,
+                                          "https://example.com/", ["AI chip"], "test-agent", crawler, generic)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
+        self.assertEqual(actual, (urls, scanned, errors))
+        decisions = [(row["stage"], row["decision"]) for row in ledger.adapter_decisions]
+        self.assertIn(("sitemap-row-filter", "below-link-score"), decisions)
+        self.assertIn(("sitemap-row-filter", "outside-source-site"), decisions)
+        self.assertIn(("sitemap-final-selection", "selected"), decisions)
 
     def test_social_video_sources_skip_sitemap_requests(self) -> None:
         def fail_fetch(*_args, **_kwargs) -> str:
@@ -162,6 +192,16 @@ class RobustWebFallbackTests(unittest.TestCase):
         empty_status = crawler._status(
             spec["id"], "YouTube", "empty", 2, 0, platform="YouTube"
         )
+        ledger = audit.CandidateLedger("2026-12-02T00:00:00+00:00")
+        token = audit.RAW_ACTIVE.set(ledger)
+        try:
+            with (
+                patch.object(generic, "crawl_generic_source", return_value=([], empty_status)),
+                patch.object(crawler, "fetch_text", side_effect=fetch),
+            ):
+                audited_items, audited_status = robust.crawl_with_second_stage(spec, "test-agent", crawler, generic)
+        finally:
+            audit.RAW_ACTIVE.reset(token)
         with (
             patch.object(generic, "crawl_generic_source", return_value=([], empty_status)),
             patch.object(crawler, "fetch_text", side_effect=fetch),
@@ -180,6 +220,11 @@ class RobustWebFallbackTests(unittest.TestCase):
         self.assertEqual(status["detectedLanguage"], "en")
         self.assertIn("search-page", status["strategies"])
         self.assertNotIn("sitemap", status["strategies"])
+        self.assertEqual((items, status), (audited_items, audited_status))
+        self.assertIn("detail-accepted", [row["decision"] for row in ledger.adapter_decisions])
+        self.assertIn("parser-accepted", [row["parserDecision"] for row in ledger.raw_candidates])
+        self.assertIn("native-search-merged-selection", [row["stage"] for row in ledger.adapter_decisions])
+        self.assertIn("second-stage-merged-selection", [row["stage"] for row in ledger.adapter_decisions])
 
 
 if __name__ == "__main__":
