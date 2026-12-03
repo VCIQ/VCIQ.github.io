@@ -828,6 +828,58 @@ Neither candidate set has been newly authorized for publication.
 The pilot does not change the source registry, credit new indexed
 coverage or archive raw document contents.
 
+### Institution newsroom evidence-level sensitivity
+
+The Qiming newsroom full-retention pilot used exact HTTPS documents
+and the proposed separate newsroom identity. Five of 60 discovered
+details were selected and fetched; all five accepted under the
+institution keyword policy (two accepted by the legacy date parser).
+Two URLs already existed in the 674-article feature baseline.
+The normal media-level rolling comparison retained all 674 baseline
+URLs plus three new URLs (677/677 reconciliation), versus 670 plus
+three in legacy. The two previously observed URLs had exact surviving
+deduplication representatives. The three new rows were classified in
+the venture-capital sector, not as confirmed financing transactions.
+
+The ordinary tracking-quality minimum applies to the
+待交叉验证 tier, not the media-report tier. All five normal newsroom
+rows were marked policy-exempt. A separate same-capture replay changes
+only their evidence envelope to discovery/待交叉验证, preserving
+source identity, URL, content, dates, and keyword policy. The scores
+were 26, 20, 28, 26 and 20 (minimum 31); all five were rejected at
+tracking-quality, despite relevance signals. Strict rolling retained
+all 674 baseline URLs, zero new URLs, and reconciled 674/674.
+Both paths traced 5/5 accepted identities to raw receipts. A
+counterfactual lower source level affects the authority score itself;
+this is policy sensitivity, not independent proof of false content.
+
+The optional repeatable audit writes separate private ledgers:
+
+```sh
+python -m tools.audit_institution_news_live --source qiming --limit 5 --exact-documents --report /path/to/private/report.json --ledger /path/to/private/normal.json --strict-ledger /path/to/private/strict.json
+```
+
+The new CLI was exercised on a fresh actual capture, with normal
+input SHA256 c542132611149f0f622da37daab13f739b7100e0beea0219239ce9e056222e85
+and strict input SHA256 3727bf11353f2acb129b2e20d257d3efe50f18d8ba41ad4cecee8b5202a80fad.
+It reproduced the 677/674 final counts and the five strict rejections.
+Separate paths are required before network collection; the strict
+ledger is derived from copied captured audit records. Reports explicitly
+state publicationAuthorized=false and manualReviewRequired=true.
+An exit code of zero means the diagnostic comparison completed, not
+that the newsroom is approved. These temporary ledgers are not a
+durable production archive. No automatic source promotion, quality
+threshold change, financing ledger update, or new indexed-feed credit
+is authorized by this experiment. Coverage remains 246/877.
+
+A separate Matrix newsroom exact-document pilot discovered ten detail
+links; three were attempted, all three timed out (6.289, 6.274 and
+6.257 seconds). The index fetched in 0.441 seconds. No retry was
+requested. Zero accepted candidates means neither normal nor strict
+retention comparison was performed; the audit exited nonzero.
+The Matrix newsroom remains a blocked candidate route, not a
+validated empty publisher or a completed publication acceptance.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

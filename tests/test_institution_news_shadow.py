@@ -1,10 +1,61 @@
 import unittest
+import copy
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from urllib.error import HTTPError
 
 from tools import audit_institution_news_live as pilot
 
 
 class InstitutionNewsShadowTests(unittest.TestCase):
+    def test_strict_policy_only_changes_evidence_envelope(self):
+        incoming = [{"id": "source-one", "sourceId": "user-source-shadow-institution-newsroom-qiming",
+                     "title": "Example institution announcement", "summary": "Same captured content.",
+                     "publishedAt": "2026-12-02", "sector": "风险投资",
+                     "source": {"url": "https://www.qimingvc.com/cn/news/example",
+                                "level": "媒体报道", "name": "启明创投"}}]
+        original = copy.deepcopy(incoming)
+        rows = pilot.strict_policy_rows(incoming)
+        self.assertEqual(incoming, original)
+        self.assertEqual(pilot.audit.identity(rows[0]), pilot.audit.identity(original[0]))
+        self.assertEqual(rows[0]["source"]["level"], "待交叉验证")
+        self.assertEqual(rows[0]["source"]["evidenceGrade"], "D")
+        self.assertEqual(rows[0]["sourceRole"], "discovery")
+        for field in ("title", "summary", "publishedAt", "sector"):
+            self.assertEqual(rows[0][field], original[0][field])
+
+    def test_counterfactual_reconciles_separate_ledger_and_requires_review(self):
+        stamp = "2026-12-03T03:00:00Z"
+        article = {"id": "one", "sourceId": "user-source-shadow-test",
+                   "title": "Example", "publishedAt": "2026-12-02",
+                   "source": {"url": "https://www.qimingvc.com/cn/news/example",
+                              "level": "媒体报道"}}
+        captured = pilot.audit.CandidateLedger(stamp)
+        captured.raw(article["sourceId"], 1, article["title"],
+                     article["source"]["url"], "parser-accepted", article)
+        original_raw = copy.deepcopy(captured.raw_candidates)
+        def compare(payload, rows, statuses, observed_at, ledger):
+            self.assertEqual(observed_at, stamp)
+            self.assertEqual(rows[0]["source"]["level"], "待交叉验证")
+            self.assertEqual(ledger.raw_candidates, original_raw)
+            ledger.add(rows, "crawl-accepted")
+            ledger.finish([], "test")
+            return {"rolling": {"crawlerQualityPassed": True, "finalQualityPassed": True,
+                                "uniqueArticleIds": True, "retentionErrors": []}}, {"articles": [], "articleCount": 0}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "strict.json"
+            with patch.object(pilot, "compare_batch", side_effect=compare):
+                result = pilot.strict_policy_comparison({"articles": []}, [article], [],
+                                                        stamp, captured, target)
+            self.assertTrue(target.exists())
+            self.assertTrue(result["comparisonPassed"])
+            self.assertTrue(result["manualReviewRequired"])
+            self.assertFalse(result["publicationAuthorized"])
+            self.assertEqual(result["rawParserIdentityCoverage"]["matchedRawParserIdentities"], 1)
+            self.assertEqual(captured.raw_candidates, original_raw)
+            self.assertEqual(article["source"]["level"], "媒体报道")
+
     def test_transient_retry_is_bounded_and_does_not_retry_403(self):
         calls = []
         def fetch(url):

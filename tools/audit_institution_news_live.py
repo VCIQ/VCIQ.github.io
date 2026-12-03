@@ -7,6 +7,7 @@ replace the configured team-page routes or publish any articles.
 from __future__ import annotations
 
 import argparse
+import copy
 import os
 import hashlib
 import json
@@ -25,6 +26,7 @@ try:
     from . import crawl_with_innovation_listing_watchlist as entry
     from . import generic_web_sources as generic
     from . import article_candidate_ledger as audit
+    from . import source_evidence
     from .audit_article_retention_live import compare_batch
 except ImportError:
     import adaptive_public_sources as transport
@@ -32,6 +34,7 @@ except ImportError:
     import crawl_with_innovation_listing_watchlist as entry
     import generic_web_sources as generic
     import article_candidate_ledger as audit
+    import source_evidence
     from audit_article_retention_live import compare_batch
 
 
@@ -323,6 +326,54 @@ class BoundedNewsroomTransport:
             self.sleep(0.5)
 
 
+def strict_policy_rows(incoming):
+    """Counterfactual only: change evidence tier, never content or identity."""
+    rows = copy.deepcopy(incoming)
+    for row in rows:
+        row["source"]["level"] = "待交叉验证"
+        row["sourceRole"] = "discovery"
+        row["source"]["sourceRole"] = "discovery"
+    return source_evidence.enrich_article_sources(rows)
+
+
+def strict_policy_comparison(payload, incoming, statuses, observed_at, captured_ledger, target):
+    """Replay the same accepted rows without a second network capture.
+
+    Only evidence level/role changes; the strict score incorporates that
+    lower authority. This tests policy sensitivity, not content correctness.
+    """
+    rows = strict_policy_rows(incoming)
+    ledger = audit.CandidateLedger(observed_at)
+    ledger.raw_candidates = copy.deepcopy(captured_ledger.raw_candidates)
+    ledger.adapter_decisions = copy.deepcopy(captured_ledger.adapter_decisions)
+    with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(target)}):
+        comparison, final = compare_batch(payload, rows, statuses, observed_at, ledger)
+        stored = json.loads(target.read_text())
+        audit.reconcile_snapshot(stored, final, stage="institution-strict-policy-shadow")
+        audit.write_private_ledger(target, stored)
+    roll = comparison["rolling"]
+    reconciliation = stored["snapshotReconciliation"]
+    return {
+        "scope": "same-capture-evidence-level-counterfactual",
+        "publicationAuthorized": False,
+        "manualReviewRequired": True,
+        "acceptedInputCount": len(incoming),
+        "comparison": comparison,
+        "rawParserIdentityCoverage": stored["rawParserIdentityCoverage"],
+        "reconciliation": reconciliation,
+        "comparisonPassed": bool(roll["crawlerQualityPassed"] and roll["finalQualityPassed"]
+                                  and roll["uniqueArticleIds"] and not roll["retentionErrors"]
+                                  and reconciliation["unmatchedArticleCount"] == 0),
+        "candidateOutcomes": [
+            {key: row.get(key) for key in (
+                "urlSha256", "publishedAt", "snapshotOutcome", "removedAt",
+                "trackingQualityEvaluations",
+            )}
+            for row in stored["candidates"] if row["origin"] == "crawl-accepted"
+        ],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=tuple(SOURCES), required=True)
@@ -330,16 +381,34 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--ledger", type=Path,
                         help="Also compare the captured proposed batch through the full retention pipeline")
+    parser.add_argument("--strict-ledger", type=Path,
+                        help="Replay the same capture at discovery evidence level in a separate private ledger")
+    parser.add_argument("--exact-documents", action="store_true",
+                        help="Require exact HTTPS response URL and bounded document size")
     parser.add_argument("--retry-transient", action="store_true",
                         help="Shadow only: at most one retry for 502/503/504 or timeout")
     args = parser.parse_args()
-    if args.ledger and args.ledger.resolve() == args.report.resolve():
-        parser.error("report and candidate ledger must have separate paths")
-    # Validate both output destinations before issuing any requests.
+    if args.strict_ledger and not args.ledger:
+        parser.error("--strict-ledger requires --ledger")
+    paths = [p.resolve() for p in (args.report, args.ledger, args.strict_ledger) if p]
+    if len(paths) != len(set(paths)):
+        parser.error("report and candidate ledgers must have separate paths")
+    # Validate all output destinations before issuing any requests.
     args.report = audit.private_ledger_path(args.report)
     if args.ledger:
         args.ledger = audit.private_ledger_path(args.ledger)
-    result = {}
+    if args.strict_ledger:
+        args.strict_ledger = audit.private_ledger_path(args.strict_ledger)
+    result = {"publicationAuthorized": False, "manualReviewRequired": True}
+    if args.exact_documents:
+        try:
+            from .audit_site_bounded_recall import fetch_exact
+        except ImportError:
+            from tools.audit_site_bounded_recall import fetch_exact
+        fetch_document = fetch_exact
+    else:
+        fetch_document = lambda url: transport.fetch_public_text(
+            url, crawler.DEFAULT_USER_AGENT, timeout=8, attempts=1)
     def capture():
         config = crawler.load_config()
         specs = {s["id"]: s for group in ("feeds", "publicDiscovery") for s in config.get(group, [])}
@@ -349,7 +418,7 @@ def main():
         observed_at = datetime.now(UTC).isoformat()
         ledger = audit.CandidateLedger(observed_at)
         fetch = BoundedNewsroomTransport(
-            lambda url: transport.fetch_public_text(url, crawler.DEFAULT_USER_AGENT, timeout=8, attempts=1),
+            fetch_document,
             retry_transient=args.retry_transient,
         )
         token = audit.RAW_ACTIVE.set(ledger if args.ledger else None)
@@ -384,6 +453,10 @@ def main():
                               retentionPassed=bool(roll["crawlerQualityPassed"] and roll["finalQualityPassed"]
                                   and roll["uniqueArticleIds"] and not roll["retentionErrors"]
                                   and stored["snapshotReconciliation"]["unmatchedArticleCount"] == 0))
+                if args.strict_ledger:
+                    result["strictPolicySensitivity"] = strict_policy_comparison(
+                        payload, incoming, [shadow_status(spec, result, incoming)],
+                        observed_at, ledger, args.strict_ledger)
         return 0
     original_install = entry.tracking._install_runtime_overrides
 
@@ -403,7 +476,8 @@ def main():
         entry.main()
     audit.write_private_ledger(args.report, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(not result.get("proposedAccepted") or (args.ledger and not result.get("retentionPassed")))
+    return int(bool(not result.get("proposedAccepted") or (args.ledger and not result.get("retentionPassed"))
+                    or (args.strict_ledger and not result.get("strictPolicySensitivity", {}).get("comparisonPassed"))))
 
 
 if __name__ == "__main__":
