@@ -694,6 +694,50 @@ checkpoint recovery after parent termination. The parent remains
 dependent on authorized private storage. No raw candidate bodies or
 private ledgers are written to tracked documentation.
 
+### Reentrant initialization and continued bounded coverage
+
+The tracking entry now scopes merged configuration, article attribution,
+quality, source dispatch, batch replacement and SEC overrides to its
+invocation, restoring the original objects in a finally block. Nested
+WeChat, Toutiao, generic and governance installers preserve inherited
+installation markers; the professional-media RSS wrapper preserves the
+redirect installer marker, and the empty-SEC guard is idempotent.
+Three successive complete plan inspections in one process returned
+877 unique enabled feed/discovery IDs, zero duplicate entries, and the
+same full-plan SHA256 (8ead0365a85218da6755b10f8f3297d9fc20411f6e9080adc32d0063cbc41f96).
+A separate regression test checks repeated initialization and recovery
+after a synthetic exception. The exact targeted suite passed 272 tests.
+This is sequential reentry, not a guarantee of thread-safe concurrent
+entry installation.
+
+The next ordinary RSS range [232,274) completed in 18.383 seconds:
+42/42 source statuses, two ok and 40 empty, no errors. 307 raw receipts
+included 293 host-filtered, one keyword-filtered and 13 accepted
+identities (Databricks seven, DeepSeek six). Raw identity coverage
+13/13; all 13 observed URLs were new but none entered the final
+snapshot. Legacy retained 670 of 674 baseline URLs; rolling retained
+all 674, with final reconciliation 674/674. Eleven empty routes
+reported zero RSS entries and 29 had raw receipts but no accepted
+output. The sanitized comparison receipt credits 42 additional IDs.
+Indexed coverage is now 246/877 distinct IDs, with 126 historical
+summary IDs and 120 detailed receipt IDs. Earlier uncredited positions
+remain uncredited.
+
+An independent isolated generic-web trial of [205,209) used a 25-second
+per-child deadline. The team routes ending 0bc8339d9659 and
+kleiner-perkins timed out at 25.027 seconds each; the team route ending
+131095855545 returned eight accepted candidates with a partial status
+in 18.364 seconds (five failed requests reported); Founders Fund
+returned five in 15.081 seconds with an ok status. There were 55 raw
+receipts, 13/13 accepted identities traced and ten new retained URLs.
+Legacy retained 670 old plus ten new (680), rolling retained all 674
+old plus ten new (684), with 684/684 final reconciliation. Total elapsed
+63.366 seconds. The comparison passed on completed input, but
+sourceIsolation.complete was false and the group earns no coverage
+receipt. The slow routes need targeted diagnosis rather than automatic
+retries. Neither trial validates production publication or durable
+private archive recovery.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
