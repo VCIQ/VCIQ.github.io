@@ -7,7 +7,9 @@ diagnostic candidates, not publication approvals or financing evidence.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import time
 import xml.etree.ElementTree as ET
@@ -44,18 +46,37 @@ def allowed_article(url, host):
         return False
 
 
+def decode_document_payload(payload, url, content_encoding=None, charset=None):
+    """Honor the declared encoding; bound both wire and expanded sizes."""
+    if len(payload) > MAX_BYTES:
+        raise ValueError("response exceeds diagnostic byte budget")
+    encoding = (content_encoding or "identity").strip().lower()
+    if encoding == "gzip":
+        if not payload.startswith(b"\x1f\x8b"):
+            raise ValueError("gzip response lacks gzip signature")
+        with gzip.GzipFile(fileobj=io.BytesIO(payload)) as compressed:
+            payload = compressed.read(MAX_BYTES + 1)
+        if len(payload) > MAX_BYTES:
+            raise ValueError("expanded response exceeds diagnostic byte budget")
+    elif encoding != "identity":
+        raise ValueError("unsupported response content encoding")
+    elif payload.startswith(b"\x1f\x8b"):
+        raise ValueError("undeclared gzip response")
+    return transport.decode_public_bytes(payload, url, charset)
+
+
 def fetch_exact(url):
     if urlsplit(url).scheme != "https":
         raise ValueError("HTTPS document required")
     opener = build_opener(SameDocumentRedirect(url))
-    request = Request(url, headers={"User-Agent": transport.BROWSER_USER_AGENT})
+    request = Request(url, headers={"User-Agent": transport.BROWSER_USER_AGENT,
+                                    "Accept-Encoding": "identity"})
     with opener.open(request, timeout=6) as response:
         if response.geturl() != url:
             raise ValueError("unexpected final document URL")
         payload = response.read(MAX_BYTES + 1)
-        if len(payload) > MAX_BYTES:
-            raise ValueError("response exceeds diagnostic byte budget")
-        return transport.decode_public_bytes(payload, url, response.headers.get_content_charset())
+        return decode_document_payload(payload, url, response.headers.get("Content-Encoding"),
+                                       response.headers.get_content_charset())
 
 
 def rss_observation(body, spec, host):

@@ -1,9 +1,11 @@
 import unittest
 import copy
+import socket
+import ssl
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from tools import audit_institution_news_live as pilot
 
@@ -74,6 +76,57 @@ class InstitutionNewsShadowTests(unittest.TestCase):
             transport("extra")
         self.assertEqual(calls, ["transient", "transient", "permanent"])
         self.assertEqual([r["status"] for r in transport.attempts], ["error", "ok", "error"])
+        self.assertEqual(transport.attempts[0]["failureCategory"], "http-status")
+        self.assertEqual(transport.attempts[2]["httpStatus"], 403)
+
+    def test_failure_receipts_do_not_disclose_exception_text(self):
+        for reason, expected in ((socket.gaierror(-2, "private-host"), "dns-resolution"),
+                                 (ssl.SSLError("private-tls"), "tls-error"),
+                                 (TimeoutError("private-url"), "timeout"),
+                                 (ConnectionRefusedError("private-endpoint"), "connection-error"),
+                                 ("private-proxy", "url-error-unspecified")):
+            receipt = pilot.failure_receipt(URLError(reason))
+            self.assertEqual(receipt["failureCategory"], expected)
+            self.assertNotIn("private-", str(receipt))
+
+    def test_matrix_index_failure_is_not_successful_empty_capture(self):
+        def fetch(_):
+            raise URLError(socket.gaierror(-2, "private-host"))
+        report = pilot.run_source("matrix", {}, 5, fetch)
+        self.assertEqual(report["status"], "index-error")
+        self.assertEqual(report["failureCategory"], "dns-resolution")
+        self.assertFalse(report["captureComplete"])
+        self.assertEqual(report["proposedAccepted"], 0)
+
+    def test_matrix_failed_details_are_incomplete_not_checked(self):
+        index = pilot.SOURCES["matrix"][1]
+        def fetch(url):
+            if url == index:
+                return '<div class="newslist"><a href="/5161.html">news</a></div>'
+            raise TimeoutError("private-detail")
+        report = pilot.run_source("matrix", {"id": "test"}, 5, fetch)
+        self.assertEqual(report["status"], "detail-error")
+        self.assertFalse(report["captureComplete"])
+        self.assertEqual(report["attempted"], 1)
+        self.assertEqual(report["fetched"], 0)
+        self.assertEqual(report["results"][0]["failureCategory"], "timeout")
+
+    def test_empty_index_is_completed_capture_not_network_failure(self):
+        report = pilot.run_source("matrix", {"id": "test"}, 5,
+                                  lambda _: '<div class="newslist"></div>')
+        self.assertEqual(report["status"], "checked")
+        self.assertTrue(report["captureComplete"])
+        self.assertEqual(report["proposedAccepted"], 0)
+
+    def test_missing_index_template_is_not_empty_capture(self):
+        report = pilot.run_source("matrix", {"id": "test"}, 5,
+                                  lambda _: '<html><h1>Unexpected page</h1></html>')
+        self.assertEqual(report["status"], "index-unrecognized")
+        self.assertEqual(report["failureCategory"], "index-template-missing")
+        self.assertFalse(report["captureComplete"])
+        spec = {"id": "test", "name": "Test"}
+        self.assertEqual(pilot.shadow_status(spec, report, [])["status"], "error")
+
     def test_qiming_discovers_only_real_news_links(self):
         body = (
             '<a href="/cn/newsroom?page=1">next</a>'

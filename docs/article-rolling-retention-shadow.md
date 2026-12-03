@@ -880,6 +880,250 @@ retention comparison was performed; the audit exited nonzero.
 The Matrix newsroom remains a blocked candidate route, not a
 validated empty publisher or a completed publication acceptance.
 
+Follow-up on December 3: the exact-document Matrix index probe
+failed before any detail request, with a TLS-class URLError after
+0.418 seconds. No HTTP response code was available; no candidates
+were accepted and the diagnostic exited nonzero. This identifies
+the failure category for this run, not the root cause of the
+earlier detail timeouts. No TLS validation was weakened.
+The shadow tool now emits sanitized DNS/TLS/timeout/connection/HTTP
+failure categories, distinguishes missing index templates from
+recognized empty lists, and marks incomplete detail batches as
+partial or detail-error. An incomplete capture exits nonzero even
+if a comparison on its accepted subset passes. Thirty-two focused
+regression tests passed, including the new failure classification
+and missing-template cases. This does not add indexed coverage or
+authorize a publisher route.
+
+### RSS range [360, 400): local certificate environment recovery
+
+On December 3, the initial same-plan run returned all 40 source
+statuses as errors, with 40 certificate verification failures and no
+accepted input; no comparison credit was granted. The local Python
+3.14.7 runtime reported missing default CA paths and zero loaded CA
+certificates. The operating-system CA bundle at `/etc/ssl/cert.pem`
+loaded 123 CA certificates with certificate and hostname verification
+enabled. A process-scoped `SSL_CERT_FILE` override selected this
+existing trust bundle; no global settings or security checks changed.
+
+The same 40-source range was rerun under the unchanged plan fingerprint.
+All 40 status rows returned (39 empty, one ok), with zero collection
+exceptions. The 281 raw receipts comprised 260 host rejections,
+19 keyword mismatches, one invalid/missing date and one parser-accepted
+identity. Raw identity coverage was 1/1. Legacy retained 670 baseline
+URLs; rolling retained all 674, no new URL and reconciled 674/674.
+The comparison passed and the sanitized index now validates 286/877
+distinct source IDs (126 historical summary, 160 detailed receipts).
+The local override does not establish recovery of production TLS or
+prove full publisher recall. CNET direct-route evidence remains pending.
+
+### Matrix partial recovery and RSS ranges [400, 450)
+
+With the process-scoped system CA bundle, the Matrix newsroom index
+returned ten detail links after one timeout and one successful retry.
+One of three selected details was fetched and accepted; the other two
+timed out on both attempts. The accepted URL was already represented
+in the baseline. Normal rolling retention reconciled 674/674 and
+deduplicated the candidate; the strict evidence policy rejected the
+same identity at tracking-quality (score 30, minimum 31). Strict
+rolling retention also reconciled 674/674. Both comparisons passed
+on the accepted subset, but captureComplete=false and the overall
+command exited nonzero. No source approval or new coverage credit.
+
+The next 50 indexed sources were split into [400, 442) and [442, 450)
+to respect the 42-source isolated diagnostic limit. All 50 workers
+returned within their individual deadlines. The first batch returned
+42 empty statuses and the second seven empty and one error. Together
+they produced 378 raw receipts (368 host rejections and ten keyword
+mismatches), zero accepted candidates, and no retention comparison.
+No coverage receipt was added: the verified index remains 286/877.
+
+The read-only `python -m tools.audit_tls_preflight` checks default CA
+availability and preserves certificate and hostname verification.
+It reports directory-only lazy-loading as unverified rather than
+misclassifying it as an empty trust store. The local default runtime
+returned no-trust-anchors (exit 2); the scoped system CA bundle
+returned ready with 123 loaded CA certificates (exit 0). The optional
+live shadow validation workflow now invokes the preflight before
+collection. Its unit tests are included in that workflow; 43 focused
+regression tests passed locally. This is not a publisher TLS probe,
+and production scheduled collection has not been changed or verified.
+
+### Paired query recall and existing native TechCrunch route
+
+On December 3 the bounded search-query diagnostic compared six configured
+Bing RSS sources with their respective site-only queries, keeping the
+parser filters unchanged. All 12 responses returned recognizable feed
+documents: CNET, MiniMax and Huxiu each returned 7/10 raw entries;
+TechCrunch, SiliconANGLE and Rocket Lab each returned 10/10. All 111
+entries failed date validation; 109 links were outside the target host
+and two were invalid or missing. None matched the target publisher host
+or the recognized Bing/Google News wrapper shapes. The three configured
+queries for CNET, MiniMax and Huxiu shared the exact seven-link multiset
+fingerprint 0c25f0afeacc329cd783ae1ed0859041f496c553c49bef3e95c4dc4ab491c922.
+This is evidence of observed search-route failure, not proof of the
+engine's internal cause. Site-only simplification did not restore recall.
+
+The existing TechCrunch venture RSS returned 20 entries from one
+exact-document fetch. The existing native policy accepted 11 distinct
+publisher URLs and rejected nine on keywords; the manual TechCrunch
+source's new-materials-oriented policy rejected all 20 on keywords.
+Both used the identical body SHA-256
+beaab9e6c0b1820c27a476fd0ea8aa03d10178fe63c1e778a09ae2a31bb70253.
+Reuse the existing native route rather than registering a duplicate;
+do not merge differently scoped source policies or claim that the
+native sample fixes the manual source's recall. No source policy or
+publication state was changed. These diagnostic results add no retention
+coverage credit. The new diagnostic and its tests are wired into the
+shadow validation workflow; 47 focused regression tests passed locally.
+
+### Existing direct RSS batch and candidate reuse inventory
+
+The December 3 full configured-plan inventory identified nine non-search
+HTTPS RSS endpoints. Eight previously indexed native sources were captured
+together with the ordinary configured adapters and existing policies:
+AMD 16, DeepMind 10, Google AI 9, Leiphone 12, OpenAI 16, PR Newswire 7,
+TechCrunch Venture 11, and TMTPost 4 accepted occurrences (85 total).
+All eight statuses were ok, with raw identity coverage 85/85. Of 1663
+raw parser receipts, 1484 were recorded but not evaluated after each
+source's item cap; 94 were keyword mismatches. Do not infer publisher
+recall from capped output.
+
+The explicit eight-source selection uses its own plan fingerprint
+f3bdf461726a1b9b4ecd8a55f66effbcfc8e3f7e2e79d17245912ead6c751624;
+using the full-plan fingerprint for that selection correctly failed closed.
+The successful same-input comparison observed at 2026-12-03T10:30:52Z
+had input fingerprint
+5c167511fb1753ea3bed448d5adabb5a4421c51b4dc324058545b2a3213c6e8c.
+Legacy retained 651 baseline URLs and 25 new URLs (676 total).
+Rolling retained 673 baseline URLs and all 26 new observed URLs (699
+total). The single missing baseline URL had a surviving deduplication
+representative; reconciliation was 699/699 and quality checks passed.
+No production snapshot was changed. All eight IDs were already indexed.
+The separate VentureBeat range [876, 877) returned a worker error in
+isolated mode; the ordinary diagnostic identified HTTP 429. No further
+retry, route promotion, or additional coverage credit was granted.
+
+The new read-only `python -m tools.audit_native_route_inventory` maps
+existing RSS endpoint hosts to search-source host allowlists. On the
+unchanged 877-source plan, 604 search routes had host scopes, 40 had a
+candidate match to one of nine native routes, and 564 had no such match.
+Counts by native source: AMD 1, DeepMind 1, Google AI 2, Leiphone 9,
+OpenAI 1, PR Newswire 8, TechCrunch 9, TMTPost 7, VentureBeat 3.
+Host overlap alone is neither article-path coverage nor policy equivalence;
+each candidate requires same-document scoped review, and no source IDs
+or source policies may be merged automatically. The new inventory tests
+are wired into the shadow workflow; 50 focused tests passed locally.
+The full comparison index remains 286/877.
+
+### Same-document native route reuse review
+
+On December 3, `tools.audit_native_route_reuse` fetched the eight
+previously successful native RSS endpoints once each. The full plan
+fingerprint was unchanged. VentureBeat was excluded from this run after
+the earlier HTTP 429; of the 40 distinct matched search-source IDs,
+38 received at least one same-document parser replay and two remain
+unchecked. There were 38 completed policy replays, with 25 producing
+eligible URLs, 13 producing none. Eleven positive policies had only
+URLs already selected by the corresponding native policy, while 14
+selected additional URLs. Thirteen distinct additional URLs were
+outside both the corresponding native selection and the local baseline.
+
+| Native source | Replayed | Adds URLs | Covered in sample | No eligible URL |
+| --- | ---: | ---: | ---: | ---: |
+| AMD | 1 | 0 | 1 | 0 |
+| DeepMind | 1 | 0 | 1 | 0 |
+| Google AI | 2 | 0 | 1 | 1 |
+| Leiphone | 9 | 5 | 4 | 0 |
+| OpenAI | 1 | 1 | 0 | 0 |
+| PR Newswire | 8 | 3 | 0 | 5 |
+| TechCrunch | 9 | 3 | 2 | 4 |
+| TMTPost | 7 | 2 | 2 | 3 |
+
+The local per-policy receipt records document hashes, parser rejection reasons and sample overlap
+counts without raw article URLs. Shared content must retain independent
+source policies and caps. Parser replay is not complete adapter execution
+(in particular, professional-media discovery and attribution require
+separate full-route review), and no observed subset establishes policy
+equivalence. The 13 additional URLs still require downstream retention,
+quality and independent publication review. No coverage credit, source
+switch, automatic merge or production publication is authorized.
+The new tests are included in the shadow validation workflow; 53 focused
+regressions passed locally.
+
+### Shared native RSS retention comparison
+
+The December 3 fresh capture used the same configured plan and eight
+selected native endpoints. Seven documents parsed successfully; the
+DeepMind response failed XML parsing. Four successful document hashes
+matched the preceding sample, and three differed, so the 13 additional
+URLs in the fresh sample cannot be asserted to be the exact earlier
+13-URL cohort. VentureBeat remained outside this run. The replay
+covered 37 search-source policies, excluding the professional-media
+adapter from the downstream RSS-only comparison. The synthetic batch
+contained 43 source statuses and 215 accepted source identities across
+92 distinct URLs, including 39 URLs outside the baseline.
+
+Legacy retained 634 baseline URLs and eight new URLs (642 total).
+Rolling retained 673 baseline URLs and 27 new URLs (700 total), with
+the one missing baseline URL represented by a retained deduplication
+representative. The available-input quality checks passed, raw identity
+coverage was 215/215, and reconciliation was 700/700. The full run
+returned nonzero because one selected capture failed. Of 13 additional
+canonical URLs relative to the corresponding native policy and baseline,
+one was retained and twelve were not. Across their 17 source-policy
+occurrences, 16 were removed: seven at article-publication-gate, six
+at source-quarantine, and three at tracking-quality. No gate was relaxed.
+
+The detailed receipt remains local and is excluded from the PR.
+The XML error code is now reported separately from HTTP status. Detailed
+candidate accounting is stored in the local private ledger. The shared
+RSS tool is shadow-only; its synthetic statuses must not be used for
+production source health, replacement, or publication. No indexed
+coverage credit was added, and independent review is still required.
+
+### Native reuse gate review and gzip recovery
+
+The historical private ledger was available for exact URL-hash and
+occurrence-count reconciliation. All 13 extra URLs and 17 occurrences
+matched, including seven publication-gate removals, six source-quarantine
+removals, three tracking-quality removals and one retained occurrence.
+The six quarantine occurrences corresponded to C-grade sources still
+quarantined in the checked-out health snapshot. This is a review-time
+state check, not reconstructed historical source health. The three
+tracking scores were 15, 25 and 27 against the unchanged minimum of 31.
+The historical receipt did not contain all publication-gate inputs.
+
+A bounded DeepMind probe identified gzip-compressed XML (HTTP 200,
+17,825 compressed bytes; 66,644 expanded bytes; 100 RSS entries).
+The exact-document fetch helper now honors gzip content encoding with
+both compressed and expanded byte limits; it rejects encoding mismatches
+and unsupported encodings. TLS and exact-document redirect checks remain
+unchanged. This fixes the shadow fetch helper, not a demonstrated
+production crawler defect.
+
+The next fresh eight-endpoint run parsed all eight documents, including
+DeepMind, and completed 38 search-source parser replays. The downstream
+RSS-only batch excluded the professional-media adapter, used 45 synthetic
+source statuses and had 233 accepted identities across 102 distinct URLs.
+All 233 were traced; the rolling final snapshot reconciled 700/700.
+Legacy retained 624 baseline URLs and seven new URLs (631 total);
+rolling retained 673 baseline URLs and 27 new URLs (700 total). The one
+missing baseline URL had a surviving deduplication representative.
+
+The fresh additional set contained all 13 previous URL hashes and one
+additional hash, with one retained and 13 unretained URLs. At occurrence
+level, eight were quarantined, three failed tracking quality, and seven
+were held by the publication gate. The shadow-only gate observer recorded
+the actual rolling gate predicates: three missing explicit event alone,
+three missing both concrete entity and explicit event, and one missing
+concrete entity alone. These observations explain the current gate; they
+are not independent proof that every article was correctly classified.
+No gate or source policy was changed. The detailed gate-review and
+gzip-validation receipts remain local and are excluded from the PR. All 73 focused tests
+passed locally. No production publication, durable archive certification
+or additional full-plan coverage credit is implied.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
@@ -919,6 +1163,29 @@ temporary directory, verifies exact restoration and retained incomplete status,
 then demonstrates rejection of altered, missing, unexpected and hardlinked
 files and malformed manifests. This is a local rehearsal, not an actual
 production backup/restore test.
+
+### Native reuse boundary review and real-ledger restore rehearsal (December 3)
+
+The shared RSS retention shadow now rejects ambiguous assignments in which
+one configured RSS policy would be replayed against multiple selected native
+documents. Until a cross-document ranking and quota contract is reviewed,
+these assignments remain diagnostic-only. Per-policy candidate caps and
+single replay are checked explicitly, and raw parser and adapter receipts
+record the originating native source ID. No publication gate or production
+source policy was relaxed. All 75 targeted regression tests passed locally.
+The full local unit-test commands in the shadow CI workflow also passed:
+287 retention, crawler and publication tests, plus 23 diagnostic tests
+(310 total). Remote CI for the new increment remains a separate gate.
+
+Two real private ledgers from the native reuse and gzip/gate pilots were
+copied into an owner-only temporary archive and independently copied into a
+separate restore directory. The archive preflight validated both files
+(12,383,255 bytes in total), each reconciled 700/700 articles, and the
+restore verifier matched both SHA-256 fingerprints with no missing,
+unexpected, mismatched or unreconciled files. This demonstrates local
+byte-preserving restoration of real pilot evidence. The temporary rehearsal
+directories were removed on completion; no persistent production archive,
+external backup, authenticated manifest or production publication was created.
 
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent

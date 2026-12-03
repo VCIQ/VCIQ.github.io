@@ -12,6 +12,8 @@ import os
 import hashlib
 import json
 import re
+import socket
+import ssl
 import time
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
@@ -73,6 +75,7 @@ class NewsIndex(HTMLParser):
         self.seen: set[str] = set()
         self.div_depth = 0
         self.list_depth: int | None = None
+        self.saw_news_list = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -81,6 +84,7 @@ class NewsIndex(HTMLParser):
             marker = "news-list" if self.source == "qiming" else "newslist"
             if self.list_depth is None and marker in (attrs.get("class") or "").split():
                 self.list_depth = self.div_depth
+                self.saw_news_list = True
         if self.list_depth is None:
             return
         if tag != "a":
@@ -106,10 +110,14 @@ class NewsIndex(HTMLParser):
             self.div_depth = max(0, self.div_depth - 1)
 
 
-def newsroom_links(source: str, body: str) -> list[str]:
+def newsroom_index(source: str, body: str) -> NewsIndex:
     parser = NewsIndex(source, SOURCES[source][1])
     parser.feed(body)
-    return parser.links
+    return parser
+
+
+def newsroom_links(source: str, body: str) -> list[str]:
+    return newsroom_index(source, body).links
 
 
 class QimingDateParser(crawler.ArticleHTMLParser):
@@ -200,14 +208,44 @@ class PublisherDateProxy:
         return crawler._published_value(parser, body)
 
 
+def failure_receipt(exc):
+    """Stable diagnostics without exposing exception URLs or proxy credentials."""
+    reason = exc.reason if isinstance(exc, URLError) else exc
+    code = exc.code if isinstance(exc, HTTPError) else None
+    if code is not None:
+        category = "http-status"
+    elif isinstance(reason, socket.gaierror):
+        category = "dns-resolution"
+    elif isinstance(reason, ssl.SSLError):
+        category = "tls-error"
+    elif isinstance(reason, TimeoutError):
+        category = "timeout"
+    elif isinstance(reason, ConnectionError):
+        category = "connection-error"
+    elif isinstance(exc, URLError):
+        category = "url-error-unspecified"
+    else:
+        category = "other-error"
+    return {"errorType": type(exc).__name__, "failureCategory": category,
+            "httpStatus": code}
+
+
 def run_source(source, spec, limit, fetch, *, accepted_rows=None):
     _, index = SOURCES[source]
     report = {"source": source, "index": index, "detailBudget": limit, "results": []}
     try:
-        links = newsroom_links(source, fetch(index))
+        parsed_index = newsroom_index(source, fetch(index))
     except Exception as exc:
-        report.update(status="index-error", errorType=type(exc).__name__)
+        report.update(status="index-error", captureComplete=False,
+                      attempted=0, fetched=0, proposedAccepted=0,
+                      **failure_receipt(exc))
         return report
+    if not parsed_index.saw_news_list:
+        report.update(status="index-unrecognized", captureComplete=False,
+                      failureCategory="index-template-missing", attempted=0,
+                      fetched=0, proposedAccepted=0)
+        return report
+    links = parsed_index.links
     report["discoveredDetailLinks"] = len(links)
     keywords = generic.localize_keywords(spec.get("keywords", []), "zh-Hans")
     runtime = {**spec, "sourceUrl": index}
@@ -221,7 +259,7 @@ def run_source(source, spec, limit, fetch, *, accepted_rows=None):
         try:
             body = fetch(url)
         except Exception as exc:
-            row.update(status="detail-error", errorType=type(exc).__name__)
+            row.update(status="detail-error", **failure_receipt(exc))
             audit.record_html_attempt(runtime["id"], ordinal, url, "detail-fetch-error",
                                       parser="institution-newsroom-detail")
         else:
@@ -243,8 +281,10 @@ def run_source(source, spec, limit, fetch, *, accepted_rows=None):
                        proposedDate=new.get("publishedAt") if new else None)
         report["results"].append(row)
     rows = report["results"]
-    report.update(status="checked", attempted=len(rows),
-                  fetched=sum(r["status"] == "parsed" for r in rows),
+    fetched = sum(r["status"] == "parsed" for r in rows)
+    complete = fetched == len(rows)
+    report.update(status="checked" if complete else "partial" if fetched else "detail-error",
+                  captureComplete=complete, attempted=len(rows), fetched=fetched,
                   legacyAccepted=sum(bool(r.get("legacyAccepted")) for r in rows),
                   proposedAccepted=sum(bool(r.get("proposedAccepted")) for r in rows))
     return report
@@ -268,7 +308,7 @@ def shadow_status(spec, report, articles):
     attempted = report.get("attempted", 0)
     fetched = report.get("fetched", 0)
     failed = attempted - fetched
-    if report.get("status") == "index-error":
+    if report.get("status") in {"index-error", "index-unrecognized"}:
         failed = 1
     state = "partial" if articles and failed else "ok" if articles else "error" if failed else "empty"
     status = crawler._status(spec["id"], spec["name"], state, fetched, len(articles),
@@ -311,8 +351,7 @@ class BoundedNewsroomTransport:
             try:
                 result = self.fetch(url)
             except Exception as exc:
-                record.update(status="error", errorType=type(exc).__name__,
-                              httpStatus=getattr(exc, "code", None))
+                record.update(status="error", **failure_receipt(exc))
                 if isinstance(exc, HTTPError):
                     exc.close()
                 if not self.transient(exc) or not self.retry_transient or ordinal:
@@ -437,7 +476,9 @@ def main():
                 if not incoming:
                     ledger.finish([], "institution-newsroom-shadow-no-accepted-candidates")
                     result["retentionPassed"] = False
-                    result["retentionBlocker"] = "no accepted candidate"
+                    result["retentionBlocker"] = (
+                        "capture incomplete" if not result.get("captureComplete")
+                        else "no accepted candidate")
                     return 0
                 payload = crawler.load_existing_payload()
                 comparison, final = compare_batch(
@@ -476,7 +517,8 @@ def main():
         entry.main()
     audit.write_private_ledger(args.report, result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(bool(not result.get("proposedAccepted") or (args.ledger and not result.get("retentionPassed"))
+    return int(bool(not result.get("captureComplete") or not result.get("proposedAccepted")
+                    or (args.ledger and not result.get("retentionPassed"))
                     or (args.strict_ledger and not result.get("strictPolicySensitivity", {}).get("comparisonPassed"))))
 
 

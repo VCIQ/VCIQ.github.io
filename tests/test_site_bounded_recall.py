@@ -1,9 +1,34 @@
+import gzip
 import unittest
+from unittest.mock import patch
 
 from tools import audit_site_bounded_recall as recall
 
 
 class SiteBoundedRecallTests(unittest.TestCase):
+    def test_declared_gzip_is_decoded_before_text_parsing(self):
+        xml = '<rss><channel><title>科技</title></channel></rss>'
+        self.assertEqual(recall.decode_document_payload(gzip.compress(xml.encode()),
+                         'https://example.com/rss', 'gzip', 'utf-8'), xml)
+        self.assertEqual(recall.decode_document_payload(xml.encode(),
+                         'https://example.com/rss', 'identity', 'utf-8'), xml)
+
+    def test_compressed_and_expanded_byte_limits(self):
+        with patch.object(recall, 'MAX_BYTES', 128):
+            with self.assertRaisesRegex(ValueError, 'expanded'):
+                recall.decode_document_payload(gzip.compress(b'a' * 4096),
+                                               'https://example.com/rss', 'gzip')
+            with self.assertRaisesRegex(ValueError, 'byte budget'):
+                recall.decode_document_payload(b'a' * 129, 'https://example.com/rss')
+
+    def test_encoding_mismatch_and_unknown_encoding_fail_closed(self):
+        for body, encoding in [(b'<rss/>', 'gzip'), (gzip.compress(b'<rss/>'), None),
+                               (b'<rss/>', 'br')]:
+            with self.subTest(encoding=encoding), self.assertRaises(ValueError):
+                recall.decode_document_payload(body, 'https://example.com/rss', encoding)
+        with self.assertRaises((OSError, EOFError)):
+            recall.decode_document_payload(b'\x1f\x8b', 'https://example.com/rss', 'gzip')
+
     def test_same_filter_native_rss_compared_with_search(self):
         sid, host, direct = recall.TARGETS["amd"]
         search = {"id": sid, "name": "AMD", "url": "https://www.bing.com/search?format=rss",
