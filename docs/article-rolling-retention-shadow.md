@@ -1215,6 +1215,120 @@ temporary. This is not a power-loss test, WORM certification, an authenticated
 backup, or a deployed production sink. Interrupted staging files require
 operator inspection; no automatic deletion of archive contents is implemented.
 
+### Additional feed-range comparison and direct-route inventory (December 3)
+
+The unchanged 877-source plan was exercised in two new bounded ranges on
+the committed tree dfcd0130bf57bfe5e8b8ba6a93f9304b2a84f7fd. Range
+[274, 306) completed all 32 isolated workers (30 empty, two ok), with
+six accepted identities, all six traced to raw parser receipts. The rolling
+snapshot retained all 674 baseline URLs, no new URLs, and reconciled 674/674;
+legacy retained 670 baseline URLs. The validated comparison receipt was
+added to the index: 318/877 distinct sources compared, 559 remaining.
+
+Range [204, 232) returned five errors, three partial statuses, five ok and
+15 empty. Five institutional workers exceeded their 30-second deadlines.
+The completed subset supplied 21 accepted identities with 21/21 raw
+identity coverage. Rolling preserved all 674 baseline URLs and retained
+11 new URLs, reconciling 685/685; legacy preserved 669 baseline URLs and
+11 new URLs. The command exited nonzero because isolated capture was
+incomplete. No coverage credit was granted for this range, and no
+production publication was authorized.
+
+A configuration-only inventory found that the 564 search-source IDs
+without existing native RSS host matches refer to 265 distinct allowlist
+hostnames (including aggregator hostnames, not 265 verified publishers).
+Seventeen non-search HTTPS generic-web endpoints already exist in the
+plan; seven unmatched search IDs have host overlap with three of them.
+These are review candidates only: no endpoint or policy equivalence,
+new direct route, or full source health is asserted. The full-plan
+fingerprint remained unchanged.
+
+### Bounded configured direct-entry diagnostics (December 3)
+
+The seven existing host-overlap reuse candidates map to three direct
+routes: Qiming (three search policies), Matrix (one), and Y Combinator
+(three). The configured Qiming entry is a single news detail and the
+Y Combinator entry is a people page, not a verified recurring newsroom.
+Host overlap therefore remains insufficient for policy reuse.
+
+The new `tools.audit_direct_route_index` diagnostic fetches only the
+selected configured HTTPS document, using the existing exact-document
+redirect and byte guards, with at most two concurrent requests. It reports
+HTML and embedded-link selection counts, discovered feed-link counts,
+and reviewed newsroom-template matches without fetching discovered URLs.
+No raw response, URL, article body or candidate-level record is emitted.
+
+Of seven institutional entries checked, four returned parseable content.
+Matrix returned 46 HTML links, 12 same-host selected HTML links, and ten
+links matching the reviewed newsroom-detail template. Legend Capital's
+about page returned 11 HTML links but zero selected HTML links. Qiming's
+configured detail returned seven selected HTML links. Y Combinator's
+people page returned 25 selected HTML links and one same-host discovered
+feed link. The latter has not been fetched or verified as an RSS route.
+Embedded candidates are not independently verified structured news or
+dated articles. No article details were fetched by this diagnostic.
+
+Kleiner Perkins, Lightspeed and Founders Fund returned ValueError in the
+first probe. A subsequent diagnostic with explicit failure-stage and fixed
+guard classification confirmed all three were rejected during fetching
+by the exact-document redirect guard (not an HTTP denial or a timeout).
+No redirects to other documents were followed, and no guard was relaxed.
+Among the five previously timed-out institutions, Matrix, Legend and YC
+now returned the configured index quickly; Kleiner and Lightspeed failed
+the redirect guard. This does not establish the root cause of the earlier
+whole-worker timeouts. The normal generic adapter can sequentially request
+multiple seeds, feeds, details, sitemap documents and search fallbacks;
+the bounded index result cannot certify complete adapter execution.
+
+Six new diagnostic tests plus the existing relevant suites passed 30/30.
+The test workflow now includes the diagnostic suite. The comparison index
+remains 318/877; none of these single-document probes qualifies for new
+complete comparison credit. No production source or publication changed.
+
+### Publisher-declared YC RSS and reviewed institutional entry points
+
+The configured YC people page explicitly declared the HTTPS feed
+https://www.ycombinator.com/blog/feed. The new YC-only shadow tool
+requires the exact reviewed index and feed declaration, checks the full
+configured plan fingerprint, fetches the feed once and preserves both
+existing RSS source policies. It excludes the professional-media adapter
+from downstream acceptance and restricts eligible articles to the blog
+path. It never changes a configured route or publishes articles.
+
+The December 3 capture at 11:28:03 UTC had 15 feed entries. Each of the
+two RSS policies accepted one occurrence, with one unique blog URL already
+in the baseline; both had 14 keyword mismatches. Raw identity coverage was
+2/2. Legacy retained 669 baseline URLs; rolling retained all 674 and
+reconciled 674/674. The comparison passed, with zero new URLs. This tests
+RSS parser dates, not independent verification of article claims or a
+complete professional-media adapter. The feed body SHA-256 was
+cd97b0103aa15b907a1df9d1a83ab24f18bf4367924e4e57f2099f029a39064f.
+The same feed document produced zero candidates when separately replayed
+under the professional-media parser policy; no full adapter result is
+inferred from that replay. The shadow result is not new full-plan coverage.
+
+Independent public review identified two relevant publisher-owned entry
+points, then bounded exact-document local fetches verified their index
+content without following the previously rejected redirects:
+
+- Kleiner Perkins: https://www.kleinerperkins.com/perspectives/category/perspectives/
+  returned 39 HTML links, including six distinct same-host perspectives
+  detail candidates.
+- Lightspeed: https://www.lsvp.com/stories.md (declared from the official
+  homepage) returned 874 distinct dated story links, latest listed date
+  2026-11-19. This is a discovery index, not 874 verified articles or
+  confirmed financing events. A dedicated bounded Markdown adapter and
+  detail-date/canonical-URL review are still required.
+- Founders Fund: https://foundersfund.com/ returned 11 HTML links and no
+  same-host path matching the narrow news/blog/press/insights index check.
+  No recurring news endpoint is established by this probe.
+
+The earlier redirect guard and configured institution team-page routes
+remain unchanged. No direct index above is automatically registered or
+granted source authority. YC reuse and bounded entry diagnostics have
+unit tests in the shadow-only workflow. The 318/877 full-plan comparison
+index remains unchanged.
+
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent
 backup/restore verification. Set a reviewed retention policy and an alert for
