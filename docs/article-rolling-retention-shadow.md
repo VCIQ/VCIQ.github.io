@@ -783,6 +783,51 @@ verified direct publisher routes and targeted query improvements
 without changing source identities or promoting unresolved wrappers.
 No raw URLs or private archive bytes are committed.
 
+### Paired publisher-route and existing-policy recall
+
+Added a read-only paired route pilot for the reviewed AMD RSS and
+Qiming newsroom endpoints. It uses exact HTTPS documents, a 4 MiB
+response limit and a bounded detail-page sample. For AMD it replays
+the same native RSS bytes under the original AI/AGI search policy
+and the existing official RSS policy. For Qiming it replays the
+same captured index and five details under the separate existing
+AI/AGI and institution policies, without refetching the documents.
+The institution comparison uses the proposed shadow newsroom
+identity, not an alteration of the current team route.
+
+On the first live comparison AMD had zero accepted Bing candidates
+(10 missing/invalid dates), versus ten eligible native-RSS candidates;
+the existing native policy accepted 16. Qiming had zero accepted
+Bing candidates (seven missing/invalid dates) and zero under its
+AI/AGI policy despite five successfully fetched dated articles.
+The follow-up paired run on the same feature baseline confirmed:
+
+- AMD: seven Bing entries, all invalid/missing-date; 25 native RSS
+  entries, ten eligible under the AI policy and 16 under the native
+  policy. All ten AI-policy URLs are already covered by the existing
+  native route. Of the 16 native URLs, 15 are already in the checked
+  out baseline and one is new relative to it. Native document SHA256
+  6a6088d93358929f54415f7e4b15eab6a73d84e0c102d2d7fae6672d92d31cc6.
+- Qiming: seven Bing entries, all invalid/missing-date; 60 newsroom
+  detail links discovered, five attempted/fetched. All five dated
+  pages fail the unchanged AI keyword policy, while the separate
+  institution policy accepts all five with the publisher-specific
+  date parser (legacy date parser accepted two). Two URLs already
+  occur in the feature baseline and three are new relative to it.
+  The five publisher dates were December 2 and November 30, 25,
+  24 and 23, 2026. The two policies share no accepted URLs in this
+  bounded sample.
+
+Recommendation: reuse AMD's existing native route rather than
+registering a duplicate. Review the proposed Qiming newsroom as a
+separate institution source, not an AI feed and not a financing
+event assertion. A same-document paired test is not a complete
+publisher recall measurement. Baseline comparisons use normalized
+URLs in the feature snapshot, not a current production snapshot.
+Neither candidate set has been newly authorized for publication.
+The pilot does not change the source registry, credit new indexed
+coverage or archive raw document contents.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
