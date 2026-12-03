@@ -1,0 +1,46 @@
+name: Validate private archive connection (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: candidate-ledger-production
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify dedicated role and TLS without collecting or writing data
+        shell: bash
+        env:
+          VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL }}
+          VCIQ_CANDIDATE_ARCHIVE_CA_PEM: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_CA_PEM }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL:-}" ] || [ -z "${VCIQ_CANDIDATE_ARCHIVE_CA_PEM:-}" ]; then
+            echo "::error::Both protected archive secrets are required."
+            exit 1
+          fi
+          umask 077
+          private_root=$(mktemp -d "$RUNNER_TEMP/vciq-archive-preflight.XXXXXXXX")
+          trap 'rm -rf -- "$private_root"' EXIT
+          export VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT="$private_root/ca.pem"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          with Path(os.environ["VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"]).open("x", encoding="utf-8") as handle:
+              handle.write(os.environ["VCIQ_CANDIDATE_ARCHIVE_CA_PEM"])
+          PY
+          python -m tools.upload_private_candidate_ledger --check-connection

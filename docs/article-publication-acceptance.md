@@ -152,6 +152,25 @@ but do not expose GitHub environment/secret administration; the available
 coding shell has no authenticated `gh` session. Configure secrets directly in
 the protected environment and report completion without sending their values.
 
+### Read-only connection diagnostic after a failed first activation
+
+The first explicitly enabled run, #1073 (47227621350), passed the new-mode
+and crawler-entry checks but stopped in archive preflight with the generic
+database-command failure. It performed no crawl or data commit. The operator
+restored the rollout switch to false. The precise database failure remains
+unverified.
+
+Keep the switch false. After this follow-up is reviewed and merged, manually
+dispatch `validate-private-archive-connection.yml` on main. This protected
+read-only job uses the same credentials, verified TLS and authorization
+preflight, with no archive insert, article crawl, repository write or deployment.
+Only fixed diagnostic categories may be printed; original stderr and payload
+data are never published. The category is a hint, not proof of a root cause.
+Do not reset credentials or weaken TLS based on an unclassified error.
+A successful connection check still does not certify archive write/readback
+or website acceptance. Proceed to the separately approved forced audited
+refresh only after the read-only preflight succeeds.
+
 ### Production retry and terminal publication chain
 
 The enabled frequent job captures the starting article blob. Each push attempt
