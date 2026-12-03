@@ -583,6 +583,28 @@ would not establish a simultaneous full-source snapshot, healthy
 publishers, or a durable private archive. The verifier checks
 internal consistency, not independent authenticity of the observations.
 
+The following mixed 42-source attempt (positions 168–209) reached the
+240-second command timeout and did not produce a completed comparison.
+No coverage receipt was credited for that attempt. A separate 21-source
+capture of positions 168–188 (size 21/index 8) completed in 22.998 seconds:
+six ok, 15 empty, zero error statuses or collection exceptions; 303 raw
+receipts, 23/23 accepted identities traced, ten newly observed URLs,
+eight retained. Legacy retained 663 old URLs plus eight new (671);
+rolling retained all 674 old URLs plus eight new (682), with 682/682
+reconciliation. Ten empty sources reported zero RSS entries, five had
+raw receipts but no accepted output. Only two of the 16 STAR VC Google
+News routes accepted candidates; the remaining 14 were empty. This
+does not establish absence of institution activity.
+
+The index now covers 189/877 distinct IDs (126 historical summaries
+and 63 detailed receipt IDs). Positions 189–209 remain uncredited.
+The previous feature tree 74ad7ef0e0600bd29014db41f7e628b09f468f1d
+also passed a detached integration rehearsal against pinned main
+ad00ceb2c936fe2e4bacf7d44d52fe81167c6e97: exact main article blob
+(681 articles), 260/260 tests and coverage verification passed.
+The integration worktree was removed. The new receipt is a separate
+live comparison on the feature baseline, not the pinned-main snapshot.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
