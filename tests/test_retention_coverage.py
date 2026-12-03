@@ -66,3 +66,8 @@ class CoverageTests(unittest.TestCase):
         report["feedPlan"]["positionRange"] = [1, 4]
         with self.assertRaisesRegex(ValueError, "invalid indexed range"):
             comparison_receipt(report, tested_tree="c" * 40)
+
+    def test_partial_isolated_capture_cannot_earn_coverage(self):
+        report = {**self.report, "sourceIsolation": {"complete": False}}
+        with self.assertRaisesRegex(ValueError, "incomplete isolated worker"):
+            comparison_receipt(report, tested_tree="c" * 40)

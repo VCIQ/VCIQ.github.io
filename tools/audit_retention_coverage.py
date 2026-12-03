@@ -46,6 +46,9 @@ def comparison_receipt(report, *, tested_tree):
             (plan.get("shardSize") is not None and plan.get("shardIndex") is not None),
             "only indexed feed ranges or shards can contribute a receipt")
     require(report.get("passed") is True, "comparison did not pass")
+    if "sourceIsolation" in report:
+        require(report["sourceIsolation"].get("complete") is True,
+                "incomplete isolated worker capture")
     require(report.get("statusCoverage", {}).get("allSelectedStatusRowsPresent") is True,
             "incomplete source statuses")
     source_rows = report.get("sourceRows", report.get("sources", []))

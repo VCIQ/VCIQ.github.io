@@ -301,6 +301,9 @@ def source_diagnostics(specs, statuses, ledger, audit=None):
             "reportedRejectedOutsideRegistry": status.get("rejectedOutsideRegistry"),
             "reportedFailed": status.get("failed"),
             "strategies": list(status.get("strategies") or []),
+            "shadowIsolationFailure": status.get("shadowIsolationFailure"),
+            "shadowSourceDeadlineSeconds": status.get("shadowSourceDeadlineSeconds"),
+            "shadowSourceElapsedSeconds": status.get("shadowSourceElapsedSeconds"),
             "snapshotOutcomes": dict(outcomes[sid]) if sid in outcomes else None,
             "removedAtCounts": dict(removed[sid]) if sid in removed else None,
         })
@@ -391,6 +394,13 @@ def collect_group(group, specs, user_agent):
     raise ValueError("unsupported shadow capture group")
 
 
+def capture_exit_code(result):
+    # 'passed' is the same-input retention comparison, not complete
+    # collection. An interrupted isolated capture must exit nonzero.
+    complete = result.get("sourceIsolation", {}).get("complete", True)
+    return int(not result.get("passed") or not complete)
+
+
 def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None,
                  position_range=None):
     result = {}
@@ -407,9 +417,16 @@ def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None
 
 def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
                         group="feeds", shard_size=None, shard_index=None,
-                        expected_plan_sha256=None, position_range=None) -> dict:
+                        expected_plan_sha256=None, position_range=None,
+                        source_deadline_seconds=None) -> dict:
     ledger_path = article_candidate_ledger.private_ledger_path(ledger_path)
     result = {}
+    if source_deadline_seconds is not None:
+        from .audit_retention_isolated_sources import validate_deadline
+        validate_deadline(source_deadline_seconds)
+        if (group != "feeds" or not expected_plan_sha256
+                or not (source_ids or shard_size is not None or position_range is not None)):
+            raise ValueError("isolated collection requires bounded feeds and an expected plan fingerprint")
 
     def run() -> int:
         config = crawler.load_config()
@@ -423,9 +440,13 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
         ledger = article_candidate_ledger.CandidateLedger(observed_at)
         token = article_candidate_ledger.RAW_ACTIVE.set(ledger)
         try:
-            incoming, statuses, errors = collect_group(
-                group, specs, os.environ.get("SEC_USER_AGENT") or crawler.DEFAULT_USER_AGENT
-            )
+            user_agent = os.environ.get("SEC_USER_AGENT") or crawler.DEFAULT_USER_AGENT
+            if source_deadline_seconds is None:
+                incoming, statuses, errors = collect_group(group, specs, user_agent)
+            else:
+                from .audit_retention_isolated_sources import collect_isolated
+                incoming, statuses, errors = collect_isolated(
+                    specs, user_agent, ledger, source_deadline_seconds)
         finally:
             article_candidate_ledger.RAW_ACTIVE.reset(token)
         result.update({
@@ -454,6 +475,15 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             and not errors and all(s["status"] in {"ok", "empty"} and not s.get("failed", 0)
                                    for s in statuses)
         )
+        if source_deadline_seconds is not None:
+            failures = [{"id": row["id"], "reason": row["shadowIsolationFailure"]}
+                        for row in statuses if row.get("shadowIsolationFailure")]
+            result["sourceIsolation"] = {
+                "deadlineSeconds": source_deadline_seconds,
+                "workerFailures": failures, "complete": not failures
+                and result["statusCoverage"]["allSelectedStatusRowsPresent"],
+                "completedWorkers": len(statuses) - len(failures),
+            }
         if not incoming:
             ledger.finish([], "live-shadow-no-accepted-candidates")
             audit = json.loads(ledger_path.read_text())
@@ -485,7 +515,7 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
         )
         # A valid comparison is not proof that every source was healthy or
         # that every accepted crawler identity has a raw parser receipt.
-        return int(not result["passed"])
+        return capture_exit_code(result)
 
     with patch.dict(os.environ, {"VCIQ_CANDIDATE_LEDGER": str(ledger_path.resolve())}), \
          patch.object(crawler, "main", side_effect=run):
@@ -507,6 +537,8 @@ def main() -> int:
     parser.add_argument("--position-range", nargs=2, type=int, metavar=("START", "STOP"),
                         help="Select a half-open position range from the full sorted feed plan")
     parser.add_argument("--expected-plan-sha256")
+    parser.add_argument("--source-deadline-seconds", type=int,
+                        help="Opt-in shadow-only process deadline per feed source")
     args = parser.parse_args()
     if sum(bool(v) for v in (args.source_id, args.all_feeds, args.all_group)) != 1:
         parser.error("choose one of --source-id, --all-feeds or --all-group")
@@ -525,9 +557,10 @@ def main() -> int:
         parser.error(str(exc))
     result = capture_and_compare(args.source_id, args.ledger, group=args.group, shard_size=args.shard_size,
                                  shard_index=args.shard_index, expected_plan_sha256=args.expected_plan_sha256,
-                                 position_range=args.position_range)
+                                 position_range=args.position_range,
+                                 source_deadline_seconds=args.source_deadline_seconds)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(not result["passed"])
+    return capture_exit_code(result)
 
 
 if __name__ == "__main__":

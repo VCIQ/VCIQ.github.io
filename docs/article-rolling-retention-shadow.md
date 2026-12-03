@@ -650,6 +650,50 @@ these RSS runs. The earlier mixed-batch timeout is not a proven
 individual source timeout; individual slow-source isolation remains
 necessary.
 
+### Opt-in source-process deadline
+
+The bounded feed shadow collector supports an optional independent
+subprocess per source, at most two workers concurrently and 42 sources
+per diagnostic run. Each child installs the standard runtime adapters
+and checks the exact selected specification before collecting. The parent
+receives the completed candidate rows and hashed parser/adapter audit
+records in memory; it kills and reaps a worker on its configured process
+timeout. Failed or interrupted workers contribute explicit error statuses,
+not fabricated candidates. There are no automatic retries. The result
+size check is after subprocess output collection, not a hard memory cap.
+This is an opt-in shadow mode, not a production scheduling change.
+
+```sh
+python -m tools.audit_article_retention_live --all-feeds --position-range 200 205 --expected-plan-sha256 PLAN_SHA256 --source-deadline-seconds 25 --ledger /path/to/private/pilot.json
+```
+
+Use a fresh invocation for each plan inspection or capture. An attempted
+in-process plan inspection followed by a second entry initialization
+triggered conflicting professional-media source IDs before collection;
+the existing conflict check remains enforced. Repeated initialization
+of the entire entry stack still requires investigation.
+
+The actual [200,205) trial on the unchanged plan completed four workers
+in 3.951–4.622 seconds and stopped the remaining generic-web worker
+(`user-source-source-auto-institution-team-01c16fcd4581`) at 25.023
+seconds. The four completed workers produced ten accepted identities
+(10/10 matched raw receipts), 30 raw receipts, three empty statuses
+and one nonempty status. The interrupted worker produced an explicit
+error, not an empty success. Total elapsed 42.962 seconds; legacy 671,
+rolling 678, final reconciliation 678/678. Rolling retained 673
+baseline URLs and five new ones; the missing baseline URL had an exact
+surviving representative. The comparison passed on completed input,
+but isolated collection was incomplete and must not earn a coverage
+receipt; the CLI now exits nonzero for incomplete isolation. The four
+completed IDs were previously credited. Indexed coverage remains
+204/877 until additional completed comparisons are recorded.
+
+The timeout applies to the child invocation, including adapter setup;
+it does not enforce a hard outer-batch deadline or provide durable
+checkpoint recovery after parent termination. The parent remains
+dependent on authorized private storage. No raw candidate bodies or
+private ledgers are written to tracked documentation.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
