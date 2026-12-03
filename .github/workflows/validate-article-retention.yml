@@ -40,6 +40,13 @@ on:
       - "tests/test_candidate_ledger_archive.py"
       - "tools/archive_candidate_ledger.py"
       - "tests/test_archive_candidate_ledger.py"
+      - "tools/finalize_candidate_ledger.py"
+      - "tests/test_finalize_candidate_ledger.py"
+      - "tools/private_candidate_archive_store.py"
+      - "tests/test_private_candidate_archive_store.py"
+      - "docs/private-candidate-archive-schema.sql"
+      - "tools/verify_article_publication.py"
+      - "tests/test_article_publication_verification.py"
       - "tests/test_retention_live_plan.py"
       - "tools/audit_retention_coverage.py"
       - "tests/test_retention_coverage.py"
@@ -90,8 +97,8 @@ jobs:
           python -m unittest tests.test_article_candidate_retention tests.test_crawler tests.test_snapshot_retention tests.test_crawl_with_wechat_registry tests.test_crawl_with_tracking_source_semantics tests.test_tracking_discovery_quality_followup tests.test_tracking_discovery_quality_v2 tests.test_article_publication_gate tests.test_source_performance tests.test_frequent_refresh_workflow tests.test_article_observation tests.test_source_evidence tests.test_adaptive_public_sources tests.test_professional_media_sources tests.test_source_portfolio tests.test_priority_source_publication tests.test_generic_web_sources tests.test_robust_web_fallback tests.test_candidate_ledger_archive tests.test_search_index_feed_redirects tests.test_institution_news_shadow tests.test_prelisting_direct_evidence tests.test_prelisting_disclosure_evidence tests.test_retention_live_plan tests.test_innovation_listing_watchlist_bridge tests.test_star_vc_watchlist_bridge tests.test_deepseek_changelog_shadow tests.test_enrich_tracking_snapshot tests.test_retention_performance tests.test_company_entity_resolution tests.test_retention_coverage tests.test_retention_isolated_sources tests.test_site_bounded_recall
       - name: Test TLS preflight and search recall diagnostics
         run: python -m unittest tests.test_audit_tls_preflight tests.test_search_query_recall tests.test_native_route_inventory tests.test_native_route_reuse tests.test_native_reuse_retention
-      - name: Test private archive append-only behavior
-        run: python -m unittest tests.test_archive_candidate_ledger
+      - name: Test final publication binding, private storage and page verification
+        run: python -m unittest tests.test_archive_candidate_ledger tests.test_finalize_candidate_ledger tests.test_private_candidate_archive_store tests.test_article_publication_verification
       - name: Test bounded direct route index diagnostics
         run: python -m unittest tests.test_direct_route_index tests.test_yc_declared_feed tests.test_institution_story_routes tests.test_institution_news_policy
       - name: Replay the historical snapshot pair

@@ -15,7 +15,8 @@ The development package provides:
 - Same-input comparison of legacy and rolling paths, including downstream
   entity migration, tracking enrichment and final snapshot retention.
 - Private candidate decisions and exact identity reconciliation, plus
-  owner-only atomic writes and content-addressed archive/restore tooling.
+  owner-only atomic writes, immutable commit/blob binding, private cloud archive
+  codecs and exact-byte restore tooling.
 - Bounded source diagnostics, regression tests, and a machine-checked coverage
   index. Alternative routes and proposed news policies stay distinct from the
   configured production source policies.
@@ -24,6 +25,32 @@ Production is not enabled by this PR. The frequent-refresh workflow still runs
 `crawl_with_innovation_listing_watchlist.py --source news` without
 `--rolling-retention`. The validation workflow has read-only repository access
 and does not publish its candidate ledgers.
+
+## Three-gate acceptance update
+
+See the [operational runbook](article-publication-acceptance.md) and
+[sanitized machine-readable receipt](article-publication-acceptance-20261203.json).
+The latest local workflow passed **384 tests** in its four groups.
+
+| Gate | Evidence obtained | Remaining production work |
+| --- | --- | --- |
+| Final snapshot reconciliation | Fresh YC capture against the pinned 680-row public baseline; downstream final snapshot bound to a private rehearsal commit; 676/676 identities matched, zero unmatched; identical retry verified | Run the binding inside the actual production rebase/push loop and verify its successful published commit |
+| Private persistent storage | Real isolated cloud schema; final 4,127,465-byte ledger inserted, read independently and restored byte-for-byte; anonymous, authenticated and existing service-role access absent | Dedicated CI login, protected environment secret and fail-closed upload/readback integration |
+| Real refresh and page acceptance | Real bounded collection and final processing; existing public 680-row snapshot hash/provenance verified, ten static article links matched; live homepage channel/search/reset smoke passed | Deploy the approved rolling path and repeat acceptance on its actual new production refresh |
+
+The fresh run found an authored-company preservation bug: primary rows with a
+legacy media-level label could lose their company slug before title deduplication.
+The existing primary-source guard now preserves that attribution, with three
+regression tests and independent review. Both affected primary-company records
+survive the corrected run. The remaining four merged baseline records are AMD
+same-company, same-date, equal-title pairs with retained representatives, in
+accordance with the existing title policy. No unexplained final loss was found.
+
+This capture observed one already-known URL under two source identities and
+introduced zero new unique URLs. The 676-row result is a private shadow snapshot,
+not a change to the website's currently deployed 680-row canonical file. The
+homepage's 716 total includes its separate 36-item ranked projection; these
+counts must not be used as a before/after retention gain.
 
 ## What the website can gain after activation
 
@@ -58,6 +85,10 @@ The following acceptance flags are still false:
 - One simultaneous full-source snapshot verified.
 - Durable private production archive verified.
 
+The privileged cloud persistence/restore pilot has passed; the last flag remains
+false because the scheduled production workflow has no archive identity or
+upload/readback step yet.
+
 The 674-row experimental baseline and any later public site article count are
 different snapshots. They must not be presented as a before/after improvement.
 Synthetic regression fixtures and bounded institutional diagnostics do not add
@@ -72,14 +103,17 @@ full-plan coverage credit.
    reviewable switch back to the default path. Test before enabling the schedule.
 3. **Reconcile the final publishable snapshot.** The crawler's current
    `ledger.finish` runs before entity migration, tracking enrichment and final
-   retention. Production also repeats these stages after a rebase. Reconcile
-   the ledger after the final successful retry, retain exact identities and
-   record the actual published version. A crawler intermediate result is not
-   sufficient evidence of what reached the website.
+   retention. Production also repeats these stages after a rebase. Invoke the
+   finalizer inside each retry after the last commit amend and before push,
+   bind that immutable commit, and persist/restore its exact ledger bytes. Record
+   successful push and deployment separately. A crawler intermediate result is
+   not sufficient evidence of what reached the website.
 4. **Deploy the private persistent sink.** Specify a real storage destination,
-   service access, retention policy and failure reporting. Verify an independent
-   restore. Local temporary files and CI runner temporary storage do not satisfy
-   this requirement. Do not upload candidate details to a public artifact.
+   service access, retention policy and failure reporting. The real operator
+   persistence/restore pilot is complete; configure the dedicated CI principal
+   and verify the runner's upload/readback. Local temporary files and CI runner
+   temporary storage do not satisfy this requirement. Do not upload candidate
+   details to a public artifact.
 5. **Complete the agreed source and concurrency gates.** Extend same-input
    coverage, verify full-refresh and rebase interactions, and review the separate
    official-company/X adapters. Explicitly describe any accepted phased scope;

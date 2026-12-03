@@ -2098,7 +2098,7 @@ def repair_media_company_attribution(
         is_primary = source_role == "primary" or str(
             source.get("evidenceGrade") or ""
         ).upper() in {"A", "B"}
-        if article.get("curated") or source.get("level") != "媒体报道":
+        if article.get("curated") or is_primary or source.get("level") != "媒体报道":
             repaired.append(article)
             continue
         company, company_slug, _ = infer_company(

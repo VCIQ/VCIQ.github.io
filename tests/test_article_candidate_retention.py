@@ -34,6 +34,55 @@ class CandidateRetentionTests(unittest.TestCase):
         retained, _ = self.process([old], [new], [status()])
         self.assertEqual([item["id"] for item in retained], ["new", "old"])
 
+    def test_primary_media_level_preserves_authored_company(self):
+        for source_fields, article_fields in [
+            ({"sourceRole": "primary"}, {}),
+            ({}, {"sourceRole": "primary"}),
+            ({"evidenceGrade": "A"}, {}),
+            ({"evidenceGrade": "B"}, {}),
+        ]:
+            with self.subTest(source=source_fields, article=article_fields):
+                primary = row("authored-primary", "official-alpha")
+                primary["title"] = "Shared research collaboration update"
+                primary["company"] = "Alpha Research"
+                primary["companySlug"] = "alpha-research"
+                primary["source"].update({"level": "媒体报道", **source_fields})
+                primary.update(article_fields)
+                repaired = crawler.repair_media_company_attribution([primary])
+                self.assertEqual(repaired[0]["company"], "Alpha Research")
+                self.assertEqual(repaired[0]["companySlug"], "alpha-research")
+
+    def test_equal_title_primary_companies_survive_rolling_refresh(self):
+        first, second = row("alpha", "official-alpha"), row("beta", "official-beta")
+        for item, company in [(first, "Alpha Research"), (second, "Beta Research")]:
+            item["title"] = "Shared research collaboration update"
+            item["company"] = company
+            item["companySlug"] = item["id"] + "-research"
+            item["source"].update({
+                "level": "媒体报道", "sourceRole": "primary", "evidenceGrade": "B",
+            })
+        retained, ledger = self.process([first, second], [], [])
+        self.assertEqual({item["id"] for item in retained}, {"alpha", "beta"})
+        self.assertEqual(
+            {(item["company"], item["companySlug"]) for item in retained},
+            {("Alpha Research", "alpha-research"), ("Beta Research", "beta-research")},
+        )
+        self.assertTrue(any(stage["stage"] == "title-dedup" and stage["output"] == 2
+                            for stage in ledger.stages))
+
+    def test_ordinary_media_company_is_still_repaired_in_rolling_refresh(self):
+        media = row("media-attribution", "media-example")
+        media["title"] = "Claude introduces a synthetic test feature"
+        media["company"] = "OpenAI"
+        media["companySlug"] = "openai"
+        media["source"].update({
+            "level": "媒体报道", "sourceRole": "secondary", "evidenceGrade": "C",
+        })
+        retained, _ = self.process([media], [], [])
+        self.assertEqual(len(retained), 1)
+        self.assertEqual(retained[0]["company"], "Anthropic")
+        self.assertEqual(retained[0]["companySlug"], "anthropic")
+
     def test_disabled_source_removes_generated_rows_but_not_curated(self):
         old, curated = row("old"), row("curated")
         curated["curated"] = True
