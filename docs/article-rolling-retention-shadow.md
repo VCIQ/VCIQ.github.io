@@ -9,6 +9,9 @@ existing adaptive source limits and global capacity (1200) last.
 
 Production scheduling and the default crawler path remain unchanged.
 
+For the deliverable boundary, website impact and remaining activation steps,
+see [release readiness](article-retention-release-readiness.md).
+
 ## Verification
 
 ```sh
@@ -1328,6 +1331,98 @@ remain unchanged. No direct index above is automatically registered or
 granted source authority. YC reuse and bounded entry diagnostics have
 unit tests in the shadow-only workflow. The 318/877 full-plan comparison
 index remains unchanged.
+
+### Lightspeed and Kleiner Perkins detail-metadata pilot (December 3)
+
+The new `tools.audit_institution_story_routes` pilot reads the two reviewed
+publisher-owned indices without changing the configured team-source routes.
+It selects at most six details per publisher, requires exact HTTPS host/path
+scope, rejects invalid/future dates and conflicting index records, and
+stops starting new details after a 30-second soft source budget. Existing
+per-request limits remain in force; this is not a hard whole-worker deadline.
+The Lightspeed detail must independently repeat the index title and explicit
+publication date. The Kleiner detail must declare article type, a matching
+publisher OG URL and unique canonical link, an unambiguous publication
+timestamp and sufficient content.
+Markdown URLs are not assumed to be canonical HTML article URLs.
+
+The real run at 11:35:30 UTC completed both selected cohorts. Lightspeed
+had 874 Markdown link rows; six were outside the strictly reviewed URL
+grammar, leaving 868 distinct eligible detail URLs and no conflicts. The
+five newest selected Markdown details all matched the index title and
+publication date, with dates 2026-11-19, 11-17, 11-11, 11-09 and 10-29.
+None matched the current team's localized keyword policy on the bounded
+content sample. The remaining 863 eligible detail links were not fetched.
+Kleiner had six detail candidates; all six passed article-type, publisher
+OG-URL and explicit publication-date checks, one matched the existing
+localized keyword policy, and five did not. Selected-cohort elapsed times
+were 3.974 and 4.049 seconds respectively. This distinguishes content
+availability from current policy relevance. It does not demonstrate that
+the policies are editorially correct or that the complete generic adapters
+have recovered. The diagnostic emits only hashes, counts and dates, not
+article titles or bodies. No accepted articles, publication statuses or
+Gold records were created. No indexed comparison credit was added.
+
+Route tests exercise URL scope, conflicts/future dates, explicit
+publication metadata, detail budgets, failure receipts and independent
+keyword conditions. The new suite is included in the shadow CI workflow.
+
+### Separate proposed institutional-news policy (December 3)
+
+The institution-story diagnostic now supports a shadow-only verified-detail
+callback. The new `tools.audit_institution_news_policy` prototype keeps
+team, company-news, investment-event, investment-relationship, commentary
+and unclassified editorial review queues separate from the configured team
+source policies. Financing text and explicit investor-action/round cues
+are screening hints, not confirmed financing facts. Negation, speculation
+and debt-related cues enter a held review queue before either the investment
+event or company-news fallback can accept a candidate.
+The proposed news source identities are separate, use discovery role and
+the existing `待交叉验证` evidence level, and cannot replace registered
+team-source batches. Only scoped canonical HTML event candidates may enter
+the unchanged downstream retention comparison. Markdown-only links remain
+held. No source configuration, authority, or production gate was changed.
+
+The fresh stricter run at 11:41:21 UTC completed all 11 selected details.
+Both index fingerprints matched the preceding sample. Lightspeed's five
+details yielded one investment-event review hint, one investment-relationship
+hint and three unclassified editorial records. Kleiner's six yielded one
+investment-relationship hint and five unclassified records. All 11 passed
+metadata checks. Two separately probed Lightspeed HTML URL hypotheses were
+rejected by the existing exact-document redirect guard; redirects were not
+followed. Consequently the one event hint was held for canonical-HTML review,
+the other ten were editorial-review-only, and zero candidates entered
+retention comparison. The command exited nonzero with `no canonical event
+candidates`, preserving a private diagnostic ledger rather than claiming a
+successful retention comparison. This is not a claim that every review-queue
+assignment is editorially correct or that the institution has no other news.
+No new full-plan coverage credit or publication approval was granted.
+
+Independent code review reproduced two issues in the draft prototype:
+OG metadata could disagree with an ignored canonical link, and speculative
+financing could fall through to the accepting company-news queue. Both were
+corrected. Regression tests require a unique same-publisher canonical link
+agreeing with the fetched URL and OG URL, and prove that uncertain financing
+creates no accepted article, source status or raw accepted identity.
+
+The corrected live run at 11:56:06 UTC again completed all 11 selected
+details. All six Kleiner pages passed the explicit canonical-link check;
+the review queues and zero-retention-candidate outcome were unchanged.
+Separate no-follow HEAD observations of the two Lightspeed HTML hypotheses
+returned 301 locations pointing back to their original Markdown documents.
+These observations did not establish canonical HTML pages. The private
+diagnostic therefore remains non-passing as a retention comparison.
+
+A separate, network-free synthetic product fixture now exercises the complete
+installed runtime in an isolated subprocess: capture, publication/quality
+checks, both retention algorithms, migration, tracking enrichment and final
+identity reconciliation. It retains its single eligible synthetic candidate
+and all baseline URLs, matches the raw accepted identity, and reconciles every
+final identity. This tests the acceptance path without promoting a real event
+or increasing the live-source coverage index. The 15 institution story/policy
+tests passed locally after the review fixes. The complete four-group shadow
+workflow regression subsequently passed 341 tests (287 + 23 + 7 + 24), and
+the coverage-index verifier and whitespace checks passed.
 
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent
