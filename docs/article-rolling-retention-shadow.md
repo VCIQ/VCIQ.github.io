@@ -1416,13 +1416,22 @@ diagnostic therefore remains non-passing as a retention comparison.
 A separate, network-free synthetic product fixture now exercises the complete
 installed runtime in an isolated subprocess: capture, publication/quality
 checks, both retention algorithms, migration, tracking enrichment and final
-identity reconciliation. It retains its single eligible synthetic candidate
-and all baseline URLs, matches the raw accepted identity, and reconciles every
-final identity. This tests the acceptance path without promoting a real event
+identity reconciliation. It retains its single eligible synthetic candidate,
+preserves exactly the baseline URLs that survive a no-new-candidate control,
+matches the raw accepted identity, and reconciles every final identity.
+This tests the acceptance path without promoting a real event
 or increasing the live-source coverage index. The 15 institution story/policy
 tests passed locally after the review fixes. The complete four-group shadow
 workflow regression subsequently passed 341 tests (287 + 23 + 7 + 24), and
 the coverage-index verifier and whitespace checks passed.
+
+The first merged-head CI run exposed a fixture assumption: the changing main
+snapshot had 680 baseline rows but 679 surviving baseline URLs. The test had
+incorrectly required every raw baseline row to survive. Its corrected control
+now runs identical postprocessing on the same current snapshot with no new
+candidates and compares exact canonical baseline URL sets. Existing legitimate
+quality removals or deduplication therefore do not create a false failure, while
+any loss of a control-eligible URL after adding the fixture still fails.
 
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent

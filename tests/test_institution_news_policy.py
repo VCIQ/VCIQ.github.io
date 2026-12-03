@@ -109,15 +109,18 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
         # All publisher responses are fixtures; this is not a real news event.
         script = textwrap.dedent('''
             import json
+            import os
             import tempfile
             from datetime import UTC, datetime, timedelta
             from pathlib import Path
             from unittest.mock import patch
             from tests.test_institution_news_policy import news_fixture
             from tools import audit_institution_news_policy as policy
+            from tools import article_candidate_ledger as audit
             from tools import crawl_articles as crawler
             from tools import crawl_with_innovation_listing_watchlist as entry
             from tools.audit_article_retention_live import plan_feed_sources
+            from tools.snapshot_retention import canonical_article_url
 
             result = {}
             now = datetime.now(UTC)
@@ -125,6 +128,19 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
                 def execute():
                     specs, _ = plan_feed_sources(crawler.load_config())
                     payload = crawler.load_existing_payload()
+                    compare = policy.compare_batch
+                    control_ledger = audit.CandidateLedger(now.isoformat())
+                    with patch.dict(os.environ, {'VCIQ_CANDIDATE_LEDGER':
+                            str(Path(directory) / 'control.json')}):
+                        _, control_final = compare(payload, [], [], now.isoformat(), control_ledger)
+                    baseline_urls = {canonical_article_url(row) for row in payload['articles']}
+                    eligible_urls = baseline_urls & {
+                        canonical_article_url(row) for row in control_final['articles']}
+                    captured_final = {}
+                    def capture_final(*args, **kwargs):
+                        comparison, final = compare(*args, **kwargs)
+                        captured_final.update(final)
+                        return comparison, final
                     _, fetch = news_fixture(
                         'OpenAI launches Quill AI enterprise platform',
                         'OpenAI launches Quill, a new AI enterprise platform with improved '
@@ -132,8 +148,16 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
                         'capabilities. The company announced the product and published technical '
                         'documentation for the new platform.',
                         published=(now.date() - timedelta(days=1)).isoformat())
-                    result.update(policy.run(specs, payload, now.isoformat(),
-                        Path(directory) / 'synthetic-policy.json', fetch=fetch))
+                    with patch.object(policy, 'compare_batch', side_effect=capture_final):
+                        result.update(policy.run(specs, payload, now.isoformat(),
+                            Path(directory) / 'synthetic-policy.json', fetch=fetch))
+                    retained_urls = baseline_urls & {
+                        canonical_article_url(row) for row in captured_final['articles']}
+                    result['baselineControl'] = {
+                        'eligibleUrls': len(eligible_urls),
+                        'missingEligibleUrls': len(eligible_urls - retained_urls),
+                        'unexpectedBaselineUrls': len(retained_urls - eligible_urls),
+                    }
                     return 0
                 with patch.object(crawler, 'main', side_effect=execute):
                     entry.main()
@@ -150,7 +174,11 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
         comparison = report['comparison']
         self.assertEqual(comparison['newObservedUniqueUrls'], 1)
         self.assertEqual(comparison['rolling']['newObservedUrlsRetained'], 1)
-        self.assertEqual(comparison['rolling']['baselineUrlsRetained'], comparison['baselineRows'])
+        self.assertGreater(report['baselineControl']['eligibleUrls'], 0)
+        self.assertEqual(report['baselineControl']['missingEligibleUrls'], 0)
+        self.assertEqual(report['baselineControl']['unexpectedBaselineUrls'], 0)
+        self.assertEqual(comparison['rolling']['baselineUrlsRetained'],
+                         report['baselineControl']['eligibleUrls'])
         self.assertEqual(report['rawParserIdentityCoverage'], {
             'uniqueCrawlAcceptedIdentities': 1, 'matchedRawParserIdentities': 1,
             'unmatchedRawParserIdentities': 0})
