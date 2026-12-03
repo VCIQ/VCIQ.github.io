@@ -100,6 +100,8 @@ def configure_crawler(path: Path = TRACKING_CONFIG_PATH) -> int:
 
 def _install_empty_sec_guard() -> None:
     original_crawl_sec = crawler.crawl_sec
+    if getattr(original_crawl_sec, "_empty_sec_guard", False):
+        return
 
     def crawl_sec(user_agent: str):
         if crawler.SEC_TRACKED:
@@ -117,6 +119,7 @@ def _install_empty_sec_guard() -> None:
             ),
         )
 
+    crawl_sec._empty_sec_guard = True
     crawler.crawl_sec = crawl_sec
 
 

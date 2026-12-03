@@ -12,6 +12,7 @@ import json
 import threading
 import time
 from datetime import UTC, datetime
+from functools import wraps
 from typing import Any, Sequence
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -237,6 +238,7 @@ def install(tracking: Any) -> None:
     if getattr(original_install, "_toutiao_public_feed", False):
         return
 
+    @wraps(original_install)
     def install_runtime(
         merged: dict[str, Any],
         sec_specs: dict[str, tuple[str, str, str, str]],

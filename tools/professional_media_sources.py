@@ -10,6 +10,7 @@ a section path, against that path as well.
 from __future__ import annotations
 
 import copy
+from functools import wraps
 import json
 from pathlib import Path
 from typing import Any, Iterable, Sequence
@@ -513,6 +514,7 @@ def install(crawler: Any, generic: Any | None = None) -> None:
 
     original_parse = crawler.parse_feed_items
     if not getattr(original_parse, "_professional_media_attribution", False):
+        @wraps(original_parse)
         def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             articles = original_parse(body, spec)
             rows = spec.get("professionalMedia")

@@ -10,6 +10,7 @@ allowlist, and then delegates article construction to the standard crawler.
 from __future__ import annotations
 
 import base64
+from functools import wraps
 import html
 import json
 import re
@@ -359,6 +360,7 @@ def install(crawler: Any) -> None:
     if getattr(original, "_search_index_redirects", False):
         return
 
+    @wraps(original)
     def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         rewritten = _resolved_feed_body(
             body,

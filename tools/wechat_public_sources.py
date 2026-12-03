@@ -15,6 +15,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
+from functools import wraps
 from html.parser import HTMLParser
 from typing import Any, Iterable, Sequence
 from urllib.parse import quote_plus, urlsplit
@@ -626,6 +627,7 @@ def install(tracking: Any) -> None:
     original_build = tracking.build_merged_config
     if not getattr(original_build, "_wechat_discovery", False):
 
+        @wraps(original_build)
         def build_merged_config(
             base: dict[str, Any], tracking_config: dict[str, Any]
         ) -> tuple[dict[str, Any], dict[str, tuple[str, str, str, str]], set[str]]:
@@ -651,6 +653,7 @@ def install(tracking: Any) -> None:
     if getattr(original_install, "_wechat_adapter", False):
         return
 
+    @wraps(original_install)
     def install_runtime(
         merged: dict[str, Any],
         sec_specs: dict[str, tuple[str, str, str, str]],

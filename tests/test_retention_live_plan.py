@@ -1,5 +1,7 @@
 """Inventory and bounded capture contracts; no live network calls."""
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,37 @@ from tools.audit_article_retention_live import plan_feed_sources, source_status_
 
 
 class LivePlanTests(unittest.TestCase):
+    def test_repeated_full_entry_initialization_preserves_plan(self):
+        # A fresh interpreter avoids leaking the persistent adapter installers
+        # into unrelated unit tests. Derive the first plan rather than pinning
+        # counts to a particular registry version.
+        script = """
+from tools import audit_article_retention_live as live, crawl_articles as crawler
+from unittest.mock import patch
+from tools import crawl_with_innovation_listing_watchlist as entry
+first = live.inspect_plan([])
+second = live.inspect_plan([])
+assert first == second
+assert first['identicalDuplicateEntries'] == 0
+base = crawler.load_config()
+def abort():
+    assert len(crawler.load_config()['feeds']) >= len(base['feeds'])
+    raise RuntimeError('synthetic abort')
+with patch.object(crawler, 'main', side_effect=abort):
+    try:
+        entry.main()
+    except RuntimeError as exc:
+        assert str(exc) == 'synthetic abort'
+    else:
+        raise AssertionError('expected abort')
+assert crawler.load_config() == base
+assert live.inspect_plan([]) == first
+"""
+        result = subprocess.run([sys.executable, "-c", script],
+                                cwd=Path(__file__).resolve().parents[1],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr[-4000:])
+
     def config(self):
         a = {"id": "a", "url": "https://example.com/a"}
         return {"feeds": [dict(a), {"id": "b", "url": "https://example.com/b"},

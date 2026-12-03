@@ -504,8 +504,23 @@ def main() -> int:
     base = crawler.load_config()
     tracking = load_tracking()
     merged, sec_specs, active_ids = build_merged_config(base, tracking)
-    _install_runtime_overrides(merged, sec_specs, active_ids)
-    return crawler.main()
+    # Runtime adapters capture the current merged plan in closures. Do not
+    # feed those closures back into the next initialization, especially
+    # when a read-only plan inspection is followed by a shadow capture.
+    runtime_names = (
+        "load_config", "load_existing_payload", "_external_article",
+        "repair_media_company_attribution", "post_publication_dedup",
+        "evaluate_quality", "_crawl_config_source", "replace_source_batches",
+        "SEC_TRACKED",
+    )
+    previous = {name: getattr(crawler, name) for name in runtime_names}
+    crawler.SEC_TRACKED = dict(crawler.SEC_TRACKED)
+    try:
+        _install_runtime_overrides(merged, sec_specs, active_ids)
+        return crawler.main()
+    finally:
+        for name, value in previous.items():
+            setattr(crawler, name, value)
 
 
 if __name__ == "__main__":

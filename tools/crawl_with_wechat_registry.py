@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from functools import wraps
 
 try:  # Imported by tests as tools.crawl_with_wechat_registry.
     from . import article_publication_gate
@@ -198,7 +199,9 @@ def _install_source_governance() -> None:
         # runtime wrapper has attached qualityScore and tracking signals.
         return source_evidence.enrich_article_sources(original_repair(articles))
 
+    @wraps(original_install_runtime)
     def install_runtime(merged, sec_specs, active_ids):
+        prelisting_metrics.clear()
         original_install_runtime(merged, sec_specs, active_ids)
 
         runtime_repair = crawler.repair_media_company_attribution
