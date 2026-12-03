@@ -550,6 +550,39 @@ accepted candidates. This is search-route evidence, not publisher-wide
 absence of news. The existing discovery-only budget and source roles
 remain unchanged. No durable production archive has been verified.
 
+### Cross-shard coverage index
+
+The next 42 professional-media IDs (positions 126–167, shard size
+42/index 3) completed in 67.208 seconds on the unchanged plan:
+six ok, 34 empty, two error statuses (Techdirt and TechSpot), zero
+collection exceptions. There were 2,355 raw parser receipts, 21/21
+accepted identities traced, 16 newly observed URLs retained, and
+690/690 final reconciliation. The legacy path retained 653 old
+URLs and 16 new; rolling retained all 674 old URLs and 16 new.
+Among the empty sources, 19 reported zero RSS entries and 15 had
+raw receipts but no accepted output. This trial is not evidence of
+all-source health. It used the previously tested feature tree
+fa953bb2818b5b9e34bf579d7774a77c1100877e.
+
+`docs/feed-shadow-coverage-20261203.json` records earlier reviewed
+summary ranges separately from the new detailed, sanitized comparison
+receipt. The receipt contains ordered source IDs/status counts and
+input/plan/tree fingerprints, not raw articles or private ledger bytes.
+The index verifier checks the current complete plan, non-overlapping
+ranges, exact selected-source fingerprints and status rows, and final
+identity reconciliation. A changed plan or duplicated range fails
+closed. Historical summary references are not reconstructed receipts.
+
+```sh
+python -m tools.audit_retention_coverage --index docs/feed-shadow-coverage-20261203.json
+```
+
+The index records 168/877 distinct compared IDs (126 historical
+summary IDs and 42 detailed receipt IDs). Even full indexed coverage
+would not establish a simultaneous full-source snapshot, healthy
+publishers, or a durable private archive. The verifier checks
+internal consistency, not independent authenticity of the observations.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
