@@ -627,6 +627,29 @@ a completed comparison receipt by themselves. Raw ledgers still require
 authorized private storage. No hard per-source deadline is imposed by
 this progress wrapper.
 
+On the unchanged plan, the explicit range [189, 204) completed in
+24.150 seconds on tree d36a6226d5ecdbb1f5326bc53e2f8ec40a896f59:
+15/15 source statuses, four ok and 11 empty, zero errors; 139 raw
+RSS receipts, 20/20 accepted identities traced, 16 new observed URLs
+and seven new retained URLs. Legacy retained 661 baseline URLs plus
+seven new (668), rolling retained 673 baseline URLs plus seven new
+(680), with 680/680 final reconciliation and one missing baseline URL
+accounted for by an exact surviving representative. Start/finish logs
+were emitted for all 15 sources. The indexed comparison count is
+204/877 (126 historical summary IDs and 78 detailed receipt IDs).
+
+Two separate additional RSS-only diagnostic ranges completed without
+accepted candidates: [211, 219) in 4.882 seconds (eight empty,
+seven zero RSS and one host-filtered; ten raw receipts) and
+[220, 231) in 5.223 seconds (11 empty, eight zero RSS and three
+host-filtered; 70 raw receipts). Both had complete status coverage and
+zero errors. These 19 distinct IDs have collection diagnostics but
+no completed retention comparison and earn no coverage receipt.
+The intervening generic-web ranges are intentionally not included in
+these RSS runs. The earlier mixed-batch timeout is not a proven
+individual source timeout; individual slow-source isolation remains
+necessary.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
