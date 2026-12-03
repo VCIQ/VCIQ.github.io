@@ -35,12 +35,19 @@ See the [operational runbook](article-publication-acceptance.md) and
 [sanitized machine-readable receipt](article-publication-acceptance-20261203.json).
 The [production-integration record](article-retention-production-integration-20261203.json)
 separately records the implemented workflow and inspected database authorization.
-The current package passed **472 distinct local tests**, extending the prior
+The current package passed **482 distinct local tests**, extending the prior
 384-test acceptance with uploader, terminal binding, push retry, handoff and
-deployment-gate checks. The configured groups now contain 292 + 23 + 133 + 24
+deployment-gate checks. The configured groups now contain 292 + 23 + 143 + 24
 cases. Two real Git rehearsals verify a metadata-only concurrent push retry and
 an article-changing concurrent push rejection. Their cloud transport is a local
 adapter; they are not evidence of a dedicated production database login.
+
+The complete frontend CI exposed an older blanket rule forbidding checkout in
+the deploy job. Its test now permits only the audited verifier checkout pinned
+to the exact archived SHA and requires successful public acceptance before the
+Research Agent. It explicitly forbids new crawling, data processing, Git writes
+or refresh dispatches during deployment. The ten Pages contract tests are now
+also included in this focused validation workflow.
 
 | Gate | Evidence obtained | Remaining production work |
 | --- | --- | --- |
