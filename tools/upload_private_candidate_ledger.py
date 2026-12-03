@@ -49,6 +49,7 @@ PROCESS_TIMEOUT_SECONDS = 25
 MAX_SQL_BYTES = 2 * 1024 * 1024
 MAX_RESULT_BYTES = 4 * ((MAX_COMPRESSED_BYTES + 2) // 3) + 16384
 MAX_CERT_BYTES = 1024 * 1024
+MAX_PREFLIGHT_DIAGNOSTIC_BYTES = 16384
 
 # All values must be literal true. No database identifiers or credentials are
 # taken from caller input. Check the actual login, not just an assumed SET ROLE.
@@ -121,6 +122,41 @@ $vciq_archive_guard$;
 
 class ArchiveUploadError(ValueError):
     """A safe, fixed error message that never includes private tool output."""
+
+
+def classify_preflight_failure(stderr: bytes, returncode: int) -> str:
+    """Return only fixed labels from a bounded private preflight error sample.
+
+    Never return or interpolate server text, SQL, paths, host, role or password.
+    A category is a diagnostic hint, not a verified root cause.
+    """
+    if len(stderr) > MAX_PREFLIGHT_DIAGNOSTIC_BYTES:
+        return "archive database command failed (diagnostic-size-limit)"
+    sample = stderr.lower()
+    categories = (
+        ("authentication", (b"password authentication failed", b"no password supplied",
+                            b"authentication failed", b"invalid password")),
+        ("pooler-identity", (b"tenant or user not found", b"tenant not found",
+                             b"user not found", b"role does not exist")),
+        ("startup-parameter", (b"unsupported startup parameter", b"unsupported startup option",
+                               b"invalid startup parameter", b"unrecognized configuration parameter")),
+        ("certificate-or-tls", (b"certificate verify failed", b"certificate verification failed",
+                                 b"root certificate", b"server certificate", b"ssl error",
+                                 b"tls error", b"does not support ssl", b"ssl is required")),
+        ("network", (b"could not translate host name", b"connection refused",
+                     b"timeout expired", b"network is unreachable", b"no route to host",
+                     b"could not connect to server", b"server closed the connection unexpectedly")),
+        ("database-permission", (b"permission denied", b"archive preflight rejected")),
+    )
+    matched = {category for category, markers in categories
+               if any(marker in sample for marker in markers)}
+    if len(matched) == 1:
+        return "archive database command failed (" + next(iter(matched)) + ")"
+    if len(matched) > 1:
+        return "archive database command failed (ambiguous-diagnostic)"
+    if returncode == 3 and stderr:
+        return "archive database command failed (database-query-rejected)"
+    return "archive database command failed"
 
 
 def _uri_part(value: str | None) -> str:
@@ -266,14 +302,22 @@ class PsqlArchiveClient:
                     handle.write(self._certificate)
                 env = {**self._env, "PGSSLROOTCERT": str(cert)}
                 # Disk-backed private output avoids unbounded subprocess PIPE
-                # buffering. stderr is discarded, never copied to CI logs.
-                with tempfile.TemporaryFile(mode="w+b", dir=directory) as output:
+                # buffering. Only the fixed read-only preflight may classify a
+                # bounded stderr sample; payload-bearing calls discard stderr.
+                preflight_only = not guarded and sql == PREFLIGHT_SELECT + ";"
+                with (tempfile.TemporaryFile(mode="w+b", dir=directory) as output,
+                      tempfile.TemporaryFile(mode="w+b", dir=directory) as diagnostic):
                     result = self._runner(
-                        argv, input=data, stdout=output, stderr=subprocess.DEVNULL,
+                        argv, input=data, stdout=output,
+                        stderr=diagnostic if preflight_only else subprocess.DEVNULL,
                         env=env, timeout=PROCESS_TIMEOUT_SECONDS, check=False,
                         shell=False,
                     )
                     if result.returncode != 0:
+                        if preflight_only:
+                            diagnostic.seek(0)
+                            sample = diagnostic.read(MAX_PREFLIGHT_DIAGNOSTIC_BYTES + 1)
+                            raise ArchiveUploadError(classify_preflight_failure(sample, result.returncode))
                         raise ArchiveUploadError("archive database command failed")
                     output.seek(0, os.SEEK_END)
                     if output.tell() > MAX_RESULT_BYTES:

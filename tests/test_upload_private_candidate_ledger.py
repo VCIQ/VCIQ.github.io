@@ -63,7 +63,13 @@ class FakePsql:
             raise response
         code = 0
         if isinstance(response, tuple):
-            code, response = response
+            if len(response) == 3:
+                code, response, diagnostics = response
+                if kwargs["stderr"] != subprocess.DEVNULL:
+                    kwargs["stderr"].write(diagnostics)
+                    kwargs["stderr"].flush()
+            else:
+                code, response = response
         if not isinstance(response, bytes):
             response = json.dumps(response).encode() + b"\n"
         kwargs["stdout"].write(response)
@@ -139,7 +145,7 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
 
     def test_subprocess_never_receives_secrets_or_payload_in_argv(self):
         _, runner = self.perform([good_checks(), {"inserted": 1}, self.payload])
-        for call in runner.calls:
+        for index, call in enumerate(runner.calls):
             rendered = " ".join(call["argv"])
             self.assertNotIn(PASSWORD, rendered)
             self.assertNotIn(self.payload["gzip_base64"], rendered)
@@ -151,7 +157,12 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
             self.assertIs(call["shell"], False)
             self.assertIs(call["check"], False)
             self.assertEqual(call["timeout"], upload.PROCESS_TIMEOUT_SECONDS)
-            self.assertEqual(call["stderr"], subprocess.DEVNULL)
+            if index == 0:
+                self.assertNotEqual(call["stderr"], subprocess.PIPE)
+                self.assertNotEqual(call["stderr"], subprocess.DEVNULL)
+                self.assertTrue(call["stderr"].closed)
+            else:
+                self.assertEqual(call["stderr"], subprocess.DEVNULL)
             self.assertNotEqual(call["stdout"], subprocess.PIPE)
             self.assertEqual(call["env"]["PGSSLMODE"], "verify-full")
             self.assertEqual(call["env"]["PGGSSENCMODE"], "disable")
@@ -277,6 +288,56 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
                 self.assertEqual(str(raised.exception), "archive database command failed")
                 self.assertEqual(len(runner.calls), stage + 1)
                 self.assertFalse(self.receipt.exists())
+
+    def test_preflight_classifies_only_fixed_labels_without_private_text(self):
+        examples = [
+            (b"FATAL: password authentication failed for user ", "authentication"),
+            (b"FATAL: Tenant or user not found ", "pooler-identity"),
+            (b"FATAL: unsupported startup parameter: options ", "startup-parameter"),
+            (b"SSL error: certificate verify failed ", "certificate-or-tls"),
+            (b"connection refused ", "network"),
+            (b"ERROR: permission denied ", "database-permission"),
+            (b"password authentication failed; SSL error ", "ambiguous-diagnostic"),
+        ]
+        for message, category in examples:
+            with self.subTest(category=category):
+                client, runner = self.client([(2, b"", message + PASSWORD.encode())])
+                with self.assertRaises(upload.ArchiveUploadError) as raised:
+                    client.preflight()
+                self.assertEqual(str(raised.exception),
+                                 "archive database command failed (" + category + ")")
+                self.assertNotIn(PASSWORD, str(raised.exception))
+                self.assertEqual(len(runner.calls), 1)
+                self.assertTrue(runner.calls[0]["stderr"].closed)
+        self.assertEqual(upload.classify_preflight_failure(b"x" * (upload.MAX_PREFLIGHT_DIAGNOSTIC_BYTES + 1), 2),
+                         "archive database command failed (diagnostic-size-limit)")
+        self.assertEqual(upload.classify_preflight_failure(b"unknown " + PASSWORD.encode(), 3),
+                         "archive database command failed (database-query-rejected)")
+        self.assertEqual(upload.classify_preflight_failure(b"", 2), "archive database command failed")
+
+    def test_payload_errors_still_discard_stderr_and_never_write_receipt(self):
+        client, runner = self.client([good_checks(), (3, b"", b"permission denied " + self.raw)])
+        with self.assertRaises(upload.ArchiveUploadError) as raised:
+            upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(str(raised.exception), "archive database command failed")
+        self.assertEqual(runner.calls[-1]["stderr"], subprocess.DEVNULL)
+        self.assertFalse(self.receipt.exists())
+
+    def test_read_only_diagnostic_workflow_does_not_enable_or_publish(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" /
+                    "validate-private-archive-connection.yml").read_text()
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("if: github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("name: candidate-ledger-production", workflow)
+        self.assertIn("deployment: false", workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("ref: ${{ github.sha }}", workflow)
+        self.assertIn("python -m tools.upload_private_candidate_ledger --check-connection", workflow)
+        for forbidden in ("contents: write", "actions: write", "pull_request:", "schedule:",
+                          "VCIQ_ROLLING_RETENTION_ENABLED", "git push", "--ledger ",
+                          "upload-artifact", "deploy-pages", "tools/crawl"):
+            self.assertNotIn(forbidden, workflow)
 
     def test_process_timeout_and_oserror_cannot_leak_exception_details(self):
         for error, expected in [
