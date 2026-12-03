@@ -57,3 +57,12 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             comparison_receipt({**self.report, "sources": self.report["sources"][:1]},
                                tested_tree="c" * 40)
+
+    def test_explicit_position_range_receipt_matches_shard_receipt(self):
+        report = copy.deepcopy(self.report)
+        report["feedPlan"].update(positionRange=[2, 4], shardSize=None, shardIndex=None)
+        receipt = comparison_receipt(report, tested_tree="c" * 40)
+        self.assertEqual(receipt, self.index["comparisonReceipts"][0])
+        report["feedPlan"]["positionRange"] = [1, 4]
+        with self.assertRaisesRegex(ValueError, "invalid indexed range"):
+            comparison_receipt(report, tested_tree="c" * 40)

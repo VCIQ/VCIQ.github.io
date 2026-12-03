@@ -168,7 +168,8 @@ def compare_batch(payload, incoming, statuses, observed_at, ledger):
     }, rolling_final
 
 
-def plan_feed_sources(config, source_ids=(), *, shard_size=None, shard_index=None):
+def plan_feed_sources(config, source_ids=(), *, shard_size=None, shard_index=None,
+                      position_range=None):
     """Freeze a deterministic inventory, reject ambiguous identities before fetching."""
     grouped = {}
     group_counts = {}
@@ -190,6 +191,13 @@ def plan_feed_sources(config, source_ids=(), *, shard_size=None, shard_index=Non
         raise ValueError("shard size and index must be supplied together")
     if shard_size is not None and (source_ids or shard_size < 1 or shard_index < 0):
         raise ValueError("invalid shard selection")
+    if position_range is not None:
+        if source_ids or shard_size is not None:
+            raise ValueError("position range cannot be combined with source IDs or shards")
+        start, stop = position_range
+        if (type(start) is not int or type(stop) is not int
+                or not 0 <= start < stop <= len(ordered)):
+            raise ValueError("invalid position range")
     if not ordered:
         raise ValueError("no enabled feed sources")
     # Include complete source specs in the fingerprint but never print their
@@ -200,6 +208,8 @@ def plan_feed_sources(config, source_ids=(), *, shard_size=None, shard_index=Non
     if shard_index is not None and shard_index >= shard_count:
         raise ValueError("shard index out of range")
     selected = ordered if shard_size is None else ordered[shard_index*shard_size:(shard_index+1)*shard_size]
+    if position_range is not None:
+        selected = ordered[start:stop]
     summary = {
         "planSha256": digest, "configuredFeedEntries": sum(group_counts.values()),
         "groupCounts": group_counts, "uniqueEnabledFeedSources": len(grouped),
@@ -207,6 +217,7 @@ def plan_feed_sources(config, source_ids=(), *, shard_size=None, shard_index=Non
         "plannedSources": len(ordered), "selectedSources": len(selected),
         "shardCount": shard_count, "shardIndex": shard_index,
         "shardSize": shard_size,
+        "positionRange": list(position_range) if position_range is not None else None,
         "selectedSourceIds": [s["id"] for s in selected],
         "selectedAdapters": dict(Counter(s.get("adapter") or s.get("type") or "default" for s in selected)),
         "excludedFromFeedPlan": {"xProfiles": sum(s.get("enabled", True) for s in config.get("xProfiles", [])),
@@ -296,12 +307,15 @@ def source_diagnostics(specs, statuses, ledger, audit=None):
     return result
 
 
-def plan_capture_sources(config, source_ids=(), *, group="feeds", shard_size=None, shard_index=None):
+def plan_capture_sources(config, source_ids=(), *, group="feeds", shard_size=None,
+                         shard_index=None, position_range=None):
     if group == "feeds":
         specs, plan = plan_feed_sources(config, source_ids, shard_size=shard_size,
-                                        shard_index=shard_index)
+                                        shard_index=shard_index, position_range=position_range)
         plan["captureGroup"] = group
         return specs, plan
+    if position_range is not None:
+        raise ValueError("position ranges are only supported for feeds")
     if group == "company":
         # The standard crawler's built-in newsroom group, not the separate
         # registry-driven official-company crawler.
@@ -336,7 +350,34 @@ def plan_capture_sources(config, source_ids=(), *, group="feeds", shard_size=Non
 
 def collect_group(group, specs, user_agent):
     if group == "feeds":
-        return crawler._crawl_config_group(specs, user_agent)
+        original = crawler._crawl_config_source
+
+        def observed_source(spec, agent):
+            source_id = spec["id"]
+            started = time.monotonic()
+            print("shadow-source-start " + json.dumps({
+                "id": source_id, "adapter": spec.get("adapter", "default"),
+            }), file=sys.stderr, flush=True)
+            try:
+                rows, status = original(spec, agent)
+            except Exception as exc:
+                print("shadow-source-finish " + json.dumps({
+                    "id": source_id, "status": "exception",
+                    "exceptionType": type(exc).__name__,
+                    "seconds": round(time.monotonic() - started, 3),
+                }), file=sys.stderr, flush=True)
+                raise
+            print("shadow-source-finish " + json.dumps({
+                "id": source_id, "status": status.get("status"),
+                "accepted": len(rows), "failed": status.get("failed"),
+                "seconds": round(time.monotonic() - started, 3),
+            }), file=sys.stderr, flush=True)
+            return rows, status
+
+        # Observe the installed adapter; do not change its collection rules.
+        # Progress logs are not completed comparison receipts.
+        with patch.object(crawler, "_crawl_config_source", new=observed_source):
+            return crawler._crawl_config_group(specs, user_agent)
     if group == "x":
         return crawler.crawl_x(specs, user_agent)
     if group == "company":
@@ -350,11 +391,13 @@ def collect_group(group, specs, user_agent):
     raise ValueError("unsupported shadow capture group")
 
 
-def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None):
+def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None,
+                 position_range=None):
     result = {}
     def run():
         _, plan = plan_capture_sources(crawler.load_config(), source_ids, group=group,
-                                       shard_size=shard_size, shard_index=shard_index)
+                                       shard_size=shard_size, shard_index=shard_index,
+                                       position_range=position_range)
         result.update(plan)
         return 0
     with patch.object(crawler, "main", side_effect=run):
@@ -364,7 +407,7 @@ def inspect_plan(source_ids, *, group="feeds", shard_size=None, shard_index=None
 
 def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
                         group="feeds", shard_size=None, shard_index=None,
-                        expected_plan_sha256=None) -> dict:
+                        expected_plan_sha256=None, position_range=None) -> dict:
     ledger_path = article_candidate_ledger.private_ledger_path(ledger_path)
     result = {}
 
@@ -372,7 +415,8 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
         config = crawler.load_config()
         payload = crawler.load_existing_payload()
         specs, plan = plan_capture_sources(config, source_ids, group=group,
-                                          shard_size=shard_size, shard_index=shard_index)
+                                          shard_size=shard_size, shard_index=shard_index,
+                                          position_range=position_range)
         if expected_plan_sha256 and plan["planSha256"] != expected_plan_sha256:
             raise ValueError("source plan changed; capture cancelled")
         observed_at = datetime.now(UTC).replace(microsecond=0).isoformat()
@@ -386,7 +430,7 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             article_candidate_ledger.RAW_ACTIVE.reset(token)
         result.update({
             "mode": "same-input-live-feed-shadow" if group == "feeds" else "same-input-live-group-shadow",
-            "scope": ("bounded-feed-shard" if shard_size is not None else
+            "scope": ("bounded-feed-shard" if shard_size is not None or position_range is not None else
                       "configured-feed-and-discovery-sources" if not source_ids else "explicit-source-subset")
                       if group == "feeds" else "configured-" + group + "-subset",
             "captureGroup": group,
@@ -460,6 +504,8 @@ def main() -> int:
     parser.add_argument("--plan-only", action="store_true", help="Inventory only; no network collection")
     parser.add_argument("--shard-size", type=int)
     parser.add_argument("--shard-index", type=int)
+    parser.add_argument("--position-range", nargs=2, type=int, metavar=("START", "STOP"),
+                        help="Select a half-open position range from the full sorted feed plan")
     parser.add_argument("--expected-plan-sha256")
     args = parser.parse_args()
     if sum(bool(v) for v in (args.source_id, args.all_feeds, args.all_group)) != 1:
@@ -469,7 +515,8 @@ def main() -> int:
     if not args.plan_only and args.ledger is None:
         parser.error("live capture requires a private ledger path")
     if args.plan_only:
-        result = inspect_plan(args.source_id, group=args.group, shard_size=args.shard_size, shard_index=args.shard_index)
+        result = inspect_plan(args.source_id, group=args.group, shard_size=args.shard_size,
+                              shard_index=args.shard_index, position_range=args.position_range)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     try:
@@ -477,7 +524,8 @@ def main() -> int:
     except ValueError as exc:
         parser.error(str(exc))
     result = capture_and_compare(args.source_id, args.ledger, group=args.group, shard_size=args.shard_size,
-                                 shard_index=args.shard_index, expected_plan_sha256=args.expected_plan_sha256)
+                                 shard_index=args.shard_index, expected_plan_sha256=args.expected_plan_sha256,
+                                 position_range=args.position_range)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(not result["passed"])
 

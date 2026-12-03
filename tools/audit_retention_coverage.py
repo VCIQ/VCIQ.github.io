@@ -41,8 +41,10 @@ def is_digest(value):
 def comparison_receipt(report, *, tested_tree):
     """Extract only source identities/statuses and aggregate audit results."""
     plan = report["feedPlan"]
-    require(plan.get("shardSize") is not None and plan.get("shardIndex") is not None,
-            "only indexed feed shards can contribute a receipt")
+    selected_range = plan.get("positionRange")
+    require(selected_range is not None or
+            (plan.get("shardSize") is not None and plan.get("shardIndex") is not None),
+            "only indexed feed ranges or shards can contribute a receipt")
     require(report.get("passed") is True, "comparison did not pass")
     require(report.get("statusCoverage", {}).get("allSelectedStatusRowsPresent") is True,
             "incomplete source statuses")
@@ -51,7 +53,15 @@ def comparison_receipt(report, *, tested_tree):
     selected_ids = plan["selectedSourceIds"]
     require(len(by_id) == len(source_rows) == len(selected_ids)
             and set(by_id) == set(selected_ids), "source status identity mismatch")
-    start = plan["shardSize"] * plan["shardIndex"]
+    if selected_range is not None:
+        require(isinstance(selected_range, list) and len(selected_range) == 2
+                and all(is_count(value) for value in selected_range)
+                and selected_range[1] - selected_range[0] == len(selected_ids)
+                and plan.get("shardSize") is None and plan.get("shardIndex") is None,
+                "invalid indexed range")
+        start = selected_range[0]
+    else:
+        start = plan["shardSize"] * plan["shardIndex"]
     final = report["reconciliation"]
     raw = report["rawParserIdentityCoverage"]
     return {
@@ -81,7 +91,8 @@ def verify_index(index, plan):
             index.get("kind") == "feed-shadow-coverage-index", "invalid index schema")
     ids = plan["selectedSourceIds"]
     require(plan.get("plannedSources") == len(ids) == len(set(ids))
-            and plan.get("shardIndex") is None, "full plan required")
+            and plan.get("shardIndex") is None and plan.get("positionRange") is None,
+            "full plan required")
     require(index.get("planSha256") == plan["planSha256"]
             and index.get("plannedSources") == len(ids), "feed plan changed")
     historical = set()

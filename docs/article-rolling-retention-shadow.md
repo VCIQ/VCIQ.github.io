@@ -605,6 +605,28 @@ ad00ceb2c936fe2e4bacf7d44d52fe81167c6e97: exact main article blob
 The integration worktree was removed. The new receipt is a separate
 live comparison on the feature baseline, not the pinned-main snapshot.
 
+### Cost-aware bounded ranges and source progress
+
+Use a half-open index range when adjacent sources have different adapter
+costs. The range uses the same full-plan fingerprint as the original
+indexed shards; the coverage verifier still checks exact selected IDs
+and rejects overlaps. For example, positions 189–203 are RSS while
+204–209 are generic web routes, so they should not share a diagnostic
+timeout budget.
+
+```sh
+python -m tools.audit_article_retention_live --all-feeds --plan-only --position-range 189 204
+```
+
+The shadow collector emits a flushed start and finish event per configured
+source (ID, adapter, elapsed time, accepted count and status, or exception
+type). It delegates to the installed production adapter and does not alter
+its source policies, concurrency or request limits. These logs support
+timeout diagnosis; they do not reconstruct lost candidate inputs or earn
+a completed comparison receipt by themselves. Raw ledgers still require
+authorized private storage. No hard per-source deadline is imposed by
+this progress wrapper.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

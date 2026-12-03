@@ -47,6 +47,43 @@ class LivePlanTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 plan_feed_sources(cfg, **kwargs)
 
+    def test_position_range_preserves_full_plan_fingerprint(self):
+        cfg = self.config()
+        _, full = plan_feed_sources(cfg)
+        specs, plan = plan_feed_sources(cfg, position_range=(1, 3))
+        self.assertEqual([s["id"] for s in specs], ["b", "c"])
+        self.assertEqual(plan["planSha256"], full["planSha256"])
+        self.assertEqual(plan["positionRange"], [1, 3])
+        for kwargs in ({"position_range": (-1, 2)}, {"position_range": (1, 4)},
+                       {"position_range": (2, 2)}, {"position_range": (0, 1), "source_ids": ["a"]},
+                       {"position_range": (0, 1), "shard_size": 1, "shard_index": 0}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                plan_feed_sources(cfg, **kwargs)
+
+    def test_source_completion_logs_preserve_collector_outcomes(self):
+        import io
+        from contextlib import redirect_stderr
+        def original(spec, agent):
+            if spec["id"] == "b":
+                raise RuntimeError("private exception detail")
+            return [], {"id": spec["id"], "status": "empty", "accepted": 0}
+        def group(specs, agent):
+            status = crawler._crawl_config_source(specs[0], agent)
+            with self.assertRaises(RuntimeError):
+                crawler._crawl_config_source(specs[1], agent)
+            return status[0], [status[1]], ["error"]
+        logs = io.StringIO()
+        with patch.object(crawler, "_crawl_config_source", new=original), \
+             patch.object(crawler, "_crawl_config_group", new=group), redirect_stderr(logs):
+            rows, statuses, errors = live.collect_group("feeds", [{"id": "a"}, {"id": "b"}], "agent")
+            self.assertIs(crawler._crawl_config_source, original)
+        self.assertEqual(statuses, [{"id": "a", "status": "empty", "accepted": 0}])
+        self.assertEqual(errors, ["error"])
+        messages = [json.loads(line.split(" ", 1)[1]) for line in logs.getvalue().splitlines()]
+        self.assertEqual([r["id"] for r in messages], ["a", "a", "b", "b"])
+        self.assertEqual(messages[-1]["exceptionType"], "RuntimeError")
+        self.assertNotIn("private exception detail", logs.getvalue())
+
     def test_status_coverage_detects_missing_duplicate_and_unexpected(self):
         specs, _ = plan_feed_sources(self.config())
         coverage = source_status_coverage(specs, [{"id": "a"}, {"id": "a"}, {"id": "unexpected"}])
