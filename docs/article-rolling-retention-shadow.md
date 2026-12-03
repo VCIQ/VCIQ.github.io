@@ -1187,6 +1187,34 @@ byte-preserving restoration of real pilot evidence. The temporary rehearsal
 directories were removed on completion; no persistent production archive,
 external backup, authenticated manifest or production publication was created.
 
+### Content-addressed private archive writer
+
+The opt-in archive utility accepts an existing private ledger and a separately
+provisioned, owner-only archive directory outside the checkout:
+
+```sh
+python -m tools.archive_candidate_ledger --ledger /path/to/private/run.json --archive-dir /path/to/private/archive
+```
+
+It validates the source bytes, uses the SHA-256 digest as the JSON filename,
+writes a private staging file, fsyncs the file and directory, installs without
+overwriting an existing name, and verifies the archived bytes. Repeated input
+is idempotent; a conflicting digest filename fails closed. Different inputs
+retain separate generations. The existing preflight and restore verifier
+continue to work with the resulting archive. Unreconciled evidence is preserved
+as such, not promoted to a successful comparison. The command reports a
+nonzero exit code on failure without printing candidate content or paths.
+
+Seven new writer tests cover idempotence, multiple generations, collision,
+unsafe permissions/symlinks, invalid data, simulated write failure and hardlinks.
+Together with the existing archive tests, 14 tests passed. A local rehearsal
+archived both real pilot ledgers (12,383,255 bytes), repeated both writes
+without creating extra files, and verified 2/2 restored byte fingerprints;
+each ledger reconciled 700/700 final articles. The rehearsal directories were
+temporary. This is not a power-loss test, WORM certification, an authenticated
+backup, or a deployed production sink. Interrupted staging files require
+operator inspection; no automatic deletion of archive contents is implemented.
+
 For production, provision a separately authorized private persistent store,
 least-privilege service identity, encrypted transport/storage and independent
 backup/restore verification. Set a reviewed retention policy and an alert for

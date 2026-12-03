@@ -29,13 +29,13 @@ def _owner_only(info: os.stat_result) -> bool:
 MAX_PRIVATE_FILE_BYTES = 128 * 1024 * 1024
 
 
-def _read_private_file(path: Path) -> bytes:
-    info = path.lstat()
+def _read_private_file(path: Path | str, *, dir_fd: int | None = None) -> bytes:
+    info = os.stat(path, dir_fd=dir_fd, follow_symlinks=False)
     if not stat.S_ISREG(info.st_mode) or not _owner_only(info) or info.st_nlink != 1:
         raise ValueError("not-owner-only-regular-file")
     # O_NONBLOCK prevents a substituted FIFO from blocking the recheck.
     flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
-    with os.fdopen(os.open(path, flags), "rb") as handle:
+    with os.fdopen(os.open(path, flags, dir_fd=dir_fd), "rb") as handle:
         opened = os.fstat(handle.fileno())
         if (not stat.S_ISREG(opened.st_mode) or not _owner_only(opened)
                 or opened.st_nlink != 1):
@@ -56,12 +56,19 @@ def _read_private_file(path: Path) -> bytes:
 
 
 def _inspect_file(path: Path) -> dict[str, Any]:
-    entry: dict[str, Any] = {"name": path.name, "errors": []}
-    errors = entry["errors"]
     try:
         data = _read_private_file(path)
     except ValueError as exc:
-        errors.append(str(exc))
+        return {"name": path.name, "errors": [str(exc)]}
+    return inspect_ledger_bytes(path.name, data)
+
+
+def inspect_ledger_bytes(name: str, data: bytes) -> dict[str, Any]:
+    """Validate one captured byte sequence; callers enforce filesystem checks."""
+    entry: dict[str, Any] = {"name": name, "errors": []}
+    errors = entry["errors"]
+    if len(data) > MAX_PRIVATE_FILE_BYTES:
+        errors.append("file-exceeds-check-budget")
         return entry
     entry.update(sizeBytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     try:
