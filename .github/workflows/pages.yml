@@ -19,6 +19,11 @@ on:
         required: false
         type: boolean
         default: false
+      candidate_ledger_sha256:
+        description: Optional private archive digest for an audited publication chain
+        required: false
+        type: string
+        default: ""
   repository_dispatch:
     types: [data-updated]
 
@@ -37,7 +42,22 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ready: ${{ steps.publication_readiness.outputs.ready }}
+      candidate_ledger_sha256: ${{ steps.candidate_handoff.outputs.candidate_ledger_sha256 }}
     steps:
+      - name: Validate candidate ledger publication handoff
+        id: candidate_handoff
+        shell: bash
+        env:
+          CANDIDATE_LEDGER_SHA256: ${{ inputs.candidate_ledger_sha256 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            if [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::An audited publication requires a lowercase SHA256 digest and main."
+              exit 1
+            fi
+          fi
+          printf '%s\n' "candidate_ledger_sha256=${CANDIDATE_LEDGER_SHA256:-}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
@@ -123,17 +143,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NEEDS_ENTITY_RECONCILIATION: ${{ steps.publication_readiness.outputs.entity_reconciliation_required }}
           NEEDS_TRACKING_REFRESH: ${{ steps.publication_readiness.outputs.tracking_refresh_required }}
+          CANDIDATE_LEDGER_SHA256: ${{ steps.candidate_handoff.outputs.candidate_ledger_sha256 }}
+          VCIQ_ROLLING_RETENTION_ENABLED: ${{ vars.VCIQ_ROLLING_RETENTION_ENABLED }}
         shell: bash
         run: |
           set -euo pipefail
+          ledger_args=()
+          recrawl_args=()
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            ledger_args=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
+            recrawl_args=(-f require_candidate_ledger=true)
+          fi
           if [ "${NEEDS_ENTITY_RECONCILIATION:-false}" = "true" ]; then
             echo "Pages is deferred on entity reconciliation; start the fixed-point recovery chain and request terminal publication."
             gh workflow run company-candidate-discovery.yml --ref main \
-              -f publish_after_reconciliation=true
+              -f publish_after_reconciliation=true ${ledger_args[@]+"${ledger_args[@]}"}
           elif [ "${NEEDS_TRACKING_REFRESH:-false}" = "true" ]; then
+            if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ] && [ "${VCIQ_ROLLING_RETENTION_ENABLED:-false}" != "true" ]; then
+              echo "::error::An audited tracking refresh requires rolling retention to remain enabled."
+              exit 1
+            fi
             echo "Pages is deferred on tracking coverage; force a real lightweight crawl so freshness cannot skip publication recovery."
+            # A replacement crawl must publish its own new ledger digest.
             gh workflow run frequent-intelligence-refresh.yml --ref main \
-              -f force_crawl=true
+              -f force_crawl=true ${recrawl_args[@]+"${recrawl_args[@]}"}
           else
             echo "Pages was deferred without a recognized recoverable reason." >&2
             exit 1
@@ -171,6 +204,9 @@ jobs:
           # committed config/public-data input.
           git restore -- public/data/innovation-capital-feed.json
           git diff --exit-code -- config public/data
+      - name: Verify the deployable article bytes match the source commit
+        if: steps.publication_readiness.outputs.ready == 'true'
+        run: cmp public/data/articles.json out/data/articles.json
       - name: Build deploy-time lineage and health
         if: steps.publication_readiness.outputs.ready == 'true'
         run: |
@@ -188,19 +224,135 @@ jobs:
         if: steps.publication_readiness.outputs.ready == 'true'
         with:
           path: out
+  archive-candidate-ledger:
+    if: needs.build.outputs.ready == 'true' && needs.build.outputs.candidate_ledger_sha256 != '' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: candidate-ledger-production
+      deployment: false
+    outputs:
+      source_sha: ${{ steps.bind.outputs.source_sha }}
+      snapshot_sha256: ${{ steps.bind.outputs.snapshot_sha256 }}
+      article_count: ${{ steps.bind.outputs.article_count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bind and verify the terminal private candidate ledger
+        id: bind
+        shell: bash
+        env:
+          CANDIDATE_LEDGER_SHA256: ${{ needs.build.outputs.candidate_ledger_sha256 }}
+          VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL }}
+          VCIQ_CANDIDATE_ARCHIVE_CA_PEM: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_CA_PEM }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ] || [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]] || [ -z "${VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL:-}" ] || [ -z "${VCIQ_CANDIDATE_ARCHIVE_CA_PEM:-}" ]; then
+            echo "::error::Terminal archival requires main, a valid digest and both protected archive secrets."
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          umask 077
+          VCIQ_CANDIDATE_PRIVATE_ROOT=$(mktemp -d "$RUNNER_TEMP/vciq-terminal-ledger.XXXXXXXX")
+          export VCIQ_CANDIDATE_PRIVATE_ROOT
+          chmod 700 "$VCIQ_CANDIDATE_PRIVATE_ROOT"
+          export VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT="$VCIQ_CANDIDATE_PRIVATE_ROOT/archive-ca.pem"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["VCIQ_CANDIDATE_PRIVATE_ROOT"]).resolve()
+          if root.is_relative_to(Path(os.environ["GITHUB_WORKSPACE"]).resolve()):
+              raise SystemExit("Private archive must be outside the checkout.")
+          with Path(os.environ["VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"]).open("x", encoding="utf-8") as handle:
+              handle.write(os.environ["VCIQ_CANDIDATE_ARCHIVE_CA_PEM"])
+              handle.flush()
+              os.fsync(handle.fileno())
+          PY
+          python -m tools.finalize_terminal_candidate_ledger \
+            --source-ledger-sha256 "$CANDIDATE_LEDGER_SHA256" \
+            --commit "$GITHUB_SHA" \
+            --private-dir "$VCIQ_CANDIDATE_PRIVATE_ROOT" \
+            --receipt "$VCIQ_CANDIDATE_PRIVATE_ROOT/terminal-receipt.json" \
+            > "$VCIQ_CANDIDATE_PRIVATE_ROOT/terminal-status.json"
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          root = Path(os.environ["VCIQ_CANDIDATE_PRIVATE_ROOT"])
+          receipt = json.loads((root / "terminal-receipt.json").read_bytes())
+          commit = receipt.get("commitSha")
+          digest = receipt.get("snapshotBytesSha256")
+          count = receipt.get("articleCount")
+          if (commit != os.environ["GITHUB_SHA"]
+                  or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+                  or type(count) is not int or count < 1
+                  or receipt.get("archiveVerified") is not True
+                  or receipt.get("publicationVerified") is not False):
+              raise SystemExit("Terminal archive receipt validation failed.")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
+              handle.write(f"source_sha={commit}\nsnapshot_sha256={digest}\narticle_count={count}\n")
+          PY
   deploy:
-    if: needs.build.outputs.ready == 'true'
+    if: >-
+      ${{ always() && !cancelled() && needs.build.result == 'success' && needs.build.outputs.ready == 'true' && (needs.build.outputs.candidate_ledger_sha256 == '' || (github.ref == 'refs/heads/main' && needs.archive-candidate-ledger.result == 'success')) }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, archive-candidate-ledger]
     steps:
       - name: Deploy without replacing the last good version on build failure
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        if: needs.build.outputs.candidate_ledger_sha256 != ''
+        with:
+          ref: ${{ needs.archive-candidate-ledger.outputs.source_sha }}
+      - uses: actions/setup-python@v5
+        if: needs.build.outputs.candidate_ledger_sha256 != ''
+        with:
+          python-version: "3.12"
+      - name: Verify the terminal published article snapshot
+        id: publication_acceptance
+        if: needs.build.outputs.candidate_ledger_sha256 != ''
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ needs.archive-candidate-ledger.outputs.source_sha }}
+          EXPECTED_SNAPSHOT_SHA256: ${{ needs.archive-candidate-ledger.outputs.snapshot_sha256 }}
+          EXPECTED_ARTICLE_COUNT: ${{ needs.archive-candidate-ledger.outputs.article_count }}
+        run: |
+          set -euo pipefail
+          umask 077
+          reports=$(mktemp -d "$RUNNER_TEMP/vciq-publication-check.XXXXXXXX")
+          chmod 700 "$reports"
+          for attempt in 1 2 3 4 5 6; do
+            if python -m tools.verify_article_publication \
+              --expected-commit "$EXPECTED_COMMIT" \
+              --expected-snapshot-sha256 "$EXPECTED_SNAPSHOT_SHA256" \
+              --expected-article-count "$EXPECTED_ARTICLE_COUNT" \
+              --report "$reports/publication-$attempt.json" \
+              > "$reports/status-$attempt.json"; then
+              echo "verified=true" >> "$GITHUB_OUTPUT"
+              echo "Terminal article bytes and stable deployment provenance verified."
+              exit 0
+            fi
+            if [ "$attempt" -lt 6 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::The terminal deployed snapshot did not match its archived commit and byte hash within the verification window."
+          exit 1
       - name: Continue to Research Agent after terminal publication
-        if: github.event_name == 'workflow_dispatch' && inputs.run_research_after_deploy == true
+        if: github.event_name == 'workflow_dispatch' && inputs.run_research_after_deploy == true && (needs.build.outputs.candidate_ledger_sha256 == '' || steps.publication_acceptance.outputs.verified == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run research-agent-v1.yml --ref main --repo "$GITHUB_REPOSITORY"

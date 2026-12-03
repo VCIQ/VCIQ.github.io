@@ -76,18 +76,114 @@ append-only. A production retention policy, storage budget and independent
 backup policy still need an explicit operational owner; reading the same cloud
 database back is a restore test, not a separately administered backup test.
 
-### Remaining production connection
+### Implemented dedicated production connection
 
-Production needs a dedicated database principal limited to archive `INSERT`
-and `SELECT`, the matching RLS policies, verified TLS transport, and a protected
-GitHub Actions environment secret. Do not reuse a general migration connection,
-the browser key or the tracking application's service identity. Store the
-credential directly in the deployment environment; never send it in chat.
+[`private-candidate-archive-writer.sql`](private-candidate-archive-writer.sql)
+provisions `vciq_archive_writer` with NOLOGIN, no password, no inheritance or
+role memberships, no administrative attributes, and no archive mutation or
+schema-creation privileges. Its grants are CONNECT, archive schema USAGE,
+archive SELECT/INSERT and the digest constraint's extension usage. Both RLS
+policies target only this role. The role and policies were applied to the
+existing private archive on December 3; login has not been enabled.
 
-The upload step must independently read back and restore the object before
-allowing that exact prepared commit to be pushed. Missing credentials, failed
-archive writes or byte mismatches must fail the enabled audit path. A successful
-privileged operator pilot does not satisfy this workflow authentication gate.
+Actual catalog inspection confirmed all 13 non-identity checks in the uploader
+preflight, zero public business-table access, no public/extensions CREATE, and
+two unchanged archive rows. The connected administrator's attempt to SET ROLE
+was denied by existing access control; no membership was added to bypass it.
+The real session remains `postgres`, so the uploader's dedicated-login identity
+check correctly does not pass. This is authorization-configuration evidence,
+not a successful dedicated TLS login or runner upload. The security check
+reported only the two pre-existing warnings concerning `public.rls_auto_enable()`;
+that unrelated function was not modified.
+
+`tools.upload_private_candidate_ledger` now implements the complete connection,
+append and readback path using stdlib and `psql`. It accepts only the dedicated
+role in this fixed project, database `postgres`, port 5432 and verified TLS with
+the supplied CA. It discards inherited libpq overrides, excludes credentials
+and SQL from argv and logs, limits time/size, and rechecks authorization inside
+each write and read session. An immutable private receipt is installed only
+after independently fetched bytes exactly match the original ledger. The same
+checks apply to insert-conflict retries.
+
+```sh
+python -m tools.upload_private_candidate_ledger --check-connection
+python -m tools.upload_private_candidate_ledger \
+  --ledger "$PRIVATE_FINAL_LEDGER" \
+  --restore-dir "$PRIVATE_RESTORE_DIRECTORY" \
+  --receipt "$PRIVATE_UPLOAD_RECEIPT"
+```
+
+Configure `VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL` and an absolute
+`VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT` CA-file path in the caller's private process
+environment. Do not place real credentials in these commands, Git or chat.
+
+### Protected environment configuration and activation
+
+These are the remaining operator steps; code and SQL authorization are prepared:
+
+1. Configure a unique password privately for `vciq_archive_writer` and enable
+   LOGIN using an authorized database administration channel. Preserve its
+   existing limited grants and role attributes. Do not use the general database
+   admin, browser or application service identity in the workflow.
+2. Create GitHub Actions environment `candidate-ledger-production`, restrict
+   deployment branches to selected branch `main`, and store two environment
+   secrets: `VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL` and
+   `VCIQ_CANDIDATE_ARCHIVE_CA_PEM`. The latter contains the trusted PEM CA from
+   the project's connection settings. The connection URI uses either the direct
+   project host with user `vciq_archive_writer`, or the project's Session pooler
+   at port 5432 with user `vciq_archive_writer.myittypubjaztfakecwc`. URL-encode
+   the password. The only optional URI query is `sslmode=verify-full`.
+3. Keep `VCIQ_ROLLING_RETENTION_ENABLED` unset or false while reviewing and
+   merging the approved code. The protected jobs use `deployment: false`, so
+   archive access does not claim a Pages deployment. Use branch restrictions;
+   required reviewers or wait timers would pause scheduled refreshes.
+4. After the separate production activation is approved, set repository
+   variable `VCIQ_ROLLING_RETENTION_ENABLED=true` and dispatch frequent refresh
+   on `main` with `force_crawl=true` and `require_candidate_ledger=true`.
+   The enabled job checks the dedicated login before crawling and refuses a
+   missing credential, wrong identity, TLS failure or failed permission check.
+5. Follow that run through discovery/onboarding to Pages. Verify the successful
+   push digest, terminal archive job, deployment and public acceptance. Test
+   affected site interactions against the resulting deployment. Do not infer
+   this acceptance from the older privileged persistence pilot.
+
+Current connected tools can edit repository code and database authorization,
+but do not expose GitHub environment/secret administration; the available
+coding shell has no authenticated `gh` session. Configure secrets directly in
+the protected environment and report completion without sending their values.
+
+### Production retry and terminal publication chain
+
+The enabled frequent job captures the starting article blob. Each push attempt
+fetches `main` once and refuses to rebase if its article blob changed. It then
+rebases the same fetched ref, repeats downstream processing, amends the commit,
+finalizes its ledger, uploads and restores it, and only then attempts the push.
+A successful push creates a separate private receipt and exposes only the
+verified ledger digest. Failed attempts remain prepared evidence, not published
+evidence. An ambiguous network failure after server acceptance stops safely on
+the next baseline check; use a fresh forced crawl rather than infer success.
+
+Discovery and onboarding preserve this digest through metadata-only changes.
+A required article recrawl discards the old digest and passes
+`require_candidate_ledger=true`; the receiving frequent workflow fails if the
+rolling switch was disabled while that request queued. The fresh crawl must
+supply a new successfully pushed ledger.
+
+Pages compares the built article file with the committed file. For an audited
+handoff, a separate protected archive job restores the source ledger by its
+exact digest, proves its bound commit is an ancestor of the terminal commit,
+and verifies that both commits contain identical article bytes. It then
+re-finalizes, reuploads and independently restores a new ledger for exact
+`github.sha`. Deployment is gated on that success. The post-deploy verifier
+gets its expected commit/hash/count from the archive receipt and has six
+bounded propagation attempts; failure prevents the Research Agent continuation.
+
+Direct legacy publications and other refresh workflows without a ledger digest
+retain their existing behavior. This is an opt-in audited frequent-refresh
+chain, not a claim that every repository publication is already archived.
+Setting the rolling variable false returns future frequent runs to legacy;
+it is not an automatic rollback of an already deployed snapshot. Queued audited
+recrawls deliberately fail closed rather than silently change mode.
 
 ## 3. Verify the deployed file and page
 

@@ -11,6 +11,11 @@ on:
         required: false
         type: boolean
         default: false
+      candidate_ledger_sha256:
+        description: Optional private archive digest for an audited publication chain
+        required: false
+        type: string
+        default: ""
   push:
     branches: [main]
     paths:
@@ -42,7 +47,7 @@ concurrency:
   # Schedule/manual requests may collapse only within the same trigger semantics.
   # Push runs keep their commit SHA because this workflow later uses that push's
   # exact before→sha delta to decide whether a public tracking refresh is required.
-  group: vciq-candidate-discovery-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || inputs.publish_after_reconciliation || 'false' }}
+  group: vciq-candidate-discovery-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || inputs.publish_after_reconciliation || 'false' }}-${{ inputs.candidate_ledger_sha256 || 'no-ledger' }}
   queue: single
 
 jobs:
@@ -56,6 +61,18 @@ jobs:
     env:
       CANDIDATE_QUEUE: config/company_candidate_review_queue.json
     steps:
+      - name: Validate candidate ledger publication handoff
+        shell: bash
+        env:
+          CANDIDATE_LEDGER_SHA256: ${{ inputs.candidate_ledger_sha256 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            if [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]] || [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::An audited publication requires a lowercase SHA256 digest and main."
+              exit 1
+            fi
+          fi
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -218,12 +235,24 @@ jobs:
           CANDIDATE_CHANGED: ${{ steps.publish.outputs.candidate_changed }}
           PUSH_TRACKING_INPUTS_CHANGED: ${{ steps.push-inputs.outputs.changed }}
           PUBLISH_AFTER_RECONCILIATION: ${{ inputs.publish_after_reconciliation }}
+          CANDIDATE_LEDGER_SHA256: ${{ inputs.candidate_ledger_sha256 }}
+          VCIQ_ROLLING_RETENTION_ENABLED: ${{ vars.VCIQ_ROLLING_RETENTION_ENABLED }}
         shell: bash
         run: |
           set -euo pipefail
+          ledger_args=()
+          recrawl_args=()
+          if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
+            ledger_args=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
+            recrawl_args=(-f require_candidate_ledger=true)
+          fi
           tracking_refresh_required=false
           if [ "${TRACKING_CHANGED:-false}" = "true" ] || [ "${PUSH_TRACKING_INPUTS_CHANGED:-false}" = "true" ]; then
             tracking_refresh_required=true
+          fi
+          if [ "$tracking_refresh_required" = "true" ] && [ -n "${CANDIDATE_LEDGER_SHA256:-}" ] && [ "${VCIQ_ROLLING_RETENTION_ENABLED:-false}" != "true" ]; then
+            echo "::error::An audited tracking refresh requires rolling retention to remain enabled."
+            exit 1
           fi
 
           if [ "${CANDIDATE_CHANGED:-false}" = "true" ]; then
@@ -233,23 +262,24 @@ jobs:
             if [ "$tracking_refresh_required" = "true" ]; then
               echo "Candidate and tracking state changed; onboard first, then run one forced lightweight refresh."
               gh workflow run company-candidate-onboarding.yml --ref main \
-                -f post_onboarding_handoff=refresh
+                -f post_onboarding_handoff=refresh ${ledger_args[@]+"${ledger_args[@]}"}
             elif [ "${PUBLISH_AFTER_RECONCILIATION:-false}" = "true" ]; then
               echo "Candidate state changed at the terminal fixed point; onboard before terminal Pages and research."
               gh workflow run company-candidate-onboarding.yml --ref main \
-                -f post_onboarding_handoff=publish-with-research
+                -f post_onboarding_handoff=publish-with-research ${ledger_args[@]+"${ledger_args[@]}"}
             else
               echo "Candidate state changed; start one verified onboarding pass."
-              gh workflow run company-candidate-onboarding.yml --ref main
+              gh workflow run company-candidate-onboarding.yml --ref main ${ledger_args[@]+"${ledger_args[@]}"}
             fi
           elif [ "$tracking_refresh_required" = "true" ]; then
             echo "Tracking inputs changed; force the lightweight public refresh so publication recovery cannot be skipped by freshness."
+            # A new crawl creates its own ledger; never attach this old digest.
             gh workflow run frequent-intelligence-refresh.yml --ref main \
-              -f force_crawl=true
+              -f force_crawl=true ${recrawl_args[@]+"${recrawl_args[@]}"}
           elif [ "${PUBLISH_AFTER_RECONCILIATION:-false}" = "true" ]; then
             echo "Entity reconciliation reached a fixed point; publish first, then generate research from that terminal snapshot."
             gh workflow run pages.yml --ref main \
-              -f run_research_after_deploy=true
+              -f run_research_after_deploy=true ${ledger_args[@]+"${ledger_args[@]}"}
           else
             echo "No public tracking input changed; private review state does not require a Pages deployment."
           fi

@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      require_candidate_ledger:
+        description: Fail closed if this audited recrawl cannot use rolling retention
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,9 +30,24 @@ concurrency:
 
 jobs:
   crawl:
+    # Keep the default path outside the protected environment. An unset variable
+    # preserves the existing refresh and never requests archive credentials.
+    if: vars.VCIQ_ROLLING_RETENTION_ENABLED != 'true' || (inputs.require_candidate_ledger == true && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    steps:
+    env:
+      VCIQ_ROLLING_RETENTION_ENABLED: 'false'
+    steps: &refresh_steps
+      - name: Validate required candidate ledger mode
+        shell: bash
+        env:
+          REQUIRE_CANDIDATE_LEDGER: ${{ inputs.require_candidate_ledger || 'false' }}
+        run: |
+          set -euo pipefail
+          if [ "${REQUIRE_CANDIDATE_LEDGER:-false}" = "true" ] && { [ "$VCIQ_ROLLING_RETENTION_ENABLED" != "true" ] || [ "$GITHUB_REF" != "refs/heads/main" ]; }; then
+            echo "::error::This audited recrawl requires rolling retention on main; refusing a legacy downgrade."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           # Scheduled and dispatched runs can wait behind another repository
@@ -71,12 +91,50 @@ jobs:
             tests.test_professional_media_sources \
             tests.test_snapshot_retention \
             tests.test_frequent_refresh_workflow \
+            tests.test_frequent_refresh_retention_workflow \
             tests.test_frequent_refresh_audit \
             tests.test_frequent_refresh_due \
             tests.test_star_vc_watchlist_bridge \
             tests.test_innovation_listing_watchlist_bridge \
             tests.test_build_innovation_listing_candidates \
             tests.test_pipeline_control
+      - name: Prepare the private rolling-retention archive
+        if: steps.due.outputs.due == 'true' && env.VCIQ_ROLLING_RETENTION_ENABLED == 'true'
+        shell: bash
+        env:
+          VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL: ${{ env.VCIQ_ROLLING_RETENTION_ENABLED == 'true' && secrets.VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL || '' }}
+          VCIQ_CANDIDATE_ARCHIVE_CA_PEM: ${{ env.VCIQ_ROLLING_RETENTION_ENABLED == 'true' && secrets.VCIQ_CANDIDATE_ARCHIVE_CA_PEM || '' }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ] || [ -z "${VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL:-}" ] || [ -z "${VCIQ_CANDIDATE_ARCHIVE_CA_PEM:-}" ]; then
+            echo "::error::Rolling retention requires main and both protected archive secrets."
+            exit 1
+          fi
+          umask 077
+          VCIQ_CANDIDATE_PRIVATE_ROOT=$(mktemp -d "$RUNNER_TEMP/vciq-candidate-ledger.XXXXXXXX")
+          export VCIQ_CANDIDATE_PRIVATE_ROOT
+          chmod 700 "$VCIQ_CANDIDATE_PRIVATE_ROOT"
+          mkdir -m 700 "$VCIQ_CANDIDATE_PRIVATE_ROOT/archive" "$VCIQ_CANDIDATE_PRIVATE_ROOT/commits"
+          export VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT="$VCIQ_CANDIDATE_PRIVATE_ROOT/archive-ca.pem"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["VCIQ_CANDIDATE_PRIVATE_ROOT"]).resolve()
+          if root.is_relative_to(Path(os.environ["GITHUB_WORKSPACE"]).resolve()):
+              raise SystemExit("Private archive must be outside the checkout.")
+          with Path(os.environ["VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"]).open("x", encoding="utf-8") as handle:
+              handle.write(os.environ["VCIQ_CANDIDATE_ARCHIVE_CA_PEM"])
+              handle.flush()
+              os.fsync(handle.fileno())
+          PY
+          VCIQ_CANDIDATE_BASELINE_BLOB=$(git rev-parse HEAD:public/data/articles.json)
+          python -m tools.upload_private_candidate_ledger --check-connection > "$VCIQ_CANDIDATE_PRIVATE_ROOT/storage-preflight.json"
+          printf '%s\n' \
+            "VCIQ_CANDIDATE_PRIVATE_ROOT=$VCIQ_CANDIDATE_PRIVATE_ROOT" \
+            "VCIQ_CANDIDATE_LEDGER=$VCIQ_CANDIDATE_PRIVATE_ROOT/raw-crawler-ledger.json" \
+            "VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT=$VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT" \
+            "VCIQ_CANDIDATE_BASELINE_BLOB=$VCIQ_CANDIDATE_BASELINE_BLOB" >> "$GITHUB_ENV"
       - name: Record the pre-refresh article baseline
         if: steps.due.outputs.due == 'true'
         run: python tools/prepare_frequent_refresh.py
@@ -84,7 +142,14 @@ jobs:
         if: steps.due.outputs.due == 'true'
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
-        run: python tools/crawl_with_innovation_listing_watchlist.py --source news
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+            python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention
+          else
+            python tools/crawl_with_innovation_listing_watchlist.py --source news
+          fi
       - name: Apply deterministic article enrichment and retention
         if: steps.due.outputs.due == 'true'
         run: |
@@ -110,8 +175,37 @@ jobs:
         id: data-update
         if: steps.due.outputs.due == 'true'
         shell: bash
+        env:
+          VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL: ${{ env.VCIQ_ROLLING_RETENTION_ENABLED == 'true' && secrets.VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL || '' }}
         run: |
           set -euo pipefail
+          umask 077
+          prepare_private_candidate_publication() {
+            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" != "true" ]; then
+              return
+            fi
+            : "${VCIQ_CANDIDATE_PRIVATE_ROOT:?Private archive setup is required}"
+            : "${VCIQ_CANDIDATE_LEDGER:?Private crawler ledger is required}"
+            : "${VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL:?Protected archive credentials are required}"
+            : "${VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT:?Private archive CA is required}"
+            CANDIDATE_COMMIT_SHA=$(git rev-parse HEAD)
+            CANDIDATE_COMMIT_DIR="$VCIQ_CANDIDATE_PRIVATE_ROOT/commits/$CANDIDATE_COMMIT_SHA"
+            CANDIDATE_RECEIPT_DIR="$CANDIDATE_COMMIT_DIR/attempt-$attempt"
+            mkdir -p -m 700 "$CANDIDATE_COMMIT_DIR"
+            mkdir -m 700 "$CANDIDATE_RECEIPT_DIR" "$CANDIDATE_RECEIPT_DIR/restored"
+            python -m tools.finalize_candidate_ledger \
+              --ledger "$VCIQ_CANDIDATE_LEDGER" \
+              --snapshot public/data/articles.json \
+              --commit "$CANDIDATE_COMMIT_SHA" \
+              --output "$CANDIDATE_COMMIT_DIR/final-bound-ledger.json" \
+              --archive-dir "$VCIQ_CANDIDATE_PRIVATE_ROOT/archive" \
+              > "$CANDIDATE_RECEIPT_DIR/prepared-receipt.json"
+            python -m tools.upload_private_candidate_ledger \
+              --ledger "$CANDIDATE_COMMIT_DIR/final-bound-ledger.json" \
+              --restore-dir "$CANDIDATE_RECEIPT_DIR/restored" \
+              --receipt "$CANDIDATE_RECEIPT_DIR/cloud-receipt.json" \
+              > "$CANDIDATE_RECEIPT_DIR/upload-status.json"
+          }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ARTICLE_PATHS=(public/data/articles.json)
@@ -135,6 +229,10 @@ jobs:
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
           git add "${REVIEW_PATHS[@]}"
           if git diff --cached --quiet; then
+            # A completed crawl still gets a private prepared audit when there
+            # is no commit to push. This does not create publication evidence.
+            attempt=0
+            prepare_private_candidate_publication
             echo "No crawl-audit, source-health or intelligence changes to publish."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -142,7 +240,19 @@ jobs:
           git commit -m "data: refresh public intelligence (two-hour check)"
 
           for attempt in 1 2 3; do
-            git pull --rebase -X theirs origin main
+            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+              # Reconcile against the exact crawl baseline. A competing article
+              # refresh requires a new crawl, not conflict resolution against a
+              # stale ledger. Rebase the same fetched ref, without another pull.
+              git fetch origin main
+              if [ "$(git rev-parse origin/main:public/data/articles.json)" != "$VCIQ_CANDIDATE_BASELINE_BLOB" ]; then
+                echo "::error::Remote articles changed since this crawl; a fresh crawl is required."
+                exit 1
+              fi
+              git rebase -X theirs origin/main
+            else
+              git pull --rebase -X theirs origin main
+            fi
 
             # Source health is cross-run state. Always rebuild this crawl from the
             # latest remote baseline so a push retry cannot count the same crawl
@@ -163,11 +273,68 @@ jobs:
               public-intelligence-frequent-refresh \
               --quality-gate passed
             git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
-          git add "${REVIEW_PATHS[@]}"
+            git add "${REVIEW_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi
+            # Every retry binds and independently restores the last amended
+            # commit before the first opportunity to publish that commit.
+            prepare_private_candidate_publication
             if git push origin HEAD:main; then
+              if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+                python - "$CANDIDATE_RECEIPT_DIR" "$CANDIDATE_COMMIT_SHA" "$attempt" <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          directory, commit_sha, attempt = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+          try:
+              prepared = json.loads((directory / "prepared-receipt.json").read_bytes())
+              if prepared["state"] != "prepared" or prepared["commitSha"] != commit_sha:
+                  raise ValueError("Prepared receipt mismatch")
+              cloud_bytes = (directory / "cloud-receipt.json").read_bytes()
+              cloud = json.loads(cloud_bytes)
+              if (cloud["remoteReadbackVerified"] is not True
+                      or cloud["exactBytesVerified"] is not True
+                      or cloud["rawSha256"] != prepared["ledgerBytesSha256"]
+                      or cloud["publicationBinding"]["commitSha"] != commit_sha):
+                  raise ValueError("Private cloud receipt mismatch")
+              receipt = {
+                  "schemaVersion": 1,
+                  "kind": "candidate-ledger-push-receipt",
+                  "state": "pushed",
+                  "commitSha": commit_sha,
+                  "snapshotBytesSha256": prepared["snapshotBytesSha256"],
+                  "ledgerBytesSha256": prepared["ledgerBytesSha256"],
+                  "cloudReceiptBytesSha256": hashlib.sha256(cloud_bytes).hexdigest(),
+                  "githubRunId": os.environ["GITHUB_RUN_ID"],
+                  "githubRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                  "pushAttempt": int(attempt),
+                  "pushedAt": datetime.now(timezone.utc).isoformat(),
+                  "repositoryPushVerified": True,
+                  "deploymentVerified": False,
+              }
+              with (directory / "push-receipt.json").open("x", encoding="utf-8") as handle:
+                  json.dump(receipt, handle, sort_keys=True)
+                  handle.write("\n")
+                  handle.flush()
+                  os.fsync(handle.fileno())
+              # Only a successfully pushed, recorded receipt can seed the
+              # terminal publication chain. Failed attempts expose no digest.
+              recorded = json.loads((directory / "push-receipt.json").read_bytes())
+              digest = recorded["ledgerBytesSha256"]
+              if recorded != receipt or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
+                  raise ValueError("Private push receipt verification failed")
+              with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as handle:
+                  handle.write("candidate_ledger_sha256=" + digest + "\n")
+          except (OSError, ValueError, KeyError, TypeError):
+              raise SystemExit("Private push receipt could not be recorded.")
+          PY
+              fi
               break
             fi
             if [ "$attempt" -eq 3 ]; then
@@ -177,9 +344,34 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Reconcile derived entity state before publication
         if: steps.data-update.outputs.changed == 'true'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          CANDIDATE_LEDGER_SHA256: ${{ steps.data-update.outputs.candidate_ledger_sha256 }}
         run: |
+          set -euo pipefail
+          HANDOFF_ARGS=(-f publish_after_reconciliation=true)
+          if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+            if [[ ! "$CANDIDATE_LEDGER_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+              echo "::error::Rolling publication requires the verified successful-push ledger digest."
+              exit 1
+            fi
+            HANDOFF_ARGS+=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
+          fi
           echo "A real news crawl was published; refresh derived entity and candidate state before Pages."
           gh workflow run company-candidate-discovery.yml --ref main \
-            -f publish_after_reconciliation=true
+            "${HANDOFF_ARGS[@]}"
+
+  crawl-with-retention:
+    if: vars.VCIQ_ROLLING_RETENTION_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Provision selected-branch main protection and these two environment
+    # secrets before opting in. No required reviewers or wait timer are needed.
+    # This grants protected credentials without claiming a Pages deployment.
+    environment:
+      name: candidate-ledger-production
+      deployment: false
+    env:
+      VCIQ_ROLLING_RETENTION_ENABLED: 'true'
+    steps: *refresh_steps

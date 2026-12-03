@@ -45,6 +45,18 @@ on:
       - "tools/private_candidate_archive_store.py"
       - "tests/test_private_candidate_archive_store.py"
       - "docs/private-candidate-archive-schema.sql"
+      - "docs/private-candidate-archive-writer.sql"
+      - "tools/upload_private_candidate_ledger.py"
+      - "tests/test_upload_private_candidate_ledger.py"
+      - "tools/finalize_terminal_candidate_ledger.py"
+      - "tests/test_finalize_terminal_candidate_ledger.py"
+      - "tests/test_frequent_refresh_workflow.py"
+      - "tests/test_frequent_refresh_retention_workflow.py"
+      - "tests/test_article_publication_handoff.py"
+      - ".github/workflows/frequent-intelligence-refresh.yml"
+      - ".github/workflows/company-candidate-discovery.yml"
+      - ".github/workflows/company-candidate-onboarding.yml"
+      - ".github/workflows/pages.yml"
       - "tools/verify_article_publication.py"
       - "tests/test_article_publication_verification.py"
       - "tests/test_retention_live_plan.py"
@@ -98,7 +110,7 @@ jobs:
       - name: Test TLS preflight and search recall diagnostics
         run: python -m unittest tests.test_audit_tls_preflight tests.test_search_query_recall tests.test_native_route_inventory tests.test_native_route_reuse tests.test_native_reuse_retention
       - name: Test final publication binding, private storage and page verification
-        run: python -m unittest tests.test_archive_candidate_ledger tests.test_finalize_candidate_ledger tests.test_private_candidate_archive_store tests.test_article_publication_verification
+        run: python -m unittest tests.test_archive_candidate_ledger tests.test_finalize_candidate_ledger tests.test_private_candidate_archive_store tests.test_article_publication_verification tests.test_upload_private_candidate_ledger tests.test_finalize_terminal_candidate_ledger tests.test_frequent_refresh_retention_workflow tests.test_article_publication_handoff tests.test_entity_resolution_workflow tests.test_company_candidate_onboarding_publication tests.test_research_agent_publication_handoff
       - name: Test bounded direct route index diagnostics
         run: python -m unittest tests.test_direct_route_index tests.test_yc_declared_feed tests.test_institution_story_routes tests.test_institution_news_policy
       - name: Replay the historical snapshot pair

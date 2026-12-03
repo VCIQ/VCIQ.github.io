@@ -21,22 +21,32 @@ The development package provides:
   index. Alternative routes and proposed news policies stay distinct from the
   configured production source policies.
 
-Production is not enabled by this PR. The frequent-refresh workflow still runs
-`crawl_with_innovation_listing_watchlist.py --source news` without
-`--rolling-retention`. The validation workflow has read-only repository access
-and does not publish its candidate ledgers.
+Production is not enabled by this PR. An unset or false repository variable
+`VCIQ_ROLLING_RETENTION_ENABLED` keeps the existing frequent-refresh path.
+The opt-in path is now implemented behind that switch: it uses the protected
+`candidate-ledger-production` environment, binds and restores each candidate
+before push, and carries its digest through the terminal Pages publication.
+The validation workflow has read-only repository access and does not publish
+its candidate ledgers.
 
 ## Three-gate acceptance update
 
 See the [operational runbook](article-publication-acceptance.md) and
 [sanitized machine-readable receipt](article-publication-acceptance-20261203.json).
-The latest local workflow passed **384 tests** in its four groups.
+The [production-integration record](article-retention-production-integration-20261203.json)
+separately records the implemented workflow and inspected database authorization.
+The current package passed **472 distinct local tests**, extending the prior
+384-test acceptance with uploader, terminal binding, push retry, handoff and
+deployment-gate checks. The configured groups now contain 292 + 23 + 133 + 24
+cases. Two real Git rehearsals verify a metadata-only concurrent push retry and
+an article-changing concurrent push rejection. Their cloud transport is a local
+adapter; they are not evidence of a dedicated production database login.
 
 | Gate | Evidence obtained | Remaining production work |
 | --- | --- | --- |
-| Final snapshot reconciliation | Fresh YC capture against the pinned 680-row public baseline; downstream final snapshot bound to a private rehearsal commit; 676/676 identities matched, zero unmatched; identical retry verified | Run the binding inside the actual production rebase/push loop and verify its successful published commit |
-| Private persistent storage | Real isolated cloud schema; final 4,127,465-byte ledger inserted, read independently and restored byte-for-byte; anonymous, authenticated and existing service-role access absent | Dedicated CI login, protected environment secret and fail-closed upload/readback integration |
-| Real refresh and page acceptance | Real bounded collection and final processing; existing public 680-row snapshot hash/provenance verified, ten static article links matched; live homepage channel/search/reset smoke passed | Deploy the approved rolling path and repeat acceptance on its actual new production refresh |
+| Final snapshot reconciliation | Fresh YC shadow reconciled 676/676 final identities; every enabled push attempt now binds its last amended commit; terminal Pages rebinding requires ancestor history and identical article bytes | Run the implemented chain on the approved production refresh and verify its successful deployed commit |
+| Private persistent storage | Real 4,127,465-byte cloud object restored exactly; dedicated restricted NOLOGIN role and RLS policies provisioned; verified-TLS uploader and independent readback implemented | Configure dedicated login and protected environment secrets, then pass real CI authentication, upload and restore |
+| Real refresh and page acceptance | Existing public snapshot and live homepage smoke passed; new Pages artifact byte comparison, archive-before-deploy gate and post-deploy commit/hash/count verification implemented | Activate the approved rolling path and repeat acceptance on its actual new production refresh |
 
 The fresh run found an authored-company preservation bug: primary rows with a
 legacy media-level label could lose their company slug before title deduplication.
@@ -48,8 +58,8 @@ accordance with the existing title policy. No unexplained final loss was found.
 
 This capture observed one already-known URL under two source identities and
 introduced zero new unique URLs. The 676-row result is a private shadow snapshot,
-not a change to the website's currently deployed 680-row canonical file. The
-homepage's 716 total includes its separate 36-item ranked projection; these
+not a change to the 680-row canonical file verified at 12:32 UTC on December 3,
+2026. The recorded homepage's 716 total included its separate 36-item projection; these
 counts must not be used as a before/after retention gain.
 
 ## What the website can gain after activation
@@ -85,9 +95,10 @@ The following acceptance flags are still false:
 - One simultaneous full-source snapshot verified.
 - Durable private production archive verified.
 
-The privileged cloud persistence/restore pilot has passed; the last flag remains
-false because the scheduled production workflow has no archive identity or
-upload/readback step yet.
+The privileged cloud persistence/restore pilot has passed. The scheduled
+workflow now has an implemented upload/readback path and a prepared restricted
+database role, but its login and protected environment credentials remain
+unconfigured. Catalog inspection is not a successful dedicated-client login.
 
 The 674-row experimental baseline and any later public site article count are
 different snapshots. They must not be presented as a before/after improvement.
@@ -98,22 +109,24 @@ full-plan coverage credit.
 
 1. **Review the development package.** Confirm the exact proposed commit, its
    regression/CI results, changed source semantics and experiment limitations.
-2. **Complete the activation integration.** Prepare the controlled production
-   entrypoint with `--rolling-retention` and `VCIQ_CANDIDATE_LEDGER`, keeping a
-   reviewable switch back to the default path. Test before enabling the schedule.
+2. **Configure the implemented integration.** Follow the operational runbook to
+   configure the dedicated login and the two protected environment secrets.
+   Keep the repository switch off until the approved rollout. No general
+   migration or application service credential is accepted by the uploader.
 3. **Reconcile the final publishable snapshot.** The crawler's current
    `ledger.finish` runs before entity migration, tracking enrichment and final
-   retention. Production also repeats these stages after a rebase. Invoke the
-   finalizer inside each retry after the last commit amend and before push,
-   bind that immutable commit, and persist/restore its exact ledger bytes. Record
-   successful push and deployment separately. A crawler intermediate result is
-   not sufficient evidence of what reached the website.
-4. **Deploy the private persistent sink.** Specify a real storage destination,
-   service access, retention policy and failure reporting. The real operator
-   persistence/restore pilot is complete; configure the dedicated CI principal
-   and verify the runner's upload/readback. Local temporary files and CI runner
-   temporary storage do not satisfy this requirement. Do not upload candidate
-   details to a public artifact.
+   retention. Production also repeats these stages after a rebase. The finalizer
+   now runs inside each retry after the last commit amend and before
+   push. Concurrent article-baseline changes stop that run. Successful push
+   supplies the digest for metadata-only handoffs; a recrawl supplies a new
+   digest. Pages rebinds and restores the ledger for its exact terminal commit
+   before deployment. Push, archive and deployment remain separate evidence.
+4. **Verify the configured private sink from CI.** The isolated cloud archive,
+   restricted authorization and real operator persistence/restore pilot are
+   complete. Verify the dedicated runner login and exact-byte upload/readback;
+   assign an owner for storage budget, retention and independent backup.
+   Temporary runner files are not the persistent sink. Candidate details must
+   not enter a public artifact.
 5. **Complete the agreed source and concurrency gates.** Extend same-input
    coverage, verify full-refresh and rebase interactions, and review the separate
    official-company/X adapters. Explicitly describe any accepted phased scope;
