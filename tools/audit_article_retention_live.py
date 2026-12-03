@@ -236,6 +236,10 @@ def source_diagnostics(specs, statuses, ledger, audit=None):
     raw_by_source = {}
     for row in ledger.raw_candidates:
         raw_by_source.setdefault(row["sourceId"], Counter())[row["parserDecision"]] += 1
+    adapters_by_source = {}
+    for row in ledger.adapter_decisions:
+        adapters_by_source.setdefault(row["sourceId"], {}).setdefault(
+            row["stage"], Counter())[row["decision"]] += 1
     status_by_source = {}
     for row in statuses:
         status_by_source.setdefault(row["id"], []).append(row)
@@ -253,6 +257,8 @@ def source_diagnostics(specs, statuses, ledger, audit=None):
         sid = spec["id"]
         entries = status_by_source.get(sid, [])
         decisions = dict(raw_by_source.get(sid, {}))
+        adapter_decisions = {stage: dict(counts) for stage, counts in
+                             adapters_by_source.get(sid, {}).items()}
         status = entries[0] if len(entries) == 1 else {}
         accepted = status.get("accepted")
         raw = status.get("rssRawEntries")
@@ -277,6 +283,13 @@ def source_diagnostics(specs, statuses, ledger, audit=None):
             "accepted": accepted, "reportedRssEntries": raw,
             "rawReceiptCount": sum(decisions.values()),
             "rawDecisions": decisions,
+            "adapterDecisionCounts": adapter_decisions,
+            "adapter": status.get("adapter"),
+            "reportedTransportRequests": status.get("transportRequests"),
+            "reportedCandidateArticles": status.get("candidateArticles"),
+            "reportedRejectedOutsideRegistry": status.get("rejectedOutsideRegistry"),
+            "reportedFailed": status.get("failed"),
+            "strategies": list(status.get("strategies") or []),
             "snapshotOutcomes": dict(outcomes[sid]) if sid in outcomes else None,
             "removedAtCounts": dict(removed[sid]) if sid in removed else None,
         })
@@ -381,6 +394,10 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             "statusCoverage": source_status_coverage(specs, statuses),
             "observedAt": observed_at, "selectedSources": len(specs),
             "sourceStatusCounts": dict(Counter(row["status"] for row in statuses)),
+            "sourceStatusErrorCount": sum(row["status"] == "error" for row in statuses),
+            "sourceStatusPartialCount": sum(row["status"] == "partial" for row in statuses),
+            "collectionExceptionCount": len(errors),
+            # Legacy field is the exception list length, not status errors.
             "errorCount": len(errors),
             "sources": [{"id": row["id"], "status": row["status"],
                          "accepted": row.get("accepted", 0)} for row in statuses],

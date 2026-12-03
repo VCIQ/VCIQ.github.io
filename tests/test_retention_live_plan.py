@@ -92,6 +92,23 @@ class LivePlanTests(unittest.TestCase):
         self.assertNotIn("private title", json.dumps(rows))
         self.assertNotIn("example.com", json.dumps(rows))
 
+    def test_media_adapter_diagnostics_expose_counts_without_raw_urls(self):
+        ledger = audit.CandidateLedger("2026-12-03T02:40:00Z")
+        audit_row = {"sourceId": "media", "source": {"url": "https://example.com/private"}}
+        ledger.adapter("professional-media-link-discovery", "media", 1,
+                       audit_row, "below-score")
+        status = {"id": "media", "status": "empty", "accepted": 0,
+                  "adapter": "professional-media-v1", "transportRequests": 2,
+                  "candidateArticles": 0, "rejectedOutsideRegistry": 0,
+                  "failed": 0, "strategies": ["public-search-rss", "original-site"]}
+        row = live.source_diagnostics([{"id": "media"}], [status], ledger)[0]
+        self.assertEqual(row["diagnosis"], "empty-output-raw-volume-unknown")
+        self.assertEqual(row["reportedTransportRequests"], 2)
+        self.assertEqual(row["reportedCandidateArticles"], 0)
+        self.assertEqual(row["adapterDecisionCounts"],
+                         {"professional-media-link-discovery": {"below-score": 1}})
+        self.assertNotIn("https://example.com", json.dumps(row))
+
     def test_missing_baseline_url_counts_only_exact_surviving_representative(self):
         from tests.test_crawler import article
         old = article("old", "https://example.com/old", "feed-a")
@@ -138,6 +155,8 @@ class LivePlanTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertFalse(result["allSelectedSourcesHealthy"])
         self.assertFalse(result["rawParserCoverageComplete"])
+        self.assertEqual(result["sourceStatusErrorCount"], 1)
+        self.assertEqual(result["collectionExceptionCount"], 0)
         self.assertTrue(result["statusCoverage"]["allSelectedStatusRowsPresent"])
         self.assertIn("comparison not performed", result["blocker"])
 

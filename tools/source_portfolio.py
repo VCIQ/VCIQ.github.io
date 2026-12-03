@@ -155,9 +155,13 @@ def install_professional_media(module: Any) -> None:
         failures = 0
         errors: list[str] = []
         collected: list[dict[str, Any]] = []
+        raw_rss_entries = None
         try:
             incoming, status = primary_crawl(discovery_spec, user_agent)
             collected.extend(incoming)
+            reported = status.get("rssRawEntries")
+            if type(reported) is int and reported >= 0:
+                raw_rss_entries = reported
             scanned += max(1, int(status.get("scanned", 0) or 0))
             failures += int(status.get("failed", 0) or 0)
             if status.get("error"):
@@ -210,6 +214,10 @@ def install_professional_media(module: Any) -> None:
                 },
             }
         )
+        # Discovery-only uses one RSS route. Preserve its measured raw
+        # volume, including zero, without fabricating a count on failures.
+        if raw_rss_entries is not None:
+            status["rssRawEntries"] = raw_rss_entries
         return attributed, status
 
     setattr(crawl_professional_source, "_source_portfolio_budget", True)

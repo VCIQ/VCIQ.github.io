@@ -524,6 +524,32 @@ three have unknown raw volume. No aggregate cross-shard snapshot or
 production persistence is implied. Cumulative indexed comparisons:
 90/877 distinct planned IDs completed.
 
+The next two professional-media shards (size 18, indices 5 and 6,
+positions 90–125 in the same fingerprinted plan) completed:
+
+- Index 5: 18 statuses, four ok/14 empty, no error statuses; 354 raw
+  receipts, 13/13 accepted identities traced; legacy retained 665 old
+  URLs + eight new, rolling retained 674 old + eight new, 682/682
+  reconciled, 57.471 seconds.
+- Index 6: 18 statuses, seven ok/ten empty/one error (PCMag);
+  964 raw receipts, 28/28 accepted identities traced; legacy retained
+  649 old URLs + 21 new, rolling retained 674 old + 21 new, 695/695
+  reconciled, 39.949 seconds. The collection exception list was empty
+  despite the adapter-reported source error; the source health check
+  correctly failed. These independent comparisons are not a combined
+  full-source snapshot. Indexed comparison coverage is now 126/877.
+
+Per-source diagnostics now retain adapter-stage decision counts and
+available transport/candidate/failure counts and strategies without
+exposing candidate URLs. Adapter-reported error/partial status counts
+are separate from collection exceptions. The discovery-only media
+adapter now preserves its measured RSS volume (including zero) instead
+of dropping that field; unknown remains unknown. On a bounded recheck,
+IoT For All and MacRumors each returned zero raw RSS entries and zero
+accepted candidates. This is search-route evidence, not publisher-wide
+absence of news. The existing discovery-only budget and source roles
+remain unchanged. No durable production archive has been verified.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:
