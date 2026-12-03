@@ -738,6 +738,51 @@ receipt. The slow routes need targeted diagnosis rather than automatic
 retries. Neither trial validates production publication or durable
 private archive recovery.
 
+### Site-bounded search recall diagnosis
+
+On the unchanged feed plan, the RSS range [274,315) completed in
+6.578 seconds: all 41 statuses were empty, no errors, 13 zero-RSS
+sources and 28 sources with raw receipts but no accepted output.
+The 280 raw receipts contained 268 host rejections and 12 keyword
+mismatches. No same-input comparison was performed, so the range
+does not earn coverage credit.
+
+A bounded search-route probe compared the existing Bing query and a
+Chinese Google News RSS query using the same search expression:
+
+| Target (plan position) | Bing raw / allowed link | Google raw / allowed link |
+| --- | ---: | ---: |
+| AMD newsroom (243) | 10 / 0 | 0 / 0 |
+| NVIDIA news (244) | 0 / 0 | 0 / 0 |
+| Qiming (247) | 10 / 0 | 59 / 0 |
+| CNET (260) | 10 / 0 | 80 / 0 |
+
+The three nonempty Bing probes had identical link-host histograms, not
+proven identical full URLs. Google Qiming had 59 qimingvc.com source
+metadata values, of which 57 entries matched existing keywords; CNET
+had 80 download.cnet.com metadata values and six keyword matches.
+All Google result links remained wrappers, not verified publisher URLs.
+This is no basis for bypassing the allowlist, treating metadata as
+publisher confirmation, or automatically switching search engines.
+
+The new cross-source diagnostic groups only exact multisets of hashed
+raw links from empty, site-bounded Bing RSS sources with at least three
+fully recorded entries, all rejected by the host rule, and distinct
+allowlists. It does not change candidate acceptance. A new independent
+range [331,360) returned 29/29 empty statuses, zero errors, 192 raw
+receipts all host-rejected, in 6.790 seconds. Nine sources formed
+three exact rejected-link groups of sizes three, four and two, each
+with ten raw occurrences per source. Fingerprints:
+063e1352215aae58877f96f77e25cc1b374ac94fe3bebeb68d2f72c4c333bec3,
+0aab52716687c387b9f5e6e7361edc50c07a467c4be6ffee603d3933fe340b9c,
+d30a2a13a3a1932142990cb74c69312a5de2ba82b43d21af0a16e8e90944039b.
+Nine empty sources reported zero RSS; twenty had raw receipts. These
+70 additional distinct IDs have collection diagnostics but no
+completed comparison; indexed coverage remains 246/877. Prioritize
+verified direct publisher routes and targeted query improvements
+without changing source identities or promoting unresolved wrappers.
+No raw URLs or private archive bytes are committed.
+
 ## Private archive preflight
 
 Inspect an owner-only local directory without modifying its ledgers:

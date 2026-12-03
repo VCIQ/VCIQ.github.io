@@ -14,6 +14,32 @@ from tools.audit_article_retention_live import plan_feed_sources, source_status_
 
 
 class LivePlanTests(unittest.TestCase):
+    def test_identical_rejected_bing_links_require_distinct_domains_and_full_receipts(self):
+        from tools.article_candidate_ledger import CandidateLedger
+        specs = [{"id": sid, "url": "https://www.bing.com/search?format=rss",
+                  "allowedHosts": [host]} for sid, host in
+                 [("a", "a.example"), ("b", "b.example"), ("c", "c.example"),
+                  ("d", "a.example"), ("e", "e.example")]]
+        statuses = [{"id": spec["id"], "status": "empty", "rssRawEntries": 3}
+                    for spec in specs]
+        ledger = CandidateLedger("2026-12-03T03:00:00Z")
+        for spec in specs:
+            sid = spec["id"]
+            for ordinal in range(1, 4):
+                url = "https://other.example/" + str(ordinal)
+                if sid == "c":
+                    url += "/different"
+                reason = "keyword-mismatch" if sid == "e" and ordinal == 3 else "host-not-allowed"
+                ledger.raw(sid, ordinal, "title", url, reason)
+        groups = live.cross_source_host_rejections(specs, statuses, ledger)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["sourceIds"], ["a", "b", "d"])
+        self.assertEqual(groups[0]["distinctAllowlistCount"], 2)
+        self.assertEqual(groups[0]["rawOccurrencesPerSource"], 3)
+        self.assertNotIn("https://", json.dumps(groups))
+        statuses[1]["rssRawEntries"] = 4
+        self.assertEqual(live.cross_source_host_rejections(specs, statuses, ledger), [])
+
     def test_repeated_full_entry_initialization_preserves_plan(self):
         # A fresh interpreter avoids leaking the persistent adapter installers
         # into unrelated unit tests. Derive the first plan rather than pinning

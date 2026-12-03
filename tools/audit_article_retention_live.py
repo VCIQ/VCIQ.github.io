@@ -18,6 +18,7 @@ from collections import Counter
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from unittest.mock import patch
 
 try:
@@ -236,6 +237,45 @@ def source_status_coverage(specs, statuses):
         "duplicateStatusIds": sorted(str(k) for k, n in observed.items() if n != 1),
         "allSelectedStatusRowsPresent": set(observed) == selected and all(n == 1 for n in observed.values()),
     }
+
+
+def cross_source_host_rejections(specs, statuses, ledger):
+    """Identify identical fully rejected Bing result sets without exposing URLs."""
+    from collections import defaultdict
+    by_source = defaultdict(list)
+    for row in ledger.raw_candidates:
+        by_source[row["sourceId"]].append(row)
+    status_rows = {row["id"]: row for row in statuses}
+    groups = defaultdict(list)
+    for spec in specs:
+        sid = spec["id"]
+        url = urlsplit(spec.get("url", ""))
+        allowed = tuple(sorted(set(spec.get("allowedHosts") or [])))
+        rows = by_source[sid]
+        status = status_rows.get(sid, {})
+        if (url.hostname != "www.bing.com" or url.path != "/search"
+                or not allowed or status.get("status") != "empty"
+                or len(rows) < 3 or status.get("rssRawEntries") != len(rows)
+                or any(row.get("parser") != "rss-atom"
+                       or row.get("parserDecision") != "host-not-allowed"
+                       for row in rows)):
+            continue
+        # Exact multiset, including duplicate URL occurrences. Matching
+        # domain counts or title similarity alone is not sufficient.
+        key = tuple(sorted(row["urlSha256"] for row in rows))
+        groups[key].append((sid, allowed))
+    result = []
+    for key, members in groups.items():
+        if len({allowed for _, allowed in members}) < 2:
+            continue
+        result.append({
+            "rawUrlMultisetSha256": hashlib.sha256(
+                json.dumps(key, separators=(",", ":")).encode()).hexdigest(),
+            "rawOccurrencesPerSource": len(key),
+            "sourceIds": sorted(sid for sid, _ in members),
+            "distinctAllowlistCount": len({allowed for _, allowed in members}),
+        })
+    return sorted(result, key=lambda row: row["sourceIds"])
 
 
 def source_diagnostics(specs, statuses, ledger, audit=None):
@@ -469,6 +509,8 @@ def capture_and_compare(source_ids: list[str], ledger_path: Path, *,
             "rawParserCounts": dict(Counter(row["parser"] for row in ledger.raw_candidates)),
             "rawDecisionCounts": dict(Counter(row["parserDecision"] for row in ledger.raw_candidates)),
             "sourceDiagnostics": source_diagnostics(specs, statuses, ledger),
+            "crossSourceHostRejectionGroups": cross_source_host_rejections(specs, statuses, ledger)
+            if group == "feeds" else [],
         })
         result["allSelectedSourcesHealthy"] = bool(
             result["statusCoverage"]["allSelectedStatusRowsPresent"]
