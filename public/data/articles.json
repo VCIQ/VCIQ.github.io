@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-04T13:55:22+00:00",
-  "articleCount": 758,
+  "generatedAt": "2026-12-04T14:12:10+00:00",
+  "articleCount": 736,
   "articles": [
     {
       "id": "tmtpost-6c3db941b2c724be",
@@ -15022,56 +15022,6 @@
       "companySlug": "google"
     },
     {
-      "id": "user-track-wechat-ai-16246649b913deb7",
-      "sourceId": "user-track-wechat-ai",
-      "title": "从AI Agent到AGI的四个跨越",
-      "summary": "从工业时代的物理原子世界，到互联网时代的信息数字世界，人类如今正迈入AI认知世界。前两次世界重构打破了空间与距离的桎梏，而AI世界的终极变革，是消解时间边界，实现古今思想贯通、全域认知联动。AI Agent是这一时代的初级产物，AGI才是人工智能产业的终极答案。 当下，AI Agent已成为人工智能落地的主流形态。依托大模型、工具调用、记忆规划等核心能力，智能体能够自主完成写作分析、任务拆解、流程执行等复杂工作，彻底摆脱了传统AI被动应答的局限。但不可否认的是，现有的AI Agent本质仍是概率驱动的智能模拟器，距离真正的通用人工智能AGI，仍横亘着四层需要逾越的认知鸿沟。 一、当前AI Agent的四大底层局限 现阶段所有大模型驱动的AI Agent，包括主流的写作、科研、办公智能体，都扎根于贝叶斯经验论框架，依靠海量数据归纳概率规律，而非建立自主认知体系，这也是其无法进化为通用智能的核心症结，集中体现在四大短板。 第一，无真正逻辑推理，仅有概率拟合。 当前AI Agent的推理，是基于海量文本数据的模式匹配，只能复刻已有逻辑、拼接现有结论，无法完成全新的单事件严谨逻辑推导。它不懂概",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI / AGI",
-      "company": "科技产业",
-      "publishedAt": "2026-11-11",
-      "importance": 76,
-      "source": {
-        "name": "管理三人行",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1794453970&ver=7083&signature=1TP4KAPan7FHYGjOy92kd1JGZiYxm4lOHKz0ZrsTMqm0gySDCvYwFJ1eI5HgsJuyPoSUlPi-FAWVe3se%2ApMKIHozXwB6kskhOtHtLZTg3JDto1UjpwSSsOieWbrPRIm4&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "易中懿"
-      ],
-      "wechatAccount": "管理三人行",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "AI agent",
-        "Agent"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-11-12T03:18:24+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-11-12T03:18:24+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 49,
-      "qualitySignals": [
-        "标题命中 2 个追踪词"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "ai",
-        "track-1ccjq49",
-        "innovation-capital"
-      ]
-    },
-    {
       "id": "techcrunch-venture-69c02301fa510ed2",
       "sourceId": "techcrunch-venture",
       "title": "Olaf Sakkers is betting he can beat the emerging-manager squeeze",
@@ -16539,68 +16489,6 @@
       "companySlug": "ionq"
     },
     {
-      "id": "user-track-wechat-jiqizhixin-robotics-34a5773c1550b097",
-      "sourceId": "user-track-wechat-jiqizhixin-robotics",
-      "title": "英伟达等重新设计VLA推理！机器人动作提速3.4倍",
-      "summary": "本文第一作者为纽约大学计算机科学博士生 Jack Lu，研究工作完成于他在英伟达实习期间。本文由英伟达资深研究科学家、Alpamayo 研究技术负责人 Yan Wang，以及英伟达自动驾驶研究负责人、斯坦福大学副教授 Marco Pavone 共同指导。 如今，许多视觉 - 语言 - 动作（VLA）模型会先推理、再行动。在输出动作之前，模型先写一段简短的文本，比如对场景的描述、一个计划，或者下一步要完成的子任务。这样做的机器人成功率更高，但速度也更慢。推理文本需要逐个 token 自回归地生成，动作必须等文本写完才能开始。在论文的实验中，写推理文本最多占到单次模型调用耗时的 70%。 来自英伟达、纽约大学、UC 伯克利、约翰斯・霍普金斯大学和斯坦福大学的研究团队仔细考察了推理的收益究竟从何而来。他们发现，动作并不需要读取当前这一步写出的推理，模型学会写推理就已经足够。团队据此提出了 TacitVLA。它和标准的推理 VLA 一样被训练去写推理，但它的动作从不等待这段文本。 在机器人操作和自动驾驶的四个 benchmark 上，TacitVLA 的成功率与显式推理相当，延迟最多降低 3.",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "机器人",
-      "company": "科技产业",
-      "publishedAt": "2026-11-08",
-      "importance": 76,
-      "source": {
-        "name": "机器之心",
-        "url": "https://mp.weixin.qq.com/s?new=1&signature=e2Gb8nJxZEtLn5r0eTD5VkG9XbaxEkTINTQxlnBqK0v3VRhYqkaSsMrh1QDz5P7N0j3xmVwmoNcNF9Kwu7y8itxCCIDXQANPUoUiu1JmNdu6CHdeZQKk%2AM5C-Iqonlo9&src=11&timestamp=1794138303&ver=7076",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "机器之心",
-      "mentionedCompanies": [],
-      "mentionedPeople": [
-        "Jack Lu",
-        "Yan Wang",
-        "Marco Pavone",
-        "斯坦福大学",
-        "计算机科学",
-        "达资深研究",
-        "坦福大学副"
-      ],
-      "matchedTrackingTerms": [
-        "机器人",
-        "自动驾驶",
-        "VLA"
-      ],
-      "wechatAccountConfigId": "jiqizhixin",
-      "wechatContentMode": "original-page",
-      "firstSeenAt": "2026-11-08T11:38:31+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-11-08T11:38:31+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 48,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "companyCandidateSlugs": [
-        "nvidia"
-      ],
-      "trackSlugs": [
-        "robotics",
-        "fusion",
-        "track-1ccjq49",
-        "geo"
-      ]
-    },
-    {
       "id": "official-galactic-energy-e40a64119199ac9c",
       "sourceId": "official-galactic-energy",
       "title": "谷神星二号（遥三）运载火箭飞行试验任务取得圆满成功",
@@ -17880,62 +17768,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-ijiwei-semiconductor-3884c269011b1729",
-      "sourceId": "user-track-wechat-ijiwei-semiconductor",
-      "title": "微容科技，IPO成功过会",
-      "summary": "【IPO一线】微容科技创业板IPO成功过会 国产MLCC加速突围高端市场 10 月 29 日，深圳证券交易所上市审核委员会召开 2026 年第 59 次审议会议，审议结果显示：广东微容电子科技股份有限公司首发申请符合发行条件、上市条件和信息披露要求，顺利通过上市审核，距离登陆创业板再进一步。 作为国内高端片式多层陶瓷电容器（MLCC）赛道的核心本土厂商，微容科技的成功过会，也标志着国内被动元器件自主化进程再添重要力量。 MLCC 被称作 “电子工业大米”，是电子电路中承担滤波、去耦、储能、耦合等基础功能的核心被动元器件，凡是带有电路板的电子设备，几乎都离不开 MLCC，广泛支撑消费电子、AI 服务器、通信基站、新能源汽车、工业控制等几乎所有电子信息产业。长期以来，高端 MLCC 市场由海外巨头主导，车规级、高容、射频、超微型等高附加值品类曾是国内供应链的薄弱环节，国产替代空间广阔。 微容科技 2017 年在广东云浮罗定设立，是国家级高新技术企业，自创立之初便锚定高端 MLCC 赛道，避开低端红海市场，聚焦微型化、高容量、高可靠产品研发制造，是国内 MLCC 行业中极具代表性的本土创新企",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "风险投资",
-      "company": "科技产业",
-      "publishedAt": "2026-10-29",
-      "importance": 76,
-      "source": {
-        "name": "集微网",
-        "url": "https://mp.weixin.qq.com/s?new=1&signature=KXD%2A6-aPU1vqOQw1%2AmcASHVRaXmE0hJPV4p29Lv077NEhjJPXL3TRX9tS9Ls7cCriCGHXcC3WOVl%2ApJGzboTBTQDkBzDLmkWpOFAV0%2AeO3M2fV5xR4cy%2AcB6DUB4IW-8&src=11&timestamp=1793362213&ver=7058",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "集微网",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "芯片",
-        "晶圆厂",
-        "设备",
-        "材料",
-        "IPO",
-        "创业板"
-      ],
-      "wechatAccountConfigId": "ijiwei",
-      "wechatContentMode": "original-page",
-      "firstSeenAt": "2026-10-30T12:03:17+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-30T12:03:17+00:00",
-      "lastVerifiedEstimated": false,
-      "wechatSectorReassignedFrom": "半导体",
-      "sourceRole": "corroboration",
-      "qualityScore": 48,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "ai",
-        "robotics",
-        "fusion",
-        "track-1ccjq49",
-        "innovation-capital"
-      ]
-    },
-    {
       "id": "catl-38a78cd12eba0d70",
       "sourceId": "catl",
       "title": "CATL Delivers the World’s First Eight-Hour Energy Storage System, Advancing GWh-Scale Long-Duration Storage Deployment",
@@ -18618,138 +18450,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-track-23sb7b-a8f375e08dcf83d5",
-      "sourceId": "user-track-wechat-track-23sb7b",
-      "title": "人形机器人2026：量产出货、破产出清",
-      "summary": "在最接近炮火的地方，听最接近炮火的人讲。 把时间拨回2026年初，几乎没有人会怀疑这是一个属于人形机器人的年份。开年第一周，智元机器人放出全球首款可收纳进背包的便携人形机器人启元Q1，宇树科技晒出新一代仿生人形机器人H2完成飞踢、空翻的训练视频。 业内当时的判断是，2026年人形机器人将开启规模性跨越，全年整机产量有望冲击10万台。如今十个多月过去了，这个预测的方向没错，但故事的讲法变了。 相关数据显示，2026年上半年，全球人形机器人出货量近2.5万台，同比增长432%。 5月，宇树科技公布旗下单款双足人形机器人累计下线11000台；智元机器人第20000台整机在9月下线，上半年以9700台的出货量位居全球第一；截至10月，优必选Walker系列累计订单已超6.3亿元，覆盖工厂制造、数据采集、智慧物流等领域。 高光的另一边，估值一度冲到223亿元的达闼机器人被裁定受理破产清算，硅谷的K-Scale Labs烧光625万美元后关停，法国先锋Aldebaran在成立20周年之际进入司法清算，而国内背靠吉利的一星机器人在成立仅5个月后便宣告解散。 一边是整机产量的指数级爬坡，另一边是明星玩",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "人形机器人",
-      "company": "科技产业",
-      "publishedAt": "2026-10-23",
-      "importance": 76,
-      "source": {
-        "name": "高工人形机器人",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153103&ver=7053&signature=dfFfz%2AG3CKKslhYViD4fELkP1Jfrk4V1TntaOHURIr09lSTqvktBf7izD3c6FQsCq35BJWRRg6uVpDg%2ACrYMIHlOUB%2A747m6qzoTTZVPOW4ACW5EJMizT56V2wCfhZtT&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "Jessica"
-      ],
-      "wechatAccount": "高工人形机器人",
-      "mentionedCompanies": [
-        "宇树科技",
-        "字节跳动",
-        "宁德时代"
-      ],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "人形机器人"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 25,
-      "qualitySignals": [
-        "包含明确事件动作",
-        "未命中有效追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "companySlugs": [
-        "bytedance",
-        "unitree",
-        "catl"
-      ],
-      "companyMatches": [
-        {
-          "slug": "bytedance",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "unitree",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "catl",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        }
-      ],
-      "companyMatch": {
-        "slug": "bytedance",
-        "method": "mentioned-company",
-        "confidence": 0.95
-      },
-      "companyCandidateSlugs": [
-        "ubtech",
-        "agibot"
-      ],
-      "trackSlugs": [
-        "robotics",
-        "track-23sb7b"
-      ],
-      "companySlug": "bytedance"
-    },
-    {
-      "id": "user-track-wechat-track-15shkgi-19124af98f0ab84c",
-      "sourceId": "user-track-wechat-track-15shkgi",
-      "title": "【数智观察】广东持续拓展“人工智能+交通运输”生态圈，要素保障和技术创新等实现新突破",
-      "summary": "点击上方 蓝字 关注我们 粤港澳大湾区“五桥十五路”千公里骨干路网构建起“感知—预测—管控—应急—服务”一体化智能管控体系；“路晓灵瞳”高速公路全网智慧监测预警智能体救援定位提效40%，交通态势预测准确率整体达95%以上……日前， 广东省举办人工智能赋能交通运输高质量发展创新应用场景路演，搭建开放协同的交流平台，集中展示一批人工智能赋能交通运输的创新应用成果 。 近年来， 广东省交通运输系统加快推动人工智能在交通运输全域 、全时、全业务赋能应用，在智慧公路、智慧机场、智慧运输服务、智慧港航、自动驾驶等领域打造了一批群众体验感强、行业影响力大的应用场景， 人工智能与交通运输深度融合生态圈持续拓展，要素保障和技术创新等实现新突破 。 面向粤港澳大湾区“五桥十五路”约1000公里路网，广东以深中通道为核心推动骨干高速公路网智慧扩容与智能管控，实现跨路段、跨部门、跨区域的协同管控，显著提升“黄金内湾”核心区路网通行效率；基于海量ETC与视频数据，研发“路晓灵瞳”高速公路智慧监测预警智能体，实现交通态势感知、实时预测、致因推理、路况检测预警与决策支持。 今年前三季度，国内机场吞吐量榜首再度换位，",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "智能交通",
-      "company": "科技产业",
-      "publishedAt": "2026-10-23",
-      "importance": 76,
-      "source": {
-        "name": "中物联平台与运力分会",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153029&ver=7053&signature=Zy2kEuY72bcRt1OroBpJQFFRdnFdw3TpPV2Zm60sxW9JuKVKrYy1j2WMf5iP9sUKTd0kIoGaKus%2AWjH-iVpdZEG4wgd%2AfzOqzbeJAC5LmYbBgKmXO-bY2THSE-6EmmRL&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "中物联平台与运力分会",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "运输",
-        "人工智能+交通运输"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 55,
-      "qualitySignals": [
-        "标题命中 2 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "track-15shkgi",
-        "innovation-capital"
-      ]
-    },
-    {
       "id": "xai-f2ee6c95cabab9ff",
       "sourceId": "xai",
       "title": "Introducing the SpaceX Super Intelligence Partner Network",
@@ -18883,136 +18583,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-track-13l0ia6-3c18ea56e1417960",
-      "sourceId": "user-track-wechat-track-13l0ia6",
-      "title": "中国心理学会文化心理学专业委员会2026年学术年会在上海交通大学举办",
-      "summary": "2026年10月16日至18日，中国心理学会文化心理学专业委员会2026年学术年会在上海交通大学闵行校区顺利举办。本届年会由中国心理学会文化心理学专业委员会、上海交通大学主办，上海交通大学心理学院、上海交通大学中国文化心理学研究院、上海交通大学文科建设处承办，以“中华优秀传统文化视域下的心理学自主知识体系建设”为主题，共设八场主旨报告、六个专题论坛、十六个分组论坛及“文化心理人在行动”特别板块。来自全国各地的200余位专家学者与青年学子，跨越学科领域边界开展深度对话，共同探索中国文化心理学的理论建构与实践路径。 开幕式上，上海交通大学党委副书记胡薇薇、中国心理学会理事长罗跃嘉、中国心理学会文化心理学专委会主任胡平先后致辞。 胡薇薇代表上海交通大学向参会学者专家表示热烈欢迎。她指出，加快建设具有中国主体性、彰显中华文化基因的心理学自主知识体系，既是服务国家文化战略的现实使命，也是推动心理学学科高质量发展的内在要求。她表示，中国心理学会文化心理学专业委员会多年来秉持全球视野、厚植文化自信，在凝聚学术共识、引领研究前沿、服务国家战略方面做出了突出贡献。上海交通大学中国文化心理学研究院自202",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "心理学",
-      "company": "科技产业",
-      "publishedAt": "2026-10-22",
-      "importance": 76,
-      "source": {
-        "name": "上海交通大学心理学院",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153042&ver=7053&signature=7cFlo6XYDVRb44oAly0wmLujejfGyXhJgB469AmHqW2cO2eJEQnY2R394rcSh6jGL0ETUtQVDbAH63eIHIIw2EpggF1%2AVHVryP7OuvJvRu%2ATjdmZmM9zop8fzBFR5%2AIP&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "上海交通大学心理学院",
-      "mentionedCompanies": [],
-      "mentionedPeople": [
-        "认知科学系",
-        "学社会学院",
-        "理学院讲席",
-        "科学系讲座",
-        "学哲学学院",
-        "会学研究所",
-        "心理学讲座",
-        "科学系长聘",
-        "中山大学",
-        "西南大学",
-        "潍坊学院",
-        "心理学系副"
-      ],
-      "matchedTrackingTerms": [
-        "心理学",
-        "心理学专业",
-        "认知科学",
-        "社会心理学",
-        "心理学专业委员会"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 55,
-      "qualitySignals": [
-        "标题命中 2 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "relatedSources": [
-        {
-          "name": "心理学 · Google News 中文",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBDT1RXOE0zRGRoeHg3NGxXbThKaG03Q1VEbm5tQlRlZ2tfRlN0Y2RBbzI3WERxQ3l2X1RSQ2FjMnBkcDRBcGxtMGpMYVRaMnpzMVdMVXg3czZOb2FkODE4?oc=5",
-          "level": "待交叉验证",
-          "platform": "Google News",
-          "title": "中国心理学会文化心理学专业委员会2026年学术年会在上海交通大学举办 - 上海交通大学 新闻网",
-          "publishedAt": "2026-10-22"
-        }
-      ],
-      "duplicateCount": 1,
-      "eventClusterId": "742cf63b970426e2",
-      "trackSlugs": [
-        "robotics",
-        "track-13l0ia6"
-      ]
-    },
-    {
-      "id": "user-track-wechat-materials-7da43cced9a2ff7e",
-      "sourceId": "user-track-wechat-materials",
-      "title": "碳纤维复材，8家高端新材料企业风电汽车配套进展",
-      "summary": "开篇 碳纤维复合材料正在从“小众高端”走向风电与汽车两大规模化战场。风电叶片越做越长，轻量化与刚度要求把碳纤维拉挤板、碳梁推到了主梁材料的位置；汽车端则从尾翼、内外饰装饰件逐步向车身覆盖件和结构件渗透。下面梳理8家A股高端新材料企业在这两条主线上的主营业务、核心看点与最新配套进展，供产业链读者参考。 第一家：光威复材 主营业务： 碳纤维及碳纤维复合材料的研发、生产与销售，覆盖碳纤维原丝、碳纤维、碳梁、预浸料、复材制品及核心装备。 公司亮点： 国内碳纤维行业少数实现“原丝—碳纤维—复材”全链条布局的企业之一，在风电碳梁领域具备先发配套优势，同时向航空航天、低空经济、商业航天等高价值场景延伸。 最新进展： 2026年一季度风电碳梁业务收入2.16亿元，同比增长96.77%，200型碳梁成功获得国际品牌客户认证并取得订单；新能源车用复材产品同步取得知名客户订单，风电与汽车两端配套均在提速。 第二家：中复神鹰 主营业务： 高性能碳纤维的研发、生产和销售，产品覆盖高强标模、高强中模、高强高模系列，规格覆盖1K至48K。 公司亮点： 干喷湿纺产业化技术在国内率先突破，产能规模居全球前列；风电专用大",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "新材料",
-      "company": "科技产业",
-      "publishedAt": "2026-10-22",
-      "importance": 76,
-      "source": {
-        "name": "智见资本",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153008&ver=7053&signature=-bkuoW0vOVASgfl25j6CVg1gy8Cl28pfC9hAqPiHnL745VwjvfEZ0ddIpaL4R5xBSwYGPWEwFrdBth8DPLwJ6mbC7uhZ5kUeHylYGVnQO1lXg-eEKIpxcSc1OFKfWtK2&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "智见资本"
-      ],
-      "wechatAccount": "智见资本",
-      "mentionedCompanies": [
-        "基石"
-      ],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "新材料",
-        "复合材料",
-        "碳纤维"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 46,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "robotics",
-        "materials",
-        "innovation-capital"
-      ]
-    },
-    {
       "id": "pony-ai-d69db3f93cb8863c",
       "sourceId": "pony-ai",
       "title": "PONY AI Inc. and inDrive Announce Collaboration to Explore Autonomous Mobility in Kazakhstan Built on NVIDIA Hyperion",
@@ -19140,180 +18710,6 @@
         "ai",
         "track-1ccjq49",
         "innovation-capital"
-      ]
-    },
-    {
-      "id": "user-track-wechat-track-23sb7b-87c18b1f90308cb1",
-      "sourceId": "user-track-wechat-track-23sb7b",
-      "title": "【产业观察】人形机器人必学英文词汇：从 Humanoid Robot 到 Embodied AI，一文看懂机器人行业核心术语",
-      "summary": "本文是浩然哥产业观察的系列文章，感谢您的阅读！ 欢迎点击右上方“关注”，和浩然哥一起成长！ 人形机器人必学英文词汇：从 Humanoid Robot 到 Embodied AI，一文看懂机器人行业核心术语 随着人形机器人产业快速发展，越来越多的英文技术资料、海外企业新闻、行业报告和产品发布会进入公众视野。 无论是关注 Tesla Optimus、Boston Dynamics Atlas，还是 Figure、Agility Robotics 等企业，如果想真正看懂人形机器人行业，掌握一些核心英文词汇都很有必要。 这些词汇不仅涉及机器人本体，还涵盖人工智能、运动控制、灵巧操作、传感器、训练方法和商业化应用。 对于希望深入了解机器人技术、阅读海外科技新闻，甚至进入机器人行业工作的人来说，下面这些英文词汇值得系统掌握。 一、机器人基础：首先分清这些核心概念 英文词汇 中文含义 说明 Humanoid Robot 人形机器人 外形或身体结构具有人类特征的机器人 Bipedal Robot 双足机器人 使用两条腿行走的机器人，不一定具有人类上半身结构 Embodied AI 具身智能 让 AI",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "人形机器人",
-      "company": "科技产业",
-      "publishedAt": "2026-10-21",
-      "importance": 76,
-      "source": {
-        "name": "兔子岛",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153103&ver=7053&signature=ujyRFkSM3HQL4hCvO6MS3DBisA5Osp6Rl0ggs94SlD5Ex9X2XZCUbhshH4BRCoF0J%2AK%2A4fdXjFb7fMUukL5I-GQQCbNcP0S19CpX9NIXheXol0jG34e%2AeFvONgJnkU4P&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "浩然哥"
-      ],
-      "wechatAccount": "兔子岛",
-      "mentionedCompanies": [],
-      "mentionedPeople": [
-        "End Effector",
-        "Robotic Hand",
-        "Motion Planning",
-        "Trajectory Planning",
-        "Inverse Kinematics"
-      ],
-      "matchedTrackingTerms": [
-        "人形机器人",
-        "Humanoid Robot"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 40,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "低可信",
-      "companyCandidateSlugs": [
-        "figure-ai"
-      ],
-      "trackSlugs": [
-        "robotics",
-        "manufacturing",
-        "track-1ccjq49",
-        "track-23sb7b"
-      ]
-    },
-    {
-      "id": "user-track-wechat-track-1hsv4v2-cc8cf8e219a13599",
-      "sourceId": "user-track-wechat-track-1hsv4v2",
-      "title": "当前猪肉营销的12种创新模式（下）",
-      "summary": "（接上期） 七、生鲜厨房模式：全员持股的“人民超市” 核心逻辑 ：以“社区生鲜厨房”为定位，聚焦家庭餐桌场景，砍掉非核心品类，集中经营肉禽、蔬果、蛋奶、粮油等食材，一站式购齐。依托全产业链，自有品牌占比超70%，以“鲜肉引流、米油稳盘、熟食提利”组合盈利。门店推行全员合伙人制，员工持股、扁平管理，以主人翁心态服务顾客。实行“肉菜不过夜”，智能配送中心保障鲜度，靠口碑与性价比形成复购，是农牧企业全产业链终端变现的有效路径。 力源生鲜厨房案例 ：桂林力源集团从1953年大米厂起步，2002年改制推行全员持股，7000多名员工成股东。旗下力源生鲜厨房在广西开出170多家直营门店，聚焦厨房场景，自有品牌占比超70%，以“鲜肉引流、米油稳盘、熟食提利”盈利。门店实行全员合伙人制，扁平管理，坚持“肉菜不过夜”，依托全产业链与智能配送保障鲜度。2024年集团营收突破460亿元，门店全部盈利，计划向大湾区扩展500家。 八、爱心食堂模式：智能设备+即烹食材 核心逻辑 ：以智能烹饪设备为核心，由企业提供设备和即烹食材，村委或社区负责运营，为老人提供营养餐服务。食堂无灶台、无厨师、无油烟，老人取食材扫码放",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "商业模式创新",
-      "company": "科技产业",
-      "publishedAt": "2026-10-21",
-      "importance": 76,
-      "source": {
-        "name": "侯韶图",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153035&ver=7053&signature=fpoyw4NxSyHSwqGULaMGyirJguHr4Af81rgPLD9bLN7r4A7JZGDz-739Cv8F6CULrtUcKyLS3SBKUZD0LZ5pzQmj5o8AsRUn6bSk0a57Bza9Lb4R4jcysHzPVRMqyqxu&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "侯韶图"
-      ],
-      "wechatAccount": "侯韶图",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "市场营销",
-        "商业模式"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 27,
-      "qualitySignals": [
-        "包含明确事件动作",
-        "未命中有效追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "relatedSources": [
-        {
-          "name": "侯韶图",
-          "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153035&ver=7053&signature=fpoyw4NxSyHSwqGULaMGyirJguHr4Af81rgPLD9bLN7EXZK1cHsuPJE2RPkFbTr85mU3mgb463CVMF-ZJhHKmiHAxVylt6X%2AA7IMOk316KCkqevcFQYYKpx1luImD3Wv&new=1",
-          "level": "媒体报道",
-          "platform": "微信",
-          "title": "当前猪肉营销的12种创新模式（上）",
-          "publishedAt": "2026-10-18"
-        }
-      ],
-      "duplicateCount": 1,
-      "eventClusterId": "dcd89c892dd1e411",
-      "trackSlugs": [
-        "track-1hsv4v2"
-      ]
-    },
-    {
-      "id": "user-track-wechat-ai-2-93c74b044d76809e",
-      "sourceId": "user-track-wechat-ai-2",
-      "title": "“AI+”轮番爆发，应用落地为王，端侧AI+物理AI开启AI叙事新周期",
-      "summary": "AI叙事切换的信号 前两年 AI 行情主线，核心围绕云端算力展开，比拼的是算力供给、卡资源；而近三个月，市场叙事明显转向， 资金重心从上游硬件供给，逐步下沉到下游 AI 应用落地 。 “AI+”各赛道轮番催化，从 AI 创新药、AI 短剧、AI 影视，再到近期热度快速抬升的物理 AI、具身智能、端侧 AI， 市场开始更看重 AI 能不能形成真实场景落地、兑现商业价值 。这一轮主线切换，也是理解当前板块行情分化的核心线索。 一、\"AI+\"轮番爆发：近三个月在炒什么？ 8月的创新药是第一个爆点。大模型从\"检索工具\"升级为能从头设计分子的系统，AI制药渗透率快速提升，医药成为AI最确定的应用出口之一。 紧接着是9月的AI短剧和AI影视——广电总局数据显示，今年前8个月上线微短剧43万部，是去年全年的13倍，其中AI剧占比超九成； AI视频已接棒编程，成为商业确定性最强的赛道 。 近期，物理AI、具身智能成为焦点，人形机器人从实验室走向工厂和客厅，Vbot机器狗这类消费级具身产品单款预售近亿元。同时，\"端侧AI\"被反复提及——中金2026展望直接判定： 端侧AI时代已经来临，今年是AI消费终端",
-      "type": "商业进展",
-      "region": "中国",
-      "sector": "AI安全",
-      "company": "科技产业",
-      "publishedAt": "2026-10-20",
-      "importance": 84,
-      "source": {
-        "name": "哔哔段公子",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153038&ver=7053&signature=6S8ueJSV7Bj0fMVPmXxb00Ru63JF%2A3jC-rtGR81dMU%2ANfZZw9CUKwyWDm6s6Jl%2ATMNwsiA8XXFiAFdHJ4HU7OYOXCyBD4tBvmvgfhB4ll%2AcTXU8YwKb3yVwS%2A9-qo%2Aqz&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "段公子"
-      ],
-      "wechatAccount": "哔哔段公子",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "端侧 AI",
-        "Token",
-        "人形机器人",
-        "具身智能"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 37,
-      "qualitySignals": [
-        "摘要命中 2 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "track-1ccjq49",
-        "ai-2"
       ]
     },
     {
@@ -19584,56 +18980,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-ai-2-069a3b33f23ad403",
-      "sourceId": "user-track-wechat-ai-2",
-      "title": "护航AI端侧安全身份认证！汇顶科技推出创新指纹+安全组合方案",
-      "summary": "随着 AI 手机/PC、AI 可穿戴、机器人、智能家居、智慧座舱等终端形态日益丰富，并不断具备更强的理解与执行能力，安全、可靠的生物识别身份认证正成为 IoT 及 AI 智能体设备的核心基础能力。顺应这一趋势，汇顶科技围绕电容、光学、超声波三大指纹识别技术路线，推出由 指纹 MoH、MoC 以及“ 指纹 MoC + 安全 eSE ”组成的多层级方案矩阵，助力客户打造更快捷、灵活和安全的身份识别体验。 指纹+安全组合 护航AI端侧安全身份认证 聚焦IoT与AI端侧应用需求，汇顶科技指纹方案在MoH与MoC两种主流架构之上，创新推出具备硬件级安全保护能力的\" 指纹MoC+安全eSE \"一站式解决方案，为终端设备客户提供更多样、更安全的定制化方案选择。 ▌指纹MoC：满足SDCP安全协议标准 MoC（Match on Chip）方案可实现指纹采集、特征提取、模板存储与识别比对在指纹模块内闭环；同时符合SDCP安全协议标准，支持一机一密，可有效保障指纹信息安全及其与主控之间的通信安全。芯片内匹配还可减少对主控算力与系统资源的占用，适合轻量化、长续航、需快速响应的IoT及AI端侧设备。 ▌指纹M",
-      "type": "产品发布",
-      "region": "中国",
-      "sector": "AI安全",
-      "company": "科技产业",
-      "publishedAt": "2026-10-19",
-      "importance": 82,
-      "source": {
-        "name": "汇顶科技",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153038&ver=7053&signature=wL9j6M-jKz2475xclghhb7rnMUp4EgDbgY3lCz4nBzu6CUtvHOE6Z4tYmiU4xgPOTg7g8dhF1loQXaGNlwGr1%2A9cxW-T0XOv01L5nd9UnI0kAuuwTsorg%2AdKyMdOnzlm&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "Goodix"
-      ],
-      "wechatAccount": "汇顶科技",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "Token"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 31,
-      "qualitySignals": [
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "robotics",
-        "track-1ccjq49",
-        "ai-2"
-      ]
-    },
-    {
       "id": "official-microsoft-d5edcab10a18dcce",
       "sourceId": "official-microsoft",
       "title": "Securing the agentic insider - The Official Microsoft Blog",
@@ -19671,92 +19017,6 @@
         "track-1ccjq49",
         "innovation-capital"
       ]
-    },
-    {
-      "id": "user-track-wechat-ai-3-f2f464f1cdec6304",
-      "sourceId": "user-track-wechat-ai-3",
-      "title": "阶跃终端的AI手机，让人想起Google Pixel未竟的事业",
-      "summary": "@松果财经原创 时间是人类最有价值的资源之一。自手机智能化以来，行业大量的硬件创新与软件算法，几乎都在服务于同一个目标：让用户盯着正面屏幕、使用手机的时间变得更长。 在技术进步的支持下，厂商们不断提升硬件配置，让手机更好玩；推荐算法以毫秒级的精度预判你的兴趣，并提供大量留住注意力的设计，比如小游戏或者后台播放。 但当AI智能体（Agent）真正介入移动终端时，一个逆向变化发生了。 今年7月，“AI六小龙”之一的阶跃星辰正式推出了全球首个大模型原生AI终端品牌STEPX（阶跃终端）。10月13日，阶跃终端发布了首款原生智能体手机STEPX Neo先行版，并于16日正式开售。 它做了一系列在传统手机厂商看来颇为“反常”的取舍：后置仅保留了实用的双摄模组；放弃了手机行业利润率最高、最能拉开价格梯度的512GB与1TB大容量存储档位，全系仅提供16GB+256GB单一版本。 但与此同时，它却在机身背面镶嵌了一块可显示任务状态的MiniLED像素副屏，在边框周围塞进了专为远场语音交互定制的六麦克风阵列、独立低功耗音频感知芯片与自研Whisper 1.0识音算法，并在3999元的整机售价里，打包附",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI / AGI",
-      "company": "科技产业",
-      "publishedAt": "2026-10-19",
-      "importance": 76,
-      "source": {
-        "name": "松果财经",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793153064&ver=7053&signature=BeS1aR7RzrfEsHyu9H1CBQ%2A-GlvJxhLpfkATiRGqxAnK27pdj2vG1fACuoAYScpglw14SADGpdVswUDhBKsebRWUEt7-hoK5PnWaXiWqZnGGmdnMVrZPvd-MI6RZ-iBX&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "松果财经"
-      ],
-      "wechatAccount": "松果财经",
-      "mentionedCompanies": [
-        "Google",
-        "字节跳动"
-      ],
-      "mentionedPeople": [
-        "Step Studio",
-        "Rick Osterloh",
-        "STEPX Neo"
-      ],
-      "matchedTrackingTerms": [
-        "Pixel",
-        "Google Pixel",
-        "智能眼镜",
-        "多模态"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T01:58:43+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T01:58:43+00:00",
-      "lastVerifiedEstimated": false,
-      "wechatSectorReassignedFrom": "AI智能终端",
-      "sourceRole": "corroboration",
-      "qualityScore": 57,
-      "qualitySignals": [
-        "标题命中 2 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "companySlugs": [
-        "bytedance",
-        "google"
-      ],
-      "companyMatches": [
-        {
-          "slug": "bytedance",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "google",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        }
-      ],
-      "companyMatch": {
-        "slug": "bytedance",
-        "method": "mentioned-company",
-        "confidence": 0.95
-      },
-      "companyCandidateSlugs": [
-        "stepfun"
-      ],
-      "trackSlugs": [
-        "ai",
-        "track-1ccjq49",
-        "ai-3"
-      ],
-      "companySlug": "bytedance"
     },
     {
       "id": "anthropic-a0595c813318ccae",
@@ -19802,144 +19062,6 @@
         "track-1ccjq49",
         "innovation-capital"
       ]
-    },
-    {
-      "id": "user-track-wechat-quantum-cead44412c2d3666",
-      "sourceId": "user-track-wechat-quantum",
-      "title": "量子计算｜Qiskit算法｜QML量子机器学习 专注量子计算、量子算法、量子机器学习、量子仿真、量子纠错与量子安全方向",
-      "summary": "量子计算｜Qiskit算法｜QML量子机器学习 专注量子计算、量子算法、量子机器学习、量子仿真、量子纠错与量子安全方向的技术流程整理、代码结构优化、模型逻辑梳理和可视化展示。 可处理方向包括：Qiskit 量子线路搭建、PennyLane 混合量子经典模型、VQE 变分量子算法、QAOA 组合优化、Quantum Kernel、QSVM、VQC、QNN、Parameterized Quantum Circuit、Quantum Feature Map、量子噪声模型、Error Mitigation、Bloch Sphere 可视化、量子态演化、Hamiltonian Simulation、OpenFermion、量子化学基态能量计算、Surface Code、Logical Qubit、Quantum Error Correction、Post-Quantum Cryptography、ML-KEM、ML-DSA、SLH-DSA、Quantum-Safe Migration 等。 常用工具包括：Python、Qiskit、PennyLane、Cirq、QuTiP、OpenFermion",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "量子计算",
-      "company": "科技产业",
-      "publishedAt": "2026-10-18",
-      "importance": 76,
-      "source": {
-        "name": "沉淀心绪的快乐星球",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793162840&ver=7053&signature=ApfUUtIEeNmSdXiYOYNsJavNyJD-3mU-NjhgQZ%2AEe1Y0Tfufb9xR-TBJBzTzwWPtcTXqCLia2bu1D74TiMNeD0aZbPcEdnNUHeG67nuLO3YYqHgNxD1Pvr49jRUPvJSO&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "沉淀心绪的快乐星球",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "量子计算",
-        "量子纠错",
-        "量子算法"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T04:38:20+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T04:38:20+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 49,
-      "qualitySignals": [
-        "标题命中 2 个追踪词"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "quantum"
-      ]
-    },
-    {
-      "id": "user-track-wechat-biotech-8ba29d215a7e20c7",
-      "sourceId": "user-track-wechat-biotech",
-      "title": "一天分析一家AI制药企业（6）：百图生科",
-      "summary": "前五家拆了英矽智能、晶泰科技、剂泰科技、分子之心、华深智药，清一色的学术创业或原生AI制药公司。今天拆第六家，路线完全不同—— 百图生科，百度创始人李彦宏亲自下场做的AI制药公司，也是国内互联网大厂跨界 AI 制药走得最远的一家。 它和字节Anew Labs可以并称大厂系AI制药双雄， 但走的路完全不一样：字节拆分出来独立融资、自己做管线；百图生科扎根百度生态，主打生命科学基础大模型，做全行业的研发基础设施。一个冲管线，一个做平台；一个独立融资估值百亿，一个低调潜行冲刺IPO。 今天把百图生科的家底拆开，看看李彦宏的AI制药梦，做到哪一步了。 01 公司标签 李彦宏藏了30年的生物梦，大厂系AI制药的标杆 百图生科2020年8月成立，李彦宏牵头发起并亲任董事长，原百度风投CEO刘维担任联合创始人兼CEO。成立初期百度相关主体持股约40%，是百度在AI生命科学领域的核心布局。 李彦宏和生物计算的渊源可以追溯到30年前。 他在美国华尔街工作时就申请过生物信息研究相关的工作，后来回国创立百度，也一直持续投入生物计算算法研究。2016年他联合捐赠设立未来科学大奖，单项奖金100万美元，重点就落",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "生物科技",
-      "company": "科技产业",
-      "publishedAt": "2026-10-18",
-      "importance": 76,
-      "source": {
-        "name": "药智观察",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793162835&ver=7053&signature=PzGS7R6KL-tH7IQgX5Cmkt1xPwy8sSyXB%2Aqv9kGJ4cn2EIm5pjW15Q%2ACPqjPq5O4DOVOYrahhQdlZhFEaupg0RPPv54iq5509JM3p3xFRwp6Kklt7vF%2AJQj8sIb1K8xu&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "药智观察"
-      ],
-      "wechatAccount": "药智观察",
-      "mentionedCompanies": [
-        "分子之心",
-        "晶泰科技",
-        "英矽智能",
-        "阿里云 / Qwen",
-        "字节跳动"
-      ],
-      "mentionedPeople": [
-        "Anew Labs",
-        "AI For Science",
-        "湖大学讲席"
-      ],
-      "matchedTrackingTerms": [
-        "AI 制药",
-        "AI制药",
-        "蛋白质",
-        "Token",
-        "AI for Science"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-28T04:38:20+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-28T04:38:20+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 50,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "companySlugs": [
-        "bytedance",
-        "xtalpi",
-        "insilico-medicine"
-      ],
-      "companyMatches": [
-        {
-          "slug": "bytedance",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "xtalpi",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "insilico-medicine",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        }
-      ],
-      "companyMatch": {
-        "slug": "bytedance",
-        "method": "mentioned-company",
-        "confidence": 0.95
-      },
-      "trackSlugs": [
-        "biotech",
-        "track-1ccjq49"
-      ],
-      "companySlug": "bytedance"
     },
     {
       "id": "official-helion-b84aeea40930fae1",
@@ -20097,52 +19219,6 @@
         "semiconductor",
         "biotech",
         "track-1ccjq49"
-      ]
-    },
-    {
-      "id": "user-track-wechat-track-mcbl4-4bb672c012ff74b0",
-      "sourceId": "user-track-wechat-track-mcbl4",
-      "title": "聚星成链 共逐空天新赛道——2026空天信息和卫星互联网创新发展大会观察",
-      "summary": "从卫星在轨织网，到北斗信号跨越山海，人类对天空的想象，正一步步变成产业现实。将仰望星空的目光落回大地，空天信息和卫星互联网产业正成为雄安新区布局未来产业、培育新质生产力的重要赛道。 新技术加速突破，新场景不断涌现，“十五五”时期的空天信息和卫星互联网产业将走向何方？雄安将如何进一步聚星成链？9月22日到23日，2026空天信息和卫星互联网创新发展大会在雄安举办，1500余位各界代表聚焦产业前沿技术与产业化落地，共探创新方向，共商发展大计。 9月22日至23日，2026空天信息和卫星互联网创新发展大会在雄安举办。图为同期举办的空天信息创新成果展示现场。河北日报记者 刘光昱摄 产业生态优化 空天“朋友圈”越来越大 2026空天信息和卫星互联网创新发展大会以“空天筑基 创启星程”为主题，现场完成产学研合作、标准化共建共识及空天信息产业链项目集中签约。其中，空天信息产业链项目集中签约尤为引人关注。 雄安新区科学园管理委员会副主任、雄安国创中心科技有限公司总经理马扬飚说，这批签约项目全部围绕卫星互联网和卫星制造展开，其中包括平台类项目，主要为了补全卫星检测等平台功能，也有载荷类企业签约，还有面向",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "空天信息",
-      "company": "科技产业",
-      "publishedAt": "2026-10-15",
-      "importance": 76,
-      "source": {
-        "name": "雄安发布",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1793137594&ver=7053&signature=epwaonmblmfi3FbjKFXslBtn0%2AQ5VCwzU4KmYyFbVDEfB8svhplfD4lUGwyz6WZZ7v3vDfaAnWUMcPcmSSxLCUPJjslCT%2A7NY9mEr0tcXStLIktp12FOZKRXHpooPS7K&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "雄安发布",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "空天信息",
-        "卫星互联网"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-27T21:38:14+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-27T21:38:14+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 42,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "track-mcbl4"
       ]
     },
     {
@@ -20611,83 +19687,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-ai-5-1fcf444e8e1333fc",
-      "sourceId": "user-track-wechat-ai-5",
-      "title": "语音AI六大方向：开源模型与课题地图",
-      "summary": "语音 AI 的六个方向都能找到公开模型和工程起点，但适合入手的问题不同：先做可测的交互与延迟基线，再决定是否投入全双工模型、语音理解或可控合成。本文把模型、运行框架、数据和评测分开，给学生与开发者一张能据此选课题、搭实验的地图。 调研截至 2026-10-11，主要核对官方 GitHub、模型卡、数据页与论文，保存了仓库版本与来源索引。这里是一组按可复现性和六方向覆盖面挑选的代表性项目，不是全部项目的排行榜。此前已有的单模型文章保留，本篇增加跨方向比较、许可核对与研究设计。 我们只实际运行了文中的 Silero VAD 组件测试；其余模型的能力、规模和发布方延迟数字来自一手资料。没有把演示效果写成生产可靠性，也没有复现全部排行榜。 完整来源索引与本机测试摘要（含固定仓库版本）： https://blog.mushroom.cv/research/ai-speech-six-frontiers-open-source.json 六个方向先看哪些开源起点？ 方向 模型或表示层 工程与验证起点 首先研究什么 全双工实时对话 Moshi、PersonaPlex、NemotronLabs Voi",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI / AGI",
-      "company": "科技产业",
-      "publishedAt": "2026-10-12",
-      "importance": 76,
-      "source": {
-        "name": "蘑菇研究 AI开源分析",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1792986299&ver=7049&signature=-Nf5me8Npw93rdoOzYywwqcC4VfDq76p5flXXekmseNyX1n-i%2ApdNCUCHP1QUsDmFusJXMXzT7nF3wSQHhCHaCrQtoqySKDboAPnYAjJi2-FAnk-30gZjS9uqpLPohrs&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "Mycelium"
-      ],
-      "wechatAccount": "蘑菇研究 AI开源分析",
-      "mentionedCompanies": [
-        "OpenAI",
-        "阿里云 / Qwen",
-        "字节跳动"
-      ],
-      "mentionedPeople": [
-        "NemotronLabs Voi",
-        "NemotronLabs VoiceChat"
-      ],
-      "matchedTrackingTerms": [],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-26T03:38:09+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-26T03:38:09+00:00",
-      "lastVerifiedEstimated": false,
-      "wechatSectorReassignedFrom": "AI语音",
-      "sourceRole": "corroboration",
-      "qualityScore": 29,
-      "qualitySignals": [
-        "包含明确事件动作",
-        "未命中有效追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "companySlugs": [
-        "bytedance",
-        "openai"
-      ],
-      "companyMatches": [
-        {
-          "slug": "bytedance",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        },
-        {
-          "slug": "openai",
-          "method": "mentioned-company",
-          "confidence": 0.95
-        }
-      ],
-      "companyMatch": {
-        "slug": "bytedance",
-        "method": "mentioned-company",
-        "confidence": 0.95
-      },
-      "trackSlugs": [
-        "ai",
-        "track-1ccjq49"
-      ],
-      "companySlug": "bytedance"
-    },
-    {
       "id": "official-biren-0ebdc58d8903938d",
       "sourceId": "official-biren",
       "title": "以赛聚才、夯实软件生态，2026壁仞科技飞翔杯SUPA编程黑客松挑战赛圆满举办",
@@ -20723,77 +19722,6 @@
       "trackSlugs": [
         "semiconductor"
       ]
-    },
-    {
-      "id": "user-track-wechat-geo-b452e135db307fcf",
-      "sourceId": "user-track-wechat-geo",
-      "title": "GEO+SEO，最快让网站上谷歌的方法",
-      "summary": "常规SEO的逻辑没毛病，但太慢了，而且现在有个问题：你排到第一，用户看完AI概览就走了，根本不点你。\\x0a谷歌的AI概览和ChatGPT这类AI搜索，在生成答案时，会优先抓取\\x26quot;结构清晰、实体明确、有权威信号\\x26quot;的内容。\\x0a\\x0a第一步：用实体优化代替关键词优化\\x0a传统SEO研究\\x26quot;香薰\\x26quot;这个词怎么布局，GEO的实体优化。\\x0a用Gemini输入：\\x26quot;请列出与\\x26#39;香薰\\x26#39;相关的所有实体，包括成分、场景、功效、人群、认证。按关联强度排序。\\x26quot;\\x0aGemini列了60多个实体，我们把这些实体全部铺到新页面的H2、H3和Schema标记里。\\x0aAI在回答\\x26quot;香薰推荐\\x26quot;时，需要调用这些实体，而我们的页面正好全都有。\\x0a\\x0a二、结构化数据：七层Schema叠加\\x0a大多数网站只部署Product Schema和FAQPage Schema。\\x0a七层Schema叠加后，AI爬虫抓取页面时，每一个信息点都能找到对应的结构化数据",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI / AGI",
-      "company": "OpenAI",
-      "publishedAt": "2026-10-09",
-      "importance": 76,
-      "source": {
-        "name": "微信公众号 · GEO",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1792262580&ver=7032&signature=9FSFgyY6xI3RQ%2A4%2ADWKe9noSbF37m7oH8zwPiC1aTSFuwYVuI-TZdnBRpLe13bvomTQE3Zq%2AAhIkSplPzG%2Ae5%2AbaYCuPCU6cxJhAmj1XS2hkIGkyGPEJZ-sNcwaH6mFw&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "微信公众号 · GEO",
-      "mentionedCompanies": [
-        "OpenAI"
-      ],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "GEO",
-        "ChatGPT"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-10-17T18:32:53+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-10-17T18:32:53+00:00",
-      "lastVerifiedEstimated": false,
-      "wechatSectorReassignedFrom": "GEO",
-      "sourceRole": "corroboration",
-      "qualityScore": 31,
-      "qualitySignals": [
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "低可信",
-      "companySlugs": [
-        "openai"
-      ],
-      "companyMatches": [
-        {
-          "slug": "openai",
-          "method": "structured-company",
-          "confidence": 0.97
-        }
-      ],
-      "companyMatch": {
-        "slug": "openai",
-        "method": "structured-company",
-        "confidence": 0.97
-      },
-      "companyCandidateSlugs": [
-        "google"
-      ],
-      "trackSlugs": [
-        "ai",
-        "track-1ccjq49",
-        "geo",
-        "innovation-capital"
-      ],
-      "companySlug": "openai"
     },
     {
       "id": "official-anthropic-4e66a7e453a3193b",
@@ -21431,55 +20359,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-track-1ccjq49-38ee7f34138dfff8",
-      "sourceId": "user-track-wechat-track-1ccjq49",
-      "title": "深度梳理：天使投资、风险投资（VC）与私募股权投资（PE）的核心区别",
-      "summary": "深度梳理：天使投资、风险投资（VC）与私募股权投资（PE）的核心区别 0 1 前言 在一级市场股权投资体系中，天使投资、风险投资（VC）、私募股权投资（PE）是三类最主流的投资方式。从广义定义来看，三者均归属风险投资范畴，统一被定义为创业投资，核心均为通过权益投资方式赋能创业企业成长、分享企业发展红利。 从狭义专业维度区分，私募股权投资（PE）的概念范畴更广，核心投资标的为非上市企业股权，因此天然覆盖天使投资与风险投资。行业最主流的划分标准以 企业生命周期阶段 为核心依据：天使投资聚焦企业种子期，风险投资聚焦企业早期与成长期，私募股权投资主要布局企业成熟期及Pre-IPO阶段。三者的差异不仅体现在投资时间节点上，更在投资主体、资金规模、资金来源、投资逻辑、风控标准与退出路径等方面存在显著区别。 0 2 天使投资核心定义、特点及与私募股权投资（PE）的区别 （一）天使投资起源与定义 “天使投资”概念最早起源于美国纽约百老汇，最初用于形容为舞台演出提供资金资助、承担高风险的富裕出资人，后续逐步延伸至资本市场，成为早期初创企业融资的核心方式。 现阶段的天使投资，主要指个人自由投资者或非正式投",
-      "type": "产业投资",
-      "region": "中国",
-      "sector": "风险投资",
-      "company": "科技产业",
-      "publishedAt": "2026-09-29",
-      "importance": 84,
-      "source": {
-        "name": "达睿Consult",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1790743983&ver=6997&signature=oSrXvsn0CNdNosxUDCcr9meLWOLwVcQmm03MMbCDkzvXv2H2NAiugLFA605NPo9I3kq8dJkmp%2ATmy6VOHTq3v-0bChvT%2AzMAH2Z5priiZ3fWiMGUxLLGxWCunuk6XpZ8&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "达睿Consult",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "风险投资",
-        "退出",
-        "Pre-IPO",
-        "IPO"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-09-30T04:46:32+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-09-30T04:46:32+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 50,
-      "qualitySignals": [
-        "标题命中 1 个追踪词",
-        "摘要命中 1 个追踪词",
-        "包含明确事件动作"
-      ],
-      "qualityStatus": "可用",
-      "trackSlugs": [
-        "track-1ccjq49"
-      ]
-    },
-    {
       "id": "official-helion-0a139255a7eb88ec",
       "sourceId": "official-helion",
       "title": "Building the foundations for fusion at scale",
@@ -21856,57 +20735,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-ai-4-26a83c32cb59b93d",
-      "sourceId": "user-track-wechat-ai-4",
-      "title": "CPU相关的接口芯片—内存接口（澜起科技） 网络接入（裕太微、盛科通信）供电系统（杰华特、圣邦股份）助接口（纳芯微）",
-      "summary": "一颗CPU在AI服务器中需要大量配套接口芯片才能正常工作，且AI Agent时代CPU价值量提升→接口芯片同步受益。 一、接口芯片全景：CPU周边需要哪些接口芯片？ 表格 接口芯片类型 功能角色 与CPU的关系 内存接口芯片（MRCD/MDB/CKD） CPU与DDR5内存之间的缓冲器，解决高速信号完整性问题 ✅ 与CPU深度绑定 ——每根内存条标配，CPU越强、内存通道越多→用量越大 PCIe Retimer芯片 延长PCIe高速信号的有效传输距离，GPU/SSD/网卡与CPU互联的关键中继 ✅ AI服务器必配 ——Rubin/昇腾每台需8~16颗 PCIe Switch芯片 PCIe通道扩展与交换，让更多外设挂载到CPU上 ✅ 超节点必需 ——1个CPU外挂多个GPU需要PCIe Switch CXL控制器芯片 内存池化/内存语义互联，CPU与加速器间的低延迟互联 ✅ Agent时代增量 ——内存墙问题的核心解决方案 以太网PHY芯片 物理层信号转换，CPU接入网络的第一道关口 ✅ 每台服务器标配 ——柜内短距铜缆互联 多相电源/DrMOS（VRM） CPU供电核心——将主板电压转",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI网络通信",
-      "company": "科技产业",
-      "publishedAt": "2026-09-22",
-      "importance": 76,
-      "source": {
-        "name": "行走在明暗缝隙间",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1790744027&ver=6997&signature=cvgZ79jLXhreuOMkHqP2tIQuwIy2E%2Abh2vfzbgImfzxwSIcSFRJ3GlcJ2Yke8vaTWSXdu9AmA7SBHhh9GUqTE%2AqusB525moq69kxvt%2AjOWp9xwkanIdmqJampVoDBJTv&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "authors": [
-        "行走在明暗缝隙间"
-      ],
-      "wechatAccount": "行走在明暗缝隙间",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "PCIe Retimer",
-        "PCIe 6.0",
-        "DDR5"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-09-30T04:46:32+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-09-30T04:46:32+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 31,
-      "qualitySignals": [
-        "摘要命中 2 个追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "ai",
-        "track-1ccjq49",
-        "ai-4"
-      ]
-    },
-    {
       "id": "xai-29587b3b60d4706d",
       "sourceId": "xai",
       "title": "Introducing Grok 4.7",
@@ -22262,51 +21090,6 @@
       ]
     },
     {
-      "id": "user-track-wechat-track-1wmwa8m-f06d8133ab94be97",
-      "sourceId": "user-track-wechat-track-1wmwa8m",
-      "title": "健康医疗科技学院 ｜ 健康医疗科技学院赴三水南山镇陈心陶纪念医院开展基地授牌与实习对接工作",
-      "summary": "深化校地协同育人 赋能学生成人成才 健康医疗科技学院 为持续推进产教融合、校企协同育人，夯实人才培养实践根基，拓宽学生实习实训与就业发展渠道，近日，健康医疗科技学院杨振邦书记带队赴佛山市三水区南山镇陈心陶纪念医院，顺利开展校外实践与就业基地合作授牌仪式，并完成首批驻点实习学生对接工作，推动院校合作落地走实、见行见效。 深度座谈，共探医校协同育人路径 授牌仪式上，杨振邦书记与医院党支部书记、副院长覃娟，副院长陈武镇等相关负责人深入座谈交流。双方围绕实践教学落地、学生实习管理、人才定向培养、就业精准对接、师资交流共建等核心议题展开细致研讨。杨振邦书记介绍了学院办学特色、专业建设、人才培养方案及学生培养成果，他表示，基层医疗是健康服务与管理人才成长的重要沃土，学院始终坚持“以实践促成长、以就业为导向”的育人理念，希望以此次基地共建为契机，依托医院优质医疗资源与真实临床场景，补齐学生实操能力短板，提升学生岗位适配度与职业素养。同时，期待双方深化长期战略合作，搭建常态化育人就业平台，实现校企资源共享、优势互补、互利共赢，为基层健康事业输送高素质应用型人才。 院方赋能，做实实习带教各项保障 医院负",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "医疗科技",
-      "company": "科技产业",
-      "publishedAt": "2026-09-18",
-      "importance": 76,
-      "source": {
-        "name": "广东东软学院健康医疗科技学院",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1790728157&ver=6997&signature=%2Aq3Osxyow4gqZc3JFyk2%2AfGr9WGMOAHOxrSwcdSY8oNPZvyw2dK24jLPYj7xEvo1jqKN191pLCKagUElljHS7c2Gm9Q7CyEpeQ4JFNK-p0UU-gqZtUPu96hU2rCoyeID&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "广东东软学院健康医疗科技学院",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "医疗科技"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-09-30T00:20:26+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-09-30T00:20:26+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 25,
-      "qualitySignals": [
-        "包含明确事件动作",
-        "未命中有效追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "track-1wmwa8m"
-      ]
-    },
-    {
       "id": "official-quantumctek-4fbda3ec83c123b9",
       "sourceId": "official-quantumctek",
       "title": "合肥国盾量子入选星火科技馆试点名单_国盾量子 – 量子科技 产业报国",
@@ -22386,51 +21169,6 @@
         "robotics",
         "track-1ccjq49",
         "innovation-capital"
-      ]
-    },
-    {
-      "id": "user-track-wechat-manufacturing-35e935b0fa0756e1",
-      "sourceId": "user-track-wechat-manufacturing",
-      "title": "智能制造学院｜2026-2027学年工业软件应用微专业招生简章",
-      "summary": "2026-2027学年工业软件应用微专业招生简章 智能制造学院 01 微专业介绍 工业软件是支撑智能制造、数字化设计与制造业转型升级的重要基础，是推动制造业 高端化、智能化、数字化 发展的关键技术载体。 工业软件应用微专业依托广东理工学院智能制造学院建设， 联合深圳市讯方技术股份有限公司 开展校企协同育人，面向制造业数字化转型和国产工业软件发展需求，聚焦工业软件应用、电路设计与仿真、工程项目实践及数字化技术服务等领域，构建“ 理论学习—软件应用—项目实践—能力提升 ”相衔接的培养体系。 微专业注重 专业知识与工程实践深度融合 ，通过系统化课程学习和项目训练，使学生掌握 国产工业软件 的基本理论、核心技术及典型应用方法，提升工业软件应用、工程设计、项目实施和技术服务能力，培养适应智能制造与工业数字化发展需求的高素质复合型应用人才，为学生拓展专业能力边界、提升就业竞争力和职业发展潜力提供有力支撑。 02 培养目标 本微专业立足制造业 数字化、智能化 转型需求，以工业软件应用能力和工程实践能力培养为核心，着力培养具有较强 软件应用能力 、 工程实践能力 、 创新意识和数字化思维 的复合型技术",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "智能制造",
-      "company": "科技产业",
-      "publishedAt": "2026-09-17",
-      "importance": 76,
-      "source": {
-        "name": "广理工智能制造学院",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1790743963&ver=6997&signature=eEjsm-R3Ntqs6nLeTxphzEjaHE%2A4aXbWxEK-beN%2AfgiMrVhO4IUxCkIfpi7AxUynxJ4Wd7FmV-9or-SKRB5gYduy4Vy5McJxgjrxfqgjkDgv5MANGuF7dSqJsq6vYSPy&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "广理工智能制造学院",
-      "mentionedCompanies": [],
-      "mentionedPeople": [],
-      "matchedTrackingTerms": [
-        "智能制造",
-        "工业软件"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-09-30T04:46:32+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-09-30T04:46:32+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 34,
-      "qualitySignals": [
-        "标题命中 1 个追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "manufacturing"
       ]
     },
     {
@@ -23422,62 +22160,6 @@
       },
       "trackSlugs": [
         "semiconductor"
-      ]
-    },
-    {
-      "id": "user-track-wechat-ai-7-fb95a8379079db8a",
-      "sourceId": "user-track-wechat-ai-7",
-      "title": "四川音乐学院“AI音乐生成与制作”微专业招生简章",
-      "summary": "四川音乐学院 “AI音乐生成与制作” 微专业 招生简章 专业介绍 四川音乐学院“AI音乐生成与制作”微专业由音乐工程系牵头，联合民乐系共同建设。微专业依托音乐工程系在录音艺术、电子音乐作曲、音乐制作、音乐智能技术、数字音频技术等方面的教学优势，结合民乐系在民族音乐与传统器乐教学方面的专业资源，面向人工智能与音乐产业深度融合的发展趋势，培养具备音乐审美、AI工具应用能力和产业实践意识的复合型、应用型人才。 本微专业围绕AI音乐生成、提示词设计、音乐软件应用、AIGC工具部署及民族音乐数字化等内容展开教学，帮助学生掌握AI时代音乐创作与制作的新方法，提升其在音乐内容生产、商业编曲、影视游戏配乐、短视频音乐及传统音乐数字化等领域的实践能力。 培养目标 通过系统学习，学生能够了解AI音乐的发展脉络、基本原理、应用场景及行业趋势，掌握AI音乐软件使用、音乐风格审美分析、提示词设计、AIGC工具应用与基础部署等能力，并能结合传统音乐制作、商业编曲和民族音乐数字化等方向，完成具有一定艺术质量和应用价值的音乐作品或项目方案。 1. 知识目标：掌握AI音乐基础理论与操作、音乐风格审美、提示词设计、AIG",
-      "type": "公司动态",
-      "region": "中国",
-      "sector": "AI音乐创作与产业发展",
-      "company": "科技产业",
-      "publishedAt": "2026-09-05",
-      "importance": 76,
-      "source": {
-        "name": "四川音乐学院音乐工程系",
-        "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1789173551&ver=6961&signature=pyDJiimIwwPOROoFnWDdeYd3c1niWdUFawnGVEW4KAaRa-uxC1W3Yb0hWvyc2PK4bqK0HxkLvDXMT2Sn7IPsxiB2vZ-vIrTXYr2219WapzzZmv4aHthdrpK1F%2AK7a7Rr&new=1",
-        "level": "媒体报道",
-        "platform": "微信",
-        "evidenceGrade": "C",
-        "evidenceLabel": "专业媒体/数据库",
-        "evidencePolicy": "作为媒体或数据库报道使用，重大资本事实宜交叉核验",
-        "sourceRole": "corroboration",
-        "sourceRoleLabel": "独立交叉验证来源"
-      },
-      "wechatAccount": "四川音乐学院音乐工程系",
-      "mentionedCompanies": [],
-      "mentionedPeople": [
-        "享受国务院",
-        "硕士生导师",
-        "四川音乐学",
-        "电子音乐作",
-        "副教授",
-        "本硕作曲",
-        "二级",
-        "院音乐声学"
-      ],
-      "matchedTrackingTerms": [
-        "AI音乐",
-        "ai音乐生成"
-      ],
-      "wechatContentMode": "original-page",
-      "wechatDiscoveryProvider": "sogou-weixin",
-      "firstSeenAt": "2026-09-12T00:31:49+00:00",
-      "firstSeenEstimated": false,
-      "lastVerifiedAt": "2026-09-12T00:31:49+00:00",
-      "lastVerifiedEstimated": false,
-      "sourceRole": "corroboration",
-      "qualityScore": 34,
-      "qualitySignals": [
-        "标题命中 1 个追踪词"
-      ],
-      "qualityStatus": "低可信",
-      "trackSlugs": [
-        "fusion",
-        "track-1ccjq49",
-        "ai-7"
       ]
     },
     {
@@ -54674,9 +53356,9 @@
     {
       "id": "user-track-wechat-aitopics-ai",
       "name": "新智元",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 11,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 2,
@@ -54709,14 +53391,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-aitopics-robotics",
       "name": "新智元",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 21,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 2,
@@ -54749,7 +53432,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-biotech",
@@ -54844,10 +53528,10 @@
     {
       "id": "user-track-wechat-chipmaster-semiconductor",
       "name": "芯师爷",
-      "status": "ok",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
-      "failed": 0,
+      "accepted": 0,
+      "failed": 1,
       "platform": "官方网站",
       "publicIndexPagesFetched": 1,
       "publicIndexPagesFailed": 0,
@@ -54877,14 +53561,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-deeptechchina-ai",
       "name": "DeepTech深科技",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 1,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 1,
@@ -54915,14 +53600,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 1.0,
       "dropRate": 0.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-deeptechchina-biotech",
       "name": "DeepTech深科技",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 1,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 1,
@@ -54953,14 +53639,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 1.0,
       "dropRate": 0.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-deeptechchina-materials",
       "name": "DeepTech深科技",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 1,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 1,
@@ -54991,14 +53678,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 1.0,
       "dropRate": 0.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-deeptechchina-quantum",
       "name": "DeepTech深科技",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 1,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 1,
@@ -55029,7 +53717,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 1.0,
       "dropRate": 0.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-energy",
@@ -55216,9 +53905,9 @@
     {
       "id": "user-track-wechat-gg-robot-robotics",
       "name": "高工机器人",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 8,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 2,
@@ -55251,7 +53940,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-icbank-semiconductor",
@@ -55300,10 +53990,10 @@
     {
       "id": "user-track-wechat-icsmart-semiconductor",
       "name": "芯智讯",
-      "status": "ok",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
-      "failed": 0,
+      "accepted": 0,
+      "failed": 1,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 1,
       "publicIndexPagesFailed": 0,
@@ -55333,7 +54023,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-ijiwei-semiconductor",
@@ -55608,9 +54299,9 @@
     {
       "id": "user-track-wechat-qbitai-ai",
       "name": "量子位",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 9,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 2,
@@ -55643,14 +54334,15 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-qbitai-robotics",
       "name": "量子位",
-      "status": "partial",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
+      "accepted": 0,
       "failed": 9,
       "platform": "搜狐号",
       "publicIndexPagesFetched": 2,
@@ -55683,7 +54375,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-track-wechat-quantum",
@@ -56378,10 +55071,10 @@
     {
       "id": "user-track-wechat-zhidx-semiconductor",
       "name": "芯东西",
-      "status": "ok",
+      "status": "error",
       "scanned": 1,
-      "accepted": 1,
-      "failed": 0,
+      "accepted": 0,
+      "failed": 1,
       "platform": "官方网站",
       "publicIndexPagesFetched": 1,
       "publicIndexPagesFailed": 0,
@@ -56411,7 +55104,8 @@
       "publicationRate": 0.0,
       "duplicateRate": 0.0,
       "dropRate": 1.0,
-      "lastAttemptAt": "2026-12-04T13:56:50+00:00"
+      "lastAttemptAt": "2026-12-04T13:56:50+00:00",
+      "error": "Proxy/index records removed; awaiting original WeChat page"
     },
     {
       "id": "user-x-anthropicai",
@@ -57618,5 +56312,12 @@
     "healthySourceCount": 225,
     "failedSourceCount": 87,
     "retainedPreviousSourceCount": 43
+  },
+  "wechatIngestion": {
+    "generatedAt": "2026-12-04T14:12:10+00:00",
+    "acceptedArticles": 0,
+    "fullTextArticles": 0,
+    "indexOnlyArticles": 0,
+    "removedProxyRecords": 22
   }
 }
