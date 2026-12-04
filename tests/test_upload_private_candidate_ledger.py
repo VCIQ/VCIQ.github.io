@@ -431,6 +431,29 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
         self.assertEqual(len(runner.calls), 1)
         self.assertFalse(self.receipt.exists())
 
+    def test_capacity_measurement_is_offline_and_does_not_need_credentials(self):
+        out = io.StringIO()
+        with patch.object(upload, "PsqlArchiveClient", side_effect=AssertionError("database contacted")), \
+                patch("sys.stdout", out):
+            self.assertEqual(upload.main(["--ledger", str(self.ledger), "--measure-capacity"]), 0)
+        receipt = json.loads(out.getvalue())
+        self.assertTrue(receipt["fitsCompressedBudget"])
+        self.assertFalse(receipt["databaseContacted"])
+        self.assertFalse(receipt["publicationVerified"])
+        self.assertNotIn(PASSWORD, out.getvalue())
+
+    def test_capacity_rejection_distinguishes_size_from_invalid_evidence(self):
+        client, runner = self.client([])
+        with patch.object(store, "MAX_COMPRESSED_BYTES", 10):
+            with self.assertRaisesRegex(upload.ArchiveUploadError, "compressed capacity exceeded"):
+                upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(runner.calls, [])
+        self.assertFalse(self.receipt.exists())
+        self.ledger.write_bytes(b"not a prepared ledger")
+        with self.assertRaisesRegex(upload.ArchiveUploadError, "prepared ledger validation failed"):
+            upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(runner.calls, [])
+
     def test_missing_client_is_a_safe_configuration_failure(self):
         with patch.object(upload.shutil, "which", return_value=None):
             with self.assertRaisesRegex(upload.ArchiveUploadError, "psql client is required"):

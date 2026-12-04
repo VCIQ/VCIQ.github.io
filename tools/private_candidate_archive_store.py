@@ -88,8 +88,17 @@ def _validate_ledger(data: bytes) -> tuple[dict, int]:
     return copy.deepcopy(binding), checked["articleCount"]
 
 
-def prepare_archive_payload(ledger_bytes: bytes) -> dict:
-    """Return validated, deterministic, bounded bytes and query metadata."""
+class ArchiveCapacityError(ValueError):
+    """Fixed-label capacity rejection; never includes private ledger content."""
+
+    def __init__(self, raw_size: int, compressed_size: int):
+        self.raw_size = raw_size
+        self.compressed_size = compressed_size
+        super().__init__("compressed archive exceeds capacity")
+
+
+def _encode_prepared_ledger(ledger_bytes: bytes) -> tuple[dict, int, bytes]:
+    """Validate and encode without dropping records or changing the format."""
     if not isinstance(ledger_bytes, bytes):
         raise ValueError("ledger input must be bytes")
     binding, article_count = _validate_ledger(ledger_bytes)
@@ -98,7 +107,26 @@ def prepare_archive_payload(ledger_bytes: bytes) -> dict:
     # gzip.compress header delegation. Identical ledger bytes have one encoding.
     with gzip.GzipFile(fileobj=buffer, mode="wb", compresslevel=9, mtime=0, filename="") as handle:
         handle.write(ledger_bytes)
-    compressed = buffer.getvalue()
+    return binding, article_count, buffer.getvalue()
+
+
+def measure_archive_capacity(ledger_bytes: bytes) -> dict:
+    """Emit aggregate sizes only; measurement never uploads or publishes."""
+    _, article_count, compressed = _encode_prepared_ledger(ledger_bytes)
+    return {
+        "rawSizeBytes": len(ledger_bytes),
+        "compressedSizeBytes": len(compressed),
+        "compressedLimitBytes": MAX_COMPRESSED_BYTES,
+        "articleCount": article_count,
+        "fitsCompressedBudget": 0 < len(compressed) <= MAX_COMPRESSED_BYTES,
+    }
+
+
+def prepare_archive_payload(ledger_bytes: bytes) -> dict:
+    """Return validated, deterministic, bounded bytes and query metadata."""
+    binding, article_count, compressed = _encode_prepared_ledger(ledger_bytes)
+    if len(compressed) > MAX_COMPRESSED_BYTES:
+        raise ArchiveCapacityError(len(ledger_bytes), len(compressed))
     _size(len(compressed), MAX_COMPRESSED_BYTES)
     return {
         "raw_sha256": hashlib.sha256(ledger_bytes).hexdigest(),

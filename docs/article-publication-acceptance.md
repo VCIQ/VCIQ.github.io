@@ -286,3 +286,32 @@ public verification; three further tests cover the discovered attribution bug.
 The deployed site still uses the prior production path. No public candidate
 payload, new source registration, financing/Gold change or production rollout
 is represented by this receipt.
+
+
+### Production-scale archive capacity check (December 4)
+
+Production run 1085 (47317658811) passed credential preflight, crawl,
+deterministic retention and quality validation, then stopped before pushing
+with a generic archive-input/evidence failure. The crawler reported 1,099
+incoming occurrences and an intermediate 846-article snapshot. The failed
+runner did not publish a recoverable ledger artifact. Database metadata
+still showed only the two earlier pilot archives (compressed sizes
+141,351–141,965 bytes). The application and database both cap each
+compressed archive at 1,048,576 bytes. The failed run's actual size and
+root cause are not known.
+
+Keep the production switch false. The new nonpublishing capacity workflow
+captures a fresh news batch on an isolated runner, applies the existing
+retention and validation sequence, binds a local-only commit, and measures
+the exact deterministic gzip size without connecting to PostgreSQL.
+It emits only aggregate size/count/fit values and deletes temporary
+evidence on exit. It does not use production archive secrets, publish
+artifacts, push a commit, deploy Pages, or certify production readback.
+A fresh sample cannot reconstruct the failed run.
+
+The uploader now distinguishes size rejection, prepared-ledger validation,
+local input/output and remote restore failures without printing raw data
+or exceptions. Existing size, reconciliation, TLS, identity, and append-only
+constraints remain unchanged. A capacity increase, if supported by the
+measured evidence, must be reviewed together with the database limit and
+transport budget; never omit evidence to make a ledger fit.

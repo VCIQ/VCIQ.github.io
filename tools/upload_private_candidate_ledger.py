@@ -36,8 +36,8 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 from .article_candidate_ledger import private_ledger_path
 from .inspect_candidate_ledger_archive import _owner_only, _read_private_file
 from .private_candidate_archive_store import (
-    MAX_COMPRESSED_BYTES, TABLE, build_insert_sql, build_select_sql,
-    prepare_archive_payload, restore_archive_row, restore_archive_to_file,
+    MAX_COMPRESSED_BYTES, TABLE, ArchiveCapacityError, build_insert_sql, build_select_sql,
+    measure_archive_capacity, prepare_archive_payload, restore_archive_row, restore_archive_to_file,
 )
 
 EXPECTED_ROLE = "vciq_archive_writer"
@@ -414,12 +414,28 @@ def _write_receipt(path: Path, receipt: dict) -> None:
 def upload_ledger(ledger: Path, restore_dir: Path, receipt_path: Path, *,
                   client: PsqlArchiveClient) -> dict:
     """Only a separately fetched, exact-byte restored ledger earns a receipt."""
-    ledger = private_ledger_path(ledger)
-    original = _read_private_file(ledger)
+    try:
+        ledger = private_ledger_path(ledger)
+        original = _read_private_file(ledger)
+    except (OSError, ValueError, TypeError):
+        raise ArchiveUploadError("archive ledger read or permissions failed") from None
     original_sha = hashlib.sha256(original).hexdigest()
-    payload = prepare_archive_payload(original)
-    restore_path = _private_output(Path(restore_dir) / (original_sha + ".json"))
-    receipt_path = _private_output(receipt_path)
+    try:
+        payload = prepare_archive_payload(original)
+    except ArchiveCapacityError as exc:
+        raise ArchiveUploadError(
+            f"archive compressed capacity exceeded: rawBytes={exc.raw_size}, "
+            f"compressedBytes={exc.compressed_size}, limitBytes={MAX_COMPRESSED_BYTES}"
+        ) from None
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive prepared ledger validation failed") from None
+    try:
+        restore_path = _private_output(Path(restore_dir) / (original_sha + ".json"))
+        receipt_path = _private_output(receipt_path)
+    except ArchiveUploadError:
+        raise
+    except (OSError, ValueError, TypeError):
+        raise ArchiveUploadError("archive private output configuration failed") from None
     if receipt_path in {ledger, restore_path}:
         raise ArchiveUploadError("archive receipt must be separate from ledger files")
     if payload["raw_sha256"] != original_sha:
@@ -429,13 +445,20 @@ def upload_ledger(ledger: Path, restore_dir: Path, receipt_path: Path, *,
     # A distinct subprocess/connection must read the committed row, including
     # ON CONFLICT retries. An INSERT response is never used as restore evidence.
     readback = client.read(original_sha)
-    restored = restore_archive_row(readback)
+    try:
+        restored = restore_archive_row(readback)
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive remote readback validation failed") from None
     if (readback["raw_sha256"] != original_sha
             or hashlib.sha256(restored).hexdigest() != original_sha
             or restored != original):
         raise ArchiveUploadError("archive readback differs from the original ledger")
-    restore_archive_to_file(readback, restore_path)
-    if _read_private_file(restore_path) != original:
+    try:
+        restore_archive_to_file(readback, restore_path)
+        restored_file = _read_private_file(restore_path)
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive private restore failed") from None
+    if restored_file != original:
         raise ArchiveUploadError("archive restored file differs from the original ledger")
     receipt = {
         "schemaVersion": 1, "kind": "private-candidate-archive-upload",
@@ -456,8 +479,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--restore-dir", type=Path)
     parser.add_argument("--receipt", type=Path)
-    parser.add_argument("--check-connection", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check-connection", action="store_true")
+    modes.add_argument("--measure-capacity", action="store_true")
     args = parser.parse_args(argv)
+    if args.measure_capacity:
+        if not args.ledger or args.restore_dir or args.receipt:
+            parser.error("--measure-capacity requires only --ledger")
+        try:
+            ledger = private_ledger_path(args.ledger)
+            result = measure_archive_capacity(_read_private_file(ledger))
+        except (OSError, ValueError, KeyError, TypeError):
+            print(json.dumps({"kind": "private-archive-capacity-check",
+                              "status": "invalid-prepared-ledger",
+                              "publicationVerified": False}))
+            return 1
+        print(json.dumps({"kind": "private-archive-capacity-check", **result,
+                          "databaseContacted": False, "publicationVerified": False},
+                         sort_keys=True))
+        return int(not result["fitsCompressedBudget"])
     if args.check_connection:
         if any((args.ledger, args.restore_dir, args.receipt)):
             parser.error("--check-connection cannot be combined with upload paths")
