@@ -162,6 +162,8 @@ def main(argv=None) -> int:
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--ledger", type=Path)
     modes.add_argument("--archive-sha256")
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Return nonzero after the safe report unless exact parser coverage is complete")
     args = parser.parse_args(argv)
     try:
         if args.ledger:
@@ -173,10 +175,10 @@ def main(argv=None) -> int:
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         print("Private coverage audit failed: invalid or unavailable evidence", file=sys.stderr)
         return 1
-    # An observed coverage gap is a successful diagnostic, not a passing
-    # coverage gate. Only the explicit completeness flag represents coverage.
+    # Historical diagnosis remains successful when it finds a gap. Production
+    # callers opt into a strict gate, after receiving the same safe summary.
     print(json.dumps(result, ensure_ascii=False, sort_keys=True))
-    return 0
+    return int(args.require_complete and result.get("exactParserCoverageComplete") is not True)
 
 
 if __name__ == "__main__":

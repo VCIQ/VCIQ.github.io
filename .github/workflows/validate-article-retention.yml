@@ -8,6 +8,15 @@ on:
       - "tools/source_evidence.py"
       - "tools/professional_media_sources.py"
       - "tools/source_portfolio.py"
+      - "tools/core_official_adapters.py"
+      - "tools/toutiao_public_feed.py"
+      - "tools/wechat_public_sources.py"
+      - "tools/wechat_registry_bridge.py"
+      - "tools/wechat_sogou_bridge.py"
+      - "tools/wechat_original_redirect_bridge.py"
+      - "tests/test_core_official_raw_evidence.py"
+      - "tests/test_toutiao_raw_evidence.py"
+      - "tests/test_wechat_raw_evidence.py"
       - "tools/generic_web_sources.py"
       - "tools/robust_web_fallback.py"
       - "tools/search_index_feed_redirects.py"
@@ -120,6 +129,8 @@ jobs:
         run: python -m unittest tests.test_audit_tls_preflight tests.test_search_query_recall tests.test_native_route_inventory tests.test_native_route_reuse tests.test_native_reuse_retention
       - name: Test structured parser evidence with offline responses
         run: python -m unittest tests.test_structured_parser_evidence
+      - name: Test official, Toutiao and WeChat parser evidence with offline responses
+        run: python -m unittest tests.test_core_official_raw_evidence tests.test_toutiao_raw_evidence tests.test_wechat_raw_evidence
       - name: Test final publication binding, private storage and page verification
         run: python -m unittest tests.test_archive_candidate_ledger tests.test_finalize_candidate_ledger tests.test_private_candidate_archive_store tests.test_article_publication_verification tests.test_upload_private_candidate_ledger tests.test_finalize_terminal_candidate_ledger tests.test_frequent_refresh_retention_workflow tests.test_article_publication_handoff tests.test_entity_resolution_workflow tests.test_company_candidate_onboarding_publication tests.test_research_agent_publication_handoff tests.test_pages_workflow
       - name: Test read-only archive coverage diagnostics

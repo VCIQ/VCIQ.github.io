@@ -13,8 +13,9 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 try:
-    from . import wechat_url_compat
+    from . import article_candidate_ledger, wechat_url_compat
 except ImportError:
+    import article_candidate_ledger
     import wechat_url_compat
 
 WECHAT_HOST = "mp.weixin.qq.com"
@@ -163,12 +164,20 @@ def install(wechat: Any, bridge: Any) -> None:
         **kwargs: Any,
     ) -> dict[str, Any] | None:
         if not is_direct_wechat_url(url):
+            article_candidate_ledger.record_html_attempt(
+                str(spec.get("id") or ""), kwargs.get("audit_ordinal", 1), str(url),
+                "original-url-not-allowed", parser="wechat-original-url-guard",
+            )
             return None
         article = original_parse(spec, url, body, crawler, **kwargs)
         if not article:
             return None
         source = article.get("source")
         if not isinstance(source, dict) or not is_direct_wechat_url(str(source.get("url", ""))):
+            article_candidate_ledger.record_adapter(
+                "wechat-original-url-guard", str(spec.get("id") or ""),
+                kwargs.get("audit_ordinal", 1), article, "parsed-original-url-not-allowed",
+            )
             return None
         article["wechatContentMode"] = "original-page"
         return article

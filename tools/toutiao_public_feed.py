@@ -18,6 +18,11 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
+try:
+    from . import article_candidate_ledger
+except ImportError:
+    import article_candidate_ledger
+
 FEED_ENDPOINT = "https://www.toutiao.com/api/pc/feed/"
 REFERER = "https://www.toutiao.com/"
 BROWSER_USER_AGENT = (
@@ -141,6 +146,8 @@ def _row_article(
     row: dict[str, Any],
     spec: dict[str, Any],
     crawler: Any,
+    *,
+    ordinal: int = 1,
 ) -> dict[str, Any] | None:
     title = crawler.clean_title(str(row.get("title") or ""))
     summary = crawler.strip_html(
@@ -148,7 +155,18 @@ def _row_article(
     )
     url = _canonical_url(row)
     published_at = _published_at(row, crawler)
+
+    def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+        # This is the decoded HTTP-row parser, including reuse of cached rows;
+        # outer source deduplication and caps keep their existing behavior.
+        article_candidate_ledger.record_raw(
+            str(spec.get("id") or ""), ordinal, title, url, reason, article,
+            parser="toutiao-pc-feed-json",
+        )
+
     if not title or len(title) < 6 or not url or not published_at:
+        audit("missing-title" if not title else "short-title" if len(title) < 6
+              else "missing-url" if not url else "invalid-or-missing-date")
         return None
     if not crawler._matches_keywords(
         title,
@@ -156,6 +174,7 @@ def _row_article(
         spec.get("keywords", []),
         title_only=bool(spec.get("strictTitleKeywords")),
     ):
+        audit("keyword-mismatch")
         return None
     if not crawler._matches_required_keywords(
         title,
@@ -163,9 +182,10 @@ def _row_article(
         spec.get("requiredKeywords", []),
         title_only=bool(spec.get("strictRequiredTitleKeywords")),
     ):
+        audit("required-keyword-mismatch")
         return None
     source_name = crawler.clean_text(str(row.get("source") or spec.get("name") or "今日头条"))
-    return crawler._external_article(
+    article = crawler._external_article(
         spec,
         title=title,
         summary=summary or f"{source_name} 在今日头条发布相关公开信息，完整内容见原文。",
@@ -175,6 +195,8 @@ def _row_article(
         source_level=spec.get("sourceLevel", "媒体报道"),
         platform="今日头条",
     )
+    audit("parser-accepted", article)
+    return article
 
 
 def crawl_toutiao_source(
@@ -198,7 +220,7 @@ def crawl_toutiao_source(
             continue
         for row in rows:
             scanned += 1
-            article = _row_article(row, spec, crawler)
+            article = _row_article(row, spec, crawler, ordinal=scanned)
             if not article:
                 continue
             source = article.get("source") if isinstance(article.get("source"), dict) else {}
