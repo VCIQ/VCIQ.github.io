@@ -1,0 +1,53 @@
+name: Audit private archive parser coverage (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_sha256:
+        description: Exact existing private ledger SHA-256 (refresh 1086 by default)
+        required: true
+        type: string
+        default: '079bcd05bae4359033cec1cdb4392372f51b8534a0497d92de38096ae1979141'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: candidate-ledger-production
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read and verify one existing archive; print aggregate gaps only
+        shell: bash
+        env:
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+          VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL }}
+          VCIQ_CANDIDATE_ARCHIVE_CA_PEM: ${{ secrets.VCIQ_CANDIDATE_ARCHIVE_CA_PEM }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$ARCHIVE_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo '::error::Invalid archive digest.'
+            exit 1
+          fi
+          umask 077
+          private_root=$(mktemp -d "$RUNNER_TEMP/vciq-archive-coverage.XXXXXXXX")
+          trap 'rm -rf -- "$private_root"' EXIT
+          export VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT="$private_root/ca.pem"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          with Path(os.environ["VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"]).open("x", encoding="utf-8") as handle:
+              handle.write(os.environ["VCIQ_CANDIDATE_ARCHIVE_CA_PEM"])
+          PY
+          python -m tools.audit_private_archive_coverage --archive-sha256 "$ARCHIVE_SHA256"
