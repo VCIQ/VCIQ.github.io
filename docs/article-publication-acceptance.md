@@ -343,3 +343,33 @@ per 30 days, before terminal rebindings, retries, indexes and backups.
 Confirm the actual plan quota, available headroom, approved archive retention
 and independent backup policy before enabling continuous production use.
 No historical evidence is deleted to meet a quota.
+
+### Bounded Free Plan pilot (proposed December 4)
+
+The organization plan was confirmed as Free via Supabase project/organization
+metadata. Supabase documents a 500 MB database quota on that plan, with
+read-only mode when exceeded. See the official database-size guide:
+https://supabase.com/docs/guides/platform/database-size
+
+The read-only catalog measurement returned 275,811,475 bytes for the current
+database and 291,085,109 bytes for all databases in the cluster. The proposed
+pilot checks the current database (which the archive writer can inspect)
+against a conservative 400,000,000-byte ceiling, reserving 32 MiB before
+each archive write. The first preflight fails before crawling if the reserve
+does not fit. A second check runs under a transaction-scoped advisory lock
+before each cooperating archive insert; the independently fetched readback
+does not require new write headroom. Existing authorization and capacity
+checks remain required. Other business writers do not acquire this lock,
+so this is an early-stop margin, not an exact provider-quota enforcement or
+guarantee against simultaneous external growth.
+
+The current database passes this proposed headroom check. This is a bounded
+pilot only: a 32 MiB reserve allows current database growth only up to
+366,445,568 bytes before a new write is refused. At the measured sample size,
+continuous archiving would exhaust even that margin within days, potentially
+sooner with terminal copies, concurrent business growth or retries. Before
+continuous activation, the operator must choose a funded capacity plan or a
+separate private long-term archive with a reviewed retention/backup policy.
+No billing upgrade, data deletion, grant change or production activation is
+performed by this code change. The migration and dedicated-login live write
+and readback acceptance are still outstanding.

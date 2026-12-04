@@ -464,6 +464,36 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
         self.assertIn(b'compressed_size_bytes<=8388608', runner.calls[0]['input'])
         self.assertFalse(self.receipt.exists())
 
+    def test_pilot_headroom_rejection_stops_before_archive_write(self):
+        checks = good_checks()
+        checks['storage_headroom'] = False
+        client, runner = self.client([checks])
+        with self.assertRaisesRegex(upload.ArchiveUploadError, 'pilot storage headroom insufficient'):
+            upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(len(runner.calls), 1)
+        self.assertIn(b'pg_database_size', runner.calls[0]['input'])
+        self.assertFalse(self.receipt.exists())
+
+    def test_archive_insert_rechecks_budget_under_transaction_lock(self):
+        _, runner = self.perform([good_checks(), {'inserted': 1}, self.payload])
+        insert = runner.calls[1]['input']
+        self.assertLess(insert.index(b'BEGIN;'), insert.index(b'pg_advisory_xact_lock'))
+        self.assertLess(insert.index(b'pg_advisory_xact_lock'), insert.index(b'pg_database_size'))
+        self.assertLess(insert.index(b'pg_database_size'), insert.index(b'WITH inserted AS'))
+        self.assertTrue(insert.rstrip().endswith(b'COMMIT;'))
+        # Readback retains the security/capacity checks, not the write budget.
+        readback = runner.calls[2]['input']
+        self.assertIn(b'capacity_constraint', readback)
+        self.assertNotIn(b'pg_database_size', readback)
+        self.assertNotIn(b'pg_advisory_xact_lock', readback)
+
+    def test_conservative_pilot_budget_leaves_reserved_capacity(self):
+        self.assertEqual(upload.PILOT_DATABASE_CEILING_BYTES, 400_000_000)
+        self.assertGreaterEqual(upload.PILOT_WRITE_RESERVE_BYTES,
+                                2 * store.MAX_COMPRESSED_BYTES)
+        self.assertIn('storage_headroom', upload.PREFLIGHT_KEYS)
+        self.assertNotIn('storage_headroom', upload.AUTH_PREFLIGHT_SELECT)
+
     def test_production_scale_payload_fits_transport_and_restores_exactly(self):
         # Deterministic high-entropy hashes exercise a multi-MiB compressed
         # payload without collecting or exposing any real candidate data.

@@ -53,9 +53,21 @@ MAX_RESULT_BYTES = MAX_BASE64_BYTES + 16 * 1024
 MAX_CERT_BYTES = 1024 * 1024
 MAX_PREFLIGHT_DIAGNOSTIC_BYTES = 16384
 
+# Conservative pilot ceiling below the Free Plan's 500 MB database quota.
+# The dedicated role can measure its own database without broad catalog
+# privileges. Reserve room for a maximum-sized archive and terminal rebind,
+# plus overhead. Other database writers can still grow independently; this
+# is a fail-closed safety margin, not a guarantee of the provider's quota.
+PILOT_DATABASE_CEILING_BYTES = 400_000_000
+PILOT_WRITE_RESERVE_BYTES = 32 * 1024 * 1024
+STORAGE_HEADROOM_SQL = (
+    "(pg_catalog.pg_database_size(pg_catalog.current_database()) + "
+    f"{PILOT_WRITE_RESERVE_BYTES} <= {PILOT_DATABASE_CEILING_BYTES})"
+)
+
 # All values must be literal true. No database identifiers or credentials are
 # taken from caller input. Check the actual login, not just an assumed SET ROLE.
-PREFLIGHT_SELECT = f"""
+AUTH_PREFLIGHT_SELECT = f"""
 SELECT jsonb_build_object(
     'identity', current_user = '{EXPECTED_ROLE}' AND session_user = '{EXPECTED_ROLE}',
     'role_restricted', NOT (r.rolsuper OR r.rolinherit OR r.rolcreatedb
@@ -105,11 +117,16 @@ FROM pg_catalog.pg_roles r
 JOIN pg_catalog.pg_class c ON c.oid = '{TABLE}'::pg_catalog.regclass
 WHERE r.rolname = current_user
 """.strip()
+PREFLIGHT_SELECT = (
+    "SELECT checked.checks || pg_catalog.jsonb_build_object("
+    "'storage_headroom', " + STORAGE_HEADROOM_SQL + ") AS checks FROM (\n"
+    + AUTH_PREFLIGHT_SELECT + "\n) checked"
+)
 PREFLIGHT_KEYS = {
     "identity", "role_restricted", "no_memberships", "schema_usage",
     "no_schema_create", "read_insert", "no_mutation_privileges", "not_owner",
     "forced_rls", "select_policy", "insert_policy", "mutation_triggers",
-    "row_security_on", "write_transaction", "capacity_constraint",
+    "row_security_on", "write_transaction", "capacity_constraint", "storage_headroom",
 }
 # Recheck in the same database session before each write/read, so a separate
 # preflight process cannot stand in for the identity that handles the payload.
@@ -118,7 +135,7 @@ DO $vciq_archive_guard$
 DECLARE archive_checks jsonb;
 BEGIN
     SELECT checked.checks INTO archive_checks FROM (
-""" + PREFLIGHT_SELECT + """
+""" + AUTH_PREFLIGHT_SELECT + """
     ) checked;
     IF archive_checks IS NULL OR EXISTS (
         SELECT 1 FROM pg_catalog.jsonb_each(archive_checks) item
@@ -128,6 +145,21 @@ BEGIN
     END IF;
 END;
 $vciq_archive_guard$;
+"""
+
+# Serialize cooperating archive writers and recheck immediately before INSERT.
+# This uses a transaction-scoped advisory lock, not broader table privileges.
+# The separate readback must remain possible even if a write used the reserve.
+WRITE_HEADROOM_GUARD_SQL = f"""
+BEGIN;
+DO $vciq_archive_budget$
+BEGIN
+    PERFORM pg_catalog.pg_advisory_xact_lock(1447257425, 1095910216);
+    IF {STORAGE_HEADROOM_SQL} IS DISTINCT FROM TRUE THEN
+        RAISE EXCEPTION USING ERRCODE = '54000', MESSAGE = 'archive storage headroom insufficient';
+    END IF;
+END;
+$vciq_archive_budget$;
 """
 
 
@@ -344,6 +376,8 @@ class PsqlArchiveClient:
         checks = self.query(PREFLIGHT_SELECT + ";")
         if set(checks) == PREFLIGHT_KEYS and checks.get("capacity_constraint") is False:
             raise ArchiveUploadError("archive database capacity constraint does not match reviewed codec")
+        if set(checks) == PREFLIGHT_KEYS and checks.get("storage_headroom") is False:
+            raise ArchiveUploadError("archive database pilot storage headroom insufficient")
         if set(checks) != PREFLIGHT_KEYS or any(value is not True for value in checks.values()):
             raise ArchiveUploadError("archive database authorization preflight failed")
         return {
@@ -355,8 +389,8 @@ class PsqlArchiveClient:
     def insert(self, payload: dict) -> None:
         insert = build_insert_sql(payload).rstrip(";")
         row = self.query(
-            "WITH inserted AS (" + insert + ") "
-            "SELECT json_build_object('inserted', count(*)) FROM inserted;",
+            WRITE_HEADROOM_GUARD_SQL + "\nWITH inserted AS (" + insert + ") "
+            "SELECT json_build_object('inserted', count(*)) FROM inserted;\nCOMMIT;",
             guarded=True,
         )
         if (set(row) != {"inserted"} or type(row["inserted"]) is not int
