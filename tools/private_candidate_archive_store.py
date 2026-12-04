@@ -170,7 +170,13 @@ def restore_archive_row(row: dict) -> bytes:
     if len(data) != raw_size or hashlib.sha256(data).hexdigest() != raw_sha:
         raise ValueError("restored archive integrity mismatch")
     binding, article_count = _validate_ledger(data)
-    if (row.get("publication_binding") != binding
+    stored_binding = row.get("publication_binding")
+    # Python equality treats True, 1 and 1.0 alike. The independently stored
+    # binding must preserve the validated ledger's JSON field types as well.
+    if (not isinstance(stored_binding, dict) or set(stored_binding) != BINDING_KEYS
+            or type(stored_binding.get("schemaVersion")) is not int
+            or type(stored_binding.get("rawParserCoverageComplete")) is not bool
+            or stored_binding != binding
             or type(row.get("article_count")) is not int or row["article_count"] != article_count):
         raise ValueError("archive metadata does not match restored ledger")
     return data

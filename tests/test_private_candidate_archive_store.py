@@ -107,6 +107,25 @@ class PrivateCandidateArchiveStoreTests(unittest.TestCase):
                 "compressed_size_bytes": len(bad), "compressed_sha256": hashlib.sha256(bad).hexdigest(),
                 "gzip_base64": base64.b64encode(bad).decode()})
 
+    def test_readback_binding_preserves_boolean_and_integer_types(self):
+        for complete in (True, False):
+            ledger = json.loads(ledger_bytes())
+            ledger["publicationBinding"]["rawParserCoverageComplete"] = complete
+            if not complete:
+                ledger["rawParserIdentityCoverage"].update(
+                    uniqueCrawlAcceptedIdentities=1, unmatchedRawParserIdentities=1)
+            raw = json.dumps(ledger).encode()
+            original = store.prepare_archive_payload(raw)
+            self.assertEqual(store.restore_archive_row(original), raw)
+            for field, value in (("schemaVersion", True), ("schemaVersion", 1.0),
+                                 ("rawParserCoverageComplete", int(complete)),
+                                 ("rawParserCoverageComplete", float(complete))):
+                with self.subTest(complete=complete, field=field, value_type=type(value).__name__):
+                    payload = copy.deepcopy(original)
+                    payload["publication_binding"][field] = value
+                    with self.assertRaisesRegex(ValueError, "metadata does not match"):
+                        store.restore_archive_row(payload)
+
     def test_bounded_decompression_rejects_a_false_declared_size(self):
         payload = store.prepare_archive_payload(ledger_bytes())
         bomb = gzip.compress(b"x" * 100000, mtime=0)
