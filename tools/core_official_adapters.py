@@ -30,6 +30,11 @@ from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
+try:
+    from . import article_candidate_ledger
+except ImportError:
+    import article_candidate_ledger
+
 
 CORE_OFFICIAL_SOURCES = (
     {
@@ -303,6 +308,9 @@ def _crawl_spacex_bootstrap(
             body = crawler.fetch_text(url, user_agent)
         except Exception:
             failures += 1
+            article_candidate_ledger.record_html_attempt(
+                source.id, len(seen), url, "detail-fetch-error", parser="spacex-bootstrap-detail"
+            )
             continue
 
         for discovered in _spacex_release_links(body, url):
@@ -315,15 +323,36 @@ def _crawl_spacex_bootstrap(
             article = crawler.parse_news_article(source, url, body)
         except Exception:
             failures += 1
+            article_candidate_ledger.record_html_attempt(
+                source.id, len(seen), url, "detail-parse-error", parser="spacex-bootstrap-detail"
+            )
             continue
+        # Seeds are only discovery hints. This receipt follows a real fetch
+        # and HTML parser call, before the adapter's canonical-URL selection.
+        article_candidate_ledger.record_raw(
+            source.id, len(seen), str(article.get("title") or "") if article else "", url,
+            "parser-accepted" if article else "detail-parse-rejected",
+            article, parser="spacex-bootstrap-html",
+        )
         if not article:
             continue
         source_meta = article.get("source") if isinstance(article.get("source"), dict) else {}
         canonical = crawler.normalize_url(str(source_meta.get("url", url)))
-        if not _spacex_release_url_allowed(canonical) or canonical in article_urls:
+        if not _spacex_release_url_allowed(canonical):
+            article_candidate_ledger.record_adapter(
+                "spacex-bootstrap-selection", source.id, len(seen), article, "host-not-allowed"
+            )
+            continue
+        if canonical in article_urls:
+            article_candidate_ledger.record_adapter(
+                "spacex-bootstrap-selection", source.id, len(seen), article, "duplicate-url"
+            )
             continue
         article_urls.add(canonical)
         articles.append(article)
+        article_candidate_ledger.record_adapter(
+            "spacex-bootstrap-selection", source.id, len(seen), article, "selected"
+        )
 
     if not articles:
         raise RuntimeError(
@@ -366,9 +395,21 @@ def _install_unitree_listing_adapter(crawler: Any) -> None:
         entries = _parse_unitree_listing_entries(body, source.index_url)
         limit = max(1, int(getattr(crawler, "MAX_NEWS_PER_SOURCE", 10)))
         articles: list[dict[str, Any]] = []
-        for entry in entries[:limit]:
+        capture = article_candidate_ledger.RAW_ACTIVE.get() is not None
+        # Each entry is parsed from the fetched first-party index, not a seed
+        # or a synthetic final-output row. Observe the existing pre-date cap.
+        for ordinal, entry in enumerate(entries if capture else entries[:limit], 1):
+            def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+                article_candidate_ledger.record_raw(
+                    source.id, ordinal, entry["title"], entry["url"], reason, article,
+                    parser="unitree-first-party-index",
+                )
+            if ordinal > limit:
+                audit("source-item-cap-not-evaluated")
+                continue
             published_at = crawler.normalize_date(entry["publishedAt"])
             if not published_at:
+                audit("invalid-or-missing-date")
                 continue
             url = crawler.normalize_url(entry["url"])
             title = crawler.clean_text(entry["title"])
@@ -395,6 +436,7 @@ def _install_unitree_listing_adapter(crawler: Any) -> None:
                     ),
                 }
             )
+            audit("parser-accepted", articles[-1])
 
         if not articles:
             raise RuntimeError(

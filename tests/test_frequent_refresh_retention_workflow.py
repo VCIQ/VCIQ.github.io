@@ -96,6 +96,16 @@ elif args[:2] == ["-m", "tools.finalize_candidate_ledger"]:
         ledger.write_bytes(data)
         ledger.chmod(0o600)
     print(json.dumps({"state": "prepared", "commitSha": state["sha"], "snapshotBytesSha256": "c" * 64, "ledgerBytesSha256": hashlib.sha256(data).hexdigest()}))
+elif args[:2] == ["-m", "tools.audit_private_archive_coverage"]:
+    assert "--require-complete" in args, "Publication must require exact parser coverage"
+    data = json.loads(Path(value("--ledger")).read_bytes())
+    assert data["publicationBinding"]["commitSha"] == state["sha"]
+    complete = (os.environ.get("TEST_FAILURE") != "coverage"
+                and state["fetches"] < int(os.environ.get("TEST_COVERAGE_FAIL_AT", "999")))
+    print(json.dumps({"kind": "private-archive-parser-coverage-audit",
+                      "exactParserCoverageComplete": complete,
+                      "archiveModified": False, "publicationVerified": False}))
+    sys.exit(0 if complete else 1)
 elif args[:2] == ["-m", "tools.upload_private_candidate_ledger"]:
     assert os.environ.get("VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL"), "Missing archive credentials"
     ca = Path(os.environ["VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"])
@@ -278,9 +288,11 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         trace = self.trace()
         finalizations = self.calls("python", ["-m", "tools.finalize_candidate_ledger"])
+        coverage = self.calls("python", ["-m", "tools.audit_private_archive_coverage"])
         uploads = self.calls("python", ["-m", "tools.upload_private_candidate_ledger"])
         pushes = self.calls("git", ["push"])
         self.assertEqual(len(finalizations), 2)
+        self.assertEqual(len(coverage), 2)
         self.assertEqual(len(uploads), 2)
         self.assertEqual(len(pushes), 2)
         for index, sha in enumerate(("a" * 40, "b" * 40)):
@@ -288,10 +300,17 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
                 finalized = finalizations[index]
                 self.assertEqual(finalized["sha"], sha)
                 self.assertIn(str(self.private / "commits" / sha / "final-bound-ledger.json"), finalized["args"])
-                self.assertLess(trace.index(finalized), trace.index(uploads[index]))
+                self.assertEqual(coverage[index]["sha"], sha)
+                self.assertIn("--require-complete", coverage[index]["args"])
+                self.assertIn(str(self.private / "commits" / sha / "final-bound-ledger.json"), coverage[index]["args"])
+                self.assertLess(trace.index(finalized), trace.index(coverage[index]))
+                self.assertLess(trace.index(coverage[index]), trace.index(uploads[index]))
                 self.assertLess(trace.index(uploads[index]), trace.index(pushes[index]))
                 bound = json.loads((self.private / "commits" / sha / "final-bound-ledger.json").read_text())
                 self.assertEqual(bound["publicationBinding"]["state"], "prepared")
+                report_path = self.private / "commits" / sha / f"attempt-{index + 1}" / "parser-coverage.json"
+                self.assertTrue(json.loads(report_path.read_text())["exactParserCoverageComplete"])
+                self.assertEqual(stat.S_IMODE(report_path.stat().st_mode), 0o600)
         receipts = list((self.private / "commits").glob("*/attempt-*/push-receipt.json"))
         self.assertEqual(len(receipts), 1)
         receipt = json.loads(receipts[0].read_text())
@@ -319,6 +338,29 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
                 self.assertEqual(self.calls("git", ["push"]), [])
                 self.assertEqual(list(private.glob("commits/*/attempt-*/push-receipt.json")), [])
                 self.assertNotIn("changed=true", self.github_output.read_text())
+
+    def test_incomplete_coverage_prevents_upload_and_push(self) -> None:
+        result = self.run_step(COMMIT, TEST_FAILURE="coverage")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.finalize_candidate_ledger"])), 1)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.audit_private_archive_coverage"])), 1)
+        self.assertEqual(self.calls("python", ["-m", "tools.upload_private_candidate_ledger"]), [])
+        self.assertEqual(self.calls("git", ["push"]), [])
+        reports = list(self.private.glob("commits/*/attempt-*/parser-coverage.json"))
+        self.assertEqual(len(reports), 1)
+        self.assertFalse(json.loads(reports[0].read_text())["exactParserCoverageComplete"])
+        self.assertEqual(list(self.private.glob("commits/*/attempt-*/push-receipt.json")), [])
+        self.assertNotIn("changed=true", self.github_output.read_text())
+
+    def test_incomplete_retry_coverage_stops_before_the_second_upload_or_push(self) -> None:
+        result = self.run_step(COMMIT, TEST_PUSH_FAILURES="1", TEST_COVERAGE_FAIL_AT="2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.finalize_candidate_ledger"])), 2)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.audit_private_archive_coverage"])), 2)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.upload_private_candidate_ledger"])), 1)
+        self.assertEqual(len(self.calls("git", ["push"])), 1)
+        self.assertEqual(list(self.private.glob("commits/*/attempt-*/push-receipt.json")), [])
+        self.assertNotIn("changed=true", self.github_output.read_text())
 
     def test_missing_credentials_prevent_push_even_if_setup_is_bypassed(self) -> None:
         result = self.run_step(COMMIT, VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL="")
@@ -379,6 +421,7 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
 
 
 REAL_PYTHON_ADAPTER = r'''
+import hashlib
 import json
 import os
 import sys
@@ -423,6 +466,14 @@ if args[:2] == ["-m", "tools.finalize_candidate_ledger"]:
     )
     event("finalized", commit=result["commitSha"], digest=result["ledgerBytesSha256"])
     print(json.dumps(result))
+elif args[:2] == ["-m", "tools.audit_private_archive_coverage"]:
+    from tools.audit_private_archive_coverage import main
+    assert "--require-complete" in args
+    status = main(args[2:])
+    data = Path(value("--ledger")).read_bytes()
+    event("coverage-audited", commit=json.loads(data)["publicationBinding"]["commitSha"],
+          digest=hashlib.sha256(data).hexdigest(), passed=status == 0)
+    raise SystemExit(status)
 elif args[:2] == ["-m", "tools.upload_private_candidate_ledger"]:
     from tools.upload_private_candidate_ledger import upload_ledger
     result = upload_ledger(Path(value("--ledger")), Path(value("--restore-dir")),
@@ -447,6 +498,11 @@ import subprocess
 from pathlib import Path
 
 root = Path(os.environ["TEST_REAL_ROOT"])
+if Path.cwd().resolve() == Path(os.environ["TEST_WORKER"]).resolve():
+    commit = subprocess.check_output([os.environ["TEST_REAL_GIT"], "rev-parse", "HEAD"],
+                                     text=True).strip()
+    with Path(os.environ["TEST_REAL_TRACE"]).open("a") as handle:
+        handle.write(json.dumps({"kind": "push-attempt", "commit": commit}) + "\n")
 marker = root / "advance.json"
 if marker.exists():
     raise SystemExit(0)
@@ -556,6 +612,7 @@ class RealGitFrequentRefreshRetryTests(unittest.TestCase):
             "PATH": str(binary) + os.pathsep + os.environ.get("PATH", ""), "LC_ALL": "C",
             "TEST_PROJECT_ROOT": str(WORKFLOW.parents[2]), "TEST_REAL_ROOT": str(self.root),
             "TEST_REAL_GIT": self.real_git, "TEST_COMPETITOR": str(self.competitor),
+            "TEST_WORKER": str(self.worker),
             "TEST_REAL_TRACE": str(self.trace), "TEST_CLOUD_DIR": str(self.private / "cloud"),
             "GITHUB_RUN_ID": "200", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_OUTPUT": str(self.output),
             "VCIQ_ROLLING_RETENTION_ENABLED": "true", "VCIQ_CANDIDATE_PRIVATE_ROOT": str(self.private),
@@ -582,21 +639,38 @@ class RealGitFrequentRefreshRetryTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertRegex(result.stderr, r"rejected|cannot lock ref")
         finalized = [event for event in events if event["kind"] == "finalized"]
+        audited = [event for event in events if event["kind"] == "coverage-audited"]
         uploaded = [event for event in events if event["kind"] == "uploaded"]
+        pushes = [event for event in events if event["kind"] == "push-attempt"]
         self.assertEqual(len(finalized), 2)
+        self.assertEqual(len(audited), 2)
         self.assertEqual(len(uploaded), 2)
+        self.assertEqual(len(pushes), 2)
         self.assertNotEqual(finalized[0]["commit"], finalized[1]["commit"])
         self.assertNotEqual(finalized[0]["digest"], finalized[1]["digest"])
         self.assertEqual(self.git("--git-dir", str(self.origin), "rev-parse", "main"), finalized[1]["commit"])
         concurrent = json.loads((self.root / "advance.json").read_text())["commit"]
         self.git("merge-base", "--is-ancestor", concurrent, finalized[1]["commit"], cwd=self.worker)
-        for prepared, stored in zip(finalized, uploaded):
+        for prepared, checked, stored, pushed in zip(finalized, audited, uploaded, pushes):
+            self.assertTrue(checked["passed"])
+            self.assertEqual((prepared["commit"], prepared["digest"]), (checked["commit"], checked["digest"]))
             self.assertEqual((prepared["commit"], prepared["digest"]), (stored["commit"], stored["digest"]))
+            self.assertEqual(pushed["commit"], stored["commit"])
+            self.assertLess(events.index(prepared), events.index(checked))
+            self.assertLess(events.index(checked), events.index(stored))
+            self.assertLess(events.index(stored), events.index(pushed))
             bound = self.private / "commits" / prepared["commit"] / "final-bound-ledger.json"
             row = json.loads((self.private / "cloud" / (prepared["digest"] + ".json")).read_bytes())
             self.assertEqual(restore_archive_row(row), bound.read_bytes())
             self.assertEqual(hashlib.sha256(bound.read_bytes()).hexdigest(), prepared["digest"])
             self.assertEqual(json.loads(bound.read_bytes())["snapshotReconciliation"]["unmatchedArticleCount"], 0)
+            reports = list(bound.parent.glob("attempt-*/parser-coverage.json"))
+            self.assertEqual(len(reports), 1)
+            report = json.loads(reports[0].read_bytes())
+            self.assertTrue(report["exactParserCoverageComplete"])
+            self.assertEqual(report["coverage"]["uniqueCrawlAcceptedIdentities"], 1)
+            self.assertEqual(report["coverage"]["matchedRawParserIdentities"], 1)
+            self.assertEqual(report["coverage"]["unmatchedRawParserIdentities"], 0)
         health = json.loads(self.git("--git-dir", str(self.origin), "show", "main:public/data/source_health.json"))
         self.assertEqual(health["history"], ["baseline", "concurrent", "local-crawl"])
         receipts = list(self.private.glob("commits/*/attempt-*/push-receipt.json"))
@@ -604,6 +678,33 @@ class RealGitFrequentRefreshRetryTests(unittest.TestCase):
         self.assertEqual(json.loads(receipts[0].read_bytes())["ledgerBytesSha256"], finalized[1]["digest"])
         self.assertIn("candidate_ledger_sha256=" + finalized[1]["digest"], self.output.read_text())
         self.assertEqual(self.raw.read_bytes(), self.raw_before)
+
+    def test_real_missing_parser_evidence_blocks_storage_and_any_push(self) -> None:
+        payload = json.loads(self.raw.read_bytes())
+        payload["rawCandidates"] = []
+        payload["rawParserIdentityCoverage"] = {
+            "uniqueCrawlAcceptedIdentities": 1,
+            "matchedRawParserIdentities": 0,
+            "unmatchedRawParserIdentities": 1,
+        }
+        self.raw.write_text(json.dumps(payload))
+        missing_before = self.raw.read_bytes()
+        remote_before = self.git("--git-dir", str(self.origin), "rev-parse", "main")
+        result, events = self.rehearse("metadata")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual([event["kind"] for event in events], ["finalized", "coverage-audited"])
+        self.assertFalse(events[-1]["passed"])
+        self.assertEqual(list((self.private / "cloud").iterdir()), [])
+        self.assertFalse((self.root / "advance.json").exists())
+        self.assertEqual(self.git("--git-dir", str(self.origin), "rev-parse", "main"), remote_before)
+        reports = list(self.private.glob("commits/*/attempt-*/parser-coverage.json"))
+        self.assertEqual(len(reports), 1)
+        report = json.loads(reports[0].read_bytes())
+        self.assertFalse(report["exactParserCoverageComplete"])
+        self.assertEqual(report["coverage"]["unmatchedRawParserIdentities"], 1)
+        self.assertEqual(list(self.private.glob("commits/*/attempt-*/push-receipt.json")), [])
+        self.assertFalse(self.output.exists())
+        self.assertEqual(self.raw.read_bytes(), missing_before)
 
     def test_remote_article_advance_aborts_retry_without_publishing_stale_articles(self) -> None:
         result, events = self.rehearse("articles")

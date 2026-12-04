@@ -16,8 +16,9 @@ from typing import Any, Iterable
 from urllib.parse import urljoin, urlsplit
 
 try:
-    from . import wechat_source_registry
+    from . import article_candidate_ledger, wechat_source_registry
 except ImportError:
+    import article_candidate_ledger
     import wechat_source_registry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -318,23 +319,32 @@ def _parse_official_crosspost(
     row: dict[str, str],
     body: str,
     crawler: Any,
+    *,
+    audit_ordinal: int = 1,
 ) -> dict[str, Any] | None:
     """Parse a whitelisted publisher-owned copy without calling it WeChat."""
 
     url = crawler.normalize_url(row.get("url", ""))
+    title = ""
+    def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+        article_candidate_ledger.record_raw(
+            str(spec.get("id") or ""), audit_ordinal, title, str(row.get("url") or ""),
+            reason, article, parser="wechat-publisher-html",
+        )
     if not url or not _official_crosspost_host_allowed(spec, url):
+        audit("publisher-host-not-allowed")
         return None
     parser = _WECHAT.WeChatPageParser()
     parser.feed(body or "")
     page_parser = PublicIndexParser(url)
     page_parser.feed(body or "")
-    title = crawler.clean_title(
+    observed_title = (
         parser.meta.get("og:title")
         or parser.meta.get("twitter:title")
         or parser.title
         or " ".join(page_parser.page_title_parts)
-        or row.get("title", "")
     )
+    title = crawler.clean_title(observed_title or row.get("title", ""))
     # Some first-party sites expose the date in the visible article header
     # rather than article:published_time. This remains acceptable only after
     # the article host passed the explicit publisher whitelist above.
@@ -343,25 +353,27 @@ def _parse_official_crosspost(
         parser, body or "", crawler
     ) or _date_from_context(visible_text[:3000], crawler)
     content = parser.content or visible_text
-    summary = _clean(
+    observed_summary = (
         parser.meta.get("description")
         or parser.meta.get("og:description")
         or parser.meta.get("twitter:description")
         or content[:650]
-        or row.get("summary", ""),
-        500,
     )
+    summary = _clean(observed_summary or row.get("summary", ""), 500)
     if (
         not title
         or len(title) < 6
         or not summary
         or not _article_date_is_recent(published_at, spec, crawler)
     ):
+        audit("missing-title" if not title else "short-title" if len(title) < 6
+              else "missing-summary" if not summary else "invalid-or-stale-date")
         return None
     companies, people, keywords = _WECHAT._relevance_entities(
         title, summary, content, spec, crawler
     )
     if not (companies or people or keywords):
+        audit("relevance-mismatch")
         return None
     publisher = str(spec.get("publisherEntity") or spec.get("name") or "")
     company, company_slug = _WECHAT._company_attribution(
@@ -390,6 +402,14 @@ def _parse_official_crosspost(
     if isinstance(article.get("source"), dict):
         article["source"]["sourceKind"] = article["sourceKind"]
         article["source"]["publisherEntity"] = publisher
+    if observed_title or observed_summary:
+        audit("parser-accepted", article)
+    else:
+        audit("fallback-only-metadata")
+        article_candidate_ledger.record_adapter(
+            "wechat-publisher-metadata-fallback", str(spec.get("id") or ""), audit_ordinal,
+            article, "accepted-without-original-content",
+        )
     return article
 
 
@@ -766,6 +786,10 @@ def install(wechat: Any) -> None:
                     marker in (body or "")
                     for marker in getattr(wechat, "BLOCK_PAGE_MARKERS", ())
                 ):
+                    article_candidate_ledger.record_raw(
+                        str(spec.get("id") or ""), kwargs.get("audit_ordinal", 1), "", str(url),
+                        "original-block-page", parser="wechat-registry-html",
+                    )
                     _record_diagnostic(
                         spec,
                         "_publicIndexArticleRejectKinds",
@@ -786,6 +810,12 @@ def install(wechat: Any) -> None:
                 if not wechat_source_registry.account_matches(
                     spec, observed_account
                 ):
+                    article_candidate_ledger.record_raw(
+                        str(spec.get("id") or ""), kwargs.get("audit_ordinal", 1),
+                        str(parser.meta.get("og:title") or parser.title or ""), str(url),
+                        "original-account-missing" if not observed_account else "original-account-mismatch",
+                        parser="wechat-registry-html",
+                    )
                     _record_diagnostic(
                         spec,
                         "_publicIndexArticleRejectKinds",
@@ -814,6 +844,10 @@ def install(wechat: Any) -> None:
                 spec,
                 crawler,
             ):
+                article_candidate_ledger.record_adapter(
+                    "wechat-registry-verification", str(spec.get("id") or ""),
+                    kwargs.get("audit_ordinal", 1), article, "original-date-missing-or-stale",
+                )
                 _record_diagnostic(
                     spec,
                     "_publicIndexArticleRejectKinds",
@@ -870,7 +904,11 @@ def install(wechat: Any) -> None:
                 try:
                     if row.get("kind") == "official":
                         body = _fetch_cached(row["url"], user_agent, crawler)
-                        article = _parse_official_crosspost(spec, row, body, crawler)
+                        article = _parse_official_crosspost(
+                            spec, row, body, crawler,
+                            **({"audit_ordinal": attempted_rows}
+                               if article_candidate_ledger.RAW_ACTIVE.get() is not None else {}),
+                        )
                     else:
                         body = wechat.fetch_public_wechat_page(row["url"])
                         article = wechat.parse_wechat_article(
@@ -881,8 +919,14 @@ def install(wechat: Any) -> None:
                             fallback_title=row.get("title", ""),
                             fallback_summary=row.get("summary", ""),
                             fallback_date=row.get("date") or None,
+                            **({"audit_ordinal": attempted_rows}
+                               if article_candidate_ledger.RAW_ACTIVE.get() is not None else {}),
                         )
                 except Exception as exc:  # noqa: BLE001 - aggregated below.
+                    article_candidate_ledger.record_html_attempt(
+                        str(spec.get("id") or ""), attempted_rows, str(row.get("url") or ""),
+                        "original-fetch-or-parse-error", parser="wechat-public-index-verification",
+                    )
                     _record_diagnostic(
                         spec,
                         "_publicIndexOriginalFetchFailureKinds",
@@ -892,6 +936,11 @@ def install(wechat: Any) -> None:
                     continue
                 if article:
                     accepted.append(article)
+                article_candidate_ledger.record_html_attempt(
+                    str(spec.get("id") or ""), attempted_rows, str(row.get("url") or ""),
+                    "original-parser-accepted" if article else "original-parser-rejected", article,
+                    parser="wechat-public-index-verification",
+                )
                 if len(accepted) >= max_items:
                     break
 

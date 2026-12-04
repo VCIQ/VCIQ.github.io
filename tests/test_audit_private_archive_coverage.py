@@ -100,6 +100,47 @@ class PrivateArchiveCoverageTests(unittest.TestCase):
         self.assertNotIn('secret-marker', err.getvalue())
         self.assertEqual(out.getvalue(), '')
 
+    def cli_report(self, complete, *, require_complete):
+        value = sample()
+        if complete:
+            value['candidates'] = [{**key('private-parser'), 'origin': 'crawl-accepted'}]
+            value['rawParserIdentityCoverage'] = {
+                'uniqueCrawlAcceptedIdentities': 1,
+                'matchedRawParserIdentities': 1,
+                'unmatchedRawParserIdentities': 0,
+            }
+        report = audit.summarize(value)
+        args = ['--archive-sha256', 'a' * 64]
+        if require_complete:
+            args.append('--require-complete')
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(audit, 'read_archived', return_value=report), \
+                patch('sys.stdout', out), patch('sys.stderr', err):
+            status = audit.main(args)
+        self.assertEqual(err.getvalue(), '')
+        self.assertNotIn('private-parser', out.getvalue())
+        self.assertEqual(json.loads(out.getvalue()), report)
+        return status, report
+
+    def test_cli_default_incomplete_is_a_successful_historical_diagnostic(self):
+        status, report = self.cli_report(False, require_complete=False)
+        self.assertEqual(status, 0)
+        self.assertFalse(report['exactParserCoverageComplete'])
+        self.assertEqual(report['coverage']['unmatchedRawParserIdentities'], 4)
+
+    def test_cli_required_incomplete_prints_safe_report_and_fails(self):
+        status, report = self.cli_report(False, require_complete=True)
+        self.assertEqual(status, 1)
+        self.assertFalse(report['exactParserCoverageComplete'])
+        self.assertFalse(report['archiveModified'])
+
+    def test_cli_required_complete_passes_only_exact_parser_matches(self):
+        status, report = self.cli_report(True, require_complete=True)
+        self.assertEqual(status, 0)
+        self.assertTrue(report['exactParserCoverageComplete'])
+        self.assertEqual(report['coverage']['matchedRawParserIdentities'], 1)
+        self.assertEqual(report['coverage']['unmatchedRawParserIdentities'], 0)
+
     def test_workflow_is_manual_main_only_and_nonpublishing(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/audit-private-archive-coverage.yml').read_text()
         for required in ('workflow_dispatch:', "github.ref == 'refs/heads/main'", 'contents: read',

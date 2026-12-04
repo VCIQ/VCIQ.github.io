@@ -200,6 +200,10 @@ jobs:
               --output "$CANDIDATE_COMMIT_DIR/final-bound-ledger.json" \
               --archive-dir "$VCIQ_CANDIDATE_PRIVATE_ROOT/archive" \
               > "$CANDIDATE_RECEIPT_DIR/prepared-receipt.json"
+            python -m tools.audit_private_archive_coverage \
+              --ledger "$CANDIDATE_COMMIT_DIR/final-bound-ledger.json" \
+              --require-complete \
+              > "$CANDIDATE_RECEIPT_DIR/parser-coverage.json"
             python -m tools.upload_private_candidate_ledger \
               --ledger "$CANDIDATE_COMMIT_DIR/final-bound-ledger.json" \
               --restore-dir "$CANDIDATE_RECEIPT_DIR/restored" \

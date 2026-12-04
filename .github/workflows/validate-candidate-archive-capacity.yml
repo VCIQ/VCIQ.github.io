@@ -5,6 +5,13 @@ on:
     paths:
       - "tools/private_candidate_archive_store.py"
       - "tools/upload_private_candidate_ledger.py"
+      - "tools/audit_private_archive_coverage.py"
+      - "tools/core_official_adapters.py"
+      - "tools/toutiao_public_feed.py"
+      - "tools/wechat_public_sources.py"
+      - "tools/wechat_registry_bridge.py"
+      - "tools/wechat_sogou_bridge.py"
+      - "tools/wechat_original_redirect_bridge.py"
       - ".github/workflows/validate-candidate-archive-capacity.yml"
   workflow_dispatch:
 
@@ -67,5 +74,6 @@ jobs:
             echo "::error::Prepared ledger finalization failed."
             exit 1
           fi
-          # Only aggregate sizes and article count leave the private directory.
+          # Only aggregate capacity and coverage diagnostics leave the private directory.
           python -m tools.upload_private_candidate_ledger --ledger "$private_root/final-bound-ledger.json" --measure-capacity
+          python -m tools.audit_private_archive_coverage --ledger "$private_root/final-bound-ledger.json" --require-complete

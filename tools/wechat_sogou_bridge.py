@@ -15,9 +15,11 @@ import re
 from urllib.error import HTTPError
 
 try:
+    from . import article_candidate_ledger
     from . import wechat_sogou_index
     from . import wechat_source_registry
 except ImportError:
+    import article_candidate_ledger
     import wechat_sogou_index
     import wechat_source_registry
 
@@ -178,13 +180,20 @@ def install(wechat: Any) -> None:
             rows, meta = wechat_sogou_index.discover(spec)
             failures += int(meta.get("failed", 0) or 0)
             provider = str(meta.get("provider") or "sogou-weixin")
-            for row in rows:
+            for ordinal, row in enumerate(rows, 1):
                 direct_url = str(row.get("directUrl") or "")
+                def observe(reason: str, article: dict[str, Any] | None = None) -> None:
+                    article_candidate_ledger.record_html_attempt(
+                        str(spec.get("id") or ""), ordinal, direct_url,
+                        reason, article, parser="wechat-sogou-discovery",
+                    )
                 if not direct_url:
                     rejected["unresolved-original-url"] += 1
+                    observe("unresolved-original-url")
                     continue
                 if direct_url in seen:
                     rejected["duplicate-original-url"] += 1
+                    observe("duplicate-original-url")
                     continue
                 observed_account = str(row.get("account") or "")
                 if (
@@ -195,11 +204,13 @@ def install(wechat: Any) -> None:
                     )
                 ):
                     rejected["account-mismatch"] += 1
+                    observe("account-mismatch")
                     continue
                 if not _is_recent(
                     row.get("publishedAt"), max_age_days, crawler
                 ):
                     rejected["discovery-date-stale"] += 1
+                    observe("discovery-date-stale")
                     continue
                 try:
                     body = wechat.fetch_public_wechat_page(direct_url)
@@ -215,21 +226,27 @@ def install(wechat: Any) -> None:
                             if row.get("publishedAt")
                             else None
                         ),
+                        **({"audit_ordinal": ordinal}
+                           if article_candidate_ledger.RAW_ACTIVE.get() is not None else {}),
                     )
                 except Exception as exc:  # noqa: BLE001 - fallback chain handles failure.
+                    observe("original-fetch-or-parse-error")
                     failures += 1
                     fetch_failures[_failure_kind(exc) or "unclassified-error"] += 1
                     continue
                 if not article:
                     rejected["original-verification-rejected"] += 1
+                    observe("original-verification-rejected")
                     continue
                 if not _is_recent(
                     article.get("publishedAt"), max_age_days, crawler
                 ):
                     rejected["original-date-stale"] += 1
+                    observe("original-date-stale", article)
                     continue
                 article["wechatDiscoveryProvider"] = provider
                 accepted.append(article)
+                observe("original-parser-accepted", article)
                 seen.add(direct_url)
                 if len(accepted) >= max_items:
                     break

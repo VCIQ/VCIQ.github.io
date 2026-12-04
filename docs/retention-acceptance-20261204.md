@@ -1,6 +1,6 @@
 # 文章留存与归档验收记录（2026-12-04）
 
-本记录区分已完成的生产发布对账、私有数据库归档验证、真实浏览器交互，以及仍未完成的归档覆盖诊断和独立备份部署。它不是全部功能完成或长期自动运行获准的声明。
+本记录区分已完成的生产发布对账、私有数据库归档验证、真实浏览器交互、历史归档覆盖诊断，以及仍未完成的独立备份部署。它不是全部功能完成或长期自动运行获准的声明。
 
 ## 1. 已验证的生产发布与私有归档
 
@@ -54,17 +54,52 @@
 - 当前文档化浏览器接口没有提供视口调整能力，因此本次没有移动窄屏验收。
 - 捕获到的错误日志来自浏览器扩展；没有把扩展日志归为站点业务故障，也没有据此推导所有浏览器环境都无错误。
 
-## 3. 尚未完成的工作与明确边界
+## 3. 历史生产归档的精确覆盖诊断
 
-### 生产原始解析覆盖诊断
+[PR #714](https://github.com/VCIQ/VCIQ.github.io/pull/714) 的只读覆盖诊断已合并。随后使用已有授权的 Supabase 连接，只读取得第 1086 次来源归档，在内存中重组压缩字节并调用已经合并的归档解码器。验证了压缩数据长度、压缩 SHA-256、恢复后的原始数据长度、原始 SHA-256，以及原始账本内的发布绑定。没有重写历史归档，也没有将原始候选内容保存到公开文件或日志。
 
-[PR #714](https://github.com/VCIQ/VCIQ.github.io/pull/714) 的只读覆盖诊断已合并。已打开并核实 [Audit private archive parser coverage 工作流](https://github.com/VCIQ/VCIQ.github.io/actions/workflows/audit-private-archive-coverage.yml)，页面显示 `0 workflow runs` / `This workflow has no runs yet`。
+诊断的原始归档 SHA-256 为 `079bcd05bae4359033cec1cdb4392372f51b8534a0497d92de38096ae1979141`，原始长度 23,011,289 bytes，压缩长度 2,346,015 bytes。可公开的完整汇总见 [private-archive-1086-coverage-20261204.json](private-archive-1086-coverage-20261204.json)。
 
-本次可用 GitHub 连接器没有工作流 dispatch 操作，远端 `gh` 没有登录，云浏览器 GitHub 页面也处于未登录状态，没有 Run workflow 按钮。因此该生产诊断尚未运行，尚未取得生产覆盖缺口的精确分类与数量。没有触发重复运行、进入登录流程、修改 Secret 或更改滚动留存开关。
+| 指标 | 实测结果 |
+| --- | --- |
+| 独立的抓取接受身份 | 1,129 |
+| 与真实 parser 记录精确匹配 | 1,102 |
+| 缺少精确 parser 身份记录 | 27 |
+| 涉及来源 | 18 |
+| 缺口分类 | 27 条均为 `no-recorded-identity-evidence`；另外三类均为 0。 |
+| 原始 parser 观察记录 | 18,370 |
+| adapter 决策记录 | 18,770 |
 
-### 独立对象存储与备份
+这里的 1,129 是抓取接受身份数，不能替代 791 条 canonical 发布文章数，也不能与首页组合内容数直接比较。精确身份仍要求 `articleId`、`sourceId` 和 URL SHA-256 三者同时一致；没有用相近 URL 或 adapter 推导放宽标准。
 
-[PR #715](https://github.com/VCIQ/VCIQ.github.io/pull/715) 是独立私有对象归档原型代码的审阅入口。本记录不声明该 PR 尚未确认的 CI 或合并状态。
+通过仓库已公开的来源配置逐项匹配来源 ID 的 SHA-256，18 个缺口来源全部定位如下：
+
+| 路径 | 来源数 | 缺少记录的身份数 |
+| --- | --- | --- |
+| Unitree 第一方新闻索引 | 1 | 10 |
+| SpaceX 第一方 HTML 详情解析 | 1 | 1 |
+| Toutiao 公开 JSON feed | 4 | 4 |
+| 微信原文及注册表白名单转载解析 | 12 | 12 |
+
+四个 Toutiao 来源为 `user-track-ai-toutiao`、`user-track-biotech-toutiao`、`user-track-robotics-toutiao`、`user-track-track-1ccjq49-toutiao`。微信来源对应 AITopics、ChipMaster、DeepTechChina、GG-Robot、ICSmart、QbitAI、Zhidx 的 12 个主题配置。
+
+本次读取路径是 Supabase 连接器加内存恢复，不是 GitHub 手动诊断工作流。没有把它说成生产凭据预检、GitHub 工作流运行或新一轮网站发布。GitHub 登录不再是完成本次历史诊断的依赖。
+
+### 后续采集修复与发布门禁
+
+补丁在上述真实解析点记录 parser 观察与精确接受身份，保持已有请求次数、缓存、返回顺序、容量限制和过滤行为。SpaceX 发现用的种子 URL 本身不会成为 parser 接受记录；微信聚合索引也不会被转换为伪造文章。历史归档的 27 条缺口保持原样。
+
+微信旧逻辑在某些空白或仅日期元数据的页面上可能完全依赖索引 fallback 信息返回文章。这种结果仅标记为 `fallback-only-metadata` 和 adapter 接受，不授予原文 parser 接受身份。补丁保留既有返回行为，但严格覆盖门禁会拒绝此类缺乏原文证据的批次；不能为消除缺口而补造解析证据。
+
+`audit_private_archive_coverage --require-complete` 为后续采集提供显式门禁。默认模式仍允许成功诊断不完整历史归档；加上该参数后，存在缺口会返回非零状态。滚动留存启用时，发布流程在最终绑定后、私有上传和 Git push 前运行门禁，每次重试都重新核对该次绑定账本。此修改没有启用生产滚动留存；非发布 CI 只在隔离 runner 内演练该模式。
+
+非发布容量 CI 同时对一次真实完整 news 抓取检查精确覆盖；它仅访问公开来源，在 runner 私有临时目录中处理账本，输出汇总，不连接私有数据库、不上传候选原文、不推送或部署网站。具体运行状态以对应 PR 的 CI 记录为准，不用离线 fixture 的成功替代真实抓取结果。
+
+[PR #716](https://github.com/VCIQ/VCIQ.github.io/pull/716) 已合并的 OpenAlex / SEC 解析证据改进属于另外两条采集路径。实际频繁刷新使用 `--source news`，因此那两项改进不能解释或替代上述 27 条缺口的修复。
+
+## 4. 独立对象存储与备份仍需部署
+
+[PR #715](https://github.com/VCIQ/VCIQ.github.io/pull/715) 已通过五项远端检查并合并。它提供条件写入、冲突后完整回读、字节及摘要验证的对象归档原型，并修复共享解码器对发布绑定字段的严格类型校验。有效的旧版不完整覆盖归档仍可读取。
 
 原型与测试不能替代云端部署验收。独立对象仓、持久归档索引和独立备份尚未部署；真实 SDK 与目标提供商的互操作尚未验收。对象不可覆盖策略、保留锁、独立权限、真实回读、故障恢复和独立备份恢复仍需在选定且授权的环境中分别验证。现有私有 Postgres 归档验证不能自动算作这些项目已经完成。
 

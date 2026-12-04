@@ -21,6 +21,11 @@ from typing import Any, Iterable, Sequence
 from urllib.parse import quote_plus, urlsplit
 from urllib.request import Request, urlopen
 
+try:
+    from . import article_candidate_ledger
+except ImportError:
+    import article_candidate_ledger
+
 WECHAT_HOST = "mp.weixin.qq.com"
 MAX_QUERY_TERMS = 16
 MAX_ITEMS_PER_TRACK = 6
@@ -474,18 +479,29 @@ def parse_wechat_article(
     fallback_title: str = "",
     fallback_summary: str = "",
     fallback_date: str | None = None,
+    audit_ordinal: int = 1,
 ) -> dict[str, Any] | None:
-    if not body or any(marker in body for marker in BLOCK_PAGE_MARKERS):
+    title = ""
+    def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+        article_candidate_ledger.record_raw(
+            str(spec.get("id") or ""), audit_ordinal, title, str(url),
+            reason, article, parser="wechat-original-html",
+        )
+    if not body:
+        audit("empty-response")
+        return None
+    if any(marker in body for marker in BLOCK_PAGE_MARKERS):
+        audit("blocked-page")
         return None
     parser = WeChatPageParser()
     parser.feed(body)
-    title = crawler.clean_title(
+    observed_title = (
         parser.meta.get("og:title")
         or parser.meta.get("twitter:title")
         or parser.title
         or _js_value(body, ("msg_title", "title"))
-        or fallback_title
     )
+    title = crawler.clean_title(observed_title or fallback_title)
     account = (
         parser.account
         or _js_value(body, ("nickname", "profile_nickname", "account_name"))
@@ -508,12 +524,15 @@ def parse_wechat_article(
         else _clean(content[:650] or fallback_summary or meta_summary, 500)
     )
     if not title or len(title) < 6 or not published_at or not summary:
+        audit("missing-title" if not title else "short-title" if len(title) < 6
+              else "invalid-or-missing-date" if not published_at else "missing-summary")
         return None
 
     matched_companies, matched_people, matched_keywords = _relevance_entities(
         title, summary, content, spec, crawler
     )
     if not (matched_companies or matched_people or matched_keywords):
+        audit("relevance-mismatch")
         return None
     company, company_slug = _company_attribution(
         title, content, account, matched_companies, crawler
@@ -540,6 +559,17 @@ def parse_wechat_article(
     article["mentionedCompanies"] = matched_companies
     article["mentionedPeople"] = matched_people
     article["matchedTrackingTerms"] = matched_keywords[:20]
+    # Capture after restoring the exact signed URL. A legacy generic fallback
+    # can construct an article wholly from discovery metadata; preserve its
+    # output, but do not claim that an empty original page supplied evidence.
+    if observed_title or content or meta_summary:
+        audit("parser-accepted", article)
+    else:
+        audit("fallback-only-metadata")
+        article_candidate_ledger.record_adapter(
+            "wechat-metadata-fallback", str(spec.get("id") or ""), audit_ordinal,
+            article, "accepted-without-original-content",
+        )
     return article
 
 
@@ -573,10 +603,23 @@ def crawl_wechat_source(
     seen: set[str] = set()
     failures = 0
     scanned = 0
-    for row in rows:
+    at_capacity = False
+    for ordinal, row in enumerate(rows, 1):
+        def observe(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_html_attempt(
+                str(spec.get("id") or ""), ordinal, str(row.get("url") or ""),
+                reason, article, parser="wechat-discovery-rss",
+            )
+        if at_capacity:
+            observe("source-item-cap-not-evaluated")
+            continue
         url = crawler.normalize_url(row.get("url", ""))
         host = (urlsplit(url).hostname or "").casefold()
-        if host != WECHAT_HOST or url in seen:
+        if host != WECHAT_HOST:
+            observe("host-not-allowed")
+            continue
+        if url in seen:
+            observe("duplicate-url")
             continue
         scanned += 1
         try:
@@ -588,8 +631,11 @@ def crawl_wechat_source(
                 fallback_title=row.get("title", ""),
                 fallback_summary=row.get("summary", ""),
                 fallback_date=row.get("date"),
+                **({"audit_ordinal": ordinal}
+                   if article_candidate_ledger.RAW_ACTIVE.get() is not None else {}),
             )
         except Exception as exc:  # noqa: BLE001 - reported per public source.
+            observe("original-fetch-or-parse-error")
             failures += 1
             print(
                 f"WeChat article warning: {url} ({type(exc).__name__}: {exc})",
@@ -599,8 +645,12 @@ def crawl_wechat_source(
         if article:
             accepted.append(article)
             seen.add(url)
+        observe("original-parser-accepted" if article else "original-parser-rejected", article)
         if len(accepted) >= int(spec.get("maxItems", MAX_ITEMS_PER_TRACK)):
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
+            continue
         time.sleep(0.12)
 
     status = "ok" if accepted and failures == 0 else "partial" if accepted else "error"
