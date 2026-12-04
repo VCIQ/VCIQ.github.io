@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T22:32:14+00:00",
+  "generatedAt": "2026-12-04T02:15:58+00:00",
   "asOfDate": "2026-12-04",
   "runStatus": "api-fallback",
   "reviewStatus": "automated_unreviewed",
@@ -14,130 +14,46 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 32,
-    "total": 17,
+    "totalDetected": 21,
+    "total": 1,
     "byDataset": {
-      "institutionEvent": 17
+      "intelligenceEvent": 1
     },
     "byChangeType": {
-      "external_event": 19,
-      "data_maintenance": 13
+      "external_event": 14,
+      "source_refresh": 7
     },
-    "externalCandidates": 19,
-    "qualityRejected": 2,
-    "maintenanceExcluded": 13,
+    "externalCandidates": 14,
+    "qualityRejected": 9,
+    "maintenanceExcluded": 7,
     "aggregatedEvents": 0,
-    "highestImportance": 86,
+    "highestImportance": 85,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 17,
-    "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 2,
-    "newEvents": 17,
-    "reconfirmations": 0,
+    "candidateTotal": 0,
+    "auxiliaryLeadTotal": 1,
+    "rejectedTotal": 9,
+    "newEvents": 1,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0
+    "duplicatesSuppressed": 3
   },
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 17 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。 质量门诊断：证据未分级 2。",
+    "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。 质量门诊断：缺少发布时间 36、缺少标题 3、证据未分级 3、证据合格但未绑定变化字段 6。",
     "keyDevelopments": [
       {
-        "title": "待复核｜新增机构/资本事件记录：经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投。",
+        "title": "待复核｜新增高价值情报事件记录：MiniMax M4: 算力约束下的智能前沿 - MiniMax Research。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
         "importance": 4,
         "confidence": "low",
         "entities": [
-          "经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投"
+          "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research"
         ],
         "evidenceIds": [
-          "E001"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投"
-        ],
-        "evidenceIds": [
-          "E002"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投"
-        ],
-        "evidenceIds": [
-          "E003"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投"
-        ],
-        "evidenceIds": [
-          "E004"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投"
-        ],
-        "evidenceIds": [
-          "E005"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投"
-        ],
-        "evidenceIds": [
-          "E006"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投"
-        ],
-        "evidenceIds": [
-          "E007"
-        ]
-      },
-      {
-        "title": "待复核｜新增机构/资本事件记录：启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投"
-        ],
-        "evidenceIds": [
-          "E008"
+          "E017"
         ]
       }
     ],
@@ -148,7 +64,7 @@
         "reason": "降级输出不包含研究判断，仍需人工核对证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E001"
+          "E017"
         ]
       }
     ],
@@ -157,910 +73,54 @@
   },
   "changes": [
     {
-      "id": "chg-24e4fea744d7714a91c5",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-01c16fcd4581-bad3753c5470b921",
-      "entityName": "经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投",
+      "id": "chg-bcb46805811472c536a1",
+      "dataset": "intelligenceEvent",
+      "entityType": "高价值情报事件",
+      "entityId": "intelligence-event-a3fe06c4d4c0c999ac",
+      "entityName": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
       "action": "added",
       "changedFields": [
-        "publishedAt"
+        "publishedAt",
+        "summary",
+        "title"
       ],
-      "summary": "新增机构/资本事件记录：经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投。",
-      "importance": 86,
+      "summary": "新增高价值情报事件记录：MiniMax M4: 算力约束下的智能前沿 - MiniMax Research。",
+      "importance": 85,
       "before": null,
-      "after": {},
+      "after": {
+        "publishedAt": "2026-12-04",
+        "summary": "我们来介绍下 MiniMax M4，一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型，也是我们迄今训练过的最智能的模型。",
+        "title": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research"
+      },
       "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
+      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
       "isResearchCandidate": true,
       "claimFields": [
-        "publishedAt"
+        "publishedAt",
+        "summary",
+        "title"
       ],
       "claimBindings": [
         {
           "field": "publishedAt",
           "before": null,
-          "after": null,
+          "after": "2026-12-04",
           "evidenceIds": [
-            "E001"
+            "E017"
           ]
-        }
-      ],
-      "evidenceIds": [
-        "E001"
-      ],
-      "supportingEvidenceIds": [
-        "E001"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-1cf1c82a89ec54be4b9d"
-      ],
-      "eventLifecycles": {
-        "evt-1cf1c82a89ec54be4b9d": "first_seen"
-      },
-      "eventId": "evt-1cf1c82a89ec54be4b9d",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-0ae1c7a7803a05d0cd20",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-01c16fcd4581-84a3269cb50007a7",
-      "entityName": "经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
+        },
         {
-          "field": "publishedAt",
+          "field": "summary",
           "before": null,
-          "after": null,
+          "after": "我们来介绍下 MiniMax M4，一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型，也是我们迄今训练过的最智能的模型。",
           "evidenceIds": [
-            "E002"
+            "E017"
           ]
-        }
-      ],
-      "evidenceIds": [
-        "E002"
-      ],
-      "supportingEvidenceIds": [
-        "E002"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-51c6e5242610341ebcfe"
-      ],
-      "eventLifecycles": {
-        "evt-51c6e5242610341ebcfe": "first_seen"
-      },
-      "eventId": "evt-51c6e5242610341ebcfe",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-442549ea035839194a38",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-01c16fcd4581-5849fc84ed8d677f",
-      "entityName": "经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
+        },
         {
-          "field": "publishedAt",
+          "field": "title",
           "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E003"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E003"
-      ],
-      "supportingEvidenceIds": [
-        "E003"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-7c053b596b72d3b11cdc"
-      ],
-      "eventLifecycles": {
-        "evt-7c053b596b72d3b11cdc": "first_seen"
-      },
-      "eventId": "evt-7c053b596b72d3b11cdc",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-57af1b4d26d1787a521b",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-01c16fcd4581-4121f2fffdbed9b3",
-      "entityName": "经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E004"
-      ],
-      "supportingEvidenceIds": [
-        "E004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-b31dfb26d3bf4f962d28"
-      ],
-      "eventLifecycles": {
-        "evt-b31dfb26d3bf4f962d28": "first_seen"
-      },
-      "eventId": "evt-b31dfb26d3bf4f962d28",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-fce19690cced3bc4dccf",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-131095855545-c726a8803f111bf8",
-      "entityName": "启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E005"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E005"
-      ],
-      "supportingEvidenceIds": [
-        "E005"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-9132be30af8a682d7db3"
-      ],
-      "eventLifecycles": {
-        "evt-9132be30af8a682d7db3": "first_seen"
-      },
-      "eventId": "evt-9132be30af8a682d7db3",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-78918b77231544a7ee92",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-131095855545-6c6b0a4cf23b13b4",
-      "entityName": "启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E006"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E006"
-      ],
-      "supportingEvidenceIds": [
-        "E006"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-375139bcba100afc9f73"
-      ],
-      "eventLifecycles": {
-        "evt-375139bcba100afc9f73": "first_seen"
-      },
-      "eventId": "evt-375139bcba100afc9f73",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-9106840cf3995f1ddc81",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-131095855545-98043ed5bd859733",
-      "entityName": "启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E007"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E007"
-      ],
-      "supportingEvidenceIds": [
-        "E007"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-bd4113700344442d7b67"
-      ],
-      "eventLifecycles": {
-        "evt-bd4113700344442d7b67": "first_seen"
-      },
-      "eventId": "evt-bd4113700344442d7b67",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-1346cf2ad2b2f13772d0",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-131095855545-fbd6f3fa86591c05",
-      "entityName": "启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E008"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E008"
-      ],
-      "supportingEvidenceIds": [
-        "E008"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-44ac627eee2f51aa229f"
-      ],
-      "eventLifecycles": {
-        "evt-44ac627eee2f51aa229f": "first_seen"
-      },
-      "eventId": "evt-44ac627eee2f51aa229f",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-cc3d4a5a620909474967",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-131095855545-ff7a2f784a9c1b70",
-      "entityName": "启明星 | 10余家启明创投投资企业荣登2025 AI Cloud 100 China榜单 | 启明创投",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：启明星 | 10余家启明创投投资企业荣登2025 AI Cloud 100 China榜单 | 启明创投。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E009"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E009"
-      ],
-      "supportingEvidenceIds": [
-        "E009"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-791aba04c80581f3669c"
-      ],
-      "eventLifecycles": {
-        "evt-791aba04c80581f3669c": "first_seen"
-      },
-      "eventId": "evt-791aba04c80581f3669c",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-f8a7de7f714b75e079d4",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-kleiner-perkins-cf24e03342f167ae",
-      "entityName": "Why We’re Only Using 1% of AI | Glean CEO Arvind Jain",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：Why We’re Only Using 1% of AI | Glean CEO Arvind Jain。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E010"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E010"
-      ],
-      "supportingEvidenceIds": [
-        "E010"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-5efa4ae105ef5ef3a5d8"
-      ],
-      "eventLifecycles": {
-        "evt-5efa4ae105ef5ef3a5d8": "first_seen"
-      },
-      "eventId": "evt-5efa4ae105ef5ef3a5d8",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-11e05e079dce8b165ab0",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "spacex-6f801f209cbc604e",
-      "entityName": "SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E011"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E011"
-      ],
-      "supportingEvidenceIds": [
-        "E011"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-01b0a5d7527788c44cb6"
-      ],
-      "eventLifecycles": {
-        "evt-01b0a5d7527788c44cb6": "first_seen"
-      },
-      "eventId": "evt-01b0a5d7527788c44cb6",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-4ab2e0a680147d2ea224",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-y-combinator-1b3bdc74429ee8e3",
-      "entityName": "Jon Xu: YC Partner | Y Combinator",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：Jon Xu: YC Partner | Y Combinator。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E012"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E012"
-      ],
-      "supportingEvidenceIds": [
-        "E012"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-a983c7ac51712a88e304"
-      ],
-      "eventLifecycles": {
-        "evt-a983c7ac51712a88e304": "first_seen"
-      },
-      "eventId": "evt-a983c7ac51712a88e304",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-8d8dc4f1631babf91082",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-kleiner-perkins-6992f00e8e504172",
-      "entityName": "How Brands Stay Visible When AI Decides | Profound CEO James Cadwallader",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：How Brands Stay Visible When AI Decides | Profound CEO James Cadwallader。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E013"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E013"
-      ],
-      "supportingEvidenceIds": [
-        "E013"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-b9e1fe8ba8f0fe56295e"
-      ],
-      "eventLifecycles": {
-        "evt-b9e1fe8ba8f0fe56295e": "first_seen"
-      },
-      "eventId": "evt-b9e1fe8ba8f0fe56295e",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-db5ac11d1d8268486e5b",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-kleiner-perkins-42fae1d7d51318a3",
-      "entityName": "Fellows",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：Fellows。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E014"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E014"
-      ],
-      "supportingEvidenceIds": [
-        "E014"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-532beb4f7efc8b6ea234"
-      ],
-      "eventLifecycles": {
-        "evt-532beb4f7efc8b6ea234": "first_seen"
-      },
-      "eventId": "evt-532beb4f7efc8b6ea234",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-3bb0d7c2de8b38ed787c",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-founders-fund-bcc481d1edfb8e4f",
-      "entityName": "Ellie Pearson - Founders Fund",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：Ellie Pearson - Founders Fund。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E015"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E015"
-      ],
-      "supportingEvidenceIds": [
-        "E015"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-a0faef11a3896533a5e7"
-      ],
-      "eventLifecycles": {
-        "evt-a0faef11a3896533a5e7": "first_seen"
-      },
-      "eventId": "evt-a0faef11a3896533a5e7",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-1997d3d0ccf5bad47723",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-kleiner-perkins-11fc4ef0542903a7",
-      "entityName": "EP 1 | The Finance Leader's Playbook",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：EP 1 | The Finance Leader's Playbook。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
-          "evidenceIds": [
-            "E016"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E016"
-      ],
-      "supportingEvidenceIds": [
-        "E016"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-5c81480fd1d83f9af9ce"
-      ],
-      "eventLifecycles": {
-        "evt-5c81480fd1d83f9af9ce": "first_seen"
-      },
-      "eventId": "evt-5c81480fd1d83f9af9ce",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
-    },
-    {
-      "id": "chg-9ee2ed03be5788419972",
-      "dataset": "institutionEvent",
-      "entityType": "机构/资本事件",
-      "entityId": "user-source-source-auto-institution-team-y-combinator-92fdb8674271daf6",
-      "entityName": "Ankit Gupta: YC Partner | Y Combinator",
-      "action": "added",
-      "changedFields": [
-        "publishedAt"
-      ],
-      "summary": "新增机构/资本事件记录：Ankit Gupta: YC Partner | Y Combinator。",
-      "importance": 86,
-      "before": null,
-      "after": {},
-      "changeType": "external_event",
-      "classificationReason": "新增事件型记录",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": null,
+          "after": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
           "evidenceIds": [
             "E017"
           ]
@@ -1077,453 +137,396 @@
         "supporting": 1,
         "total": 1
       },
-      "publicationTier": "candidate",
+      "publicationTier": "external_clue",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-ffacdc32ba3dd296ca0c"
+        "evt-ab2e64f7caf8b318cf45"
       ],
       "eventLifecycles": {
-        "evt-ffacdc32ba3dd296ca0c": "first_seen"
+        "evt-ab2e64f7caf8b318cf45": "first_seen"
       },
-      "eventId": "evt-ffacdc32ba3dd296ca0c",
+      "eventId": "evt-ab2e64f7caf8b318cf45",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-03T22:32:14+00:00",
-      "lastSeenAt": "2026-12-03T22:32:14+00:00"
+      "firstSeenAt": "2026-12-04T02:15:58+00:00",
+      "lastSeenAt": "2026-12-04T02:15:58+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "E001",
-      "changeId": "chg-24e4fea744d7714a91c5",
-      "entityName": "经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投",
-      "claim": "新增机构/资本事件记录：经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投。",
-      "publicationTier": "candidate",
+      "id": "E017",
+      "changeId": "chg-bcb46805811472c536a1",
+      "entityName": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
+      "claim": "新增高价值情报事件记录：MiniMax M4: 算力约束下的智能前沿 - MiniMax Research。",
+      "publicationTier": "external_clue",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "经纬创投 · 核心团队页",
-      "title": "经纬创投荣获钛媒体创投家2026年H1投资机构先锋榜 - 经纬创投",
-      "url": "https://www.matrixpartners.com.cn/5120.html",
-      "publishedAt": "2026-08-17",
-      "evidenceGrade": "B",
-      "platformName": "经纬创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E002",
-      "changeId": "chg-0ae1c7a7803a05d0cd20",
-      "entityName": "经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投",
-      "claim": "新增机构/资本事件记录：经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "经纬创投 · 核心团队页",
-      "title": "经纬创投荣获证券时报2026创投金鹰系列榜单 - 经纬创投",
-      "url": "https://www.matrixpartners.com.cn/5118.html",
-      "publishedAt": "2026-07-24",
-      "evidenceGrade": "B",
-      "platformName": "经纬创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E003",
-      "changeId": "chg-442549ea035839194a38",
-      "entityName": "经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投",
-      "claim": "新增机构/资本事件记录：经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "经纬创投 · 核心团队页",
-      "title": "经纬创投荣获甲子光年2025-2026年度中国科技产业投资榜 - 经纬创投",
-      "url": "https://www.matrixpartners.com.cn/5122.html",
-      "publishedAt": "2026-08-20",
-      "evidenceGrade": "B",
-      "platformName": "经纬创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E004",
-      "changeId": "chg-57af1b4d26d1787a521b",
-      "entityName": "经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投",
-      "claim": "新增机构/资本事件记录：经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "经纬创投 · 核心团队页",
-      "title": "经纬创投荣获LP CLUB榜·2026年中榜 - 经纬创投",
-      "url": "https://www.matrixpartners.com.cn/5116.html",
-      "publishedAt": "2026-07-23",
-      "evidenceGrade": "B",
-      "platformName": "经纬创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E005",
-      "changeId": "chg-fce19690cced3bc4dccf",
-      "entityName": "启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投",
-      "claim": "新增机构/资本事件记录：启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "启明创投 · 核心团队页",
-      "title": "启明星 | 逾10家启明创投投资企业荣登2024 Cloud 100 China榜单 | 启明创投",
-      "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E9%80%BE10%E5%AE%B6%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E6%8A%95%E8%B5%84%E4%BC%81%E4%B8%9A%E8%8D%A3%E7%99%BB2024-cloud-100-china%E6%A6%9C%E5%8D%95",
-      "publishedAt": "2024-09-13",
-      "evidenceGrade": "B",
-      "platformName": "启明创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E006",
-      "changeId": "chg-78918b77231544a7ee92",
-      "entityName": "启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投",
-      "claim": "新增机构/资本事件记录：启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "启明创投 · 核心团队页",
-      "title": "启明星 | 浩博医药AusperBio完成6300万美元B2轮融资，启明创投共同领投 | 启明创投",
-      "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E6%B5%A9%E5%8D%9A%E5%8C%BB%E8%8D%AFausperbio%E5%AE%8C%E6%88%906300%E4%B8%87%E7%BE%8E%E5%85%83b2%E8%BD%AE%E8%9E%8D%E8%B5%84%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E5%85%B1%E5%90%8C%E9%A2%86%E6%8A%95",
-      "publishedAt": "2025-09-22",
-      "evidenceGrade": "B",
-      "platformName": "启明创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E007",
-      "changeId": "chg-9106840cf3995f1ddc81",
-      "entityName": "启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投",
-      "claim": "新增机构/资本事件记录：启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "启明创投 · 核心团队页",
-      "title": "启明星 | 中国户外品牌PELLIOT伯希和B轮融资数亿元，启明创投领投 | 启明创投",
-      "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-%E4%B8%AD%E5%9B%BD%E6%88%B7%E5%A4%96%E5%93%81%E7%89%8Cpelliot%E4%BC%AF%E5%B8%8C%E5%92%8Cb%E8%BD%AE%E8%9E%8D%E8%B5%84%E6%95%B0%E4%BA%BF%E5%85%83%EF%BC%8C%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E9%A2%86%E6%8A%95",
-      "publishedAt": "2024-08-26",
-      "evidenceGrade": "B",
-      "platformName": "启明创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E008",
-      "changeId": "chg-1346cf2ad2b2f13772d0",
-      "entityName": "启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投",
-      "claim": "新增机构/资本事件记录：启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "启明创投 · 核心团队页",
-      "title": "启明星 | 10家启明创投投资企业荣获BIOCHINA Awards | 启明创投",
-      "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-10%E5%AE%B6%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E6%8A%95%E8%B5%84%E4%BC%81%E4%B8%9A%E8%8D%A3%E8%8E%B7biochina-awards",
-      "publishedAt": "2025-03-19",
-      "evidenceGrade": "B",
-      "platformName": "启明创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E009",
-      "changeId": "chg-cc3d4a5a620909474967",
-      "entityName": "启明星 | 10余家启明创投投资企业荣登2025 AI Cloud 100 China榜单 | 启明创投",
-      "claim": "新增机构/资本事件记录：启明星 | 10余家启明创投投资企业荣登2025 AI Cloud 100 China榜单 | 启明创投。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "启明创投 · 核心团队页",
-      "title": "启明星 | 10余家启明创投投资企业荣登2025 AI Cloud 100 China榜单 | 启明创投",
-      "url": "https://www.qimingvc.com/cn/news/%E5%90%AF%E6%98%8E%E6%98%9F-10%E4%BD%99%E5%AE%B6%E5%90%AF%E6%98%8E%E5%88%9B%E6%8A%95%E6%8A%95%E8%B5%84%E4%BC%81%E4%B8%9A%E8%8D%A3%E7%99%BB2025-ai-cloud-100-china%E6%A6%9C%E5%8D%95",
-      "publishedAt": "2025-07-24",
-      "evidenceGrade": "B",
-      "platformName": "启明创投 · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E010",
-      "changeId": "chg-f8a7de7f714b75e079d4",
-      "entityName": "Why We’re Only Using 1% of AI | Glean CEO Arvind Jain",
-      "claim": "新增机构/资本事件记录：Why We’re Only Using 1% of AI | Glean CEO Arvind Jain。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Kleiner Perkins · 核心团队页",
-      "title": "Why We’re Only Using 1% of AI | Glean CEO Arvind Jain",
-      "url": "https://www.kleinerperkins.com/perspectives/why-were-only-using-1-of-ai-glean-ceo-arvind-jain",
-      "publishedAt": "2026-01-12",
-      "evidenceGrade": "B",
-      "platformName": "Kleiner Perkins · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E011",
-      "changeId": "chg-11e05e079dce8b165ab0",
-      "entityName": "SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance",
-      "claim": "新增机构/资本事件记录：SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "SpaceX",
-      "title": "SpaceX Announces Pricing of $25 Billion Inaugural Bond Issuance",
-      "url": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-Announces-Pricing-of-25-Billion-Inaugural-Bond-Issuance-2026-33VwNgsx3O/default.aspx",
-      "publishedAt": "2026-06-23",
-      "evidenceGrade": "B",
+      "sourceName": "MiniMax",
+      "title": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
+      "url": "https://www.minimax.cn/blog/m4",
+      "publishedAt": "2026-12-04",
+      "evidenceGrade": "官方披露",
       "platformName": "官方网站",
       "claimFields": [
-        "publishedAt"
+        "publishedAt",
+        "summary",
+        "title"
       ],
       "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E012",
-      "changeId": "chg-4ab2e0a680147d2ea224",
-      "entityName": "Jon Xu: YC Partner | Y Combinator",
-      "claim": "新增机构/资本事件记录：Jon Xu: YC Partner | Y Combinator。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Y Combinator · 核心团队页",
-      "title": "Jon Xu: YC Partner | Y Combinator",
-      "url": "https://www.ycombinator.com/people/jon-xu",
-      "publishedAt": "2026-06-17",
-      "evidenceGrade": "B",
-      "platformName": "Y Combinator · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E013",
-      "changeId": "chg-8d8dc4f1631babf91082",
-      "entityName": "How Brands Stay Visible When AI Decides | Profound CEO James Cadwallader",
-      "claim": "新增机构/资本事件记录：How Brands Stay Visible When AI Decides | Profound CEO James Cadwallader。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Kleiner Perkins · 核心团队页",
-      "title": "How Brands Stay Visible When AI Decides | Profound CEO James Cadwallader",
-      "url": "https://www.kleinerperkins.com/perspectives/how-brands-stay-visible-when-ai-decides-profound-ceo-james-cadwallader",
-      "publishedAt": "2025-12-22",
-      "evidenceGrade": "B",
-      "platformName": "Kleiner Perkins · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E014",
-      "changeId": "chg-db5ac11d1d8268486e5b",
-      "entityName": "Fellows",
-      "claim": "新增机构/资本事件记录：Fellows。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Kleiner Perkins · 核心团队页",
-      "title": "Fellows",
-      "url": "https://www.kleinerperkins.com/fellows",
-      "publishedAt": "2025-11-03",
-      "evidenceGrade": "B",
-      "platformName": "Kleiner Perkins · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E015",
-      "changeId": "chg-3bb0d7c2de8b38ed787c",
-      "entityName": "Ellie Pearson - Founders Fund",
-      "claim": "新增机构/资本事件记录：Ellie Pearson - Founders Fund。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Founders Fund · 核心团队页",
-      "title": "Ellie Pearson - Founders Fund",
-      "url": "https://foundersfund.com/team/ellie-pearson",
-      "publishedAt": "2025-04-03",
-      "evidenceGrade": "B",
-      "platformName": "Founders Fund · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E016",
-      "changeId": "chg-1997d3d0ccf5bad47723",
-      "entityName": "EP 1 | The Finance Leader's Playbook",
-      "claim": "新增机构/资本事件记录：EP 1 | The Finance Leader's Playbook。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Kleiner Perkins · 核心团队页",
-      "title": "EP 1 | The Finance Leader's Playbook",
-      "url": "https://www.kleinerperkins.com/perspectives/the-finance-leaders-playbook-with-adam-swiecicki-and-michael-miao",
-      "publishedAt": "2026-01-19",
-      "evidenceGrade": "B",
-      "platformName": "Kleiner Perkins · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E017",
-      "changeId": "chg-9ee2ed03be5788419972",
-      "entityName": "Ankit Gupta: YC Partner | Y Combinator",
-      "claim": "新增机构/资本事件记录：Ankit Gupta: YC Partner | Y Combinator。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Y Combinator · 核心团队页",
-      "title": "Ankit Gupta: YC Partner | Y Combinator",
-      "url": "https://www.ycombinator.com/people/ankit-gupta",
-      "publishedAt": "2026-01-14",
-      "evidenceGrade": "B",
-      "platformName": "Y Combinator · 核心团队页",
-      "claimFields": [
-        "publishedAt"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-03T22:32:14+00:00",
+      "observedAt": "2026-12-04T02:15:58+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-03T22:32:14+00:00",
+    "generatedAt": "2026-12-04T02:15:58+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-ab2e64f7caf8b318cf45": {
+        "eventId": "evt-ab2e64f7caf8b318cf45",
+        "dataset": "intelligenceEvent",
+        "entityId": "intelligence-event-a3fe06c4d4c0c999ac",
+        "entityName": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
+        "title": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
+        "titleAliases": [
+          "minimaxm4算力约束下的智能前沿minimaxresearch"
+        ],
+        "publishedDate": "2026-12-04",
+        "publishedDates": [
+          "2026-12-04"
+        ],
+        "entityKeys": [
+          "company:minimax"
+        ],
+        "typeKeys": [
+          "技术突破",
+          "高价值情报事件"
+        ],
+        "numericCues": [
+          "4"
+        ],
+        "sourceAliases": [
+          "evd-c68eed4835692122ba64",
+          "record-365d8cab6569ed9279ae",
+          "src-34242da37b55f33d6c30"
+        ],
+        "evidenceFingerprints": [
+          "c68eed4835692122ba64"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "MiniMax",
+            "title": "MiniMax M4: 算力约束下的智能前沿 - MiniMax Research",
+            "url": "https://www.minimax.cn/blog/m4",
+            "publishedAt": "2026-12-04",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "1c02999f933db472ee23",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastPublishedAt": "2026-12-04T02:15:58+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-2032351dc202f1dcde14": {
+        "eventId": "evt-2032351dc202f1dcde14",
+        "dataset": "ventureCompany",
+        "entityId": "minimax",
+        "entityName": "MiniMax",
+        "title": "MiniMax",
+        "titleAliases": [
+          "minimax",
+          "minimaxresearch重新思考软件保护的新范式minimaxresearch",
+          "评估minimax内部模型的密码分析能力minimaxresearch"
+        ],
+        "publishedDate": "2021-12-01",
+        "publishedDates": [
+          "2021-12-01",
+          "2026-11-28",
+          "2026-11-20"
+        ],
+        "entityKeys": [
+          "name:minimax",
+          "ventureCompany:minimax"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-8f98b92a59f4ab3bf701",
+          "evd-a1b2e77a2046ffc89a48",
+          "evd-f5fc34ef7f720ddfb31b",
+          "src-2359fc46ca95bf6d15f1",
+          "src-69c385b4e4f61dd9f20d",
+          "src-a659cf6a8e69ce2f8ae4"
+        ],
+        "evidenceFingerprints": [
+          "a1b2e77a2046ffc89a48",
+          "f5fc34ef7f720ddfb31b",
+          "8f98b92a59f4ab3bf701"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "MiniMax",
+            "title": "MiniMax",
+            "url": "https://www.minimaxi.com/",
+            "publishedAt": "2021-12-01",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "MiniMax",
+            "title": "MiniMax Research：重新思考软件保护的新范式 - MiniMax Research",
+            "url": "https://www.minimaxi.com/blog/minimax-internal-model-reverse-engineering-evaluation",
+            "publishedAt": "2026-11-28",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "MiniMax",
+            "title": "评估 MiniMax 内部模型的密码分析能力 - MiniMax Research",
+            "url": "https://www.minimaxi.com/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model",
+            "publishedAt": "2026-11-20",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "500acab3eccd0d03510b",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-01T17:38:01+00:00",
+        "lastSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastPublishedAt": "2026-12-01T17:38:01+00:00",
+        "lastLifecycle": "duplicate",
+        "observationCount": 3,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-1b0352ce0e82d7c5f205": {
+        "eventId": "evt-1b0352ce0e82d7c5f205",
+        "dataset": "ventureCompany",
+        "entityId": "deepseek",
+        "entityName": "DeepSeek",
+        "title": "DeepSeek-V3.1 发布",
+        "titleAliases": [
+          "deepseekv31发布",
+          "deepseekv32正式版强化agent能力融入思考推理",
+          "deepseekv3正式发布"
+        ],
+        "publishedDate": "2024-12-26",
+        "publishedDates": [
+          "2025-08-21",
+          "2025-12-01",
+          "2024-12-26"
+        ],
+        "entityKeys": [
+          "name:deepseek",
+          "ventureCompany:deepseek"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [
+          "3",
+          "3.1",
+          "3.2"
+        ],
+        "sourceAliases": [
+          "evd-12af473136dc75f5aa62",
+          "evd-80c4817fb0e0d144e924",
+          "evd-f443b5d48baac74fc6e4",
+          "src-3a1dbc85188c8ec4707c",
+          "src-ab54d4900eddfb662c60",
+          "src-e2dec3428529aebf42d2"
+        ],
+        "evidenceFingerprints": [
+          "80c4817fb0e0d144e924",
+          "12af473136dc75f5aa62",
+          "f443b5d48baac74fc6e4"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "DeepSeek",
+            "title": "DeepSeek-V3.1 发布",
+            "url": "https://www.deepseek.com/news/deepseek-v3-1/",
+            "publishedAt": "2025-08-21",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "DeepSeek",
+            "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
+            "url": "https://www.deepseek.com/news/deepseek-v3-2/",
+            "publishedAt": "2025-12-01",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "DeepSeek",
+            "title": "DeepSeek-V3 正式发布",
+            "url": "https://www.deepseek.com/news/deepseek-v3/",
+            "publishedAt": "2024-12-26",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "85f0f22d9121445f5df1",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-01T17:38:01+00:00",
+        "lastSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastPublishedAt": "2026-12-01T17:38:01+00:00",
+        "lastLifecycle": "duplicate",
+        "observationCount": 3,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-121e210de197944e6ff7": {
+        "eventId": "evt-121e210de197944e6ff7",
+        "dataset": "ventureCompany",
+        "entityId": "form-energy",
+        "entityName": "Form Energy",
+        "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+        "titleAliases": [
+          "formenergysecures750minseriesgfinancingtoscaleironairbatterymanufacturingandacceleratecommercialdeployments",
+          "newsroom",
+          "gridmodelingsoftware"
+        ],
+        "publishedDate": "2021-03-19",
+        "publishedDates": [
+          "2026-08-12",
+          "2021-03-19",
+          "2021-07-22"
+        ],
+        "entityKeys": [
+          "name:form energy",
+          "ventureCompany:form-energy"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [
+          "750"
+        ],
+        "sourceAliases": [
+          "evd-240d920c958998b9e698",
+          "evd-bbce94b49783f715f8ec",
+          "src-ae6596fda7c340d262d4",
+          "src-ce905be3bc5d52aa35cf",
+          "evd-e24058dac6060b1f141b",
+          "src-40e12eea117c2c3913e2"
+        ],
+        "evidenceFingerprints": [
+          "240d920c958998b9e698",
+          "bbce94b49783f715f8ec",
+          "e24058dac6060b1f141b"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Form Energy",
+            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+            "url": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+            "publishedAt": "2026-08-12",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "Form Energy",
+            "title": "Newsroom",
+            "url": "https://formenergy.com/newsroom/",
+            "publishedAt": "2021-03-19",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "Form Energy",
+            "title": "Grid Modeling Software",
+            "url": "https://formenergy.com/technology/grid-modeling-software/",
+            "publishedAt": "2021-07-22",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "ab53829200fcf80ab3ce",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-11-30T10:11:01+00:00",
+        "lastSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastPublishedAt": "2026-11-30T10:11:01+00:00",
+        "lastLifecycle": "reconfirmed",
+        "observationCount": 3,
+        "confirmationCount": 1,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-0d74dd481f65b33dc577": {
+        "eventId": "evt-0d74dd481f65b33dc577",
+        "dataset": "ventureCompany",
+        "entityId": "manifold-bio",
+        "entityName": "Manifold Bio",
+        "title": "News & Updates | Manifold Bio",
+        "titleAliases": [
+          "newsupdates"
+        ],
+        "publishedDate": "2025-12-15",
+        "publishedDates": [
+          "2025-12-15"
+        ],
+        "entityKeys": [
+          "name:manifold bio",
+          "ventureCompany:manifold-bio"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-25d638f89354f2a56b11",
+          "src-70c2dde685efa7401dd8"
+        ],
+        "evidenceFingerprints": [
+          "25d638f89354f2a56b11"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Manifold Bio",
+            "title": "News & Updates | Manifold Bio",
+            "url": "https://www.manifold.bio/news",
+            "publishedAt": "2025-12-15",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "88e1c18074d5bf471f35",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-02T22:57:17+00:00",
+        "lastSeenAt": "2026-12-04T02:15:58+00:00",
+        "lastPublishedAt": "2026-12-02T22:57:17+00:00",
+        "lastLifecycle": "duplicate",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-ffacdc32ba3dd296ca0c": {
         "eventId": "evt-ffacdc32ba3dd296ca0c",
         "dataset": "institutionEvent",
@@ -18225,86 +17228,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-1b0352ce0e82d7c5f205": {
-        "eventId": "evt-1b0352ce0e82d7c5f205",
-        "dataset": "ventureCompany",
-        "entityId": "deepseek",
-        "entityName": "DeepSeek",
-        "title": "DeepSeek-V3.1 发布",
-        "titleAliases": [
-          "deepseekv31发布",
-          "deepseekv32正式版强化agent能力融入思考推理",
-          "deepseekv3正式发布"
-        ],
-        "publishedDate": "2024-12-26",
-        "publishedDates": [
-          "2025-08-21",
-          "2025-12-01",
-          "2024-12-26"
-        ],
-        "entityKeys": [
-          "name:deepseek",
-          "ventureCompany:deepseek"
-        ],
-        "typeKeys": [
-          "创业公司"
-        ],
-        "numericCues": [
-          "3",
-          "3.1",
-          "3.2"
-        ],
-        "sourceAliases": [
-          "evd-12af473136dc75f5aa62",
-          "evd-80c4817fb0e0d144e924",
-          "evd-f443b5d48baac74fc6e4",
-          "src-3a1dbc85188c8ec4707c",
-          "src-ab54d4900eddfb662c60",
-          "src-e2dec3428529aebf42d2"
-        ],
-        "evidenceFingerprints": [
-          "80c4817fb0e0d144e924",
-          "12af473136dc75f5aa62",
-          "f443b5d48baac74fc6e4"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "DeepSeek",
-            "title": "DeepSeek-V3.1 发布",
-            "url": "https://www.deepseek.com/news/deepseek-v3-1/",
-            "publishedAt": "2025-08-21",
-            "evidenceGrade": "官方披露"
-          },
-          {
-            "sourceName": "DeepSeek",
-            "title": "DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理",
-            "url": "https://www.deepseek.com/news/deepseek-v3-2/",
-            "publishedAt": "2025-12-01",
-            "evidenceGrade": "官方披露"
-          },
-          {
-            "sourceName": "DeepSeek",
-            "title": "DeepSeek-V3 正式发布",
-            "url": "https://www.deepseek.com/news/deepseek-v3/",
-            "publishedAt": "2024-12-26",
-            "evidenceGrade": "官方披露"
-          }
-        ],
-        "claimFingerprint": "85f0f22d9121445f5df1",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-01T17:38:01+00:00",
-        "lastSeenAt": "2026-12-03T07:58:42+00:00",
-        "lastPublishedAt": "2026-12-01T17:38:01+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 3,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-196f4737d3a6115883a3": {
         "eventId": "evt-196f4737d3a6115883a3",
         "dataset": "track",
@@ -21029,58 +19952,6 @@
         "lastPublishedAt": "2026-12-02T22:57:17+00:00",
         "lastLifecycle": "first_seen",
         "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-0d74dd481f65b33dc577": {
-        "eventId": "evt-0d74dd481f65b33dc577",
-        "dataset": "ventureCompany",
-        "entityId": "manifold-bio",
-        "entityName": "Manifold Bio",
-        "title": "News & Updates | Manifold Bio",
-        "titleAliases": [
-          "newsupdates"
-        ],
-        "publishedDate": "2025-12-15",
-        "publishedDates": [
-          "2025-12-15"
-        ],
-        "entityKeys": [
-          "name:manifold bio",
-          "ventureCompany:manifold-bio"
-        ],
-        "typeKeys": [
-          "创业公司"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-25d638f89354f2a56b11",
-          "src-70c2dde685efa7401dd8"
-        ],
-        "evidenceFingerprints": [
-          "25d638f89354f2a56b11"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Manifold Bio",
-            "title": "News & Updates | Manifold Bio",
-            "url": "https://www.manifold.bio/news",
-            "publishedAt": "2025-12-15",
-            "evidenceGrade": "官方披露"
-          }
-        ],
-        "claimFingerprint": "88e1c18074d5bf471f35",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-02T22:57:17+00:00",
-        "lastSeenAt": "2026-12-02T22:57:17+00:00",
-        "lastPublishedAt": "2026-12-02T22:57:17+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
         "confirmationCount": 0,
         "bestEvidenceStrength": 4,
         "status": "active",
@@ -38600,148 +37471,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-2032351dc202f1dcde14": {
-        "eventId": "evt-2032351dc202f1dcde14",
-        "dataset": "ventureCompany",
-        "entityId": "minimax",
-        "entityName": "MiniMax",
-        "title": "MiniMax",
-        "titleAliases": [
-          "minimax",
-          "minimaxresearch重新思考软件保护的新范式minimaxresearch",
-          "评估minimax内部模型的密码分析能力minimaxresearch"
-        ],
-        "publishedDate": "2021-12-01",
-        "publishedDates": [
-          "2021-12-01",
-          "2026-11-28",
-          "2026-11-20"
-        ],
-        "entityKeys": [
-          "name:minimax",
-          "ventureCompany:minimax"
-        ],
-        "typeKeys": [
-          "创业公司"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-8f98b92a59f4ab3bf701",
-          "evd-a1b2e77a2046ffc89a48",
-          "evd-f5fc34ef7f720ddfb31b",
-          "src-2359fc46ca95bf6d15f1",
-          "src-69c385b4e4f61dd9f20d",
-          "src-a659cf6a8e69ce2f8ae4"
-        ],
-        "evidenceFingerprints": [
-          "a1b2e77a2046ffc89a48",
-          "f5fc34ef7f720ddfb31b",
-          "8f98b92a59f4ab3bf701"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "MiniMax",
-            "title": "MiniMax",
-            "url": "https://www.minimaxi.com/",
-            "publishedAt": "2021-12-01",
-            "evidenceGrade": "官方披露"
-          },
-          {
-            "sourceName": "MiniMax",
-            "title": "MiniMax Research：重新思考软件保护的新范式 - MiniMax Research",
-            "url": "https://www.minimaxi.com/blog/minimax-internal-model-reverse-engineering-evaluation",
-            "publishedAt": "2026-11-28",
-            "evidenceGrade": "官方披露"
-          },
-          {
-            "sourceName": "MiniMax",
-            "title": "评估 MiniMax 内部模型的密码分析能力 - MiniMax Research",
-            "url": "https://www.minimaxi.com/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model",
-            "publishedAt": "2026-11-20",
-            "evidenceGrade": "官方披露"
-          }
-        ],
-        "claimFingerprint": "500acab3eccd0d03510b",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-01T17:38:01+00:00",
-        "lastSeenAt": "2026-12-01T17:38:01+00:00",
-        "lastPublishedAt": "2026-12-01T17:38:01+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 3,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-121e210de197944e6ff7": {
-        "eventId": "evt-121e210de197944e6ff7",
-        "dataset": "ventureCompany",
-        "entityId": "form-energy",
-        "entityName": "Form Energy",
-        "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
-        "titleAliases": [
-          "formenergysecures750minseriesgfinancingtoscaleironairbatterymanufacturingandacceleratecommercialdeployments",
-          "newsroom"
-        ],
-        "publishedDate": "2021-03-19",
-        "publishedDates": [
-          "2026-08-12",
-          "2021-03-19"
-        ],
-        "entityKeys": [
-          "name:form energy",
-          "ventureCompany:form-energy"
-        ],
-        "typeKeys": [
-          "创业公司"
-        ],
-        "numericCues": [
-          "750"
-        ],
-        "sourceAliases": [
-          "evd-240d920c958998b9e698",
-          "evd-bbce94b49783f715f8ec",
-          "src-ae6596fda7c340d262d4",
-          "src-ce905be3bc5d52aa35cf"
-        ],
-        "evidenceFingerprints": [
-          "240d920c958998b9e698",
-          "bbce94b49783f715f8ec"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Form Energy",
-            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
-            "url": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
-            "publishedAt": "2026-08-12",
-            "evidenceGrade": "官方披露"
-          },
-          {
-            "sourceName": "Form Energy",
-            "title": "Newsroom",
-            "url": "https://formenergy.com/newsroom/",
-            "publishedAt": "2021-03-19",
-            "evidenceGrade": "官方披露"
-          }
-        ],
-        "claimFingerprint": "ab53829200fcf80ab3ce",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-11-30T10:11:01+00:00",
-        "lastSeenAt": "2026-12-01T17:38:01+00:00",
-        "lastPublishedAt": "2026-11-30T10:11:01+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-ef3b1a411ff5c630894e": {
         "eventId": "evt-ef3b1a411ff5c630894e",
         "dataset": "intelligenceEvent",
@@ -42741,69 +41470,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-53d9e83a8e878ff06b84": {
-        "eventId": "evt-53d9e83a8e878ff06b84",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-d8c720e9992f7fe006",
-        "entityName": "英伟达为芯片植入定位 董事会“清洗”在即",
-        "title": "英伟达为芯片植入定位 董事会“清洗”在即",
-        "titleAliases": [
-          "英伟达为芯片植入定位董事会清洗在即"
-        ],
-        "publishedDate": "2026-12-01",
-        "publishedDates": [
-          "2026-12-01"
-        ],
-        "entityKeys": [],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-d223f19e026f5328b496",
-          "record-2bac624943c975142342",
-          "src-cbd339c61e8a523ed35d"
-        ],
-        "evidenceFingerprints": [
-          "d223f19e026f5328b496"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "东方财富",
-            "title": "英伟达为芯片植入定位 董事会“清洗”在即",
-            "url": "https://finance.eastmoney.com/a/202612013943634863.html",
-            "publishedAt": "2026-12-01",
-            "evidenceGrade": "媒体报道"
-          }
-        ],
-        "claimFingerprint": "5b45f1f20f6e5c557dc3",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-01T15:18:17+00:00",
-        "lastSeenAt": "2026-12-01T15:18:17+00:00",
-        "lastPublishedAt": "2026-12-01T15:59:16+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 17,
-    "reconfirmations": 0,
+    "newEvents": 1,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0,
-    "observedEvents": 17,
+    "duplicatesSuppressed": 3,
+    "observedEvents": 5,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -65303,10 +63981,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-04",
-      "generatedAt": "2026-12-03T22:32:14+00:00",
+      "generatedAt": "2026-12-04T02:15:58+00:00",
       "runStatus": "api-fallback",
-      "changeCount": 137,
-      "executiveSummary": "本期有 17 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 138,
+      "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-6cfce1ea3a1600b5c068",
         "evt-206884f21579554a874e",
@@ -65444,7 +64122,8 @@
         "evt-532beb4f7efc8b6ea234",
         "evt-a0faef11a3896533a5e7",
         "evt-5c81480fd1d83f9af9ce",
-        "evt-ffacdc32ba3dd296ca0c"
+        "evt-ffacdc32ba3dd296ca0c",
+        "evt-ab2e64f7caf8b318cf45"
       ],
       "eventStates": [
         {
@@ -65994,35 +64673,41 @@
         {
           "eventId": "evt-ffacdc32ba3dd296ca0c",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-ab2e64f7caf8b318cf45",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 26,
       "candidateTotal": 63,
-      "auxiliaryLeadTotal": 49,
-      "rejectedTotal": 9,
+      "auxiliaryLeadTotal": 50,
+      "rejectedTotal": 18,
       "eventSummary": {
-        "newEvents": 131,
-        "reconfirmations": 19,
+        "newEvents": 132,
+        "reconfirmations": 20,
         "updates": 7,
         "corrections": 0,
         "possibleConflicts": 63,
-        "duplicatesSuppressed": 30
+        "duplicatesSuppressed": 33
       }
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 19,
-    "eligibleCandidateCount": 17,
-    "rejectedCandidateCount": 2,
+    "candidateCount": 14,
+    "eligibleCandidateCount": 5,
+    "rejectedCandidateCount": 9,
     "rejectedByDataset": {
-      "institutionEvent": 2
+      "ventureCompany": 9
     },
-    "evidenceCount": 19,
-    "supportingEvidenceCount": 17,
-    "rejectedEvidenceCount": 2,
-    "passedButUnboundEvidenceCount": 0,
+    "evidenceCount": 53,
+    "supportingEvidenceCount": 11,
+    "rejectedEvidenceCount": 36,
+    "passedButUnboundEvidenceCount": 6,
     "rejectionReasons": {
-      "ungraded": 2
+      "missing_published_at": 36,
+      "missing_title": 3,
+      "ungraded": 3
     },
     "sourceClassificationWarnings": []
   },
@@ -66062,14 +64747,14 @@
         "jobId": "research-agent-daily",
         "name": "每日证据约束研究摘要",
         "status": "degraded",
-        "lastCompletedAt": "2026-12-03T22:18:43Z"
+        "lastCompletedAt": "2026-12-03T22:32:17Z"
       }
     ]
   },
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-03T22:32:14+00:00",
+    "generatedAt": "2026-12-04T02:15:58+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
