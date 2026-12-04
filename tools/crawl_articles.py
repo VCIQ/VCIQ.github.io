@@ -1094,22 +1094,60 @@ def _resolve_sec_companies(
     return resolved
 
 
-def _filing_arrays(recent: dict[str, Any]) -> Iterable[dict[str, str]]:
+def _sec_filing_rows(
+    recent: dict[str, Any],
+) -> Iterable[tuple[int, dict[str, str] | None, str]]:
+    """Keep source-array ordinals and the existing pre-cap filing filters."""
     for index, form in enumerate(recent.get("form", [])):
         if form not in SUPPORTED_FORMS:
+            yield index + 1, None, "unsupported-form"
             continue
         try:
             filing_date = normalize_date(recent["filingDate"][index])
             if not filing_date:
+                yield index + 1, None, "invalid-or-missing-date"
                 continue
-            yield {
+            filing = {
                 "form": form,
                 "filingDate": filing_date,
                 "accessionNumber": recent["accessionNumber"][index],
                 "primaryDocument": recent["primaryDocument"][index],
             }
         except (IndexError, KeyError):
+            yield index + 1, None, "missing-filing-field"
             continue
+        yield index + 1, filing, "eligible-filing"
+
+
+def _filing_arrays(recent: dict[str, Any]) -> Iterable[dict[str, str]]:
+    for _, filing, _ in _sec_filing_rows(recent):
+        if filing is not None:
+            yield filing
+
+
+def _record_sec_filing(
+    recent: dict[str, Any], ordinal: int, cik: str, reason: str,
+    article: dict[str, Any] | None = None,
+) -> None:
+    if article_candidate_ledger.RAW_ACTIVE.get() is None:
+        return
+    # Submissions provide no article title. The URL is the canonical EDGAR
+    # address derived from the source accession/document, never a guessed ID.
+    url = ""
+    if article is not None:
+        url = str(article["source"]["url"])
+    else:
+        try:
+            accession = recent["accessionNumber"][ordinal - 1]
+            document = recent["primaryDocument"][ordinal - 1]
+            if isinstance(accession, str) and accession and isinstance(document, str) and document:
+                url = (f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/"
+                       f"{accession.replace('-', '')}/{document}")
+        except (IndexError, KeyError, TypeError, ValueError):
+            pass
+    article_candidate_ledger.record_raw(
+        "sec", ordinal, "", url, reason, article, parser="sec-submissions-json"
+    )
 
 
 def _latest_metric(
@@ -1197,21 +1235,32 @@ def crawl_sec(
             submissions = json.loads(
                 fetch_text(f"https://data.sec.gov/submissions/CIK{cik}.json", user_agent)
             ).get("filings", {}).get("recent", {})
-            filings = list(_filing_arrays(submissions))[:MAX_FILINGS_PER_COMPANY]
-            for filing in filings:
-                articles.append(
-                    sec_article(
-                        cik=cik,
-                        company=company,
-                        company_slug=company_slug,
-                        sector=sector,
-                        region=region,
-                        form=filing["form"],
-                        filing_date=filing["filingDate"],
-                        accession_number=filing["accessionNumber"],
-                        primary_document=filing["primaryDocument"],
-                    )
+            filing_rows = list(_sec_filing_rows(submissions))
+            # The original cap applies after form/date/field filtering. Keep
+            # that order, including ordinary Python slicing semantics.
+            selected = set([
+                ordinal for ordinal, filing, _ in filing_rows if filing is not None
+            ][:MAX_FILINGS_PER_COMPANY])
+            for ordinal, filing, reason in filing_rows:
+                if filing is None:
+                    _record_sec_filing(submissions, ordinal, cik, reason)
+                    continue
+                if ordinal not in selected:
+                    _record_sec_filing(submissions, ordinal, cik, "source-item-cap-not-selected")
+                    continue
+                article = sec_article(
+                    cik=cik,
+                    company=company,
+                    company_slug=company_slug,
+                    sector=sector,
+                    region=region,
+                    form=filing["form"],
+                    filing_date=filing["filingDate"],
+                    accession_number=filing["accessionNumber"],
+                    primary_document=filing["primaryDocument"],
                 )
+                articles.append(article)
+                _record_sec_filing(submissions, ordinal, cik, "parser-accepted", article)
             company_facts[company_slug] = _company_financials(
                 cik=cik,
                 ticker=ticker,
@@ -1855,7 +1904,22 @@ def crawl_x(
 def parse_openalex(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     payload = json.loads(body)
     accepted: list[dict[str, Any]] = []
-    for work in payload.get("results", []):
+    at_capacity = False
+    for ordinal, work in enumerate(payload.get("results", []), 1):
+        if at_capacity:
+            # The normal parser never evaluates these rows. Capture only
+            # observable identity fields; malformed tail data must not change
+            # an already accepted result or run author/date parsing.
+            tail = work if isinstance(work, dict) else {}
+            location = tail.get("primary_location")
+            location = location if isinstance(location, dict) else {}
+            title = clean_title(str(tail.get("title") or tail.get("display_name") or ""))
+            url = str(location.get("landing_page_url") or tail.get("doi") or tail.get("id") or "")
+            article_candidate_ledger.record_raw(
+                str(spec.get("id") or ""), ordinal, title, url,
+                "source-item-cap-not-evaluated", parser="openalex-json"
+            )
+            continue
         title = clean_title(str(work.get("title") or work.get("display_name") or ""))
         published_at = normalize_date(work.get("publication_date"))
         location = work.get("primary_location") or {}
@@ -1865,7 +1929,14 @@ def parse_openalex(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             or work.get("id")
             or ""
         )
+        def audit(reason: str, article: dict[str, Any] | None = None) -> None:
+            article_candidate_ledger.record_raw(
+                str(spec.get("id") or ""), ordinal, title, str(url), reason, article,
+                parser="openalex-json"
+            )
         if not title or not published_at or not url:
+            audit("missing-title" if not title else "missing-url" if not url
+                  else "invalid-or-missing-date")
             continue
         if not _matches_keywords(
             title,
@@ -1873,6 +1944,7 @@ def parse_openalex(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
             spec.get("keywords", []),
             title_only=True,
         ):
+            audit("keyword-mismatch")
             continue
         authors = [
             item.get("author", {}).get("display_name", "")
@@ -1899,8 +1971,11 @@ def parse_openalex(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 authors=authors,
             )
         )
+        audit("parser-accepted", accepted[-1])
         if len(accepted) >= int(spec.get("maxItems", 12)):
-            break
+            if article_candidate_ledger.RAW_ACTIVE.get() is None:
+                break
+            at_capacity = True
     return accepted
 
 
