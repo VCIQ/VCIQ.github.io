@@ -1,5 +1,5 @@
 ▲ Next.js 16.4.3 (Turbopack)
-✓ Running next.config.ts took 19ms
+✓ Running next.config.ts took 27ms
 ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
 Attention: Next.js now collects completely anonymous telemetry regarding usage.
 This information is used to shape Next.js' roadmap and prioritize features.
@@ -8,15 +8,15 @@ https://nextjs.org/telemetry
 
 
   Creating an optimized production build ...
-✓ Compiled successfully in 4.9s
+✓ Compiled successfully in 7.0s
   Running TypeScript ...
-  Finished TypeScript in 14.1s ...
+  Finished TypeScript in 19.9s ...
   Collecting page data using 3 workers ...
-  Generating static pages using 3 workers (0/1545) ...
-  Generating static pages using 3 workers (386/1545) 
-  Generating static pages using 3 workers (772/1545) 
-  Generating static pages using 3 workers (1158/1545) 
-✓ Generating static pages using 3 workers (1545/1545) in 42s
+  Generating static pages using 3 workers (0/1549) ...
+  Generating static pages using 3 workers (387/1549) 
+  Generating static pages using 3 workers (774/1549) 
+  Generating static pages using 3 workers (1161/1549) 
+✓ Generating static pages using 3 workers (1549/1549) in 59s
   Finalizing page optimization ...
 
 Route (app)
@@ -24,10 +24,10 @@ Route (app)
 ├ ○ /_not-found
 ├ ○ /companies
 ├   /companies/[slug]
-│ ├ ● /companies/nvidia
-│ ├ ● /companies/amd
-│ ├ ● /companies/broadcom
-│ └ ● [+97 more paths]
+│ ├ ● /companies/agibot
+│ ├ ● /companies/alibaba
+│ ├ ● /companies/allen-institute
+│ └ ● [+101 more paths]
 ├   /documents/[id]
 │ ├ ● /documents/doc-20260726-154653-2ohq
 │ ├ ● /documents/doc-20260726-145150-ihp4
@@ -90,8 +90,8 @@ Route (app)
 ├ ○ /tracking/entities
 └   /tracking/entities/[type]/[slug]
   ├ ● /tracking/entities/company/nvidia
+  ├ ● /tracking/entities/company/amd
   ├ ● /tracking/entities/company/deepseek
-  ├ ● /tracking/entities/topic/meta-1jxv7h
   └ ● [+1081 more paths]
 
 
