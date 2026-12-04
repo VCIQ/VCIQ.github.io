@@ -431,6 +431,96 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
         self.assertEqual(len(runner.calls), 1)
         self.assertFalse(self.receipt.exists())
 
+    def test_capacity_measurement_is_offline_and_does_not_need_credentials(self):
+        out = io.StringIO()
+        with patch.object(upload, "PsqlArchiveClient", side_effect=AssertionError("database contacted")), \
+                patch("sys.stdout", out):
+            self.assertEqual(upload.main(["--ledger", str(self.ledger), "--measure-capacity"]), 0)
+        receipt = json.loads(out.getvalue())
+        self.assertTrue(receipt["fitsCompressedBudget"])
+        self.assertFalse(receipt["databaseContacted"])
+        self.assertFalse(receipt["publicationVerified"])
+        self.assertNotIn(PASSWORD, out.getvalue())
+
+    def test_capacity_rejection_distinguishes_size_from_invalid_evidence(self):
+        client, runner = self.client([])
+        with patch.object(store, "MAX_COMPRESSED_BYTES", 10):
+            with self.assertRaisesRegex(upload.ArchiveUploadError, "compressed capacity exceeded"):
+                upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(runner.calls, [])
+        self.assertFalse(self.receipt.exists())
+        self.ledger.write_bytes(b"not a prepared ledger")
+        with self.assertRaisesRegex(upload.ArchiveUploadError, "prepared ledger validation failed"):
+            upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(runner.calls, [])
+
+    def test_capacity_preflight_rejects_unmigrated_database(self):
+        checks = good_checks()
+        checks['capacity_constraint'] = False
+        client, runner = self.client([checks])
+        with self.assertRaisesRegex(upload.ArchiveUploadError, 'capacity constraint does not match'):
+            client.preflight()
+        self.assertEqual(len(runner.calls), 1)
+        self.assertIn(b'compressed_size_bytes<=8388608', runner.calls[0]['input'])
+        self.assertFalse(self.receipt.exists())
+
+    def test_pilot_headroom_rejection_stops_before_archive_write(self):
+        checks = good_checks()
+        checks['storage_headroom'] = False
+        client, runner = self.client([checks])
+        with self.assertRaisesRegex(upload.ArchiveUploadError, 'pilot storage headroom insufficient'):
+            upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
+        self.assertEqual(len(runner.calls), 1)
+        self.assertIn(b'pg_database_size', runner.calls[0]['input'])
+        self.assertFalse(self.receipt.exists())
+
+    def test_archive_insert_rechecks_budget_under_transaction_lock(self):
+        _, runner = self.perform([good_checks(), {'inserted': 1}, self.payload])
+        insert = runner.calls[1]['input']
+        self.assertLess(insert.index(b'BEGIN;'), insert.index(b'pg_advisory_xact_lock'))
+        self.assertLess(insert.index(b'pg_advisory_xact_lock'), insert.index(b'pg_database_size'))
+        self.assertLess(insert.index(b'pg_database_size'), insert.index(b'WITH inserted AS'))
+        self.assertTrue(insert.rstrip().endswith(b'COMMIT;'))
+        # Readback retains the security/capacity checks, not the write budget.
+        readback = runner.calls[2]['input']
+        self.assertIn(b'capacity_constraint', readback)
+        self.assertNotIn(b'pg_database_size', readback)
+        self.assertNotIn(b'pg_advisory_xact_lock', readback)
+
+    def test_conservative_pilot_budget_leaves_reserved_capacity(self):
+        self.assertEqual(upload.PILOT_DATABASE_CEILING_BYTES, 400_000_000)
+        self.assertGreaterEqual(upload.PILOT_WRITE_RESERVE_BYTES,
+                                2 * store.MAX_COMPRESSED_BYTES)
+        self.assertIn('storage_headroom', upload.PREFLIGHT_KEYS)
+        self.assertNotIn('storage_headroom', upload.AUTH_PREFLIGHT_SELECT)
+
+    def test_production_scale_payload_fits_transport_and_restores_exactly(self):
+        # Deterministic high-entropy hashes exercise a multi-MiB compressed
+        # payload without collecting or exposing any real candidate data.
+        ledger = json.loads(self.raw)
+        ledger['rawCandidates'] = [
+            {'sourceId': 'synthetic', 'ordinal': i,
+             'urlSha256': hashlib.sha256(f'url:{i}'.encode()).hexdigest(),
+             'titleSha256': hashlib.sha256(f'title:{i}'.encode()).hexdigest()}
+            for i in range(50000)
+        ]
+        raw = json.dumps(ledger, sort_keys=True).encode()
+        payload = store.prepare_archive_payload(raw)
+        self.assertGreater(payload['compressed_size_bytes'], 2 * 1024 * 1024)
+        self.assertLessEqual(payload['compressed_size_bytes'], store.MAX_COMPRESSED_BYTES)
+        self.ledger.write_bytes(raw)
+        result, runner = self.perform([good_checks(), {'inserted': 1}, payload])
+        self.assertTrue(result['exactBytesVerified'])
+        self.assertEqual(result['sizeBytes'], len(raw))
+        self.assertLessEqual(len(runner.calls[1]['input']), upload.MAX_SQL_BYTES)
+        self.assertLessEqual(len(json.dumps(payload).encode()) + 1, upload.MAX_RESULT_BYTES)
+        self.assertEqual((self.restore_dir / (hashlib.sha256(raw).hexdigest() + '.json')).read_bytes(), raw)
+
+    def test_transport_budgets_cover_base64_at_reviewed_limit(self):
+        self.assertEqual(store.MAX_COMPRESSED_BYTES, 8 * 1024 * 1024)
+        self.assertGreaterEqual(upload.MAX_SQL_BYTES, store.MAX_BASE64_BYTES + 65536)
+        self.assertGreaterEqual(upload.MAX_RESULT_BYTES, store.MAX_BASE64_BYTES + 16384)
+
     def test_missing_client_is_a_safe_configuration_failure(self):
         with patch.object(upload.shutil, "which", return_value=None):
             with self.assertRaisesRegex(upload.ArchiveUploadError, "psql client is required"):

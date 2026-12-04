@@ -36,8 +36,8 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 from .article_candidate_ledger import private_ledger_path
 from .inspect_candidate_ledger_archive import _owner_only, _read_private_file
 from .private_candidate_archive_store import (
-    MAX_COMPRESSED_BYTES, TABLE, build_insert_sql, build_select_sql,
-    prepare_archive_payload, restore_archive_row, restore_archive_to_file,
+    MAX_BASE64_BYTES, MAX_COMPRESSED_BYTES, TABLE, ArchiveCapacityError, build_insert_sql, build_select_sql,
+    measure_archive_capacity, prepare_archive_payload, restore_archive_row, restore_archive_to_file,
 )
 
 EXPECTED_ROLE = "vciq_archive_writer"
@@ -46,14 +46,28 @@ DATABASE_URL_ENV = "VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL"
 ROOT_CERT_ENV = "VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"
 CONNECT_TIMEOUT_SECONDS = 8
 PROCESS_TIMEOUT_SECONDS = 25
-MAX_SQL_BYTES = 2 * 1024 * 1024
-MAX_RESULT_BYTES = 4 * ((MAX_COMPRESSED_BYTES + 2) // 3) + 16384
+# The insert contains base64 plus fixed SQL, binding metadata and session guard.
+# The readback contains the same base64 plus bounded JSON metadata.
+MAX_SQL_BYTES = MAX_BASE64_BYTES + 64 * 1024
+MAX_RESULT_BYTES = MAX_BASE64_BYTES + 16 * 1024
 MAX_CERT_BYTES = 1024 * 1024
 MAX_PREFLIGHT_DIAGNOSTIC_BYTES = 16384
 
+# Conservative pilot ceiling below the Free Plan's 500 MB database quota.
+# The dedicated role can measure its own database without broad catalog
+# privileges. Reserve room for a maximum-sized archive and terminal rebind,
+# plus overhead. Other database writers can still grow independently; this
+# is a fail-closed safety margin, not a guarantee of the provider's quota.
+PILOT_DATABASE_CEILING_BYTES = 400_000_000
+PILOT_WRITE_RESERVE_BYTES = 32 * 1024 * 1024
+STORAGE_HEADROOM_SQL = (
+    "(pg_catalog.pg_database_size(pg_catalog.current_database()) + "
+    f"{PILOT_WRITE_RESERVE_BYTES} <= {PILOT_DATABASE_CEILING_BYTES})"
+)
+
 # All values must be literal true. No database identifiers or credentials are
 # taken from caller input. Check the actual login, not just an assumed SET ROLE.
-PREFLIGHT_SELECT = f"""
+AUTH_PREFLIGHT_SELECT = f"""
 SELECT jsonb_build_object(
     'identity', current_user = '{EXPECTED_ROLE}' AND session_user = '{EXPECTED_ROLE}',
     'role_restricted', NOT (r.rolsuper OR r.rolinherit OR r.rolcreatedb
@@ -72,6 +86,15 @@ SELECT jsonb_build_object(
         OR pg_catalog.has_table_privilege(current_user, c.oid, 'TRIGGER')),
     'not_owner', c.relowner <> r.oid,
     'forced_rls', c.relkind = 'r' AND c.relrowsecurity AND c.relforcerowsecurity,
+    'capacity_constraint', EXISTS (
+        SELECT 1 FROM pg_catalog.pg_constraint capacity
+        WHERE capacity.conrelid = c.oid AND capacity.contype = 'c'
+        AND capacity.conname = 'candidate_ledger_archive_compressed_size_bytes_check'
+        AND capacity.convalidated
+        AND pg_catalog.regexp_replace(
+            pg_catalog.pg_get_expr(capacity.conbin, capacity.conrelid),
+            '[[:space:]()]', '', 'g') =
+            'compressed_size_bytes>=1ANDcompressed_size_bytes<={MAX_COMPRESSED_BYTES}'),
     'select_policy', EXISTS (
         SELECT 1 FROM pg_catalog.pg_policy p WHERE p.polrelid = c.oid
         AND p.polcmd = 'r' AND p.polpermissive AND p.polroles = ARRAY[r.oid]),
@@ -94,11 +117,16 @@ FROM pg_catalog.pg_roles r
 JOIN pg_catalog.pg_class c ON c.oid = '{TABLE}'::pg_catalog.regclass
 WHERE r.rolname = current_user
 """.strip()
+PREFLIGHT_SELECT = (
+    "SELECT checked.checks || pg_catalog.jsonb_build_object("
+    "'storage_headroom', " + STORAGE_HEADROOM_SQL + ") AS checks FROM (\n"
+    + AUTH_PREFLIGHT_SELECT + "\n) checked"
+)
 PREFLIGHT_KEYS = {
     "identity", "role_restricted", "no_memberships", "schema_usage",
     "no_schema_create", "read_insert", "no_mutation_privileges", "not_owner",
     "forced_rls", "select_policy", "insert_policy", "mutation_triggers",
-    "row_security_on", "write_transaction",
+    "row_security_on", "write_transaction", "capacity_constraint", "storage_headroom",
 }
 # Recheck in the same database session before each write/read, so a separate
 # preflight process cannot stand in for the identity that handles the payload.
@@ -107,7 +135,7 @@ DO $vciq_archive_guard$
 DECLARE archive_checks jsonb;
 BEGIN
     SELECT checked.checks INTO archive_checks FROM (
-""" + PREFLIGHT_SELECT + """
+""" + AUTH_PREFLIGHT_SELECT + """
     ) checked;
     IF archive_checks IS NULL OR EXISTS (
         SELECT 1 FROM pg_catalog.jsonb_each(archive_checks) item
@@ -117,6 +145,21 @@ BEGIN
     END IF;
 END;
 $vciq_archive_guard$;
+"""
+
+# Serialize cooperating archive writers and recheck immediately before INSERT.
+# This uses a transaction-scoped advisory lock, not broader table privileges.
+# The separate readback must remain possible even if a write used the reserve.
+WRITE_HEADROOM_GUARD_SQL = f"""
+BEGIN;
+DO $vciq_archive_budget$
+BEGIN
+    PERFORM pg_catalog.pg_advisory_xact_lock(1447257425, 1095910216);
+    IF {STORAGE_HEADROOM_SQL} IS DISTINCT FROM TRUE THEN
+        RAISE EXCEPTION USING ERRCODE = '54000', MESSAGE = 'archive storage headroom insufficient';
+    END IF;
+END;
+$vciq_archive_budget$;
 """
 
 
@@ -331,6 +374,10 @@ class PsqlArchiveClient:
 
     def preflight(self) -> dict:
         checks = self.query(PREFLIGHT_SELECT + ";")
+        if set(checks) == PREFLIGHT_KEYS and checks.get("capacity_constraint") is False:
+            raise ArchiveUploadError("archive database capacity constraint does not match reviewed codec")
+        if set(checks) == PREFLIGHT_KEYS and checks.get("storage_headroom") is False:
+            raise ArchiveUploadError("archive database pilot storage headroom insufficient")
         if set(checks) != PREFLIGHT_KEYS or any(value is not True for value in checks.values()):
             raise ArchiveUploadError("archive database authorization preflight failed")
         return {
@@ -342,8 +389,8 @@ class PsqlArchiveClient:
     def insert(self, payload: dict) -> None:
         insert = build_insert_sql(payload).rstrip(";")
         row = self.query(
-            "WITH inserted AS (" + insert + ") "
-            "SELECT json_build_object('inserted', count(*)) FROM inserted;",
+            WRITE_HEADROOM_GUARD_SQL + "\nWITH inserted AS (" + insert + ") "
+            "SELECT json_build_object('inserted', count(*)) FROM inserted;\nCOMMIT;",
             guarded=True,
         )
         if (set(row) != {"inserted"} or type(row["inserted"]) is not int
@@ -414,12 +461,28 @@ def _write_receipt(path: Path, receipt: dict) -> None:
 def upload_ledger(ledger: Path, restore_dir: Path, receipt_path: Path, *,
                   client: PsqlArchiveClient) -> dict:
     """Only a separately fetched, exact-byte restored ledger earns a receipt."""
-    ledger = private_ledger_path(ledger)
-    original = _read_private_file(ledger)
+    try:
+        ledger = private_ledger_path(ledger)
+        original = _read_private_file(ledger)
+    except (OSError, ValueError, TypeError):
+        raise ArchiveUploadError("archive ledger read or permissions failed") from None
     original_sha = hashlib.sha256(original).hexdigest()
-    payload = prepare_archive_payload(original)
-    restore_path = _private_output(Path(restore_dir) / (original_sha + ".json"))
-    receipt_path = _private_output(receipt_path)
+    try:
+        payload = prepare_archive_payload(original)
+    except ArchiveCapacityError as exc:
+        raise ArchiveUploadError(
+            f"archive compressed capacity exceeded: rawBytes={exc.raw_size}, "
+            f"compressedBytes={exc.compressed_size}, limitBytes={MAX_COMPRESSED_BYTES}"
+        ) from None
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive prepared ledger validation failed") from None
+    try:
+        restore_path = _private_output(Path(restore_dir) / (original_sha + ".json"))
+        receipt_path = _private_output(receipt_path)
+    except ArchiveUploadError:
+        raise
+    except (OSError, ValueError, TypeError):
+        raise ArchiveUploadError("archive private output configuration failed") from None
     if receipt_path in {ledger, restore_path}:
         raise ArchiveUploadError("archive receipt must be separate from ledger files")
     if payload["raw_sha256"] != original_sha:
@@ -429,13 +492,20 @@ def upload_ledger(ledger: Path, restore_dir: Path, receipt_path: Path, *,
     # A distinct subprocess/connection must read the committed row, including
     # ON CONFLICT retries. An INSERT response is never used as restore evidence.
     readback = client.read(original_sha)
-    restored = restore_archive_row(readback)
+    try:
+        restored = restore_archive_row(readback)
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive remote readback validation failed") from None
     if (readback["raw_sha256"] != original_sha
             or hashlib.sha256(restored).hexdigest() != original_sha
             or restored != original):
         raise ArchiveUploadError("archive readback differs from the original ledger")
-    restore_archive_to_file(readback, restore_path)
-    if _read_private_file(restore_path) != original:
+    try:
+        restore_archive_to_file(readback, restore_path)
+        restored_file = _read_private_file(restore_path)
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ArchiveUploadError("archive private restore failed") from None
+    if restored_file != original:
         raise ArchiveUploadError("archive restored file differs from the original ledger")
     receipt = {
         "schemaVersion": 1, "kind": "private-candidate-archive-upload",
@@ -456,8 +526,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--restore-dir", type=Path)
     parser.add_argument("--receipt", type=Path)
-    parser.add_argument("--check-connection", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check-connection", action="store_true")
+    modes.add_argument("--measure-capacity", action="store_true")
     args = parser.parse_args(argv)
+    if args.measure_capacity:
+        if not args.ledger or args.restore_dir or args.receipt:
+            parser.error("--measure-capacity requires only --ledger")
+        try:
+            ledger = private_ledger_path(args.ledger)
+            result = measure_archive_capacity(_read_private_file(ledger))
+        except (OSError, ValueError, KeyError, TypeError):
+            print(json.dumps({"kind": "private-archive-capacity-check",
+                              "status": "invalid-prepared-ledger",
+                              "publicationVerified": False}))
+            return 1
+        print(json.dumps({"kind": "private-archive-capacity-check", **result,
+                          "databaseContacted": False, "publicationVerified": False},
+                         sort_keys=True))
+        return int(not result["fitsCompressedBudget"])
     if args.check_connection:
         if any((args.ledger, args.restore_dir, args.receipt)):
             parser.error("--check-connection cannot be combined with upload paths")

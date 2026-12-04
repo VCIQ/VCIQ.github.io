@@ -121,6 +121,27 @@ class PrivateCandidateArchiveStoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 store.prepare_archive_payload(ledger_bytes())
 
+    def test_measurement_reports_exact_compressed_size_without_admitting_oversize(self):
+        raw = ledger_bytes()
+        original = store.prepare_archive_payload(raw)
+        self.assertEqual(store.measure_archive_capacity(raw)["compressedSizeBytes"],
+                         original["compressed_size_bytes"])
+        self.assertTrue(store.measure_archive_capacity(raw)["fitsCompressedBudget"])
+        with patch.object(store, "MAX_COMPRESSED_BYTES", original["compressed_size_bytes"] - 1):
+            receipt = store.measure_archive_capacity(raw)
+            self.assertFalse(receipt["fitsCompressedBudget"])
+            self.assertEqual(receipt["rawSizeBytes"], len(raw))
+            self.assertEqual(receipt["compressedSizeBytes"], original["compressed_size_bytes"])
+            with self.assertRaises(store.ArchiveCapacityError):
+                store.prepare_archive_payload(raw)
+        self.assertNotIn("testNote", str(receipt))
+
+    def test_measurement_does_not_admit_invalid_prepared_evidence(self):
+        invalid = json.loads(ledger_bytes())
+        invalid["snapshotReconciliation"]["unmatchedArticleCount"] = 1
+        with self.assertRaises(ValueError):
+            store.measure_archive_capacity(json.dumps(invalid).encode())
+
     def test_insert_is_non_overwriting_and_select_is_digest_scoped(self):
         payload = store.prepare_archive_payload(ledger_bytes())
         sql = store.build_insert_sql(payload)

@@ -1,0 +1,71 @@
+name: Measure private archive capacity (nonpublishing)
+
+on:
+  pull_request:
+    paths:
+      - "tools/private_candidate_archive_store.py"
+      - "tools/upload_private_candidate_ledger.py"
+      - ".github/workflows/validate-candidate-archive-capacity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-archive-capacity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    # A live, isolated public-source replay, not a privileged production job.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture and bind a real news batch in the private runner only
+        shell: bash
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          VCIQ_ROLLING_RETENTION_ENABLED: 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          private_root=$(mktemp -d "$RUNNER_TEMP/vciq-archive-capacity.XXXXXXXX")
+          trap 'rm -rf -- "$private_root"' EXIT
+          mkdir -m 700 "$private_root/archive"
+          export VCIQ_CANDIDATE_LEDGER="$private_root/raw-ledger.json"
+          if ! (
+            python tools/prepare_frequent_refresh.py &&
+            python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention &&
+            python tools/migrate_article_entities.py &&
+            python tools/enrich_tracking_snapshot.py &&
+            python tools/snapshot_retention.py &&
+            python tools/build_innovation_listing_candidates.py &&
+            python tools/build_innovation_listing_candidates.py --check &&
+            python tools/validate_professional_media_snapshot.py --require-articles &&
+            python tools/snapshot_retention.py --check &&
+            python tools/crawl_articles.py --validate-only &&
+            python tools/validate_user_source_coverage.py
+          ) > "$private_root/capture.log" 2>&1; then
+            echo "::error::Nonpublishing capture or snapshot validation failed; no private logs published."
+            exit 1
+          fi
+          git add public/data/articles.json
+          git -c user.name='VCIQ private capacity test' -c user.email='capacity-test@users.noreply.github.com' commit --allow-empty -m 'Local archive capacity measurement' > "$private_root/commit.log" 2>&1
+          if ! python -m tools.finalize_candidate_ledger \
+            --ledger "$VCIQ_CANDIDATE_LEDGER" \
+            --snapshot public/data/articles.json \
+            --commit "$(git rev-parse HEAD)" \
+            --output "$private_root/final-bound-ledger.json" \
+            --archive-dir "$private_root/archive" > "$private_root/prepared-receipt.json"; then
+            echo "::error::Prepared ledger finalization failed."
+            exit 1
+          fi
+          # Only aggregate sizes and article count leave the private directory.
+          python -m tools.upload_private_candidate_ledger --ledger "$private_root/final-bound-ledger.json" --measure-capacity

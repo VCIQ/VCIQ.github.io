@@ -70,7 +70,7 @@ archive schema/table privileges. It does not establish a production CI identity.
 Payloads, generated insert SQL, raw candidate rows and connection credentials
 must remain outside public Git files, workflow logs and public artifacts.
 
-The current codec accepts at most 1 MiB compressed and 128 MiB uncompressed per
+The proposed production codec accepts at most 8 MiB compressed and 128 MiB uncompressed per
 object and fails closed if either bound is exceeded. Pilot evidence is retained
 append-only. A production retention policy, storage budget and independent
 backup policy still need an explicit operational owner; reading the same cloud
@@ -286,3 +286,90 @@ public verification; three further tests cover the discovered attribution bug.
 The deployed site still uses the prior production path. No public candidate
 payload, new source registration, financing/Gold change or production rollout
 is represented by this receipt.
+
+
+### Production-scale archive capacity check (December 4)
+
+Production run 1085 (47317658811) passed credential preflight, crawl,
+deterministic retention and quality validation, then stopped before pushing
+with a generic archive-input/evidence failure. The crawler reported 1,099
+incoming occurrences and an intermediate 846-article snapshot. The failed
+runner did not publish a recoverable ledger artifact. Database metadata
+still showed only the two earlier pilot archives (compressed sizes
+141,351–141,965 bytes). The application and database both cap each
+compressed archive at 1,048,576 bytes. The failed run's actual size and
+root cause are not known.
+
+Keep the production switch false. The new nonpublishing capacity workflow
+captures a fresh news batch on an isolated runner, applies the existing
+retention and validation sequence, binds a local-only commit, and measures
+the exact deterministic gzip size without connecting to PostgreSQL.
+It emits only aggregate size/count/fit values and deletes temporary
+evidence on exit. It does not use production archive secrets, publish
+artifacts, push a commit, deploy Pages, or certify production readback.
+A fresh sample cannot reconstruct the failed run.
+
+The uploader now distinguishes size rejection, prepared-ledger validation,
+local input/output and remote restore failures without printing raw data
+or exceptions. Existing size, reconciliation, TLS, identity, and append-only
+constraints remain unchanged. A capacity increase, if supported by the
+measured evidence, must be reviewed together with the database limit and
+transport budget; never omit evidence to make a ledger fit.
+
+### Measured capacity and coordinated 8 MiB proposal
+
+The isolated real capture in run 47322487039 completed preparation with
+851 final articles, 22,301,382 raw ledger bytes and 2,245,063 deterministic
+gzip bytes (2.14 MiB). The command correctly exited nonzero because the
+original 1,048,576-byte compressed budget was exceeded. No database was
+contacted. This proves a real production-sized capacity problem, but cannot
+reconstruct the missing ledger from failed run 1085.
+
+The proposed follow-up raises the bounded compressed limit to 8,388,608
+bytes, derives the SQL and JSON readback budgets from base64 expansion, and
+checks the actual validated database capacity constraint on every protected
+session. The 128 MiB raw limit, exact-byte restoration, digest constraints,
+dedicated identity and append-only guards remain unchanged.
+The separate `private-candidate-archive-capacity-8mib.sql` is a reviewed
+deployment specification, not an automatic CI migration. Keep the rollout
+off; the new client rejects an unmigrated or unexpected database constraint.
+No schema mutation has been executed by this proposal.
+
+Capacity per object is not a storage retention budget. Read-only catalog
+inspection measured 275,811,475 database bytes and 360,448 archive-relation
+bytes (two historical pilot rows). At the measured 2,245,063 bytes and
+twelve captures/day, payloads alone would add about 25.7 MiB/day, or 771 MiB
+per 30 days, before terminal rebindings, retries, indexes and backups.
+Confirm the actual plan quota, available headroom, approved archive retention
+and independent backup policy before enabling continuous production use.
+No historical evidence is deleted to meet a quota.
+
+### Bounded Free Plan pilot (proposed December 4)
+
+The organization plan was confirmed as Free via Supabase project/organization
+metadata. Supabase documents a 500 MB database quota on that plan, with
+read-only mode when exceeded. See the official database-size guide:
+https://supabase.com/docs/guides/platform/database-size
+
+The read-only catalog measurement returned 275,811,475 bytes for the current
+database and 291,085,109 bytes for all databases in the cluster. The proposed
+pilot checks the current database (which the archive writer can inspect)
+against a conservative 400,000,000-byte ceiling, reserving 32 MiB before
+each archive write. The first preflight fails before crawling if the reserve
+does not fit. A second check runs under a transaction-scoped advisory lock
+before each cooperating archive insert; the independently fetched readback
+does not require new write headroom. Existing authorization and capacity
+checks remain required. Other business writers do not acquire this lock,
+so this is an early-stop margin, not an exact provider-quota enforcement or
+guarantee against simultaneous external growth.
+
+The current database passes this proposed headroom check. This is a bounded
+pilot only: a 32 MiB reserve allows current database growth only up to
+366,445,568 bytes before a new write is refused. At the measured sample size,
+continuous archiving would exhaust even that margin within days, potentially
+sooner with terminal copies, concurrent business growth or retries. Before
+continuous activation, the operator must choose a funded capacity plan or a
+separate private long-term archive with a reviewed retention/backup policy.
+No billing upgrade, data deletion, grant change or production activation is
+performed by this code change. The migration and dedicated-login live write
+and readback acceptance are still outstanding.
