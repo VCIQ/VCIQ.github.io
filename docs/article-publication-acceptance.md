@@ -70,7 +70,7 @@ archive schema/table privileges. It does not establish a production CI identity.
 Payloads, generated insert SQL, raw candidate rows and connection credentials
 must remain outside public Git files, workflow logs and public artifacts.
 
-The current codec accepts at most 1 MiB compressed and 128 MiB uncompressed per
+The proposed production codec accepts at most 8 MiB compressed and 128 MiB uncompressed per
 object and fails closed if either bound is exceeded. Pilot evidence is retained
 append-only. A production retention policy, storage budget and independent
 backup policy still need an explicit operational owner; reading the same cloud
@@ -315,3 +315,31 @@ or exceptions. Existing size, reconciliation, TLS, identity, and append-only
 constraints remain unchanged. A capacity increase, if supported by the
 measured evidence, must be reviewed together with the database limit and
 transport budget; never omit evidence to make a ledger fit.
+
+### Measured capacity and coordinated 8 MiB proposal
+
+The isolated real capture in run 47322487039 completed preparation with
+851 final articles, 22,301,382 raw ledger bytes and 2,245,063 deterministic
+gzip bytes (2.14 MiB). The command correctly exited nonzero because the
+original 1,048,576-byte compressed budget was exceeded. No database was
+contacted. This proves a real production-sized capacity problem, but cannot
+reconstruct the missing ledger from failed run 1085.
+
+The proposed follow-up raises the bounded compressed limit to 8,388,608
+bytes, derives the SQL and JSON readback budgets from base64 expansion, and
+checks the actual validated database capacity constraint on every protected
+session. The 128 MiB raw limit, exact-byte restoration, digest constraints,
+dedicated identity and append-only guards remain unchanged.
+The separate `private-candidate-archive-capacity-8mib.sql` is a reviewed
+deployment specification, not an automatic CI migration. Keep the rollout
+off; the new client rejects an unmigrated or unexpected database constraint.
+No schema mutation has been executed by this proposal.
+
+Capacity per object is not a storage retention budget. Read-only catalog
+inspection measured 275,811,475 database bytes and 360,448 archive-relation
+bytes (two historical pilot rows). At the measured 2,245,063 bytes and
+twelve captures/day, payloads alone would add about 25.7 MiB/day, or 771 MiB
+per 30 days, before terminal rebindings, retries, indexes and backups.
+Confirm the actual plan quota, available headroom, approved archive retention
+and independent backup policy before enabling continuous production use.
+No historical evidence is deleted to meet a quota.

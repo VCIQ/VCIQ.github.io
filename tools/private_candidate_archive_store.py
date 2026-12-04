@@ -26,7 +26,11 @@ from .inspect_candidate_ledger_archive import (
     MAX_PRIVATE_FILE_BYTES, _owner_only, _read_private_file, inspect_ledger_bytes,
 )
 
-MAX_COMPRESSED_BYTES = 1024 * 1024
+# The reviewed production-sized sample exceeded the original 1 MiB cap.
+# Keep this bounded and synchronized with the database constraint and the
+# uploader's derived base64 transport budgets. Never discard ledger records.
+MAX_COMPRESSED_BYTES = 8 * 1024 * 1024
+MAX_BASE64_BYTES = 4 * ((MAX_COMPRESSED_BYTES + 2) // 3)
 TABLE = "vciq_private_audit.candidate_ledger_archive"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")

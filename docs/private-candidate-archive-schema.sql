@@ -9,7 +9,7 @@ CREATE TABLE vciq_private_audit.candidate_ledger_archive (
     raw_sha256 text PRIMARY KEY CHECK (raw_sha256 ~ '^[0-9a-f]{64}$'),
     compressed_sha256 text NOT NULL CHECK (compressed_sha256 ~ '^[0-9a-f]{64}$'),
     raw_size_bytes integer NOT NULL CHECK (raw_size_bytes BETWEEN 1 AND 134217728),
-    compressed_size_bytes integer NOT NULL CHECK (compressed_size_bytes BETWEEN 1 AND 1048576),
+    compressed_size_bytes integer NOT NULL CHECK (compressed_size_bytes BETWEEN 1 AND 8388608),
     compressed_payload bytea NOT NULL,
     publication_binding jsonb NOT NULL,
     article_count integer NOT NULL CHECK (article_count >= 0),

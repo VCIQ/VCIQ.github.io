@@ -36,7 +36,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 from .article_candidate_ledger import private_ledger_path
 from .inspect_candidate_ledger_archive import _owner_only, _read_private_file
 from .private_candidate_archive_store import (
-    MAX_COMPRESSED_BYTES, TABLE, ArchiveCapacityError, build_insert_sql, build_select_sql,
+    MAX_BASE64_BYTES, MAX_COMPRESSED_BYTES, TABLE, ArchiveCapacityError, build_insert_sql, build_select_sql,
     measure_archive_capacity, prepare_archive_payload, restore_archive_row, restore_archive_to_file,
 )
 
@@ -46,8 +46,10 @@ DATABASE_URL_ENV = "VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL"
 ROOT_CERT_ENV = "VCIQ_CANDIDATE_ARCHIVE_SSLROOTCERT"
 CONNECT_TIMEOUT_SECONDS = 8
 PROCESS_TIMEOUT_SECONDS = 25
-MAX_SQL_BYTES = 2 * 1024 * 1024
-MAX_RESULT_BYTES = 4 * ((MAX_COMPRESSED_BYTES + 2) // 3) + 16384
+# The insert contains base64 plus fixed SQL, binding metadata and session guard.
+# The readback contains the same base64 plus bounded JSON metadata.
+MAX_SQL_BYTES = MAX_BASE64_BYTES + 64 * 1024
+MAX_RESULT_BYTES = MAX_BASE64_BYTES + 16 * 1024
 MAX_CERT_BYTES = 1024 * 1024
 MAX_PREFLIGHT_DIAGNOSTIC_BYTES = 16384
 
@@ -72,6 +74,15 @@ SELECT jsonb_build_object(
         OR pg_catalog.has_table_privilege(current_user, c.oid, 'TRIGGER')),
     'not_owner', c.relowner <> r.oid,
     'forced_rls', c.relkind = 'r' AND c.relrowsecurity AND c.relforcerowsecurity,
+    'capacity_constraint', EXISTS (
+        SELECT 1 FROM pg_catalog.pg_constraint capacity
+        WHERE capacity.conrelid = c.oid AND capacity.contype = 'c'
+        AND capacity.conname = 'candidate_ledger_archive_compressed_size_bytes_check'
+        AND capacity.convalidated
+        AND pg_catalog.regexp_replace(
+            pg_catalog.pg_get_expr(capacity.conbin, capacity.conrelid),
+            '[[:space:]()]', '', 'g') =
+            'compressed_size_bytes>=1ANDcompressed_size_bytes<={MAX_COMPRESSED_BYTES}'),
     'select_policy', EXISTS (
         SELECT 1 FROM pg_catalog.pg_policy p WHERE p.polrelid = c.oid
         AND p.polcmd = 'r' AND p.polpermissive AND p.polroles = ARRAY[r.oid]),
@@ -98,7 +109,7 @@ PREFLIGHT_KEYS = {
     "identity", "role_restricted", "no_memberships", "schema_usage",
     "no_schema_create", "read_insert", "no_mutation_privileges", "not_owner",
     "forced_rls", "select_policy", "insert_policy", "mutation_triggers",
-    "row_security_on", "write_transaction",
+    "row_security_on", "write_transaction", "capacity_constraint",
 }
 # Recheck in the same database session before each write/read, so a separate
 # preflight process cannot stand in for the identity that handles the payload.
@@ -331,6 +342,8 @@ class PsqlArchiveClient:
 
     def preflight(self) -> dict:
         checks = self.query(PREFLIGHT_SELECT + ";")
+        if set(checks) == PREFLIGHT_KEYS and checks.get("capacity_constraint") is False:
+            raise ArchiveUploadError("archive database capacity constraint does not match reviewed codec")
         if set(checks) != PREFLIGHT_KEYS or any(value is not True for value in checks.values()):
             raise ArchiveUploadError("archive database authorization preflight failed")
         return {

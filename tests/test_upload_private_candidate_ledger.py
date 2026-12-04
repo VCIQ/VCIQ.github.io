@@ -454,6 +454,43 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
             upload.upload_ledger(self.ledger, self.restore_dir, self.receipt, client=client)
         self.assertEqual(runner.calls, [])
 
+    def test_capacity_preflight_rejects_unmigrated_database(self):
+        checks = good_checks()
+        checks['capacity_constraint'] = False
+        client, runner = self.client([checks])
+        with self.assertRaisesRegex(upload.ArchiveUploadError, 'capacity constraint does not match'):
+            client.preflight()
+        self.assertEqual(len(runner.calls), 1)
+        self.assertIn(b'compressed_size_bytes<=8388608', runner.calls[0]['input'])
+        self.assertFalse(self.receipt.exists())
+
+    def test_production_scale_payload_fits_transport_and_restores_exactly(self):
+        # Deterministic high-entropy hashes exercise a multi-MiB compressed
+        # payload without collecting or exposing any real candidate data.
+        ledger = json.loads(self.raw)
+        ledger['rawCandidates'] = [
+            {'sourceId': 'synthetic', 'ordinal': i,
+             'urlSha256': hashlib.sha256(f'url:{i}'.encode()).hexdigest(),
+             'titleSha256': hashlib.sha256(f'title:{i}'.encode()).hexdigest()}
+            for i in range(50000)
+        ]
+        raw = json.dumps(ledger, sort_keys=True).encode()
+        payload = store.prepare_archive_payload(raw)
+        self.assertGreater(payload['compressed_size_bytes'], 2 * 1024 * 1024)
+        self.assertLessEqual(payload['compressed_size_bytes'], store.MAX_COMPRESSED_BYTES)
+        self.ledger.write_bytes(raw)
+        result, runner = self.perform([good_checks(), {'inserted': 1}, payload])
+        self.assertTrue(result['exactBytesVerified'])
+        self.assertEqual(result['sizeBytes'], len(raw))
+        self.assertLessEqual(len(runner.calls[1]['input']), upload.MAX_SQL_BYTES)
+        self.assertLessEqual(len(json.dumps(payload).encode()) + 1, upload.MAX_RESULT_BYTES)
+        self.assertEqual((self.restore_dir / (hashlib.sha256(raw).hexdigest() + '.json')).read_bytes(), raw)
+
+    def test_transport_budgets_cover_base64_at_reviewed_limit(self):
+        self.assertEqual(store.MAX_COMPRESSED_BYTES, 8 * 1024 * 1024)
+        self.assertGreaterEqual(upload.MAX_SQL_BYTES, store.MAX_BASE64_BYTES + 65536)
+        self.assertGreaterEqual(upload.MAX_RESULT_BYTES, store.MAX_BASE64_BYTES + 16384)
+
     def test_missing_client_is_a_safe_configuration_failure(self):
         with patch.object(upload.shutil, "which", return_value=None):
             with self.assertRaisesRegex(upload.ArchiveUploadError, "psql client is required"):
