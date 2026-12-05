@@ -62,7 +62,9 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     collector = collector or sibling("zhihu_observer").collect_zhihu
     gate_class = gate_class or sibling("zhihu_transport").ZhihuGate
     job = request["job"]
-    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"])
+    sort = (client_module.SearchSort.CREATE_TIME if observer.search_order(job) == "latest"
+            else client_module.SearchSort.DEFAULT)
+    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"], sort=sort.value)
     gate.before_request = lambda: sibling("request_control").check(observer, platform="zhihu")
     client_module.make_async_client = gate.factory
     cookie_string, cookie_dict = await utils.convert_browser_context_cookies(context, urls=["https://www.zhihu.com"])
@@ -90,7 +92,7 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     if not valid_id or not isinstance(auth.get("name"), str) or not auth["name"].strip():
         raise observer.CollectorError("auth_required", "SESSION_NOT_AUTHENTICATED")
     async def search(keyword, number):
-        return await client.get_note_by_keyword(keyword=keyword, page=number, page_size=20)
+        return await client.get_note_by_keyword(keyword=keyword, page=number, page_size=20, sort=sort)
     async def project(obj):
         return project_content(obj, anonymize, mask, observer)
     return await collector(job, search, project, observer=observer)

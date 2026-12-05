@@ -49,7 +49,9 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     collector = collector or sibling("weibo_observer").collect_weibo
     gate_class = gate_class or sibling("weibo_transport").WeiboGate
     job = request["job"]
-    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"])
+    search_type = (client_module.SearchType.REAL_TIME if observer.search_order(job) == "latest"
+                   else client_module.SearchType.DEFAULT)
+    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"], search_type=search_type.value)
     gate.before_request = lambda: sibling("request_control").check(observer, platform="wb")
     client_module.make_async_client = gate.factory
     cookie_string, cookie_dict = await utils.convert_browser_context_cookies(context, urls=["https://m.weibo.cn"])
@@ -66,7 +68,7 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     if not isinstance(auth, dict) or not (auth.get("login") is True or type(auth.get("login")) is int and auth["login"] == 1):
         raise observer.CollectorError("auth_required", "SESSION_NOT_AUTHENTICATED")
     async def search(keyword, page):
-        return await client.get_note_by_keyword(keyword=keyword, page=page)
+        return await client.get_note_by_keyword(keyword=keyword, page=page, search_type=search_type)
     async def project(card):
         return project_post(card, anonymize, mask)
     return await collector(job, search, project, observer=observer)

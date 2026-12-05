@@ -57,7 +57,10 @@ def response_payload(status, headers, body, observer, *, now=None):
 
 
 class ZhihuGate:
-    def __init__(self, observer, keyword, pages, *, client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+    def __init__(self, observer, keyword, pages, *, sort="", client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+        if not isinstance(sort, str) or sort not in {"", "created_time"}:
+            raise observer.CollectorError("unsupported", "SEARCH_ORDER_UNSUPPORTED")
+        self.sort = sort
         self.observer, self.keyword, self.pages = observer, keyword, pages
         self.client_factory, self.sleep, self.monotonic = client_factory, sleep, monotonic
         self.requests, self.next_request, self.seen = 0, 0.0, set()
@@ -81,7 +84,7 @@ class ZhihuGate:
             expected = {"gk_version": "gz-gaokao", "t": "general", "q": self.keyword,
                 "correction": "1", "offset": offset, "limit": "20", "filter_fields": "",
                 "lc_idx": offset, "show_all_topics": "0", "search_source": "Filter",
-                "time_interval": "", "sort": "", "vertical": ""}
+                "time_interval": "", "sort": self.sort, "vertical": ""}
             if len(params) != len(pairs) or params != expected: raise ValueError
             return number
         except (ValueError, TypeError):

@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from datetime import UTC, datetime
+from html.parser import HTMLParser
 
 from ..contracts import ContractError, assert_safe, content_hash, validate
 from ..scheduler import instant
@@ -12,6 +13,53 @@ from .xhs import metric, error_envelope, REASONS
 
 VERSION = "zhihu-shadow-v1"
 TYPES = frozenset({"answer", "article", "zvideo"})
+IMAGE_RESOURCE = re.compile(r"https://pic(?:[1-4]|x)\.zhimg\.com/v2-[0-9a-f]{32}(?:_[A-Za-z0-9]+)?\.(?:jpg|jpeg|png|webp|gif)\Z")
+IMAGE_TOKEN_ATTRIBUTE = re.compile(
+    r'''(?i)(?<=\s)data-original-token\s*=\s*(?:"v2-[0-9a-f]{32}"|'v2-[0-9a-f]{32}')(?=\s|/?>)'''
+)
+
+
+def plain_content(value):
+    """Discard a typed Zhihu image resource ID, then run unchanged text guards.
+
+    Public rich-text images include data-original-token="v2-<image hash>".
+    It identifies an original image rather than an authorization credential.
+    Only this exact metadata shape on public CDN images is omitted; all other
+    attributes, links and the complete body still pass through plain/assert_safe.
+    """
+    if not isinstance(value, str) or len(value) > 100000:
+        return plain(value)
+    starts = [0] + [match.end() for match in re.finditer("\n", value)]
+    edits = []
+
+    class Images(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            tokens = [item for key, item in attrs if key == "data-original-token"]
+            if tag != "img" or not tokens:
+                return
+            if any(sum(key == field for key, _ in attrs) != 1
+                   for field in ("src", "data-original")):
+                raise ContractError("zhihu_image_metadata")
+            fields = dict(attrs)
+            if (len(tokens) != 1 or not isinstance(tokens[0], str)
+                or not re.fullmatch(r"v2-[0-9a-f]{32}", tokens[0])
+                or any(not isinstance(fields.get(key), str) or not IMAGE_RESOURCE.fullmatch(fields[key])
+                       for key in ("src", "data-original"))):
+                raise ContractError("zhihu_image_metadata")
+            raw = self.get_starttag_text()
+            cleaned, count = IMAGE_TOKEN_ATTRIBUTE.subn("", raw)
+            if count != 1:
+                raise ContractError("zhihu_image_metadata")
+            line, column = self.getpos()
+            start = starts[line - 1] + column
+            edits.append((start, start + len(raw), cleaned))
+
+    parser = Images(convert_charrefs=False)
+    parser.feed(value)
+    parser.close()
+    for start, end, cleaned in reversed(edits):
+        value = value[:start] + cleaned + value[end:]
+    return plain(value)
 
 
 def seconds(value, observed):
@@ -50,7 +98,7 @@ def normalize_record(row, job, context, *, observed_at, original_title=True):
     observed = instant(observed_at)
     title = plain(row.get("title"))[:220]
     description = plain(row.get("description")) or plain(row.get("excerpt"))
-    body = description if kind == "zvideo" else plain(row.get("content")) or description
+    body = description if kind == "zvideo" else plain_content(row.get("content")) or description
     excerpt = body[:500]
     origin = "upstream" if title and original_title else "derived" if title else "missing"
     if not title:

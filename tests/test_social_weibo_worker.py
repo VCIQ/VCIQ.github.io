@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from tests.test_social_contracts import fixture
 from tests.test_social_weibo import ID, NOW, PATCHES, captured, inputs
@@ -32,9 +32,11 @@ class WeiboBindingTests(unittest.IsolatedAsyncioTestCase):
         streams = [Stream(body=json.dumps({"ok": 1, "data": {"login": auth}}).encode()), Stream(body=json.dumps({"ok": 1, "data": data}).encode())]
         if second is not None: streams.append(second)
         async def sleep(_): pass
-        def gate_class(obs, keyword, pages):
-            return WeiboGate(obs, keyword, pages, client_factory=lambda: Client(streams, self.calls), sleep=sleep)
-        module = SimpleNamespace()
+        def gate_class(obs, keyword, pages, *, search_type):
+            return WeiboGate(obs, keyword, pages, search_type=search_type,
+                client_factory=lambda: Client(streams, self.calls), sleep=sleep)
+        module = SimpleNamespace(SearchType=SimpleNamespace(
+            DEFAULT=SimpleNamespace(value="1"), REAL_TIME=SimpleNamespace(value="61")))
         async def raw_request(self, method, url, **kwargs):
             async with module.make_async_client(proxy=self.proxy) as client:
                 response = await client.request(method, url, **kwargs)
@@ -43,8 +45,8 @@ class WeiboBindingTests(unittest.IsolatedAsyncioTestCase):
             def __init__(self, **kwargs): self.proxy = kwargs["proxy"]; self.headers = kwargs["headers"]
             async def request(self, *args, **kwargs): raise AssertionError("upstream retries invoked")
             async def get(self, uri): return await self.request("GET", "https://m.weibo.cn" + uri, headers=self.headers)
-            async def get_note_by_keyword(self, keyword, page):
-                uri = "/api/container/getIndex?" + urlencode({"containerid": "100103type=1&q=" + keyword, "page_type": "searchall", "page": page})
+            async def get_note_by_keyword(self, keyword, page, search_type):
+                uri = "/api/container/getIndex?" + urlencode({"containerid": "100103type=" + search_type.value + "&q=" + keyword, "page_type": "searchall", "page": page})
                 return await self.get(uri)
         if retry_wrapper: FakeClient.request.__wrapped__ = raw_request
         module.WeiboClient = FakeClient
@@ -77,6 +79,15 @@ class WeiboBindingTests(unittest.IsolatedAsyncioTestCase):
             await bind_and_collect({"job": job}, **self.dependencies(auth=False))
         self.assertEqual(error.exception.status, "auth_required")
         self.assertEqual(len(self.calls), 1)
+
+    async def test_latest_is_native_real_time_and_keeps_auth_first(self):
+        job, _, _ = inputs()
+        job["searchOrder"] = "latest"
+        result = await bind_and_collect({"job": job}, **self.dependencies())
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(parse_qs(urlsplit(self.calls[1][1]).query)["containerid"],
+            ["100103type=61&q=" + job["query"]["text"]])
 
     async def test_second_page_rate_limit_retains_data_and_pause(self):
         job, context, _ = inputs()

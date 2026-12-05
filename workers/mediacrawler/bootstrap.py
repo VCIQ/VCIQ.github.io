@@ -34,6 +34,39 @@ def safe_settings(config):
         setattr(config, key, value)
 
 
+async def search_notes(client, client_module, job, search_id, keyword, page, observer):
+    sort = (client_module.SearchSortType.LATEST if observer.search_order(job) == "latest"
+            else client_module.SearchSortType.GENERAL)
+    return await client.get_note_by_keyword(keyword=keyword, search_id=search_id,
+        page=page, page_size=20, sort=sort)
+
+
+def check_search_payload(data, job, search_id, observer):
+    """Permit only this job's exact ordering and existing page/size bounds."""
+    try:
+        def pairs(items):
+            result = {}
+            for key, value in items:
+                if key in result:
+                    raise ValueError
+                result[key] = value
+            return result
+        if not isinstance(data, str) or len(data) > 10000:
+            raise ValueError
+        payload = json.loads(data, object_pairs_hook=pairs)
+        expected = {"keyword": job["query"]["text"], "page_size": 20,
+            "search_id": search_id, "note_type": 0,
+            "sort": "time_descending" if observer.search_order(job) == "latest" else "general"}
+        if not isinstance(payload, dict) or set(payload) != {*expected, "page"}:
+            raise ValueError
+        if any(type(payload[key]) is not type(value) or payload[key] != value for key, value in expected.items()):
+            raise ValueError
+        if type(payload["page"]) is not int or not 1 <= payload["page"] <= job["limits"]["maxSearchPages"]:
+            raise ValueError
+    except (ValueError, TypeError, KeyError):
+        raise observer.CollectorError("unsupported", "HTTP_SEARCH_PAYLOAD_NOT_ALLOWED") from None
+
+
 async def execute(request, observer):
     if request["action"] == "run": sibling("request_control").check(observer, platform="xhs")
     upstream = Path(request["upstream"])
@@ -68,6 +101,7 @@ async def execute(request, observer):
             from media_platform.xhs.core import XiaoHongShuCrawler
             from store import xhs as store_module
             from var import source_keyword_var
+            search_id = client_module.get_search_id()
             next_request = 0.0
             requests = 0
             max_requests = 1 + request["job"]["limits"]["maxSearchPages"] + request["job"]["limits"]["maxRecords"]
@@ -87,6 +121,8 @@ async def execute(request, observer):
                                ("POST", "/api/sns/web/v1/search/notes"), ("POST", "/api/sns/web/v1/feed")}
                     if parts.scheme != "https" or parts.hostname != "edith.xiaohongshu.com" or parts.port is not None or parts.username or parts.fragment or (method.upper(), parts.path) not in allowed:
                         raise observer.CollectorError("unsupported", "HTTP_ENDPOINT_NOT_ALLOWED")
+                    if parts.path == "/api/sns/web/v1/search/notes":
+                        check_search_payload(kwargs.get("data"), request["job"], search_id, observer)
                     if requests >= max_requests:
                         raise observer.CollectorError("cancelled", "API_REQUEST_BUDGET")
                     await asyncio.sleep(max(0, next_request - time.monotonic()))
@@ -160,9 +196,8 @@ async def execute(request, observer):
                 if len(captured) != 1:
                     raise observer.CollectorError("schema_error", "STORE_CALLBACK_CHANGED")
                 return captured.pop()
-            search_id = client_module.get_search_id()
             async def search(keyword, page):
-                return await client.get_note_by_keyword(keyword=keyword, search_id=search_id, page=page)
+                return await search_notes(client, client_module, request["job"], search_id, keyword, page, observer)
             async def detail(item):
                 return await client.get_note_by_id(item["id"], item.get("xsec_source") or "pc_search", item.get("xsec_token") or "")
             return await observer.collect_xhs(request["job"], search, detail, project)

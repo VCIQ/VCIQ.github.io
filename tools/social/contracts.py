@@ -297,6 +297,8 @@ def _semantics(doc: dict[str, Any]) -> None:
     kind = doc["kind"]
     if kind == "crawl_job":
         q, window = doc["query"], doc["window"]
+        if doc["platform"] == "wechat" and "searchOrder" in doc:
+            raise ContractError("native_search_order_platform", "$.searchOrder")
         if not normalize_query(q["text"]):
             raise ContractError("blank_query", "$.query.text")
         if (q["scope"] == "track" and q["targetId"] is not None) or (q["scope"] == "account" and not q["targetId"]):

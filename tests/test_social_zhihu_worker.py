@@ -34,9 +34,11 @@ class ZhihuBindingTests(unittest.IsolatedAsyncioTestCase):
                    Stream(body=json.dumps(page([obj("answer"), obj("article"), obj("zvideo")], end=second is None)).encode())]
         if second is not None: streams.append(second)
         async def sleep(_): pass
-        def gate_class(obs, keyword, pages):
-            return ZhihuGate(obs, keyword, pages, client_factory=lambda: Client(streams, self.calls), sleep=sleep)
-        module = SimpleNamespace()
+        def gate_class(obs, keyword, pages, *, sort):
+            return ZhihuGate(obs, keyword, pages, sort=sort,
+                client_factory=lambda: Client(streams, self.calls), sleep=sleep)
+        module = SimpleNamespace(SearchSort=SimpleNamespace(
+            DEFAULT=SimpleNamespace(value=""), CREATE_TIME=SimpleNamespace(value="created_time")))
         sign_calls = self.sign_calls
         async def raw_request(client, method, url, **options):
             async with module.make_async_client(proxy=client.proxy) as transport:
@@ -50,8 +52,8 @@ class ZhihuBindingTests(unittest.IsolatedAsyncioTestCase):
                 suffix = uri + ("?" + urlencode(params) if params is not None else "")
                 sign_calls.append(suffix)
                 return await self.request("GET", "https://www.zhihu.com" + suffix, headers=self.default_headers)
-            async def get_note_by_keyword(self, keyword, page=1, page_size=20):
-                uri = urlsplit(search_url(keyword, page)).path + "?" + urlsplit(search_url(keyword, page)).query
+            async def get_note_by_keyword(self, keyword, page=1, page_size=20, sort=None):
+                uri = urlsplit(search_url(keyword, page, sort=sort.value)).path + "?" + urlsplit(search_url(keyword, page, sort=sort.value)).query
                 payload = await self.get(uri)
                 return self._extractor.extract_contents_from_search(payload)
         if wrapper: FakeClient.request.__wrapped__ = raw_request
@@ -86,6 +88,15 @@ class ZhihuBindingTests(unittest.IsolatedAsyncioTestCase):
             await bind_and_collect({"job": job}, **self.dependencies(auth=False))
         self.assertEqual(caught.exception.status, "auth_required")
         self.assertEqual(len(self.calls), 1)
+
+    async def test_latest_reaches_native_search_without_time_filter(self):
+        job, _, _ = inputs()
+        job["searchOrder"] = "latest"
+        result = await bind_and_collect({"job": job}, **self.dependencies())
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(len(self.calls), 2)
+        self.assertIn("sort=created_time", self.calls[1][1])
+        self.assertIn("time_interval=&", self.calls[1][1])
 
     async def test_missing_cookie_stops_before_any_request(self):
         job, _, _ = inputs()
