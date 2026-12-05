@@ -944,17 +944,27 @@ def crawl_news_source(
     articles: list[dict[str, Any]] = []
     failures = 0
     for ordinal, url in enumerate(urls, 1):
+        detail_fetch_succeeded = False
         try:
-            parsed = parse_news_article(source, url, fetch_text(url, user_agent))
+            detail_body = fetch_text(url, user_agent)
+            detail_fetch_succeeded = True
+            parsed = parse_news_article(source, url, detail_body)
             if parsed:
                 articles.append(parsed)
             article_candidate_ledger.record_raw(
                 source.id, ordinal, str(parsed.get("title") or "") if parsed else "", url,
                 "parser-accepted" if parsed else "detail-parse-rejected",
                 parsed, parser="builtin-company-html",
+                detail_fetch_attempted=True, detail_fetch_succeeded=True,
             )
         except (HTTPError, URLError, TimeoutError, OSError, ValueError):
             failures += 1
+            article_candidate_ledger.record_raw(
+                source.id, ordinal, "", url,
+                "detail-parse-error" if detail_fetch_succeeded else "detail-fetch-error",
+                parser="builtin-company-html", detail_fetch_attempted=True,
+                detail_fetch_succeeded=detail_fetch_succeeded,
+            )
             article_candidate_ledger.record_html_attempt(
                 source.id, ordinal, url, "detail-fetch-or-parse-error",
                 parser="builtin-company-detail",
@@ -1435,7 +1445,8 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         url = _xml_link(node)
         def audit(reason: str, article: dict[str, Any] | None = None) -> None:
             article_candidate_ledger.record_raw(
-                str(spec.get("id") or ""), ordinal, title, url, reason, article
+                str(spec.get("id") or ""), ordinal, title, url, reason, article,
+                detail_fetch_attempted=False,
             )
         if at_capacity:
             audit("source-item-cap-not-evaluated")
@@ -2156,6 +2167,7 @@ def merge_articles(
 
 def repair_media_company_attribution(
     articles: list[dict[str, Any]],
+    *, social_manifest: dict | None = None,
 ) -> list[dict[str, Any]]:
     """Repair generated media ownership and stale financing labels.
 
@@ -2168,6 +2180,13 @@ def repair_media_company_attribution(
     repaired: list[dict[str, Any]] = []
     for article in articles:
         verified_prelisting_identity = False
+        verified_social_identity = False
+        if str(article.get("sourceId", "")).startswith("user-source-social-reviewed-"):
+            try:
+                from .social_reviewed_publications import verified_publication
+            except ImportError:
+                from social_reviewed_publications import verified_publication
+            verified_social_identity = verified_publication(article, social_manifest) is not None
         if str(article.get("sourceId", "")).startswith("prelisting-direct-"):
             try:
                 from .prelisting_direct_sources import verified_company_attribution, is_evergreen_company_profile
@@ -2187,7 +2206,7 @@ def repair_media_company_attribution(
             repaired.append(article)
             continue
         next_article = dict(article)
-        if not verified_prelisting_identity:
+        if not (verified_prelisting_identity or verified_social_identity):
             company, company_slug, _ = infer_company(str(article.get("title", "")), "")
             next_article["company"] = company
             if company_slug:

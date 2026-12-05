@@ -89,7 +89,10 @@ class CandidateLedger:
     def raw(self, source_id: str, ordinal: int, title: str, url: str,
             reason: str, article: dict[str, Any] | None = None,
             *, parser: str = "rss-atom", detail_fetch_succeeded: bool | None = None,
+            detail_fetch_attempted: bool | None = None,
             company_matches: list[str] | None = None) -> None:
+        if detail_fetch_attempted is False and type(detail_fetch_succeeded) is bool:
+            raise ValueError("detail-fetch-result-without-attempt")
         # Do not persist raw titles, summaries, signed URLs or query strings.
         entry = {
             "sourceId": source_id, "ordinal": ordinal,
@@ -112,7 +115,11 @@ class CandidateLedger:
                 entry["companyMatchMethod"] = "adapter-declared-canonical-company-v1"
         except (OSError, ValueError, TypeError):
             entry["companyMatchMethod"] = "scope-unavailable"
+        if type(detail_fetch_attempted) is bool:
+            entry["detailFetchAttempted"] = detail_fetch_attempted
         if type(detail_fetch_succeeded) is bool:
+            # An explicit request result also proves an attempt for older callers.
+            entry["detailFetchAttempted"] = True
             entry["detailFetchSucceeded"] = detail_fetch_succeeded
         if article is not None:
             key = identity(article)
@@ -364,11 +371,13 @@ def record_url_selection(stage: str, source_id: str, inputs: list[dict[str, Any]
 def record_raw(source_id: str, ordinal: int, title: str, url: str,
                reason: str, article: dict[str, Any] | None = None,
                *, parser: str = "rss-atom", detail_fetch_succeeded: bool | None = None,
+               detail_fetch_attempted: bool | None = None,
                company_matches: list[str] | None = None) -> None:
     ledger = RAW_ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.raw(source_id, ordinal, title, url, reason, article, parser=parser,
                    detail_fetch_succeeded=detail_fetch_succeeded,
+                   detail_fetch_attempted=detail_fetch_attempted,
                    company_matches=company_matches)
 
 

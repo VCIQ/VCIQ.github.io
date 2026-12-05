@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - 'tools/social/**'
+      - 'tools/social_reviewed_publications.py'
+      - 'tools/apply_social_reviewed_release.py'
+      - 'tools/crawl_articles.py'
+      - 'tools/enrich_tracking_snapshot.py'
+      - 'tools/prelisting_company_scope.py'
+      - 'config/social_reviewed_publications.json'
       - 'schemas/social/**'
       - 'config/social_discovery.json'
       - 'tests/test_social_*.py'

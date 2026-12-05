@@ -11,6 +11,9 @@ remain unchanged. All committed platform switches remain disabled.
 `accepted` means the reviewer considers a lead worth following. It does not mean
 that a claim is true, that a company/person was identified, or that a candidate is
 approved for publication. Accepted leads remain `awaiting-primary-evidence`.
+To prepare an article after a separate original-source/date/company/event review,
+use the [reviewed publication bridge](reviewed-publication.md). Its read-only
+packet still requires the ordinary article gates and repository publication.
 `rejected` is an immutable final action for that exact evidence revision. Changes
 to material evidence create a new revision rather than overwrite a prior decision.
 

@@ -157,6 +157,28 @@ page rejected by the parser may correctly have `True` and no accepted article.
 Pass `False` on a failed body request. All supplied company names must belong to
 the configured 42-name scope. Invalid attribution remains unknown.
 
+The private raw record also accepts optional `detail_fetch_attempted`. Its
+`detailFetchAttempted` / `detailFetchSucceeded` fields distinguish:
+
+| Attempted | Succeeded | Evidence |
+|---|---|---|
+| `false` | absent | This parser operation did not request the detail page. |
+| `true` | `true` | The detail request returned, including a later parser rejection or error. |
+| `true` | `false` | The detail request failed. |
+| absent or `true` | absent | No known request outcome; legacy records remain unknown. |
+
+A supplied boolean result implies an attempt for existing adapters. Supplying a
+result together with `detail_fetch_attempted=False` is rejected. Native company
+HTML requests now record their result independently of parsing. The pure
+`parse_feed_items` RSS/Atom parser marks only its own operation as not attempted;
+it cannot prove what a later adapter does. Other legacy or specialized paths
+remain unknown until instrumented at their actual request. No raw placeholder
+is created for an empty or failed index, and uncaught producer errors still
+propagate. Titleless failed/rejected records keep the existing attribution rules.
+These private fields do not change the public count contract: a missing body
+result, including an unattempted RSS detail, leaves the exact fetch count
+unknown while preserving any independently observed successful lower bound.
+
 ## Company-page receipt contract
 
 The report consumes a receipt captured by a separate public-site verifier:
