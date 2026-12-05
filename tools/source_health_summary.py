@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Canonicalize source-health aggregate fields without changing source rows.
+"""Canonicalize source-health aggregates and optional snapshot count projection.
 
 This module is deliberately pure at the data-model level: it derives root
 summary counters/lists from the existing ``sources`` mapping and never
@@ -10,6 +10,7 @@ merge that may have combined source rows and stale aggregate fields.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -19,7 +20,45 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATE_PATH = ROOT / "public" / "data" / "source_health.json"
 
 
-def rebuild_source_health_summary(payload: dict[str, Any]) -> dict[str, Any]:
+def _annotate_retained_snapshot_counts(
+    result: dict[str, Any], article_payload: dict[str, Any]
+) -> None:
+    """Describe exact sourceId rows in the supplied snapshot, not crawl yield.
+
+    Historical and currently missing sources may still have retained rows.
+    Do not feed this descriptive count into failure or recovery accounting.
+    A missing article array means unknown, rather than zero.
+    """
+    articles = article_payload.get("articles")
+    counts: dict[str, int] | None = None
+    if isinstance(articles, list) and all(isinstance(row, dict) for row in articles):
+        counts = {}
+        for row in articles:
+            source_id = row.get("sourceId")
+            if isinstance(source_id, str) and source_id:
+                counts[source_id] = counts.get(source_id, 0) + 1
+
+    generated_at = article_payload.get("generatedAt")
+    result["retainedSnapshotGeneratedAt"] = (
+        generated_at if counts is not None and isinstance(generated_at, str) else None
+    )
+    # Detect changes to exact-source membership counts even if a later writer
+    # preserves the original snapshot timestamp. This is not a full file hash.
+    result["retainedSnapshotSourceFingerprint"] = (
+        hashlib.sha256(
+            json.dumps(sorted(counts.items()), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        if counts is not None
+        else None
+    )
+    for source_id, entry in result["sources"].items():
+        if isinstance(entry, dict):
+            entry["retainedCount"] = counts.get(source_id, 0) if counts is not None else None
+
+
+def rebuild_source_health_summary(
+    payload: dict[str, Any], *, article_payload: dict[str, Any] | None = None
+) -> dict[str, Any]:
     result = deepcopy(payload)
     sources = result.get("sources") if isinstance(result.get("sources"), dict) else {}
 
@@ -72,6 +111,8 @@ def rebuild_source_health_summary(payload: dict[str, Any]) -> dict[str, Any]:
             "sources": dict(sorted(sources.items())),
         }
     )
+    if article_payload is not None:
+        _annotate_retained_snapshot_counts(result, article_payload)
     return result
 
 
@@ -86,15 +127,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--articles", type=Path, help="Reconcile descriptive counts against this exact article snapshot")
     args = parser.parse_args(argv)
 
     current = _read(args.state)
-    normalized = rebuild_source_health_summary(current)
+    articles = _read(args.articles) if args.articles is not None else None
+    normalized = rebuild_source_health_summary(current, article_payload=articles)
     changed = normalized != current
     print(json.dumps({"changed": changed, "sourceCount": normalized.get("sourceCount", 0)}, ensure_ascii=False))
     if args.check:
         if changed:
-            raise SystemExit("source-health aggregate summary is not at a fixed point")
+            raise SystemExit("source-health aggregate summary or requested snapshot counts are not at a fixed point")
         return 0
     if changed:
         args.state.write_text(

@@ -163,6 +163,18 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         self.assertLess(governance_check, validate)
         self.assertNotIn("python tools/update_source_health.py", rebase_block)
 
+    def test_rebase_projects_retained_counts_after_final_article_writes(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        rebase_block = text.split('git rebase "$target_ref"', 1)[1]
+        finalize = rebase_block.index("python tools/finalize_full_refresh.py")
+        projection = rebase_block.index("python tools/source_health_summary.py --articles public/data/articles.json")
+        check = rebase_block.index("python tools/source_health_summary.py --check --articles public/data/articles.json")
+        commit = rebase_block.index("git commit --amend")
+        self.assertLess(finalize, projection)
+        self.assertLess(projection, check)
+        self.assertLess(check, commit)
+        self.assertNotIn("python tools/update_source_health.py", rebase_block)
+
     def test_health_driven_governance_is_persisted_and_tracking_is_rebuilt(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         rebase_block = text.split('git rebase "$target_ref"', 1)[1]

@@ -76,6 +76,8 @@ jobs:
             tests.test_tracking_seed_governance \
             tests.test_regulatory_source_health \
             tests.test_source_health_summary \
+            tests.test_source_health \
+            tests.test_source_health_performance \
             tests.test_full_refresh_input_guard \
             tests.test_scheduled_sync_workflow
           python tools/source_health_summary.py --check
@@ -108,9 +110,10 @@ jobs:
           python tools/snapshot_retention.py
           python tools/refresh_article_quality_gate.py
           python tools/finalize_full_refresh.py
+          python tools/source_health_summary.py --articles public/data/articles.json
       - name: Validate the complete refresh
         run: |
-          python tools/source_health_summary.py --check
+          python tools/source_health_summary.py --check --articles public/data/articles.json
           python tools/tracking_source_governance.py --check
           python tools/snapshot_retention.py --check
           python tools/validate_professional_media_snapshot.py --require-articles
