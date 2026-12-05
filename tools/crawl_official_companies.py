@@ -23,6 +23,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from html.parser import HTMLParser
@@ -1292,7 +1293,7 @@ def crawl_all_companies(
         raise ValueError("official company registry is empty")
     with ThreadPoolExecutor(max_workers=min(8, len(specs))) as executor:
         future_map = {
-            executor.submit(crawl_company, spec, user_agent): spec for spec in specs
+            executor.submit(copy_context().run, crawl_company, spec, user_agent): spec for spec in specs
         }
         for future in as_completed(future_map):
             spec = future_map[future]
@@ -1388,7 +1389,7 @@ def all_sources_failed(statuses: Sequence[dict[str, Any]]) -> bool:
     )
 
 
-def main(argv: Sequence[str] = ()) -> int:
+def _main(argv: Sequence[str] = ()) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--approved-listed", action="store_true", help="Collect only the owner-approved P1 companies, without creating private follows.")
     args = parser.parse_args(argv)
@@ -1402,6 +1403,11 @@ def main(argv: Sequence[str] = ()) -> int:
     user_agent = os.environ.get("SEC_USER_AGENT", "").strip() or DEFAULT_USER_AGENT
     payload = load_existing_payload()
     incoming, statuses = crawl_all_companies(specs, user_agent)
+    try:
+        from .article_candidate_ledger import observe_crawl_accepted
+    except ImportError:
+        from article_candidate_ledger import observe_crawl_accepted
+    observe_crawl_accepted(incoming)
     completed_at = datetime.now(UTC).replace(microsecond=0).isoformat()
     for status in statuses:
         status["lastAttemptAt"] = completed_at
@@ -1454,6 +1460,17 @@ def main(argv: Sequence[str] = ()) -> int:
     if not incoming and not existing_official:
         return 1
     return 0
+
+
+def main(argv: Sequence[str] = ()) -> int:
+    try:
+        from .full_refresh_candidate_audit import observe_phase
+    except ImportError:
+        from full_refresh_candidate_audit import observe_phase
+    with observe_phase("official", OUTPUT_PATH, enabled=not argv) as observer:
+        result = _main(argv)
+        observer.complete(result)
+        return result
 
 
 if __name__ == "__main__":

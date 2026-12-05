@@ -207,7 +207,9 @@ class CandidateLedger:
             key = self.representatives[key]
         return key
 
-    def finish(self, articles: list[dict[str, Any]], status: str) -> None:
+    def finish(self, articles: list[dict[str, Any]], status: str, *,
+               output_path: str | Path | None = None,
+               passive_audit: dict[str, Any] | None = None) -> None:
         counts = Counter(identity(row) for row in articles)
         final = {identity(row): row for row in articles}
         inputs = Counter((row["articleId"], row["sourceId"], row["urlSha256"])
@@ -272,7 +274,7 @@ class CandidateLedger:
                 entry["representativeCrawlerOutcomes"] = sorted(
                     outcomes.get(key, {"not-returned-under-adapter-identity"})
                 )
-        path = os.environ.get("VCIQ_CANDIDATE_LEDGER")
+        path = output_path or os.environ.get("VCIQ_CANDIDATE_LEDGER")
         if path:
             decisions: Counter[str] = Counter()
             reasons: Counter[str] = Counter()
@@ -301,6 +303,7 @@ class CandidateLedger:
                 )),
                 "trackingQualityDecisionCounts": dict(decisions),
                 "trackingQualityRejectionReasonCounts": dict(reasons),
+                **({"passiveAudit": passive_audit} if passive_audit is not None else {}),
             })
 
 
@@ -308,13 +311,17 @@ ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "article_candidate_ledger", default=None)
 RAW_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "raw_article_candidate_ledger", default=None)
+# Observation only: unlike ACTIVE and RAW_ACTIVE this must never select a
+# retention policy, expand parser limits, or cause another network request.
+PASSIVE_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
+    "passive_article_candidate_ledger", default=None)
 DISCOVERY_ACTIVE: ContextVar[tuple[str, str] | None] = ContextVar(
     "article_candidate_discovery_context", default=None)
 
 
 def record_discovery(ordinal: int, url: str, decision: str) -> None:
     context = DISCOVERY_ACTIVE.get()
-    if RAW_ACTIVE.get() is not None and context is not None:
+    if (RAW_ACTIVE.get() or PASSIVE_ACTIVE.get()) is not None and context is not None:
         source_id, stage = context
         record_adapter(stage, source_id, ordinal,
                        {"sourceId": source_id, "source": {"url": url}}, decision)
@@ -331,7 +338,7 @@ def record_html_attempt(source_id: str, ordinal: int, url: str, decision: str,
 def record_url_selection(stage: str, source_id: str, inputs: list[dict[str, Any]],
                          outputs: list[dict[str, Any]], crawler: Any) -> None:
     """Observe a completed first-URL-wins selection without changing its result."""
-    if RAW_ACTIVE.get() is None:
+    if (RAW_ACTIVE.get() or PASSIVE_ACTIVE.get()) is None:
         return
     representatives = {}
     for row in outputs:
@@ -358,7 +365,7 @@ def record_raw(source_id: str, ordinal: int, title: str, url: str,
                reason: str, article: dict[str, Any] | None = None,
                *, parser: str = "rss-atom", detail_fetch_succeeded: bool | None = None,
                company_matches: list[str] | None = None) -> None:
-    ledger = RAW_ACTIVE.get()
+    ledger = RAW_ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.raw(source_id, ordinal, title, url, reason, article, parser=parser,
                    detail_fetch_succeeded=detail_fetch_succeeded,
@@ -367,7 +374,7 @@ def record_raw(source_id: str, ordinal: int, title: str, url: str,
 
 def record_stage(name: str, before: list[dict[str, Any]],
                  after: list[dict[str, Any]]) -> None:
-    ledger = ACTIVE.get()
+    ledger = ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.stage(name, before, after)
 
@@ -376,24 +383,31 @@ def record_adapter(stage: str, source_id: str, ordinal: int,
                    article: dict[str, Any], decision: str,
                    representative: dict[str, Any] | None = None, *,
                    destination_url: str | None = None) -> None:
-    ledger = RAW_ACTIVE.get()
+    ledger = RAW_ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.adapter(stage, source_id, ordinal, article, decision, representative,
                        destination_url=destination_url)
 
 
 def record_duplicate(article: dict[str, Any], representative: dict[str, Any]) -> None:
-    ledger = ACTIVE.get()
+    ledger = ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.duplicate(article, representative)
 
 
 def record_tracking_quality(article: dict[str, Any], *, score: int, minimum_score: int,
                             relevant: bool, gate_applicable: bool, rejected: bool) -> None:
-    ledger = ACTIVE.get()
+    ledger = ACTIVE.get() or PASSIVE_ACTIVE.get()
     if ledger is not None:
         ledger.quality(article, score=score, minimum_score=minimum_score,
                        relevant=relevant, gate_applicable=gate_applicable, rejected=rejected)
+
+
+def observe_crawl_accepted(articles: list[dict[str, Any]]) -> None:
+    """Capture a real producer return before replacement, without changing it."""
+    ledger = PASSIVE_ACTIVE.get()
+    if ledger is not None:
+        ledger.add(articles, "crawl-accepted")
 
 
 def reconcile_snapshot(

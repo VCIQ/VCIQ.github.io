@@ -6,6 +6,12 @@ on:
       - .maintenance/full-source-refresh-validation.md
       - tools/prepare_full_refresh.py
       - tools/full_refresh_input_guard.py
+      - tools/full_refresh_candidate_audit.py
+      - tools/article_candidate_ledger.py
+      - tools/crawl_articles.py
+      - tools/crawl_official_companies.py
+      - tools/prelisting_collection_report.py
+      - tools/audit_prelisting_direct_observation.py
       - tools/finalize_full_refresh.py
       - tools/regulatory_source_health.py
       - tools/validate_full_refresh.py
@@ -33,6 +39,7 @@ on:
       - tests/test_source_health_summary.py
       - tests/test_scheduled_sync_workflow.py
       - tests/test_full_refresh_input_guard.py
+      - tests/test_full_refresh_candidate_audit.py
       - .github/workflows/scheduled-sync.yml
       - .github/workflows/validate-full-source-refresh.yml
   workflow_dispatch:
@@ -63,6 +70,7 @@ jobs:
             tools/crawl_with_wechat_registry.py \
             tools/validate_full_refresh.py \
             tools/full_refresh_input_guard.py \
+            tools/full_refresh_candidate_audit.py \
             tools/refresh_article_quality_gate.py \
             tools/update_source_health.py \
             tools/source_health_summary.py \
@@ -77,20 +85,27 @@ jobs:
             tests.test_regulatory_source_health \
             tests.test_source_health_summary \
             tests.test_full_refresh_input_guard \
+            tests.test_full_refresh_candidate_audit \
             tests.test_scheduled_sync_workflow
           python tools/source_health_summary.py --check
           python tools/tracking_source_governance.py --check
       - name: Start clean source ledger
-        run: python tools/prepare_full_refresh.py
+        run: |
+          export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-full-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" >> "$GITHUB_ENV"
+          python -m tools.full_refresh_candidate_audit init
+          python tools/prepare_full_refresh.py
       - name: Crawl every configured public source family
         env:
           SEC_USER_AGENT: "LizeRoadOne/3.0 contact=No1Lize@users.noreply.github.com (+https://github.com/No1Lize/No1Lize.github.io)"
+          VCIQ_FULL_AUDIT_PHASE: core
         run: python tools/crawl_with_wechat_registry.py --source all
       - name: Require attempted professional media and original-domain articles
         run: python tools/validate_professional_media_snapshot.py --require-articles
       - name: Crawl all official company sources
         env:
           SEC_USER_AGENT: "LizeRoadOne/3.0 contact=No1Lize@users.noreply.github.com (+https://github.com/No1Lize/No1Lize.github.io)"
+          VCIQ_FULL_AUDIT_PHASE: official
         run: python tools/eastmoney_transport.py
       - name: Refresh dependent public datasets and source health
         run: |
@@ -120,10 +135,14 @@ jobs:
           python tools/validate_user_source_coverage.py
           python tools/validate_market_profiles.py
           python tools/refresh_people_profiles_with_video.py --offline --validate-only
+      - name: Require current-run evidence from the existing real crawl
+        run: python -m tools.full_refresh_candidate_audit summary --require-current
       - name: Upload refreshed snapshot for inspection
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: full-source-refresh-snapshot
-          path: public/data/articles.json
+          path: |
+            public/data/articles.json
+            public/data/prelisting_collection_summary.json
           if-no-files-found: error

@@ -30,9 +30,11 @@ ledger's original `observedAt` and bound commit are preserved in the report.
 Both full and frequent publication writers regenerate the public summary after
 the final article writer and again after each successful rebase. The summary is
 staged with the article and health snapshot in the same commit. Full refreshes
-have no current candidate ledger, so they retain exact snapshot totals and reset
-current-run and display fields to `null`. A missing new receipt never carries a
-previous deployment's displayed count forward.
+use [passive producer evidence](full-refresh-candidate-audit.md) without changing
+collection or retention behavior. Successful same-run receipts are reconciled
+against the final bytes; unavailable evidence retains exact snapshot totals and
+sets current-run fields to `null`. Display fields always require a separate new
+page receipt; a missing receipt never carries a previous displayed count forward.
 
 When rolling retention supplies `VCIQ_CANDIDATE_LEDGER`, the frequent writer uses
 the separate, explicit runtime mode:

@@ -31,6 +31,8 @@ on:
       - tools/core_official_adapters.py
       - tools/source_portfolio.py
       - tools/full_refresh_input_guard.py
+      - tools/full_refresh_candidate_audit.py
+      - tools/article_candidate_ledger.py
       - tools/http_request_policy.py
       - tools/http_policy_bridge.py
       - tools/semantic_data_diff.py
@@ -214,6 +216,7 @@ jobs:
             tools/core_official_adapters.py \
             tools/source_portfolio.py \
             tools/full_refresh_input_guard.py \
+            tools/full_refresh_candidate_audit.py \
             tools/person_research_agent.py \
             tools/person_research_scheduler.py \
             tools/person_research_outcome_memory.py \
@@ -241,6 +244,7 @@ jobs:
             tests.test_core_official_adapters \
             tests.test_source_portfolio \
             tests.test_full_refresh_input_guard \
+            tests.test_full_refresh_candidate_audit \
             tests.test_person_research_agent \
             tests.test_person_research_scheduler \
             tests.test_person_research_outcome_memory \
@@ -262,11 +266,17 @@ jobs:
         run: python tools/tracking_source_governance.py --check
       - name: Start a clean full-source status ledger
         if: steps.locked-base.outputs.current == 'true'
-        run: python tools/prepare_full_refresh.py
+        run: |
+          # Export for this step; GITHUB_ENV carries it to the two producers.
+          export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-full-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" >> "$GITHUB_ENV"
+          python -m tools.full_refresh_candidate_audit init
+          python tools/prepare_full_refresh.py
       - name: Crawl core, tracking, professional media, X and WeChat sources
         if: steps.locked-base.outputs.current == 'true'
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          VCIQ_FULL_AUDIT_PHASE: core
         run: python tools/crawl_with_wechat_registry.py --source all
       - name: Require executed professional media groups and original-domain articles
         if: steps.locked-base.outputs.current == 'true'
@@ -295,6 +305,7 @@ jobs:
         if: steps.locked-base.outputs.current == 'true'
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          VCIQ_FULL_AUDIT_PHASE: official
         run: python tools/eastmoney_transport.py
       - name: Crawl listed market profiles trends and quote metrics
         if: steps.locked-base.outputs.current == 'true'
@@ -407,10 +418,9 @@ jobs:
             exit 0
           fi
 
-          # Full refresh has no current candidate ledger. Replace any previous
-          # run/display claims with unknowns against these exact final bytes.
-          python -m tools.prelisting_collection_report \
-            --public-output public/data/prelisting_collection_summary.json
+          # Passive receipts bind only this run's real producer identities.
+          # Missing/invalid evidence clears current claims without failing crawl.
+          python -m tools.full_refresh_candidate_audit summary
           SEMANTIC_JSON=$(python tools/semantic_data_diff.py --base HEAD "${DATA_PATHS[@]}")
           echo "$SEMANTIC_JSON"
           SEMANTIC_CHANGED=$(printf '%s' "$SEMANTIC_JSON" | python -c 'import json,sys; print(str(json.load(sys.stdin)["changed"]).lower())')
@@ -490,8 +500,7 @@ jobs:
             python tools/run_pipeline.py finalize \
               public-intelligence-full-refresh \
               --quality-gate passed
-            python -m tools.prelisting_collection_report \
-              --public-output public/data/prelisting_collection_summary.json
+            python -m tools.full_refresh_candidate_audit summary
             git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit

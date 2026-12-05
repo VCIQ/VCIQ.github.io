@@ -14,6 +14,12 @@ class FullRefreshInputGuardTests(unittest.TestCase):
         expected = {
             ".github/workflows/scheduled-sync.yml",
             "tools/crawl_with_wechat_registry.py",
+            "tools/crawl_articles.py",
+            "tools/crawl_official_companies.py",
+            "tools/article_candidate_ledger.py",
+            "tools/full_refresh_candidate_audit.py",
+            "tools/prelisting_collection_report.py",
+            "tools/audit_prelisting_direct_observation.py",
             "tools/article_publication_gate.py",
             "tools/core_official_adapters.py",
             "tools/source_portfolio.py",
@@ -83,6 +89,26 @@ class FullRefreshInputGuardTests(unittest.TestCase):
                 set(result["changedPaths"]),
                 {"config/user_tracking.json", "tools/source_portfolio.py"},
             )
+
+    def test_passive_evidence_and_qzb_runtime_changes_invalidate_a_running_full_crawl(self):
+        paths = ("tools/full_refresh_candidate_audit.py", "tools/article_candidate_ledger.py",
+                 "tools/crawl_articles.py", "tools/crawl_official_companies.py",
+                 "tools/prelisting_collection_report.py", "tools/audit_prelisting_direct_observation.py")
+        with TemporaryDirectory() as raw:
+            root = Path(raw)
+            self._git(root, "init")
+            self._git(root, "config", "user.email", "tests@example.com")
+            self._git(root, "config", "user.name", "VCIQ Tests")
+            (root / "tools").mkdir()
+            for path in paths:
+                (root / path).write_text("VERSION = 1\n")
+            base = self._commit(root, "runtime baseline")
+            for path in paths:
+                (root / path).write_text("VERSION = 2\n")
+            target = self._commit(root, "runtime changed during crawl")
+            result = guard.evaluate_currentness(base, target, cwd=root)
+            self.assertFalse(result["current"])
+            self.assertEqual(set(result["changedPaths"]), set(paths))
 
     def test_protected_snapshot_conflict_reproduces_duplicate_ids_without_guard(self) -> None:
         with TemporaryDirectory() as raw:
