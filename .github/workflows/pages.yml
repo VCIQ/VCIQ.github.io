@@ -35,7 +35,10 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Several independent writers can finish while a static build is running.
+  # Let that publication finish; coalesce later requests to one pending build.
+  cancel-in-progress: false
+  queue: single
 
 jobs:
   build:

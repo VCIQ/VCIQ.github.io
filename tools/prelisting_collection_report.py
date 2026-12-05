@@ -8,11 +8,12 @@ only the summary unless --print-rows is explicitly selected.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -426,6 +427,93 @@ def public_summary(report: dict) -> dict:
             "companies": rows}
 
 
+def merge_display_summary(existing: dict, report: dict, receipt: dict, *, expected_commit: str):
+    """Apply a fresh page observation without reconstructing current-run evidence.
+
+    Only the observer uses this mode. Normal refreshes still reset evidence
+    they cannot reproduce; a different snapshot can never inherit these counts.
+    Receipt clocks and deployment IDs are bindings, not reasons to republish.
+    """
+    fresh = public_summary(report)
+    provenance = report["provenance"]
+    observed = timestamp(receipt.get("observedAt")) if isinstance(receipt, dict) else None
+    generated = timestamp(fresh.get("snapshotGeneratedAt"))
+    before = receipt.get("deploymentBefore") if isinstance(receipt, dict) else None
+    after = receipt.get("deploymentAfter") if isinstance(receipt, dict) else None
+    if (not isinstance(expected_commit, str) or HEX40.fullmatch(expected_commit) is None
+            or not isinstance(receipt, dict)
+            or receipt.get("expectedSourceSha") != expected_commit
+            or receipt.get("expectedArticlesSha256") != fresh["snapshotArticlesSha256"]
+            or _display_rows(receipt, fresh["snapshotArticlesSha256"])[1] is not None
+            or receipt.get("errors") != []
+            or any(not isinstance(provenance.get(key), str)
+                   or HEX64.fullmatch(provenance[key]) is None
+                   or receipt.get(key) != provenance[key]
+                   for key in ("configSha256", "registrySha256"))
+            or observed is None or generated is None or observed < generated
+            or observed > datetime.now(UTC) + timedelta(minutes=5)
+            or not isinstance(before, dict) or before != after
+            or before.get("sourceSha") != expected_commit
+            or before.get("runId") != receipt.get("deploymentRunId")
+            or not isinstance(before.get("runId"), str)
+            or re.fullmatch(r"gha:[1-9][0-9]*:[1-9][0-9]*:pages-deploy", before["runId"]) is None
+            or not isinstance(before.get("sha256"), str) or HEX64.fullmatch(before["sha256"]) is None
+            or timestamp(before.get("generatedAt")) is None
+            or timestamp(before["generatedAt"]) > observed):
+        raise ValueError("display-update-receipt-not-bound-to-current-inputs")
+
+    identity_fields = ("company", "companySlug", "trackSlug")
+    scope_fields = (*identity_fields, "trackName", "snapshotRetainedCount", "snapshotTitleMentionOnlyCount")
+    receipt_rows = receipt["perCompany"]
+    # The verifier emits exactly one row per configured company, in scope order.
+    # Its aggregate success flag cannot authorize a different company's route.
+    if (len(receipt_rows) != len(fresh["companies"])
+            or any(not isinstance(page, dict)
+                   or any(page.get(key) != row[key] for key in identity_fields)
+                   or page.get("pageKind") != ("company-profile" if row["companySlug"] else "watchlist-track")
+                   or page.get("pageUrl") != "https://vciq.github.io/" + (
+                       "companies/" + row["companySlug"] if row["companySlug"]
+                       else "technology/" + row["trackSlug"]) + "/"
+                   or page.get("linkEvidenceScope") != "static-anchors-excluding-explicitly-hidden-content"
+                   or timestamp(page.get("fetchedAt")) is None
+                   or not timestamp(before["generatedAt"]) <= timestamp(page["fetchedAt"]) <= observed
+                   for page, row in zip(receipt_rows, fresh["companies"]))):
+        raise ValueError("display-update-receipt-company-scope-mismatch")
+    if (not isinstance(existing, dict)
+            or any(existing.get(key) != fresh[key] for key in (
+                "schemaVersion", "kind", "snapshotGeneratedAt", "snapshotArticlesSha256"))
+            or not isinstance(existing.get("summary"), dict)
+            or any(existing["summary"].get(key) != fresh["summary"][key] for key in (
+                "companyCount", "snapshotArticleCount", "companiesWithRetainedArticles"))
+            or not isinstance(existing.get("companies"), list)
+            or len(existing["companies"]) != len(fresh["companies"])
+            or any(not isinstance(old, dict) or not isinstance(old.get("verification"), dict)
+                   or any(old.get(key) != new[key] for key in scope_fields)
+                   for old, new in zip(existing["companies"], fresh["companies"]))):
+        raise ValueError("display-update-existing-summary-is-not-current")
+    if (receipt.get("passed") is not True
+            or receipt.get("companyPagesObserved") != len(fresh["companies"])
+            or fresh["summary"]["displayCoverageComplete"] is not True):
+        # Do not publish transient timeout/recovery oscillations. A partial
+        # private report remains useful, but the public observation stays at
+        # its previous exact-snapshot counts and original observation clock.
+        raise ValueError("display-update-company-page-coverage-incomplete")
+
+    updated = copy.deepcopy(existing)
+    for old, new in zip(updated["companies"], fresh["companies"]):
+        old["displayedCount"] = new["displayedCount"]
+        old["verification"]["companyPageObserved"] = new["verification"]["companyPageObserved"]
+    for key in ("companiesWithVerifiedDisplayedArticles", "companyPagesVerified", "displayCoverageComplete"):
+        updated["summary"][key] = fresh["summary"][key]
+    if updated == existing:
+        return existing, False
+    previous_observed = timestamp(existing.get("displayObservedAt"))
+    if previous_observed is not None and observed <= previous_observed:
+        raise ValueError("display-update-observation-is-not-newer")
+    updated["displayObservedAt"] = receipt["observedAt"]
+    return updated, True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tracking", type=Path, default=ROOT / "config/user_tracking.json")
@@ -439,8 +527,14 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     parser.add_argument("--public-output", type=Path,
                         help="Write only public aggregates to public/data/prelisting_collection_summary.json")
+    parser.add_argument("--update-display-only", action="store_true",
+                        help="Merge verified display fields into the same-snapshot public summary")
+    parser.add_argument("--expected-commit", help="Pages run headSha required for --update-display-only")
     parser.add_argument("--print-rows", action="store_true")
     args = parser.parse_args(argv)
+    if args.update_display_only and (not args.public_output or not args.display_receipt
+            or not args.expected_commit or args.ledger or args.raw_ledger):
+        parser.error("--update-display-only requires --public-output, --display-receipt and --expected-commit, without a ledger")
     output = private_ledger_path(args.output) if args.output else None
     if args.public_output is not None and (
             args.public_output.is_symlink()
@@ -460,12 +554,19 @@ def main(argv=None):
         display_receipt_sha256=digest(display_bytes) if display_bytes else None)
     if output:
         write_private_ledger(output, report)
+    public_written = False
     if args.public_output is not None:
-        args.public_output.write_text(json.dumps(public_summary(report), ensure_ascii=False, indent=2) + "\n",
-                                      encoding="utf-8")
+        public, public_written = public_summary(report), True
+        if args.update_display_only:
+            public, public_written = merge_display_summary(
+                json.loads(args.public_output.read_bytes()), report, json.loads(display_bytes),
+                expected_commit=args.expected_commit)
+        if public_written:
+            args.public_output.write_text(json.dumps(public, ensure_ascii=False, indent=2) + "\n",
+                                         encoding="utf-8")
     print(json.dumps(report if args.print_rows else {
         "kind": report["kind"], "provenance": report["provenance"], "summary": report["summary"],
-        "reportWritten": output is not None, "publicSummaryWritten": args.public_output is not None},
+        "reportWritten": output is not None, "publicSummaryWritten": public_written},
         ensure_ascii=False, indent=2))
     return 0
 

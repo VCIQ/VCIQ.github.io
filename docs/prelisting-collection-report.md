@@ -61,6 +61,40 @@ The public summary exposes `snapshotArticlesSha256` for exact byte matching and
 a deployed page. Independently valid company-page receipts still support
 `displayedCount`, `displayObservedAt` and `verification.companyPageObserved`.
 
+### Display reconciliation after Pages deployment
+
+`Observe Pages deployment` reuses its existing completed-run and half-hour
+reconciliation triggers to fetch the actual company pages. Its expected source
+commit is the observed Pages run's `headSha`, not a newer diagnostic commit in
+the checkout. It passes the freshly captured private receipt to:
+
+```sh
+python -m tools.prelisting_collection_report \
+  --display-receipt "$VCIQ_PRIVATE_ROOT/company-pages.json" \
+  --expected-commit "$DEPLOYED_COMMIT" --update-display-only \
+  --public-output public/data/prelisting_collection_summary.json
+```
+
+This separate mode requires the existing summary's exact article hash, company
+scope and retained counts to match. It also binds the receipt to the current
+tracking/registry hashes and stable deployment provenance. It changes only
+display counts, page-observation flags and display coverage; all current-run
+statistics and their batch clock remain intact. Automatic publication requires
+`passed: true` and all 42 company pages verified. Any missing page, timeout or
+global snapshot/provenance mismatch leaves the public summary and its old
+observation clock untouched; without previous evidence it remains pending.
+Private reports can still describe partial coverage without publishing it.
+
+The observer keeps the shared repository-writer lock. If main advances during
+capture, the display write is skipped. A rejected push never rebases the page
+receipt over newer inputs, and advancement after a successful push suppresses
+its Pages dispatch. Diagnostic-only writes retain their existing rebase behavior. A
+successful semantic display update explicitly dispatches Pages once because
+`GITHUB_TOKEN` pushes do not trigger that workflow. Equal counts and coverage
+leave the file bytes and observation clock unchanged, so the resulting Pages
+completion does not create another deployment. A timestamp or run-ID change
+alone never triggers publication or Research Agent execution.
+
 ## Count meanings
 
 For a public website projection, additionally pass
