@@ -346,6 +346,131 @@ class ResearchReportCrawlerTests(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertIn("investor-presentation.pdf", items[0]["url"])
 
+    def test_sec_ars_uses_aligned_report_period_without_guessing_from_filing_date(self):
+        company = {"slug": "ionq", "name": "IonQ", "ticker": "IONQ", "market": "美股", "sector": "量子计算"}
+        for report_dates, year in (
+            (["2023-12-31", "2025-12-31"], "2025"),
+            (["2023-12-31"], ""),
+            (["2023-12-31", "2025-99-44"], ""),
+            ([], ""),
+        ):
+            with self.subTest(report_dates=report_dates):
+                recent = {
+                    "form": ["10-K", "ARS"],
+                    "primaryDocument": ["ionq.htm", "ionq-2026-annual-report.pdf"],
+                    "accessionNumber": ["0001193125-26-071562", "0001193125-26-197584"],
+                    "filingDate": ["2026-02-25", "2026-04-30"],
+                    "reportDate": report_dates,
+                    "primaryDocDescription": ["10-K", "ARS"],
+                }
+                items = adapters.discover_sec_candidates(
+                    company, "0001824920",
+                    lambda *_args, **_kwargs: json.dumps({"filings": {"recent": recent}}).encode(),
+                )
+                self.assertEqual(len(items), 1)
+                expected_title = f"IonQ {year + ' ' if year else ''}Annual Report to Security Holders (ARS)"
+                self.assertEqual(items[0]["title"], expected_title)
+                self.assertEqual(items[0]["publishedAt"], "2026-04-30")
+                self.assertEqual(items[0]["sourcePageUrl"], "https://www.sec.gov/Archives/edgar/data/1824920/000119312526197584/0001193125-26-197584-index.html")
+                with patch.object(reports, "request_bytes", side_effect=AssertionError("PDF download attempted")):
+                    record = reports.build_public_report(items[0], company)
+                self.assertEqual(record["title"], expected_title)
+                self.assertEqual(record["reportType"], "年度报告")
+                self.assertEqual(record["publishedAt"], "2026-04-30")
+
+        recent["accessionNumber"][1] = "invalid accession 2026"
+        self.assertEqual(adapters.discover_sec_candidates(
+            company, "0001824920",
+            lambda *_args, **_kwargs: json.dumps({"filings": {"recent": recent}}).encode(),
+        ), [])
+
+    def test_verified_sec_metadata_survives_failed_discovery_and_keeps_bookmarks(self):
+        original = "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000315/joby-2026xars.pdf"
+        source = "https://ir.jobyaviation.com/sec-filings/annual-reports"
+        mirror = "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000315/joby-2026xars.pdf"
+        previous = self.record(
+            "public-977d082bce94df414c16", original, title="ARS", companyName="Joby Aviation",
+            publishedAt="2026-04-21", sourcePageUrl=original, reportType="个股研报",
+            aliases=["older-joby-bookmark"],
+        )
+        with patch.object(reports, "fetch_eastmoney_reports", return_value=[]), patch.object(reports, "discover_public_pdf_candidates", return_value=[]), patch.object(reports, "request_bytes", side_effect=OSError("SEC unavailable")) as network:
+            retained, status = reports.crawl_company(self.company(), "", "0001819848", [], [previous])
+        self.assertEqual(status["status"], "retained")
+        self.assertEqual(network.call_count, 1)
+        self.assertEqual(network.call_args.args[0], "https://data.sec.gov/submissions/CIK0001819848.json")
+        self.assertEqual(len(retained), 1)
+        result = retained[0]
+        for key in ("id", "slug", "originalPdfUrl", "publishedAt", "aliases"):
+            self.assertEqual(result[key], previous[key])
+        self.assertEqual(result["title"], "Joby Aviation 2025 Annual Report to Security Holders (ARS)")
+        self.assertEqual(result["reportType"], "年度报告")
+        self.assertEqual(result["sourcePageUrl"], source)
+        self.assertEqual(result["alternatePdfUrls"], [mirror])
+        self.assertNotIn("localPdfUrl", result)
+        self.assertEqual(previous["title"], "ARS")  # Migration does not mutate caller data.
+
+        with patch.object(reports, "request_bytes", side_effect=AssertionError("PDF download attempted")):
+            fresh = reports.build_public_report({"url": original, "title": "ARS", "publishedAt": "2026-04-21"}, self.company())
+            merged = reports.deduplicate_reports([fresh, previous])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["slug"], previous["slug"])
+        self.assertEqual(merged[0]["aliases"], previous["aliases"])
+        self.assertEqual(merged[0]["alternatePdfUrls"], [mirror])
+        self.assertEqual(merged[0]["sourcePageUrl"], source)
+
+    def test_new_verified_mirror_before_unaliased_sec_record_keeps_sec_identity(self):
+        original = "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000315/joby-2026xars.pdf"
+        mirror = "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000315/joby-2026xars.pdf"
+        previous = self.record(
+            "public-977d082bce94df414c16", original, title="ARS", companyName="Joby Aviation",
+            publishedAt="2026-04-21", sourcePageUrl=original, reportType="个股研报",
+        )
+        self.assertNotIn("aliases", previous)
+        self.assertNotIn("contentGitBlobSha1", previous)
+        with patch.object(reports, "request_bytes", side_effect=AssertionError("PDF download attempted")):
+            fresh = reports.build_public_report({"url": mirror, "title": "ARS"}, self.company())
+            merged = reports.deduplicate_reports([fresh, previous])
+        self.assertEqual(len(merged), 1)
+        for key in ("id", "slug", "originalPdfUrl", "publishedAt"):
+            self.assertEqual(merged[0][key], previous[key])
+        self.assertEqual(fresh["originalPdfUrl"], original)
+        self.assertEqual(fresh["slug"], previous["slug"])
+        self.assertEqual(merged[0]["title"], "Joby Aviation 2025 Annual Report to Security Holders (ARS)")
+        self.assertEqual(merged[0]["reportType"], "年度报告")
+        self.assertEqual(merged[0]["sourcePageUrl"], "https://ir.jobyaviation.com/sec-filings/annual-reports")
+        self.assertEqual(merged[0]["alternatePdfUrls"], [mirror])
+        self.assertEqual(previous["title"], "ARS")
+
+    def test_public_and_retained_alternate_urls_are_safe_and_deduplicated(self):
+        original = "https://example.com/report.pdf"
+        candidate = {
+            "url": original, "title": "Annual Report",
+            "alternatePdfUrls": [
+                original, "http://example.com/insecure.pdf", "javascript:alert(1)",
+                "https://user:secret@example.com/private.pdf",
+                "https://IR.EXAMPLE.COM/report.pdf?sig=one#page=2",
+                "https://ir.example.com/report.pdf?sig=one",
+            ],
+        }
+        fresh = reports.build_public_report(candidate, self.company())
+        expected = ["https://ir.example.com/report.pdf?sig=one"]
+        self.assertEqual(fresh["alternatePdfUrls"], expected)
+        retained = reports.external_report(self.record(alternatePdfUrls=candidate["alternatePdfUrls"]))
+        self.assertEqual(retained["alternatePdfUrls"], expected)
+        malformed = reports.external_report(self.record(alternatePdfUrls="https://example.com/one.pdf"))
+        self.assertNotIn("alternatePdfUrls", malformed)
+
+    def test_verified_metadata_does_not_fill_future_sec_discovery_quota(self):
+        company = {"slug": "rocket-lab", "name": "Rocket Lab", "ticker": "RKLB", "market": "美股", "sector": "商业航天"}
+        previous = [self.record(f"rocket-{i}", f"https://example.com/rocket-{i}.pdf", companySlug="rocket-lab", companyName="Rocket Lab") for i in range(3)]
+        candidate = {"url": "https://example.com/rocket-new.pdf", "title": "Rocket Lab 2026 Annual Report", "publishedAt": "2027-04-01"}
+        curated = reports.load_curated_pdf_candidates().get("rocket-lab", [])
+        with patch.object(reports, "fetch_eastmoney_reports", return_value=[]), patch.object(reports, "discover_sec_candidates", return_value=[candidate]) as sec, patch.object(reports, "discover_public_pdf_candidates", return_value=[]):
+            current, _ = reports.crawl_company(company, "", "0001819994", curated, previous)
+        sec.assert_called_once()
+        self.assertEqual(len(current), 3)
+        self.assertIn(candidate["url"], {record["originalPdfUrl"] for record in current})
+
     def test_discovers_sec_ars_pdf(self):
         company = {
             "slug": "ionq",
