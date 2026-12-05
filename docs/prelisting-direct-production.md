@@ -29,6 +29,12 @@ that source; two consecutive transport failures also stop it. Index/detail
 date conflicts, unknown publishers, ambiguous bodies and missing exact company
 identity are held. The window is 45 days, with future dates excluded.
 
+The Gong blog's observed listing URL ends in `/`, while its detail page declares
+the otherwise identical canonical without that slash. That exact variant is
+accepted only for this route. Other canonical paths, domains, query strings,
+fragments and conflicting canonical values are still held; the existing fetched
+body checks for genuinely different alias paths remain required.
+
 Historical research JSON, route-only examples, parent-company context and
 manual samples are not consumed by this adapter. The audit modules supply pure
 parsing code for freshly fetched pages. The original audit commands keep their
