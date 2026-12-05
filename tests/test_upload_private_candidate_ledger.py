@@ -45,6 +45,20 @@ def good_checks():
     return {key: True for key in upload.PREFLIGHT_KEYS}
 
 
+def storage_row(database_bytes=200_000_000):
+    return {
+        "measuredAt": "2026-01-03T12:34:56.123456+00:00",
+        "databaseBytes": database_bytes,
+        "archiveRows": 4,
+        "archiveCompressedBytes": 5000,
+        "archiveRawBytes": 20000,
+        "archiveTableBytes": 32768,
+        "archiveIndexBytes": 16384,
+        "oldestArchiveAt": "2026-01-01T00:00:00+00:00",
+        "newestArchiveAt": "2026-01-03T10:00:00+00:00",
+    }
+
+
 class FakePsql:
     """psql transport fake: each response belongs to a distinct process."""
 
@@ -520,6 +534,145 @@ class UploadPrivateCandidateLedgerTests(unittest.TestCase):
         self.assertEqual(store.MAX_COMPRESSED_BYTES, 8 * 1024 * 1024)
         self.assertGreaterEqual(upload.MAX_SQL_BYTES, store.MAX_BASE64_BYTES + 65536)
         self.assertGreaterEqual(upload.MAX_RESULT_BYTES, store.MAX_BASE64_BYTES + 16384)
+
+    def test_storage_status_works_below_at_and_above_the_write_guard(self):
+        boundary = upload.PILOT_DATABASE_CEILING_BYTES - upload.PILOT_WRITE_RESERVE_BYTES
+        for database_bytes, remaining, deficit, sufficient in [
+            (boundary - 1, 1, 0, True), (boundary, 0, 0, True),
+            (boundary + 1, 0, 1, False),
+            (upload.PILOT_DATABASE_CEILING_BYTES + 1000,
+             0, upload.PILOT_WRITE_RESERVE_BYTES + 1000, False),
+        ]:
+            with self.subTest(database_bytes=database_bytes):
+                client, runner = self.client([storage_row(database_bytes)])
+                with patch.object(client, "preflight", side_effect=AssertionError("write preflight")), \
+                        patch.object(client, "insert", side_effect=AssertionError("write")), \
+                        patch.object(client, "read", side_effect=AssertionError("payload read")):
+                    result = client.storage_status()
+                self.assertEqual(result["remainingBeforeWriteGuardBytes"], remaining)
+                self.assertEqual(result["writeGuardDeficitBytes"], deficit)
+                self.assertIs(result["writeHeadroomSufficient"], sufficient)
+                self.assertEqual(result["archiveTotalBytes"], 49152)
+                self.assertEqual(result["archiveCompressedBytes"], 5000)
+                self.assertEqual(result["archiveRawBytes"], 20000)
+                self.assertTrue(result["readOnly"])
+                self.assertTrue(result["authorizationPassed"])
+                self.assertFalse(result["publicationVerified"])
+                self.assertEqual(len(runner.calls), 1)
+                self.assertFalse(self.receipt.exists())
+                self.assertEqual(list(self.restore_dir.iterdir()), [])
+
+    def test_storage_status_checks_authorization_inside_a_read_only_transaction(self):
+        client, runner = self.client([storage_row()])
+        client.storage_status()
+        sql = runner.calls[0]["input"].decode()
+        self.assertTrue(sql.startswith("BEGIN READ ONLY;"))
+        self.assertTrue(sql.rstrip().endswith("COMMIT;"))
+        self.assertLess(sql.index("BEGIN READ ONLY;"), sql.index("DO $vciq_archive_guard$"))
+        self.assertLess(sql.index("archive preflight rejected"), sql.index("'databaseBytes'"))
+        self.assertIn(upload.AUTH_PREFLIGHT_SELECT, sql)
+        self.assertIn("checked.checks - 'write_transaction'", sql)
+        self.assertIn("current_setting('transaction_read_only') = 'on'", sql)
+        self.assertIn("SET LOCAL TIME ZONE 'UTC'", sql)
+        for forbidden in ("storage_headroom", "pg_advisory_xact_lock", "compressed_payload",
+                          "publication_binding", "raw_sha256", "tracking_events"):
+            self.assertNotIn(forbidden, sql)
+        self.assertNotRegex(sql, r"(?im)^\s*(INSERT|UPDATE|DELETE|TRUNCATE|COPY|GRANT|REVOKE|ALTER|CREATE)\b")
+        self.assertEqual(runner.calls[0]["stderr"], subprocess.DEVNULL)
+        self.assertNotIn(PASSWORD, sql)
+        self.assertEqual(runner.calls[0]["env"]["PGSSLMODE"], "verify-full")
+
+    def test_storage_status_accepts_an_empty_archive_with_null_dates(self):
+        row = storage_row()
+        row.update(archiveRows=0, archiveCompressedBytes=0, archiveRawBytes=0,
+                   oldestArchiveAt=None, newestArchiveAt=None)
+        client, _ = self.client([row])
+        result = client.storage_status()
+        self.assertIsNone(result["oldestArchiveAt"])
+        self.assertIsNone(result["newestArchiveAt"])
+        self.assertEqual(result["archiveRows"], 0)
+        # Empty tables can still occupy pages and indexes.
+        self.assertEqual(result["archiveTotalBytes"], 49152)
+
+    def test_storage_status_rejects_unexpected_fields_and_invalid_numeric_types(self):
+        invalid_rows = [{}, {**storage_row(), "privatePayload": PASSWORD}]
+        for key in upload.STORAGE_STATUS_INTEGER_KEYS:
+            for value in (True, -1, 1.5, "123", None, 2**63):
+                invalid_rows.append({**storage_row(), key: value})
+        for row in invalid_rows:
+            with self.subTest(keys=list(row)):
+                client, _ = self.client([row])
+                with self.assertRaisesRegex(upload.ArchiveUploadError,
+                                            "^invalid archive storage status response$"):
+                    client.storage_status()
+
+    def test_storage_status_rejects_invalid_dates_and_inconsistent_empty_counts(self):
+        invalid_rows = []
+        for key in ("measuredAt", "oldestArchiveAt", "newestArchiveAt"):
+            for value in (PASSWORD, None, "2026-02-30T00:00:00+00:00",
+                          "2026-01-01T00:00:00", "2026-01-01T00:00:00-08:00"):
+                invalid_rows.append({**storage_row(), key: value})
+        invalid_rows.extend([
+            {**storage_row(), "oldestArchiveAt": "2026-02-01T00:00:00+00:00"},
+            {**storage_row(), "archiveRows": 0},
+            {**storage_row(), "archiveRows": 0, "oldestArchiveAt": None, "newestArchiveAt": None},
+            {**storage_row(), "archiveCompressedBytes": 0},
+            {**storage_row(), "archiveRawBytes": 0},
+        ])
+        for row in invalid_rows:
+            with self.subTest(row_keys=list(row)):
+                client, _ = self.client([row])
+                with self.assertRaisesRegex(upload.ArchiveUploadError,
+                                            "^invalid archive storage status response$"):
+                    client.storage_status()
+
+    def test_storage_status_cli_outputs_aggregates_even_when_full(self):
+        client, runner = self.client([storage_row(upload.PILOT_DATABASE_CEILING_BYTES)])
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(upload, "PsqlArchiveClient", return_value=client), \
+                patch.object(upload, "upload_ledger", side_effect=AssertionError("upload")), \
+                patch("sys.stdout", out), patch("sys.stderr", err):
+            self.assertEqual(upload.main(["--storage-status"]), 0)
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["kind"], "private-candidate-archive-storage-status")
+        self.assertFalse(result["writeHeadroomSufficient"])
+        self.assertEqual(result["remainingBeforeWriteGuardBytes"], 0)
+        self.assertEqual(result["writeGuardDeficitBytes"], upload.PILOT_WRITE_RESERVE_BYTES)
+        self.assertTrue(result["databaseContacted"])
+        self.assertTrue(result["readOnly"])
+        self.assertEqual(result["archiveRows"], 4)
+        self.assertEqual(result["newestArchiveAt"], storage_row()["newestArchiveAt"])
+        self.assertEqual(err.getvalue(), "")
+        self.assertEqual(len(runner.calls), 1)
+        for private in (PASSWORD, str(self.directory), self.payload["raw_sha256"],
+                        self.payload["gzip_base64"], "postgresql://"):
+            self.assertNotIn(private, out.getvalue())
+        self.assertFalse(self.receipt.exists())
+
+    def test_storage_status_rejects_upload_paths_and_other_modes_before_connecting(self):
+        for extra in (["--ledger", str(self.ledger)], ["--restore-dir", str(self.restore_dir)],
+                      ["--receipt", str(self.receipt)], ["--check-connection"],
+                      ["--measure-capacity"]):
+            with self.subTest(option=extra[0]), \
+                    patch.object(upload, "PsqlArchiveClient", side_effect=AssertionError("connected")), \
+                    patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit) as raised:
+                upload.main(["--storage-status", *extra])
+            self.assertEqual(raised.exception.code, 2)
+
+    def test_storage_status_failure_never_prints_private_server_data(self):
+        for response in (
+            (3, b"", b"permission denied " + PASSWORD.encode()),
+            {**storage_row(), "privatePayload": PASSWORD},
+        ):
+            client, runner = self.client([response])
+            out, err = io.StringIO(), io.StringIO()
+            with patch.object(upload, "PsqlArchiveClient", return_value=client), \
+                    patch("sys.stdout", out), patch("sys.stderr", err):
+                self.assertEqual(upload.main(["--storage-status"]), 1)
+            self.assertEqual(out.getvalue(), "")
+            self.assertNotIn(PASSWORD, err.getvalue())
+            self.assertEqual(runner.calls[0]["stderr"], subprocess.DEVNULL)
+            self.assertFalse(self.receipt.exists())
 
     def test_missing_client_is_a_safe_configuration_failure(self):
         with patch.object(upload.shutil, "which", return_value=None):
