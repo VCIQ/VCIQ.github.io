@@ -185,7 +185,8 @@ def bootstrap_session(*, runtime, policy, runtime_file, live=False, interactive=
         request = {"action": "session", "upstream": str(upstream), "profile": str(state / "profiles" / platform),
                    "output": str(target), "job": None, "lock": lock}
         path = atomic_json(state, attempt + "/request.json", request, roots=roots)
-        timed_out, code = run_child(python, path, state=state, timeout=240, platform=platform)
+        timed_out, code = run_child(python, path, state=state,
+            timeout=540 if platform == "wb" else 240, platform=platform)
         if timed_out or code != 0 or not target.exists():
             return {"ok": False, "sessionPrepared": False, "liveQueryExecuted": False}
         output_path(state, attempt + "/captured.json", repo_roots=roots)

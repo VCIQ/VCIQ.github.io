@@ -97,7 +97,8 @@ async def execute(request, observer):
             if request["action"] == "session":
                 page = await context.new_page()
                 await page.goto("https://m.weibo.cn", timeout=30000)
-                await page.wait_for_event("close", timeout=180000)
+                await page.bring_to_front()
+                await page.wait_for_event("close", timeout=480000)
                 return {"sessionPrepared": True, "authenticationVerified": False, "liveQueryExecuted": False}
             return await bind_and_collect(request, context, observer)
         finally:

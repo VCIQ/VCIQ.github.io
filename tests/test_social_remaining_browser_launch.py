@@ -18,7 +18,8 @@ ENTRIES = {"bili": bootstrap_bilibili, "wb": bootstrap_weibo, "zhihu": bootstrap
 
 
 class RemainingBrowserLaunchTests(unittest.TestCase):
-    def exercise(self, platform, action="run", *, deny=False, wrong_origin=False):
+    def exercise(self, platform, action="run", *, deny=False, wrong_origin=False,
+                 browser_context=None, results=None):
         entry = ENTRIES[platform]
         root = Path("/synthetic/pinned-source")
         config = types.ModuleType("config"); config.__file__ = str(root / "config/__init__.py")
@@ -31,6 +32,8 @@ class RemainingBrowserLaunchTests(unittest.TestCase):
         class Browser:
             async def launch_persistent_context(self, *args, **kwargs):
                 calls.append((args, kwargs))
+                if browser_context is not None:
+                    return browser_context
                 raise LaunchBoundary()
 
         class Playwright:
@@ -58,8 +61,10 @@ class RemainingBrowserLaunchTests(unittest.TestCase):
              patch.dict(sys.modules, {"config": config, "tools": tools, "playwright.async_api": api}), \
              patch.object(entry, "sibling", side_effect=sibling):
             try:
-                asyncio.run(entry.execute(request, observer))
-            except (LaunchBoundary, ValueError, PermissionError) as exc:
+                result = asyncio.run(entry.execute(request, observer))
+                if results is not None:
+                    results.append(result)
+            except (LaunchBoundary, ValueError, PermissionError, TimeoutError) as exc:
                 failure = exc
         self.assertEqual(request, before)
         return calls, gates, failure, config
@@ -81,6 +86,46 @@ class RemainingBrowserLaunchTests(unittest.TestCase):
                 self.assertEqual(gates, [])
                 self.assertIs(calls[0][1]["headless"], False)
                 self.assertEqual(calls[0][1]["channel"], "chromium")
+
+    def test_weibo_manual_session_is_foreground_and_only_prepared_after_close(self):
+        for closed in (True, False):
+            with self.subTest(closed=closed):
+                events, results = [], []
+
+                class Page:
+                    async def goto(self, url, **kwargs):
+                        events.append(("goto", url, kwargs))
+                    async def bring_to_front(self):
+                        events.append(("foreground",))
+                    async def wait_for_event(self, event, **kwargs):
+                        events.append(("wait", event, kwargs))
+                        self_results = list(results)
+                        if self_results:
+                            raise AssertionError("prepared before user closed the page")
+                        if not closed:
+                            raise TimeoutError("synthetic manual-session timeout")
+                        events.append(("user_closed",))
+
+                class Context:
+                    async def new_page(self): return Page()
+                    async def close(self): events.append(("context_closed",))
+
+                calls, gates, failure, _ = self.exercise(
+                    "wb", "session", browser_context=Context(), results=results)
+                self.assertEqual(gates, [])
+                self.assertFalse(calls[0][1]["headless"])
+                self.assertEqual(events[:3], [
+                    ("goto", "https://m.weibo.cn", {"timeout": 30000}),
+                    ("foreground",), ("wait", "close", {"timeout": 480000})])
+                self.assertEqual(events[-1], ("context_closed",))
+                if closed:
+                    self.assertIsNone(failure)
+                    self.assertEqual(events[-2], ("user_closed",))
+                    self.assertEqual(results, [{"sessionPrepared": True,
+                        "authenticationVerified": False, "liveQueryExecuted": False}])
+                else:
+                    self.assertIsInstance(failure, TimeoutError)
+                    self.assertEqual(results, [])
 
     def test_exact_platform_profile_is_preserved(self):
         for platform in ENTRIES:
