@@ -33,6 +33,25 @@ MODE = "passive-full-refresh-v1"
 DIRECTORY_ENV = "VCIQ_FULL_AUDIT_DIR"
 PHASE_ENV = "VCIQ_FULL_AUDIT_PHASE"
 PHASES = ("core", "official")
+ERROR_CODES = frozenset({
+    "invalid-run-identity", "audit-directory-unavailable", "invalid-audit-directory",
+    "invalid-audit-document", "invalid-audit-snapshot-path", "invalid-audit-snapshot",
+    "ambiguous-audit-snapshot", "audit-already-initialized", "audit-disabled",
+    "invalid-full-baseline", "phase-already-recorded", "phase-not-successful",
+    "incompatible-observation-context", "invalid-phase-receipt",
+    "unobserved-between-phase-identity-change", "invalid-initial-baseline-origin",
+    "unsupported-phase-origin", "conflicting-observed-representative",
+    "cyclic-observed-representative", "unaccounted-phase-output",
+    "raw-ledger-is-not-a-current-successful-crawl",
+})
+ERROR_ALIASES = {
+    "invalid candidate identity": "invalid-candidate-identity",
+    "invalid candidate ledger schema": "invalid-candidate-ledger-schema",
+    "unsupported candidate origin": "unsupported-candidate-origin",
+    "invalid crawler candidate outcome": "invalid-crawler-candidate-outcome",
+    "invalid raw candidate": "invalid-raw-candidate",
+    "unaccounted final snapshot identities": "unaccounted-final-snapshot-identities",
+}
 
 
 def utc_now():
@@ -91,13 +110,32 @@ def read_snapshot(path):
     return value, data, sorted(keys)
 
 
-def diagnostic(code):
+def error_code(error):
+    """Translate known validation failures without exposing exception text."""
+    if isinstance(error, FileNotFoundError):
+        return "audit-evidence-missing"
+    if isinstance(error, PermissionError):
+        return "audit-evidence-inaccessible"
+    if isinstance(error, OSError):
+        return "audit-evidence-unavailable"
+    if isinstance(error, ValueError):
+        message = error.args[0] if error.args and type(error.args[0]) is str else None
+        if message in ERROR_CODES:
+            return message
+        return ERROR_ALIASES.get(message, "audit-validation-error")
+    return "unexpected-audit-error"
+
+
+def diagnostic(code, *, reason=None):
     # Never print an exception, raw ledger, content, URL or private local path.
-    print(json.dumps({"fullRefreshCandidateAudit": code}), file=sys.stderr)
+    value = {"fullRefreshCandidateAudit": code}
+    if reason is not None:
+        value["reason"] = reason
+    print(json.dumps(value), file=sys.stderr)
 
 
-def invalidate(code):
-    diagnostic(code)
+def invalidate(code, *, reason=None):
+    diagnostic(code, reason=reason)
     try:
         ledger_api.write_private_ledger(directory() / "disabled.json", {"code": code})
     except Exception:
@@ -198,8 +236,8 @@ class Phase:
             self.ledger.finish(snapshot["articles"], "crawler-snapshot-written",
                               output_path=self.target, passive_audit=self.metadata)
             self.completed = True
-        except Exception:
-            invalidate("phase-recording-unavailable")
+        except Exception as error:
+            invalidate("phase-recording-unavailable", reason=error_code(error))
 
 
 class DisabledPhase:
@@ -219,8 +257,8 @@ def observe_phase(name, snapshot_path, *, enabled=True):
             raise ValueError("incompatible-observation-context")
         observer = Phase(name, snapshot_path)
         token = ledger_api.PASSIVE_ACTIVE.set(observer.ledger)
-    except Exception:
-        invalidate("phase-start-unavailable")
+    except Exception as error:
+        invalidate("phase-start-unavailable", reason=error_code(error))
     try:
         yield observer or DisabledPhase()
     finally:
@@ -241,6 +279,16 @@ def validate_phase(phase, name, baseline, baseline_sha):
         raise ValueError("invalid-phase-receipt")
 
 
+def _phase_target(key, mappings):
+    target, visited = key, set()
+    while target in mappings:
+        if target in visited:
+            raise ValueError("cyclic-observed-representative")
+        visited.add(target)
+        target = mappings[target]
+    return target
+
+
 def combine(snapshot):
     # Use the same exact-identity validator as committed and frequent ledgers.
     # No additional origin/status is admitted, and no final row is backfilled.
@@ -249,18 +297,19 @@ def combine(snapshot):
     result = copy.deepcopy(baseline)
     result.update(snapshotStatus="crawler-snapshot-written", rawCandidates=[], adapterDecisions=[], stages=[])
     candidates = result["candidates"]
+    introduced_in = [0] * len(candidates)
     if any(row.get("origin") != "baseline" for row in candidates):
         raise ValueError("invalid-initial-baseline-origin")
-    mappings, phase_receipts = {}, []
+    phase_mappings, phase_receipts = [], []
     expected_input = baseline["passiveAudit"]["inputIdentities"]
-    for name in PHASES:
+    for phase_index, name in enumerate(PHASES):
         phase = read_document(directory() / f"{name}.json")
         validate_phase(phase, name, baseline, baseline_sha)
         meta = phase["passiveAudit"]
         if meta.get("inputIdentities") != expected_input:
             raise ValueError("unobserved-between-phase-identity-change")
         expected_input = meta["outputIdentities"]
-        allowed = set()
+        allowed, mappings = set(), {}
         for row in phase["candidates"]:
             key = _ledger_key(row)
             if row.get("origin") not in {"baseline", "crawl-accepted"}:
@@ -275,6 +324,13 @@ def combine(snapshot):
                 allowed.add(target)
             if row["origin"] == "crawl-accepted":
                 candidates.append(copy.deepcopy(row))
+                introduced_in.append(phase_index)
+        # A producer's own conflicting or cyclic evidence is invalid. A later
+        # producer may legitimately restore an identity that an earlier one
+        # replaced; it is a separate transition, not a global static cycle.
+        for key in mappings:
+            _phase_target(key, mappings)
+        phase_mappings.append(mappings)
         if not {tuple(key) for key in meta["outputIdentities"]} <= allowed:
             raise ValueError("unaccounted-phase-output")
         result["rawCandidates"].extend(phase["rawCandidates"])
@@ -282,15 +338,12 @@ def combine(snapshot):
         result["stages"].extend(phase.get("stages", []))
         phase_receipts.append({k: meta[k] for k in
             ("phase", "inputSnapshotSha256", "outputSnapshotSha256", "completedAt")})
-    for ordinal, row in enumerate(candidates, 1):
+    for ordinal, (row, first_phase) in enumerate(zip(candidates, introduced_in), 1):
         row["candidate"] = ordinal
-        key, visited = _ledger_key(row), set()
+        key = _ledger_key(row)
         target = key
-        while target in mappings:
-            if target in visited:
-                raise ValueError("cyclic-observed-representative")
-            visited.add(target)
-            target = mappings[target]
+        for mappings in phase_mappings[first_phase:]:
+            target = _phase_target(target, mappings)
         if target != key:
             row["representative"] = dict(zip(("articleId", "sourceId", "urlSha256"), target))
         else:
@@ -319,10 +372,10 @@ def refresh_summary(snapshot_path=ARTICLES, output_path=PUBLIC_SUMMARY):
         report = reporting.build_report(config, registry, data, raw_ledger=combined,
                                         ledger_sha256=digest(combined_bytes), **provenance)
         ledger_api.write_private_ledger(directory() / "combined.json", combined)
-    except Exception:
+    except Exception as error:
         reason = "full-candidate-audit-unavailable"
         report = reporting.build_report(config, registry, data, **provenance)
-        diagnostic(reason)
+        diagnostic(reason, reason=error_code(error))
     public = reporting.public_summary(report)
     public["evidence"]["privateLedgerStorage"] = "runner-temporary-only"
     if reason:
@@ -345,8 +398,8 @@ def main(argv=None):
     if args.action == "init":
         try:
             initialize()
-        except Exception:
-            invalidate("initial-baseline-unavailable")
+        except Exception as error:
+            invalidate("initial-baseline-unavailable", reason=error_code(error))
     else:
         summary = refresh_summary()
         bound = bool(summary.get("summary", {}).get("currentRunLedgerBound"))

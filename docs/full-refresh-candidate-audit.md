@@ -44,8 +44,12 @@ The unchanged global finalizer validator still accepts only `baseline` and
 `crawl-accepted` origins. Its existing explicit representative support accounts
 for real legacy merge output, including a previous ID paired with a new source
 identity. Those mappings are recorded at the actual merge operation, never
-inferred afterward from a URL. Conflicting or cyclic mappings are rejected.
-Representatives explain deduplication; they are not promoted to accepted rows.
+inferred afterward from a URL. Mappings are applied in producer order, starting
+when each candidate entered the run. The official phase can therefore restore
+an identity replaced by the core phase without creating a false static cycle;
+a later candidate never replays an earlier phase. Conflicting or cyclic mappings
+within either phase are rejected. Representatives explain deduplication; they
+are not promoted to accepted rows.
 
 The 42-company report retains its original definition: current retained count is
 the intersection of accepted exact identities and final retained identities.
@@ -57,7 +61,8 @@ Missing, failed, mixed, stale or unreconciled evidence makes `currentRun` unknow
 and supplies a controlled public reason. It does not abort an otherwise valid
 production refresh. The public aggregate always uses the exact final article
 bytes; prior display receipts are cleared. Existing data/schema failures still
-fail their original validators.
+fail their original validators. CI diagnostics expose only allowlisted reason
+codes, never exception text, identity hashes, content, URLs or private paths.
 
 ## Validation and private storage boundary
 

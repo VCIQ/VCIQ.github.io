@@ -142,6 +142,104 @@ class PassiveAuditTests(unittest.TestCase):
         self.assertTrue(all(row["representative"] == terminal for row in combined["candidates"]))
         self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
 
+    def test_later_official_merge_can_restore_an_original_identity(self):
+        url = "https://example.com/shared"
+        original = article("old", "official-source", url)
+        self.write([original])
+        self.init()
+        self.phase("core", [article("core-input", "core-source", url)], merge=True)
+        self.phase("official", [original], merge=True)
+        public = audit.refresh_summary(self.path, self.output)
+        current = public["companies"][0]["currentRun"]
+        self.assertIsNotNone(current)
+        self.assertEqual((current["retainedCount"], current["retainedNewIdentityCount"]), (1, 0))
+        combined = audit.read_document(self.private / "combined.json")
+        self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
+        for row in combined["candidates"]:
+            if row["articleId"] == "old":
+                self.assertNotIn("representative", row)
+
+    def test_same_identity_can_have_different_targets_in_successive_phases(self):
+        url = "https://example.com/shared"
+        original = article("old", "original-source", url)
+        self.write([original])
+        self.init()
+        self.phase("core", [article("core-input", "core-source", url)], merge=True)
+        self.phase("official", [original, article("official-input", "final-source", url)], merge=True)
+        public = audit.refresh_summary(self.path, self.output)
+        current = public["companies"][0]["currentRun"]
+        self.assertIsNotNone(current)
+        self.assertEqual((current["retainedCount"], current["retainedNewIdentityCount"]), (0, 0))
+        combined = audit.read_document(self.private / "combined.json")
+        terminal = dict(zip(("articleId", "sourceId", "urlSha256"),
+                            ledger.identity(article("old", "final-source", url))))
+        self.assertTrue(all(row["representative"] == terminal for row in combined["candidates"]))
+        self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
+
+    def test_later_candidate_does_not_replay_earlier_phase_mapping(self):
+        url = "https://example.com/shared"
+        incoming = article("core-input", "core-source", url)
+        self.write([article("old", "original-source", url)])
+        self.init()
+        self.phase("core", [incoming], merge=True)
+        # Real authoritative replacement removes the hybrid core row before
+        # this producer returns the original incoming identity again.
+        with patch.dict(os.environ, {audit.PHASE_ENV: "official"}), audit.observe_phase("official", self.path) as observer:
+            baseline = json.loads(self.path.read_bytes())["articles"]
+            ledger.observe_crawl_accepted([incoming])
+            rows = crawler.replace_source_batches(baseline, [incoming],
+                [{"id": "core-source", "status": "ok", "accepted": 1}])
+            self.write(rows)
+            observer.complete(0)
+        public = audit.refresh_summary(self.path, self.output)
+        current = public["companies"][0]["currentRun"]
+        self.assertEqual((current["crawlAcceptedCount"], current["retainedCount"],
+                          current["retainedNewIdentityCount"]), (1, 1, 1))
+        combined = audit.read_document(self.private / "combined.json")
+        self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
+        self.assertNotIn("representative", combined["candidates"][-1])
+
+    def test_conflicting_or_cyclic_mappings_within_one_phase_stay_unavailable(self):
+        self.init()
+        self.phase("core", [article("a"), article("b")])
+        self.phase("official", [])
+        original = audit.read_document(self.private / "core.json")
+        fields = ("articleId", "sourceId", "urlSha256")
+        for failure in ("cyclic", "conflicting"):
+            with self.subTest(failure=failure):
+                phase = copy.deepcopy(original)
+                old, first, second = phase["candidates"]
+                old["representative"] = {key: first[key] for key in fields}
+                if failure == "cyclic":
+                    first["representative"] = {key: old[key] for key in fields}
+                else:
+                    duplicate = copy.deepcopy(old)
+                    duplicate["representative"] = {key: second[key] for key in fields}
+                    phase["candidates"].append(duplicate)
+                ledger.write_private_ledger(self.private / "core.json", phase)
+                with contextlib.redirect_stderr(io.StringIO()) as errors:
+                    public = audit.refresh_summary(self.path, self.output)
+                self.assertTrue(all(row["currentRun"] is None for row in public["companies"]))
+                self.assertEqual(json.loads(errors.getvalue())["reason"],
+                                 failure + "-observed-representative")
+                self.assertNotIn(str(self.private), errors.getvalue())
+
+    def test_failure_diagnostics_allow_only_known_codes_not_exception_text(self):
+        for error, code in (
+            (ValueError("unaccounted final snapshot identities"), "unaccounted-final-snapshot-identities"),
+            (ValueError("private /path auth=secret https://example.com/private"), "audit-validation-error"),
+            (FileNotFoundError("/private/ledger.json"), "audit-evidence-missing"),
+            (RuntimeError("secret"), "unexpected-audit-error"),
+        ):
+            with self.subTest(code=code), patch.object(audit, "combine", side_effect=error), \
+                 contextlib.redirect_stderr(io.StringIO()) as errors:
+                public = audit.refresh_summary(self.path, self.output)
+            self.assertEqual(json.loads(errors.getvalue()),
+                {"fullRefreshCandidateAudit": "full-candidate-audit-unavailable", "reason": code})
+            self.assertTrue(all(row["currentRun"] is None for row in public["companies"]))
+            for value in ("auth=", "secret", "/private/", "https://"):
+                self.assertNotIn(value, errors.getvalue())
+
     def test_unknown_final_identity_and_missing_phase_clear_claims_without_failing_summary(self):
         self.init()
         self.phase("core", [article("new")])
