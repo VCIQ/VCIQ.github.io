@@ -4,6 +4,11 @@ const TARGETS = [
   { slug: "track-jq5v2n", name: "拟上市重点企业", count: 20 },
   { slug: "track-6l9y0y", name: "拟上市观察企业", count: 22 },
 ] as const;
+
+export function isPrelistingCollectionTrack(slug: string): boolean {
+  return TARGETS.some((target) => target.slug === slug);
+}
+
 const STAGES = ["discovered", "detailAttempted", "detailFetchSucceeded", "detailParsedAccepted"] as const;
 type StageName = typeof STAGES[number];
 const record = (value: unknown): RecordValue => value !== null && typeof value === "object" && !Array.isArray(value)
