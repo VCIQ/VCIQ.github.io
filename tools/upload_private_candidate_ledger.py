@@ -29,6 +29,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping
 from urllib.parse import parse_qsl, unquote, urlsplit
@@ -130,12 +131,13 @@ PREFLIGHT_KEYS = {
 }
 # Recheck in the same database session before each write/read, so a separate
 # preflight process cannot stand in for the identity that handles the payload.
-SESSION_GUARD_SQL = """
+def _session_guard_sql(checks_select: str) -> str:
+    return """
 DO $vciq_archive_guard$
 DECLARE archive_checks jsonb;
 BEGIN
     SELECT checked.checks INTO archive_checks FROM (
-""" + AUTH_PREFLIGHT_SELECT + """
+""" + checks_select + """
     ) checked;
     IF archive_checks IS NULL OR EXISTS (
         SELECT 1 FROM pg_catalog.jsonb_each(archive_checks) item
@@ -146,6 +148,43 @@ BEGIN
 END;
 $vciq_archive_guard$;
 """
+
+
+SESSION_GUARD_SQL = _session_guard_sql(AUTH_PREFLIGHT_SELECT)
+# Keep every existing authorization check. Only the transaction-mode check
+# differs: diagnostics must also work when the database is already read-only.
+READ_ONLY_AUTH_SELECT = (
+    "SELECT (checked.checks - 'write_transaction') || "
+    "pg_catalog.jsonb_build_object('read_transaction', "
+    "pg_catalog.current_setting('transaction_read_only') = 'on') AS checks FROM (\n"
+    + AUTH_PREFLIGHT_SELECT + "\n) checked"
+)
+STORAGE_STATUS_SQL = (
+    "BEGIN READ ONLY;\nSET LOCAL TIME ZONE 'UTC';\n"
+    + _session_guard_sql(READ_ONLY_AUTH_SELECT)
+    + f"""
+SELECT pg_catalog.jsonb_build_object(
+    'measuredAt', statement_timestamp(),
+    'databaseBytes', pg_catalog.pg_database_size(pg_catalog.current_database()),
+    'archiveRows', count(*),
+    'archiveCompressedBytes', COALESCE(sum(compressed_size_bytes), 0),
+    'archiveRawBytes', COALESCE(sum(raw_size_bytes), 0),
+    'archiveTableBytes', pg_catalog.pg_table_size('{TABLE}'::pg_catalog.regclass),
+    'archiveIndexBytes', pg_catalog.pg_indexes_size('{TABLE}'::pg_catalog.regclass),
+    'oldestArchiveAt', min(created_at),
+    'newestArchiveAt', max(created_at)
+)
+FROM {TABLE};
+COMMIT;
+"""
+)
+STORAGE_STATUS_INTEGER_KEYS = {
+    "databaseBytes", "archiveRows", "archiveCompressedBytes", "archiveRawBytes",
+    "archiveTableBytes", "archiveIndexBytes",
+}
+STORAGE_STATUS_KEYS = STORAGE_STATUS_INTEGER_KEYS | {
+    "measuredAt", "oldestArchiveAt", "newestArchiveAt",
+}
 
 # Serialize cooperating archive writers and recheck immediately before INSERT.
 # This uses a transaction-scoped advisory lock, not broader table privileges.
@@ -402,6 +441,53 @@ class PsqlArchiveClient:
         return self.query("SELECT row_to_json(archived) FROM (" + select + ") archived;",
                           guarded=True)
 
+    def storage_status(self) -> dict:
+        # One fixed, read-only transaction checks the real login before reading
+        # aggregate metadata. Do not call the write-capacity preflight here.
+        row = self.query(STORAGE_STATUS_SQL)
+        _validate_storage_status_row(row)
+        headroom = (PILOT_DATABASE_CEILING_BYTES - PILOT_WRITE_RESERVE_BYTES
+                    - row["databaseBytes"])
+        return {
+            **row, "schemaVersion": 1, "kind": "private-candidate-archive-storage-status",
+            "archiveTotalBytes": row["archiveTableBytes"] + row["archiveIndexBytes"],
+            "pilotDatabaseCeilingBytes": PILOT_DATABASE_CEILING_BYTES,
+            "writeReserveBytes": PILOT_WRITE_RESERVE_BYTES,
+            "remainingBeforeWriteGuardBytes": max(0, headroom),
+            "writeGuardDeficitBytes": max(0, -headroom),
+            "writeHeadroomSufficient": headroom >= 0,
+            "authorizationPassed": True, "databaseContacted": True, "readOnly": True,
+            "publicationVerified": False,
+        }
+
+
+def _validate_storage_status_row(row: dict) -> None:
+    """Reject extra fields and non-aggregate values before anything is printed."""
+    invalid = "invalid archive storage status response"
+    if set(row) != STORAGE_STATUS_KEYS or any(
+            type(row[key]) is not int or not 0 <= row[key] <= 2**63 - 1
+            for key in STORAGE_STATUS_INTEGER_KEYS):
+        raise ArchiveUploadError(invalid)
+    dates = {}
+    for key in ("measuredAt", "oldestArchiveAt", "newestArchiveAt"):
+        value = row[key]
+        if value is None and key != "measuredAt" and row["archiveRows"] == 0:
+            continue
+        if (not isinstance(value, str) or not re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?\+00:00", value)):
+            raise ArchiveUploadError(invalid)
+        try:
+            dates[key] = datetime.fromisoformat(value)
+        except ValueError:
+            raise ArchiveUploadError(invalid) from None
+    if row["archiveRows"] == 0:
+        if (row["oldestArchiveAt"] is not None or row["newestArchiveAt"] is not None
+                or row["archiveCompressedBytes"] != 0 or row["archiveRawBytes"] != 0):
+            raise ArchiveUploadError(invalid)
+    elif (dates["oldestArchiveAt"] > dates["newestArchiveAt"]
+          or min(row["archiveCompressedBytes"], row["archiveRawBytes"]) < row["archiveRows"]):
+        raise ArchiveUploadError(invalid)
+
 
 def _private_output(path: Path) -> Path:
     target = private_ledger_path(path)
@@ -529,6 +615,8 @@ def main(argv: list[str] | None = None) -> int:
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check-connection", action="store_true")
     modes.add_argument("--measure-capacity", action="store_true")
+    modes.add_argument("--storage-status", action="store_true",
+                       help="Read aggregate database/archive sizes without uploading a ledger")
     args = parser.parse_args(argv)
     if args.measure_capacity:
         if not args.ledger or args.restore_dir or args.receipt:
@@ -545,15 +633,20 @@ def main(argv: list[str] | None = None) -> int:
                           "databaseContacted": False, "publicationVerified": False},
                          sort_keys=True))
         return int(not result["fitsCompressedBudget"])
-    if args.check_connection:
+    if args.check_connection or args.storage_status:
         if any((args.ledger, args.restore_dir, args.receipt)):
-            parser.error("--check-connection cannot be combined with upload paths")
+            mode = "--storage-status" if args.storage_status else "--check-connection"
+            parser.error(mode + " cannot be combined with upload paths")
     elif not all((args.ledger, args.restore_dir, args.receipt)):
         parser.error("--ledger, --restore-dir and --receipt are required")
     try:
         client = PsqlArchiveClient()
-        result = (client.preflight() if args.check_connection else
-                  upload_ledger(args.ledger, args.restore_dir, args.receipt, client=client))
+        if args.storage_status:
+            result = client.storage_status()
+        elif args.check_connection:
+            result = client.preflight()
+        else:
+            result = upload_ledger(args.ledger, args.restore_dir, args.receipt, client=client)
     except ArchiveUploadError as exc:
         print("Private archive failed: " + str(exc), file=sys.stderr)
         return 1
@@ -562,6 +655,11 @@ def main(argv: list[str] | None = None) -> int:
         # the public error fixed and leave any prior receipt unchanged.
         print("Private archive failed: invalid private archive input or evidence", file=sys.stderr)
         return 1
+    if args.storage_status:
+        # Valid aggregate measurements only; insufficient headroom is a result,
+        # not a failed diagnostic. Uploads still enforce their existing guard.
+        print(json.dumps(result, sort_keys=True))
+        return 0
     # Print only fixed status flags. The complete receipt remains private.
     print(json.dumps({
         "kind": result["kind"],
