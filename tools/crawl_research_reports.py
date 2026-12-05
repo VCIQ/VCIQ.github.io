@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Archive public research-related PDFs for every enabled listed company.
+"""Index external research-report links for every enabled listed company.
 
 The crawler uses multiple public, unauthenticated discovery paths:
 
@@ -9,9 +9,9 @@ The crawler uses multiple public, unauthenticated discovery paths:
 * the company website recorded in the market-profile snapshot as a preferred
   domain when available.
 
-Only files that validate as PDFs are archived. The crawler never authenticates,
-bypasses paywalls or stores HTML/login pages as PDFs. A failed or empty refresh
-retains the most recent validated files for that company.
+Only metadata and HTTPS source links are saved. Full PDF copies are never
+downloaded or persisted. Discovered links are not a guarantee of availability or a content
+verification. A failed or empty refresh retains existing report links.
 """
 
 from __future__ import annotations
@@ -22,7 +22,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 import time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -38,6 +37,7 @@ try:
     from tools.research_report_adapters import (
         discover_sec_candidates,
         discover_web_candidates,
+        clean_report_title,
         is_rejected_text,
         load_sec_ticker_map,
     )
@@ -45,6 +45,7 @@ except ModuleNotFoundError:  # direct execution: python tools/crawl_research_rep
     from research_report_adapters import (
         discover_sec_candidates,
         discover_web_candidates,
+        clean_report_title,
         is_rejected_text,
         load_sec_ticker_map,
     )
@@ -69,7 +70,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "user_tracking.json"
 MARKET_PROFILE_PATH = ROOT / "public" / "data" / "market_profiles.json"
 INDEX_PATH = ROOT / "public" / "data" / "research_reports.json"
-PDF_DIR = ROOT / "public" / "research-reports"
 REPORT_API = "https://reportapi.eastmoney.com/report/list"
 PDF_TEMPLATE = "https://pdf.dfcfw.com/pdf/H3_{info_code}_1.pdf"
 BING_RSS = "https://www.bing.com/search?format=rss&q={query}"
@@ -79,8 +79,8 @@ USER_AGENT = (
 )
 MAX_REPORTS_PER_COMPANY = int(os.getenv("RESEARCH_REPORTS_PER_COMPANY", "3"))
 MAX_TOTAL_REPORTS = int(os.getenv("RESEARCH_REPORTS_MAX_TOTAL", "48"))
-MAX_PDF_BYTES = int(os.getenv("RESEARCH_REPORT_MAX_BYTES", str(16 * 1024 * 1024)))
-MAX_ARCHIVE_BYTES = int(os.getenv("RESEARCH_REPORT_MAX_ARCHIVE_BYTES", str(120 * 1024 * 1024)))
+MAX_REPORT_INDEX_BYTES = 2 * 1024 * 1024
+MAX_DISCOVERY_BYTES = 3 * 1024 * 1024
 MAX_SEARCH_RESULTS = int(os.getenv("RESEARCH_REPORT_SEARCH_RESULTS", "10"))
 LOOKBACK_DAYS = int(os.getenv("RESEARCH_REPORT_LOOKBACK_DAYS", "1095"))
 WORKERS = max(1, min(6, int(os.getenv("RESEARCH_REPORT_WORKERS", "4"))))
@@ -138,16 +138,144 @@ def safe_slug(value: str) -> str:
 
 
 def canonical_url(value: str) -> str:
-    return value.strip().replace("&amp;", "&")
+    """Normalize identity without removing signed or meaningful query parameters."""
+    try:
+        parsed = urlparse(html.unescape(str(value or "").strip()))
+        if parsed.scheme.lower() != "https" or not parsed.hostname or parsed.username or parsed.password:
+            return ""
+        return parsed._replace(scheme="https", netloc=parsed.netloc.lower(), fragment="").geturl()
+    except ValueError:
+        return ""
+
+
+def external_report(report: dict[str, Any]) -> dict[str, Any] | None:
+    """Migrate retained records too, so a refresh cannot restore local PDF paths."""
+    original = canonical_url(report.get("originalPdfUrl", ""))
+    source = canonical_url(report.get("sourcePageUrl", ""))
+    if not (original or source) or not report.get("id") or not report.get("slug"):
+        return None
+    result = dict(report)
+    result.pop("localPdfUrl", None)
+    result["indexedAt"] = result.pop("archivedAt", "") or result.get("indexedAt") or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    result.update(storageMode="external", originalPdfUrl=original, sourcePageUrl=source or original)
+    result["title"] = clean_report_title(result.get("title", ""), original or source, result.get("companyName", ""))
+    result["summary"] = clean_text(result.get("summary", ""), 1000).replace("点击进入站内 PDF 阅读。", "通过原文链接前往来源网站阅读。")
+    if not report_is_relevant(result):
+        return None
+    return result
+
+
+def report_identity_keys(report: dict[str, Any]) -> set[str]:
+    keys = {f"id:{report['id']}", f"slug:{report['slug']}"}
+    keys.update(f"slug:{slug}" for slug in report.get("aliases", []))
+    for url in [report.get("originalPdfUrl", ""), *report.get("alternatePdfUrls", [])]:
+        if normalized := canonical_url(url):
+            keys.add(f"pdf:{normalized}")
+    # This is Git's verified historical blob identity, not a SHA256 of a URL.
+    fingerprint = str(report.get("contentGitBlobSha1", ""))
+    if re.fullmatch(r"[a-f0-9]{40}", fingerprint):
+        keys.add(f"git-blob:{fingerprint}")
+    # Do not use sourcePageUrl: a company's listing page links many reports.
+    return keys
+
+
+def merge_report_records(records: list[dict[str, Any]]) -> dict[str, Any]:
+    # Prefer an established canonical record; newly discovered aliases must not
+    # churn its ID or invalidate bookmarks. All other slugs remain routable.
+    primary = next((record for record in records if record.get("aliases")), None)
+    primary = primary or next((record for record in records if record.get("contentGitBlobSha1")), records[0])
+    merged = dict(primary)
+    urls = list(dict.fromkeys(
+        url for record in records
+        for raw in [record.get("originalPdfUrl", ""), *record.get("alternatePdfUrls", [])]
+        if (url := canonical_url(raw))
+    ))
+    aliases = sorted({slug for record in records for slug in [record["slug"], *record.get("aliases", [])]} - {merged["slug"]})
+    if aliases:
+        merged["aliases"] = aliases
+    alternatives = [url for url in urls if url != merged.get("originalPdfUrl")]
+    if alternatives:
+        merged["alternatePdfUrls"] = alternatives
+    source_selected = False
+    for record in records:
+        for field in ("contentGitBlobSha1", "fileSizeBytes", "publishedAt"):
+            if not merged.get(field) and record.get(field):
+                merged[field] = record[field]
+        source = canonical_url(record.get("sourcePageUrl", ""))
+        if not source_selected and source and source not in urls and ".pdf" not in urlparse(source).path.lower():
+            merged["sourcePageUrl"] = source
+            source_selected = True
+    merged["indexedAt"] = max(record.get("indexedAt", "") for record in records)
+    return merged
+
+
+def deduplicate_reports(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    groups: list[tuple[set[str], list[dict[str, Any]]]] = []
+    for raw in records:
+        report = external_report(raw)
+        if report is None:
+            continue
+        keys = report_identity_keys(report)
+        matches = [index for index, (known, _) in enumerate(groups) if known & keys]
+        members = [report]
+        for index in reversed(matches):
+            known, existing = groups.pop(index)
+            keys.update(known)
+            members = existing + members
+        groups.append((keys, members))
+    return [merge_report_records(members) for _, members in groups]
+
+
+def retain_reader_history(
+    current: list[dict[str, Any]],
+    previous: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Keep reader routes separate from the small directory display window."""
+    active_keys = set().union(*(report_identity_keys(report) for report in current))
+    active: list[dict[str, Any]] = []
+    history: list[dict[str, Any]] = []
+    for report in deduplicate_reports([*current, *previous]):
+        (active if report_identity_keys(report) & active_keys else history).append(report)
+    fields = {
+        "id", "slug", "title", "publishedAt", "institution", "analysts", "reportType",
+        "companySlug", "companyName", "ticker", "market", "sector", "summary", "sourceName",
+        "sourcePageUrl", "originalPdfUrl", "storageMode", "indexedAt", "aliases",
+        "alternatePdfUrls", "contentGitBlobSha1",
+    }
+    historical = [{key: value for key, value in report.items() if key in fields} for report in history]
+    for report in historical:
+        report["summary"] = clean_text(report.get("summary", ""), 400)
+    return active, historical
+
+
+def write_report_index(payload: dict[str, Any]) -> None:
+    """Fail closed before replacing the last good index; never evict old routes."""
+    encoded = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    size = len(encoded.encode("utf-8"))
+    if size > MAX_REPORT_INDEX_BYTES:
+        raise ValueError(f"report-link index exceeds {MAX_REPORT_INDEX_BYTES} bytes ({size}); previous index preserved")
+    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = INDEX_PATH.with_name(f".{INDEX_PATH.name}.tmp")
+    try:
+        temporary.write_text(encoded, encoding="utf-8")
+        temporary.replace(INDEX_PATH)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+class PdfDownloadDisabled(RuntimeError):
+    pass
 
 
 def request_bytes(
     url: str,
     *,
     timeout: int = 35,
-    max_bytes: int | None = None,
+    max_bytes: int | None = MAX_DISCOVERY_BYTES,
     referer: str = "https://www.bing.com/",
 ) -> bytes:
+    if ".pdf" in urlparse(url).path.casefold():
+        raise PdfDownloadDisabled("external-link indexing does not fetch PDF files")
     request = Request(
         url,
         headers={
@@ -162,6 +290,8 @@ def request_bytes(
     for attempt in range(3):
         try:
             with urlopen(request, timeout=timeout) as response:
+                if "application/pdf" in str(response.headers.get("Content-Type", "")).lower() or ".pdf" in urlparse(response.geturl()).path.lower():
+                    raise PdfDownloadDisabled("discovery endpoint returned a PDF")
                 content_length = int(response.headers.get("Content-Length") or 0)
                 if max_bytes and content_length > max_bytes:
                     raise ValueError(f"response too large: {content_length}")
@@ -171,6 +301,8 @@ def request_bytes(
                     chunk = response.read(128 * 1024)
                     if not chunk:
                         break
+                    if total == 0 and chunk.lstrip().startswith(b"%PDF-"):
+                        raise PdfDownloadDisabled("discovery endpoint returned PDF bytes")
                     total += len(chunk)
                     if max_bytes and total > max_bytes:
                         raise ValueError(f"response exceeded {max_bytes} bytes")
@@ -205,11 +337,14 @@ def parse_date(value: Any) -> str:
     match = re.search(r"\d{4}[-/.]\d{1,2}[-/.]\d{1,2}", raw)
     if match:
         parts = re.split(r"[-/.]", match.group(0))
-        return f"{int(parts[0]):04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
+        try:
+            return datetime(*map(int, parts)).date().isoformat()
+        except ValueError:
+            return ""
     try:
         return parsedate_to_datetime(raw).date().isoformat()
     except (TypeError, ValueError, OverflowError):
-        return datetime.now(timezone.utc).date().isoformat()
+        return ""
 
 
 def report_date(record: dict[str, Any]) -> str:
@@ -366,46 +501,6 @@ def record_matches_company(record: dict[str, Any], company: dict[str, str]) -> b
     return True
 
 
-def validate_pdf(data: bytes) -> None:
-    if len(data) < 1024:
-        raise ValueError("PDF response is too small")
-    if not data.lstrip().startswith(b"%PDF-"):
-        raise ValueError("response is not a PDF")
-    if b"%%EOF" not in data[-8192:]:
-        raise ValueError("PDF EOF marker missing")
-
-
-def write_pdf(filename: str, data: bytes) -> tuple[str, int]:
-    validate_pdf(data)
-    PDF_DIR.mkdir(parents=True, exist_ok=True)
-    target = PDF_DIR / filename
-    if target.exists() and target.stat().st_size == len(data):
-        return f"/research-reports/{filename}", len(data)
-    with tempfile.NamedTemporaryFile(dir=PDF_DIR, delete=False) as handle:
-        handle.write(data)
-        temporary = Path(handle.name)
-    temporary.replace(target)
-    return f"/research-reports/{filename}", len(data)
-
-
-def archive_eastmoney_pdf(info_code: str) -> tuple[str, int, str]:
-    slug = f"eastmoney-{safe_slug(info_code)}"
-    filename = f"{slug}.pdf"
-    target = PDF_DIR / filename
-    url = PDF_TEMPLATE.format(info_code=info_code)
-    if target.exists() and target.stat().st_size > 1024:
-        data = target.read_bytes()
-        validate_pdf(data)
-        return f"/research-reports/{filename}", len(data), url
-    data = request_bytes(
-        url,
-        max_bytes=MAX_PDF_BYTES,
-        referer="https://data.eastmoney.com/report/index",
-    )
-    local_url, size = write_pdf(filename, data)
-    return local_url, size, url
-
-
 def build_eastmoney_report(
     record: dict[str, Any], company: dict[str, str]
 ) -> dict[str, Any] | None:
@@ -413,7 +508,7 @@ def build_eastmoney_report(
     title = clean_text(record.get("title") or record.get("reportTitle"), 320)
     if not info_code or not title:
         return None
-    local_url, file_size, pdf_url = archive_eastmoney_pdf(info_code)
+    pdf_url = PDF_TEMPLATE.format(info_code=info_code)
     institution = clean_text(
         record.get("orgSName")
         or record.get("orgName")
@@ -446,13 +541,12 @@ def build_eastmoney_report(
         "sector": clean_text(record.get("industryName") or company["sector"], 80),
         "rating": rating or None,
         "ratingChange": rating_change or None,
-        "summary": " · ".join(details) + "。点击进入站内 PDF 阅读。",
+        "summary": " · ".join(details) + "。通过原文链接前往来源网站阅读。",
         "sourceName": "东方财富研报中心",
         "sourcePageUrl": f"https://data.eastmoney.com/report/stock.jshtml?stockcode={company['ticker']}",
         "originalPdfUrl": pdf_url,
-        "localPdfUrl": local_url,
-        "fileSizeBytes": file_size,
-        "archivedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "storageMode": "external",
+        "indexedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
 
@@ -565,29 +659,23 @@ def source_name_from_url(url: str) -> str:
     return host or "公开 PDF 来源"
 
 
-def archive_public_report(
+def build_public_report(
     candidate: dict[str, str], company: dict[str, str]
 ) -> dict[str, Any]:
     url = canonical_url(candidate["url"])
+    if not url:
+        raise ValueError("report must have an HTTPS original URL")
+    if is_rejected_text(f"{candidate.get('title', '')} {candidate.get('description', '')} {url}"):
+        raise ValueError("unrelated document is not a research report")
     digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:20]
     slug = f"public-{digest}"
-    filename = f"{slug}.pdf"
-    target = PDF_DIR / filename
-    if target.exists() and target.stat().st_size > 1024:
-        data = target.read_bytes()
-        validate_pdf(data)
-        local_url = f"/research-reports/{filename}"
-        size = len(data)
-    else:
-        data = request_bytes(url, max_bytes=MAX_PDF_BYTES, referer="https://www.bing.com/")
-        local_url, size = write_pdf(filename, data)
-    title = clean_text(candidate.get("title") or f"{company['name']} 公开研究资料", 320)
+    title = clean_report_title(candidate.get("title", ""), url, company["name"])
     institution = source_name_from_url(url)
     return {
         "id": slug,
         "slug": slug,
         "title": title,
-        "publishedAt": candidate.get("publishedAt") or datetime.now(timezone.utc).date().isoformat(),
+        "publishedAt": parse_date(candidate.get("publishedAt", "")),
         "institution": institution,
         "analysts": [],
         "reportType": classify_report(title),
@@ -598,13 +686,12 @@ def archive_public_report(
         "sector": company["sector"],
         "rating": None,
         "ratingChange": None,
-        "summary": f"{institution} · 关联 {company['name']}（{company['ticker']}）。点击进入站内 PDF 阅读。",
+        "summary": f"{institution} · 关联 {company['name']}（{company['ticker']}）。通过原文链接前往来源网站阅读。",
         "sourceName": institution,
-        "sourcePageUrl": url,
+        "sourcePageUrl": canonical_url(candidate.get("sourcePageUrl", "")) or url,
         "originalPdfUrl": url,
-        "localPdfUrl": local_url,
-        "fileSizeBytes": size,
-        "archivedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "storageMode": "external",
+        "indexedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
 
@@ -630,11 +717,11 @@ def crawl_company(
     for candidate in curated_candidates:
         fetched += 1
         try:
-            report = archive_public_report(candidate, company)
+            report = build_public_report(candidate, company)
         except Exception as error:
             errors.append(f"curated PDF {candidate.get('url', '')}: {error}")
             continue
-        new_reports.append(report)
+        new_reports = deduplicate_reports([*new_reports, report])
         if len(new_reports) >= MAX_REPORTS_PER_COMPANY:
             break
 
@@ -648,7 +735,7 @@ def crawl_company(
                 errors.append(f"Eastmoney PDF: {error}")
                 continue
             if report:
-                new_reports.append(report)
+                new_reports = deduplicate_reports([*new_reports, report])
             if len(new_reports) >= MAX_REPORTS_PER_COMPANY:
                 break
     except Exception as error:
@@ -659,11 +746,11 @@ def crawl_company(
         fetched += len(sec_candidates)
         for candidate in sec_candidates:
             try:
-                report = archive_public_report(candidate, company)
+                report = build_public_report(candidate, company)
             except Exception as error:
                 errors.append(f"SEC PDF {candidate.get('url', '')}: {error}")
                 continue
-            new_reports.append(report)
+            new_reports = deduplicate_reports([*new_reports, report])
             if len(new_reports) >= MAX_REPORTS_PER_COMPANY:
                 break
 
@@ -672,32 +759,26 @@ def crawl_company(
         fetched += len(candidates)
         for candidate in candidates:
             try:
-                report = archive_public_report(candidate, company)
+                report = build_public_report(candidate, company)
             except Exception as error:
                 errors.append(f"public PDF {candidate.get('url', '')}: {error}")
                 continue
-            new_reports.append(report)
+            new_reports = deduplicate_reports([*new_reports, report])
             if len(new_reports) >= MAX_REPORTS_PER_COMPANY:
                 break
 
-    merged: dict[str, dict[str, Any]] = {}
-    for report in [*new_reports, *previous_reports]:
-        if not report_is_relevant(report):
-            continue
-        report_id = clean_text(report.get("id"), 160)
-        if report_id and report_id not in merged:
-            merged[report_id] = report
     reports = sorted(
-        merged.values(), key=lambda report: report.get("publishedAt", ""), reverse=True
+        deduplicate_reports([*new_reports, *previous_reports]),
+        key=lambda report: report.get("publishedAt") or report.get("indexedAt", ""), reverse=True
     )[:MAX_REPORTS_PER_COMPANY]
     status = "ok" if new_reports else ("retained" if reports else "empty")
     return reports, {
-        "source": f"多源公开 PDF · {company['name']} {company['ticker']}",
+        "source": f"公开研报链接 · {company['name']} {company['ticker']}",
         "companySlug": company["slug"],
         "market": company["market"],
         "status": status,
         "fetched": fetched,
-        "archived": len(new_reports),
+        "indexed": len(new_reports),
         "retained": max(0, len(reports) - len(new_reports)),
         "adapters": [
             *( ["verified-direct"] if curated_candidates else [] ),
@@ -752,61 +833,50 @@ def main() -> int:
                 reports, status = future.result()
             except Exception as error:
                 log(f"{company['ticker']} unexpected failure: {error}")
-                reports = previous_by_company.get(company["slug"], [])[:MAX_REPORTS_PER_COMPANY]
+                reports = deduplicate_reports(previous_by_company.get(company["slug"], []))[:MAX_REPORTS_PER_COMPANY]
                 status = {
-                    "source": f"多源公开 PDF · {company['name']} {company['ticker']}",
+                    "source": f"公开研报链接 · {company['name']} {company['ticker']}",
                     "companySlug": company["slug"],
                     "market": company["market"],
                     "status": "retained" if reports else "failed",
                     "fetched": 0,
-                    "archived": 0,
+                    "indexed": 0,
                     "retained": len(reports),
                     "errors": [str(error)[:300]],
                 }
             collected.extend(reports)
             statuses.append(status)
 
-    unique = {report["id"]: report for report in collected if report.get("id")}
-    ordered_reports = sorted(
-        unique.values(), key=lambda report: report.get("publishedAt", ""), reverse=True
+    reports = sorted(
+        deduplicate_reports(collected),
+        key=lambda report: report.get("publishedAt") or report.get("indexedAt", ""), reverse=True
     )[:MAX_TOTAL_REPORTS]
-    reports: list[dict[str, Any]] = []
-    archive_bytes = 0
-    for report in ordered_reports:
-        file_size = int(report.get("fileSizeBytes") or 0)
-        if reports and file_size > 0 and archive_bytes + file_size > MAX_ARCHIVE_BYTES:
-            continue
-        reports.append(report)
-        archive_bytes += max(0, file_size)
-    referenced = {
-        Path(report["localPdfUrl"]).name
-        for report in reports
-        if report.get("localPdfUrl")
-    }
-    PDF_DIR.mkdir(parents=True, exist_ok=True)
-    for path in PDF_DIR.glob("*.pdf"):
-        if path.name.startswith(("eastmoney-", "public-")) and path.name not in referenced:
-            path.unlink()
+    previous_routes = [*previous.get("reports", []), *previous.get("historicalReports", [])]
+    preserved_slugs = previous.get("preservedSlugs", [
+        slug for report in previous_routes for slug in [report["slug"], *report.get("aliases", [])]
+    ])
+    reports, historical_reports = retain_reader_history(reports, previous_routes)
 
     market_counts = {
         market: sum(1 for company in companies if company["market"] == market)
         for market in sorted(SUPPORTED_MARKETS)
     }
     payload = {
-        "schemaVersion": 3,
+        "schemaVersion": 4,
+        "storageMode": "external-links",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "trackedCompanies": len(companies),
         "marketCounts": market_counts,
-        "archiveBytes": archive_bytes,
+        "archiveBytes": 0,
         "reports": reports,
+        "historicalReports": historical_reports,
+        "preservedSlugs": preserved_slugs,
+        "excludedReports": previous.get("excludedReports", []),
         "sourceStatus": sorted(statuses, key=lambda item: (item.get("market", ""), item.get("source", ""))),
     }
-    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    write_report_index(payload)
     log(
-        f"archived {len(reports)} validated PDF report(s) for "
+        f"indexed {len(reports)} external report link(s) for "
         f"{len(companies)} enabled listed companies across {market_counts}"
     )
     return 0 if len(statuses) == len(companies) else 1

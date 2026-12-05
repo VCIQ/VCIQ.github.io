@@ -27,7 +27,7 @@
 .breadcrumbs a,
 .actions a,
 .footer a,
-.fallback a {
+.reader a {
   color: var(--green);
   text-decoration: none;
 }
@@ -90,30 +90,18 @@
 }
 
 .reader {
-  min-height: 78vh;
+  padding: 24px;
   border: 1px solid color-mix(in srgb, var(--green) 26%, transparent);
-  background: #111;
+  background: #0d1b15;
+  line-height: 1.8;
 }
 
-.reader iframe {
-  display: block;
-  width: 100%;
-  min-height: 78vh;
-  border: 0;
-  background: #fff;
+.reader h2 {
+  margin-top: 0;
 }
 
-.fallback {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 18px;
+.reader p {
   color: var(--muted);
-  border-top: 1px solid color-mix(in srgb, var(--green) 22%, transparent);
-}
-
-.fallback p {
-  margin: 0;
 }
 
 .footer {
@@ -149,7 +137,6 @@
     grid-template-columns: 1fr;
   }
 
-  .fallback,
   .footer {
     flex-direction: column;
   }

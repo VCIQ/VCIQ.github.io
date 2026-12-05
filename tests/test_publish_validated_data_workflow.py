@@ -13,7 +13,7 @@ class PublishValidatedDataWorkflowTests(unittest.TestCase):
             "Refresh public intelligence every two hours",
             "Refresh public intelligence",
             "Refresh venture profiles",
-            "Refresh all listed-company research PDFs",
+            "Refresh listed-company research links",
             "Refresh institution rankings",
             "Refresh STAR Market investors",
             "Monthly source performance review",
@@ -22,6 +22,19 @@ class PublishValidatedDataWorkflowTests(unittest.TestCase):
             self.assertIn(f"- {workflow_name}", text)
         self.assertNotIn("- Pages", text)
         self.assertNotIn("- Publish validated data updates", text)
+
+    def test_report_refresh_name_matches_listener_and_handoff(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        report_workflow = ROOT / ".github" / "workflows" / "research-report-refresh.yml"
+        report_name = next(
+            line[5:].strip()
+            for line in report_workflow.read_text(encoding="utf-8").splitlines()
+            if line.startswith("name:")
+        )
+        listener = text.split("  workflow_run:", 1)[1].split("    types:", 1)[0]
+        handoff_case = text.split('case "${SOURCE_WORKFLOW_NAME:-}" in', 1)[1].split("esac", 1)[0]
+        self.assertIn(f"      - {report_name}\n", listener)
+        self.assertIn(f'"{report_name}"', handoff_case)
 
     def test_only_successful_main_writer_runs_dispatch_pages(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")

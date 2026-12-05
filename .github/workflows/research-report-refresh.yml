@@ -1,8 +1,8 @@
-name: Refresh all listed-company research PDFs
+name: Refresh listed-company research links
 
 on:
   schedule:
-  # PDF archives are comparatively heavy and change less frequently.
+  # Discover source links twice a week; do not download or archive PDFs.
   - cron: "15 11 * * 2,5"
     timezone: "Asia/Taipei"
   workflow_dispatch:
@@ -34,8 +34,6 @@ jobs:
     env:
       RESEARCH_REPORTS_PER_COMPANY: "3"
       RESEARCH_REPORTS_MAX_TOTAL: "48"
-      RESEARCH_REPORT_MAX_BYTES: "16777216"
-      RESEARCH_REPORT_MAX_ARCHIVE_BYTES: "125829120"
       RESEARCH_REPORT_SEARCH_RESULTS: "14"
       RESEARCH_REPORT_WORKERS: "4"
     steps:
@@ -61,7 +59,7 @@ jobs:
           set -o pipefail
           mkdir -p .github/diagnostics
           npm ci 2>&1 | tee .github/diagnostics/research-report-npm.log
-      - name: Run observable all-market PDF refresh
+      - name: Refresh and validate the external report index
         id: check
         shell: bash
         run: |
@@ -74,8 +72,15 @@ jobs:
           NPM=0
           node --import tsx --test tests/research-report-data.test.ts > .github/diagnostics/research-report-ts-tests.log 2>&1
           TSTEST=$?
-          GITHUB_PAGES=true npx next build > .github/diagnostics/research-report-build-full.log 2>&1
-          BUILD=$?
+          npm run check:storage > .github/diagnostics/research-report-storage.log 2>&1
+          STORAGE=$?
+          if [ "$STORAGE" = "0" ]; then
+            GITHUB_PAGES=true npx next build > .github/diagnostics/research-report-build-full.log 2>&1
+            BUILD=$?
+          else
+            BUILD=$STORAGE
+            cp .github/diagnostics/research-report-storage.log .github/diagnostics/research-report-build-full.log
+          fi
           tail -n 220 .github/diagnostics/research-report-build-full.log > .github/diagnostics/research-report-build.log
           rm .github/diagnostics/research-report-build-full.log
           read -r REPORTS TRACKED ASTOCK HKSTOCK USSTOCK AREPORT HKREPORT USREPORT ARCHIVEBYTES <<EOF
@@ -113,12 +118,14 @@ jobs:
             "pythonTests": $PYTEST,
             "npmInstall": $NPM,
             "typescriptTests": $TSTEST,
+            "storageCheck": $STORAGE,
             "pagesBuild": $BUILD,
             "reports": $REPORTS,
             "trackedCompanies": $TRACKED,
             "marketCounts": {"A股": $ASTOCK, "港股": $HKSTOCK, "美股": $USSTOCK},
             "reportMarketCounts": {"A股": $AREPORT, "港股": $HKREPORT, "美股": $USREPORT},
             "archiveBytes": $ARCHIVEBYTES,
+            "storageMode": "external-links",
             "commit": "$GITHUB_SHA",
             "runId": "$GITHUB_RUN_ID"
           }
@@ -131,7 +138,7 @@ jobs:
           echo "reports=$REPORTS" >> "$GITHUB_OUTPUT"
           echo "tracked=$TRACKED" >> "$GITHUB_OUTPUT"
           exit 0
-      - name: Commit diagnostics and validated PDF archive
+      - name: Commit diagnostics and validated report links
         id: publish
         shell: bash
         run: |
@@ -142,6 +149,7 @@ jobs:
             .github/diagnostics/research-report-python-tests.log \
             .github/diagnostics/research-report-npm.log \
             .github/diagnostics/research-report-ts-tests.log \
+            .github/diagnostics/research-report-storage.log \
             .github/diagnostics/research-report-build.log
           VALID=false
           if [ "${{ steps.check.outputs.crawl }}" = "0" ] && \
@@ -150,23 +158,18 @@ jobs:
              [ "${{ steps.check.outputs.tstest }}" = "0" ] && \
              [ "${{ steps.check.outputs.build }}" = "0" ] && \
              [ "${{ steps.check.outputs.tracked }}" -gt "0" ]; then
+            npm run check:storage
             git add public/data/research_reports.json
-            if [ -d public/research-reports ]; then
-              git add public/research-reports
-            fi
             VALID=true
           else
             git checkout -- public/data/research_reports.json
-            if [ -d public/research-reports ]; then
-              git clean -fd public/research-reports
-            fi
           fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "valid=$VALID" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "data: refresh research PDFs for all listed companies"
+          git commit -m "data: refresh external research-report links"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -177,6 +180,6 @@ jobs:
             sleep 4
           done
           exit 1
-      - name: Fail when all-market PDF archive is invalid
+      - name: Fail when the research-link index is invalid
         if: steps.check.outputs.crawl != '0' || steps.check.outputs.pytest != '0' || steps.check.outputs.npm != '0' || steps.check.outputs.tstest != '0' || steps.check.outputs.build != '0' || steps.check.outputs.tracked == '0'
         run: exit 1

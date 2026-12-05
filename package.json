@@ -37,6 +37,9 @@
     "audit:public-artifact": "node scripts/audit-public-artifact.mjs",
     "check:homepage-performance": "node scripts/check-homepage-performance-budget.mjs",
     "check:route-performance": "node scripts/check-route-performance-budget.mjs",
+    "check:storage": "node scripts/check-storage-budget.mjs",
+    "prebuild:pages": "npm run check:storage",
+    "postbuild:pages": "npm run check:storage",
     "build:pages": "npm run validate:pipeline && npm run validate:tracking && npm run validate:taxonomy && npm run validate:tracking-snapshot && npm run audit:technology-taxonomy && npm run audit:sector-quality && npm run audit:sector-normalization && npm run audit:canonical-sector-assignments && npm run audit:analysis-eligibility && npm run audit:track-semantic-rescue && npm run audit:source-track-relevance && npm run build:innovation-capital-feed && npm run build:search-index && npm run build:channel-update-archives && npm run check:person-research-agenda && npm run check:person-research-queue && node scripts/build-pages.mjs && npm run verify:tracking-pages && npm run audit:public-artifact && node scripts/validate-static-links.mjs && npm run check:homepage-performance && npm run check:route-performance",
     "crawl": "python3 tools/crawl_articles.py",
     "validate:artifact": "bash scripts/validate-artifact.sh",
@@ -45,7 +48,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "pdfjs-dist": "6.2.108",
     "qrcode.react": "^4.2.0",
     "react": "19.2.8",
@@ -69,6 +72,7 @@
     "wrangler": "4.114.0"
   },
   "overrides": {
+    "cross-spawn": "7.1.1",
     "brace-expansion@^1.0.0": "1.1.21",
     "brace-expansion@^2.0.0": "2.1.2",
     "brace-expansion@^3.0.0": "3.0.2",

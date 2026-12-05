@@ -39,6 +39,8 @@ jobs:
       - name: Require a normalized automatic source registry
         run: python tools/tracking_source_governance.py --check
       - run: npm ci
+      - name: Check public storage and exact upload duplicates
+        run: npm run check:storage
       - run: npm run lint
       - name: Run unit tests
         shell: bash

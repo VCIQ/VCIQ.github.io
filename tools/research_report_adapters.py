@@ -7,10 +7,10 @@ import html
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import Any, Callable
-from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
+from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
 
 BING_RSS = "https://www.bing.com/search?format=rss&q={query}"
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
@@ -33,6 +33,8 @@ PDF_TERMS = (
     "演示",
 )
 REJECT_TERMS = (
+    "wildlife resource document",
+    "pwd_980_l2000",
     "certificate",
     "certification",
     "privacy policy",
@@ -99,16 +101,31 @@ def strip_tags(value: str) -> str:
     return clean(re.sub(r"<[^>]+>", " ", value), 500)
 
 
+def clean_report_title(value: Any, url: str, company_name: str) -> str:
+    title = clean(value, 320)
+    if title and not re.search(r"filingDate|snapshotUrl|edgarUrl", title, re.IGNORECASE):
+        return title
+    filename = unquote(urlparse(url).path.rsplit("/", 1)[-1])
+    annual = re.search(r"annual[ _-]*report[ _-]*(20\d{2})", filename, re.IGNORECASE)
+    if annual:
+        return f"{company_name} {annual.group(1)} Annual Report".strip()
+    filename = re.sub(r"\.pdf$", "", filename, flags=re.IGNORECASE)
+    return clean(re.sub(r"[_-]+", " ", filename), 200) or f"{company_name} 公开研究资料"
+
+
 def parse_date(value: Any) -> str:
     raw = clean(value, 120)
     match = re.search(r"\d{4}[-/.]\d{1,2}[-/.]\d{1,2}", raw)
     if match:
         parts = re.split(r"[-/.]", match.group(0))
-        return f"{int(parts[0]):04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
+        try:
+            return datetime(*map(int, parts)).date().isoformat()
+        except ValueError:
+            return ""
     try:
         return parsedate_to_datetime(raw).date().isoformat()
     except (TypeError, ValueError, OverflowError):
-        return datetime.now(timezone.utc).date().isoformat()
+        return ""
 
 
 def aliases(company: dict[str, str]) -> list[str]:
@@ -274,8 +291,9 @@ def extract_pdf_links(
         seen.add(url)
         candidates.append(
             {
-                "title": anchor or f"{company['name']} 公开研究资料",
+                "title": clean_report_title(anchor, url, company["name"]),
                 "url": url,
+                "sourcePageUrl": page_url,
                 "description": context,
                 "publishedAt": parse_date(context),
             }
@@ -300,8 +318,9 @@ def extract_pdf_links(
         seen.add(url)
         candidates.append(
             {
-                "title": clean(context, 220) or f"{company['name']} 公开研究资料",
+                "title": clean_report_title(context, url, company["name"]),
                 "url": url,
+                "sourcePageUrl": page_url,
                 "description": context,
                 "publishedAt": parse_date(context),
             }

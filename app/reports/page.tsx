@@ -11,7 +11,7 @@ import styles from "./split.module.css";
 
 export const metadata: Metadata = {
   title: "研究简报与报告",
-  description: "持续更新的专题 3 分钟研究简报，以及公开 PDF 研报归档。",
+  description: "持续更新的专题 3 分钟研究简报，以及公开研报摘要与原文链接。",
 };
 
 export default function ReportsPage() {
@@ -22,8 +22,8 @@ export default function ReportsPage() {
         <p className="eyebrow">06 / RESEARCH</p>
         <h1>研究简报与报告</h1>
         <p>
-          专题页将长期研究框架与最新可追溯证据合并为 3 分钟研究简报，并继续归档
-          无需登录即可公开下载的研究报告 PDF。
+          专题页将长期研究框架与最新可追溯证据合并为 3 分钟研究简报，同时提供
+          公开研究报告的摘要、发布机构与原文链接。
         </p>
       </header>
 
@@ -31,7 +31,7 @@ export default function ReportsPage() {
         channel="reports"
         eyebrow="RESEARCH BRIEF DIRECTORY"
         title="专题简报与公开研报"
-        description="优先进入持续更新的专题 3 分钟简报，也可浏览可直接阅读的公开 PDF 与可追溯原始入口。"
+        description="优先进入持续更新的专题 3 分钟简报，也可通过研报索引前往发布方阅读原文。"
         count={totalReports}
         countLabel="研究资产快照"
         statusText={researchReportGeneratedAt ? `更新 ${researchReportGeneratedAt.slice(0, 10)}` : "持续更新"}
@@ -68,13 +68,13 @@ export default function ReportsPage() {
         <section className={styles.block}>
           <div className={styles.blockHeader}>
             <div>
-              <p className="section-index">PUBLIC PDF ARCHIVE</p>
-              <h3>公开研报 PDF 资产库</h3>
+              <p className="section-index">PUBLIC REPORT LINKS</p>
+              <h3>公开研报索引</h3>
             </div>
-            <span>{researchReports.length} 份已归档 PDF</span>
+            <span>{researchReports.length} 份原文索引</span>
           </div>
           <p className={styles.note}>
-            点击任意研报进入站内 PDF 阅读页。系统仅保存公开可直接下载且通过 PDF 文件校验的原文，不绕过登录、付费或访问权限。
+            点击研报查看摘要与原文入口，再前往来源网站阅读或下载。本站保存索引信息，原始文件由发布方提供；链接失效时可尝试来源页或备用入口。
           </p>
           <ResearchReportLibrary reports={researchReports} compact />
           <ExternalDatabaseLinks

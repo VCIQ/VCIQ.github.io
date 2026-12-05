@@ -39,6 +39,7 @@ export type ChannelDocumentRecord = {
   filePath: string;
   fileType: ChannelDocumentFileType;
   fileSize: number;
+  fileSha256?: string;
   pageCount?: number;
   textChars?: number;
   uploadedAt: string;
@@ -126,6 +127,10 @@ function normalizeRecord(value: unknown): ChannelDocumentRecord | null {
     ? ""
     : uploadedAtRaw;
   const uploadedBy = asTrimmedString(raw.uploadedBy, 80) || undefined;
+  const fileSha256 = typeof raw.fileSha256 === "string"
+    && /^[a-f0-9]{64}$/i.test(raw.fileSha256)
+    ? raw.fileSha256.toLowerCase()
+    : undefined;
 
   return {
     id,
@@ -136,6 +141,7 @@ function normalizeRecord(value: unknown): ChannelDocumentRecord | null {
     filePath,
     fileType: fileType as ChannelDocumentFileType,
     fileSize,
+    ...(fileSha256 ? { fileSha256 } : {}),
     ...(pageCount ? { pageCount } : {}),
     ...(textChars ? { textChars } : {}),
     uploadedAt,
@@ -165,6 +171,35 @@ export function normalizeChannelDocuments(
     documents.push(record);
   }
   return { schemaVersion: 1, generatedAt, documents };
+}
+
+export function deduplicateChannelDocuments(
+  documents: ChannelDocumentRecord[],
+): ChannelDocumentRecord[] {
+  // Keep the original import in each channel. Titles, summaries and file sizes
+  // are not content identities: distinct editions can legitimately share them.
+  const originals = [...documents].sort((left, right) => {
+    const leftTime = Date.parse(left.uploadedAt);
+    const rightTime = Date.parse(right.uploadedAt);
+    const timeOrder = (Number.isNaN(leftTime) ? Infinity : leftTime)
+      - (Number.isNaN(rightTime) ? Infinity : rightTime);
+    return timeOrder || left.id.localeCompare(right.id);
+  });
+  const seenPaths = new Set<string>();
+  const seenHashes = new Set<string>();
+  const retainedIds = new Set<string>();
+  for (const record of originals) {
+    const pathKey = `${record.channel}:${record.filePath}`;
+    const hashKey = record.fileSha256 && /^[a-f0-9]{64}$/i.test(record.fileSha256)
+      ? `${record.channel}:${record.fileSha256.toLowerCase()}`
+      : undefined;
+    const duplicate = seenPaths.has(pathKey)
+      || Boolean(hashKey && seenHashes.has(hashKey));
+    seenPaths.add(pathKey);
+    if (hashKey) seenHashes.add(hashKey);
+    if (!duplicate) retainedIds.add(record.id);
+  }
+  return documents.filter((record) => retainedIds.has(record.id));
 }
 
 export function channelDocumentToUpdateItem(
@@ -198,9 +233,15 @@ export function channelDocumentToUpdateItem(
 }
 
 const channelDocumentsPayload = normalizeChannelDocuments(rawChannelDocuments);
+const uniqueChannelDocuments = deduplicateChannelDocuments(channelDocumentsPayload.documents);
 
 export function getAllChannelDocuments(): ChannelDocumentRecord[] {
-  return channelDocumentsPayload.documents;
+  return uniqueChannelDocuments;
+}
+
+export function getChannelDocumentRouteIds(): string[] {
+  // Historical import IDs remain routable after their files are consolidated.
+  return channelDocumentsPayload.documents.map((record) => record.id);
 }
 
 export function getChannelDocumentById(
@@ -212,7 +253,7 @@ export function getChannelDocumentById(
 export function getChannelDocumentUpdateItems(
   channel: ChannelDocumentChannel,
 ): ChannelUpdateItem[] {
-  return channelDocumentsPayload.documents
+  return uniqueChannelDocuments
     .filter((record) => record.channel === channel)
     .map((record) =>
       channelDocumentToUpdateItem(record, channelDocumentsPayload.generatedAt),
