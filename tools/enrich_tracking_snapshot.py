@@ -21,10 +21,12 @@ from typing import Any, Iterable
 try:
     from . import crawl_with_tracking as tracking
     from . import prelisting_direct_sources as prelisting
+    from . import social_reviewed_publications as social_publications
     from . import tracking_taxonomy as taxonomy
 except ImportError:
     import crawl_with_tracking as tracking
     import prelisting_direct_sources as prelisting
+    import social_reviewed_publications as social_publications
     import tracking_taxonomy as taxonomy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -145,7 +147,8 @@ def _contains(normalized_text: str, value: str) -> bool:
 
 
 def assign_track_slugs(
-    articles: list[dict[str, Any]], tracks: list[dict[str, Any]]
+    articles: list[dict[str, Any]], tracks: list[dict[str, Any]],
+    *, social_manifest: dict | None = None,
 ) -> dict[str, int]:
     keyword_counts = _term_counts(tracks, "keywords")
     company_counts = _term_counts(tracks, "sampleCompanies")
@@ -188,6 +191,7 @@ def assign_track_slugs(
         prepared.append((track["slug"], aliases, tuple(dict.fromkeys(terms))))
 
     for article in articles:
+        social_publications.restore_reviewed_links(article, social_manifest)
         normalized_text = taxonomy.normalize_term(article_text(article))
         sector_key = taxonomy.normalize_term(article.get("sector"))
         assigned: list[str] = []
@@ -199,6 +203,11 @@ def assign_track_slugs(
                     if spec["company"] in enabled_company_groups.get(spec["trackSlug"], set())
                 }
             verified_group = verified_company_tracks.get(article["company"])
+
+        if str(article.get("sourceId", "")).startswith("user-source-social-reviewed-"):
+            reviewed = social_publications.verified_publication(article, social_manifest)
+            if reviewed and article["company"] in enabled_company_groups.get(reviewed["trackSlug"], set()):
+                verified_group = reviewed["trackSlug"]
 
         for slug, name_alias_keys, terms in prepared:
             direct = sector_key in name_alias_keys

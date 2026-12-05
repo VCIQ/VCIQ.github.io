@@ -11,6 +11,10 @@ on:
       - tools/crawl_articles.py
       - tools/crawl_official_companies.py
       - tools/prelisting_collection_report.py
+      - tools/social_reviewed_publications.py
+      - tools/prelisting_company_scope.py
+      - tools/enrich_tracking_snapshot.py
+      - config/social_reviewed_publications.json
       - tools/audit_prelisting_direct_observation.py
       - tools/finalize_full_refresh.py
       - tools/regulatory_source_health.py
@@ -34,6 +38,7 @@ on:
       - tests/test_source_evidence.py
       - tests/test_article_publication_gate.py
       - tests/test_core_official_adapters.py
+      - tests/test_native_detail_fetch_evidence.py
       - tests/test_tracking_seed_governance.py
       - tests/test_regulatory_source_health.py
       - tests/test_source_health_summary.py
@@ -81,6 +86,7 @@ jobs:
             tests.test_source_evidence \
             tests.test_article_publication_gate \
             tests.test_core_official_adapters \
+            tests.test_native_detail_fetch_evidence \
             tests.test_tracking_seed_governance \
             tests.test_regulatory_source_health \
             tests.test_source_health_summary \

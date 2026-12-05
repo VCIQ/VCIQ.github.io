@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'tools/social/**'
+      - 'tools/social_reviewed_publications.py'
+      - 'tools/apply_social_reviewed_release.py'
+      - 'config/social_reviewed_publications.json'
       - 'workers/mediacrawler/**'
       - 'tests/test_social_*.py'
       - 'tests/social_orchestration_fixtures.py'

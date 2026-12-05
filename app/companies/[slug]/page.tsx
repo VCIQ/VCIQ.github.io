@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { CompanyEquityEvidence } from "@/components/company-equity-evidence";
 import { ExternalDatabaseLinks } from "@/components/external-database-links";
 import { FavoriteButton } from "@/components/favorite-button";
+import { SocialPublicationProvenance } from "@/components/social-publication-provenance";
 import { ListedInnovationSecurities } from "@/components/listed-innovation-securities";
 import { listedInnovationCompany } from "@/lib/listed-innovation-companies";
 import { companies, institutionCatalog, reports } from "@/lib/catalog-data";
@@ -371,6 +372,7 @@ export default async function CompanyDetail({
                       <a href={event.source.url} target="_blank" rel="noreferrer">
                         {event.source.level} · {event.source.name}
                       </a>
+                      <SocialPublicationProvenance article={event} />
                     </div>
                   </div>
                 ))}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalDatabaseLinks } from "@/components/external-database-links";
 import { FavoriteButton } from "@/components/favorite-button";
+import { SocialPublicationProvenance } from "@/components/social-publication-provenance";
 import { companies, reports } from "@/lib/catalog-data";
 import { hanghangchaResearchLink } from "@/lib/external-database-links";
 import {
@@ -321,10 +322,10 @@ export default async function SectorDetail({
             {events.length ? (
               <div className={styles.eventList}>
                 {events.map((event) => (
+                  <div key={event.id}>
                   <a
                     className={styles.eventCard}
                     href={event.source.url}
-                    key={event.id}
                     rel="noreferrer"
                     target="_blank"
                   >
@@ -338,6 +339,8 @@ export default async function SectorDetail({
                       <p>{event.summary}</p>
                     </div>
                   </a>
+                  <SocialPublicationProvenance article={event} />
+                  </div>
                 ))}
               </div>
             ) : (
