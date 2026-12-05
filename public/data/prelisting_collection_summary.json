@@ -1,25 +1,26 @@
 {
   "schemaVersion": 1,
   "kind": "prelisting-company-collection-summary",
-  "snapshotGeneratedAt": "2026-12-05T14:44:01+00:00",
-  "snapshotArticlesSha256": "711fcb5084f36a4610e987d2695b787f4b611963b2574aff53fe37f24e44e53f",
-  "batchObservedAt": null,
+  "snapshotGeneratedAt": "2026-12-05T15:09:41+00:00",
+  "snapshotArticlesSha256": "a8ae50ea288a46ec0f188582e973129715736a1b8b47b111bbe0452fe65711e8",
+  "batchObservedAt": "2026-12-05T14:52:50+00:00",
   "displayObservedAt": null,
   "evidence": {
     "scope": "current-run-ledger",
-    "currentRunKind": "unavailable",
+    "currentRunKind": "runtime-final-snapshot",
     "publicationVerified": false,
-    "deploymentVerified": false
+    "deploymentVerified": false,
+    "privateLedgerStorage": "runner-temporary-only"
   },
   "summary": {
     "companyCount": 42,
-    "snapshotArticleCount": 631,
+    "snapshotArticleCount": 755,
     "companiesWithRetainedArticles": 10,
-    "companiesWithCurrentRunRetention": null,
+    "companiesWithCurrentRunRetention": 10,
     "companiesWithVerifiedDisplayedArticles": null,
     "companyPagesVerified": 0,
     "displayCoverageComplete": false,
-    "currentRunLedgerBound": false
+    "currentRunLedgerBound": true
   },
   "companies": [
     {
@@ -27,12 +28,45 @@
       "companySlug": "deepseek",
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
-      "snapshotRetainedCount": 1,
+      "currentRun": {
+        "discoveredCount": 34,
+        "observedDiscoveryCountLowerBound": 34,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 16,
+        "observedParsedAcceptedCountLowerBound": 16,
+        "crawlAcceptedCount": 21,
+        "retainedCount": 4,
+        "retainedNewIdentityCount": 3,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": null,
+          "sources": [],
+          "nonArticleSources": [
+            {
+              "sourceId": "prelisting-direct-deep",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "datedSectionCount": 1,
+              "articleEligible": false,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "excludedSourceCount": 1
+        }
+      },
+      "snapshotRetainedCount": 4,
       "snapshotTitleMentionOnlyCount": 2,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -41,12 +75,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -55,12 +101,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 2,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 2,
+            "detailAttempted": 2,
+            "detailFetchSucceeded": 2,
+            "detailParsedAccepted": 2
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-cardopt",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 2,
+              "detailAttempted": 2,
+              "detailFetchSucceeded": 2,
+              "detailParsedAccepted": 2,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 2,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -69,12 +151,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-elibot",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 4,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -83,12 +201,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-houmo",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -97,12 +251,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -111,12 +277,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -125,12 +303,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -139,12 +329,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -153,12 +355,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 12,
+        "observedDiscoveryCountLowerBound": 12,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 10,
+        "parsedAcceptedCount": 12,
+        "observedParsedAcceptedCountLowerBound": 12,
+        "crawlAcceptedCount": 12,
+        "retainedCount": 10,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 10,
+            "detailAttempted": 10,
+            "detailFetchSucceeded": 10,
+            "detailParsedAccepted": 10
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-nano",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 10,
+              "detailAttempted": 10,
+              "detailFetchSucceeded": 10,
+              "detailParsedAccepted": 10,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 10,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -167,12 +405,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -181,12 +431,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -195,12 +457,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 2,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 2,
+            "detailAttempted": 2,
+            "detailFetchSucceeded": 2,
+            "detailParsedAccepted": 2
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-neuro",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 2,
+              "detailAttempted": 2,
+              "detailFetchSucceeded": 2,
+              "detailParsedAccepted": 2,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 2,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -209,12 +507,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 2,
+            "detailAttempted": 2,
+            "detailFetchSucceeded": 2,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-cqm",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 2,
+              "detailAttempted": 2,
+              "detailFetchSucceeded": 2,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -223,12 +557,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-qh",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -237,12 +607,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -251,12 +633,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-gen",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -265,12 +683,48 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-gong",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -279,12 +733,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -293,12 +759,24 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -307,12 +785,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -321,12 +811,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 3,
+        "observedSuccessfulFetchCountLowerBound": 3,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 3,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 3,
+            "detailAttempted": 3,
+            "detailFetchSucceeded": 3,
+            "detailParsedAccepted": 3
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-force",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 3,
+              "detailAttempted": 3,
+              "detailFetchSucceeded": 3,
+              "detailParsedAccepted": 3,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 3,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -335,12 +861,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -349,12 +887,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-qzb",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -363,12 +937,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 3,
+        "observedSuccessfulFetchCountLowerBound": 3,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 3,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 3,
+            "detailAttempted": 3,
+            "detailFetchSucceeded": 3,
+            "detailParsedAccepted": 3
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-mw",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 3,
+              "detailAttempted": 3,
+              "detailFetchSucceeded": 3,
+              "detailParsedAccepted": 3,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 3,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -377,12 +987,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-bx",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -391,12 +1037,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -405,12 +1063,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -419,12 +1089,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -433,12 +1115,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -447,12 +1141,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 8,
+        "observedDiscoveryCountLowerBound": 8,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 8,
+        "observedSuccessfulFetchCountLowerBound": 8,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 8,
+            "detailAttempted": 8,
+            "detailFetchSucceeded": 8,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-thor",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 8,
+              "detailAttempted": 8,
+              "detailFetchSucceeded": 8,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -461,12 +1191,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -475,12 +1217,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -489,12 +1243,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -503,12 +1269,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -517,12 +1295,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -531,12 +1321,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -545,12 +1347,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -559,12 +1373,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -573,12 +1399,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -587,12 +1425,48 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-renshine",
+              "lastAttemptAt": "2026-12-05T15:11:38+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     },
@@ -601,12 +1475,24 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
       "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
+        "currentRunBound": true,
         "companyPageObserved": false
       }
     }
