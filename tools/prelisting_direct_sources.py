@@ -26,6 +26,7 @@ from tools import audit_prelisting_direct_expanded as expanded
 from tools import audit_prelisting_direct_cohort3 as third
 from tools import audit_prelisting_direct_cohort4 as fourth
 from tools import audit_prelisting_direct_cohort5 as fifth
+from tools import audit_prelisting_direct_observation as observation
 from tools.crawl_articles import article_id, infer_event_type, normalize_url
 
 REGISTRY = ROOT / "config/prelisting_direct_sources.json"
@@ -56,6 +57,8 @@ def route(kind: str, family: str) -> tuple[str, str]:
         return fourth.SITES[kind]
     if (family, kind) == ("cohort5", "gong"):
         return "共绩科技", "https://suanli.cn/blog/"
+    if family == "observation":
+        return observation.SITES[kind]
     if (family, kind) == ("changelog", "deep"):
         return "DeepSeek", fourth.DEEP
     raise ValueError("unknown reviewed route")
@@ -100,6 +103,8 @@ def discover(spec: dict[str, Any], html: str, day: date):
         return rows, stats
     if family == "cohort5":
         return fifth.gong_discover(html, day)
+    if family == "observation":
+        return observation.discover(kind, html, day)
     raise ValueError("changelog sections do not have article detail discovery")
 
 
@@ -115,6 +120,8 @@ def verify(spec: dict[str, Any], row: dict[str, Any], html: str, day: date):
         return fourth.verify(kind, row, html, day)
     if family == "cohort5":
         return fifth.gong_verify(row, html, day)
+    if family == "observation":
+        return observation.verify(kind, row, html, day)
     raise ValueError("unknown article parser")
 
 
@@ -203,8 +210,12 @@ This is a source/identity invariant; it does not confirm financing assertions.
             scoped = third.scoped_url(kind, url + "/" if kind == "bx" and not url.endswith("/") else url)
         elif family == "cohort4":
             scoped = fourth.scoped_url(kind, url)
-        else:
+        elif family == "cohort5":
             scoped = fifth.gong_url(url + "/" if not url.endswith("/") else url)
+        elif family == "observation":
+            scoped = observation.scoped_url(kind, url)
+        else:
+            return False
         return bool(scoped and normalize_url(scoped) == normalize_url(url))
     except (KeyError, ValueError, StopIteration):
         return False
