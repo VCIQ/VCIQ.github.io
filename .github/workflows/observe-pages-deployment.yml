@@ -167,13 +167,85 @@ jobs:
             --ref main \
             --repo "$GITHUB_REPOSITORY"
 
+      - name: Observe the deployed 42-company display
+        id: display
+        if: steps.observe.outputs.recorded == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          if [ "$(jq -r '.deploymentStatus' diagnostics/pages-latest-status.json)" != "deployed" ] || \
+             [ "$(jq -r '.deployConclusion' diagnostics/pages-latest-status.json)" != "success" ]; then
+            echo "No successful deployment to observe."
+            exit 0
+          fi
+          expected_commit="$(jq -r '.headSha' diagnostics/pages-latest-status.json)"
+          [[ "$expected_commit" =~ ^[0-9a-f]{40}$ ]]
+          # The live site belongs to the observed Pages run, which can predate
+          # this checkout's diagnostic-only commits. Never substitute HEAD.
+          echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "articles_sha=$(sha256sum public/data/articles.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          DISPLAY_RECEIPT="$(mktemp "${RUNNER_TEMP:-/tmp}/prelisting-display.XXXXXX.json")"
+          trap 'rm -f "$DISPLAY_RECEIPT"' EXIT
+          if ! python3 -m tools.verify_prelisting_company_display \
+              --expected-commit "$expected_commit" --output "$DISPLAY_RECEIPT"; then
+            echo "Display capture is incomplete; preserving the public summary and its observation clock."
+            exit 0
+          fi
+          # Only a complete 42-company capture can update the public display.
+          # Partial failures must not create timeout/recovery deployment loops.
+          if ! python3 -m tools.prelisting_collection_report \
+              --display-receipt "$DISPLAY_RECEIPT" --expected-commit "$expected_commit" \
+              --update-display-only --public-output public/data/prelisting_collection_summary.json; then
+            echo "Display receipt is not current and bound; preserving the public summary."
+            exit 0
+          fi
+          if ! git diff --quiet -- public/data/prelisting_collection_summary.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish diagnostic snapshot
         if: steps.observe.outputs.recorded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPLAY_CHANGED: ${{ steps.display.outputs.changed }}
+          DISPLAY_BASE_SHA: ${{ steps.display.outputs.base_sha }}
+          DISPLAY_ARTICLES_SHA: ${{ steps.display.outputs.articles_sha }}
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SUMMARY_PATH="public/data/prelisting_collection_summary.json"
+          if [ "${DISPLAY_CHANGED:-false}" = "true" ] && ! git diff --quiet -- "$SUMMARY_PATH"; then
+            # Reuse the repository writer lock, but never rebase a page receipt
+            # over newer main. A later observer can capture the new inputs.
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" != "${DISPLAY_BASE_SHA:-}" ] || \
+               [ "$(git rev-parse HEAD)" != "${DISPLAY_BASE_SHA:-}" ] || \
+               [ "$(sha256sum public/data/articles.json | cut -d ' ' -f 1)" != "${DISPLAY_ARTICLES_SHA:-}" ] || \
+               [ "$(jq -r '.snapshotArticlesSha256' "$SUMMARY_PATH")" != "${DISPLAY_ARTICLES_SHA:-}" ]; then
+              echo "Main or snapshot changed during display capture; skipping this write."
+              exit 0
+            fi
+            git add diagnostics/pages-latest-status.json diagnostics/pages-latest-failure.txt "$SUMMARY_PATH"
+            git commit -m "data: record verified company display counts"
+            if ! git push origin HEAD:main; then
+              echo "Display update was not pushed; retry on the next observation without rebasing stale evidence."
+              exit 0
+            fi
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
+              echo "Main advanced after the display write; leaving publication to its current writer."
+              exit 0
+            fi
+            # GITHUB_TOKEN pushes do not trigger Pages. Dispatch only this
+            # semantic display change; the next identical observation is a no-op.
+            gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
+          # Diagnostic-only updates retain the existing serialized rebase
+          # contract and never dispatch another Pages build.
           git add diagnostics/pages-latest-status.json diagnostics/pages-latest-failure.txt
           if git diff --cached --quiet; then
             echo "Pages diagnostic is already current."

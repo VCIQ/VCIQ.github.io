@@ -46,6 +46,12 @@ class PagesWorkflowTests(unittest.TestCase):
         self.assertNotIn("Reconcile derived public data", self.runtime_workflow)
         self.assertNotIn("tools/run_pipeline.py finalize", self.runtime_workflow)
 
+    def test_new_snapshots_do_not_cancel_active_publication(self):
+        concurrency = self.workflow.split("\nconcurrency:\n", 1)[1].split("\njobs:\n", 1)[0]
+        self.assertRegex(concurrency, r"(?m)^  group: pages$")
+        self.assertRegex(concurrency, r"(?m)^  cancel-in-progress: false$")
+        self.assertRegex(concurrency, r"(?m)^  queue: single$")
+
     def test_control_plane_only_pushes_do_not_start_pages(self):
         ignored = (
             "config/user_tracking.json",

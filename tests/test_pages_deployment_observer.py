@@ -48,7 +48,7 @@ class PagesDeploymentObserverWorkflowTests(unittest.TestCase):
         job = self.source.split("jobs:", 1)[1]
         self.assertIn("github.event_name == 'schedule'", job)
         self.assertIn("github.event_name == 'push'", job)
-        self.assertEqual(self.source.count("if: steps.observe.outputs.recorded == 'true'"), 2)
+        self.assertEqual(self.source.count("if: steps.observe.outputs.recorded == 'true'"), 3)
         self.assertIn("group: vciq-pages-observer", self.source)
         self.assertIn("cancel-in-progress: false", self.source)
 
