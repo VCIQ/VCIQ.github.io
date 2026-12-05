@@ -130,6 +130,70 @@ class ZhihuNormalizerTests(unittest.TestCase):
         with self.assertRaises(ContractError) as error: convert(row)
         self.assertNotIn("PRIVATE", str(error.exception))
 
+    def test_public_image_resource_metadata_is_not_an_authorization_token(self):
+        row = inputs("article")[2]
+        image = ('<img data-original-token="v2-' + "a" * 32
+                 + '" src="https://pic4.zhimg.com/v2-' + "b" * 32
+                 + '_1440w.jpg" data-original="https://pic4.zhimg.com/v2-' + "b" * 32 + '_r.jpg">')
+        row["content"] = "<p>AI 机器人</p>\n" + image + "<p>合成正文</p>"
+        doc = convert(row)
+        self.assertEqual(doc["excerpt"], "AI 机器人 合成正文")
+        self.assertEqual(doc["canonicalUrl"], "https://zhuanlan.zhihu.com/p/101")
+        self.assertNotIn("v2-", repr(doc))
+        row["content"] += "x" * 600 + " access_token=PRIVATE"
+        with self.assertRaises(ContractError) as error:
+            convert(row)
+        self.assertNotIn("PRIVATE", str(error.exception))
+
+    def test_image_metadata_exception_does_not_accept_credentials_or_unsafe_urls(self):
+        resource = "https://picx.zhimg.com/v2-" + "b" * 32 + "_r.jpg"
+        image = ('<img data-original-token="v2-' + "a" * 32
+                 + '" src="' + resource + '" data-original="' + resource + '">')
+        invalid = [
+            image.replace('v2-' + "a" * 32, "PRIVATE"),
+            image.replace('src="', 'src="https://evil.invalid/'),
+            image.replace('_r.jpg"', '_r.jpg?access_token=PRIVATE"'),
+            image.replace('https://picx.', 'https://user:PRIVATE@picx.'),
+            image.replace('data-original-token=', 'data-original-token="v2-' + "c" * 32 + '" data-original-token='),
+            image.replace('<img ', '<div '),
+            image.replace('data-original-token=', 'access_token='),
+            image + '<p>token=PRIVATE</p>',
+            image.replace('src="', 'alt="access_token=PRIVATE" src="'),
+        ]
+        for body in invalid:
+            with self.subTest(case=invalid.index(body)):
+                row = inputs("article")[2]
+                row["content"] = body
+                with self.assertRaises(ContractError) as error:
+                    convert(row)
+                self.assertNotIn("PRIVATE", str(error.exception))
+
+    def test_image_metadata_rejects_duplicate_url_attributes_in_either_order(self):
+        resource = "https://picx.zhimg.com/v2-" + "b" * 32 + "_r.jpg"
+        image = ('<img data-original-token="v2-' + "a" * 32
+                 + '" src="' + resource + '" data-original="' + resource + '">')
+        for field in ("src", "data-original"):
+            valid = field + '="' + resource + '"'
+            invalid = field + '="https://evil.invalid/private.png"'
+            for duplicated in (invalid + " " + valid, valid + " " + invalid):
+                with self.subTest(field=field, first_is_valid=duplicated.startswith(valid)):
+                    row = inputs("article")[2]
+                    row["content"] = image.replace(valid, duplicated)
+                    with self.assertRaisesRegex(ContractError, "zhihu_image_metadata"):
+                        convert(row)
+
+    def test_image_metadata_rejects_duplicate_valid_url_attributes(self):
+        resource = "https://picx.zhimg.com/v2-" + "b" * 32 + "_r.jpg"
+        image = ('<img data-original-token="v2-' + "a" * 32
+                 + '" src="' + resource + '" data-original="' + resource + '">')
+        for field in ("src", "data-original"):
+            with self.subTest(field=field):
+                attribute = field + '="' + resource + '"'
+                row = inputs("article")[2]
+                row["content"] = image.replace(attribute, attribute + " " + attribute)
+                with self.assertRaisesRegex(ContractError, "zhihu_image_metadata"):
+                    convert(row)
+
     def test_original_person_id_and_media_not_exported(self):
         row = inputs()[2]; row.update(user_id="PRIVATE", video_url="PRIVATE", access_token="PRIVATE")
         doc = convert(row)

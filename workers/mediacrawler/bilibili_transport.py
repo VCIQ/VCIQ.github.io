@@ -56,7 +56,10 @@ def response_payload(status, headers, body, observer, *, now=None):
 
 
 class BilibiliGate:
-    def __init__(self, observer, keyword, pages, records, *, client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+    def __init__(self, observer, keyword, pages, records, *, order="", client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+        if not isinstance(order, str) or order not in {"", "pubdate"}:
+            raise observer.CollectorError("unsupported", "SEARCH_ORDER_UNSUPPORTED")
+        self.order = order
         self.observer, self.keyword, self.pages, self.records = observer, keyword, pages, records
         self.client_factory, self.sleep, self.monotonic = client_factory, sleep, monotonic
         self.requests, self.next_request, self.detail_ids = 0, 0.0, set()
@@ -80,7 +83,7 @@ class BilibiliGate:
                 if set(args) != {"aid"} or args["aid"] not in self.detail_ids: raise ValueError
                 return
             if parts.path != "/x/web-interface/wbi/search/type": raise ValueError
-            fixed = {"search_type": "video", "keyword": self.keyword, "page_size": "20", "order": "", "pubtime_begin_s": "0", "pubtime_end_s": "0"}
+            fixed = {"search_type": "video", "keyword": self.keyword, "page_size": "20", "order": self.order, "pubtime_begin_s": "0", "pubtime_end_s": "0"}
             if set(args) != {*fixed, "page", "wts", "w_rid"} or any(args[k] != v for k, v in fixed.items()): raise ValueError
             if not re.fullmatch(r"[1-9][0-9]*", args["page"]) or not 1 <= int(args["page"]) <= self.pages: raise ValueError
             if not re.fullmatch(r"[0-9]{1,12}", args["wts"]) or not re.fullmatch(r"[0-9a-f]{32}", args["w_rid"]): raise ValueError

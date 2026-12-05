@@ -75,6 +75,10 @@ def plan_jobs(registry: QueryRegistry, state: dict, now: datetime, policy: dict,
                "vciqCommit": vciq_commit, "configHash": config_hash,
                "upstreamCommit": None if entry["platform"] == "wechat" else upstream_commit,
                "policyVersion": policy["policyVersion"]}
+        # Ordering is an execution policy, not a new query identity. Existing
+        # nextDueAt, leases and platform pauses above remain authoritative.
+        if entry["platform"] != "wechat" and "nativeSearchOrder" in policy:
+            job["searchOrder"] = policy["nativeSearchOrder"]
         jobs.append(job)
     plan = {"schemaVersion": 1, "kind": "job_plan", "generatedAt": stamp,
             "vciqCommit": vciq_commit, "configHash": config_hash,

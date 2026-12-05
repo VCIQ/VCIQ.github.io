@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from workers.mediacrawler import observer
 from workers.mediacrawler.bootstrap_bilibili import bind_and_collect, project_video, wbi_keys
@@ -33,12 +33,14 @@ def auth_data(login=True):
 
 
 class BilibiliBindingTests(unittest.IsolatedAsyncioTestCase):
-    async def binding(self, responses):
+    async def binding(self, responses, *, search_order=None):
         calls, keys_used = [], []
-        module = SimpleNamespace()
+        module = SimpleNamespace(SearchOrderType=SimpleNamespace(
+            DEFAULT=SimpleNamespace(value=""), LAST_PUBLISH=SimpleNamespace(value="pubdate")))
         async def sleep(_): pass
-        def gate_class(obs, keyword, pages, records):
-            return BilibiliGate(obs, keyword, pages, records, client_factory=lambda: MemoryClient(responses, calls), sleep=sleep)
+        def gate_class(obs, keyword, pages, records, *, order):
+            return BilibiliGate(obs, keyword, pages, records, order=order,
+                client_factory=lambda: MemoryClient(responses, calls), sleep=sleep)
         class Client:
             def __init__(self, **kwargs): self.headers = kwargs["headers"]
             async def get_wbi_keys(self): raise AssertionError("uncached keys path")
@@ -50,8 +52,8 @@ class BilibiliBindingTests(unittest.IsolatedAsyncioTestCase):
                 async with module.make_async_client() as client:
                     response = await client.request("GET", url, headers=self.headers)
                 return response.json()["data"]
-            async def search_video_by_keyword(self, keyword, page, page_size, pubtime_begin_s, pubtime_end_s):
-                return await self.get("/x/web-interface/wbi/search/type", {"search_type": "video", "keyword": keyword, "page": page, "page_size": page_size, "order": "", "pubtime_begin_s": pubtime_begin_s, "pubtime_end_s": pubtime_end_s})
+            async def search_video_by_keyword(self, keyword, page, page_size, order, pubtime_begin_s, pubtime_end_s):
+                return await self.get("/x/web-interface/wbi/search/type", {"search_type": "video", "keyword": keyword, "page": page, "page_size": page_size, "order": order.value, "pubtime_begin_s": pubtime_begin_s, "pubtime_end_s": pubtime_end_s})
             async def get_video_info(self, aid):
                 return await self.get("/x/web-interface/view/detail", {"aid": aid}, enable_params_sign=False)
         module.BilibiliClient = Client
@@ -65,11 +67,25 @@ class BilibiliBindingTests(unittest.IsolatedAsyncioTestCase):
         async def cookies(context, urls):
             self.assertEqual(urls, ["https://www.bilibili.com"])
             return "SYNTHETIC_PRIVATE", {}
-        result = await bind_and_collect({"job": inputs()[0]}, Context(), observer,
+        job = inputs()[0]
+        if search_order is not None:
+            job["searchOrder"] = search_order
+        result = await bind_and_collect({"job": job}, Context(), observer,
             client_module=module, utils=SimpleNamespace(convert_browser_context_cookies=cookies),
             anonymize=lambda value: "a" * 64, mask=lambda value: "测***",
             collector=collect_bilibili, gate_class=gate_class)
         return result, calls, keys_used
+
+    async def test_latest_order_reaches_signed_search_without_extra_requests(self):
+        result, calls, keys = await self.binding([MemoryResponse(auth_data()),
+            MemoryResponse({"result": [], "numPages": 0})], search_order="latest")
+        self.assertEqual(result["status"], "empty")
+        self.assertEqual(len(calls), 2)
+        params = parse_qs(urlsplit(calls[1][1]).query, keep_blank_values=True)
+        self.assertEqual(params["order"], ["pubdate"])
+        self.assertEqual(params["page_size"], ["20"])
+        self.assertEqual(params["pubtime_begin_s"], ["0"])
+        self.assertEqual(len(keys), 1)
 
     async def test_binding_auth_sign_search_detail_projection(self):
         responses = [MemoryResponse(auth_data()), MemoryResponse({"result": [{"aid": 123, "bvid": BV}], "numPages": 1}),

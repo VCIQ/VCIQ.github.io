@@ -34,6 +34,14 @@ def stamp() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def search_order(job: dict) -> str:
+    """Old recorded jobs keep relevance; only an explicit job selects latest."""
+    value = job.get("searchOrder", "relevance")
+    if not isinstance(value, str) or value not in {"relevance", "latest"}:
+        raise CollectorError("unsupported", "SEARCH_ORDER_UNSUPPORTED")
+    return value
+
+
 def classify(exc: Exception) -> CollectorError:
     if isinstance(exc, CollectorError):
         return exc

@@ -60,7 +60,10 @@ def response_payload(status, headers, body, observer, *, now=None):
 
 class WeiboGate:
     """A shared API budget across the upstream client's per-request transports."""
-    def __init__(self, observer, keyword, pages, *, client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+    def __init__(self, observer, keyword, pages, *, search_type="1", client_factory=None, sleep=asyncio.sleep, monotonic=time.monotonic):
+        if not isinstance(search_type, str) or search_type not in {"1", "61"}:
+            raise observer.CollectorError("unsupported", "SEARCH_ORDER_UNSUPPORTED")
+        self.search_type = search_type
         self.observer, self.keyword, self.pages = observer, keyword, pages
         self.client_factory, self.sleep, self.monotonic = client_factory, sleep, monotonic
         self.requests, self.next_request = 0, 0.0
@@ -78,7 +81,7 @@ class WeiboGate:
             args = dict(pairs)
             if len(pairs) != 3 or set(args) != {"containerid", "page_type", "page"}:
                 raise ValueError
-            if args["containerid"] != "100103type=1&q=" + self.keyword or args["page_type"] != "searchall":
+            if args["containerid"] != "100103type=" + self.search_type + "&q=" + self.keyword or args["page_type"] != "searchall":
                 raise ValueError
             if not args["page"].isdigit() or not 1 <= int(args["page"]) <= self.pages:
                 raise ValueError

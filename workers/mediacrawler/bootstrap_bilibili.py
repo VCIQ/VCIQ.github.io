@@ -63,7 +63,10 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     job = request["job"]
     if job["platform"] != "bili" or any(c in job["query"]["text"] for c in ",!'()*"):
         raise observer.CollectorError("unsupported", "BILI_QUERY_FILTER_UNSUPPORTED")
-    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"], job["limits"]["maxRecords"])
+    order = (client_module.SearchOrderType.LAST_PUBLISH if observer.search_order(job) == "latest"
+             else client_module.SearchOrderType.DEFAULT)
+    gate = gate_class(observer, job["query"]["text"], job["limits"]["maxSearchPages"],
+                      job["limits"]["maxRecords"], order=order.value)
     gate.before_request = lambda: sibling("request_control").check(observer, platform="bili")
     client_module.make_async_client = gate.factory
     cookie_string, cookie_dict = await utils.convert_browser_context_cookies(context, urls=["https://www.bilibili.com"])
@@ -81,7 +84,8 @@ async def bind_and_collect(request, context, observer, *, client_module=None, ut
     async def cached_keys(): return keys
     client.get_wbi_keys = cached_keys
     async def search(keyword, page):
-        return await client.search_video_by_keyword(keyword=keyword, page=page, page_size=20, pubtime_begin_s=0, pubtime_end_s=0)
+        return await client.search_video_by_keyword(keyword=keyword, page=page, page_size=20,
+            order=order, pubtime_begin_s=0, pubtime_end_s=0)
     async def detail(native):
         gate.allow_detail(native)
         return await client.get_video_info(aid=native)
