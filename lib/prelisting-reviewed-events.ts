@@ -21,16 +21,24 @@ const publication = z.discriminatedUnion("precision", [
 
 const source = z.strictObject({
   id: identifier,
-  platform: z.enum(["official", "weibo"]),
+  platform: z.enum(["official", "publisher_website", "weibo"]),
   role: z.enum(["issuer_original", "media_restatement"]),
-  publisher: publicText(100), title: publicText(220), url: z.string().max(2048),
+  publisher: publicText(100), title: publicText(220), url: publicText(2048),
   publication, observedAt: utcTimestamp,
   evidence: z.strictObject({kind: z.literal("original_page_body"), basis: publicText(500)}),
 }).superRefine((item, ctx) => {
   const valid = item.platform === "official"
     ? item.role === "issuer_original" && /^https:\/\/www\.neuroxess\.com\/news\/[a-z0-9-]+\/$/u.test(item.url)
-    : item.role === "media_restatement" && /^https:\/\/weibo\.com\/2\/detail\/[0-9]+$/u.test(item.url);
+    : item.platform === "publisher_website"
+      ? item.role === "media_restatement" && /^https:\/\/www\.xkb\.com\.cn\/articleDetail\/[1-9][0-9]*$/u.test(item.url)
+        && item.publication.precision === "day"
+      : item.role === "media_restatement" && /^https:\/\/weibo\.com\/2\/detail\/[0-9]+$/u.test(item.url);
   if (!valid) ctx.addIssue({code: "custom", message: "Expected a reviewed original platform URL"});
+  if (item.platform === "publisher_website" && item.publication.precision === "day") {
+    const displayedDate = /^(\d{4}-\d{2}-\d{2})(?: (?:[01][0-9]|2[0-3]):[0-5][0-9])?$/u.exec(item.publication.raw);
+    if (!displayedDate || displayedDate[1] !== item.publication.publishedAt)
+      ctx.addIssue({code: "custom", message: "Publisher date must match its explicit page display"});
+  }
 });
 
 const event = z.strictObject({
@@ -93,8 +101,16 @@ export function parsePrelistingReviewedEvents(input: unknown) {
 
 export type PrelistingReviewedEvent = ReturnType<typeof parsePrelistingReviewedEvents>[number];
 
+export function reviewedEventPlatformLabel(platform: PrelistingReviewedEvent["sources"][number]["platform"]) {
+  const labels = {official: "官网", publisher_website: "媒体网站", weibo: "微博"} as const;
+  return labels[platform];
+}
+
 export function reviewedEventPublicationLabel(value: PrelistingReviewedEvent["sources"][number]["publication"]) {
-  return value.precision === "day"
-    ? `原文发布日期 ${value.publishedAt}`
-    : `原文显示 ${value.raw}；年份未显示，${value.yearContext}年仅为所指事件的上下文`;
+  if (value.precision === "day") {
+    const date = `原文发布日期 ${value.publishedAt}`;
+    return /^\d{4}-\d{2}-\d{2} (?:[01][0-9]|2[0-3]):[0-5][0-9]$/u.test(value.raw)
+      ? `${date}；页面显示 ${value.raw}（时区未标明）` : date;
+  }
+  return `原文显示 ${value.raw}；年份未显示，时区未标明，${value.yearContext}年仅为所指事件的上下文`;
 }

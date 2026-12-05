@@ -11,20 +11,31 @@ Gold data.
 The reviewed event date is **2026-11-16**. The company's original page describes
 the “模拟人生” test environment and four categories of continuous life tasks.
 The Business School magazine Weibo post refers to the November 16 announcement
-and repeats the same task scenarios and selected reported metrics. This supports
-**same-event media restatement**, rather than an independent later experiment.
-This is a comparison of company disclosure and media coverage, not independent
-validation of clinical effectiveness.
+and repeats the same task scenarios and selected reported metrics. Xinkuaibao's
+own news page explicitly displays November 16, 2026 and describes the same
+participant, four categories of tasks, core latency and completion metric.
+The three sources support **same-event media restatement**. This is a comparison
+of company disclosure and media coverage, not independent validation of clinical
+effectiveness, a newly observed follow-up experiment, or proof of verbatim republication.
+The role `issuer_original` identifies the subject company's firsthand disclosure,
+not the earliest publication within that day. The company's page gives no time
+of day, so no ordering between its publication and the publisher's 17:28 is asserted.
 
 | Source | Original URL | Publication evidence |
 | --- | --- | --- |
 | Company original | https://www.neuroxess.com/news/naohukejidazaomonirenshengweilaishiyanchangtuijinnaodiandashujuzhenshiwulishijiemoxingai/ | Both page heading and body explicitly state 2026-11-16; day precision. |
 | Business School magazine on Weibo | https://weibo.com/2/detail/5366190159433181 | Original platform page displays `11-17 10:34`; year and timezone are not displayed. `publishedAt` remains null. The referenced official event supplies 2026 as context only. |
+| Xinkuaibao on its publisher website | https://www.xkb.com.cn/articleDetail/538254 | Original publisher page explicitly displays `2026-11-16 17:28`. `publishedAt` is `2026-11-16` with day precision. The raw local clock is retained without assigning a timezone or converting it to UTC. |
 
-Both originals were opened and their bodies inspected during this review. The
-recorded first observation for this review is **2026-12-05T07:51:59Z**; the review
-record is **2026-12-05T07:53:59Z**. Neither date is backdated to November. This
-does not claim that these URLs were first discovered anywhere on that date.
+The initial two originals were opened and inspected at
+**2026-12-05T07:51:59Z**, with their initial review at **2026-12-05T07:53:59Z**.
+The Xinkuaibao original was first opened and inspected in the supplemental review
+at **2026-12-05T10:48:54Z**; it had previously appeared only as a search lead.
+The existing event ID, event date and `firstObservedAt` remain unchanged.
+The three-source review is recorded at **2026-12-05T10:55:44Z**. The page separately
+shows each source's observation time. These are this-review observations, not
+claims about the first time the URLs were discovered anywhere, and none is
+backdated to the November publication date.
 
 A corroborating Shanghai Securities News original Weibo post was also opened:
 https://weibo.com/2/detail/5365924577148961 . Its retrieved page exposed only a
@@ -39,7 +50,13 @@ requires the original source to supply the event date, matches every secondary
 source to the reviewed relation, rejects duplicate sources and private fields,
 preserves partial platform dates, and keeps observation/review timestamps
 separate. The current URL allowlist is limited to the reviewed NeuroXess official
-news paths and canonical Weibo post URLs; expanding it requires a code review.
+news paths, canonical Weibo post URLs, and HTTPS `www.xkb.com.cn/articleDetail/<positive-numeric-id>`
+publisher pages. Publisher URLs cannot add queries, fragments, host aliases or
+credentials. Publisher evidence must retain an explicit full calendar date whose
+raw display agrees with `publishedAt`; an optional displayed local clock does not
+authorize an invented timezone. The component labels these three platform types
+as company website, publisher website and Weibo. Expanding the allowlist requires
+a code review.
 
 Run the focused checks with:
 
