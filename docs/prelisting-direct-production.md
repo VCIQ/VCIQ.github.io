@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables the 15 previously reviewed
+`config/prelisting_direct_sources.json` enables 16 reviewed
 official routes without adding companies to the independent 104-company
-profile registry. Fourteen routes can yield dated news articles; DeepSeek's
+profile registry. Fifteen routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -21,13 +21,32 @@ VCIQ_CANDIDATE_LEDGER="$VCIQ_PRIVATE_ROOT/current-raw.json" \
 ## Actual request limits
 
 Two companies at most run concurrently. Each reads one fixed HTTPS index and
-at most 8 detail pages (12 for the two original routes), with a one-second
+at most 8 detail pages (12 for the two original routes, 2 for QZB), with a one-second
 inter-request interval. Only observed, exact-host detail links are eligible.
 Requests have a 12-second curl timeout and a 1.5 MB limit; redirects are not
 followed. TLS verification stays enabled. A 403/429 stops remaining requests to
 that source; two consecutive transport failures also stop it. Index/detail
 date conflicts, unknown publishers, ambiguous bodies and missing exact company
 identity are held. The window is 45 days, with future dates excluded.
+
+The Gong blog's observed listing URL ends in `/`, while its detail page declares
+the otherwise identical canonical without that slash. That exact variant is
+accepted only for this route. Other canonical paths, domains, query strings,
+fragments and conflicting canonical values are still held; the existing fetched
+body checks for genuinely different alias paths remain required.
+
+QZB (泉智博) is registered as `prelisting-direct-qzb` in the `observation`
+parser family. It uses only the first `/news/` index page and exact-host,
+explicitly dated detail links. Visible index/detail dates and JSON-LD publication,
+headline, publisher, author and page identity must agree. A URL date cannot fill
+a missing or month-only publication field. The 2026-12-05 bounded validation
+found 10 old index links and no eligible link in the 45-day window. Two historical
+details validated the parser; neither becomes a new production article. This
+zero applies only to the observed first-index scope, not every archive page.
+The [route evidence note](prelisting-observation-route.md) records response hashes,
+the independent company identity evidence and the investor domain-link cache
+limitation. Normal production runs fetch a new index; they never import those
+historical receipts or their counts.
 
 Historical research JSON, route-only examples, parent-company context and
 manual samples are not consumed by this adapter. The audit modules supply pure

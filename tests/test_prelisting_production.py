@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from tools import crawl_articles as crawler
 from tools import prelisting_direct_sources as direct
+from tests import test_prelisting_direct_observation as qzb_fixture
 
 
 class RawLedger:
@@ -34,10 +35,58 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 15)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 14)
-        self.assertEqual(len({s["company"] for s in self.specs}), 15)
+        self.assertEqual(len(self.specs), 16)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 15)
+        self.assertEqual(len({s["company"] for s in self.specs}), 16)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
+
+    def test_qzb_registered_route_reaches_parser_raw_ledger_and_identity_gate(self):
+        spec = next(s for s in self.specs if s["kind"] == "qzb")
+        self.assertEqual((spec["company"], spec["family"], spec["sector"], spec["trackSlug"]),
+                         ("泉智博", "observation", "机器人", "track-6l9y0y"))
+        calls, ledger = [], RawLedger()
+        def get(url):
+            calls.append(url)
+            html = qzb_fixture.index() if url == spec["indexUrl"] else qzb_fixture.detail()
+            return html, {"status": "ok", "http": "200"}
+        with patch.object(direct, "utc_now", return_value="2026-12-05T10:00:00+00:00"):
+            articles, status = direct.collect_one(spec, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual(calls, ["https://www.motorevo.cn/news/", qzb_fixture.url()])
+        self.assertEqual([status[k] for k in ("discovered", "detailAttempted", "detailFetchSucceeded", "detailParsedAccepted")], [1, 1, 1, 1])
+        self.assertEqual(status["scanScope"], "first-index-page-bounded")
+        self.assertEqual(status["accepted"], 1)
+        article = articles[0]
+        self.assertEqual(article["sourceId"], "prelisting-direct-qzb")
+        self.assertEqual(article["company"], "泉智博")
+        self.assertEqual(crawler.validate_article(article), [])
+        self.assertTrue(direct.verified_company_attribution(article))
+        self.assertEqual(ledger.rows[0][1]["company_matches"], ["泉智博"])
+        self.assertTrue(ledger.rows[0][1]["detail_fetch_succeeded"])
+        self.assertEqual(ledger.rows[0][0][3], article["source"]["url"])
+        self.assertNotIn("canonicalEventId", article)
+        self.assertNotIn("goldEligible", article)
+        forged = copy.deepcopy(article)
+        forged["source"]["url"] = forged["publicationDateEvidence"]["sourceUrl"] = "https://example.org/news/2026-11-20-1.html"
+        self.assertFalse(direct.verified_company_attribution(forged))
+        forged = copy.deepcopy(article)
+        forged["company"] = "沐创集成电路"
+        self.assertFalse(direct.verified_company_attribution(forged))
+
+    def test_qzb_historical_index_creates_no_current_candidate_or_detail_request(self):
+        spec = next(s for s in self.specs if s["kind"] == "qzb")
+        html = qzb_fixture.index(qzb_fixture.card("2026-06-15", 2) + qzb_fixture.card("2026-05-20", 3))
+        calls, ledger = [], RawLedger()
+        def get(url):
+            calls.append(url)
+            self.assertEqual(url, spec["indexUrl"], "old detail must never be requested")
+            return html, {"status": "ok", "http": "200"}
+        articles, status = direct.collect_one(spec, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual((articles, ledger.rows, calls), ([], [], [spec["indexUrl"]]))
+        self.assertEqual(status["status"], "empty")
+        self.assertEqual(status["scanScope"], "first-index-page-bounded")
+        self.assertTrue(status["discoveryComplete"])
+        self.assertEqual(status["indexSummary"]["indexOutsideWindow"], 2)
+        self.assertEqual([status[k] for k in ("discovered", "detailAttempted", "detailFetchSucceeded", "detailParsedAccepted", "accepted")], [0, 0, 0, 0, 0])
 
     def test_actual_details_have_independent_stage_counters_and_raw_identities(self):
         get, calls = self.fetcher()

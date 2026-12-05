@@ -101,10 +101,14 @@ def children(page, node, predicate):
     return [n for n in page.nodes if is_inside(n, node) and predicate(n)]
 
 
-def canonical(page, url):
+def canonical(page, url, *, trailing_slash_equivalent=False):
     links = {n.attrs.get("href") for n in page.nodes
              if n.tag == "link" and n.attrs.get("rel") == "canonical"}
-    return links == {url}
+    # The observed Gong listing has a trailing slash while the fetched page's
+    # canonical omits it. Only this exact one-character variant is equivalent;
+    # another path, host, query or multiple canonical values remain rejected.
+    return links == {url} or (trailing_slash_equivalent and url.endswith("/")
+                              and links == {url[:-1]})
 
 
 def meta(page, prop, attribute="property"):
@@ -179,7 +183,7 @@ def gong_verify(row, html, as_of):
     days = [n.text for n in p.nodes if heading is not None and n.parent is heading
             and "text-gray-500" in n.classes and CN_DATE.fullmatch(n.text)]
     day = cn_day(days[0]) if len(days) == 1 else None
-    if not canonical(p, url) or meta(p, "author", "name") != "共绩算力团队":
+    if not canonical(p, url, trailing_slash_equivalent=True) or meta(p, "author", "name") != "共绩算力团队":
         return {**out, "status": "held", "reason": "canonical_or_publisher_mismatch"}
     if not title or title != row["indexTitle"] or not day or day != row["indexDate"]:
         return {**out, "status": "held", "reason": "index_detail_metadata_conflict"}
