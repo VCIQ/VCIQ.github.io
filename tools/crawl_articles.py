@@ -2124,7 +2124,8 @@ def merge_articles(
     article_candidate_ledger.record_stage(
         "canonical-url-dedup", [*existing, *incoming], list(merged.values())
     )
-    if article_candidate_ledger.ACTIVE.get() is not None:
+    if (article_candidate_ledger.ACTIVE.get() is not None
+            or article_candidate_ledger.PASSIVE_ACTIVE.get() is not None):
         for row in [*existing, *incoming]:
             url = row.get("source", {}).get("url")
             if url and normalize_url(url) in merged:
@@ -2617,7 +2618,7 @@ def _selected_groups(source: str) -> tuple[str, ...]:
     return (source,)
 
 
-def main() -> int:
+def _main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--source",
@@ -2676,7 +2677,8 @@ def main() -> int:
                         from .prelisting_direct_sources import crawl_all as crawl_prelisting
                     except ImportError:
                         from prelisting_direct_sources import crawl_all as crawl_prelisting
-                    items, statuses, group_errors = crawl_prelisting(ledger=raw_ledger)
+                    items, statuses, group_errors = crawl_prelisting(
+                        ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get())
                 elif group == "feeds":
                     items, statuses, group_errors = _crawl_config_group(
                         config.get("feeds", []), user_agent
@@ -2704,6 +2706,7 @@ def main() -> int:
                 errors.append(f"{group}: {type(exc).__name__}: {exc}")
 
     article_candidate_ledger.RAW_ACTIVE.reset(raw_token)
+    article_candidate_ledger.observe_crawl_accepted(incoming)
     ledger = None
     if args.offline:
         merged = merge_articles([], existing_articles)
@@ -2758,6 +2761,18 @@ def main() -> int:
     if not args.offline and not incoming:
         return 1
     return 0
+
+
+def main() -> int:
+    try:
+        from .full_refresh_candidate_audit import observe_phase
+    except ImportError:
+        from full_refresh_candidate_audit import observe_phase
+    enabled = sys.argv[1:] in ([], ["--source", "all"], ["--source=all"])
+    with observe_phase("core", OUTPUT_PATH, enabled=enabled) as observer:
+        result = _main()
+        observer.complete(result)
+        return result
 
 
 if __name__ == "__main__":

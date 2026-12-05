@@ -153,7 +153,7 @@ class SummaryWorkflowPublicationTests(unittest.TestCase):
         paths = writer.split("DATA_PATHS=(", 1)[1].split(")", 1)[0]
         self.assertIn("public/data/prelisting_collection_summary.json", paths)
         before, after = writer.split('git rebase "$target_ref"', 1)
-        report = "python -m tools.prelisting_collection_report"
+        report = "python -m tools.full_refresh_candidate_audit summary"
         self.assertLess(before.index(report), before.index("SEMANTIC_JSON="))
         self.assertLess(after.index("python tools/finalize_full_refresh.py"), after.index(report))
         self.assertLess(after.index(report), after.index('git add "${DATA_PATHS[@]}"'))
