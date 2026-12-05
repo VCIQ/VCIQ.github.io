@@ -164,9 +164,6 @@ jobs:
       queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 65
-    env:
-      # Private evidence is temporary on this runner, never an Actions artifact.
-      VCIQ_FULL_AUDIT_DIR: ${{ runner.temp }}/vciq-full-audit-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -270,6 +267,9 @@ jobs:
       - name: Start a clean full-source status ledger
         if: steps.locked-base.outputs.current == 'true'
         run: |
+          # Export for this step; GITHUB_ENV carries it to the two producers.
+          export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-full-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" >> "$GITHUB_ENV"
           python -m tools.full_refresh_candidate_audit init
           python tools/prepare_full_refresh.py
       - name: Crawl core, tracking, professional media, X and WeChat sources

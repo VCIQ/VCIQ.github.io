@@ -51,8 +51,6 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      VCIQ_FULL_AUDIT_DIR: ${{ runner.temp }}/vciq-full-audit-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,6 +91,8 @@ jobs:
           python tools/tracking_source_governance.py --check
       - name: Start clean source ledger
         run: |
+          export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-full-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          echo "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" >> "$GITHUB_ENV"
           python -m tools.full_refresh_candidate_audit init
           python tools/prepare_full_refresh.py
       - name: Crawl every configured public source family

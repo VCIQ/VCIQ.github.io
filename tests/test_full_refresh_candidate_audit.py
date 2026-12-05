@@ -355,6 +355,17 @@ class PassiveAuditTests(unittest.TestCase):
 
 
 class FullAuditWorkflowTests(unittest.TestCase):
+    def test_runner_private_directory_is_initialized_in_a_running_step_not_job_context(self):
+        for name in ("scheduled-sync.yml", "validate-full-source-refresh.yml"):
+            text = (Path(__file__).resolve().parents[1] / ".github/workflows" / name).read_text()
+            with self.subTest(workflow=name):
+                self.assertNotIn("${{ runner.temp }}", text)
+                setup = 'export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-full-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"'
+                propagate = 'echo "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" >> "$GITHUB_ENV"'
+                self.assertLess(text.index(setup), text.index(propagate))
+                self.assertLess(text.index(propagate), text.index("python -m tools.full_refresh_candidate_audit init"))
+                self.assertEqual(text.count("VCIQ_FULL_AUDIT_PHASE:"), 2)
+
     def test_only_real_crawls_enable_passive_phase_and_final_writes_reconcile(self):
         text = (Path(__file__).resolve().parents[1] / ".github/workflows/scheduled-sync.yml").read_text()
         self.assertEqual(text.count("VCIQ_FULL_AUDIT_PHASE:"), 2)
