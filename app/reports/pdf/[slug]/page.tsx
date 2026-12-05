@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { FavoriteButton } from "@/components/favorite-button";
 import { companies } from "@/lib/catalog-data";
 import {
-  formatReportFileSize,
+  excludedResearchReportBySlug,
+  getResearchReportLinks,
   researchReportBySlug,
-  researchReports,
+  researchReportSlugs,
 } from "@/lib/research-report-data";
 import styles from "./reader.module.css";
 
@@ -15,7 +16,7 @@ export const dynamicParams = false;
 const coreCompanySlugs = new Set(companies.map((company) => company.slug));
 
 export function generateStaticParams() {
-  return researchReports.map((report) => ({ slug: report.slug }));
+  return researchReportSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const report = researchReportBySlug.get(slug);
   return {
-    title: report ? `${report.title} · PDF 阅读` : "研报 PDF 阅读",
+    title: report ? `${report.title} · 研报原文` : "研报索引说明",
     description: report?.summary,
   };
 }
@@ -38,7 +39,20 @@ export default async function ResearchReportPdfReader({
 }) {
   const { slug } = await params;
   const report = researchReportBySlug.get(slug);
-  if (!report) notFound();
+  if (!report) {
+    const excluded = excludedResearchReportBySlug.get(slug);
+    if (!excluded) notFound();
+    return (
+      <main className={styles.page}>
+        <section className={styles.reader}>
+          <h1>该条目已移出研报索引</h1>
+          <p>{excluded.reason}</p>
+          <Link href="/reports">返回研究报告</Link>
+        </section>
+      </main>
+    );
+  }
+  const links = getResearchReportLinks(report);
 
   const companyHref =
     report.companySlug && coreCompanySlugs.has(report.companySlug)
@@ -59,7 +73,7 @@ export default async function ResearchReportPdfReader({
         <div className={styles.titleRow}>
           <div>
             <p className="eyebrow">
-              {report.reportType} · {report.publishedAt}
+              {report.reportType} · {report.publishedAt || "发布日期待核实"}
             </p>
             <h1>{report.title}</h1>
             <p>{report.summary}</p>
@@ -78,7 +92,7 @@ export default async function ResearchReportPdfReader({
                 sources: [
                   {
                     name: report.sourceName,
-                    url: report.sourcePageUrl,
+                    url: links.source,
                     level: "原始材料",
                   },
                 ],
@@ -86,12 +100,12 @@ export default async function ResearchReportPdfReader({
                 ...(report.companyName ? { company: report.companyName } : {}),
               }}
             />
-            <a href={report.localPdfUrl} download>
-              下载归档 PDF
-            </a>
-            <a href={report.sourcePageUrl} target="_blank" rel="noreferrer">
-              查看原始来源
-            </a>
+            {links.original && <a href={links.original} target="_blank" rel="noopener noreferrer">
+              打开原文 PDF ↗
+            </a>}
+            {links.source && <a href={links.source} target="_blank" rel="noopener noreferrer">
+              查看原始来源 ↗
+            </a>}
           </div>
         </div>
         <dl className={styles.meta}>
@@ -112,37 +126,31 @@ export default async function ResearchReportPdfReader({
             <dd>{report.sector}</dd>
           </div>
           <div>
-            <dt>文件大小</dt>
-            <dd>{formatReportFileSize(report.fileSizeBytes)}</dd>
+            <dt>访问方式</dt>
+            <dd>来源网站原文</dd>
           </div>
           <div>
-            <dt>归档时间</dt>
-            <dd>{report.archivedAt.slice(0, 10)}</dd>
+            <dt>索引时间</dt>
+            <dd>{report.indexedAt.slice(0, 10)}</dd>
           </div>
         </dl>
       </header>
 
-      <section className={styles.reader}>
-        <iframe
-          src={`${report.localPdfUrl}#view=FitH`}
-          title={`${report.title} PDF`}
-          loading="eager"
-        />
-        <div className={styles.fallback}>
-          <p>浏览器无法内嵌显示时，可直接打开或下载 PDF。</p>
-          <a href={report.localPdfUrl} target="_blank" rel="noreferrer">
-            在新窗口打开 PDF
-          </a>
-        </div>
+      <section className={styles.reader} aria-labelledby="original-report-heading">
+        <h2 id="original-report-heading">前往来源阅读</h2>
+        <p>本站保留报告摘要与原文入口。点击上方链接后，可在来源网站阅读或下载文件。</p>
+        <p>第三方可能调整地址或访问要求；原文打不开时，可尝试来源页{links.alternatives.length ? "或下方备用原文" : ""}。</p>
+        {links.alternatives.length > 0 && <ul>
+          {links.alternatives.map((url, index) => <li key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer">备用原文 {index + 1} ↗</a>
+          </li>)}
+        </ul>}
       </section>
 
       <footer className={styles.footer}>
         <p>
-          本站保存的是公开可直接下载的原始 PDF 副本，未修改报告正文。报告版权、观点和免责声明归原作者及发布机构所有；内容仅用于资料检索与研究记录，不构成投资建议。
+          原始文件由来源网站提供。报告版权、观点和免责声明归原作者及发布机构所有；内容仅用于资料检索与研究记录，不构成投资建议。
         </p>
-        <a href={report.originalPdfUrl} target="_blank" rel="noreferrer">
-          原始 PDF 地址
-        </a>
       </footer>
     </main>
   );

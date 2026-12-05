@@ -4,6 +4,7 @@ import rawResearchReports from "@/public/data/research_reports.json";
 import { canonicalTracksForItem } from "@/lib/canonical-sector-assignment";
 import { getChannelDocumentUpdateItems } from "@/lib/channel-documents";
 import { resolveArticleCompanyEntities } from "@/lib/company-entity-registry";
+import { safeReportExternalUrl } from "@/lib/research-report-data";
 import {
   normalizeChannelUpdateDate,
   type ChannelUpdateDatePrecision,
@@ -132,6 +133,7 @@ type ResearchReportRecord = {
   sourcePageUrl?: string;
   originalPdfUrl?: string;
   archivedAt?: string;
+  indexedAt?: string;
 };
 
 type ResearchReportPayload = {
@@ -743,8 +745,8 @@ function institutionsDirectory(): ChannelUpdateDirectory {
 
 function reportsDirectory(): ChannelUpdateDirectory {
   const items = researchReportsPayload.reports.map((report) => {
-    const href = report.originalPdfUrl || report.sourcePageUrl || "";
-    const orderingDate = report.archivedAt || report.publishedAt;
+    const href = safeReportExternalUrl(report.originalPdfUrl) || safeReportExternalUrl(report.sourcePageUrl);
+    const orderingDate = report.indexedAt || report.archivedAt || report.publishedAt;
     const normalizedDate = normalizeChannelUpdateDate(
       orderingDate,
       researchReportsPayload.generatedAt,
@@ -766,7 +768,7 @@ function reportsDirectory(): ChannelUpdateDirectory {
   });
   return {
     title: "研报更新目录",
-    description: "新归档的公开研报与 PDF 原文，仅按记录前的绿色报告类型标签筛选。",
+    description: "新收录的公开研报摘要与原文链接，仅按记录前的绿色报告类型标签筛选。",
     generatedAt: researchReportsPayload.generatedAt,
     items: dedupeAndSort([
       ...getChannelDocumentUpdateItems("reports"),

@@ -1,24 +1,170 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from tools import crawl_research_reports as reports
 from tools import research_report_adapters as adapters
 
 
 class ResearchReportCrawlerTests(unittest.TestCase):
+    def company(self):
+        return {"slug": "joby", "name": "Joby Aviation", "ticker": "JOBY", "market": "美股", "sector": "商业航天"}
+
+    def record(self, slug="old", url="https://example.com/report.pdf", **overrides):
+        return {
+            "id": slug, "slug": slug, "title": "Joby Annual Report", "publishedAt": "2025-12-01",
+            "companySlug": "joby", "originalPdfUrl": url, "sourcePageUrl": "https://example.com/reports",
+            "indexedAt": "2026-12-04T00:00:00+00:00", "storageMode": "external", **overrides,
+        }
+
     def test_parse_jsonp(self):
         payload = reports.parse_json_or_jsonp(
             b'callback({"data":[{"infoCode":"AP1"}]});'
         )
         self.assertEqual(payload["data"][0]["infoCode"], "AP1")
 
-    def test_pdf_validation_rejects_html(self):
-        with self.assertRaises(ValueError):
-            reports.validate_pdf(b"<html>login required</html>" * 100)
+    def test_link_builders_do_not_request_pdf_or_invent_publication_date(self):
+        with patch.object(reports, "request_bytes", side_effect=AssertionError("PDF download attempted")):
+            public = reports.build_public_report({"url": "https://example.com/report.pdf", "title": "Annual report", "sourcePageUrl": "https://example.com/reports"}, self.company())
+            eastmoney = reports.build_eastmoney_report({"infoCode": "AP123", "title": "公司深度研究"}, self.company())
+        self.assertEqual(public["sourcePageUrl"], "https://example.com/reports")
+        self.assertEqual(public["publishedAt"], "")
+        for record in (public, eastmoney):
+            self.assertEqual(record["storageMode"], "external")
+            self.assertNotIn("localPdfUrl", record)
+            self.assertNotIn("fileSizeBytes", record)
 
-    def test_pdf_validation_accepts_pdf_markers(self):
-        body = b"%PDF-1.7\n" + (b"0" * 2048) + b"\n%%EOF"
-        reports.validate_pdf(body)
+    def test_discovery_rejects_pdf_url_before_network_access(self):
+        with patch.object(reports, "urlopen") as network:
+            with self.assertRaises(reports.PdfDownloadDisabled):
+                reports.request_bytes("https://example.com/report.PDF?x=1")
+        network.assert_not_called()
+
+    def test_discovery_rejects_pdf_headers_without_reading_body(self):
+        response = MagicMock()
+        response.headers = {"Content-Type": "application/pdf"}
+        response.geturl.return_value = "https://example.com/download"
+        response.__enter__.return_value = response
+        with patch.object(reports, "urlopen", return_value=response):
+            with self.assertRaises(reports.PdfDownloadDisabled):
+                reports.request_bytes("https://example.com/download")
+        response.read.assert_not_called()
+
+    def test_discovery_stops_after_pdf_signature_when_headers_are_wrong(self):
+        response = MagicMock()
+        response.headers = {"Content-Type": "text/html"}
+        response.geturl.return_value = "https://example.com/download"
+        response.read.return_value = b"%PDF-1.7\n"
+        response.__enter__.return_value = response
+        with patch.object(reports, "urlopen", return_value=response):
+            with self.assertRaises(reports.PdfDownloadDisabled):
+                reports.request_bytes("https://example.com/download")
+        self.assertEqual(response.read.call_count, 1)
+
+    def test_duplicate_content_preserves_both_routes_and_original_urls(self):
+        first = self.record(contentGitBlobSha1="a" * 40, localPdfUrl="/research-reports/old.pdf", archivedAt="2026-12-01T00:00:00Z")
+        second = self.record("other", "https://example.com/alternate.pdf", contentGitBlobSha1="a" * 40)
+        merged = reports.deduplicate_reports([first, second])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual({merged[0]["slug"], *merged[0]["aliases"]}, {"old", "other"})
+        self.assertEqual({merged[0]["originalPdfUrl"], *merged[0]["alternatePdfUrls"]}, {first["originalPdfUrl"], second["originalPdfUrl"]})
+        self.assertNotIn("localPdfUrl", merged[0])
+        self.assertNotIn("archivedAt", merged[0])
+        self.assertIn("localPdfUrl", first)  # Pure migration must not mutate caller data.
+        self.assertEqual(reports.deduplicate_reports(merged), merged)
+
+    def test_shared_company_source_page_is_not_a_duplicate(self):
+        records = [self.record(), self.record("other", "https://example.com/report-2024.pdf")]
+        self.assertEqual(len(reports.deduplicate_reports(records)), 2)
+
+    def test_new_source_page_keeps_known_publication_metadata(self):
+        new = self.record(publishedAt="")
+        previous = self.record(publishedAt="2025-12-01", fileSizeBytes=2048)
+        merged = reports.deduplicate_reports([new, previous])[0]
+        self.assertEqual(merged["sourcePageUrl"], "https://example.com/reports")
+        self.assertEqual(merged["publishedAt"], "2025-12-01")
+        self.assertEqual(merged["fileSizeBytes"], 2048)
+
+    def test_url_identity_preserves_signed_query_parameters(self):
+        self.assertEqual(reports.canonical_url("https://EXAMPLE.com/a.pdf?sig=one#page=2"), "https://example.com/a.pdf?sig=one")
+        records = [self.record(url="https://example.com/a.pdf?sig=one"), self.record("other", "https://example.com/a.pdf?sig=two")]
+        self.assertEqual(len(reports.deduplicate_reports(records)), 2)
+        self.assertEqual(reports.canonical_url("javascript:alert(1)"), "")
+        self.assertEqual(reports.canonical_url("https://user:secret@example.com/a.pdf"), "")
+
+    def test_company_window_eviction_keeps_old_reader_aliases(self):
+        old = self.record(aliases=["older-bookmark"])
+        new = [self.record(f"new-{i}", f"https://example.com/new-{i}.pdf", publishedAt="2026-12-04") for i in range(3)]
+        with patch.object(reports, "fetch_eastmoney_reports", return_value=[]), patch.object(reports, "discover_public_pdf_candidates", return_value=[]):
+            with patch.object(reports, "build_public_report", side_effect=new):
+                current, _ = reports.crawl_company(self.company(), "", "", [{"url": r["originalPdfUrl"]} for r in new], [old])
+        self.assertNotIn("old", {r["slug"] for r in current})
+        active, history = reports.retain_reader_history(current, [old])
+        self.assertEqual(len(active), 3)
+        self.assertEqual(history[0]["slug"], "old")
+        self.assertIn("older-bookmark", history[0]["aliases"])
+
+    def test_global_window_eviction_and_removed_company_keep_reader_routes(self):
+        old = self.record()
+        other_company = self.record("removed-company", "https://example.com/removed.pdf", companySlug="removed")
+        new = [self.record(f"new-{i}", f"https://example.com/new-{i}.pdf") for i in range(48)]
+        active, history = reports.retain_reader_history(new, [old, other_company])
+        self.assertEqual(len(active), 48)
+        self.assertEqual({r["slug"] for r in history}, {"old", "removed-company"})
+
+    def test_history_keeps_unique_routes_and_only_short_metadata(self):
+        old = self.record("pinned", indexedAt="2020-01-01T00:00:00Z", summary="x" * 1000)
+        newer = [self.record(f"history-{i}", f"https://example.com/{i}.pdf") for i in range(110)]
+        _, history = reports.retain_reader_history([], [old, *newer])
+        self.assertEqual(len(history), 111)
+        pinned = next(r for r in history if r["slug"] == "pinned")
+        self.assertLessEqual(len(pinned["summary"]), 400)
+
+    def test_index_budget_failure_preserves_the_complete_previous_index(self):
+        with tempfile.TemporaryDirectory() as folder:
+            index = Path(folder) / "index.json"
+            previous = '{"reports": [{"slug": "old-reader"}]}\n'
+            index.write_text(previous)
+            with patch.multiple(reports, INDEX_PATH=index, MAX_REPORT_INDEX_BYTES=100):
+                with self.assertRaisesRegex(ValueError, "previous index preserved"):
+                    reports.write_report_index({"historicalReports": [self.record(summary="x" * 200)]})
+            self.assertEqual(index.read_text(), previous)
+
+    def test_refresh_retains_old_routes_without_creating_pdf_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            config = root / "tracking.json"
+            index = root / "research_reports.json"
+            config.write_text(json.dumps({"listedCompanies": []}))
+            index.write_text(json.dumps({"reports": [self.record(aliases=["old-alias"], localPdfUrl="/research-reports/old.pdf")], "preservedSlugs": ["old", "old-alias"]}))
+            with patch.multiple(reports, CONFIG_PATH=config, INDEX_PATH=index), patch.object(reports, "load_company_websites", return_value={}), patch.object(reports, "load_official_websites", return_value={}), patch.object(reports, "load_curated_pdf_candidates", return_value={}), patch.object(reports, "load_sec_ticker_map", return_value={}), patch.object(reports, "load_local_cik_map", return_value={}), patch.object(reports, "request_bytes", side_effect=AssertionError("Unexpected download")):
+                self.assertEqual(reports.main(), 0)
+            result = json.loads(index.read_text())
+            self.assertEqual(result["reports"], [])
+            self.assertEqual(result["historicalReports"][0]["slug"], "old")
+            self.assertEqual(result["historicalReports"][0]["aliases"], ["old-alias"])
+            self.assertNotIn("localPdfUrl", result["historicalReports"][0])
+            self.assertEqual(result["archiveBytes"], 0)
+            self.assertEqual(list(root.rglob("*.pdf")), [])
+
+    def test_wrd_wildlife_false_positive_is_rejected(self):
+        url = "https://tpwd.texas.gov/publications/pwdforms/media/pwd_980_l2000_wildlife_resource_document.pdf"
+        self.assertIsNone(reports.external_report(self.record(url=url, title="WRD form")))
+        with self.assertRaises(ValueError):
+            reports.build_public_report({"url": url, "title": "WRD form"}, self.company())
+
+    def test_embedded_json_title_uses_report_filename(self):
+        title = adapters.clean_report_title('"filingDate":1745798400000,"snapshotUrl":"https://example.com/thumb.png"', "https://example.com/rxrxannualreport2024.pdf", "Recursion Pharmaceuticals")
+        self.assertEqual(title, "Recursion Pharmaceuticals 2024 Annual Report")
+
+    def test_unknown_date_is_not_the_refresh_date(self):
+        for parser in (reports.parse_date, adapters.parse_date):
+            self.assertEqual(parser(""), "")
+            self.assertEqual(parser("annual report"), "")
+            self.assertEqual(parser("2026-99-44"), "")
+            self.assertEqual(parser("2026/12/04"), "2026-12-04")
 
     def test_normalizes_a_share_company(self):
         company = reports.normalize_company(

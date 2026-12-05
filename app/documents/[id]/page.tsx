@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { FavoriteButton } from "@/components/favorite-button";
 import {
   channelDocumentTypeLabel,
-  getAllChannelDocuments,
+  getChannelDocumentRouteIds,
   getChannelDocumentById,
   type ChannelDocumentRecord,
 } from "@/lib/channel-documents";
@@ -27,7 +27,7 @@ const CHANNEL_LINKS: Record<ChannelDocumentRecord["channel"], [string, string]> 
 const PREVIEW_CHAR_LIMIT = 30000;
 
 export function generateStaticParams() {
-  return getAllChannelDocuments().map((record) => ({ id: record.id }));
+  return getChannelDocumentRouteIds().map((id) => ({ id }));
 }
 
 export async function generateMetadata({

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  formatReportFileSize,
+  getResearchReportLinks,
   type ResearchReportAsset,
 } from "@/lib/research-report-data";
 import styles from "./research-report-library.module.css";
@@ -43,7 +43,7 @@ export function ResearchReportLibrary({
     return (
       <div className={styles.empty}>
         <strong>公开 PDF 研报正在建立索引</strong>
-        <p>定时任务只归档无需登录、可直接下载且通过 PDF 校验的原文。</p>
+        <p>索引保留报告摘要与原文链接，点击后前往发布方网站阅读。</p>
       </div>
     );
   }
@@ -72,7 +72,7 @@ export function ResearchReportLibrary({
               </button>
             ))}
           </div>
-          <small>显示 {filtered.length} / {reports.length} 份已归档 PDF</small>
+          <small>显示 {filtered.length} / {reports.length} 份研报索引</small>
         </div>
       )}
 
@@ -83,7 +83,7 @@ export function ResearchReportLibrary({
             className={styles.card}
             key={report.id}
             data-intelligence-item="true"
-            data-intelligence-href={report.originalPdfUrl || report.sourcePageUrl}
+            data-intelligence-href={getResearchReportLinks(report).original || getResearchReportLinks(report).source}
             data-intelligence-title={report.title}
             data-intelligence-summary={report.summary}
             data-intelligence-type={report.reportType}
@@ -103,7 +103,7 @@ export function ResearchReportLibrary({
           >
             <div className={styles.cardTop}>
               <span data-intelligence-type>{report.reportType}</span>
-              <small>{report.publishedAt}</small>
+              <small>{report.publishedAt || "发布日期待核实"}</small>
             </div>
             <h3 data-intelligence-title>{report.title}</h3>
             <p data-intelligence-summary>{report.summary}</p>
@@ -114,8 +114,8 @@ export function ResearchReportLibrary({
               <span data-intelligence-tag>{report.sector}</span>
             </div>
             <div className={styles.cardBottom}>
-              <span>{formatReportFileSize(report.fileSizeBytes)}</span>
-              <strong>站内阅读 PDF →</strong>
+              <span>原文链接</span>
+              <strong>摘要与原文入口 →</strong>
             </div>
           </Link>
         ))}
@@ -123,7 +123,7 @@ export function ResearchReportLibrary({
 
       {!filtered.length && (
         <div className={styles.empty}>
-          <strong>没有匹配的已归档 PDF</strong>
+          <strong>没有匹配的研报索引</strong>
           <p>更换公司、代码或报告类型继续检索。</p>
         </div>
       )}

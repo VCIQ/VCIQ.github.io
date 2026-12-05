@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 import { crc32, deflateRawSync } from "node:zlib";
 
@@ -6,7 +9,12 @@ import {
   buildChannelDocumentPath,
   channelDocumentToUpdateItem,
   createChannelDocumentId,
+  deduplicateChannelDocuments,
   detectChannelDocumentFileType,
+  getAllChannelDocuments,
+  getChannelDocumentById,
+  getChannelDocumentRouteIds,
+  getChannelDocumentUpdateItems,
   normalizeChannelDocuments,
   safeChannelDocumentFileName,
   type ChannelDocumentRecord,
@@ -147,6 +155,85 @@ test("normalizeChannelDocuments tolerates malformed payloads", () => {
   assert.deepEqual(normalizeChannelDocuments(null).documents, []);
   assert.deepEqual(normalizeChannelDocuments("junk").documents, []);
   assert.equal(normalizeChannelDocuments({ generatedAt: "无效" }).generatedAt, "");
+});
+
+test("document content hashes are normalized only when they are valid SHA-256", () => {
+  const hash = "aB".repeat(32);
+  const payload = normalizeChannelDocuments({
+    documents: [
+      { ...validRecord, fileSha256: hash },
+      { ...validRecord, id: "doc-invalid-hash", fileSha256: "same title" },
+    ],
+  });
+  assert.equal(payload.documents[0].fileSha256, hash.toLowerCase());
+  assert.equal(payload.documents[1].fileSha256, undefined);
+});
+
+test("document lists collapse identical hashes and retain the original import", () => {
+  const original = { ...validRecord, fileSha256: "a".repeat(64) };
+  const duplicate = {
+    ...original,
+    id: "doc-reimport",
+    title: "再次导入",
+    filePath: "data/uploads/technology/reimport.pdf",
+    uploadedAt: "2026-07-27T12:00:00.000Z",
+  };
+  const unique = deduplicateChannelDocuments([duplicate, original]);
+  assert.deepEqual(unique.map((record) => record.id), [original.id]);
+});
+
+test("shared file paths deduplicate even if a legacy record has no hash", () => {
+  const duplicate = {
+    ...validRecord,
+    id: "doc-same-path",
+    fileSha256: "a".repeat(64),
+    uploadedAt: "2026-07-27T12:00:00.000Z",
+  };
+  assert.deepEqual(
+    deduplicateChannelDocuments([duplicate, validRecord]).map((record) => record.id),
+    [validRecord.id],
+  );
+});
+
+test("matching titles and sizes do not merge distinct document contents", () => {
+  const first = { ...validRecord, fileSha256: "a".repeat(64) };
+  const edition = {
+    ...first,
+    id: "doc-another-edition",
+    filePath: "data/uploads/technology/another-edition.pdf",
+    fileSha256: "b".repeat(64),
+  };
+  assert.equal(deduplicateChannelDocuments([first, edition]).length, 2);
+  // A single file may intentionally belong to more than one channel.
+  assert.equal(deduplicateChannelDocuments([
+    first,
+    { ...first, id: "doc-reports-placement", channel: "reports" },
+  ]).length, 2);
+});
+
+test("consolidated uploads preserve all legacy reader routes and unique report cards", () => {
+  const original = getChannelDocumentById("doc-20260726-144246-7god");
+  const duplicate = getChannelDocumentById("doc-20260726-145150-ihp4");
+  assert.ok(original);
+  assert.ok(duplicate);
+  assert.equal(duplicate.filePath, original.filePath);
+  assert.equal(duplicate.fileSha256, original.fileSha256);
+  assert.ok(getChannelDocumentRouteIds().includes(original.id));
+  assert.ok(getChannelDocumentRouteIds().includes(duplicate.id));
+  assert.equal(getAllChannelDocuments().length, 3);
+  const cards = getChannelDocumentUpdateItems("reports");
+  assert.ok(cards.some((card) => card.id === original.id));
+  assert.ok(!cards.some((card) => card.id === duplicate.id));
+});
+
+test("every legacy document route resolves to its retained content and verified hash", () => {
+  for (const id of getChannelDocumentRouteIds()) {
+    const record = getChannelDocumentById(id);
+    assert.ok(record, id);
+    const file = readFileSync(path.join(process.cwd(), "public", record.filePath));
+    assert.equal(file.length, record.fileSize, id);
+    assert.equal(createHash("sha256").update(file).digest("hex"), record.fileSha256, id);
+  }
 });
 
 test("channelDocumentToUpdateItem renders the summary above the file link", () => {
