@@ -128,6 +128,14 @@ def parse_date(value: Any) -> str:
         return ""
 
 
+def sec_annual_report_title(company_name: str, report_date: Any = "") -> str:
+    """Use the filing's report period, never its filing date or PDF filename."""
+    year = parse_date(report_date)[:4]
+    return " ".join(part for part in (
+        company_name, year, "Annual Report to Security Holders (ARS)"
+    ) if part)
+
+
 def aliases(company: dict[str, str]) -> list[str]:
     values = [company.get("name", ""), company.get("ticker", "")]
     if company.get("market") == "港股":
@@ -444,6 +452,7 @@ def discover_sec_candidates(
     documents = recent.get("primaryDocument") or []
     accessions = recent.get("accessionNumber") or []
     dates = recent.get("filingDate") or []
+    report_dates = recent.get("reportDate") or []
     descriptions = recent.get("primaryDocDescription") or []
     items: list[dict[str, str]] = []
     for index, form in enumerate(forms):
@@ -455,14 +464,26 @@ def discover_sec_candidates(
         form = clean(form, 30)
         if form not in {"ARS", "DEF 14A", "425", "8-K", "6-K", "20-F"}:
             continue
-        accession = re.sub(r"\D", "", str(accessions[index]))
+        accession_number = clean(accessions[index], 40)
+        if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession_number):
+            continue
+        accession = accession_number.replace("-", "")
         url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession}/{document}"
         description = clean(descriptions[index] if index < len(descriptions) else "", 240)
         date = clean(dates[index] if index < len(dates) else "", 40)
+        report_date = report_dates[index] if index < len(report_dates) else ""
+        title = description or f"{company['name']} {form} {date}"
+        if form == "ARS" and description.casefold() in {"", "ars"}:
+            title = sec_annual_report_title(company["name"], report_date)
         items.append(
             {
-                "title": description or f"{company['name']} {form} {date}",
+                "title": title,
                 "url": url,
+                "sourcePageUrl": (
+                    f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/"
+                    f"{accession}/{accession_number}-index.html"
+                ),
+                "secForm": form,
                 "description": f"SEC {form} · {company['name']}",
                 "publishedAt": parse_date(date),
             }

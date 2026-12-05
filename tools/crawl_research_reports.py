@@ -38,6 +38,7 @@ try:
         discover_sec_candidates,
         discover_web_candidates,
         clean_report_title,
+        sec_annual_report_title,
         is_rejected_text,
         load_sec_ticker_map,
     )
@@ -46,12 +47,14 @@ except ModuleNotFoundError:  # direct execution: python tools/crawl_research_rep
         discover_sec_candidates,
         discover_web_candidates,
         clean_report_title,
+        sec_annual_report_title,
         is_rejected_text,
         load_sec_ticker_map,
     )
 
 try:
     from tools.research_report_registry import (
+        VERIFIED_SEC_REPORT_METADATA,
         load_curated_pdf_candidates,
         load_local_cik_map,
         load_official_websites,
@@ -59,6 +62,7 @@ try:
     )
 except ModuleNotFoundError:  # direct execution
     from research_report_registry import (
+        VERIFIED_SEC_REPORT_METADATA,
         load_curated_pdf_candidates,
         load_local_cik_map,
         load_official_websites,
@@ -148,6 +152,32 @@ def canonical_url(value: str) -> str:
         return ""
 
 
+def normalize_report_metadata(report: dict[str, Any]) -> dict[str, Any]:
+    """Repair verified SEC metadata for both new and retained external links."""
+    result = dict(report)
+    original = canonical_url(result.get("originalPdfUrl", ""))
+    metadata = VERIFIED_SEC_REPORT_METADATA.get(original, {})
+    if metadata:
+        result["title"] = sec_annual_report_title(
+            result.get("companyName", ""), metadata["reportDate"]
+        )
+        result["reportType"] = "年度报告"
+        result["sourcePageUrl"] = canonical_url(metadata["sourcePageUrl"])
+
+    alternatives: list[str] = []
+    for values in (result.get("alternatePdfUrls", []), metadata.get("alternatePdfUrls", [])):
+        if not isinstance(values, list):
+            continue
+        for raw in values:
+            url = canonical_url(raw)
+            if url and url != original and url not in alternatives:
+                alternatives.append(url)
+    result.pop("alternatePdfUrls", None)
+    if alternatives:
+        result["alternatePdfUrls"] = alternatives
+    return result
+
+
 def external_report(report: dict[str, Any]) -> dict[str, Any] | None:
     """Migrate retained records too, so a refresh cannot restore local PDF paths."""
     original = canonical_url(report.get("originalPdfUrl", ""))
@@ -159,6 +189,7 @@ def external_report(report: dict[str, Any]) -> dict[str, Any] | None:
     result["indexedAt"] = result.pop("archivedAt", "") or result.get("indexedAt") or datetime.now(timezone.utc).isoformat(timespec="seconds")
     result.update(storageMode="external", originalPdfUrl=original, sourcePageUrl=source or original)
     result["title"] = clean_report_title(result.get("title", ""), original or source, result.get("companyName", ""))
+    result = normalize_report_metadata(result)
     result["summary"] = clean_text(result.get("summary", ""), 1000).replace("点击进入站内 PDF 阅读。", "通过原文链接前往来源网站阅读。")
     if not report_is_relevant(result):
         return None
@@ -660,25 +691,31 @@ def source_name_from_url(url: str) -> str:
 
 
 def build_public_report(
-    candidate: dict[str, str], company: dict[str, str]
+    candidate: dict[str, Any], company: dict[str, str]
 ) -> dict[str, Any]:
     url = canonical_url(candidate["url"])
     if not url:
         raise ValueError("report must have an HTTPS original URL")
     if is_rejected_text(f"{candidate.get('title', '')} {candidate.get('description', '')} {url}"):
         raise ValueError("unrelated document is not a research report")
+    # A verified same-filing mirror must hash to the established SEC identity,
+    # even when public-web discovery finds it before the original SEC record.
+    for original, metadata in VERIFIED_SEC_REPORT_METADATA.items():
+        if any(url == canonical_url(mirror) for mirror in metadata.get("alternatePdfUrls", [])):
+            url = original
+            break
     digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:20]
     slug = f"public-{digest}"
     title = clean_report_title(candidate.get("title", ""), url, company["name"])
     institution = source_name_from_url(url)
-    return {
+    return normalize_report_metadata({
         "id": slug,
         "slug": slug,
         "title": title,
         "publishedAt": parse_date(candidate.get("publishedAt", "")),
         "institution": institution,
         "analysts": [],
-        "reportType": classify_report(title),
+        "reportType": "年度报告" if candidate.get("secForm") == "ARS" else classify_report(title),
         "companySlug": company["slug"],
         "companyName": company["name"],
         "ticker": company["ticker"],
@@ -690,9 +727,10 @@ def build_public_report(
         "sourceName": institution,
         "sourcePageUrl": canonical_url(candidate.get("sourcePageUrl", "")) or url,
         "originalPdfUrl": url,
+        "alternatePdfUrls": candidate.get("alternatePdfUrls", []),
         "storageMode": "external",
         "indexedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    }
+    })
 
 
 def report_is_relevant(report: dict[str, Any]) -> bool:

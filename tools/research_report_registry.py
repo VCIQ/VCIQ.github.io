@@ -19,8 +19,52 @@ RESEARCH_SOURCE_OVERRIDES = {
     "recursion": "https://ir.recursion.com/financials/sec-filings/default.aspx",
     "mobileye": "https://ir.mobileye.com/financials/sec-filings/default.aspx",
     "aurora": "https://ir.aurora.tech/financials/sec-filings/default.aspx",
-    "joby": "https://investors.jobyaviation.com/financials/sec-filings/default.aspx",
+    "joby": "https://ir.jobyaviation.com/sec-filings/annual-reports",
 }
+
+# Report periods and filing pages verified from official HTML on 2026-12-04.
+# Key by the original SEC document URL to preserve IDs and avoid substituting a
+# different annual filing. This does not populate the discovery candidate quota.
+# Joby's report period is also confirmed by its SEC accession filing index;
+# its IR annual-reports page links the same accession and PDF filename.
+VERIFIED_SEC_REPORT_METADATA: dict[str, dict[str, Any]] = {
+    "https://www.sec.gov/Archives/edgar/data/1838359/000110465926048583/tm2531363d2_ars.pdf": {
+        "reportDate": "2025-12-31",
+        "sourcePageUrl": "https://investors.rigetti.com/sec-filings/sec-filing/ars/0001104659-26-048583"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1910139/000110465926048124/tm261059d3_ars.pdf": {
+        "reportDate": "2025-12-31",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1910139/000110465926048124/0001104659-26-048124-index.htm"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000315/joby-2026xars.pdf": {
+        "reportDate": "2025-12-31",
+        "sourcePageUrl": "https://ir.jobyaviation.com/sec-filings/annual-reports",
+        "alternatePdfUrls": [
+            "https://ir.jobyaviation.com/sec-filings/all-sec-filings/content/0001819848-26-000315/joby-2026xars.pdf"
+        ]
+    },
+    "https://www.sec.gov/Archives/edgar/data/1819994/000162828026023926/rklb2025formarsa.pdf": {
+        "reportDate": "2025-12-31",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026023926/0001628280-26-023926-index.htm"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1819994/000162828025034793/rklb2024arsfiling.pdf": {
+        "reportDate": "2024-12-31",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025034793/0001628280-25-034793-index.html"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1838359/000110465925038965/tm2510034d2_ars.pdf": {
+        "reportDate": "2024-12-31",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1838359/000110465925038965/0001104659-25-038965-index.html"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1910139/000110465925039012/tm252523d6_ars.pdf": {
+        "reportDate": "2024-12-28",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1910139/000110465925039012/0001104659-25-039012-index.html"
+    },
+    "https://www.sec.gov/Archives/edgar/data/1819994/000095017024047596/2023_ars_filing.pdf": {
+        "reportDate": "2023-12-31",
+        "sourcePageUrl": "https://www.sec.gov/Archives/edgar/data/1819994/000095017024047596/0000950170-24-047596-index.htm"
+    }
+}
+
 
 # Verified direct URLs from the corresponding HKEX listed-company title pages.
 # These are used only when the dynamic title-search page cannot expose its links
