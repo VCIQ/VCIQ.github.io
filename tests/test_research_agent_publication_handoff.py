@@ -17,7 +17,7 @@ class ResearchAgentPublicationHandoffTest(unittest.TestCase):
             "Refresh public intelligence every two hours",
             "Refresh public intelligence",
             "Refresh venture profiles",
-            "Refresh all listed-company research PDFs",
+            "Refresh listed-company research links",
             "Refresh institution rankings",
             "Refresh STAR Market investors",
         ):
