@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "pipelineVersion": "automation-control-plane-v1",
-  "generatedAt": "2026-12-05T11:31:46Z",
-  "overallStatus": "stale",
+  "generatedAt": "2026-12-05T11:48:34Z",
+  "overallStatus": "degraded",
   "summary": {
     "jobCount": 10,
-    "healthyJobs": 9,
+    "healthyJobs": 8,
     "staleJobs": 1,
     "missingJobs": 0,
-    "degradedJobs": 0,
+    "degradedJobs": 1,
     "unknownJobs": 0,
     "artifactCount": 19,
     "freshnessWarningJobs": 0,
@@ -33,13 +33,13 @@
         {
           "path": "public/data/articles.json",
           "status": "healthy",
-          "ageHours": 0.07,
+          "ageHours": 0.35,
           "dataTimestamp": "2026-12-05T11:27:39Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-05T06:43:20Z",
-      "runAgeHours": 4.81
+      "runAgeHours": 5.09
     },
     {
       "jobId": "tracking-entity-discovery",
@@ -59,13 +59,13 @@
         {
           "path": "public/data/source_health.json",
           "status": "healthy",
-          "ageHours": 0.12,
+          "ageHours": 0.4,
           "dataTimestamp": "2026-12-05T11:24:48Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-11-29T00:20:55Z",
-      "runAgeHours": 155.18
+      "runAgeHours": 155.46
     },
     {
       "jobId": "public-intelligence-full-refresh",
@@ -85,55 +85,55 @@
         {
           "path": "public/data/articles.json",
           "status": "healthy",
-          "ageHours": 0.07,
+          "ageHours": 0.35,
           "dataTimestamp": "2026-12-05T11:27:39Z"
         },
         {
           "path": "public/data/listed_company_disclosures.json",
           "status": "healthy",
-          "ageHours": 0.23,
+          "ageHours": 0.51,
           "dataTimestamp": "2026-12-05T11:17:41Z"
         },
         {
           "path": "public/data/market_profiles.json",
           "status": "healthy",
-          "ageHours": 0.07,
+          "ageHours": 0.35,
           "dataTimestamp": "2026-12-05T11:27:39Z"
         },
         {
           "path": "public/data/people.json",
           "status": "healthy",
-          "ageHours": 0.04,
+          "ageHours": 0.32,
           "dataTimestamp": "2026-12-05T11:29:28Z"
         },
         {
           "path": "public/data/person_research_agenda.json",
           "status": "healthy",
-          "ageHours": 0.04,
+          "ageHours": 0.32,
           "dataTimestamp": "2026-12-05T11:29:28Z"
         },
         {
           "path": "public/data/person_research_queue.json",
           "status": "healthy",
-          "ageHours": 0.04,
+          "ageHours": 0.32,
           "dataTimestamp": "2026-12-05T11:29:28Z"
         },
         {
           "path": "public/data/person_research_outcomes.json",
           "status": "healthy",
-          "ageHours": 0.04,
+          "ageHours": 0.32,
           "dataTimestamp": "2026-12-05T11:29:28Z"
         },
         {
           "path": "public/data/source_health.json",
           "status": "healthy",
-          "ageHours": 0.12,
+          "ageHours": 0.4,
           "dataTimestamp": "2026-12-05T11:24:48Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-05T11:31:46Z",
-      "runAgeHours": 0.0
+      "runAgeHours": 0.28
     },
     {
       "jobId": "venture-profile-refresh",
@@ -155,13 +155,13 @@
         {
           "path": "public/data/venture_profiles.json",
           "status": "healthy",
-          "ageHours": 2.15,
+          "ageHours": 2.43,
           "dataTimestamp": "2026-12-05T09:22:55Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-05T09:24:57Z",
-      "runAgeHours": 2.11
+      "runAgeHours": 2.39
     },
     {
       "jobId": "institution-data-layers",
@@ -183,25 +183,25 @@
         {
           "path": "public/data/institution_entities.json",
           "status": "healthy",
-          "ageHours": 2963.53,
+          "ageHours": 2963.81,
           "dataTimestamp": "2026-08-04T00:00:00Z"
         },
         {
           "path": "public/data/institution_events.json",
           "status": "healthy",
-          "ageHours": 3.54,
+          "ageHours": 3.82,
           "dataTimestamp": "2026-12-05T07:59:13Z"
         },
         {
           "path": "public/data/institution_equity_relationships.json",
           "status": "healthy",
-          "ageHours": 39.35,
+          "ageHours": 39.63,
           "dataTimestamp": "2026-12-03T20:10:42Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-05T08:41:11Z",
-      "runAgeHours": 2.84
+      "runAgeHours": 3.12
     },
     {
       "jobId": "star-market-investor-refresh",
@@ -221,13 +221,13 @@
         {
           "path": "public/data/star_market_investors.json",
           "status": "healthy",
-          "ageHours": 39.35,
+          "ageHours": 39.63,
           "dataTimestamp": "2026-12-03T20:10:42Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-03T20:24:53Z",
-      "runAgeHours": 39.11
+      "runAgeHours": 39.39
     },
     {
       "jobId": "source-performance-review",
@@ -249,13 +249,13 @@
         {
           "path": "public/data/source_performance_review.json",
           "status": "healthy",
-          "ageHours": 91.86,
+          "ageHours": 92.14,
           "dataTimestamp": "2026-12-01T15:39:59Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-01T16:28:27Z",
-      "runAgeHours": 91.06
+      "runAgeHours": 91.34
     },
     {
       "jobId": "research-agent-daily",
@@ -271,37 +271,37 @@
       "timeoutMinutes": 18.0,
       "failurePolicy": "retain-last-good",
       "qualityGate": "research-agent-evidence-contract",
-      "status": "healthy",
-      "lastCompletedAt": "2026-12-05T10:21:36Z",
+      "status": "degraded",
+      "lastCompletedAt": "2026-12-05T11:48:34Z",
       "artifacts": [
         {
           "path": "public/data/research_agent_daily.json",
-          "status": "healthy",
-          "ageHours": 1.54,
-          "dataTimestamp": "2026-12-05T09:59:12Z"
+          "status": "degraded",
+          "ageHours": 0.0,
+          "dataTimestamp": "2026-12-05T11:48:31Z"
         },
         {
           "path": "public/data/research_agent_snapshot.json",
-          "status": "healthy",
-          "ageHours": 1.54,
-          "dataTimestamp": "2026-12-05T09:59:12Z"
+          "status": "degraded",
+          "ageHours": 0.0,
+          "dataTimestamp": "2026-12-05T11:48:31Z"
         },
         {
           "path": "public/data/innovation_capital_thesis_memory.json",
-          "status": "healthy",
-          "ageHours": 1.17,
-          "dataTimestamp": "2026-12-05T10:21:35Z"
+          "status": "degraded",
+          "ageHours": 0.0,
+          "dataTimestamp": "2026-12-05T11:48:31Z"
         },
         {
           "path": "public/data/native_research_results.json",
-          "status": "healthy",
-          "ageHours": 1.17,
-          "dataTimestamp": "2026-12-05T10:21:36Z"
+          "status": "degraded",
+          "ageHours": 0.0,
+          "dataTimestamp": "2026-12-05T11:48:34Z"
         }
       ],
-      "freshnessStatus": "healthy",
-      "lastSuccessfulRunAt": "2026-12-05T10:21:36Z",
-      "runAgeHours": 1.17
+      "freshnessStatus": "degraded",
+      "lastSuccessfulRunAt": "2026-12-05T11:48:34Z",
+      "runAgeHours": 0.0
     },
     {
       "jobId": "native-event-research",
@@ -321,13 +321,13 @@
         {
           "path": "public/data/native_research_reports.json",
           "status": "healthy",
-          "ageHours": 1619.42,
+          "ageHours": 1619.7,
           "dataTimestamp": "2026-09-29T00:06:49Z"
         }
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-09-29T00:06:49Z",
-      "runAgeHours": 1619.42
+      "runAgeHours": 1619.7
     },
     {
       "jobId": "pages-deploy",
@@ -351,7 +351,7 @@
       ],
       "freshnessStatus": "healthy",
       "lastSuccessfulRunAt": "2026-12-05T11:31:46Z",
-      "runAgeHours": 0.0
+      "runAgeHours": 0.28
     }
   ]
 }
