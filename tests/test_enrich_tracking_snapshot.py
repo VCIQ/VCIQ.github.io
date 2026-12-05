@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import copy
+import json
 import unittest
 
 from tools import enrich_tracking_snapshot as enrichment
+from tools import prelisting_direct_sources as prelisting
 
 
 class TrackingSnapshotEnrichmentTests(unittest.TestCase):
@@ -141,6 +144,96 @@ class TrackingSnapshotEnrichmentTests(unittest.TestCase):
         self.assertEqual(
             enriched["trackCoverage"]["fusion"]["completedSources"], 0
         )
+
+
+class VerifiedPrelistingTrackEnrichmentTests(unittest.TestCase):
+    """Regression captured from the real 2026-12-05 retained Elibot payload.
+
+    Only the public article metadata and existing collection fingerprints are
+    included. The tests neither fetch the source nor create collection evidence.
+    """
+
+    def setUp(self):
+        self.config = json.loads(enrichment.TRACKING_PATH.read_text(encoding="utf-8"))
+        self.article = {
+            "id": "prelisting-direct-elibot-a0ba7efc47cbfbda",
+            "sourceId": "prelisting-direct-elibot",
+            "title": "喷手招不到，产线停不起：一台机器人接下喷涂车间最脏的活",
+            "summary": "艾利特机器人官网收录《喷手招不到，产线停不起：一台机器人接下喷涂车间最脏的活》。发布日期与正文已经本轮读取核对，详情见原文。",
+            "type": "公司动态", "region": "中国", "sector": "机器人", "company": "艾利特机器人",
+            "publishedAt": "2026-11-26", "importance": 76,
+            "source": {"name": "艾利特机器人 官方动态", "url": "https://www.elibot.com/about/news/198",
+                "level": "官方披露", "platform": "官方网站", "sourceRole": "primary", "evidenceGrade": "B"},
+            "trackSlugs": ["robotics"],
+            "publicationDateEvidence": {"method": "index_and_detail", "publishedAt": "2026-11-26",
+                "sourceUrl": "https://www.elibot.com/about/news/198"},
+            "collectionEvidence": {"adapter": "prelisting-direct-v1", "observedAt": "2026-12-05T07:58:00+00:00",
+                "bodySha256": "4cc667f9a472a1adc19dceaa2eb8bcd643f44b65637ac36f714292048589a426",
+                "bodyLength": 1179,
+                "htmlSha256": "9f8513d42268071c5df9f07c57cc7d73569c05d2e861563a85b6003189e1d278",
+                "originIndependence": "unverified", "contentRelation": "company_publication"},
+        }
+
+    def assign(self, article=None, config=None):
+        article = self.article if article is None else article
+        tracks = enrichment.enabled_tracks(self.config if config is None else config)
+        return enrichment.assign_track_slugs([article], tracks)
+
+    def test_actual_retained_article_reaches_robotics_and_registered_priority_group(self):
+        self.assertTrue(prelisting.verified_company_attribution(self.article))
+        self.article["trackSlugs"] = ["track-6l9y0y", "unregistered-injected-track"]
+        counts = self.assign()
+        self.assertEqual(self.article["trackSlugs"], ["robotics", "track-jq5v2n"])
+        self.assertEqual(counts["matched:robotics"], 1)
+        self.assertEqual(counts.get("backfilled:robotics", 0), 0)
+        self.assertEqual(counts["matched:track-jq5v2n"], 1)
+        self.assertEqual(counts["backfilled:track-jq5v2n"], 1)
+
+    def test_missing_or_wrong_host_evidence_cannot_preserve_claimed_group(self):
+        for problem in ("missing", "wrong-host"):
+            with self.subTest(problem=problem):
+                article = copy.deepcopy(self.article)
+                article["trackSlugs"] = ["track-jq5v2n"]
+                if problem == "missing":
+                    article.pop("collectionEvidence")
+                else:
+                    article["source"]["url"] = "https://example.org/about/news/198"
+                    article["publicationDateEvidence"]["sourceUrl"] = article["source"]["url"]
+                counts = self.assign(article)
+                self.assertEqual(article["trackSlugs"], ["robotics"])
+                self.assertNotIn("matched:track-jq5v2n", counts)
+                self.assertNotIn("backfilled:track-jq5v2n", counts)
+
+    def test_ordinary_shared_company_rule_stays_unchanged(self):
+        self.article["sourceId"] = "ordinary-robotics-media"
+        self.article["trackSlugs"] = ["track-jq5v2n"]
+        counts = self.assign()
+        self.assertEqual(self.article["trackSlugs"], ["robotics"])
+        self.assertEqual(counts, {"matched:robotics": 1})
+
+    def test_existing_term_match_and_verified_route_count_once(self):
+        config = copy.deepcopy(self.config)
+        priority = next(track for track in config["tracks"] if track["slug"] == "track-jq5v2n")
+        priority["keywords"] = [*priority.get("keywords", []), "喷涂车间"]
+        first = self.assign(config=config)
+        second = self.assign(config=config)
+        self.assertEqual(first, second)
+        self.assertEqual(self.article["trackSlugs"].count("track-jq5v2n"), 1)
+        self.assertEqual(first["matched:track-jq5v2n"], 1)
+        self.assertEqual(first["backfilled:track-jq5v2n"], 1)
+
+    def test_verified_route_does_not_restore_a_disabled_or_unbound_group(self):
+        for changed in ("disabled", "company-removed"):
+            with self.subTest(changed=changed):
+                config = copy.deepcopy(self.config)
+                priority = next(track for track in config["tracks"] if track["slug"] == "track-jq5v2n")
+                if changed == "disabled":
+                    priority["enabled"] = False
+                else:
+                    priority["sampleCompanies"].remove("艾利特机器人")
+                article = copy.deepcopy(self.article)
+                self.assign(article, config)
+                self.assertNotIn("track-jq5v2n", article["trackSlugs"])
 
 
 if __name__ == "__main__":

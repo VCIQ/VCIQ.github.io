@@ -91,7 +91,9 @@ class FrequentRefreshWorkflowTests(unittest.TestCase):
     def test_real_crawl_refreshes_and_commits_source_health(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("tools/update_source_health.py", text)
-        self.assertIn("HEALTH_PATHS=(public/data/source_health.json)", text)
+        health_paths = text.split("HEALTH_PATHS=(", 1)[1].split(")", 1)[0]
+        self.assertIn("public/data/source_health.json", health_paths)
+        self.assertIn("public/data/prelisting_collection_summary.json", health_paths)
         self.assertIn(
             'git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"',
             text,

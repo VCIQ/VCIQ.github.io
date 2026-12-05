@@ -84,6 +84,7 @@ jobs:
             tools/migrate_article_entities.py \
             tools/enrich_tracking_snapshot.py \
             tools/snapshot_retention.py \
+            tools/prelisting_collection_report.py \
             tools/update_source_health.py \
             tools/run_pipeline.py \
             tools/build_pipeline_health.py
@@ -92,6 +93,9 @@ jobs:
             tests.test_snapshot_retention \
             tests.test_frequent_refresh_workflow \
             tests.test_frequent_refresh_retention_workflow \
+            tests.test_prelisting_collection_report \
+            tests.test_prelisting_summary_refresh \
+            tests.test_prelisting_display_verification \
             tests.test_frequent_refresh_audit \
             tests.test_frequent_refresh_due \
             tests.test_star_vc_watchlist_bridge \
@@ -180,6 +184,16 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          refresh_prelisting_collection_summary() {
+            local evidence_args=()
+            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ] && [ -n "${VCIQ_CANDIDATE_LEDGER:-}" ]; then
+              # Runtime reconciliation is not the private committed/archive
+              # finalizer or successful-push evidence below.
+              evidence_args=(--raw-ledger "$VCIQ_CANDIDATE_LEDGER")
+            fi
+            python -m tools.prelisting_collection_report "${evidence_args[@]}" \
+              --public-output public/data/prelisting_collection_summary.json
+          }
           prepare_private_candidate_publication() {
             if [ "$VCIQ_ROLLING_RETENTION_ENABLED" != "true" ]; then
               return
@@ -214,7 +228,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ARTICLE_PATHS=(public/data/articles.json)
           REVIEW_PATHS=(config/innovation_listing_candidate_review_queue.json)
-          HEALTH_PATHS=(public/data/source_health.json)
+          HEALTH_PATHS=(public/data/source_health.json public/data/prelisting_collection_summary.json)
           CONTROL_PATHS=(
             public/data/data_lineage.json
             public/data/pipeline_health.json
@@ -229,6 +243,7 @@ jobs:
           python tools/run_pipeline.py finalize \
             public-intelligence-frequent-refresh \
             --quality-gate passed
+          refresh_prelisting_collection_summary
 
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
           git add "${REVIEW_PATHS[@]}"
@@ -276,6 +291,7 @@ jobs:
             python tools/run_pipeline.py finalize \
               public-intelligence-frequent-refresh \
               --quality-gate passed
+            refresh_prelisting_collection_summary
             git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
             git add "${REVIEW_PATHS[@]}"
             if ! git diff --cached --quiet; then

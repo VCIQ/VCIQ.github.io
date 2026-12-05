@@ -1,0 +1,180 @@
+import copy
+import json
+import unittest
+from datetime import date
+from unittest.mock import patch
+
+from tools import crawl_articles as crawler
+from tools import prelisting_direct_sources as direct
+
+
+class RawLedger:
+    def __init__(self):
+        self.rows = []
+
+    def raw(self, *args, **kwargs):
+        self.rows.append((args, kwargs))
+
+
+class ProductionTests(unittest.TestCase):
+    day = date(2026, 12, 5)
+    fixture = direct.legacy.ShadowTests
+
+    def setUp(self):
+        self.specs = direct.load_registry()
+        self.nano = next(s for s in self.specs if s["kind"] == "nano")
+
+    def fetcher(self, detail=None):
+        calls = []
+        def get(url):
+            calls.append(url)
+            return (self.fixture.index if url == self.nano["indexUrl"] else
+                    self.fixture.article if detail is None else detail), {"status": "ok", "http": "200"}
+        return get, calls
+
+    def test_registry_only_approved_routes_and_no_catalog_mutation(self):
+        before = (direct.ROOT / "config/company_registry.json").read_bytes()
+        self.assertEqual(len(self.specs), 15)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 14)
+        self.assertEqual(len({s["company"] for s in self.specs}), 15)
+        self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
+
+    def test_actual_details_have_independent_stage_counters_and_raw_identities(self):
+        get, calls = self.fetcher()
+        ledger = RawLedger()
+        articles, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual([status[k] for k in ("discovered", "detailAttempted", "detailFetchSucceeded", "detailParsedAccepted")], [1, 1, 1, 1])
+        article = articles[0]
+        args, kwargs = ledger.rows[0]
+        self.assertEqual(args[3], article["source"]["url"])
+        self.assertEqual(args[5]["id"], article["id"])
+        self.assertTrue(kwargs["detail_fetch_succeeded"])
+        self.assertEqual(kwargs["company_matches"], ["微纳核芯"])
+        self.assertEqual(article["publishedAt"], "2026-11-17")
+        self.assertNotIn("canonicalEventId", article)
+        self.assertNotIn("goldEligible", article)
+        self.assertEqual(crawler.validate_article(article), [])
+
+    def test_date_conflict_is_fetched_but_not_accepted(self):
+        get, _ = self.fetcher(self.fixture.article.replace("2026-11-17", "2026-11-18"))
+        ledger = RawLedger()
+        articles, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual(articles, [])
+        self.assertEqual(status["detailFetchSucceeded"], 1)
+        self.assertEqual(status["detailParsedAccepted"], 0)
+        self.assertEqual(status["status"], "partial")
+        self.assertTrue(ledger.rows[0][1]["detail_fetch_succeeded"])
+
+    def test_dated_company_profile_is_not_new_event_news(self):
+        get, _ = self.fetcher(self.fixture.article.replace("微纳核芯完成股份制改造", "微纳核芯公司简介"))
+        ledger = RawLedger()
+        articles, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual(articles, [])
+        self.assertEqual(status["detailFetchSucceeded"], 1)
+        self.assertEqual(status["rejectedByReason"], {"evergreen_company_profile": 1})
+        self.assertTrue(ledger.rows[0][1]["detail_fetch_succeeded"])
+        # Also migrate already ingested profile-like rows at the shared gate.
+        checked = direct.legacy.verify("微纳核芯", "nano", {"url": self.fixture.detail, "indexDate": "2026-11-17"}, self.fixture.article, self.day)
+        article = direct.make_article(self.nano, checked, "2026-12-05T08:00:00+00:00")
+        article["title"] = "微纳核芯公司简介"
+        self.assertEqual(crawler.repair_media_company_attribution([article]), [])
+
+    def test_index_failure_is_unknown_discovery_and_never_reads_history(self):
+        with patch.object(direct, "discover", side_effect=AssertionError("must not parse history")):
+            articles, status = direct.collect_one(self.nano, self.day,
+                get=lambda _: (None, {"status": "access_limited", "http": "429"}))
+        self.assertEqual(articles, [])
+        self.assertEqual(status["status"], "error")
+        self.assertFalse(status["discoveryComplete"])
+        self.assertEqual(status["detailAttempted"], 0)
+
+    def test_access_limit_immediately_stops_other_details(self):
+        rows = [{"url": self.fixture.detail.replace("67", str(i)), "indexDate": "2026-11-17"} for i in (67, 68, 69)]
+        calls, ledger = [], RawLedger()
+        def get(url):
+            calls.append(url)
+            return (self.fixture.index, {"status": "ok"}) if len(calls) == 1 else (None, {"status": "access_limited", "http": "429"})
+        with patch.object(direct, "discover", return_value=(rows, {"withinWindow": 3, "datedDetailUrls": 3})):
+            articles, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None, ledger=ledger)
+        self.assertEqual(articles, [])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(status["discovered"], 3)
+        self.assertEqual(status["detailAttempted"], 1)
+        self.assertEqual([r[1]["detail_fetch_succeeded"] for r in ledger.rows], [False, None, None])
+
+    def test_two_transport_errors_stop_without_retry_storm(self):
+        rows = [{"url": self.fixture.detail.replace("67", str(i)), "indexDate": "2026-11-17"} for i in (67, 68, 69)]
+        calls = []
+        def get(url):
+            calls.append(url)
+            return (self.fixture.index, {"status": "ok"}) if len(calls) == 1 else (None, {"status": "fetch_error", "http": "500"})
+        with patch.object(direct, "discover", return_value=(rows, {"withinWindow": 3, "datedDetailUrls": 3})):
+            _, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(status["detailAttempted"], 2)
+
+    def test_outside_window_is_not_downloaded_or_counted_as_current_article(self):
+        index = self.fixture.index.replace("2026-11-17", "2026-07-17")
+        calls = []
+        def get(url):
+            calls.append(url)
+            return index, {"status": "ok"}
+        articles, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        self.assertEqual(articles, [])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(status["discovered"], 0)
+        self.assertEqual(status["indexSummary"]["outsideWindow"], 1)
+
+    def test_changelog_update_dates_do_not_become_article_dates(self):
+        deep = next(s for s in self.specs if s["kind"] == "deep")
+        section = {"url": direct.fourth.DEEP + "#时间-2026-12-01", "title": "DeepSeek update", "updateDate": "2026-12-01",
+                   "bodySha256": "a" * 64, "htmlSha256": "b" * 64, "receiptType": "official_dated_changelog_section"}
+        with patch.object(direct.fourth, "deep_sections", return_value=([section], {"status": "complete_bounded_scan"})):
+            articles, status = direct.collect_one(deep, self.day, get=lambda _: ("new fetched HTML", {"status": "ok"}))
+        self.assertEqual(articles, [])
+        self.assertFalse(status["articleEligible"])
+        self.assertEqual(status["datedSectionCount"], 1)
+        self.assertEqual(status["accepted"], 0)
+        self.assertNotIn("publishedAt", status["datedSections"][0])
+        self.assertIn("#时间", status["datedSections"][0]["url"])
+
+    def test_repost_is_not_marked_independent_or_primary(self):
+        get, _ = self.fetcher()
+        articles, _ = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        verified = direct.legacy.verify("微纳核芯", "nano", {"url": self.fixture.detail, "indexDate": "2026-11-17"}, self.fixture.article, self.day)
+        verified["originHint"] = "已注明的媒体"
+        article = direct.make_article(self.nano, verified, direct.utc_now())
+        self.assertEqual(article["source"]["sourceRole"], "corroboration")
+        self.assertEqual(article["collectionEvidence"]["contentRelation"], "repost")
+        self.assertEqual(article["collectionEvidence"]["originIndependence"], "unverified")
+
+    def test_repeated_fresh_requests_keep_stable_id_and_last_good_history(self):
+        get, calls = self.fetcher()
+        first, status = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        second, _ = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        self.assertEqual(len(calls), 4)
+        self.assertEqual(first[0]["id"], second[0]["id"])
+        previous = copy.deepcopy(first[0])
+        previous["id"] += "-old"
+        previous["title"] += "旧动态"
+        previous["source"]["url"] += "0"
+        status["status"] = "partial"
+        merged = crawler.replace_source_batches([previous], first, [status])
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(len(crawler.replace_source_batches(merged, second, [status])), 2)
+
+    def test_explicit_disable_still_removes_source(self):
+        get, _ = self.fetcher()
+        rows, _ = direct.collect_one(self.nano, self.day, get=get, sleep=lambda _: None)
+        self.assertEqual(crawler.replace_source_batches(rows, [], [{"id": self.nano["id"], "status": "disabled"}]), [])
+
+    def test_full_and_frequent_enter_same_production_adapter(self):
+        for source in ("all", "news", "company"):
+            self.assertIn("prelisting", crawler._selected_groups(source))
+        self.assertEqual(crawler._selected_groups("prelisting"), ("prelisting",))
+        self.assertNotIn("prelisting", crawler._selected_groups("papers"))
+
+
+if __name__ == "__main__":
+    unittest.main()

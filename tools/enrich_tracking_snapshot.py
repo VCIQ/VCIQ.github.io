@@ -20,9 +20,11 @@ from typing import Any, Iterable
 
 try:
     from . import crawl_with_tracking as tracking
+    from . import prelisting_direct_sources as prelisting
     from . import tracking_taxonomy as taxonomy
 except ImportError:
     import crawl_with_tracking as tracking
+    import prelisting_direct_sources as prelisting
     import tracking_taxonomy as taxonomy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,6 +163,10 @@ def assign_track_slugs(
 
     matched_counts = Counter[str]()
     backfilled_counts = Counter[str]()
+    verified_company_tracks: dict[str, str] | None = None
+    enabled_company_groups = {
+        track["slug"]: set(track.get("sampleCompanies", [])) for track in tracks
+    }
 
     # Track-side data does not depend on the article. Prepare it once per
     # assignment call; preserve all old matching rules and track order.
@@ -185,10 +191,21 @@ def assign_track_slugs(
         normalized_text = taxonomy.normalize_term(article_text(article))
         sector_key = taxonomy.normalize_term(article.get("sector"))
         assigned: list[str] = []
+        verified_group = None
+        if prelisting.verified_company_attribution(article):
+            if verified_company_tracks is None:
+                verified_company_tracks = {
+                    spec["company"]: spec["trackSlug"] for spec in prelisting.load_registry()
+                    if spec["company"] in enabled_company_groups.get(spec["trackSlug"], set())
+                }
+            verified_group = verified_company_tracks.get(article["company"])
 
         for slug, name_alias_keys, terms in prepared:
             direct = sector_key in name_alias_keys
-            if direct or any(term in normalized_text for term in terms):
+            # A formally verified company route also belongs to its registered
+            # watchlist, even when its name is shared with another track. This
+            # never trusts prior article.trackSlugs or changes ordinary matching.
+            if direct or slug == verified_group or any(term in normalized_text for term in terms):
                 assigned.append(slug)
                 matched_counts[slug] += 1
                 if not direct:

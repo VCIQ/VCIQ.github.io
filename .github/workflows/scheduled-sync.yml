@@ -5,6 +5,13 @@ on:
     branches: [main]
     paths:
       - tools/crawl_articles.py
+      - tools/prelisting_direct_sources.py
+      - tools/audit_prelisting_direct_shadow.py
+      - tools/audit_prelisting_direct_expanded.py
+      - tools/audit_prelisting_direct_cohort3.py
+      - tools/audit_prelisting_direct_cohort4.py
+      - tools/audit_prelisting_direct_cohort5.py
+      - config/prelisting_direct_sources.json
       - tools/crawl_listed_company_disclosures.py
       - tools/cninfo_structured_disclosures.py
       - tools/sec_structured_disclosures.py
@@ -360,6 +367,7 @@ jobs:
             public/data/person_research_queue.json
             public/data/person_research_outcomes.json
             public/data/source_health.json
+            public/data/prelisting_collection_summary.json
           )
           CONTROL_PATHS=(
             public/data/data_lineage.json
@@ -398,6 +406,10 @@ jobs:
             exit 0
           fi
 
+          # Full refresh has no current candidate ledger. Replace any previous
+          # run/display claims with unknowns against these exact final bytes.
+          python -m tools.prelisting_collection_report \
+            --public-output public/data/prelisting_collection_summary.json
           SEMANTIC_JSON=$(python tools/semantic_data_diff.py --base HEAD "${DATA_PATHS[@]}")
           echo "$SEMANTIC_JSON"
           SEMANTIC_CHANGED=$(printf '%s' "$SEMANTIC_JSON" | python -c 'import json,sys; print(str(json.load(sys.stdin)["changed"]).lower())')
@@ -477,6 +489,8 @@ jobs:
             python tools/run_pipeline.py finalize \
               public-intelligence-full-refresh \
               --quality-gate passed
+            python -m tools.prelisting_collection_report \
+              --public-output public/data/prelisting_collection_summary.json
             git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit

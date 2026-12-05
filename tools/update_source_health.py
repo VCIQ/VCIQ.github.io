@@ -450,7 +450,7 @@ def update_health(
         "monitorSources": monitor_ids,
         "sources": dict(sorted(next_sources.items())),
     }
-    result = rebuild_source_health_summary(result)
+    result = rebuild_source_health_summary(result, article_payload=article_payload)
     summary = {
         "activeAlerts": active_alerts,
         "newAlerts": sorted(new_alerts),

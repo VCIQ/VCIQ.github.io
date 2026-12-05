@@ -1,0 +1,34 @@
+name: Prepare reviewed prelisting snapshot
+on:
+  push:
+    branches: [feat/42-company-production-20261205]
+permissions:
+  contents: write
+concurrency:
+  group: prelisting-branch-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile the final retained-source counts
+        run: |
+          set -euo pipefail
+          python tools/source_health_summary.py --articles public/data/articles.json
+          python tools/source_health_summary.py --check --articles public/data/articles.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/source_health.json
+          if git diff --cached --quiet; then
+            echo 'Final source counts already match the reviewed snapshot.'
+            exit 0
+          fi
+          git commit -m 'data: reconcile retained counts for reviewed prelisting snapshot'
+          git push origin "HEAD:$GITHUB_REF_NAME"

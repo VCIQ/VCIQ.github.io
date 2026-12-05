@@ -51,3 +51,14 @@ next-env.d.ts
 # Local article retention audits must never be committed.
 /diagnostics/article-retention*.json
 /diagnostics/.candidate-ledger-*.tmp
+
+# Social discovery: runtime state belongs outside both repositories.
+/.social-state/
+/.social-shadow/
+/social-state/
+/mediacrawler-data/
+/browser_data/
+/playwright/.auth/
+**/*_user_data_dir/
+**/storage_state*.json
+**/auth_state*.json
