@@ -98,8 +98,11 @@ class EntityResolutionWorkflowTests(unittest.TestCase):
 
     def test_default_onboarding_does_not_supersede_terminal_research_with_private_only_state(self) -> None:
         text = ONBOARDING_WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("PUBLISHED_COUNT: ${{ steps.onboarding.outputs.published_count }}", text)
-        self.assertIn("MERGED_COUNT: ${{ steps.onboarding.outputs.merged_count }}", text)
+        publish = text.split("      - name: Commit published profiles and continue the requested handoff", 1)[1]
+        self.assertIn("PUBLISHED_COUNT: ${{ steps.quality.outputs.published_count }}", publish)
+        self.assertIn("MERGED_COUNT: ${{ steps.quality.outputs.merged_count }}", publish)
+        self.assertNotIn("PUBLISHED_COUNT: ${{ steps.onboarding.outputs.published_count }}", publish)
+        self.assertNotIn("MERGED_COUNT: ${{ steps.onboarding.outputs.merged_count }}", publish)
         self.assertIn("public_changed=false", text)
         self.assertIn(
             'if [ "${PUBLISHED_COUNT:-0}" -gt 0 ] || [ "${MERGED_COUNT:-0}" -gt 0 ]; then',

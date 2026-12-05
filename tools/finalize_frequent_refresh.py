@@ -10,6 +10,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+try:
+    from .source_health_summary import reconcile_retained_snapshot
+except ImportError:
+    from source_health_summary import reconcile_retained_snapshot
+
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_PATH = ROOT / "public" / "data" / "articles.json"
 BASELINE_PATH = Path(os.environ.get("RUNNER_TEMP", str(ROOT))) / "vciq-frequent-refresh-baseline.json"
@@ -105,6 +110,7 @@ def main() -> int:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    reconcile_retained_snapshot(ARTICLES_PATH, payload)
     print(json.dumps(payload["refreshAudit"], ensure_ascii=False))
     return 0
 

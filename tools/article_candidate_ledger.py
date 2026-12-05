@@ -16,6 +16,11 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
+try:
+    from .prelisting_company_scope import configured_companies, title_company_mentions
+except ImportError:
+    from prelisting_company_scope import configured_companies, title_company_mentions
+
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,7 +88,8 @@ class CandidateLedger:
 
     def raw(self, source_id: str, ordinal: int, title: str, url: str,
             reason: str, article: dict[str, Any] | None = None,
-            *, parser: str = "rss-atom") -> None:
+            *, parser: str = "rss-atom", detail_fetch_succeeded: bool | None = None,
+            company_matches: list[str] | None = None) -> None:
         # Do not persist raw titles, summaries, signed URLs or query strings.
         entry = {
             "sourceId": source_id, "ordinal": ordinal,
@@ -91,6 +97,23 @@ class CandidateLedger:
             "urlSha256": hashlib.sha256(url.encode("utf-8")).hexdigest(),
             "parser": parser, "parserDecision": reason,
         }
+        try:
+            scope = configured_companies()
+            if company_matches is None:
+                entry["companyMatches"] = title_company_mentions(title, scope)
+                entry["companyMatchMethod"] = "exact-alias-title-mention-v1"
+            else:
+                names = {row["company"] for row in scope}
+                if not isinstance(company_matches, list) or any(
+                    not isinstance(name, str) or name not in names for name in company_matches
+                ):
+                    raise ValueError("invalid-company-attribution")
+                entry["companyMatches"] = sorted(set(company_matches))
+                entry["companyMatchMethod"] = "adapter-declared-canonical-company-v1"
+        except (OSError, ValueError, TypeError):
+            entry["companyMatchMethod"] = "scope-unavailable"
+        if type(detail_fetch_succeeded) is bool:
+            entry["detailFetchSucceeded"] = detail_fetch_succeeded
         if article is not None:
             key = identity(article)
             entry["acceptedIdentity"] = {
@@ -333,10 +356,13 @@ def record_url_selection(stage: str, source_id: str, inputs: list[dict[str, Any]
 
 def record_raw(source_id: str, ordinal: int, title: str, url: str,
                reason: str, article: dict[str, Any] | None = None,
-               *, parser: str = "rss-atom") -> None:
+               *, parser: str = "rss-atom", detail_fetch_succeeded: bool | None = None,
+               company_matches: list[str] | None = None) -> None:
     ledger = RAW_ACTIVE.get()
     if ledger is not None:
-        ledger.raw(source_id, ordinal, title, url, reason, article, parser=parser)
+        ledger.raw(source_id, ordinal, title, url, reason, article, parser=parser,
+                   detail_fetch_succeeded=detail_fetch_succeeded,
+                   company_matches=company_matches)
 
 
 def record_stage(name: str, before: list[dict[str, Any]],

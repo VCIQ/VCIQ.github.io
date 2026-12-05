@@ -1,0 +1,198 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools.article_candidate_ledger import CandidateLedger, identity
+from tools.prelisting_company_scope import companies_for, title_company_mentions
+from tools.prelisting_collection_report import build_report, digest
+from tools.source_health_summary import reconcile_retained_snapshot
+from tools import finalize_frequent_refresh, finalize_full_refresh
+
+
+def fixtures():
+    config = {"tracks": [
+        {"slug": "track-jq5v2n", "name": "拟上市重点企业", "enabled": True,
+         "sampleCompanies": ["DeepSeek"] + [f"重点企业{i}" for i in range(1, 20)]},
+        {"slug": "track-6l9y0y", "name": "拟上市观察企业", "enabled": True,
+         "sampleCompanies": [f"观察企业{i}" for i in range(22)]},
+    ]}
+    registry = {"companies": [{"name": "DeepSeek", "slug": "deepseek",
+                                "aliases": ["DeepSeek", "深度求索"]}]}
+    article = {"id": "a", "sourceId": "s", "company": "DeepSeek", "companySlug": "deepseek",
+               "title": "DeepSeek 更新", "publishedAt": "2026-12-05",
+               "source": {"url": "https://example.com/a", "platform": "官方网站"}}
+    data = json.dumps({"articleCount": 1, "generatedAt": "2026-12-05T06:00:00Z",
+                       "articles": [article]}).encode()
+    key = identity(article)
+    encoded = dict(zip(("articleId", "sourceId", "urlSha256"), key))
+    ledger = {"schemaVersion": 2, "observedAt": "2026-12-05T05:50:00Z",
+              "publicationBinding": {"snapshotBytesSha256": digest(data), "commitSha": "a" * 40},
+              "candidates": [{**encoded, "origin": "crawl-accepted",
+                              "initialClassification": {"company": "DeepSeek", "companySlug": "deepseek"}}],
+              "rawCandidates": [{"sourceId": "s", "urlSha256": key[2], "acceptedIdentity": encoded,
+                                 "companyMatches": ["DeepSeek"],
+                                 "companyMatchMethod": "adapter-declared-canonical-company-v1"}]}
+    return config, registry, article, data, ledger
+
+
+class PrelistingCollectionReportTest(unittest.TestCase):
+    def report(self, **kwargs):
+        config, registry, _, data, _ = fixtures()
+        return build_report(config, registry, data, **kwargs)
+
+    def test_missing_or_stale_ledger_never_becomes_zero_current_crawl(self):
+        report = self.report()
+        self.assertEqual(len(report["companies"]), 42)
+        self.assertIsNone(report["companies"][0]["currentRun"])
+        self.assertEqual(report["companies"][0]["snapshotRetainedCount"], 1)
+        ledger = fixtures()[-1]
+        ledger["publicationBinding"]["snapshotBytesSha256"] = "f" * 64
+        report = self.report(ledger=ledger)
+        self.assertIsNone(report["summary"]["companiesWithCurrentRunRetention"])
+        self.assertIn("current-run-ledger-not-bound-to-snapshot", report["companies"][0]["incompleteReasons"])
+
+    def test_parser_acceptance_does_not_prove_body_fetch_or_new_article(self):
+        ledger = fixtures()[-1]
+        ledger["candidates"].append({**ledger["candidates"][0], "origin": "baseline"})
+        result = self.report(ledger=ledger)["companies"][0]["currentRun"]
+        self.assertEqual(result["parsedAcceptedCount"], 1)
+        self.assertEqual(result["crawlAcceptedCount"], 1)
+        self.assertEqual(result["retainedCount"], 1)
+        self.assertEqual(result["retainedNewIdentityCount"], 0)
+        self.assertIsNone(result["fetchSucceededCount"])
+        ledger["rawCandidates"][0]["detailFetchSucceeded"] = True
+        self.assertEqual(self.report(ledger=ledger)["companies"][0]["currentRun"]["fetchSucceededCount"], 1)
+
+    def test_baseline_only_never_counted_as_current_crawl(self):
+        ledger = fixtures()[-1]
+        ledger["candidates"][0]["origin"] = "baseline"
+        ledger["rawCandidates"] = []
+        row = self.report(ledger=ledger)["companies"][0]
+        self.assertEqual(row["snapshotRetainedCount"], 1)
+        self.assertEqual(row["currentRun"]["retainedCount"], 0)
+        self.assertEqual(row["currentRun"]["crawlAcceptedCount"], 0)
+
+    def test_old_raw_format_retains_unknown_discovery(self):
+        ledger = fixtures()[-1]
+        del ledger["rawCandidates"][0]["companyMatches"]
+        row = self.report(ledger=ledger)["companies"][0]
+        self.assertIsNone(row["currentRun"]["discoveredCount"])
+        self.assertIsNone(row["currentRun"]["parsedAcceptedCount"])
+        self.assertEqual(row["currentRun"]["crawlAcceptedCount"], 1)
+
+    def test_title_mentions_do_not_create_retained_entity_coverage(self):
+        config, registry, article, _, _ = fixtures()
+        article["company"] = "另一家公司"
+        article["companySlug"] = "another-company"
+        article["companyCandidateSlugs"] = ["deepseek"]
+        data = json.dumps({"articles": [article], "articleCount": 1}).encode()
+        row = build_report(config, registry, data)["companies"][0]
+        self.assertEqual(row["snapshotRetainedCount"], 0)
+        self.assertEqual(row["snapshotTitleMentionOnlyCount"], 1)
+
+    def test_display_requires_exact_snapshot_and_a_successful_company_page(self):
+        _, _, article, data, _ = fixtures()
+        receipt = {"schemaVersion": 1, "kind": "prelisting-company-display",
+                   "canonicalSnapshotVerified": True, "stableDeploymentVerified": True,
+                   "deployedArticlesSha256": digest(data), "deploymentRunId": "gha:123:1:pages-deploy",
+                   "observedAt": "2026-12-05T06:10:00Z", "perCompany": [{
+                       "company": "DeepSeek", "companySlug": "deepseek",
+                       "pageUrl": "https://vciq.github.io/companies/deepseek/",
+                       "companyVisible": True,
+                       "fetchedAt": "2026-12-05T06:09:00Z", "status": 200,
+                       "pageSha256": "b" * 64, "observedArticleIds": [],
+                       "observedArticleUrls": [article["source"]["url"]]}]}
+        report = self.report(display_receipt=receipt)
+        self.assertEqual(report["companies"][0]["displayedCount"], 1)
+        self.assertIsNone(report["companies"][1]["displayedCount"])
+        self.assertFalse(report["summary"]["displayCoverageComplete"])
+        receipt["perCompany"][0]["pageUrl"] = "https://vciq.github.io/companies/unrelated-company/"
+        self.assertIsNone(self.report(display_receipt=receipt)["companies"][0]["displayedCount"])
+        receipt["perCompany"][0]["pageUrl"] = "https://vciq.github.io/companies/deepseek/"
+        receipt["perCompany"][0]["status"] = 404
+        self.assertIsNone(self.report(display_receipt=receipt)["companies"][0]["displayedCount"])
+        receipt["perCompany"][0]["status"] = 200
+        receipt["deployedArticlesSha256"] = "c" * 64
+        self.assertIsNone(self.report(display_receipt=receipt)["companies"][0]["displayedCount"])
+
+    def test_conflicting_registered_slug_cannot_fall_back_to_company_name(self):
+        config, registry, article, _, _ = fixtures()
+        article["companySlug"] = "another-company"
+        data = json.dumps({"articles": [article], "articleCount": 1}).encode()
+        self.assertEqual(build_report(config, registry, data)["companies"][0]["snapshotRetainedCount"], 0)
+
+    def test_parser_and_crawler_changed_identities_are_not_double_counted(self):
+        ledger = fixtures()[-1]
+        ledger["rawCandidates"][0]["acceptedIdentity"]["articleId"] = "parser-id"
+        result = self.report(ledger=ledger)["companies"][0]["currentRun"]
+        self.assertEqual(result["parsedAcceptedCount"], 1)
+        self.assertEqual(result["crawlAcceptedCount"], 1)
+        self.assertEqual(result["retainedCount"], 1)
+
+    def test_scope_and_english_word_boundaries(self):
+        config, registry, _, _, _ = fixtures()
+        companies = companies_for(config, registry)
+        self.assertEqual(title_company_mentions("DeepSeekAI 与 OldDeepSeek", companies), [])
+        self.assertEqual(title_company_mentions("DeepSeek 发布", companies), ["DeepSeek"])
+        config["tracks"][1]["sampleCompanies"][0] = "DeepSeek"
+        with self.assertRaises(ValueError):
+            companies_for(config, registry)
+
+    def test_raw_attribution_keeps_private_text_hashed(self):
+        config, registry, _, _, _ = fixtures()
+        ledger = CandidateLedger("2026-12-05T06:00:00Z")
+        title = "DeepSeek 私有正文不能被复制"
+        with patch("tools.article_candidate_ledger.configured_companies",
+                   return_value=tuple(companies_for(config, registry))):
+            ledger.raw("s", 1, title, "https://example.com/signed?token=secret", "parser-accepted")
+            ledger.raw("direct", 1, "", "https://example.com/x", "detail-fetch-error",
+                       company_matches=["DeepSeek"], detail_fetch_succeeded=False)
+        self.assertEqual(ledger.raw_candidates[0]["companyMatches"], ["DeepSeek"])
+        self.assertNotIn("detailFetchSucceeded", ledger.raw_candidates[0])
+        self.assertFalse(ledger.raw_candidates[1]["detailFetchSucceeded"])
+        self.assertNotIn(title, json.dumps(ledger.raw_candidates, ensure_ascii=False))
+        self.assertNotIn("token=secret", json.dumps(ledger.raw_candidates))
+
+
+class FinalRetainedProjectionTest(unittest.TestCase):
+    def test_both_finalizers_recount_neighbouring_state_without_advancing_history(self):
+        for module in (finalize_full_refresh, finalize_frequent_refresh):
+            with self.subTest(module=module.__name__), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                article_path = root / "articles.json"
+                state_path = root / "source_health.json"
+                snapshot = {"generatedAt": "2026-12-05T06:00:00Z", "articleCount": 1,
+                            "articles": [{"id": "b", "sourceId": "b", "publishedAt": "2026-12-05"}],
+                            "sourceStatus": []}
+                state = {"generatedAt": "prior", "sources": {
+                    "a": {"publishedCount": 8, "retainedCount": 8, "consecutiveFailures": 2},
+                    "b": {"publishedCount": 0, "retainedCount": 0}}}
+                article_path.write_text(json.dumps(snapshot))
+                state_path.write_text(json.dumps(state))
+                with patch.object(module, "ARTICLES_PATH", article_path), \
+                     patch.object(module, "BASELINE_PATH", root / "absent-baseline.json"):
+                    if module is finalize_full_refresh:
+                        with patch.object(module, "load_disclosure_snapshot", return_value={}):
+                            module.main()
+                    else:
+                        module.main()
+                result = json.loads(state_path.read_text())
+                self.assertEqual(result["sources"]["a"]["retainedCount"], 0)
+                self.assertEqual(result["sources"]["b"]["retainedCount"], 1)
+                self.assertEqual(result["sources"]["a"]["publishedCount"], 8)
+                self.assertEqual(result["sources"]["a"]["consecutiveFailures"], 2)
+                self.assertEqual(result["generatedAt"], "prior")
+
+    def test_missing_neighbour_state_does_not_create_or_touch_repository_health(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "articles.json"
+            self.assertFalse(reconcile_retained_snapshot(path, {"articles": []}))
+            self.assertFalse(path.with_name("source_health.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

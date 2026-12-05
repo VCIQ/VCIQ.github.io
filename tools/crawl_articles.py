@@ -2166,6 +2166,15 @@ def repair_media_company_attribution(
 
     repaired: list[dict[str, Any]] = []
     for article in articles:
+        verified_prelisting_identity = False
+        if str(article.get("sourceId", "")).startswith("prelisting-direct-"):
+            try:
+                from .prelisting_direct_sources import verified_company_attribution, is_evergreen_company_profile
+            except ImportError:
+                from prelisting_direct_sources import verified_company_attribution, is_evergreen_company_profile
+            verified_prelisting_identity = verified_company_attribution(article)
+            if verified_prelisting_identity and is_evergreen_company_profile(article.get("title")):
+                continue
         source = article.get("source", {})
         source_role = str(
             source.get("sourceRole") or article.get("sourceRole") or ""
@@ -2176,16 +2185,14 @@ def repair_media_company_attribution(
         if article.get("curated") or is_primary or source.get("level") != "媒体报道":
             repaired.append(article)
             continue
-        company, company_slug, _ = infer_company(
-            str(article.get("title", "")),
-            "",
-        )
         next_article = dict(article)
-        next_article["company"] = company
-        if company_slug:
-            next_article["companySlug"] = company_slug
-        else:
-            next_article.pop("companySlug", None)
+        if not verified_prelisting_identity:
+            company, company_slug, _ = infer_company(str(article.get("title", "")), "")
+            next_article["company"] = company
+            if company_slug:
+                next_article["companySlug"] = company_slug
+            else:
+                next_article.pop("companySlug", None)
         if (
             not is_primary
             and article.get("type") == "融资"
@@ -2234,6 +2241,9 @@ def replace_source_batches(
         or (
             status.get("status") in {"ok", "partial"}
             and status.get("accepted", 0) > 0
+            # A bounded first-page prelisting scan is not a deletion manifest.
+            # Normal retention, not this partial source batch, expires history.
+            and not str(status.get("id", "")).startswith("prelisting-direct-")
         )
     }
     preserved = [
@@ -2599,9 +2609,11 @@ def write_if_changed(
 
 def _selected_groups(source: str) -> tuple[str, ...]:
     if source == "all":
-        return ("company", "feeds", "x", "papers", "discovery", "sec")
+        return ("company", "prelisting", "feeds", "x", "papers", "discovery", "sec")
     if source == "news":
-        return ("company", "feeds", "x", "discovery")
+        return ("company", "prelisting", "feeds", "x", "discovery")
+    if source == "company":
+        return ("company", "prelisting")
     return (source,)
 
 
@@ -2609,7 +2621,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--source",
-        choices=("all", "news", "company", "feeds", "x", "papers", "discovery", "sec"),
+        choices=("all", "news", "company", "prelisting", "feeds", "x", "papers", "discovery", "sec"),
         default="all",
     )
     parser.add_argument(
@@ -2659,6 +2671,12 @@ def main() -> int:
             try:
                 if group == "company":
                     items, statuses, group_errors = crawl_company_news(user_agent)
+                elif group == "prelisting":
+                    try:
+                        from .prelisting_direct_sources import crawl_all as crawl_prelisting
+                    except ImportError:
+                        from prelisting_direct_sources import crawl_all as crawl_prelisting
+                    items, statuses, group_errors = crawl_prelisting(ledger=raw_ledger)
                 elif group == "feeds":
                     items, statuses, group_errors = _crawl_config_group(
                         config.get("feeds", []), user_agent

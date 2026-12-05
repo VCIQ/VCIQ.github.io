@@ -1,0 +1,338 @@
+"""Production adapter for freshly fetched, reviewed prelisting source routes.
+
+The audit modules supply strict, pure DOM/date/entity parsers. Their historical
+reports are never imported. Only a new successful HTTPS request can create an
+ordinary article candidate, which still passes the shared publication gates.
+The DeepSeek changelog is counted separately from independently dated articles.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools import audit_prelisting_direct_shadow as legacy
+from tools import audit_prelisting_direct_expanded as expanded
+from tools import audit_prelisting_direct_cohort3 as third
+from tools import audit_prelisting_direct_cohort4 as fourth
+from tools import audit_prelisting_direct_cohort5 as fifth
+from tools.crawl_articles import article_id, infer_event_type, normalize_url
+
+REGISTRY = ROOT / "config/prelisting_direct_sources.json"
+TRACKING = ROOT / "config/user_tracking.json"
+PREFIX = "prelisting-direct-"
+TRACKS = ("track-jq5v2n", "track-6l9y0y")
+MAX_WORKERS = 2
+
+
+def utc_now() -> str:
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
+
+
+def is_evergreen_company_profile(title: Any) -> bool:
+    return isinstance(title, str) and re.fullmatch(
+        r"(?:.{0,100}(?:公司简介|企业简介|公司介绍|企业介绍|公司概况)|关于我们)", title.strip()
+    ) is not None
+
+
+def route(kind: str, family: str) -> tuple[str, str]:
+    if family == "legacy":
+        return next((name, url) for name, url, key in legacy.SITES if key == kind)
+    if family == "expanded":
+        return expanded.SITES[kind][:2]
+    if family == "cohort3":
+        return third.SITES[kind]
+    if family == "cohort4":
+        return fourth.SITES[kind]
+    if (family, kind) == ("cohort5", "gong"):
+        return "共绩科技", "https://suanli.cn/blog/"
+    if (family, kind) == ("changelog", "deep"):
+        return "DeepSeek", fourth.DEEP
+    raise ValueError("unknown reviewed route")
+
+
+def load_registry(path: Path = REGISTRY, tracking_path: Path = TRACKING) -> list[dict[str, Any]]:
+    config = json.loads(path.read_text(encoding="utf-8"))
+    tracking = json.loads(tracking_path.read_text(encoding="utf-8"))
+    track_rows = tracking.get("tracks", [])
+    company_tracks = {
+        company: row["slug"] for row in track_rows if row.get("slug") in TRACKS
+        for company in row.get("sampleCompanies", [])
+    }
+    if len(company_tracks) != 42 or config.get("windowDays") != 45:
+        raise ValueError("prelisting registry must bind to the approved 42-company tracks and 45-day window")
+    specs, seen = [], set()
+    for raw in config["sources"]:
+        spec = dict(raw)
+        kind, family, company = spec["kind"], spec["family"], spec["company"]
+        actual_company, index = route(kind, family)
+        if company != actual_company or company not in company_tracks or kind in seen:
+            raise ValueError("duplicate or mismatched prelisting route identity")
+        seen.add(kind)
+        spec.update(id=PREFIX + kind, indexUrl=index, trackSlug=company_tracks[company])
+        specs.append(spec)
+    if not specs:
+        raise ValueError("empty prelisting source registry")
+    return specs
+
+
+def discover(spec: dict[str, Any], html: str, day: date):
+    kind, family = spec["kind"], spec["family"]
+    if family == "legacy":
+        return legacy.discover(kind, spec["indexUrl"], html, day)
+    if family == "expanded":
+        return expanded.discover(kind, html, day)
+    if family == "cohort3":
+        rows, stats, _history = third.discover(kind, html, day)
+        return rows, stats
+    if family == "cohort4":
+        rows, stats, _history = fourth.discover(kind, html, day)
+        return rows, stats
+    if family == "cohort5":
+        return fifth.gong_discover(html, day)
+    raise ValueError("changelog sections do not have article detail discovery")
+
+
+def verify(spec: dict[str, Any], row: dict[str, Any], html: str, day: date):
+    kind, family = spec["kind"], spec["family"]
+    if family == "legacy":
+        return legacy.verify(spec["company"], kind, row, html, day)
+    if family == "expanded":
+        return expanded.verify(kind, row, html, day)
+    if family == "cohort3":
+        return third.verify(kind, row, html, day)
+    if family == "cohort4":
+        return fourth.verify(kind, row, html, day)
+    if family == "cohort5":
+        return fifth.gong_verify(row, html, day)
+    raise ValueError("unknown article parser")
+
+
+def make_article(spec: dict[str, Any], verified: dict[str, Any], observed_at: str) -> dict[str, Any]:
+    """Construct a fresh public candidate, never relabel a historical audit row."""
+    if verified.get("status") != "review_candidate" or not verified.get("publishedAt"):
+        raise ValueError("article candidate must have a verified explicit publication date")
+    title = verified["title"][:220]
+    origin = verified.get("originHint")
+    summary = (f"{spec['company']}官网收录《{title}》。"
+               + (f"页面标注来源为{origin}，属于官网转载。" if origin else "")
+               + "发布日期与正文已经本轮读取核对，详情见原文。")
+    event_type, importance = infer_event_type(title, summary)
+    source_url = normalize_url(verified["url"])
+    source = {
+        "name": spec["company"] + " 官方动态",
+        "url": source_url,
+        "level": "媒体报道" if origin else "官方披露",
+        "platform": "官方网站",
+        "sourceRole": "corroboration" if origin else "primary",
+        "evidenceGrade": "C" if origin else "B",
+    }
+    result = {
+        "id": article_id(spec["id"], source_url), "sourceId": spec["id"],
+        "title": title, "summary": summary, "type": event_type,
+        "region": "中国", "sector": spec["sector"], "company": spec["company"],
+        "publishedAt": verified["publishedAt"], "importance": max(importance, 75),
+        "source": source, "trackSlugs": [spec["trackSlug"]],
+        "publicationDateEvidence": {"method": verified.get("dateEvidence", "index_and_detail"),
+                                    "publishedAt": verified["publishedAt"], "sourceUrl": source_url},
+        "collectionEvidence": {"adapter": "prelisting-direct-v1", "observedAt": observed_at,
+                               "bodySha256": verified["bodySha256"],
+                               "bodyLength": verified["bodyLength"],
+                               "htmlSha256": verified["htmlSha256"],
+                               "originIndependence": "unverified",
+                               "contentRelation": "repost" if origin else "company_publication"},
+    }
+    if origin:
+        result["collectionEvidence"]["originHint"] = origin
+    # This article is a company's public statement, not a reviewed finance event.
+    # Neither canonicalEventId nor financing-ledger/Gold flags are constructed.
+    return result
+
+
+def verified_company_attribution(article: dict[str, Any]) -> bool:
+    """Preserve an exact audited route identity without upgrading its authority.
+
+General media attribution lacks many watchlist companies. An explicitly marked
+repost therefore needs this narrow identity check instead of a title-only guess.
+This is a source/identity invariant; it does not confirm financing assertions.
+"""
+    source_id = article.get("sourceId", "")
+    if not isinstance(source_id, str) or not source_id.startswith(PREFIX):
+        return False
+    evidence = article.get("collectionEvidence")
+    date_evidence = article.get("publicationDateEvidence")
+    source = article.get("source")
+    if not all(isinstance(row, dict) for row in (evidence, date_evidence, source)):
+        return False
+    if (evidence.get("adapter") != "prelisting-direct-v1"
+            or type(evidence.get("bodyLength")) is not int or evidence["bodyLength"] < 80
+            or any(not isinstance(evidence.get(key), str) or not re.fullmatch(r"[0-9a-f]{64}", evidence[key])
+                   for key in ("bodySha256", "htmlSha256"))
+            or not evidence.get("observedAt")
+            or date_evidence.get("publishedAt") != article.get("publishedAt")
+            or date_evidence.get("sourceUrl") != source.get("url")):
+        return False
+    try:
+        observed = datetime.fromisoformat(evidence["observedAt"].replace("Z", "+00:00"))
+        published = date.fromisoformat(str(article.get("publishedAt", "")))
+        if observed.tzinfo is None or not 0 <= (observed.date() - published).days <= 45:
+            return False
+        spec = next(s for s in load_registry() if s["id"] == source_id)
+        if (article.get("company") != spec["company"] or article.get("companySlug")
+                or spec["family"] == "changelog"):
+            return False
+        url = str(source.get("url") or "")
+        kind, family = spec["kind"], spec["family"]
+        if family == "legacy":
+            scoped = legacy.detail_url(kind, spec["indexUrl"], url)
+        elif family == "expanded":
+            scoped = expanded.scoped_url(kind, url + "/" if kind == "cqm" and not url.endswith("/") else url)
+        elif family == "cohort3":
+            # The article normalizer removes trailing slashes; the reviewed
+            # WordPress parser requires one. Restore only that known shape.
+            scoped = third.scoped_url(kind, url + "/" if kind == "bx" and not url.endswith("/") else url)
+        elif family == "cohort4":
+            scoped = fourth.scoped_url(kind, url)
+        else:
+            scoped = fifth.gong_url(url + "/" if not url.endswith("/") else url)
+        return bool(scoped and normalize_url(scoped) == normalize_url(url))
+    except (KeyError, ValueError, StopIteration):
+        return False
+
+
+def _raw(ledger, spec, ordinal, row, decision, article=None, fetched=None):
+    if ledger is not None:
+        ledger.raw(spec["id"], ordinal, str(row.get("title") or row.get("indexTitle") or ""),
+                   normalize_url(row["url"]), decision, article,
+                   parser="prelisting-direct-v1", detail_fetch_succeeded=fetched,
+                   company_matches=[spec["company"]])
+
+
+def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep):
+    started_at = utc_now()
+    status = {
+        "id": spec["id"], "name": spec["company"] + " 官方动态", "company": spec["company"],
+        "adapter": "prelisting-direct-v1", "platform": "官方网站", "coverage": "attempted",
+        "indexUrl": spec["indexUrl"], "windowDays": 45, "scanScope": "first-index-page-bounded",
+        "scanStartedAt": started_at, "scanned": 1, "discovered": 0,
+        "detailAttempted": 0, "detailFetchSucceeded": 0, "detailParsedAccepted": 0,
+        "accepted": 0, "failed": 0, "rejectedByReason": {},
+    }
+    html, receipt = get(spec["indexUrl"])
+    status["indexFetch"] = receipt
+    if html is None:
+        status.update(status="error", failed=1, error=receipt["status"],
+                      discoveryComplete=False, lastAttemptAt=utc_now())
+        return [], status
+    if spec["family"] == "changelog":
+        sections, stats = fourth.deep_sections(html, day)
+        status.update(status="partial" if stats.get("status") == "held" else "ok",
+                      articleEligible=False, routeType="official_dated_changelog",
+                      datedSectionCount=len(sections), discoveryComplete=stats.get("status") != "held",
+                      sectionSummary=stats, lastAttemptAt=utc_now())
+        # Dates here are update dates, never article publishedAt values. Anchors
+        # are preserved in receipts instead of being collapsed by article URL dedup.
+        status["datedSections"] = [{key: row[key] for key in
+            ("url", "title", "updateDate", "bodySha256", "htmlSha256", "receiptType")}
+            for row in sections]
+        return [], status
+    rows, stats = discover(spec, html, day)
+    discovered = int(stats.get("eligibleForDetail", stats.get("withinWindow", len(rows))))
+    status.update(discovered=discovered, discoveryComplete=True, indexSummary=stats)
+    attempts, results = [], []
+    consecutive_errors = 0
+    for ordinal, row in enumerate(rows, 1):
+        if consecutive_errors >= 2:
+            attempts.append((ordinal, row, None, None, "not_attempted_circuit_stop"))
+            continue
+        sleep(1)
+        body, detail_receipt = get(row["url"])
+        status["scanned"] += 1
+        status["detailAttempted"] += 1
+        if body is None:
+            status["failed"] += 1
+            consecutive_errors = 2 if detail_receipt["status"] == "access_limited" else consecutive_errors + 1
+            attempts.append((ordinal, row, None, False, detail_receipt["status"]))
+            continue
+        consecutive_errors = 0
+        status["detailFetchSucceeded"] += 1
+        checked = verify(spec, row, body, day)
+        if checked.get("status") == "review_candidate" and is_evergreen_company_profile(checked.get("title")):
+            checked = {**checked, "status": "context_only", "reason": "evergreen_company_profile"}
+        attempts.append((ordinal, row, checked, True, checked.get("reason") or checked["status"]))
+        results.append(checked)
+    if spec["family"] == "cohort5":
+        # A known alias whose request failed is still part of its terminal-ID
+        # group. Omitting it would bypass the original all-observed-aliases
+        # verification contract and publish an incompletely checked identity.
+        alias_inputs = [checked if checked is not None else
+                        {**row, "status": decision, "reason": decision}
+                        for _ordinal, row, checked, _fetched, decision in attempts]
+        kept, aliases, held = fifth.reconcile_gong(alias_inputs)
+        resolved = {r["url"]: r for r in [*kept, *aliases, *held]}
+    else:
+        resolved = {r["url"]: r for r in results}
+    articles, rejected = [], Counter()
+    observed_at = utc_now()
+    for ordinal, row, checked, fetched, decision in attempts:
+        checked = resolved.get(row["url"], checked)
+        if checked is not None:
+            decision = checked.get("reason") or checked["status"]
+        article = None
+        if checked is not None and checked["status"] == "review_candidate":
+            article = make_article(spec, checked, observed_at)
+            articles.append(article)
+            decision = "accepted"
+        else:
+            rejected[decision] += 1
+        _raw(ledger, spec, ordinal, checked or row, decision, article, fetched)
+    status.update(accepted=len(articles), detailParsedAccepted=len(articles),
+                  rejectedByReason=dict(rejected), lastAttemptAt=observed_at)
+    scoped_count = stats.get("scopedDetailUrls", stats.get("datedDetailUrls", 0))
+    routine_exclusions = {"detail_date_outside_window", "outside_window", "recruitment_title", "evergreen_company_profile",
+                          "excluded_recruitment", "context_only", "duplicate_body_alias"}
+    partial = bool(status["failed"] or stats.get("omittedByLimit") or
+                   stats.get("indexDateConflict") or stats.get("conflictingIndexDate") or
+                   stats.get("indexConflicts") or any(k not in routine_exclusions for k in rejected))
+    if not scoped_count:
+        status.update(status="partial", error="uncertain_empty_index", discoveryComplete=False)
+    else:
+        status["status"] = "partial" if partial else "ok" if articles else "empty"
+    return articles, status
+
+
+def crawl_all(*, ledger=None, specs=None, day=None, get=expanded.fetch, sleep=time.sleep):
+    specs = load_registry() if specs is None else specs
+    day = day or datetime.now(UTC).date()
+    articles, statuses, errors = [], [], []
+    with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, max(1, len(specs)))) as pool:
+        futures = {pool.submit(collect_one, spec, day, ledger=ledger, get=get, sleep=sleep): spec
+                   for spec in specs}
+        for future in as_completed(futures):
+            spec = futures[future]
+            try:
+                rows, status = future.result()
+                articles.extend(rows)
+                statuses.append(status)
+                if status.get("error"):
+                    errors.append(spec["id"] + ": " + status["error"])
+            except Exception as exc:
+                error = type(exc).__name__ + ": " + str(exc)[:180]
+                errors.append(spec["id"] + ": " + error)
+                statuses.append({"id": spec["id"], "company": spec["company"],
+                    "adapter": "prelisting-direct-v1", "status": "error", "error": error,
+                    "discoveryComplete": False, "accepted": 0, "failed": 1,
+                    "lastAttemptAt": utc_now(), "platform": "官方网站"})
+            print(json.dumps({"source": spec["id"], "status": statuses[-1]["status"],
+                              "accepted": statuses[-1]["accepted"]}, ensure_ascii=False), file=sys.stderr)
+    return sorted(articles, key=lambda r: r["id"]), sorted(statuses, key=lambda r: r["id"]), errors

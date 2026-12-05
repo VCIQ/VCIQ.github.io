@@ -14,6 +14,8 @@ import { InnovationListingLifecycle } from "./innovation-listing-lifecycle";
 import { InnovationOpportunityPool } from "./innovation-opportunity-pool";
 import { ListedInnovationDirectory } from "@/components/listed-innovation-directory";
 import { InnovationGlobalInvestors } from "@/components/innovation-global-investors";
+import { PrelistingReviewedEvents } from "@/components/prelisting-reviewed-events";
+import { PrelistingCollectionSummary } from "@/components/prelisting-collection-summary";
 import { listedInnovationCompanies, listedInnovationApprovedAt } from "@/lib/listed-innovation-companies";
 import styles from "./page.module.css";
 
@@ -79,6 +81,8 @@ export default function InnovationCapitalPage() {
       <nav className="hero-chips" aria-label="科创研究视图">
         <a href="#recorded-changes">最近记录的项目节点</a>
         <a href="#wechat-media">微信公众号线索</a>
+        <a href="#reviewed-company-events">跨平台原文核验</a>
+        <a href="#prelisting-collection-summary">42家采集产出</a>
         <a href="#project-reserves">拟上市项目储备</a>
         <a href="#listing-lifecycle-view">上市生命周期</a>
         <a href="#global-investors">全球重点投资机构</a>
@@ -118,6 +122,9 @@ export default function InnovationCapitalPage() {
           </article>)}
         </div> : <p className={styles.scopeNote}>暂无已发布的微信线索。</p>}
       </section>
+
+      <PrelistingCollectionSummary />
+      <PrelistingReviewedEvents />
 
       <div id="project-reserves"><InnovationDirectory /></div>
       <div id="listing-lifecycle-view"><InnovationListingLifecycle /></div>

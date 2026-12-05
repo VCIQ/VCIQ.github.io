@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 from datetime import UTC, datetime, timedelta
 
+from tools.source_health_summary import main as reconcile_summary_cli
 from tools.source_health_summary import rebuild_source_health_summary
 from tools.update_source_health import DEFAULT_POLICY, update_health
 
@@ -19,6 +21,100 @@ def graded_article(source_id: str, grade: str) -> dict:
 
 
 class SourceHealthTest(unittest.TestCase):
+    def test_post_rebase_projection_recounts_without_advancing_health(self) -> None:
+        old = {"sources": {
+            "a": {"publishedCount": 8, "retainedCount": 8, "consecutiveFailures": 2,
+                  "performance": {"samples": [{"published": 8}]}},
+            "b": {"publishedCount": 0, "retainedCount": 0, "collectionState": "quarantined"},
+        }, "generatedAt": "2026-12-02T03:31:36+00:00"}
+        articles = {"generatedAt": "2026-12-02T03:33:22+00:00",
+                    "articles": [graded_article("b", "C")]}
+        result = rebuild_source_health_summary(old, article_payload=articles)
+        self.assertEqual(result["sources"]["a"]["retainedCount"], 0)
+        self.assertEqual(result["sources"]["b"]["retainedCount"], 1)
+        for key, row in old["sources"].items():
+            self.assertEqual({k: v for k, v in result["sources"][key].items()
+                              if k != "retainedCount"},
+                             {k: v for k, v in row.items() if k != "retainedCount"})
+        self.assertEqual(result["generatedAt"], old["generatedAt"])
+        self.assertEqual(old["sources"]["a"]["retainedCount"], 8)
+        self.assertEqual(rebuild_source_health_summary(result, article_payload=articles), result)
+
+    def test_summary_cli_checks_requested_snapshot_without_writing(self) -> None:
+        old = {"sources": {"a": {"retainedCount": 3}}}
+        articles = {"articles": []}
+        args = ["--state", "health.json", "--articles", "articles.json", "--check"]
+        fixed = rebuild_source_health_summary(old, article_payload=articles)
+        with patch("tools.source_health_summary._read", side_effect=[old, articles]), \
+             patch("tools.source_health_summary.Path.write_text") as write:
+            with self.assertRaises(SystemExit):
+                reconcile_summary_cli(args)
+            write.assert_not_called()
+        with patch("tools.source_health_summary._read", side_effect=[fixed, articles]), \
+             patch("tools.source_health_summary.Path.write_text") as write:
+            self.assertEqual(reconcile_summary_cli(args), 0)
+            write.assert_not_called()
+
+    def test_retained_count_is_separate_from_stage_publication(self) -> None:
+        state, _ = update_health(
+            {},
+            {
+                "generatedAt": "2026-12-02T03:33:22+00:00",
+                "sourceStatus": [
+                    {"id": "search", "status": "ok", "accepted": 8,
+                     "candidateCount": 8, "publishedCount": 8},
+                    {"id": "official", "status": "empty", "accepted": 0,
+                     "publishedCount": 0},
+                ],
+                "articles": [graded_article("official", "A"), graded_article("official", "A")],
+            },
+            DEFAULT_POLICY,
+            now=datetime(2026, 12, 2, tzinfo=UTC),
+        )
+        search = state["sources"]["search"]
+        self.assertEqual(search["publishedCount"], 8)
+        self.assertEqual(search["retainedCount"], 0)
+        self.assertEqual(search["lastStatus"], "ok")
+        self.assertEqual(search["consecutiveFailures"], 0)
+        self.assertEqual(state["sources"]["official"]["publishedCount"], 0)
+        self.assertEqual(state["sources"]["official"]["retainedCount"], 2)
+        self.assertEqual(state["retainedSnapshotGeneratedAt"], "2026-12-02T03:33:22+00:00")
+
+    def test_missing_source_count_is_recomputed_without_advancing_health(self) -> None:
+        old = {"sources": {"search": {"id": "search", "retainedCount": 8,
+                                       "consecutiveFailures": 2, "publishedCount": 8}}}
+        state, _ = update_health(
+            old, {"sourceStatus": [], "articles": []}, DEFAULT_POLICY,
+            now=datetime(2026, 12, 2, tzinfo=UTC),
+        )
+        entry = state["sources"]["search"]
+        self.assertTrue(entry["missingFromCurrentRun"])
+        self.assertEqual(entry["retainedCount"], 0)
+        self.assertEqual(entry["consecutiveFailures"], 2)
+        self.assertEqual(entry["publishedCount"], 8)
+        self.assertEqual(old["sources"]["search"]["retainedCount"], 8)
+
+    def test_missing_article_array_is_unknown_not_zero(self) -> None:
+        old = {"sources": {"search": {"id": "search", "retainedCount": 8}}}
+        state, _ = update_health(
+            old, {"sourceStatus": []}, DEFAULT_POLICY,
+            now=datetime(2026, 12, 2, tzinfo=UTC),
+        )
+        self.assertIsNone(state["sources"]["search"]["retainedCount"])
+        self.assertIsNone(state["retainedSnapshotGeneratedAt"])
+        self.assertIsNone(state["retainedSnapshotSourceFingerprint"])
+
+    def test_retained_source_fingerprint_tracks_counts_not_row_order(self) -> None:
+        now = datetime(2026, 12, 2, tzinfo=UTC)
+        rows = [graded_article("a", "A"), graded_article("b", "C")]
+        def fingerprint(items: list[dict]) -> str:
+            state, _ = update_health({}, {"sourceStatus": [], "articles": items},
+                                     DEFAULT_POLICY, now=now)
+            return state["retainedSnapshotSourceFingerprint"]
+        self.assertEqual(fingerprint(rows), fingerprint(list(reversed(rows))))
+        self.assertNotEqual(fingerprint(rows), fingerprint(rows[:1]))
+        self.assertNotEqual(fingerprint(rows), fingerprint([graded_article("a", "A")] * 2))
+
     def test_three_explicit_errors_trigger_and_success_recovers(self) -> None:
         state: dict = {}
         base = datetime(2026, 7, 29, tzinfo=UTC)

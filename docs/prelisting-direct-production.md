@@ -1,0 +1,64 @@
+# Direct collection for the 42-company watchlist
+
+`config/prelisting_direct_sources.json` enables the 15 previously reviewed
+official routes without adding companies to the independent 104-company
+profile registry. Fourteen routes can yield dated news articles; DeepSeek's
+explicitly dated changelog sections remain a separate receipt type.
+
+The `prelisting` group is part of the existing full, news and company crawler
+entry points. It uses the same publication, quarantine, deduplication and
+rolling-retention pipeline. Existing scheduled full/frequent workflows execute
+it automatically; no additional paid service, scheduler or account is needed.
+
+For a targeted acceptance run, use the ordinary production wrapper and a
+private ledger outside the checkout:
+
+```sh
+VCIQ_CANDIDATE_LEDGER="$VCIQ_PRIVATE_ROOT/current-raw.json" \
+  python -m tools.crawl_with_wechat_registry --source prelisting --rolling-retention
+```
+
+## Actual request limits
+
+Two companies at most run concurrently. Each reads one fixed HTTPS index and
+at most 8 detail pages (12 for the two original routes), with a one-second
+inter-request interval. Only observed, exact-host detail links are eligible.
+Requests have a 12-second curl timeout and a 1.5 MB limit; redirects are not
+followed. TLS verification stays enabled. A 403/429 stops remaining requests to
+that source; two consecutive transport failures also stop it. Index/detail
+date conflicts, unknown publishers, ambiguous bodies and missing exact company
+identity are held. The window is 45 days, with future dates excluded.
+
+Historical research JSON, route-only examples, parent-company context and
+manual samples are not consumed by this adapter. The audit modules supply pure
+parsing code for freshly fetched pages. The original audit commands keep their
+research-only semantics. New articles include source evidence and fresh
+observation metadata, then pass the existing publication gates. This code does
+not write financing events, canonical event IDs, or Gold data.
+
+## Count semantics
+
+Each source status has the exact canonical company name and UTC attempt time:
+
+* `discovered`: eligible detail links before the per-route request cap;
+* `detailAttempted`: actual detail requests;
+* `detailFetchSucceeded`: successful HTML detail responses, even if rejected;
+* `detailParsedAccepted`: validated article candidates returned to the pipeline;
+* `accepted`: same adapter-stage count, never a claim of final publication.
+
+`indexSummary` separately retains older links, date conflicts, missing index
+dates and cap omissions. A failed or unrecognized index sets
+`discoveryComplete=false`; its numeric zeros do not prove no available news.
+`articleEligible=false` and `datedSectionCount` distinguish DeepSeek changelog
+evidence from article output. Company-site reposts retain their explicit origin
+and are not classified as independent primary corroboration.
+
+The raw ledger records each selected URL and its actual fetch result. A circuit
+stop records a missing result, not a failed request. Final company retained
+counts come from an exact bound snapshot, and displayed counts require observed
+article links in the deployed page. Neither source `accepted` nor parser tests
+can substitute for that website receipt.
+
+A bounded scan never deletes earlier good source articles merely because the
+latest index omits them. Normal snapshot retention still expires old material;
+explicitly disabling a source still removes its generated records.

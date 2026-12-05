@@ -175,6 +175,23 @@ class CompanyCandidateOnboardingPublicationTests(unittest.TestCase):
         )]
         self.assertEqual(order, sorted(order))
 
+    def test_quality_checkpoint_reconciliation_and_final_counts(self):
+        order = [self.workflow.index(token) for token in (
+            "python -m tools.candidate_quality_transaction checkpoint",
+            "python tools/onboard_company_candidates.py \\",
+            "- name: Crawl and validate newly published company profiles",
+            "python -m tools.candidate_quality_transaction reconcile",
+            "- name: Rebuild private candidate status snapshot",
+            "- name: Validate application and static routes",
+            "- name: Commit published profiles and continue the requested handoff",
+        )]
+        self.assertEqual(order, sorted(order))
+        self.assertIn("PUBLISHED_COUNT: ${{ steps.quality.outputs.published_count }}", self.publish)
+        self.assertIn("MERGED_COUNT: ${{ steps.quality.outputs.merged_count }}", self.publish)
+        self.assertNotIn("PUBLISHED_COUNT: ${{ steps.onboarding.outputs.published_count }}", self.publish)
+        self.assertIn("tests.test_candidate_quality_transaction", self.workflow)
+        self.assertIn("tests.test_isolate_company_profile_quality", self.workflow)
+
 
 if __name__ == "__main__":
     unittest.main()

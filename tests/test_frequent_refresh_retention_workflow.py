@@ -84,6 +84,10 @@ if args[0] in {"-", "-c"}:
     os.execv(sys.executable, [sys.executable, *args])
 if args[0] == "tools/semantic_data_diff.py":
     print(json.dumps({"changed": True}))
+elif args[:2] == ["-m", "tools.prelisting_collection_report"]:
+    if os.environ.get("TEST_FAILURE") == "summary":
+        sys.exit(1)
+    Path(value("--public-output")).write_text(json.dumps({"snapshot": state["sha"]}) + "\n")
 elif args[:2] == ["-m", "tools.finalize_candidate_ledger"]:
     if os.environ.get("TEST_FAILURE") == "finalize":
         sys.exit(1)
@@ -277,7 +281,11 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
     def test_legacy_commit_never_calls_ledger_or_storage_tools(self) -> None:
         result = self.run_step(COMMIT, VCIQ_ROLLING_RETENTION_ENABLED="false", VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL="")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.calls("python", ["-m"]), [])
+        module_calls = self.calls("python", ["-m"])
+        self.assertEqual(len(module_calls), 2)
+        for call in module_calls:
+            self.assertEqual(call["args"][1], "tools.prelisting_collection_report")
+            self.assertNotIn("--raw-ledger", call["args"])
         self.assertEqual(len(self.calls("git", ["pull", "--rebase"])), 1)
         self.assertEqual(list((self.private / "commits").iterdir()), [])
         self.assertIn("changed=true", self.github_output.read_text())
@@ -291,6 +299,13 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         coverage = self.calls("python", ["-m", "tools.audit_private_archive_coverage"])
         uploads = self.calls("python", ["-m", "tools.upload_private_candidate_ledger"])
         pushes = self.calls("git", ["push"])
+        summaries = self.calls("python", ["-m", "tools.prelisting_collection_report"])
+        self.assertEqual(len(summaries), 3)
+        for call in summaries:
+            self.assertIn("--raw-ledger", call["args"])
+            self.assertIn(str(self.raw), call["args"])
+        for index, finalized in enumerate(finalizations):
+            self.assertLess(trace.index(summaries[index + 1]), trace.index(finalized))
         self.assertEqual(len(finalizations), 2)
         self.assertEqual(len(coverage), 2)
         self.assertEqual(len(uploads), 2)
@@ -324,6 +339,13 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         self.assertNotIn("never-log-candidate", result.stdout + result.stderr)
         self.assertEqual(self.calls("git", ["pull"]), [])
         self.assertIn("changed=true", self.github_output.read_text())
+
+    def test_summary_failure_prevents_commit_binding_and_push(self) -> None:
+        result = self.run_step(COMMIT, TEST_FAILURE="summary")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.calls("git", ["commit"]), [])
+        self.assertEqual(self.calls("python", ["-m", "tools.finalize_candidate_ledger"]), [])
+        self.assertEqual(self.calls("git", ["push"]), [])
 
     def test_binding_or_upload_failure_prevents_push(self) -> None:
         for failure in ("finalize", "upload"):
@@ -458,7 +480,16 @@ class LocalCloud:
         event("cloud-read", digest=digest)
         return payload
 
-if args[:2] == ["-m", "tools.finalize_candidate_ledger"]:
+if args[:2] == ["-m", "tools.prelisting_collection_report"]:
+    # Exercise actual staging/rebase of the derived output; report semantics
+    # and raw-ledger validation have independent real fixtures.
+    data = Path("public/data/articles.json").read_bytes()
+    Path(value("--public-output")).write_text(json.dumps({
+        "snapshotArticlesSha256": hashlib.sha256(data).hexdigest(),
+        "evidence": {"currentRunKind": "runtime-final-snapshot", "publicationVerified": False},
+    }) + "\n")
+    event("summary-reconciled", snapshot=hashlib.sha256(data).hexdigest())
+elif args[:2] == ["-m", "tools.finalize_candidate_ledger"]:
     from tools.finalize_candidate_ledger import finalize_ledger
     result = finalize_ledger(
         Path(value("--ledger")), Path(value("--snapshot")), value("--commit"),
@@ -692,7 +723,8 @@ class RealGitFrequentRefreshRetryTests(unittest.TestCase):
         remote_before = self.git("--git-dir", str(self.origin), "rev-parse", "main")
         result, events = self.rehearse("metadata")
         self.assertNotEqual(result.returncode, 0)
-        self.assertEqual([event["kind"] for event in events], ["finalized", "coverage-audited"])
+        self.assertEqual([event["kind"] for event in events],
+                         ["summary-reconciled", "summary-reconciled", "finalized", "coverage-audited"])
         self.assertFalse(events[-1]["passed"])
         self.assertEqual(list((self.private / "cloud").iterdir()), [])
         self.assertFalse((self.root / "advance.json").exists())

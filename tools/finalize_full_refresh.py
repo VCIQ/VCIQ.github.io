@@ -17,11 +17,13 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 try:
+    from .source_health_summary import reconcile_retained_snapshot
     from .regulatory_source_health import (
         load_disclosure_snapshot,
         merge_regulatory_statuses,
     )
 except ImportError:
+    from source_health_summary import reconcile_retained_snapshot
     from regulatory_source_health import (
         load_disclosure_snapshot,
         merge_regulatory_statuses,
@@ -159,6 +161,7 @@ def main() -> int:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    reconcile_retained_snapshot(ARTICLES_PATH, payload)
     print(json.dumps(payload["refreshAudit"], ensure_ascii=False))
     return 0
 

@@ -38,6 +38,7 @@ try:
         accepted_section_count,
         classify_page,
         clean_text,
+        clean_retained_company_narrative,
         common_path_candidates,
         evidence_score,
         extract_capital_events,
@@ -68,6 +69,7 @@ except ImportError:
         accepted_section_count,
         classify_page,
         clean_text,
+        clean_retained_company_narrative,
         common_path_candidates,
         evidence_score,
         extract_capital_events,
@@ -266,6 +268,7 @@ def build_company_profile(
         aliases,
         company.summary,
         limit=780,
+        company_scope=True,
     )
     technology = select_summary(
         technology_pages,
@@ -273,6 +276,7 @@ def build_company_profile(
         aliases,
         company.product,
         limit=780,
+        company_scope=True,
     )
     products = extract_products(technology_pages, company.product)
     team = extract_team(team_pages, aliases)
@@ -465,6 +469,12 @@ def crawl_company(
     # snapshot even though new extraction is already stricter.
     profile["team"] = sanitize_team_members(profile.get("team", []), company.aliases)
     profile["products"] = sanitize_product_items(profile.get("products", []))
+    profile["background"] = clean_retained_company_narrative(
+        profile.get("background"), company.aliases, company.summary, prefer_catalog=True
+    )
+    profile["technology"] = clean_retained_company_narrative(
+        profile.get("technology"), company.aliases, company.product
+    )
     profile["evidenceScore"] = evidence_score(profile, "company")
     status = {
         "kind": "company",
