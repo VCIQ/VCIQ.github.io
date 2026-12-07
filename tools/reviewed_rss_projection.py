@@ -90,7 +90,7 @@ def public_url(value: Any) -> str:
     pairs = parse_qsl(parts.query, keep_blank_values=True)
     if parts.path != "/s" or [key for key, _ in pairs] != ["__biz", "mid", "idx"]:
         raise ValueError("long WeChat article URL requires canonical __biz, mid and idx only")
-    if any(not text or re.search(r"[\s\\\x00-\x1f\x7f-\x9f]", text) for _, text in pairs):
+    if any(not text or re.search(r"[\s\\\x00-\x1f\x7f-\x9f\ufeff]", text) for _, text in pairs):
         raise ValueError("invalid WeChat article identity")
     if re.fullmatch(r"[0-9]+", pairs[1][1]) is None or re.fullmatch(r"[0-9]+", pairs[2][1]) is None:
         raise ValueError("invalid WeChat article identity")

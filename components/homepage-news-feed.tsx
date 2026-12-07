@@ -12,7 +12,7 @@ import {
   Share2,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
 import type { parseInnovationWechatMedia } from "@/lib/innovation-wechat-media";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
@@ -135,6 +135,20 @@ const CHANNELS: ReadonlyArray<{
   { id: "people", label: "人物" },
   { id: "companies", label: "公司" },
 ];
+
+const CHANNEL_LOCATION_EVENT = "vciq:homepage-channel-location";
+function channelFromLocation(): ChannelId {
+  const requested = new URLSearchParams(window.location.search).get("channel");
+  return CHANNELS.some((item) => item.id === requested) ? requested as ChannelId : "focus";
+}
+function subscribeChannelLocation(listener: () => void) {
+  window.addEventListener("popstate", listener);
+  window.addEventListener(CHANNEL_LOCATION_EVENT, listener);
+  return () => {
+    window.removeEventListener("popstate", listener);
+    window.removeEventListener(CHANNEL_LOCATION_EVENT, listener);
+  };
+}
 
 const REGIONS: readonly RegionFilter[] = ["全部", "中国", "美国", "全球"];
 const INITIAL_FEED_LIMIT = 24;
@@ -361,7 +375,7 @@ export function HomepageNewsFeed({
   initialReviewedRss: ReviewedRssBootstrap;
 }) {
   const { articles: archiveArticles, refreshAudit, isLive } = useArticles(initialPayload);
-  const [channel, setChannel] = useState<ChannelId>("focus");
+  const channel = useSyncExternalStore(subscribeChannelLocation, channelFromLocation, () => "focus" as ChannelId);
   const reviewedRss = useReviewedRss(initialReviewedRss, channel === "rss" || channel === "innovation");
   const rssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(reviewedRssItemToArticle)),
     [reviewedRss.snapshot.items]);
@@ -404,11 +418,6 @@ export function HomepageNewsFeed({
 
   useEffect(() => {
     void flushPendingSharePreferences();
-  }, []);
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("channel");
-    if (CHANNELS.some((item) => item.id === requested)) setChannel(requested as ChannelId);
   }, []);
 
   const investorSourceUrls = useMemo(
@@ -623,11 +632,11 @@ export function HomepageNewsFeed({
         : "当前频道按最新文章优先展示，个性化推荐仅用于同等新鲜度下的辅助排序。";
 
   function changeChannel(nextChannel: ChannelId) {
-    setChannel(nextChannel);
     setFeedLimit(INITIAL_FEED_LIMIT);
     const url = new URL(window.location.href);
     url.searchParams.set("channel", nextChannel);
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    window.dispatchEvent(new Event(CHANNEL_LOCATION_EVENT));
   }
 
   function changeRegion(nextRegion: RegionFilter) {

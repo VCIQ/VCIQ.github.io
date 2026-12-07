@@ -90,7 +90,8 @@ class ReviewedRssProjectionTests(unittest.TestCase):
                 "https://mp.weixin.qq.com/s?__biz=x&mid=1",
                 "https://mp.weixin.qq.com/s?mid=1&__biz=x&idx=1",
                 "https://mp.weixin.qq.com/s?__biz=x&mid=1&idx=1&sn=public-but-noncanonical",
-                "https://mp.weixin.qq.com/s/story?scene=1"]
+                "https://mp.weixin.qq.com/s/story?scene=1",
+                "https://mp.weixin.qq.com/s?__biz=a%EF%BB%BFb&mid=1&idx=1"]
         for href in urls:
             with self.subTest(href=href), self.assertRaises(ValueError):
                 apply_change(empty_feed(), change({**item(), "href": href}), "absent")
