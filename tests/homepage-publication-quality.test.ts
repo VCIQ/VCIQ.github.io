@@ -57,7 +57,10 @@ test("sidebar fragments and nonpublic protocol links cannot become public summar
 
 test("bootstrap and refreshed public article views share the data-free admission module", () => {
   const source = (path: string) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-  assert.match(source("app/page.tsx"), /admitHomepageEvents\(snapshot\.articles\)/);
+  assert.match(source("app/page.tsx"), /admitHomepageEvents\(mergeReviewedRssArticles\(snapshot\.articles, reviewedRssFeed\.items\)\)/);
+  assert.match(source("components/homepage-news-feed.tsx"), /admitHomepageEvents\(mergeReviewedRssArticles\(/);
+  assert.match(source("components/homepage-news-feed.tsx"), /admitHomepageEvents\(reviewedRss\.snapshot\.items\.map\(reviewedRssItemToArticle\)\)/);
+  assert.match(source("components/homepage-news-feed.tsx"), /admitHomepageEvents\(innovationReviewedRssArticles\(standardBase, reviewedRss\.snapshot\.items\)\)/);
   assert.match(source("lib/use-articles.ts"), /admitHomepageEvents\(payload\.articles\)/);
   assert.doesNotMatch(source("lib/homepage-publication-quality.ts"), /public\/data|catalog-data|content-relevance/);
 });
@@ -74,3 +77,4 @@ test("reviewed sidebar corrections require exact source and matching contaminate
   const other = {...original, source:{url:'https://example.com/another'}};
   assert.equal(admitHomepageEvents([other])[0].summary, original.summary);
 });
+
