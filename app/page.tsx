@@ -43,14 +43,17 @@ import {
 } from "@/lib/innovation-investor-research";
 import { homepageMaterialUrl } from "@/lib/homepage-event-identity";
 import { mergePriorityCandidates } from "@/lib/priority-intelligence";
+import { isReviewedRssArticle, mergeReviewedRssArticles, parseReviewedRssFeed, reviewedRssBootstrap } from "@/lib/reviewed-rss";
 import { trackedSectors } from "@/lib/tracked-sectors";
 import type { ArticlePayload, LiveIntelligenceEvent } from "@/lib/use-articles";
 import rawArticles from "@/public/data/articles.json";
 import rawInnovationCapitalFeed from "@/public/data/innovation-capital-feed.json";
 import rawRankedIntelligence from "@/public/data/ranked-intelligence.json";
+import rawReviewedRss from "@/public/data/reviewed-rss.json";
 
 const INITIAL_KEY_EVENTS_LIMIT = 36;
 const reviewedWechatMedia = parseInnovationWechatMedia(rawWechatMedia);
+const reviewedRssFeed = parseReviewedRssFeed(rawReviewedRss);
 const snapshot = applyArticleMetadataReviews(
   mergeRankedIntelligenceIntoArticlePayload(
     rawArticles as unknown as ArticlePayload,
@@ -81,9 +84,10 @@ const innovationCapitalIndex = buildHomepageInnovationCapitalIndex(innovationCap
 // Preserve the raw evidence archive. Only the public display projection is
 // admitted and narrowly reclassified before ranking and first-paint rendering.
 const activeArticles = mergePriorityCandidates(
-  admitHomepageEvents(snapshot.articles).filter(
+  admitHomepageEvents(mergeReviewedRssArticles(snapshot.articles, reviewedRssFeed.items)).filter(
     (item) =>
       item.curated
+      || isReviewedRssArticle(item)
       || trackedSectorNames.has(item.sector)
       || matchesHomepageInnovationCapitalChannel(item, innovationCapitalIndex),
   ),
@@ -240,6 +244,7 @@ export default function Home() {
           peopleChannelEvents={peopleChannelEvents}
           companyChannelEvents={companyChannelEvents}
           reviewedWechatMedia={reviewedWechatMedia}
+          initialReviewedRss={reviewedRssBootstrap(reviewedRssFeed)}
         />
         <HomepageTopicBriefs />
         <DailyBriefQuickActions

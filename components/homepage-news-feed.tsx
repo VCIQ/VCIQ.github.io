@@ -21,6 +21,9 @@ import { useFavorites } from "@/components/use-favorites";
 import { useHomepagePreferences } from "@/components/use-homepage-preferences";
 import { useHotness } from "@/components/use-hotness";
 import { usePriorityIntelligence } from "@/components/use-priority-intelligence";
+import { useReviewedRss } from "@/components/use-reviewed-rss";
+import { innovationReviewedRssArticles, isInnovationReviewedRssArticle, isReviewedRssArticle, mergeReviewedRssArticles,
+  reviewedRssItemToArticle, type ReviewedRssBootstrap } from "@/lib/reviewed-rss";
 import { buildHomepageFocusSelection, HOMEPAGE_FOCUS_POLICY } from "@/lib/homepage-focus";
 import { FocusDiagnostics } from "@/components/focus-diagnostics";
 import { focusPreferenceIdentity } from "@/lib/focus-event-groups";
@@ -90,6 +93,7 @@ type ChannelId =
   | "recommend"
   | "latest"
   | "innovation"
+  | "rss"
   | "ai"
   | "embodied"
   | "semiconductor"
@@ -121,6 +125,7 @@ const CHANNELS: ReadonlyArray<{
   { id: "recommend", label: "推荐" },
   { id: "latest", label: "快讯" },
   { id: "innovation", label: "科创" },
+  { id: "rss", label: "RSS" },
   { id: "ai", label: "AI / AGI", keywords: ["AI", "AGI", "人工智能", "大模型", "基础模型", "算力"] },
   { id: "embodied", label: "具身智能", keywords: ["具身", "人形机器人", "机器人", "灵巧手", "Physical AI", "物理AI"] },
   { id: "semiconductor", label: "半导体", keywords: ["半导体", "芯片", "GPU", "DRAM", "晶圆", "封装", "光刻"] },
@@ -213,8 +218,9 @@ function matchesChannel(
     return matchesHomepageFollowChannel(item, preferences);
   }
   if (channelId === "innovation") {
-    return matchesHomepageInnovationCapitalChannel(item, innovationCapital);
+    return matchesHomepageInnovationCapitalChannel(item, innovationCapital) || isInnovationReviewedRssArticle(item);
   }
+  if (channelId === "rss") return isReviewedRssArticle(item);
 
   // Entity channels are gated by the published entity libraries. Raw NER-like
   // mentions remain searchable metadata but cannot place an event in these
@@ -344,6 +350,7 @@ export function HomepageNewsFeed({
   companyChannelEvents,
   investorChannelEvents,
   reviewedWechatMedia,
+  initialReviewedRss,
 }: {
   initialPayload: ArticlePayload;
   bootstrap: HomepageFeedBootstrap;
@@ -351,18 +358,24 @@ export function HomepageNewsFeed({
   companyChannelEvents: LiveIntelligenceEvent[];
   investorChannelEvents: LiveIntelligenceEvent[];
   reviewedWechatMedia: ReturnType<typeof parseInnovationWechatMedia>;
+  initialReviewedRss: ReviewedRssBootstrap;
 }) {
   const { articles: archiveArticles, refreshAudit, isLive } = useArticles(initialPayload);
+  const [channel, setChannel] = useState<ChannelId>("focus");
+  const reviewedRss = useReviewedRss(initialReviewedRss, channel === "rss" || channel === "innovation");
+  const rssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(reviewedRssItemToArticle)),
+    [reviewedRss.snapshot.items]);
   // Preserve the same committed official-source evidence when /data/articles.json
   // is reloaded after interaction. Do not override an existing canonical item.
   const articles = useMemo(
-    () => mergePriorityCandidates(archiveArticles, investorChannelEvents),
-    [archiveArticles, investorChannelEvents],
+    () => admitHomepageEvents(mergeReviewedRssArticles(
+      mergePriorityCandidates(archiveArticles, investorChannelEvents), reviewedRss.snapshot.items,
+    )),
+    [archiveArticles, investorChannelEvents, reviewedRss.snapshot.items],
   );
   const favorites = useFavorites();
   const hotnessItems = useHotness();
   const preferences = useHomepagePreferences();
-  const [channel, setChannel] = useState<ChannelId>("focus");
   const [region, setRegion] = useState<RegionFilter>("全部");
   const [qualityScope, setQualityScope] = useState<QualityScope>("trusted");
   const [query, setQuery] = useState("");
@@ -393,6 +406,11 @@ export function HomepageNewsFeed({
     void flushPendingSharePreferences();
   }, []);
 
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("channel");
+    if (CHANNELS.some((item) => item.id === requested)) setChannel(requested as ChannelId);
+  }, []);
+
   const investorSourceUrls = useMemo(
     () => new Set(investorChannelEvents.map((item) => homepageMaterialUrl(item.source.url))),
     [investorChannelEvents],
@@ -421,6 +439,7 @@ export function HomepageNewsFeed({
     () => articles.filter(
       (item) =>
         enabledSectorNames.has(item.sector)
+        || isReviewedRssArticle(item)
         || matchesHomepageInnovationCapitalChannel(item, innovationCapital),
     ),
     [articles, enabledSectorNames, innovationCapital],
@@ -449,7 +468,12 @@ export function HomepageNewsFeed({
         .filter((item) => region === "全部" || item.region === region)
         .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery));
     }
-    const articleBase = qualityScope === "trusted" ? trustedArticles : activeArticles;
+    // RSS and explicitly selected innovation entries share the reviewed fields.
+    // Other channels retain the stronger canonical record for duplicate URLs.
+    const standardBase = qualityScope === "trusted" ? trustedArticles : activeArticles;
+    const articleBase = channel === "rss" ? rssArticles : channel === "innovation"
+      ? admitHomepageEvents(innovationReviewedRssArticles(standardBase, reviewedRss.snapshot.items))
+      : standardBase;
     const base = channel === "people"
       ? mergeHomepagePersonChannelEvents(
           articleBase.filter((item) => matchesHomepagePersonEntityChannel(item, entityChannels)),
@@ -517,6 +541,8 @@ export function HomepageNewsFeed({
     preferences,
     qualityScope,
     region,
+    rssArticles,
+    reviewedRss.snapshot.items,
     trustedArticles,
   ]);
 
@@ -587,7 +613,9 @@ export function HomepageNewsFeed({
     : channel === "focus"
       ? "重点按发布时间倒序：追踪、分享、收藏／稍后读决定是否入选，不让旧闻因偏好分高而排在新消息前面；仅日期的来源按日排序，不虚构具体时分。偏好使用本浏览器已有记录与站点追踪命中，不读取其他网站浏览历史。"
     : channel === "innovation"
-      ? "科创频道由重点券商项目、上市生命周期、硬科技投资机构和成熟期候选的精确对象关系驱动；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
+      ? "科创频道由重点券商项目、上市生命周期、硬科技投资机构和成熟期候选的精确对象关系驱动，并展示编辑确认加入科创的 RSS 文章；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
+    : channel === "rss"
+      ? "人工确认收录的微信公众号 RSS 文章，按发布时间倒序；文章事实与企业归属仍待核对。"
     : channel === "people"
       ? "人物频道合并已发布人物库材料与正式实体关联事件；仅正式 personSlug 或人物库别名精确匹配可入流，泛化人名识别不会直接触发。"
       : channel === "companies"
@@ -597,6 +625,9 @@ export function HomepageNewsFeed({
   function changeChannel(nextChannel: ChannelId) {
     setChannel(nextChannel);
     setFeedLimit(INITIAL_FEED_LIMIT);
+    const url = new URL(window.location.href);
+    url.searchParams.set("channel", nextChannel);
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
   function changeRegion(nextRegion: RegionFilter) {
@@ -655,7 +686,7 @@ export function HomepageNewsFeed({
       </div>
 
       <div className={styles.channelBar}>
-        <nav className={styles.channelRail} aria-label="情报频道（主题与对象；优先级不作为频道）">
+        <nav className={styles.channelRail} aria-label="情报频道（主题、对象与来源；优先级不作为频道）">
           {CHANNELS.map((item) => (
             <button
               type="button"
@@ -706,6 +737,15 @@ export function HomepageNewsFeed({
         </div>
       ) : null}
 
+      {channel === "rss" ? (
+        <div className={styles.statusStrip} role="status" aria-live="polite">
+          <span>已收录 {reviewedRss.snapshot.totalCount} 篇</span>
+          {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
+          {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
+          {reviewedRss.error ? <span>最新列表暂时读取失败，保留当前已加载内容。</span> : null}
+        </div>
+      ) : null}
+
       <div className={styles.contentGrid}>
         <main className={styles.feedColumn}>
           {channel === "focus" && focusSelection ? <FocusDiagnostics selection={focusSelection}
@@ -713,7 +753,7 @@ export function HomepageNewsFeed({
           <div className={styles.feedHeading}>
             <div>
               <span>{currentChannelLabel}</span>
-              <strong>{visibleArticles.length} 条候选情报</strong>
+              <strong>{visibleArticles.length} {channel === "rss" ? "篇已收录文章" : "条候选情报"}</strong>
             </div>
             <p>
               {currentChannelDescription}
@@ -820,6 +860,7 @@ export function HomepageNewsFeed({
 
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
+                        {isReviewedRssArticle(item) ? <span>{item.source.platform === "微信 RSS" ? "微信 RSS · 待交叉验证" : "RSS 收录"}</span> : null}
                         <time dateTime={item.publishedAt}>{formatPublishedAt(item.publishedAt, clockMs)}</time>
                         <strong>重要度 {item.importance}</strong>
                       </div>
@@ -912,8 +953,8 @@ export function HomepageNewsFeed({
               })
             ) : (
               <div className={styles.emptyState}>
-                <strong>{channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
-                <p>{channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
+                <strong>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "尚无已收录的 RSS 文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
+                <p>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "在管理台确认收录并完成发布后，文章会出现在这里。私有 RSS 材料不会自动公开。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
               </div>
             )}
           </div>

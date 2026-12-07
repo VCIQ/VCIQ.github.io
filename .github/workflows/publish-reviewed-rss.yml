@@ -1,0 +1,110 @@
+name: Publish reviewed RSS homepage articles
+
+on:
+  workflow_dispatch:
+    inputs:
+      change_base64:
+        description: "One public-safe RSS editorial upsert or withdrawal (UTF-8 JSON, base64)"
+        required: true
+        type: string
+      expected_item_hash:
+        description: "Observed public item/tombstone SHA-256, or absent for a never-published URL"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require canonical repository and allowlisted actors
+        env:
+          ACTUAL_REPOSITORY: ${{ github.repository }}
+          ACTUAL_REF: ${{ github.ref }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$ACTUAL_REPOSITORY" = "VCIQ/VCIQ.github.io"
+          test "$ACTUAL_REF" = "refs/heads/main"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          allowed = {str(actor).strip().casefold() for actor in json.loads(Path("config/tracking_admins.json").read_text())["actors"]}
+          if any(not os.environ[name].strip() or os.environ[name].strip().casefold() not in allowed for name in ("ACTOR", "TRIGGERING_ACTOR")):
+              raise SystemExit("RSS publisher is not allowlisted")
+          PY
+
+  publish:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: reviewed-rss-writer-${{ github.ref }}
+      queue: max
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      CHANGE_BASE64: ${{ inputs.change_base64 }}
+      EXPECTED_ITEM_HASH: ${{ inputs.expected_item_hash }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check editorial contract and current public feed
+        run: |
+          python -m unittest tests.test_reviewed_rss_projection
+          python tools/reviewed_rss_projection.py --check
+      - name: Merge one reviewed article against latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/reviewed_rss_projection.py \
+              --change-base64 "$CHANGE_BASE64" \
+              --expected-item-hash "$EXPECTED_ITEM_HASH" \
+              --write | tee /tmp/reviewed-rss-result.json
+            changed=$(python -c 'import json; print("true" if json.load(open("/tmp/reviewed-rss-result.json")).get("changed") else "false")')
+            if [ "$changed" != "true" ]; then exit 0; fi
+            git add -- public/data/reviewed-rss.json
+            git diff --cached --quiet && exit 1
+            git commit -m "data: apply reviewed RSS editorial change"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main advanced; retrying the single-article change against latest data"
+          done
+          echo "RSS remote write is unconfirmed after retries; check latest main before retrying"
+          exit 1
+      - name: Record publication result
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Reviewed RSS article publication'
+            if [ -f /tmp/reviewed-rss-result.json ]; then
+              echo '```json'
+              cat /tmp/reviewed-rss-result.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
