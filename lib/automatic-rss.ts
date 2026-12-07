@@ -72,7 +72,7 @@ export function rssSelectionLabel(item: LiveIntelligenceEvent): string {
   return (item as RssEvent).rssSelection === "automatic" ? "自动筛选" : "人工确认";
 }
 export function mergeRssChannelArticles(base: LiveIntelligenceEvent[], items: RssChannelItem[]): RssEvent[] {
-  const result: RssEvent[] = base.filter((row) => ![REVIEWED_RSS_SOURCE, AUTOMATIC_RSS_SOURCE].includes(row.sourceId || ""))
+  const result: RssEvent[] = base.filter((row) => row.sourceId !== REVIEWED_RSS_SOURCE && row.sourceId !== AUTOMATIC_RSS_SOURCE)
     .map((row) => { const clean = { ...row } as RssEvent; delete clean.reviewedRss; delete clean.rssSelection; return clean; });
   const positions = new Map(result.map((row, index) => [materialUrl(row.source.url), index]));
   for (const item of items) {

@@ -4,7 +4,7 @@ The homepage has three distinct ranking intents. Keeping them separate prevents 
 
 ## Recommendation channel
 
-The `推荐` channel is the only channel whose primary ordering is the personalized recommendation score. Recency is the first tie-breaker.
+The `推荐` channel and RSS recommendation mode use the existing personalized recommendation score as their primary ordering. Recency is the first tie-breaker. RSS defaults to `推荐` and also offers `最新`: RSS `最新` is recency-first, with the same recommendation score used only for equally fresh items. RSS introduces no additional behavior weights.
 
 ## Follow and topic channels
 
@@ -34,3 +34,4 @@ The intended explicit-behavior hierarchy is:
 `Manual Tracking > Share > Favorite / Later > Read > Open`
 
 `Ignore` remains a strong negative signal. This document defines product semantics only; exact numeric weights should be calibrated from replay / holdout evidence instead of being selected in this UI change.
+
