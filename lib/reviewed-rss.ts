@@ -23,7 +23,7 @@ export type ReviewedRssFeed = {
 export type ReviewedRssBootstrap = {
   items: ReviewedRssItem[]; totalCount: number; generatedAt: string; contentHash: string;
 };
-type RssEvent = LiveIntelligenceEvent & { reviewedRss?: { innovation: boolean } };
+export type RssEvent = LiveIntelligenceEvent & { reviewedRss?: { innovation: boolean }; rssSelection?: "manual" | "automatic" };
 
 function exactRecord(value: unknown, keys: string[]): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)
@@ -65,7 +65,7 @@ function canonicalWechatUrl(value: string): boolean {
     return value === `https://mp.weixin.qq.com/s?${new URLSearchParams(entries).toString()}`;
   } catch { return false; }
 }
-function parseItem(value: unknown): ReviewedRssItem {
+function parseItem(value: unknown, allowedTracks: ReadonlySet<string> = TRACKS): ReviewedRssItem {
   const row = exactRecord(value, ITEM_KEYS);
   const href = boundedText(row.href, 1600);
   if (!canonicalWechatUrl(href)) {
@@ -73,18 +73,18 @@ function parseItem(value: unknown): ReviewedRssItem {
   }
   const track = boundedText(row.track, 80);
   const eventType = boundedText(row.eventType, 40, true);
-  if (!TRACKS.has(track) || !EVENTS.has(eventType) || typeof row.innovation !== "boolean") throw new Error("Invalid RSS editorial selection");
+  if (!allowedTracks.has(track) || !EVENTS.has(eventType) || typeof row.innovation !== "boolean") throw new Error("Invalid RSS editorial selection");
   return { id: articleId(row.id), revision: revision(row.revision), title: boundedText(row.title, 240),
     summary: boundedText(row.summary, 700, true), href, source: boundedText(row.source, 160),
     publishedAt: timestamp(row.publishedAt), track, eventType, innovation: row.innovation };
 }
 
-export function parseReviewedRssFeed(value: unknown): ReviewedRssFeed {
+export function parseReviewedRssFeed(value: unknown, allowedTracks: ReadonlySet<string> = TRACKS): ReviewedRssFeed {
   const root = exactRecord(value, ["schemaVersion", "source", "generatedAt", "contentHash", "items", "tombstones"]);
   if (root.schemaVersion !== 1 || root.source !== REVIEWED_RSS_SOURCE || !Array.isArray(root.items)
     || root.items.length > REVIEWED_RSS_MAX_ITEMS || !Array.isArray(root.tombstones) || root.tombstones.length > 5000
     || typeof root.contentHash !== "string" || !/^[a-f0-9]{64}$/u.test(root.contentHash)) throw new Error("Invalid RSS feed contract");
-  const items = root.items.map(parseItem);
+  const items = root.items.map((row) => parseItem(row, allowedTracks));
   const tombstones = root.tombstones.map((value) => {
     const row = exactRecord(value, ["id", "revision", "withdrawn"]);
     if (row.withdrawn !== true) throw new Error("Invalid RSS withdrawal");
@@ -110,8 +110,8 @@ async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map((part) => part.toString(16).padStart(2, "0")).join("");
 }
-export async function verifyReviewedRssFeed(value: unknown): Promise<ReviewedRssFeed> {
-  const feed = parseReviewedRssFeed(value);
+export async function verifyReviewedRssFeed(value: unknown, allowedTracks: ReadonlySet<string> = TRACKS): Promise<ReviewedRssFeed> {
+  const feed = parseReviewedRssFeed(value, allowedTracks);
   const hash = await sha256(stableJson({ items: feed.items, tombstones: feed.tombstones }));
   if (hash !== feed.contentHash) throw new Error("RSS feed content does not match its hash");
   const identities = await Promise.all(feed.items.map(async (row) => `rss-${(await sha256(row.href)).slice(0, 24)}`));
@@ -119,7 +119,7 @@ export async function verifyReviewedRssFeed(value: unknown): Promise<ReviewedRss
   return feed;
 }
 
-export async function readReviewedRssResponse(response: Response): Promise<ReviewedRssFeed> {
+export async function readRssResponseJson(response: Response): Promise<unknown> {
   if (!response.ok || !response.body || Number(response.headers.get("content-length") ?? 0) > REVIEWED_RSS_MAX_BYTES) {
     throw new Error("RSS read failed or exceeds its byte limit");
   }
@@ -142,7 +142,10 @@ export async function readReviewedRssResponse(response: Response): Promise<Revie
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  return verifyReviewedRssFeed(JSON.parse(raw));
+  return JSON.parse(raw);
+}
+export async function readReviewedRssResponse(response: Response): Promise<ReviewedRssFeed> {
+  return verifyReviewedRssFeed(await readRssResponseJson(response));
 }
 
 export function reviewedRssBootstrap(feed: ReviewedRssFeed, limit = REVIEWED_RSS_BOOTSTRAP_LIMIT): ReviewedRssBootstrap {
@@ -156,7 +159,7 @@ export function reviewedRssItemToArticle(item: ReviewedRssItem): RssEvent {
     curated: true, mentionedCompanies: [], mentionedPeople: [], matchedTrackingTerms: [item.track],
     reviewedRss: { innovation: item.innovation } };
 }
-function materialUrl(value: string): string {
+export function materialUrl(value: string): string {
   try {
     const url = new URL(value);
     url.hash = "";

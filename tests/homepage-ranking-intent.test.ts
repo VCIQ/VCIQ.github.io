@@ -12,11 +12,15 @@ const contract = await readFile(
   "utf8",
 );
 
-test("only the recommendation channel is personalization-first", () => {
-  assert.match(source, /if \(channel === "recommend"\)/u);
+test("recommendation and the RSS recommendation option reuse personalization while recency views stay chronological", () => {
+  assert.match(source, /if \(channel === "recommend" \|\| \(channel === "rss" && rssSort === "recommend"\)\)/u);
+  assert.match(source, /useState<"recommend" \| "latest">\("recommend"\)/u);
+  assert.match(source, /<option value="latest">最新<\/option>/u);
   assert.match(source, /right\.publishedAt\.localeCompare\(left\.publishedAt\)[\s\S]*personalizedHomepageRecommendationScore/u);
   assert.match(contract, /Recommendation channel/u);
   assert.match(contract, /recency-first views/u);
+  assert.match(contract, /RSS recommendation mode/u);
+  assert.match(contract, /RSS.*最新.*recency-first/u);
 });
 
 test("guess-you-like is a missed-discovery rail instead of a daily leaderboard", () => {
@@ -33,3 +37,4 @@ test("behavior hierarchy is documented without inventing new UI weights", () => 
   assert.match(contract, /Manual Tracking > Share > Favorite \/ Later > Read > Open/u);
   assert.match(contract, /exact numeric weights should be calibrated/u);
 });
+

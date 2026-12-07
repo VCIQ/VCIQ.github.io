@@ -43,17 +43,23 @@ import {
 } from "@/lib/innovation-investor-research";
 import { homepageMaterialUrl } from "@/lib/homepage-event-identity";
 import { mergePriorityCandidates } from "@/lib/priority-intelligence";
-import { isReviewedRssArticle, mergeReviewedRssArticles, parseReviewedRssFeed, reviewedRssBootstrap } from "@/lib/reviewed-rss";
+import { isReviewedRssArticle, parseReviewedRssFeed } from "@/lib/reviewed-rss";
+import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap } from "@/lib/automatic-rss";
+import rawUserTracking from "@/config/user_tracking.json";
 import { trackedSectors } from "@/lib/tracked-sectors";
 import type { ArticlePayload, LiveIntelligenceEvent } from "@/lib/use-articles";
 import rawArticles from "@/public/data/articles.json";
 import rawInnovationCapitalFeed from "@/public/data/innovation-capital-feed.json";
 import rawRankedIntelligence from "@/public/data/ranked-intelligence.json";
 import rawReviewedRss from "@/public/data/reviewed-rss.json";
+import rawAutomaticRss from "@/public/data/automatic-rss.json";
 
 const INITIAL_KEY_EVENTS_LIMIT = 36;
 const reviewedWechatMedia = parseInnovationWechatMedia(rawWechatMedia);
 const reviewedRssFeed = parseReviewedRssFeed(rawReviewedRss);
+const rssTracks = rawUserTracking.tracks.filter((track) => track.enabled).map((track) => track.name);
+const automaticRssFeed = parseAutomaticRssFeed(rawAutomaticRss, rssTracks);
+const rssChannelItems = combinedRssItems(reviewedRssFeed, automaticRssFeed);
 const snapshot = applyArticleMetadataReviews(
   mergeRankedIntelligenceIntoArticlePayload(
     rawArticles as unknown as ArticlePayload,
@@ -84,7 +90,7 @@ const innovationCapitalIndex = buildHomepageInnovationCapitalIndex(innovationCap
 // Preserve the raw evidence archive. Only the public display projection is
 // admitted and narrowly reclassified before ranking and first-paint rendering.
 const activeArticles = mergePriorityCandidates(
-  admitHomepageEvents(mergeReviewedRssArticles(snapshot.articles, reviewedRssFeed.items)).filter(
+  admitHomepageEvents(mergeRssChannelArticles(snapshot.articles, rssChannelItems)).filter(
     (item) =>
       item.curated
       || isReviewedRssArticle(item)
@@ -244,7 +250,8 @@ export default function Home() {
           peopleChannelEvents={peopleChannelEvents}
           companyChannelEvents={companyChannelEvents}
           reviewedWechatMedia={reviewedWechatMedia}
-          initialReviewedRss={reviewedRssBootstrap(reviewedRssFeed)}
+          initialRssChannel={rssChannelBootstrap(reviewedRssFeed, automaticRssFeed)}
+          rssTracks={rssTracks}
         />
         <HomepageTopicBriefs />
         <DailyBriefQuickActions
