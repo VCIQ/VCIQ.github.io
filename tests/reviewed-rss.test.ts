@@ -26,11 +26,21 @@ function feed(items = [item()]): ReviewedRssFeed {
 }
 
 test("empty seed is visibly unpublished and matches the Python feed hash contract", async () => {
-  const seed = JSON.parse(fs.readFileSync(new URL("../public/data/reviewed-rss.json", import.meta.url), "utf8"));
+  const seed = Object.freeze({
+    schemaVersion: 1, source: "wechat-rss-editorial", generatedAt: "",
+    contentHash: "8446f1b9b818fba769a8a53af9c60db3ec985f0afcbc12814ebb8e55991b2a55",
+    items: Object.freeze([]), tombstones: Object.freeze([]),
+  });
   const value = await verifyReviewedRssFeed(seed);
   assert.equal(value.generatedAt, "");
   assert.equal(value.items.length, 0);
   assert.equal(value.contentHash, "8446f1b9b818fba769a8a53af9c60db3ec985f0afcbc12814ebb8e55991b2a55");
+});
+
+test("committed RSS publication data satisfies the feed contract at any publication count", async () => {
+  const committed = JSON.parse(fs.readFileSync(new URL("../public/data/reviewed-rss.json", import.meta.url), "utf8"));
+  const verified = await verifyReviewedRssFeed(committed);
+  assert.deepEqual(verified, committed);
 });
 
 test("RSS consumer preserves publisher metadata and never infers companies or verified facts", async () => {
