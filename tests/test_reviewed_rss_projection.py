@@ -157,6 +157,18 @@ class ReviewedRssProjectionTests(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["error"], "rss_item_conflict")
             self.assertEqual(path.read_bytes(), before)
 
+    def test_pages_feed_check_is_read_only(self):
+        current, _ = apply_change(empty_feed(), change(), "absent")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "feed.json"
+            path.write_text(json.dumps(current), encoding="utf-8")
+            before = path.read_bytes()
+            result = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "tools/reviewed_rss_projection.py"),
+                                     "--path", str(path), "--check"], capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(json.loads(result.stdout)["ok"])
+            self.assertEqual(path.read_bytes(), before)
+
 
 if __name__ == "__main__":
     unittest.main()

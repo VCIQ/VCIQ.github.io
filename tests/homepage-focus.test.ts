@@ -65,7 +65,8 @@ test("focus tab is between follow and recommend, and fresh-only research does no
 
 test("homepage defaults to focus while keeping recommendation selectable", () => {
   const source = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
-  assert.match(source, /const \[channel, setChannel\] = useState<ChannelId>\("focus"\)/u);
+  assert.match(source, /const channel = useSyncExternalStore\(subscribeChannelLocation, channelFromLocation, \(\) => "focus" as ChannelId\)/u);
+  assert.match(source, /CHANNELS\.some\(\(item\) => item\.id === requested\) \? requested as ChannelId : "focus"/u);
   assert.match(source, /\{ id: "recommend", label: "推荐" \}/u);
   assert.match(source, /onClick=\{\(\) => changeChannel\(item\.id\)\}/u);
   assert.match(source, /aria-pressed=\{channel === item\.id\}/u);
@@ -121,3 +122,4 @@ test("invalid publication dates stay excluded instead of falling back to collect
   assert.equal(result.items.length, 0);
   assert.equal(result.decisions.get(invalid.id)?.exclusion, "invalid-date");
 });
+
