@@ -1,0 +1,104 @@
+name: Publish automatic RSS homepage articles
+
+on:
+  workflow_dispatch:
+    inputs:
+      projection_base64:
+        description: "Public automatic RSS projection with observedAt (UTF-8 JSON, base64)"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require canonical repository and allowlisted actors
+        env:
+          ACTUAL_REPOSITORY: ${{ github.repository }}
+          ACTUAL_REF: ${{ github.ref }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$ACTUAL_REPOSITORY" = "VCIQ/VCIQ.github.io"
+          test "$ACTUAL_REF" = "refs/heads/main"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          allowed = {str(actor).strip().casefold() for actor in json.loads(Path("config/tracking_admins.json").read_text())["actors"]}
+          if any(not os.environ[name].strip() or os.environ[name].strip().casefold() not in allowed for name in ("ACTOR", "TRIGGERING_ACTOR")):
+              raise SystemExit("automatic RSS publisher is not allowlisted")
+          PY
+
+  publish:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: vciq-repository-writer-${{ github.ref }}
+      queue: max
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      PROJECTION_BASE64: ${{ inputs.projection_base64 }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify automatic and manual publication boundaries
+        run: |
+          python -m unittest tests.test_automatic_rss_projection tests.test_reviewed_rss_projection
+          python tools/automatic_rss_projection.py --check
+          python tools/reviewed_rss_projection.py --check
+      - name: Apply automatic projection against latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python tools/automatic_rss_projection.py \
+              --projection-base64 "$PROJECTION_BASE64" --write | tee /tmp/automatic-rss-result.json
+            changed=$(python -c 'import json; print("true" if json.load(open("/tmp/automatic-rss-result.json")).get("changed") else "false")')
+            if [ "$changed" != "true" ]; then exit 0; fi
+            git add -- public/data/automatic-rss.json
+            git diff --cached --quiet && exit 1
+            git commit -m "data: update automatic RSS projection"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main advanced; rechecking the automatic RSS observation against latest data"
+          done
+          echo "Automatic RSS remote write is unconfirmed; inspect main before retrying"
+          exit 1
+      - name: Record automatic publication result
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Automatic RSS publication'
+            if [ -f /tmp/automatic-rss-result.json ]; then
+              echo '```json'
+              cat /tmp/automatic-rss-result.json
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

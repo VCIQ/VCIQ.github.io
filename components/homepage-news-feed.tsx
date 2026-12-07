@@ -21,9 +21,10 @@ import { useFavorites } from "@/components/use-favorites";
 import { useHomepagePreferences } from "@/components/use-homepage-preferences";
 import { useHotness } from "@/components/use-hotness";
 import { usePriorityIntelligence } from "@/components/use-priority-intelligence";
-import { useReviewedRss } from "@/components/use-reviewed-rss";
-import { innovationReviewedRssArticles, isInnovationReviewedRssArticle, isReviewedRssArticle, mergeReviewedRssArticles,
-  reviewedRssItemToArticle, type ReviewedRssBootstrap } from "@/lib/reviewed-rss";
+import { useRssChannel } from "@/components/use-rss-channel";
+import { isInnovationReviewedRssArticle, isReviewedRssArticle } from "@/lib/reviewed-rss";
+import { innovationRssChannelArticles, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
+  type RssChannelBootstrap } from "@/lib/automatic-rss";
 import { buildHomepageFocusSelection, HOMEPAGE_FOCUS_POLICY } from "@/lib/homepage-focus";
 import { FocusDiagnostics } from "@/components/focus-diagnostics";
 import { focusPreferenceIdentity } from "@/lib/focus-event-groups";
@@ -364,7 +365,8 @@ export function HomepageNewsFeed({
   companyChannelEvents,
   investorChannelEvents,
   reviewedWechatMedia,
-  initialReviewedRss,
+  initialRssChannel,
+  rssTracks,
 }: {
   initialPayload: ArticlePayload;
   bootstrap: HomepageFeedBootstrap;
@@ -372,17 +374,18 @@ export function HomepageNewsFeed({
   companyChannelEvents: LiveIntelligenceEvent[];
   investorChannelEvents: LiveIntelligenceEvent[];
   reviewedWechatMedia: ReturnType<typeof parseInnovationWechatMedia>;
-  initialReviewedRss: ReviewedRssBootstrap;
+  initialRssChannel: RssChannelBootstrap;
+  rssTracks: string[];
 }) {
   const { articles: archiveArticles, refreshAudit, isLive } = useArticles(initialPayload);
   const channel = useSyncExternalStore(subscribeChannelLocation, channelFromLocation, () => "focus" as ChannelId);
-  const reviewedRss = useReviewedRss(initialReviewedRss, channel === "rss" || channel === "innovation");
-  const rssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(reviewedRssItemToArticle)),
+  const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation");
+  const rssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(rssChannelItemToArticle)),
     [reviewedRss.snapshot.items]);
   // Preserve the same committed official-source evidence when /data/articles.json
   // is reloaded after interaction. Do not override an existing canonical item.
   const articles = useMemo(
-    () => admitHomepageEvents(mergeReviewedRssArticles(
+    () => admitHomepageEvents(mergeRssChannelArticles(
       mergePriorityCandidates(archiveArticles, investorChannelEvents), reviewedRss.snapshot.items,
     )),
     [archiveArticles, investorChannelEvents, reviewedRss.snapshot.items],
@@ -393,6 +396,7 @@ export function HomepageNewsFeed({
   const [region, setRegion] = useState<RegionFilter>("全部");
   const [qualityScope, setQualityScope] = useState<QualityScope>("trusted");
   const [query, setQuery] = useState("");
+  const [rssSort, setRssSort] = useState<"recommend" | "latest">("recommend");
   const [feedLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
   const [clockMs, setClockMs] = useState<number | null>(null);
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
@@ -481,7 +485,7 @@ export function HomepageNewsFeed({
     // Other channels retain the stronger canonical record for duplicate URLs.
     const standardBase = qualityScope === "trusted" ? trustedArticles : activeArticles;
     const articleBase = channel === "rss" ? rssArticles : channel === "innovation"
-      ? admitHomepageEvents(innovationReviewedRssArticles(standardBase, reviewedRss.snapshot.items))
+      ? admitHomepageEvents(innovationRssChannelArticles(standardBase, reviewedRss.snapshot.items))
       : standardBase;
     const base = channel === "people"
       ? mergeHomepagePersonChannelEvents(
@@ -508,7 +512,7 @@ export function HomepageNewsFeed({
       ))
       .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery))
       .sort((left, right) => {
-        if (channel === "recommend") {
+        if (channel === "recommend" || (channel === "rss" && rssSort === "recommend")) {
           return (
             personalizedHomepageRecommendationScore(right, preferences, favoriteProfile) -
               personalizedHomepageRecommendationScore(left, preferences, favoriteProfile) ||
@@ -551,6 +555,7 @@ export function HomepageNewsFeed({
     qualityScope,
     region,
     rssArticles,
+    rssSort,
     reviewedRss.snapshot.items,
     trustedArticles,
   ]);
@@ -622,9 +627,9 @@ export function HomepageNewsFeed({
     : channel === "focus"
       ? "重点按发布时间倒序：追踪、分享、收藏／稍后读决定是否入选，不让旧闻因偏好分高而排在新消息前面；仅日期的来源按日排序，不虚构具体时分。偏好使用本浏览器已有记录与站点追踪命中，不读取其他网站浏览历史。"
     : channel === "innovation"
-      ? "科创频道由重点券商项目、上市生命周期、硬科技投资机构和成熟期候选的精确对象关系驱动，并展示编辑确认加入科创的 RSS 文章；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
+      ? "科创频道展示重点券商项目、上市生命周期、硬科技投资机构和成熟期候选，并汇集符合科创分类的 RSS 资讯；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
     : channel === "rss"
-      ? "人工确认收录的微信公众号 RSS 文章，按发布时间倒序；文章事实与企业归属仍待核对。"
+      ? "微信公众号 RSS 资讯经过质量与相关度筛选后自动更新，也保留人工确认的内容。推荐排序结合关注赛道与收藏偏好；可切换最新，文章事实与企业归属仍待核对。"
     : channel === "people"
       ? "人物频道合并已发布人物库材料与正式实体关联事件；仅正式 personSlug 或人物库别名精确匹配可入流，泛化人名识别不会直接触发。"
       : channel === "companies"
@@ -749,9 +754,13 @@ export function HomepageNewsFeed({
       {channel === "rss" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
           <span>已收录 {reviewedRss.snapshot.totalCount} 篇</span>
+          <span>自动筛选 {reviewedRss.snapshot.automaticCount} · 人工确认 {reviewedRss.snapshot.manualCount}</span>
           {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
           {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
           {reviewedRss.error ? <span>最新列表暂时读取失败，保留当前已加载内容。</span> : null}
+          <label>排序 <select aria-label="RSS 排序" value={rssSort} onChange={(event) => { setRssSort(event.target.value as "recommend" | "latest"); setFeedLimit(INITIAL_FEED_LIMIT); }}>
+            <option value="recommend">推荐</option><option value="latest">最新</option>
+          </select></label>
         </div>
       ) : null}
 
@@ -869,7 +878,7 @@ export function HomepageNewsFeed({
 
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
-                        {isReviewedRssArticle(item) ? <span>{item.source.platform === "微信 RSS" ? "微信 RSS · 待交叉验证" : "RSS 收录"}</span> : null}
+                        {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         <time dateTime={item.publishedAt}>{formatPublishedAt(item.publishedAt, clockMs)}</time>
                         <strong>重要度 {item.importance}</strong>
                       </div>
@@ -963,7 +972,7 @@ export function HomepageNewsFeed({
             ) : (
               <div className={styles.emptyState}>
                 <strong>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "尚无已收录的 RSS 文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
-                <p>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "在管理台确认收录并完成发布后，文章会出现在这里。私有 RSS 材料不会自动公开。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
+                <p>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "自动筛选通过或人工确认的文章将在完成发布后出现在这里；没有通过的材料仍保留在管理台。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
               </div>
             )}
           </div>

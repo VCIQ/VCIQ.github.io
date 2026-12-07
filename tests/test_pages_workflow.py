@@ -35,6 +35,7 @@ class PagesWorkflowTests(unittest.TestCase):
                 "python tools/crawl_articles.py --validate-only",
                 "python tools/validate_eastmoney_snapshot.py",
                 "python tools/reviewed_rss_projection.py --check",
+                "python tools/automatic_rss_projection.py --check",
                 "python tools/run_pipeline.py refresh \\",
                 "python tools/run_pipeline.py build-provenance \\",
             ],

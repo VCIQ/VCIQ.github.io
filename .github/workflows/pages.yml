@@ -183,6 +183,7 @@ jobs:
           python tools/crawl_articles.py --validate-only
           python tools/validate_eastmoney_snapshot.py
           python tools/reviewed_rss_projection.py --check
+          python tools/automatic_rss_projection.py --check
       - name: Install locked project dependencies
         if: steps.publication_readiness.outputs.ready == 'true'
         run: npm ci

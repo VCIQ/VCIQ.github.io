@@ -1,0 +1,132 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, mergeRssChannelArticles,
+  parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle, rssSelectionLabel,
+  verifyAutomaticRssFeed, type AutomaticRssFeed } from "../lib/automatic-rss";
+import { type ReviewedRssFeed, type ReviewedRssItem } from "../lib/reviewed-rss";
+import { baseHomepageRecommendationScore, personalizedHomepageRecommendationScore,
+  buildHomepageFavoriteAffinityProfile } from "../lib/homepage-recommendation";
+import { admitHomepageEvents } from "../lib/homepage-publication-quality";
+
+const tracks = ["AI / AGI", "新材料"];
+function item(key = "one", extra: Partial<ReviewedRssItem> = {}): ReviewedRssItem {
+  const href = `https://mp.weixin.qq.com/s/${key}`;
+  return { id: `rss-${createHash("sha256").update(href).digest("hex").slice(0, 24)}`, revision: 1,
+    title: "合成材料技术进展", summary: "", href, source: "合成公众号", publishedAt: "2026-12-07T01:00:00.000Z",
+    track: "新材料", eventType: "Technology", innovation: true, ...extra };
+}
+const stable = (value: unknown): string => Array.isArray(value) ? `[${value.map(stable).join(",")}]`
+  : value && typeof value === "object" ? `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stable((value as Record<string, unknown>)[key])}`).join(",")}}` : JSON.stringify(value);
+function automatic(items = [item()]): AutomaticRssFeed {
+  return { schemaVersion: 1, source: AUTOMATIC_RSS_SOURCE, generatedAt: "2026-12-07T02:00:00.000Z",
+    contentHash: createHash("sha256").update(stable({ items, tombstones: [] })).digest("hex"), items, tombstones: [] };
+}
+function manual(items: ReviewedRssItem[] = []): ReviewedRssFeed {
+  return { ...automatic(items), source: "wechat-rss-editorial" };
+}
+
+test("automatic source accepts enabled tracks with the same exact public fields and hash", async () => {
+  assert.deepEqual(await verifyAutomaticRssFeed(automatic(), tracks), automatic());
+  for (const invalid of [{ ...automatic(), source: "wechat-rss-editorial" }, { ...automatic(), private: true },
+    automatic([item("one", { track: "token=private" })]), { ...automatic(), tombstones: [{ id: item().id, revision: 2, withdrawn: true }] }]) {
+    assert.throws(() => parseAutomaticRssFeed(invalid, tracks));
+  }
+  await assert.rejects(verifyAutomaticRssFeed({ ...automatic(), contentHash: "0".repeat(64) }, tracks), /hash/);
+  const withWrongId = automatic([item("one", { id: "rss-" + "a".repeat(24) })]);
+  await assert.rejects(verifyAutomaticRssFeed(withWrongId, tracks), /ID/);
+});
+
+test("historical public track names remain readable after a track is removed", async () => {
+  const historical = automatic([item("one", { track: "曾启用赛道" })]);
+  assert.deepEqual(await verifyAutomaticRssFeed(historical, []), historical);
+});
+
+test("manual URL/ID overrides and withdrawals suppress the same automatic article", () => {
+  const reviewed = manual([item("one", { summary: "人工摘要", innovation: false })]);
+  reviewed.tombstones = [{ id: item("withdrawn").id, revision: 3, withdrawn: true }];
+  const generated = automatic([item(), item("withdrawn"), item("new")]);
+  const before = JSON.stringify([reviewed, generated]);
+  const combined = combinedRssItems(reviewed, generated);
+  assert.equal(combined.length, 2);
+  assert.equal(combined.find((row) => row.id === item().id)?.selection, "manual");
+  assert.equal(combined.find((row) => row.id === item().id)?.summary, "人工摘要");
+  assert.equal(combined.find((row) => row.id === item().id)?.innovation, false);
+  assert.equal(combined.some((row) => row.id === item("withdrawn").id), false);
+  assert.equal(JSON.stringify([reviewed, generated]), before);
+});
+
+test("automatic cards never acquire manual curation, tracking or fact-verification bonuses", () => {
+  const article = rssChannelItemToArticle({ ...item(), selection: "automatic" });
+  const reviewed = rssChannelItemToArticle({ ...item(), selection: "manual" });
+  assert.equal(article.curated, false);
+  assert.deepEqual(article.matchedTrackingTerms, []);
+  assert.equal(article.company, "");
+  assert.deepEqual(article.mentionedCompanies, []);
+  assert.equal(article.source.level, "待交叉验证");
+  assert.equal(rssSelectionLabel(article), "自动筛选");
+  assert.equal(rssSelectionLabel(reviewed), "人工确认");
+  assert.ok(baseHomepageRecommendationScore(article) < baseHomepageRecommendationScore(reviewed));
+});
+
+test("refresh removes expired automatic-only rows but preserves canonical source records", () => {
+  const autoItem = { ...item(), selection: "automatic" as const };
+  const initial = mergeRssChannelArticles([], [autoItem]);
+  assert.equal(mergeRssChannelArticles(initial, []).length, 0);
+  const canonical = { ...initial[0], id: "official", sourceId: "official", title: "原始标题", curated: false };
+  const merged = mergeRssChannelArticles([canonical], [autoItem]);
+  assert.equal(merged[0].title, "原始标题");
+  assert.equal(merged[0].curated, false);
+  const cleared = mergeRssChannelArticles(merged, []);
+  assert.equal(cleared.length, 1);
+  assert.equal(cleared[0].reviewedRss, undefined);
+  assert.equal(cleared[0].rssSelection, undefined);
+});
+
+test("innovation projection uses the same selected metadata and keeps unrelated original events", () => {
+  const approved = { ...item(), selection: "automatic" as const };
+  const excluded = { ...item("excluded", { innovation: false }), selection: "automatic" as const };
+  const projected = innovationRssChannelArticles([], [approved, excluded]);
+  assert.deepEqual(projected, [rssChannelItemToArticle(approved)]);
+  assert.equal(projected[0].curated, false);
+});
+
+test("combined bootstrap is bounded after manual decisions and counts ownership accurately", () => {
+  const auto = automatic(Array.from({ length: 40 }, (_, index) => item(`story-${index}`)));
+  const reviewed = manual([item("story-0")]);
+  reviewed.tombstones = [{ id: item("story-1").id, revision: 2, withdrawn: true }];
+  const value = rssChannelBootstrap(reviewed, auto);
+  assert.equal(value.items.length, 24);
+  assert.equal(value.totalCount, 39);
+  assert.equal(value.manualCount, 1);
+  assert.equal(value.automaticCount, 38);
+  assert.equal(JSON.stringify(value).includes("tombstones"), false);
+});
+
+test("automatic RSS reuses preference weights and public quality rejection", () => {
+  const article = rssChannelItemToArticle({ ...item(), selection: "automatic" });
+  const profile = buildHomepageFavoriteAffinityProfile([]);
+  const base = { schemaVersion: 1 as const, followedSectors: [], dismissedEventIds: [], sectorDislikes: {} };
+  assert.ok(personalizedHomepageRecommendationScore(article, { ...base, followedSectors: ["新材料"] }, profile)
+    > personalizedHomepageRecommendationScore(article, base, profile));
+  assert.deepEqual(admitHomepageEvents([{ ...article, title: "A股收评：市场全天缩量" }]), []);
+});
+
+test("committed automatic feed validates at any real count using current public track registry", async () => {
+  const config = JSON.parse(readFileSync(new URL("../config/user_tracking.json", import.meta.url), "utf8"));
+  const allowed = config.tracks.filter((row: { enabled: boolean }) => row.enabled).map((row: { name: string }) => row.name);
+  const committed = JSON.parse(readFileSync(new URL("../public/data/automatic-rss.json", import.meta.url), "utf8"));
+  assert.deepEqual(await verifyAutomaticRssFeed(committed, allowed), committed);
+});
+
+test("homepage exposes recommendation/latest and refreshes both ownership feeds atomically", () => {
+  const component = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
+  const hook = readFileSync(new URL("../components/use-rss-channel.ts", import.meta.url), "utf8");
+  assert.match(component, /useState<"recommend" \| "latest">\("recommend"\)/);
+  assert.match(component, /aria-label="RSS 排序"/);
+  assert.match(component, /channel === "rss" && rssSort === "recommend"/);
+  assert.match(component, /rssSelectionLabel\(item\)/);
+  assert.match(hook, /const \[manual, automatic\] = await Promise\.all/);
+  assert.match(hook, /rssChannelBootstrap\(manual, automatic/);
+});

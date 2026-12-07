@@ -115,12 +115,12 @@ def item_id(href: str) -> str:
     return "rss-" + hashlib.sha256(href.encode("utf-8")).hexdigest()[:24]
 
 
-def normalize_item(value: Any, *, published: bool = False) -> dict:
+def normalize_item(value: Any, *, published: bool = False, allowed_tracks: set[str] | None = None) -> dict:
     exact_keys(value, ITEM_KEYS if published else ITEM_KEYS - {"id", "revision"}, "RSS item")
     href = public_url(value["href"])
     track = public_text(value["track"], 80)
     event_type = public_text(value["eventType"], 40, empty=True)
-    if track not in TRACKS or event_type not in EVENT_TYPES or type(value["innovation"]) is not bool:
+    if track not in (TRACKS if allowed_tracks is None else allowed_tracks) or event_type not in EVENT_TYPES or type(value["innovation"]) is not bool:
         raise ValueError("RSS editorial track, eventType or innovation selection is invalid")
     item = {
         "id": item_id(href), "title": public_text(value["title"], 240),
