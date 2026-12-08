@@ -9,7 +9,7 @@ import {
 } from "@/lib/source-decision-dashboard";
 import { sourceCoreEligible } from "@/lib/source-governance";
 import { loadSourceCollectionAudit } from "@/lib/source-collection-audit-loader";
-import { loadFallbackCoverage } from "@/lib/source-fallback-coverage";
+import { fallbackRuntimeLabels, loadFallbackCoverage } from "@/lib/source-fallback-coverage";
 import SourceOperationsClient from "./source-operations-client";
 import SourceQaQueue from "./source-qa-queue";
 import styles from "./page.module.css";
@@ -28,7 +28,8 @@ export default function SourcesPage() {
   ).length;
   const snapshotAt = new Date().toISOString();
   const collectionAudit = loadSourceCollectionAudit(sourceDirectory);
-  const fallbackCoverage = loadFallbackCoverage(new Set(sourceDirectory.map(source => source.id)));
+  const fallbackSourceLabels = fallbackRuntimeLabels(sourceDirectory);
+  const fallbackCoverage = loadFallbackCoverage(new Set(fallbackSourceLabels.keys()));
 
   return (
     <main className="page-shell subpage">
@@ -79,8 +80,8 @@ export default function SourcesPage() {
           <p>备用覆盖观测时间：{fallbackCoverage.observedAt}（UTC，超过48小时自动隐藏）。已记录 {fallbackCoverage.observed} 项经过审核映射的影子观测，涉及 {fallbackCoverage.targets.length} 个原信源；其中 {fallbackCoverage.shadowEligible} 项仅符合影子预筛选。无效映射忽略 {fallbackCoverage.ignored} 项。</p>
           {fallbackCoverage.targets.length > 0 ? <ul>
             {fallbackCoverage.targets.map(target => {
-              const named = sourceDirectory.find(source => source.id === target.targetSourceId);
-              return <li key={target.targetSourceId}>{named?.name ?? target.targetSourceId}：{target.alternateCount} 个备用媒体，{target.observed} 项观测，{target.shadowEligible} 项影子候选；原信源健康状态不因此变更。</li>;
+              const sourceLabel = fallbackSourceLabels.get(target.targetSourceId) ?? target.targetSourceId;
+              return <li key={target.targetSourceId}>{sourceLabel}：{target.alternateCount} 个备用媒体，{target.observed} 项观测，{target.shadowEligible} 项影子候选；原信源健康状态不因此变更。</li>;
             })}
           </ul> : <p>暂无可验证的备用媒体观测记录。</p>}
         </> : <p>尚未建立可验证的备用媒体覆盖快照。当前仅显示原信源采集健康与覆盖缺口；RSS / 官网 / 同步账号的研究候选不代表原媒体已经恢复。</p>}
