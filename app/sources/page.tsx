@@ -9,6 +9,7 @@ import {
 } from "@/lib/source-decision-dashboard";
 import { sourceCoreEligible } from "@/lib/source-governance";
 import { loadSourceCollectionAudit } from "@/lib/source-collection-audit-loader";
+import { loadFallbackCoverage } from "@/lib/source-fallback-coverage";
 import SourceOperationsClient from "./source-operations-client";
 import SourceQaQueue from "./source-qa-queue";
 import styles from "./page.module.css";
@@ -27,6 +28,7 @@ export default function SourcesPage() {
   ).length;
   const snapshotAt = new Date().toISOString();
   const collectionAudit = loadSourceCollectionAudit(sourceDirectory);
+  const fallbackCoverage = loadFallbackCoverage(new Set(sourceDirectory.map(source => source.id)));
 
   return (
     <main className="page-shell subpage">
@@ -67,6 +69,22 @@ export default function SourcesPage() {
           </details> : null}
         </> : <p>采集健康快照不可读取；不能据此认定没有信源或全部健康。</p>}
         <p>Source Entity 是媒体、机构或账号；运行通道是独立采集入口，两者不能直接相加或互相替代。私有 Google Alerts RSS 地址不在此公开。</p>
+      </section>
+
+      <section className={styles.group} aria-label="备用媒体影子覆盖状态">
+        <div className={styles.groupHeader}><div>
+          <span>ALTERNATE SOURCE COVERAGE</span><h2>备用媒体覆盖（独立于原信源恢复）</h2>
+        </div></div>
+        {fallbackCoverage ? <>
+          <p>已记录 {fallbackCoverage.observed} 项经过审核映射的影子观测，涉及 {fallbackCoverage.targets.length} 个原信源；其中 {fallbackCoverage.shadowEligible} 项仅符合影子预筛选。无效映射忽略 {fallbackCoverage.ignored} 项。</p>
+          {fallbackCoverage.targets.length > 0 ? <ul>
+            {fallbackCoverage.targets.map(target => {
+              const named = sourceDirectory.find(source => source.id === target.targetSourceId);
+              return <li key={target.targetSourceId}>{named?.name ?? target.targetSourceId}：{target.alternateCount} 个备用媒体，{target.observed} 项观测，{target.shadowEligible} 项影子候选；原信源健康状态不因此变更。</li>;
+            })}
+          </ul> : <p>暂无可验证的备用媒体观测记录。</p>}
+        </> : <p>尚未建立可验证的备用媒体覆盖快照。当前仅显示原信源采集健康与覆盖缺口；RSS / 官网 / 同步账号的研究候选不代表原媒体已经恢复。</p>}
+        <p>备用媒体影子候选并非已验证事实或获准发布的文章；必须完成来源身份、授权、日期和事件级去重审核。此处不公开私人 RSS 地址、文章正文或阅读偏好。</p>
       </section>
 
       <SourceOperationsClient sources={sourceDirectory} snapshotAt={snapshotAt} />
