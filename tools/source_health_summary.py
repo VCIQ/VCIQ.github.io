@@ -64,6 +64,9 @@ def rebuild_source_health_summary(
     reviewed_fallback_routes: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     result = deepcopy(payload)
+    # A fallback projection is a per-observation-round snapshot. Never carry
+    # stale shadow coverage into a refresh without fresh approved observations.
+    result.pop("fallbackCoverage", None)
     sources = result.get("sources") if isinstance(result.get("sources"), dict) else {}
 
     def ids_for(predicate: Callable[[dict[str, Any]], bool]) -> list[str]:
