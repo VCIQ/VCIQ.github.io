@@ -150,7 +150,8 @@ def rebuild_source_health_summary(
         except ImportError:
             from source_fallback_ledger_adapter import map_fallback_statuses
         fallback_observations = map_fallback_statuses(
-            article_payload["sourceStatus"], reviewed_fallback_routes
+            article_payload["sourceStatus"], reviewed_fallback_routes,
+            expected_batch_id=audit.get("crawlBatchId"),
         )
     if fallback_observations is not None:
         if fallback_now is None:
