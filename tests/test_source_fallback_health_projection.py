@@ -37,6 +37,51 @@ class SourceFallbackProjectionTests(unittest.TestCase):
         self.assertEqual(summary["fallbackCoverage"]["observed"], 0)
         self.assertEqual(summary["fallbackCoverage"]["targets"], [])
 
+    def test_reviewed_ledger_routes_project_without_promoting_source(self):
+        source = {"sources": {"original": {
+            "consecutiveFailures": 4, "lastSuccessAt": "2026-11-01T00:00:00Z",
+            "collectionState": "quarantined",
+        }}}
+        article = {"sourceStatus": [
+            {"id": "backup-1", "status": "ok", "accepted": 5,
+             "bodyVerified": True, "publishedAtVerified": True,
+             "publishedAt": "2026-12-07T09:00:00Z",
+             "dateEvidence": "publisher_html"},
+        ]}
+        routes = {"backup-1": {"approved": True,
+            "target_source_id": "original", "alternate_source_id": "separate-media",
+            "robots_allowed": True, "usage_allowed": True, "identity_verified": True}}
+        normal = rebuild_source_health_summary(source)
+        alternate = rebuild_source_health_summary(
+            source, article_payload=article, reviewed_fallback_routes=routes,
+            fallback_now=NOW)
+        self.assertEqual(alternate["sources"]["original"]["consecutiveFailures"], 4)
+        self.assertEqual(alternate["sources"]["original"]["collectionState"], "quarantined")
+        self.assertEqual(alternate["sources"]["original"]["lastSuccessAt"], normal["sources"]["original"]["lastSuccessAt"])
+        self.assertEqual(alternate["fallbackCoverage"]["shadowEligible"], 1)
+        self.assertFalse(alternate["fallbackCoverage"]["publicationEnabled"])
+
+    def test_empty_approval_does_not_fabricate_coverage(self):
+        source = {"sources": {"original": {"collectionState": "quarantined"}}}
+        article = {"sourceStatus": [{"id":"backup-1","status":"ok","accepted": 9}]}
+        value = rebuild_source_health_summary(
+            source, article_payload=article, reviewed_fallback_routes={},
+            fallback_now=NOW)
+        self.assertEqual(value["fallbackCoverage"]["observed"], 0)
+        self.assertEqual(value["fallbackCoverage"]["targets"], [])
+
+    def test_routes_cannot_be_mixed_with_preprocessed_observations(self):
+        with self.assertRaises(ValueError):
+            rebuild_source_health_summary(
+                {"sources": {"original": {}}}, article_payload={"sourceStatus":[]},
+                reviewed_fallback_routes={}, fallback_observations=[], fallback_now=NOW)
+
+    def test_ledger_route_requires_explicit_source_status_list(self):
+        with self.assertRaises(ValueError):
+            rebuild_source_health_summary(
+                {"sources": {"original": {}}}, article_payload={"articles":[]},
+                reviewed_fallback_routes={}, fallback_now=NOW)
+
     def test_reproducible_timestamp_required(self):
         with self.assertRaises(ValueError):
             rebuild_source_health_summary(
