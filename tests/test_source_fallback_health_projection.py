@@ -57,7 +57,7 @@ class SourceFallbackProjectionTests(unittest.TestCase):
             "consecutiveFailures": 4, "lastSuccessAt": "2026-11-01T00:00:00Z",
             "collectionState": "quarantined",
         }}}
-        article = {"sourceStatus": [
+        article = {"refreshAudit": {"completedAt": "2026-12-08T14:45:00Z"}, "sourceStatus": [
             {"id": "backup-1", "status": "ok", "accepted": 5,
              "bodyVerified": True, "publishedAtVerified": True,
              "publishedAt": "2026-12-07T09:00:00Z",
@@ -78,12 +78,29 @@ class SourceFallbackProjectionTests(unittest.TestCase):
 
     def test_empty_approval_does_not_fabricate_coverage(self):
         source = {"sources": {"original": {"collectionState": "quarantined"}}}
-        article = {"sourceStatus": [{"id":"backup-1","status":"ok","accepted": 9}]}
+        article = {"refreshAudit": {"completedAt": "2026-12-08T14:45:00Z"}, "sourceStatus": [{"id":"backup-1","status":"ok","accepted": 9}]}
         value = rebuild_source_health_summary(
             source, article_payload=article, reviewed_fallback_routes={},
             fallback_now=NOW)
         self.assertEqual(value["fallbackCoverage"]["observed"], 0)
         self.assertEqual(value["fallbackCoverage"]["targets"], [])
+
+    def test_old_ledger_cannot_claim_fresh_shadow_coverage(self):
+        previous = {"sources": {"original": {"consecutiveFailures": 7}}}
+        article = {"refreshAudit": {"completedAt": "2026-12-01T15:00:00Z"},
+                   "sourceStatus": [{"id": "backup-1", "status": "ok"}]}
+        with self.assertRaisesRegex(ValueError, "stale"):
+            rebuild_source_health_summary(previous, article_payload=article,
+                reviewed_fallback_routes={}, fallback_now=NOW)
+        self.assertEqual(previous["sources"]["original"]["consecutiveFailures"], 7)
+
+    def test_missing_or_future_crawl_completion_rejected(self):
+        for timestamp in (None, "2026-12-09T15:00:00Z", "invalid", "2026-12-08"):
+            payload = {"refreshAudit": {"completedAt": timestamp}, "sourceStatus": []}
+            with self.assertRaises(ValueError):
+                rebuild_source_health_summary(
+                    {"sources": {"original": {}}}, article_payload=payload,
+                    reviewed_fallback_routes={}, fallback_now=NOW)
 
     def test_routes_cannot_be_mixed_with_preprocessed_observations(self):
         with self.assertRaises(ValueError):
