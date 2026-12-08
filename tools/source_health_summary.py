@@ -57,7 +57,10 @@ def _annotate_retained_snapshot_counts(
 
 
 def rebuild_source_health_summary(
-    payload: dict[str, Any], *, article_payload: dict[str, Any] | None = None
+    payload: dict[str, Any], *,
+    article_payload: dict[str, Any] | None = None,
+    fallback_observations: list[dict[str, Any]] | None = None,
+    fallback_now: Any | None = None,
 ) -> dict[str, Any]:
     result = deepcopy(payload)
     sources = result.get("sources") if isinstance(result.get("sources"), dict) else {}
@@ -113,6 +116,19 @@ def rebuild_source_health_summary(
     )
     if article_payload is not None:
         _annotate_retained_snapshot_counts(result, article_payload)
+    # Optional read-only projection. Existing source-health jobs pass no fallback
+    # observations, so their output and recovery/failure streaks remain unchanged.
+    if fallback_observations is not None:
+        if fallback_now is None:
+            raise ValueError("fallback_now is required for reproducible fallback projections")
+        try:
+            from .source_fallback_status import project_fallback_coverage
+        except ImportError:
+            from source_fallback_status import project_fallback_coverage
+        result["fallbackCoverage"] = project_fallback_coverage(
+            fallback_observations, now=fallback_now,
+            known_source_ids=set(sources),
+        )
     return result
 
 
