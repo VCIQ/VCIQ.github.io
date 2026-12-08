@@ -33,11 +33,42 @@ class LedgerAdapterTests(unittest.TestCase):
             "id": "feed-1", "status": "ok", "bodyVerified": True,
             "publishedAtVerified": True, "dateEvidence": "publisher_html",
             "publishedAt": "2026-12-07T09:00:00Z",
-        }], ROUTE)
+            "crawlBatchId": "refresh-20261208",
+        }], ROUTE, expected_batch_id="refresh-20261208")
         projected = project_fallback_coverage(rows, now=NOW, known_source_ids={"original-media"})
         self.assertEqual(projected["shadowEligible"], 1)
         self.assertFalse(projected["publicationEnabled"])
         self.assertFalse(projected["originalSourceRecoveryUpdated"])
+
+    def test_retained_previous_batch_cannot_reuse_positive_evidence(self):
+        raw = {
+            "id": "feed-1", "status": "ok", "bodyVerified": True,
+            "publishedAtVerified": True, "dateEvidence": "publisher_feed",
+            "publishedAt": "2026-12-07T09:00:00Z",
+            "crawlBatchId": "older-run",
+        }
+        for expected in (None, "", "current-run"):
+            with self.subTest(expected=expected):
+                rows = map_fallback_statuses(
+                    [raw], ROUTE, expected_batch_id=expected
+                )
+                self.assertFalse(rows[0]["body_accessible"])
+                result = project_fallback_coverage(
+                    rows, now=NOW, known_source_ids={"original-media"}
+                )
+                self.assertEqual(result["shadowEligible"], 0)
+
+    def test_batch_id_missing_in_row_or_audit_fails_closed(self):
+        raw = {
+            "id": "feed-1", "status": "ok", "bodyVerified": True,
+            "publishedAtVerified": True, "dateEvidence": "publisher_html",
+            "publishedAt": "2026-12-07T09:00:00Z",
+        }
+        for expected in (None, "current-run"):
+            rows = map_fallback_statuses(
+                [raw], ROUTE, expected_batch_id=expected
+            )
+            self.assertFalse(rows[0]["body_accessible"])
 
     def test_unapproved_or_unknown_routes_are_ignored(self):
         routes = dict(ROUTE, **{"feed-2": {**ROUTE["feed-1"], "approved": False}})
