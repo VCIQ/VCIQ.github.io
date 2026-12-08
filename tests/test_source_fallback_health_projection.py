@@ -30,6 +30,21 @@ class SourceFallbackProjectionTests(unittest.TestCase):
         self.assertFalse(with_fallback["fallbackCoverage"]["originalSourceRecoveryUpdated"])
         self.assertEqual(original["sources"]["battery-china"]["consecutiveFailures"], 6)
 
+    def test_stale_fallback_snapshot_is_not_carried_without_current_observations(self):
+        previous = {"sources": {"original": {"consecutiveFailures": 5}},
+                    "fallbackCoverage": {"schemaVersion": 1, "observed": 100}}
+        result = rebuild_source_health_summary(previous)
+        self.assertNotIn("fallbackCoverage", result)
+        self.assertEqual(result["sources"]["original"]["consecutiveFailures"], 5)
+
+    def test_projection_has_explicit_observation_time(self):
+        result = rebuild_source_health_summary(
+            {"sources": {"original": {}}},
+            fallback_observations=[], fallback_now=NOW)
+        self.assertEqual(
+            result["fallbackCoverage"]["observedAt"],
+            "2026-12-08T15:00:00+00:00")
+
     def test_empty_fallback_projection_is_distinct_from_absent(self):
         summary = rebuild_source_health_summary(
             {"sources": {"battery-china": {}}},
