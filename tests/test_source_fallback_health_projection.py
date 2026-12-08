@@ -57,8 +57,10 @@ class SourceFallbackProjectionTests(unittest.TestCase):
             "consecutiveFailures": 4, "lastSuccessAt": "2026-11-01T00:00:00Z",
             "collectionState": "quarantined",
         }}}
-        article = {"refreshAudit": {"completedAt": "2026-12-08T14:45:00Z"}, "sourceStatus": [
+        article = {"refreshAudit": {"completedAt": "2026-12-08T14:45:00Z",
+                                    "crawlBatchId": "audit-batch-1"}, "sourceStatus": [
             {"id": "backup-1", "status": "ok", "accepted": 5,
+             "crawlBatchId": "audit-batch-1",
              "bodyVerified": True, "publishedAtVerified": True,
              "publishedAt": "2026-12-07T09:00:00Z",
              "dateEvidence": "publisher_html"},
