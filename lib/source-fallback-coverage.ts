@@ -9,6 +9,7 @@ export type FallbackCoverageTarget = {
 };
 export type FallbackCoverageSummary = {
   observed: number;
+  observedAt: string;
   ignored: number;
   shadowEligible: number;
   targets: FallbackCoverageTarget[];
@@ -36,12 +37,18 @@ function count(value: unknown): number | null {
 export function parseFallbackCoverage(
   value: unknown,
   knownTargetIds: ReadonlySet<string>,
+  now = new Date(),
 ): FallbackCoverageSummary | null {
   const raw = obj(value);
   if (!raw || raw.schemaVersion !== 1
     || raw.kind !== "alternate-source-shadow-coverage"
     || raw.publicationEnabled !== false
     || raw.originalSourceRecoveryUpdated !== false) return null;
+  // A stale observation must not be presented as current fallback coverage.
+  const observedTime = typeof raw.observedAt === "string" ? Date.parse(raw.observedAt) : NaN;
+  if (!Number.isFinite(observedTime) || !Number.isFinite(now.getTime())
+      || observedTime > now.getTime() + 60_000
+      || now.getTime() - observedTime > 48 * 60 * 60_000) return null;
   const observed = count(raw.observed);
   const ignored = count(raw.ignored);
   const eligible = count(raw.shadowEligible);
@@ -81,7 +88,8 @@ export function parseFallbackCoverage(
     targetEligible += nEligible;
   }
   if (targetObserved !== observed || targetEligible !== eligible) return null;
-  return { observed, ignored, shadowEligible: eligible, targets };
+  return { observed, observedAt: new Date(observedTime).toISOString(),
+    ignored, shadowEligible: eligible, targets };
 }
 
 /** The public file contains no fallbackCoverage until an approved pipeline writes it. */
@@ -91,7 +99,7 @@ export function loadFallbackCoverage(
 ): FallbackCoverageSummary | null {
   try {
     const payload = obj(JSON.parse(readFileSync(filePath, "utf8")));
-    return parseFallbackCoverage(payload?.fallbackCoverage, knownTargetIds);
+    return parseFallbackCoverage(payload?.fallbackCoverage, knownTargetIds, new Date());
   } catch {
     return null;
   }
