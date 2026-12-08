@@ -92,6 +92,36 @@ export function parseFallbackCoverage(
     ignored, shadowEligible: eligible, targets };
 }
 
+/**
+ * The backend projection is keyed by runtime sourceStatus IDs, whereas
+ * /sources/ uses Source Entity IDs (for example feed:... or paper:...).
+ * Resolve only unambiguous observed runtime endpoints. Never equate the two.
+ */
+export function fallbackRuntimeLabels(
+  sources: ReadonlyArray<{
+    name: string;
+    endpoints: ReadonlyArray<{ sourceIds: ReadonlyArray<string> }>;
+  }>,
+): Map<string, string> {
+  const names = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  for (const source of sources) {
+    for (const endpoint of source.endpoints) {
+      for (const runtimeId of endpoint.sourceIds) {
+        if (!runtimeId || ambiguous.has(runtimeId)) continue;
+        const current = names.get(runtimeId);
+        if (current && current !== source.name) {
+          names.delete(runtimeId);
+          ambiguous.add(runtimeId);
+        } else if (!current) {
+          names.set(runtimeId, source.name);
+        }
+      }
+    }
+  }
+  return names;
+}
+
 /** The public file contains no fallbackCoverage until an approved pipeline writes it. */
 export function loadFallbackCoverage(
   knownTargetIds: ReadonlySet<string>,
