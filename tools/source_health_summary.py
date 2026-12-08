@@ -61,6 +61,7 @@ def rebuild_source_health_summary(
     article_payload: dict[str, Any] | None = None,
     fallback_observations: list[dict[str, Any]] | None = None,
     fallback_now: Any | None = None,
+    reviewed_fallback_routes: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     result = deepcopy(payload)
     sources = result.get("sources") if isinstance(result.get("sources"), dict) else {}
@@ -118,6 +119,18 @@ def rebuild_source_health_summary(
         _annotate_retained_snapshot_counts(result, article_payload)
     # Optional read-only projection. Existing source-health jobs pass no fallback
     # observations, so their output and recovery/failure streaks remain unchanged.
+    if reviewed_fallback_routes is not None:
+        if fallback_observations is not None:
+            raise ValueError("pass fallback observations OR reviewed routes, not both")
+        if article_payload is None or not isinstance(article_payload.get("sourceStatus"), list):
+            raise ValueError("reviewed routes require an article payload with sourceStatus")
+        try:
+            from .source_fallback_ledger_adapter import map_fallback_statuses
+        except ImportError:
+            from source_fallback_ledger_adapter import map_fallback_statuses
+        fallback_observations = map_fallback_statuses(
+            article_payload["sourceStatus"], reviewed_fallback_routes
+        )
     if fallback_observations is not None:
         if fallback_now is None:
             raise ValueError("fallback_now is required for reproducible fallback projections")
