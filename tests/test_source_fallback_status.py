@@ -66,6 +66,41 @@ class GateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.classify_fallback(observed(), now=datetime(2026,12,8))
 
+    def test_aggregate_is_separate_from_original_health(self):
+        observations = [
+            observed(target_source_id="battery-china", alternate_source_id="bjx",
+                     body_accessible=False),
+            observed(target_source_id="battery-china", alternate_source_id="chbin",
+                     published_at="2026-08-05T16:02:26Z"),
+            observed(target_source_id="semi", alternate_source_id="aijishu"),
+        ]
+        projection = module.project_fallback_coverage(
+            observations, now=NOW, known_source_ids={"battery-china", "semi"})
+        self.assertEqual(projection["observed"], 3)
+        self.assertEqual(projection["shadowEligible"], 1)
+        self.assertEqual(projection["states"]["listing_only"], 1)
+        self.assertEqual(projection["states"]["stale"], 1)
+        self.assertFalse(projection["originalSourceRecoveryUpdated"])
+        self.assertFalse(projection["publicationEnabled"])
+        self.assertEqual(projection["targets"][0]["alternateSourceIds"], ["bjx", "chbin"])
+
+    def test_unknown_or_same_publisher_not_counted(self):
+        projection = module.project_fallback_coverage([
+            observed(target_source_id="missing", alternate_source_id="other"),
+            observed(target_source_id="semi", alternate_source_id="semi"),
+            observed(target_source_id="semi", alternate_source_id="mirror"),
+        ], now=NOW, known_source_ids={"semi"})
+        self.assertEqual(projection["ignored"], 2)
+        self.assertEqual(projection["observed"], 1)
+
+    def test_aggregate_never_leaks_urls_or_titles(self):
+        projection = module.project_fallback_coverage([
+            observed(target_source_id="semi", alternate_source_id="mirror",
+                     title="private title", url="https://private.example/path"),
+        ], now=NOW, known_source_ids={"semi"})
+        self.assertNotIn("private title", str(projection))
+        self.assertNotIn("https://private.example/path", str(projection))
+
 
 if __name__ == "__main__":
     unittest.main()
