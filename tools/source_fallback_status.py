@@ -65,3 +65,59 @@ def classify_fallback(
         "shadow_eligible": state == "shadow_eligible",
         "requires_event_dedup": state == "shadow_eligible",
     }
+
+
+def project_fallback_coverage(
+    observations: list[dict[str, Any]], *, now: datetime,
+    known_source_ids: set[str],
+) -> dict[str, Any]:
+    """Build a non-publishing, aggregate-only projection for source health.
+
+    This intentionally omits raw URLs, titles, extracts and user information.
+    It cannot advance the original publisher's successful collection timestamp,
+    recovery streak, performance counters, Core state or publication.
+    """
+    if not isinstance(observations, list):
+        raise TypeError("observations must be a list")
+    if not isinstance(known_source_ids, set):
+        raise TypeError("known_source_ids must be a set")
+    by_target: dict[str, dict[str, Any]] = {}
+    state_counts = {state: 0 for state in FALLBACK_STATES}
+    ignored = 0
+    for observation in observations:
+        if not isinstance(observation, dict):
+            ignored += 1
+            continue
+        target = observation.get("target_source_id")
+        alternate = observation.get("alternate_source_id")
+        # Fail closed: a target must exist in the source-health directory.
+        # Fallback attribution must remain distinct from the original source.
+        if (not isinstance(target, str) or target not in known_source_ids
+                or not isinstance(alternate, str) or not alternate
+                or alternate == target):
+            ignored += 1
+            continue
+        outcome = classify_fallback(observation, now=now)
+        state_counts[outcome["state"]] += 1
+        row = by_target.setdefault(target, {"targetSourceId": target,
+                                             "alternateSourceIds": set(),
+                                             "shadowEligible": 0,
+                                             "observed": 0})
+        row["alternateSourceIds"].add(alternate)
+        row["observed"] += 1
+        row["shadowEligible"] += int(outcome["shadow_eligible"])
+    targets = [
+        {**row, "alternateSourceIds": sorted(row["alternateSourceIds"])}
+        for _, row in sorted(by_target.items())
+    ]
+    return {
+        "schemaVersion": 1,
+        "kind": "alternate-source-shadow-coverage",
+        "observed": sum(state_counts.values()),
+        "ignored": ignored,
+        "shadowEligible": state_counts["shadow_eligible"],
+        "states": state_counts,
+        "targets": targets,
+        "originalSourceRecoveryUpdated": False,
+        "publicationEnabled": False,
+    }
