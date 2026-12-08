@@ -76,7 +76,7 @@ export default function SourcesPage() {
           <span>ALTERNATE SOURCE COVERAGE</span><h2>备用媒体覆盖（独立于原信源恢复）</h2>
         </div></div>
         {fallbackCoverage ? <>
-          <p>已记录 {fallbackCoverage.observed} 项经过审核映射的影子观测，涉及 {fallbackCoverage.targets.length} 个原信源；其中 {fallbackCoverage.shadowEligible} 项仅符合影子预筛选。无效映射忽略 {fallbackCoverage.ignored} 项。</p>
+          <p>备用覆盖观测时间：{fallbackCoverage.observedAt}（UTC，超过48小时自动隐藏）。已记录 {fallbackCoverage.observed} 项经过审核映射的影子观测，涉及 {fallbackCoverage.targets.length} 个原信源；其中 {fallbackCoverage.shadowEligible} 项仅符合影子预筛选。无效映射忽略 {fallbackCoverage.ignored} 项。</p>
           {fallbackCoverage.targets.length > 0 ? <ul>
             {fallbackCoverage.targets.map(target => {
               const named = sourceDirectory.find(source => source.id === target.targetSourceId);
