@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseFallbackCoverage } from "@/lib/source-fallback-coverage";
+import { fallbackRuntimeLabels, parseFallbackCoverage } from "@/lib/source-fallback-coverage";
 
 const known = new Set(["original", "another"]);
 const NOW = new Date("2026-12-08T15:30:00Z");
@@ -56,4 +56,25 @@ test("stale, missing, and future observation timestamps are never displayed", ()
   assert.equal(parseFallbackCoverage({...valid(), observedAt: undefined}, known, NOW), null);
   assert.equal(parseFallbackCoverage({...valid(), observedAt: "2026-12-05T15:00:00Z"}, known, NOW), null);
   assert.equal(parseFallbackCoverage({...valid(), observedAt: "2026-12-09T00:00:00Z"}, known, NOW), null);
+});
+
+test("fallback target IDs are runtime endpoint IDs, not Source Entity IDs", () => {
+  const labels = fallbackRuntimeLabels([
+    {name: "媒体 A", endpoints: [{sourceIds: ["collector-a", "collector-a-2"]}]},
+    {name: "媒体 B", endpoints: [{sourceIds: ["collector-b"]}]},
+  ]);
+  assert.deepEqual([...labels.keys()].sort(), ["collector-a", "collector-a-2", "collector-b"]);
+  assert.equal(labels.get("collector-a"), "媒体 A");
+  assert.equal(parseFallbackCoverage({
+    ...valid(), targets:[{targetSourceId:"collector-a", alternateSourceIds:["mirror"], observed:2, shadowEligible:1}],
+  }, new Set(labels.keys()), NOW)?.targets[0].targetSourceId, "collector-a");
+  assert.equal(parseFallbackCoverage(valid(), new Set(labels.keys()), NOW), null);
+});
+
+test("ambiguous runtime mapping fails closed rather than choosing an incorrect publisher", () => {
+  const labels = fallbackRuntimeLabels([
+    {name: "媒体 A", endpoints: [{sourceIds: ["shared-id"]}]},
+    {name: "媒体 B", endpoints: [{sourceIds: ["shared-id"]}]},
+  ]);
+  assert.equal(labels.has("shared-id"), false);
 });
