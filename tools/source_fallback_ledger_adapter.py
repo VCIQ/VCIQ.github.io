@@ -12,6 +12,7 @@ from typing import Any
 def map_fallback_statuses(
     statuses: list[dict[str, Any]],
     reviewed_routes: dict[str, dict[str, Any]],
+    *, expected_batch_id: str | None = None,
 ) -> list[dict[str, Any]]:
     if not isinstance(statuses, list) or not isinstance(reviewed_routes, dict):
         raise TypeError("status ledger and reviewed routes have invalid types")
@@ -32,7 +33,13 @@ def map_fallback_statuses(
         status = str(raw.get("status") or "").lower()
         # SourceStatus status='ok' and accepted>0 alone do not prove article access.
         usable = status in {"ok", "partial"} and raw.get("retainedPrevious") is not True
-        verified_body = usable and raw.get("bodyVerified") is True
+        # A fresh global refreshAudit does not refresh old sourceStatus rows.
+        # Only an exact nonempty per-source crawl batch matching the audited
+        # refresh can authorize positive body/date evidence.
+        same_batch = (isinstance(expected_batch_id, str)
+                      and bool(expected_batch_id.strip())
+                      and raw.get("crawlBatchId") == expected_batch_id)
+        verified_body = usable and same_batch and raw.get("bodyVerified") is True
         publisher_date = (
             raw.get("publishedAt")
             if verified_body and raw.get("publishedAtVerified") is True
