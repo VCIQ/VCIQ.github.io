@@ -1,13 +1,8 @@
 """Offline regression fixtures for fail-closed fallback collection gate."""
-import importlib.util
-from pathlib import Path
 import unittest
 from datetime import datetime, timezone
 
-path = Path(__file__).with_name("source-fallback-status-759.py")
-spec = importlib.util.spec_from_file_location("fallback_759", path)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+from tools import source_fallback_status as module
 NOW = datetime(2026, 12, 8, 15, 0, tzinfo=timezone.utc)
 
 
