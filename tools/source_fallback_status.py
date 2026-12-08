@@ -77,6 +77,8 @@ def project_fallback_coverage(
     It cannot advance the original publisher's successful collection timestamp,
     recovery streak, performance counters, Core state or publication.
     """
+    if now.tzinfo is None:
+        raise ValueError("now must include a timezone")
     if not isinstance(observations, list):
         raise TypeError("observations must be a list")
     if not isinstance(known_source_ids, set):
@@ -113,6 +115,7 @@ def project_fallback_coverage(
     return {
         "schemaVersion": 1,
         "kind": "alternate-source-shadow-coverage",
+        "observedAt": now.astimezone(timezone.utc).isoformat(),
         "observed": sum(state_counts.values()),
         "ignored": ignored,
         "shadowEligible": state_counts["shadow_eligible"],
