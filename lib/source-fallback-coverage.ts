@@ -1,0 +1,98 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+export type FallbackCoverageTarget = {
+  targetSourceId: string;
+  alternateCount: number;
+  observed: number;
+  shadowEligible: number;
+};
+export type FallbackCoverageSummary = {
+  observed: number;
+  ignored: number;
+  shadowEligible: number;
+  targets: FallbackCoverageTarget[];
+};
+
+const FALLBACK_STATES = [
+  "blocked", "waf_challenge", "identity_pending", "date_unverified",
+  "stale", "listing_only", "shadow_eligible",
+] as const;
+
+function obj(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown> : null;
+}
+
+function count(value: unknown): number | null {
+  return typeof value === "number" && Number.isSafeInteger(value)
+    && value >= 0 ? value : null;
+}
+
+/**
+ * Parse only the aggregate, non-publishing projection, never raw source feeds.
+ * Null means NO VERIFIED OBSERVATION, not a healthy fallback or zero failures.
+ */
+export function parseFallbackCoverage(
+  value: unknown,
+  knownTargetIds: ReadonlySet<string>,
+): FallbackCoverageSummary | null {
+  const raw = obj(value);
+  if (!raw || raw.schemaVersion !== 1
+    || raw.kind !== "alternate-source-shadow-coverage"
+    || raw.publicationEnabled !== false
+    || raw.originalSourceRecoveryUpdated !== false) return null;
+  const observed = count(raw.observed);
+  const ignored = count(raw.ignored);
+  const eligible = count(raw.shadowEligible);
+  const states = obj(raw.states);
+  if (observed === null || ignored === null || eligible === null
+    || !states || !Array.isArray(raw.targets)) return null;
+  let sumStates = 0;
+  for (const name of FALLBACK_STATES) {
+    const value = count(states[name]);
+    if (value === null) return null;
+    sumStates += value;
+  }
+  if (sumStates !== observed || eligible !== states.shadow_eligible) return null;
+  const targets: FallbackCoverageTarget[] = [];
+  const seen = new Set<string>();
+  let targetObserved = 0;
+  let targetEligible = 0;
+  for (const entry of raw.targets) {
+    const row = obj(entry);
+    const target = row?.targetSourceId;
+    const nObserved = count(row?.observed);
+    const nEligible = count(row?.shadowEligible);
+    const alternateIds = row?.alternateSourceIds;
+    if (typeof target !== "string" || !knownTargetIds.has(target)
+      || seen.has(target) || nObserved === null || nEligible === null
+      || nEligible > nObserved || !Array.isArray(alternateIds)
+      || alternateIds.some(x => typeof x !== "string" || !x.trim())
+      || new Set(alternateIds).size !== alternateIds.length) return null;
+    seen.add(target);
+    targets.push({
+      targetSourceId: target,
+      alternateCount: alternateIds.length,
+      observed: nObserved,
+      shadowEligible: nEligible,
+    });
+    targetObserved += nObserved;
+    targetEligible += nEligible;
+  }
+  if (targetObserved !== observed || targetEligible !== eligible) return null;
+  return { observed, ignored, shadowEligible: eligible, targets };
+}
+
+/** The public file contains no fallbackCoverage until an approved pipeline writes it. */
+export function loadFallbackCoverage(
+  knownTargetIds: ReadonlySet<string>,
+  filePath = join(process.cwd(), "public", "data", "source_health.json"),
+): FallbackCoverageSummary | null {
+  try {
+    const payload = obj(JSON.parse(readFileSync(filePath, "utf8")));
+    return parseFallbackCoverage(payload?.fallbackCoverage, knownTargetIds);
+  } catch {
+    return null;
+  }
+}
