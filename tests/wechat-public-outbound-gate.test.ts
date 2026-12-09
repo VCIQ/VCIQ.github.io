@@ -6,9 +6,12 @@ function source(path: string) {
   return readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("reviewed WeChat media and project page use the same safe public link", () => {
-  assert.match(source("components/homepage-news-feed.tsx"),
-    /<SourceArticleLink href=\{item\.url\}>\{item\.title\}/u);
+test("homepage feed (including RSS) and reviewed project media use the same safe public link", () => {
+  const homepage = source("components/homepage-news-feed.tsx");
+  assert.match(homepage, /<h2>\s*<SourceArticleLink href=\{item\.source\.url\}>\s*\{item\.title\}\s*<\/SourceArticleLink>\s*<\/h2>/u);
+  assert.match(homepage, /<SourceArticleLink href=\{item\.source\.url\} unavailableText="原文链接待更新">/u);
+  assert.match(homepage, /isNonDurableWeChatArticleUrl\(item\.source\.url\)/u);
+  assert.match(homepage, /disabled=\{sourceLinkUnavailable\}/u);
   assert.match(source("app/innovation-capital/page.tsx"),
     /<SourceArticleLink href=\{item\.url\}>查看微信原文/u);
 });
