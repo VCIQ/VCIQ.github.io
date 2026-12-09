@@ -59,9 +59,13 @@ function canonicalWechatUrl(value: string): boolean {
     if (url.username || url.password || url.port || url.hostname !== "mp.weixin.qq.com" || url.href !== value) return false;
     if (/^\/s\/[A-Za-z0-9_-]+$/u.test(url.pathname)) return !value.includes("?");
     const entries = [...url.searchParams.entries()];
-    if (url.pathname !== "/s" || entries.map(([key]) => key).join("|") !== "__biz|mid|idx"
+    const names = entries.map(([name]) => name).join("|");
+    // Retain legacy three-field URLs for existing published feeds. New signed
+    // four-field links preserve the article-specific `sn` from the RSS source.
+    if (url.pathname !== "/s" || !["__biz|mid|idx", "__biz|mid|idx|sn"].includes(names)
       || entries.some(([, text]) => !text || /[\s\\\u0000-\u001f\u007f-\u009f]/u.test(text))
-      || !/^[0-9]+$/u.test(entries[1][1]) || !/^[0-9]+$/u.test(entries[2][1])) return false;
+      || !/^[0-9]+$/u.test(entries[1][1]) || !/^[0-9]+$/u.test(entries[2][1])
+      || (entries.length === 4 && !/^[a-f0-9]{32}$/u.test(entries[3][1]))) return false;
     return value === `https://mp.weixin.qq.com/s?${new URLSearchParams(entries).toString()}`;
   } catch { return false; }
 }
