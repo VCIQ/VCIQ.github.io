@@ -52,8 +52,9 @@ class RejectRedirect(request.HTTPRedirectHandler):
 def fetch_official_endpoint(url: str, byte_limit: int) -> EvidenceResponse:
     """Bounded HTTPS request for *fixed*, allowlisted first-party endpoints.
 
-    Does not accept dynamically discovered URLs, DNS targets, proxy overrides
-    or redirects. HTTPS certificate validation remains enabled by default.
+    Does not accept dynamically discovered URLs or redirects. HTTPS
+    certificate validation remains enabled by the standard library; this
+    is not independent proof of publisher rights or downstream page access.
     """
     if url not in {*FEEDS, ROBOTS_URL} or byte_limit <= 0:
         raise ValueError("unapproved NIST read-only endpoint")
@@ -100,9 +101,10 @@ def collect_nist_readonly_evidence(
         raise ValueError("invalid robots policy bytes")
     policy = robotparser.RobotFileParser()
     policy.parse(robots.body.decode("utf-8-sig").splitlines())
-    # Fail closed if a blank/malformed robots file would be accepted by the parser.
-    if "user-agent:" not in robots.body.decode("utf-8-sig").lower():
-        raise ValueError("robots policy lacks user-agent rules")
+    # A missing or non-applicable policy must not be treated as allow-all.
+    # The reviewed NIST robots.txt publishes explicit User-agent: * rules.
+    if policy.default_entry is None:
+        raise ValueError("robots policy lacks applicable wildcard rules")
     for feed_url in FEEDS:
         if not policy.can_fetch(USER_AGENT_TOKEN, feed_url):
             raise ValueError("robots disallows official RSS path: " + feed_url)
