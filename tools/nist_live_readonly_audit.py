@@ -24,8 +24,8 @@ from typing import Callable
 from urllib import error, request, robotparser
 from uuid import uuid4
 
-from tools.nist_official_rss_shadow import FEEDS, MAX_BYTES, (
-    merge_nist_shadow_reports, project_nist_rss_shadow,
+from tools.nist_official_rss_shadow import (
+    FEEDS, MAX_BYTES, merge_nist_shadow_reports, project_nist_rss_shadow,
 )
 
 ROBOTS_URL = "https://www.nist.gov/robots.txt"
