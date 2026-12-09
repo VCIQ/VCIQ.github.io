@@ -78,6 +78,8 @@ export default function SourcesPage() {
         </div></div>
         {fallbackCoverage ? <>
           <p>备用覆盖观测时间：{fallbackCoverage.observedAt}（UTC，超过48小时自动隐藏）。已记录 {fallbackCoverage.observed} 项经过审核映射的影子观测，涉及 {fallbackCoverage.targets.length} 个原信源；其中 {fallbackCoverage.shadowEligible} 项仅符合影子预筛选。无效映射忽略 {fallbackCoverage.ignored} 项。</p>
+          <p>影子状态分布（仅为只读证据诊断，不是实际发布）：授权或抓取规则不满足 {fallbackCoverage.states.blocked}；WAF 阻挡 {fallbackCoverage.states.waf_challenge}；媒体身份待核实 {fallbackCoverage.states.identity_pending}；仅取得列表 {fallbackCoverage.states.listing_only}；发布日期缺少可靠证据 {fallbackCoverage.states.date_unverified}；文章过期 {fallbackCoverage.states.stale}；满足影子预筛选 {fallbackCoverage.states.shadow_eligible}。</p>
+          <p>自动采集与发布授权：未启用。影子预筛选通过不等于文章可发布，也不代表原媒体已恢复。</p>
           {fallbackCoverage.targets.length > 0 ? <ul>
             {fallbackCoverage.targets.map(target => {
               const sourceLabel = fallbackSourceLabels.get(target.targetSourceId) ?? target.targetSourceId;
