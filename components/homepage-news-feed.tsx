@@ -14,7 +14,6 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
-import type { parseInnovationWechatMedia } from "@/lib/innovation-wechat-media";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useFavorites } from "@/components/use-favorites";
@@ -332,42 +331,12 @@ function shareHomepageItem(item: LiveIntelligenceEvent) {
   );
 }
 
-function ReviewedWechatSection({ rows, query }: {
-  rows: ReturnType<typeof parseInnovationWechatMedia>;
-  query: string;
-}) {
-  const term = query.trim().toLowerCase();
-  const visible = rows.filter(({ title, publisher }) =>
-    `${title} ${publisher}`.toLowerCase().includes(term)).slice(0, 5);
-  if (!visible.length) return null;
-
-  return (
-    <section className={styles.feedList} aria-label="微信公众号线索">
-      <div className={styles.feedHeading}>
-        <div><strong>微信公众号线索</strong></div>
-        <Link href="/innovation-capital/#wechat-media">查看全部</Link>
-      </div>
-      {visible.map((item) => (
-        <article className={`${styles.feedCard} ${styles.standardCard}`} key={item.url}>
-          <div className={styles.cardBody}>
-            <p className={styles.cardMeta}>
-              <time dateTime={item.publishedAt}>{item.publishedAt}</time> · {item.publisher}
-            </p>
-            <h2><SourceArticleLink href={item.url}>{item.title} ↗</SourceArticleLink></h2>
-          </div>
-        </article>
-      ))}
-    </section>
-  );
-}
-
 export function HomepageNewsFeed({
   initialPayload,
   bootstrap,
   peopleChannelEvents,
   companyChannelEvents,
   investorChannelEvents,
-  reviewedWechatMedia,
   initialRssChannel,
   rssTracks,
 }: {
@@ -376,7 +345,6 @@ export function HomepageNewsFeed({
   peopleChannelEvents: LiveIntelligenceEvent[];
   companyChannelEvents: LiveIntelligenceEvent[];
   investorChannelEvents: LiveIntelligenceEvent[];
-  reviewedWechatMedia: ReturnType<typeof parseInnovationWechatMedia>;
   initialRssChannel: RssChannelBootstrap;
   rssTracks: string[];
 }) {
@@ -796,10 +764,6 @@ export function HomepageNewsFeed({
               ) : null}
             </p>
           </div>
-
-          {channel === "innovation" && region !== "美国" ? (
-            <ReviewedWechatSection rows={reviewedWechatMedia} query={query} />
-          ) : null}
 
           <div className={styles.feedList}>
             {displayedArticles.length ? (

@@ -5,11 +5,9 @@ import {
 } from "@/components/homepage-news-feed";
 import { HomepageTopicBriefs } from "@/components/homepage-topic-briefs";
 import { HomepageTrackingActions } from "@/components/homepage-tracking-actions";
-import rawWechatMedia from "@/config/innovation_wechat_media.json";
 import unifiedStyles from "@/components/homepage-unified-inbox.module.css";
 import { applyArticleMetadataReviews } from "@/lib/article-metadata-reviews";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
-import { parseInnovationWechatMedia } from "@/lib/innovation-wechat-media";
 import { companies } from "@/lib/catalog-data";
 import { getChannelUpdateDirectory } from "@/lib/channel-updates";
 import { companyEntities } from "@/lib/company-entity-registry";
@@ -55,7 +53,6 @@ import rawReviewedRss from "@/public/data/reviewed-rss.json";
 import rawAutomaticRss from "@/public/data/automatic-rss.json";
 
 const INITIAL_KEY_EVENTS_LIMIT = 36;
-const reviewedWechatMedia = parseInnovationWechatMedia(rawWechatMedia);
 const reviewedRssFeed = parseReviewedRssFeed(rawReviewedRss);
 const rssTracks = rawUserTracking.tracks.filter((track) => track.enabled).map((track) => track.name);
 const automaticRssFeed = parseAutomaticRssFeed(rawAutomaticRss, rssTracks);
@@ -249,7 +246,6 @@ export default function Home() {
           investorChannelEvents={investorEvents}
           peopleChannelEvents={peopleChannelEvents}
           companyChannelEvents={companyChannelEvents}
-          reviewedWechatMedia={reviewedWechatMedia}
           initialRssChannel={rssChannelBootstrap(reviewedRssFeed, automaticRssFeed)}
           rssTracks={rssTracks}
         />
