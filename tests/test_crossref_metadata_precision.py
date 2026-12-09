@@ -20,7 +20,7 @@ class CrossrefMetadataPrecisionTests(unittest.TestCase):
         row = project_crossref_journal_metadata(BASE)
         self.assertEqual(row["published"], "2026-12")
         self.assertEqual(row["date_precision"], "month")
-        self.assertFalse(row["day_verified"])
+        self.assertFalse(row["day_precision_available"])
         self.assertNotIn("abstract", row)
         self.assertNotIn("author", row)
         self.assertEqual(row["doi_url"], "https://doi.org/10.1016/j.tsf.2026.141078")
@@ -40,7 +40,7 @@ class CrossrefMetadataPrecisionTests(unittest.TestCase):
                 })
                 self.assertEqual(row["published"], expected)
                 self.assertEqual(row["date_precision"], precision)
-                self.assertEqual(row["day_verified"], precision == "day")
+                self.assertEqual(row["day_precision_available"], precision == "day")
                 self.assertFalse(row["publication_allowed"])
 
     def test_bad_or_ambiguous_dates_rejected(self):
@@ -66,7 +66,7 @@ class CrossrefMetadataPrecisionTests(unittest.TestCase):
         self.assertEqual(raw, BASE)
         self.assertEqual(set(row), {
             "source", "doi", "title", "publisher", "published", "date_precision",
-            "doi_url", "metadata_only", "day_verified",
+            "doi_url", "metadata_only", "day_precision_available",
             "publisher_rights_verified", "publication_allowed",
             "original_source_recovered",
         })
