@@ -118,7 +118,7 @@ export async function verifyReviewedRssFeed(value: unknown, allowedTracks: Reado
   const feed = parseReviewedRssFeed(value, allowedTracks);
   const hash = await sha256(stableJson({ items: feed.items, tombstones: feed.tombstones }));
   if (hash !== feed.contentHash) throw new Error("RSS feed content does not match its hash");
-  const identities = await Promise.all(feed.items.map(async (row) => `rss-${(await sha256(row.href)).slice(0, 24)}`));
+  const identities = await Promise.all(feed.items.map(async (row) => `rss-${(await sha256(rssArticleIdentityHref(row.href))).slice(0, 24)}`));
   if (identities.some((id, index) => id !== feed.items[index].id)) throw new Error("RSS article ID does not match its URL");
   return feed;
 }
@@ -163,6 +163,17 @@ export function reviewedRssItemToArticle(item: ReviewedRssItem): RssEvent {
     curated: true, mentionedCompanies: [], mentionedPeople: [], matchedTrackingTerms: [item.track],
     reviewedRss: { innovation: item.innovation } };
 }
+/** Hash identity without `sn` so old saved RSS IDs survive signed-link upgrades.
+ * Only the validated long-form WeChat URL ends in the permitted signature.
+ * Keep the actual, signed article href unchanged for navigation.
+ */
+export function rssArticleIdentityHref(value: string): string {
+  if (value.startsWith("https://mp.weixin.qq.com/s?") && /&sn=[a-f0-9]{32}$/u.test(value)) {
+    return value.slice(0, value.lastIndexOf("&sn="));
+  }
+  return value;
+}
+
 export function materialUrl(value: string): string {
   try {
     const url = new URL(value);
