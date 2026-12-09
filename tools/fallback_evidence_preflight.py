@@ -85,6 +85,12 @@ def preflight_alternate_evidence(
         reason = "crawl_stale"
     elif when > now_utc + timedelta(minutes=1):
         reason = "published_date_future"
+    elif reviewed_at > observed_at:
+        # Permission and identity must have been reviewed before the fetch.
+        reason = "review_after_fetch"
+    elif when > observed_at + timedelta(minutes=1):
+        # A body fetched before its alleged publication is not valid evidence.
+        reason = "article_after_fetch"
     elif when < now_utc - timedelta(days=max_age_days):
         reason = "article_stale"
     else:
