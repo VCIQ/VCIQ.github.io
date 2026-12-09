@@ -133,6 +133,19 @@ class AlternateEvidencePreflightTests(unittest.TestCase):
             "published_date_future",
         )
 
+    def test_review_must_precede_observed_fetch(self):
+        review = {**REVIEW, "reviewed_at": "2026-12-08T19:45:00Z"}
+        self.assertEqual(self.assess(review=review)["reason"], "review_after_fetch")
+
+    def test_article_cannot_be_published_after_its_verified_fetch(self):
+        observation = {**OBS, "published_at": "2026-12-08T19:40:00Z"}
+        self.assertEqual(self.assess(observation=observation)["reason"], "article_after_fetch")
+
+    def test_review_and_publication_before_fetch_remain_shadow_only(self):
+        value = self.assess()
+        self.assertTrue(value["shadow_candidate_only"])
+        self.assertFalse(value["publication_allowed"])
+
     def test_input_not_mutated(self):
         obs, review = deepcopy(OBS), deepcopy(REVIEW)
         self.assess(obs, review)
