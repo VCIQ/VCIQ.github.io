@@ -33,8 +33,18 @@ test("fallback projection is absent until approved observations are materialized
 test("validated fallback coverage remains shadow-only and summarizes without URLs", () => {
   assert.deepEqual(parseFallbackCoverage(valid(), known, NOW), {
     observed: 2, observedAt: "2026-12-08T15:00:00.000Z", ignored: 1, shadowEligible: 1,
+    states: valid().states,
     targets: [{targetSourceId:"original", alternateCount:2, observed:2, shadowEligible:1}],
   });
+});
+
+test("read-only shadow state reasons come from validated counts", () => {
+  const parsed = parseFallbackCoverage(valid(), known, NOW);
+  assert.equal(parsed?.states.stale, 1);
+  assert.equal(parsed?.states.shadow_eligible, 1);
+  assert.equal(parsed?.states.blocked, 0);
+  assert.equal(parseFallbackCoverage({...valid(), states:{...valid().states, blocked: -1}}, known, NOW), null);
+  assert.equal(parseFallbackCoverage({...valid(), states:{...valid().states, waf_challenge: 3}}, known, NOW), null);
 });
 
 test("fallback view rejects publication or recovery promotion", () => {
