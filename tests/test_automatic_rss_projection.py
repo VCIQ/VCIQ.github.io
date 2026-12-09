@@ -104,6 +104,8 @@ class AutomaticRssProjectionTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["href"], href)
         self.assertEqual(result["items"][0]["revision"], 1)
         unsigned = href.split("&sn=")[0]
+        previous, _ = apply_projection(seed(), projection([item(href=unsigned)]), TRACKS)
+        self.assertEqual(result["items"][0]["id"], previous["items"][0]["id"])
         with self.assertRaisesRegex(ValueError, "duplicate article identities"):
             apply_projection(seed(), projection([item(href=unsigned), item(href=href)]), TRACKS)
 
