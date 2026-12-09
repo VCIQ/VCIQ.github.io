@@ -95,7 +95,7 @@ export function parseReviewedRssFeed(value: unknown, allowedTracks: ReadonlySet<
     return { id: articleId(row.id), revision: revision(row.revision), withdrawn: true as const };
   });
   const ids = [...items, ...tombstones].map((row) => row.id);
-  if (new Set(ids).size !== ids.length || new Set(items.map((row) => row.href)).size !== items.length) throw new Error("Duplicate RSS identity");
+  if (new Set(ids).size !== ids.length || new Set(items.map((row) => materialUrl(row.href))).size !== items.length) throw new Error("Duplicate RSS identity");
   const generatedAt = root.generatedAt === "" && !items.length && !tombstones.length ? "" : timestamp(root.generatedAt);
   return { schemaVersion: 1, source: REVIEWED_RSS_SOURCE, generatedAt, contentHash: root.contentHash, items, tombstones };
 }
