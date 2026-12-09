@@ -943,6 +943,12 @@ export function HomepageNewsFeed({
                         <strong>情报</strong>
                         <small>INTELLIGENCE</small>
                       </div>
+                    ) : major ? (
+                      <div className={polishStyles.majorSignal}>
+                        <span>{item.sector}</span>
+                        <strong>{item.importance}</strong>
+                        <small>重要度 · {eventTypeLabel(item)}</small>
+                      </div>
                     ) : null}
                   </article>
                 );
