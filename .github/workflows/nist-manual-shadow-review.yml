@@ -1,0 +1,56 @@
+name: NIST one-shot RSS shadow audit artifact
+
+on:
+  pull_request:
+    paths:
+      - tools/nist_shadow_artifact_gate.py
+      - tests/test_nist_shadow_artifact_gate.py
+      - .github/workflows/nist-manual-shadow-review.yml
+  workflow_dispatch:
+    inputs:
+      confirm_readonly:
+        description: "Owner confirms: ONE read-only NIST RSS audit, no public posting"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-review-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and test metadata-only audit and review gate (offline)
+        run: |
+          python -m py_compile tools/nist_live_readonly_audit.py tools/nist_shadow_artifact_gate.py
+          python -m unittest -v tests.test_nist_live_readonly_audit tests.test_nist_shadow_artifact_gate
+
+  run-one-shot:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_readonly == true }}
+    needs: validate-review-contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: One-time NIST feed-only audit with robots and HTTPS verification
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m tools.nist_live_readonly_audit --run-once > "$RUNNER_TEMP/nist-shadow-review.json"
+          python -m tools.nist_shadow_artifact_gate "$RUNNER_TEMP/nist-shadow-review.json"
+      - name: Upload reviewer-only metadata (not website content)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nist-review-${{ github.run_id }}
+          path: ${{ runner.temp }}/nist-shadow-review.json
+          retention-days: 7
+          if-no-files-found: error
