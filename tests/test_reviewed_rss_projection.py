@@ -96,6 +96,20 @@ class ReviewedRssProjectionTests(unittest.TestCase):
             with self.subTest(href=href), self.assertRaises(ValueError):
                 apply_change(empty_feed(), change({**item(), "href": href}), "absent")
 
+    def test_signed_wechat_original_retains_sn_without_tracking_fields(self):
+        href = ("https://mp.weixin.qq.com/s?__biz=ABC%3D%3D&mid=123&idx=2"
+                "&sn=0123456789abcdef0123456789abcdef")
+        result, _ = apply_change(empty_feed(), change({**item(), "href": href}), "absent")
+        self.assertEqual(result["items"][0]["href"], href)
+        for invalid in [
+            href + "&scene=1",
+            href.replace("&sn=", "&sn=bad"),
+            href.replace("&sn=", "&sn=0123456789abcdef"),
+            href + "&sn=0123456789abcdef0123456789abcdef",
+        ]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                apply_change(empty_feed(), change({**item(), "href": invalid}), "absent")
+
     def test_canonical_long_url_uses_urlsearchparams_encoding(self):
         href = "https://mp.weixin.qq.com/s?__biz=a%2B%2F%3D%7E*&mid=123&idx=1"
         result, _ = apply_change(empty_feed(), change({**item(), "href": href}), "absent")
