@@ -115,3 +115,59 @@ class CenaOfficialRssTests(TestCase):
         rows,_,counts=cena.collect(SPEC,"VCIQ/1.0",make_article=make,infer_sector=lambda *_:"半导体",audit=mock.Mock(),transport=transport,now=NOW)
         self.assertEqual(rows,[])
         self.assertEqual(counts,{"original-identity-or-date-hold":1})
+
+class CenaNativeWiringTests(TestCase):
+    @staticmethod
+    def native_row(source_id, title=TITLE, published_at="2026-12-08", sector="半导体"):
+        return {"id":source_id,"sourceId":source_id,"title":title,"publishedAt":published_at,
+                "sector":sector,"company":"某企业","importance":50,
+                "source":{"name":source_id,"url":"https://example.org/"+source_id,
+                          "level":"媒体报道","platform":"专业媒体"}}
+
+    def test_native_hook_and_audit_counts(self):
+        from tools import crawl_articles as native
+        spec={**SPEC,"platform":"专业媒体","region":"中国"}
+        with mock.patch.object(cena,"collect",return_value=([],30,{"topic-or-noise-hold":30})) as collect:
+            with mock.patch.object(native,"fetch_text",side_effect=AssertionError("generic transport must not run")):
+                rows,status=native._crawl_config_source(spec,"VCIQ/1.0")
+        self.assertEqual(rows,[])
+        self.assertEqual(status["status"],"empty")
+        self.assertEqual(status["rssRawEntries"],30)
+        self.assertEqual(status["rssAdmissionCounts"],{"topic-or-noise-hold":30})
+        collect.assert_called_once()
+
+    def test_configuration_is_bounded(self):
+        from tools import crawl_articles as native
+        specs=[r for r in native.load_config()["feeds"] if r["id"]==cena.SOURCE_ID]
+        self.assertEqual(len(specs),1)
+        self.assertEqual(specs[0]["adapter"],"cena_official_rss")
+        self.assertEqual(specs[0]["url"],cena.FEED)
+        self.assertLessEqual(specs[0]["maxItems"],cena.MAX_DETAIL)
+        self.assertEqual(specs[0]["sourceLevel"],"媒体报道")
+
+    def test_scoped_duplicate_never_removes_other_media(self):
+        from tools import tracking_quality
+        original=self.native_row("ordinary-media")
+        new=self.native_row(cena.SOURCE_ID)
+        rows,count=tracking_quality.cluster_tracking_articles([new,original])
+        self.assertEqual(count,1)
+        self.assertEqual(rows,[original])
+        self.assertNotIn("relatedSources",original)
+
+    def test_other_media_pair_unchanged(self):
+        from tools import tracking_quality
+        rows,count=tracking_quality.cluster_tracking_articles([self.native_row("ordinary-a"),self.native_row("ordinary-b")])
+        self.assertEqual(count,0)
+        self.assertEqual(len(rows),2)
+
+    def test_cena_nonmatching_pairs_unchanged(self):
+        from tools import tracking_quality
+        new=self.native_row(cena.SOURCE_ID)
+        for other in (self.native_row("ordinary-media",published_at="2026-12-01"),
+                      self.native_row("ordinary-media",published_at=""),
+                      self.native_row("ordinary-media",sector="机器人"),
+                      self.native_row("ordinary-media",title="企业年度经营情况与行业市场分析")):
+            rows,count=tracking_quality.cluster_tracking_articles([new,other])
+            self.assertEqual(count,0)
+            self.assertEqual(len(rows),2)
+
