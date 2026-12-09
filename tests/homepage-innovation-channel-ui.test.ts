@@ -63,3 +63,12 @@ test("site builds regenerate the lightweight innovation projection", () => {
     /build:innovation-capital-feed && npm run build:search-index/u,
   );
 });
+
+test("homepage removes the legacy WeChat lead section while retaining RSS channels", () => {
+  assert.doesNotMatch(component, /ReviewedWechatSection|reviewedWechatMedia|微信公众号线索/u);
+  assert.doesNotMatch(page, /rawWechatMedia|reviewedWechatMedia|parseInnovationWechatMedia/u);
+  assert.match(component, /useRssChannel\(initialRssChannel, rssTracks,/u);
+  assert.match(component, /innovationRssChannelArticles\(standardBase, reviewedRss\.snapshot\.items\)/u);
+  assert.match(component, /channel === "business" \? rssArticles/u);
+  assert.match(page, /initialRssChannel=\{rssChannelBootstrap\(reviewedRssFeed, automaticRssFeed\)\}/u);
+});
