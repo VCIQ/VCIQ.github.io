@@ -116,16 +116,21 @@ export function fallbackRuntimeLabels(
   }>,
 ): Map<string, string> {
   const names = new Map<string, string>();
+  // Distinct Source Entities can share a display name. Compare ownership by
+  // entity position, not label text, and never guess on a shared runtime ID.
+  const owners = new Map<string, number>();
   const ambiguous = new Set<string>();
-  for (const source of sources) {
+  for (const [sourceIndex, source] of sources.entries()) {
     for (const endpoint of source.endpoints) {
       for (const runtimeId of endpoint.sourceIds) {
-        if (!runtimeId || ambiguous.has(runtimeId)) continue;
-        const current = names.get(runtimeId);
-        if (current && current !== source.name) {
+        if (!runtimeId?.trim() || ambiguous.has(runtimeId)) continue;
+        const currentOwner = owners.get(runtimeId);
+        if (currentOwner !== undefined && currentOwner !== sourceIndex) {
           names.delete(runtimeId);
+          owners.delete(runtimeId);
           ambiguous.add(runtimeId);
-        } else if (!current) {
+        } else if (currentOwner === undefined) {
+          owners.set(runtimeId, sourceIndex);
           names.set(runtimeId, source.name);
         }
       }
