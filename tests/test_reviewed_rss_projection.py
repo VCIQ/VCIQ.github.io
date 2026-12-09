@@ -101,6 +101,10 @@ class ReviewedRssProjectionTests(unittest.TestCase):
                 "&sn=0123456789abcdef0123456789abcdef")
         result, _ = apply_change(empty_feed(), change({**item(), "href": href}), "absent")
         self.assertEqual(result["items"][0]["href"], href)
+        legacy_href = href.split("&sn=")[0]
+        current, _ = apply_change(empty_feed(), change({**item(), "href": legacy_href}), "absent")
+        with self.assertRaisesRegex(ValueError, "duplicate article identities"):
+            apply_change(current, change({**item(), "href": href}), "absent")
         for invalid in [
             href + "&scene=1",
             href.replace("&sn=", "&sn=bad"),
