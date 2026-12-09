@@ -7,7 +7,7 @@ const css = readFileSync(new URL("../components/homepage-news-feed.module.css", 
 
 test("RSS card labels external access risk without claiming a structurally valid link is reachable", () => {
   assert.match(feed, /isReviewedRssArticle\(item\) \? \(\s*<p className=\{styles\.wechatAccessNotice\}>/u);
-  assert.match(feed, /部分地区或未完成微信认证的浏览器可能出现 403/u);
+  assert.match(feed, /部分地区可能因微信公众号运营者认证或平台访问限制出现 403/u);
   assert.match(feed, /尚未验证可访问性/u);
   assert.match(css, /\.wechatAccessNotice\s*\{/u);
 });
