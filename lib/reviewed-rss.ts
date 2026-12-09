@@ -73,7 +73,7 @@ function parseItem(value: unknown, allowedTracks: ReadonlySet<string> = TRACKS):
   }
   const track = boundedText(row.track, 80);
   const eventType = boundedText(row.eventType, 40, true);
-  if (!allowedTracks.has(track) || !EVENTS.has(eventType) || typeof row.innovation !== "boolean") throw new Error("Invalid RSS editorial selection");
+  if (!allowedTracks.has(track) || !EVENTS.has(eventType) || typeof row.innovation !== "boolean" || (track === "商业" && row.innovation)) throw new Error("Invalid RSS editorial selection");
   return { id: articleId(row.id), revision: revision(row.revision), title: boundedText(row.title, 240),
     summary: boundedText(row.summary, 700, true), href, source: boundedText(row.source, 160),
     publishedAt: timestamp(row.publishedAt), track, eventType, innovation: row.innovation };

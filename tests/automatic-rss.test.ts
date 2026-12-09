@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, mergeRssChannelArticles,
+import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, isBusinessRssArticle, mergeRssChannelArticles,
   parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle, rssSelectionLabel,
   verifyAutomaticRssFeed, type AutomaticRssFeed } from "../lib/automatic-rss";
 import { type ReviewedRssFeed, type ReviewedRssItem } from "../lib/reviewed-rss";
@@ -129,4 +129,20 @@ test("homepage exposes recommendation/latest and refreshes both ownership feeds 
   assert.match(component, /rssSelectionLabel\(item\)/);
   assert.match(hook, /const \[manual, automatic\] = await Promise\.all/);
   assert.match(hook, /rssChannelBootstrap\(manual, automatic/);
+});
+
+
+test("business channel uses only selected RSS metadata, shares original identity and excludes unrelated technology", async () => {
+  const raw = automatic([item("business", { track: "商业", innovation: false }), item("consumer", { track: "新消费", innovation: false }), item("tech")]);
+  const selected = combinedRssItems(manual(), await verifyAutomaticRssFeed(raw, tracks));
+  const articles = selected.map(rssChannelItemToArticle);
+  assert.deepEqual(articles.filter(isBusinessRssArticle).map(row => row.id).sort(), raw.items.filter(row => row.track !== "新材料").map(row => row.id).sort());
+  assert.equal(innovationRssChannelArticles([], selected).length, 1);
+  const unselected = { ...articles.find(row => row.sector === "商业")!, reviewedRss: undefined };
+  assert.equal(isBusinessRssArticle(unselected), false);
+  assert.throws(() => parseAutomaticRssFeed(automatic([item("bad", {track: "商业", innovation: true})]), tracks));
+  const component = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
+  assert.match(component, /\{ id: "rss", label: "RSS" \},\s*\{ id: "business", label: "商业" \}/u);
+  assert.match(component, /channelId === "business"\) return isBusinessRssArticle\(item\)/u);
+  assert.match(component, /useRssChannel\(initialRssChannel, rssTracks, channel === "rss" \|\| channel === "innovation" \|\| channel === "business"\)/u);
 });

@@ -23,7 +23,7 @@ import { useHotness } from "@/components/use-hotness";
 import { usePriorityIntelligence } from "@/components/use-priority-intelligence";
 import { useRssChannel } from "@/components/use-rss-channel";
 import { isInnovationReviewedRssArticle, isReviewedRssArticle } from "@/lib/reviewed-rss";
-import { innovationRssChannelArticles, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
+import { innovationRssChannelArticles, isBusinessRssArticle, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
   type RssChannelBootstrap } from "@/lib/automatic-rss";
 import { buildHomepageFocusSelection, HOMEPAGE_FOCUS_POLICY } from "@/lib/homepage-focus";
 import { FocusDiagnostics } from "@/components/focus-diagnostics";
@@ -95,6 +95,7 @@ type ChannelId =
   | "latest"
   | "innovation"
   | "rss"
+  | "business"
   | "ai"
   | "embodied"
   | "semiconductor"
@@ -127,6 +128,7 @@ const CHANNELS: ReadonlyArray<{
   { id: "latest", label: "快讯" },
   { id: "innovation", label: "科创" },
   { id: "rss", label: "RSS" },
+  { id: "business", label: "商业" },
   { id: "ai", label: "AI / AGI", keywords: ["AI", "AGI", "人工智能", "大模型", "基础模型", "算力"] },
   { id: "embodied", label: "具身智能", keywords: ["具身", "人形机器人", "机器人", "灵巧手", "Physical AI", "物理AI"] },
   { id: "semiconductor", label: "半导体", keywords: ["半导体", "芯片", "GPU", "DRAM", "晶圆", "封装", "光刻"] },
@@ -236,6 +238,7 @@ function matchesChannel(
     return matchesHomepageInnovationCapitalChannel(item, innovationCapital) || isInnovationReviewedRssArticle(item);
   }
   if (channelId === "rss") return isReviewedRssArticle(item);
+  if (channelId === "business") return isBusinessRssArticle(item);
 
   // Entity channels are gated by the published entity libraries. Raw NER-like
   // mentions remain searchable metadata but cannot place an event in these
@@ -379,7 +382,7 @@ export function HomepageNewsFeed({
 }) {
   const { articles: archiveArticles, refreshAudit, isLive } = useArticles(initialPayload);
   const channel = useSyncExternalStore(subscribeChannelLocation, channelFromLocation, () => "focus" as ChannelId);
-  const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation");
+  const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
   const rssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(rssChannelItemToArticle)),
     [reviewedRss.snapshot.items]);
   // Preserve the same committed official-source evidence when /data/articles.json
@@ -484,7 +487,7 @@ export function HomepageNewsFeed({
     // RSS and explicitly selected innovation entries share the reviewed fields.
     // Other channels retain the stronger canonical record for duplicate URLs.
     const standardBase = qualityScope === "trusted" ? trustedArticles : activeArticles;
-    const articleBase = channel === "rss" ? rssArticles : channel === "innovation"
+    const articleBase = channel === "rss" ? rssArticles : channel === "business" ? rssArticles : channel === "innovation"
       ? admitHomepageEvents(innovationRssChannelArticles(standardBase, reviewedRss.snapshot.items))
       : standardBase;
     const base = channel === "people"
@@ -630,6 +633,8 @@ export function HomepageNewsFeed({
       ? "科创频道展示重点券商项目、上市生命周期、硬科技投资机构和成熟期候选，并汇集符合科创分类的 RSS 资讯；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
     : channel === "rss"
       ? "微信公众号 RSS 资讯经过质量与相关度筛选后自动更新，也保留人工确认的内容。推荐排序结合关注赛道与收藏偏好；可切换最新，文章事实与企业归属仍待核对。"
+    : channel === "business"
+      ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯，按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
     : channel === "people"
       ? "人物频道合并已发布人物库材料与正式实体关联事件；仅正式 personSlug 或人物库别名精确匹配可入流，泛化人名识别不会直接触发。"
       : channel === "companies"
@@ -764,6 +769,15 @@ export function HomepageNewsFeed({
         </div>
       ) : null}
 
+      {channel === "business" ? (
+        <div className={styles.statusStrip} role="status" aria-live="polite">
+          <span>商业 RSS · 已加载 {rssArticles.filter(isBusinessRssArticle).length} 篇</span>
+          {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
+          {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
+          {reviewedRss.error ? <span>最新列表暂时读取失败，保留当前已加载内容。</span> : null}
+        </div>
+      ) : null}
+
       <div className={styles.contentGrid}>
         <main className={styles.feedColumn}>
           {channel === "focus" && focusSelection ? <FocusDiagnostics selection={focusSelection}
@@ -771,7 +785,7 @@ export function HomepageNewsFeed({
           <div className={styles.feedHeading}>
             <div>
               <span>{currentChannelLabel}</span>
-              <strong>{visibleArticles.length} {channel === "rss" ? "篇已收录文章" : "条候选情报"}</strong>
+              <strong>{visibleArticles.length} {channel === "rss" || channel === "business" ? "篇已收录文章" : "条候选情报"}</strong>
             </div>
             <p>
               {currentChannelDescription}
@@ -971,7 +985,7 @@ export function HomepageNewsFeed({
               })
             ) : (
               <div className={styles.emptyState}>
-                <strong>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "尚无已收录的 RSS 文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
+                <strong>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "尚无已收录的 RSS 文章" : channel === "business" ? "暂无符合筛选条件的商业文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
                 <p>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 ? "自动筛选通过或人工确认的文章将在完成发布后出现在这里；没有通过的材料仍保留在管理台。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
               </div>
             )}
