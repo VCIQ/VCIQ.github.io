@@ -1,12 +1,13 @@
 """Network-free acceptance tests for the manually invoked NIST RSS audit."""
 import json
 import unittest
+from subprocess import CompletedProcess
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 from tools.nist_live_readonly_audit import (
     ROBOTS_URL, EvidenceResponse, collect_nist_readonly_evidence,
-    fetch_official_endpoint,
+    fetch_official_endpoint, fetch_official_endpoint_curl,
 )
 from tools.nist_official_rss_shadow import FEEDS
 
@@ -153,6 +154,46 @@ class NistLiveAuditTests(unittest.TestCase):
             )
         with self.assertRaises(ValueError):
             fetch_official_endpoint("https://example.org/rss.xml", 1000)
+
+
+    def test_system_curl_trust_mode_uses_strict_flags_and_bound(self):
+        commands = []
+        def runner(command, **kwargs):
+            commands.append((command, kwargs))
+            return CompletedProcess(
+                command, 0, stdout=b"User-agent: *\nDisallow: /admin/\n",
+                stderr=b"\nVCIQ_HTTP_CODE=200\nVCIQ_CONTENT_TYPE=text/plain; charset=UTF-8\n",
+            )
+        value = fetch_official_endpoint_curl(ROBOTS_URL, 1000, runner=runner)
+        self.assertEqual(value.status, 200)
+        self.assertEqual(value.content_type, "text/plain; charset=UTF-8")
+        command, kwargs = commands[0]
+        self.assertEqual(command[:2], ["/usr/bin/curl", "--disable"])
+        for flag in ("--fail", "--max-redirs", "--max-filesize", "--proto"):
+            self.assertIn(flag, command)
+        for forbidden in ("--insecure", "-k", "--location", "-L", "--retry-all-errors"):
+            self.assertNotIn(forbidden, command)
+        self.assertEqual(kwargs, {"capture_output": True, "timeout": 20, "check": False})
+
+    def test_system_curl_mode_fails_closed_on_redirect_block_or_bad_metadata(self):
+        for result in (
+            CompletedProcess([], 0, b"redirect", b"VCIQ_HTTP_CODE=302\nVCIQ_CONTENT_TYPE=text/html\n"),
+            CompletedProcess([], 22, b"blocked", b"VCIQ_HTTP_CODE=403\nVCIQ_CONTENT_TYPE=text/html\n"),
+            CompletedProcess([], 0, b"ok", b"bad metadata"),
+            CompletedProcess([], 0, b"12345", b"VCIQ_HTTP_CODE=200\nVCIQ_CONTENT_TYPE=text/plain\n"),
+        ):
+            with self.subTest(result=result):
+                with self.assertRaises(ValueError):
+                    fetch_official_endpoint_curl(
+                        ROBOTS_URL, 4,
+                        runner=lambda command, **kwargs: result,
+                    )
+        with self.assertRaises(ValueError):
+            fetch_official_endpoint_curl(
+                "https://example.org/rss.xml", 1000,
+                runner=lambda command, **kwargs: None,
+            )
+
 
 
 if __name__ == "__main__":
