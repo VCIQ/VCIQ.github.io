@@ -863,7 +863,7 @@ export function HomepageNewsFeed({
 
                       {isReviewedRssArticle(item) ? (
                         <p className={styles.wechatAccessNotice}>
-                          微信原文链接已按 RSS 元数据收录，但尚未验证可访问性；部分地区或未完成微信认证的浏览器可能出现 403。请尝试在微信内查看，或以公众号原文为准。
+                          微信原文链接已按 RSS 元数据收录，但尚未验证可访问性；部分地区可能因微信公众号运营者认证或平台访问限制出现 403。可尝试在微信客户端打开，无法访问时请以公众号官方渠道为准。
                         </p>
                       ) : null}
 
