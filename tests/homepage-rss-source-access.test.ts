@@ -10,6 +10,7 @@ test("business and RSS pages explain original-link access without claiming a for
   assert.match(feed, /\(channel === "rss" \|\| channel === "business"\)/u);
   assert.match(feed, /RSS 链接格式有效不代表任何地区、浏览器均能打开/u);
   assert.match(feed, /若仍受限，须以原平台的访问提示为准/u);
+  assert.match(feed, /这条 RSS 仅有标题及来源，尚无可核实的事件摘要/u);
   assert.match(css, /\.rssAccessNotice \{[^}]*border: 1px solid var\(--border-soft\)/u);
 });
 
