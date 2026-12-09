@@ -73,6 +73,10 @@ test("signed long-form WeChat RSS links retain the source signature with strict 
   const signed: ReviewedRssItem = { ...item(), href,
     id: `rss-${createHash("sha256").update(href).digest("hex").slice(0, 24)}` };
   assert.equal((await verifyReviewedRssFeed(feed([signed]))).items[0].href, href);
+  const unsigned = href.replace(/&sn=.*$/u, "");
+  const legacy: ReviewedRssItem = { ...item(), href: unsigned,
+    id: `rss-${createHash("sha256").update(unsigned).digest("hex").slice(0, 24)}` };
+  assert.throws(() => parseReviewedRssFeed(feed([signed, legacy])), /Duplicate RSS identity/u);
   for (const invalid of [
     href.replace("&sn=", "&scene=1&sn="),
     href.replace(/&sn=.*$/u, "&sn=nothex"),
