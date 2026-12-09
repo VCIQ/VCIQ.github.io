@@ -21,6 +21,12 @@ export function homepageMaterialUrl(value: string): string {
         url.searchParams.delete(key);
       }
     }
+    // A publisher's optional `sn` must not make the same WeChat article
+    // appear twice in a feed; only remove it from identity comparisons.
+    if (url.hostname === "mp.weixin.qq.com" && url.pathname === "/s"
+      && ["__biz", "mid", "idx", "sn"].every((key) => url.searchParams.has(key))) {
+      url.searchParams.delete("sn");
+    }
     url.searchParams.sort();
     if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\/+$/u, "");
     return url.toString();
