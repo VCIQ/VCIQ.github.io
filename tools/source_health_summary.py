@@ -57,9 +57,16 @@ def _annotate_retained_snapshot_counts(
 
 
 def rebuild_source_health_summary(
-    payload: dict[str, Any], *, article_payload: dict[str, Any] | None = None
+    payload: dict[str, Any], *,
+    article_payload: dict[str, Any] | None = None,
+    fallback_observations: list[dict[str, Any]] | None = None,
+    fallback_now: Any | None = None,
+    reviewed_fallback_routes: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     result = deepcopy(payload)
+    # A fallback projection is a per-observation-round snapshot. Never carry
+    # stale shadow coverage into a refresh without fresh approved observations.
+    result.pop("fallbackCoverage", None)
     sources = result.get("sources") if isinstance(result.get("sources"), dict) else {}
 
     def ids_for(predicate: Callable[[dict[str, Any]], bool]) -> list[str]:
@@ -113,6 +120,50 @@ def rebuild_source_health_summary(
     )
     if article_payload is not None:
         _annotate_retained_snapshot_counts(result, article_payload)
+    # Optional read-only projection. Existing source-health jobs pass no fallback
+    # observations, so their output and recovery/failure streaks remain unchanged.
+    if reviewed_fallback_routes is not None:
+        if fallback_observations is not None:
+            raise ValueError("pass fallback observations OR reviewed routes, not both")
+        if article_payload is None or not isinstance(article_payload.get("sourceStatus"), list):
+            raise ValueError("reviewed routes require an article payload with sourceStatus")
+        # Never stamp an old crawl ledger with a fresh fallback observation time.
+        # Only a timestamp from the completed crawler audit establishes recency.
+        from datetime import datetime, timedelta, timezone
+        if not isinstance(fallback_now, datetime) or fallback_now.tzinfo is None:
+            raise ValueError("reviewed fallback routes require timezone-aware fallback_now")
+        audit = article_payload.get("refreshAudit")
+        completed = audit.get("completedAt") if isinstance(audit, dict) else None
+        try:
+            ledger_time = datetime.fromisoformat(
+                completed.replace("Z", "+00:00")
+            ) if isinstance(completed, str) else None
+        except ValueError:
+            ledger_time = None
+        if ledger_time is None or ledger_time.tzinfo is None:
+            raise ValueError("reviewed fallback routes require verified crawl completion")
+        age = fallback_now.astimezone(timezone.utc) - ledger_time.astimezone(timezone.utc)
+        if age < -timedelta(minutes=1) or age > timedelta(hours=48):
+            raise ValueError("fallback ledger is stale or timestamped in the future")
+        try:
+            from .source_fallback_ledger_adapter import map_fallback_statuses
+        except ImportError:
+            from source_fallback_ledger_adapter import map_fallback_statuses
+        fallback_observations = map_fallback_statuses(
+            article_payload["sourceStatus"], reviewed_fallback_routes,
+            expected_batch_id=audit.get("crawlBatchId"),
+        )
+    if fallback_observations is not None:
+        if fallback_now is None:
+            raise ValueError("fallback_now is required for reproducible fallback projections")
+        try:
+            from .source_fallback_status import project_fallback_coverage
+        except ImportError:
+            from source_fallback_status import project_fallback_coverage
+        result["fallbackCoverage"] = project_fallback_coverage(
+            fallback_observations, now=fallback_now,
+            known_source_ids=set(sources),
+        )
     return result
 
 
