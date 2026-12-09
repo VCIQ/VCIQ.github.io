@@ -75,7 +75,7 @@ def preflight_alternate_evidence(
         reason = "publisher_identity_mismatch"
     elif reviewed_at is None or reviewed_at > now_utc + timedelta(minutes=1):
         reason = "review_time_unverified"
-    elif observation.get("waf_challenge") is True or observation.get("http_status") in (401, 403, 429):
+    elif observation.get("waf_challenge") is not False or observation.get("http_status") != 200:
         reason = "access_blocked"
     elif observation.get("body_verified") is not True:
         reason = "body_unverified"
