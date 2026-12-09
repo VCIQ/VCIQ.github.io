@@ -78,6 +78,22 @@ class AlternateEvidencePreflightTests(unittest.TestCase):
                     "publisher_identity_mismatch",
                 )
 
+    def test_nonpublic_and_malformed_hosts_cannot_be_publisher_evidence(self):
+        for host in ("localhost", "127.0.0.1", "192.168.1.8",
+                     "10.0.0.5", "169.254.169.254", "host.internal",
+                     "host.local", "-bad.example.org", "bad_.example.org"):
+            with self.subTest(host=host):
+                review = {
+                    **REVIEW,
+                    "publisher_url": f"https://{host}/",
+                    "terms_url": f"https://{host}/terms",
+                }
+                observation = {**OBS, "article_url": f"https://{host}/article"}
+                self.assertEqual(
+                    self.assess(observation=observation, review=review)["reason"],
+                    "publisher_identity_mismatch",
+                )
+
     def test_terms_evidence_must_belong_to_selected_publisher_host(self):
         for terms in ("https://other.example.org/terms", "http://example.org/terms",
                       "https://example.org:8080/terms", None):
