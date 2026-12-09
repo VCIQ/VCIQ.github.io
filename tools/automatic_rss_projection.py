@@ -13,12 +13,12 @@ from typing import Any
 try:
     from .reviewed_rss_projection import (
         MAX_BYTES, MAX_ITEMS, ROOT_KEYS, ProjectionConflict, exact_keys, feed_hash,
-        normalize_item, public_date, public_text, strict_json, valid_revision,
+        normalize_item, public_date, public_text, publication_identity_url, strict_json, valid_revision,
     )
 except ImportError:
     from reviewed_rss_projection import (
         MAX_BYTES, MAX_ITEMS, ROOT_KEYS, ProjectionConflict, exact_keys, feed_hash,
-        normalize_item, public_date, public_text, strict_json, valid_revision,
+        normalize_item, public_date, public_text, publication_identity_url, strict_json, valid_revision,
     )
 
 SOURCE = "wechat-rss-automatic"
@@ -49,7 +49,7 @@ def validate_feed(value: Any, tracks: set[str]) -> dict:
     items = [normalize_item(row, published=True, allowed_tracks=historical_tracks) for row in value["items"]]
     if any(row["track"] == "商业" and row["innovation"] for row in items):
         raise ValueError("Business-only RSS must not be marked as innovation")
-    if len({row["id"] for row in items}) != len(items) or len({row["href"] for row in items}) != len(items):
+    if len({row["id"] for row in items}) != len(items) or len({publication_identity_url(row["href"]) for row in items}) != len(items):
         raise ValueError("automatic RSS feed contains duplicate article identities")
     if value["contentHash"] != feed_hash(items, []):
         raise ValueError("automatic RSS feed contentHash does not match its items")
@@ -79,7 +79,7 @@ def apply_projection(current: Any, projection: Any, tracks: set[str]) -> tuple[d
     requested = [normalize_item(row, allowed_tracks=allowed_tracks) for row in projection["items"]]
     if any(row["track"] == "商业" and row["innovation"] for row in requested):
         raise ValueError("Business-only RSS must not be marked as innovation")
-    if len({row["id"] for row in requested}) != len(requested):
+    if len({publication_identity_url(row["href"]) for row in requested}) != len(requested):
         raise ValueError("automatic RSS input contains duplicate article identities")
     previous = {row["id"]: row for row in current["items"]}
     items = []
