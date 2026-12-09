@@ -101,9 +101,13 @@ def collect_nist_readonly_evidence(
         raise ValueError("invalid robots policy bytes")
     policy = robotparser.RobotFileParser()
     policy.parse(robots.body.decode("utf-8-sig").splitlines())
-    # A missing or non-applicable policy must not be treated as allow-all.
-    # The reviewed NIST robots.txt publishes explicit User-agent: * rules.
-    if policy.default_entry is None:
+    # Require a genuinely parsed wildcard rule, not a comment or an
+    # unmatched named bot. Python's robotparser may place User-agent: *
+    # either in default_entry or entries depending on its implementation.
+    entries = list(policy.entries)
+    if policy.default_entry is not None:
+        entries.append(policy.default_entry)
+    if not any("*" in entry.useragents for entry in entries):
         raise ValueError("robots policy lacks applicable wildcard rules")
     for feed_url in FEEDS:
         if not policy.can_fetch(USER_AGENT_TOKEN, feed_url):
