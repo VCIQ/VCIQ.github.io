@@ -68,6 +68,11 @@ export function rssChannelItemToArticle(item: RssChannelItem): RssEvent {
     curated: item.selection === "manual", rssSelection: item.selection,
     matchedTrackingTerms: item.selection === "manual" ? article.matchedTrackingTerms : [] };
 }
+// Channel membership comes from validated RSS editorial metadata, not publisher names or arbitrary keyword matches.
+const BUSINESS_RSS_TRACKS = new Set(["商业", "商业模式创新", "新消费"]);
+export function isBusinessRssArticle(item: LiveIntelligenceEvent): boolean {
+  return Boolean((item as RssEvent).reviewedRss) && BUSINESS_RSS_TRACKS.has(item.sector);
+}
 export function rssSelectionLabel(item: LiveIntelligenceEvent): string {
   return (item as RssEvent).rssSelection === "automatic" ? "自动筛选" : "人工确认";
 }

@@ -47,6 +47,8 @@ def validate_feed(value: Any, tracks: set[str]) -> dict:
     # must match the currently enabled registry. All other validation is shared.
     historical_tracks = tracks | {public_text(row.get("track"), 80) for row in value["items"] if isinstance(row, dict)}
     items = [normalize_item(row, published=True, allowed_tracks=historical_tracks) for row in value["items"]]
+    if any(row["track"] == "商业" and row["innovation"] for row in items):
+        raise ValueError("Business-only RSS must not be marked as innovation")
     if len({row["id"] for row in items}) != len(items) or len({row["href"] for row in items}) != len(items):
         raise ValueError("automatic RSS feed contains duplicate article identities")
     if value["contentHash"] != feed_hash(items, []):
@@ -71,7 +73,12 @@ def apply_projection(current: Any, projection: Any, tracks: set[str]) -> tuple[d
         raise ValueError("automatic RSS observedAt must be a canonical UTC timestamp")
     if not isinstance(projection["items"], list) or len(projection["items"]) > MAX_ITEMS:
         raise ValueError("automatic RSS input exceeds item capacity")
-    requested = [normalize_item(row, allowed_tracks=tracks) for row in projection["items"]]
+    # Commercial editorial category is not a new research taxonomy entry.
+    # It is available only while at least one commercial interest is enabled.
+    allowed_tracks = tracks | ({"商业"} if tracks & {"商业模式创新", "新消费"} else set())
+    requested = [normalize_item(row, allowed_tracks=allowed_tracks) for row in projection["items"]]
+    if any(row["track"] == "商业" and row["innovation"] for row in requested):
+        raise ValueError("Business-only RSS must not be marked as innovation")
     if len({row["id"] for row in requested}) != len(requested):
         raise ValueError("automatic RSS input contains duplicate article identities")
     previous = {row["id"]: row for row in current["items"]}

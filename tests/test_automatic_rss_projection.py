@@ -136,6 +136,17 @@ class AutomaticRssProjectionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_projection(seed(), projection([item(track="AI / AGI")]), tracks)
 
+    def test_business_editorial_category_respects_commercial_interest_and_innovation_boundary(self):
+        business = item("business", track="商业", innovation=False)
+        result, _ = apply_projection(seed(), projection([business]), TRACKS | {"商业模式创新"})
+        self.assertEqual(result["items"][0]["track"], "商业")
+        self.assertFalse(result["items"][0]["innovation"])
+        validate_feed(result, TRACKS)
+        with self.assertRaises(ValueError):
+            apply_projection(seed(), projection([business]), TRACKS)
+        with self.assertRaises(ValueError):
+            apply_projection(seed(), projection([{**business, "innovation": True}]), TRACKS | {"新消费"})
+
     def test_historical_track_can_be_removed_after_catalog_disable_without_weakening_new_inputs(self):
         current, _ = apply_projection(seed(), projection(), TRACKS)
         validate_feed(current, set())
