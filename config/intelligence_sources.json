@@ -2,6 +2,36 @@
   "schemaVersion": 1,
   "feeds": [
     {
+      "id": "cena-official-rss",
+      "name": "电子信息产业网",
+      "url": "https://www.cena.com.cn/index.rss",
+      "adapter": "cena_official_rss",
+      "platform": "专业媒体",
+      "sourceLevel": "媒体报道",
+      "region": "中国",
+      "maxItems": 3,
+      "allowedHosts": [
+        "www.cena.com.cn"
+      ],
+      "strictTitleKeywords": true,
+      "keywords": [
+        "半导体",
+        "集成电路",
+        "芯片",
+        "晶圆",
+        "先进封装",
+        "光刻",
+        "功率器件",
+        "人工智能",
+        "AI",
+        "大模型",
+        "算力",
+        "智能体",
+        "机器人",
+        "具身智能"
+      ]
+    },
+    {
       "id": "openai-newsroom",
       "name": "OpenAI 官方新闻",
       "url": "https://openai.com/news/rss.xml",
