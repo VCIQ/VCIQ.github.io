@@ -88,6 +88,12 @@ class AlternateEvidencePreflightTests(unittest.TestCase):
             self.assess(observation={**OBS, "waf_challenge": True})["reason"],
             "access_blocked",
         )
+        for partial in (
+            {**OBS, "waf_challenge": None},
+            {**OBS, "http_status": 500},
+            {**OBS, "http_status": None},
+        ):
+            self.assertEqual(self.assess(observation=partial)["reason"], "access_blocked")
 
     def test_listing_only_and_unverified_publisher_dates_rejected(self):
         self.assertEqual(
