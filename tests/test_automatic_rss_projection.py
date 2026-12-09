@@ -103,6 +103,9 @@ class AutomaticRssProjectionTests(unittest.TestCase):
         result, _ = apply_projection(seed(), projection([item(href=href)]), TRACKS)
         self.assertEqual(result["items"][0]["href"], href)
         self.assertEqual(result["items"][0]["revision"], 1)
+        unsigned = href.split("&sn=")[0]
+        with self.assertRaisesRegex(ValueError, "duplicate article identities"):
+            apply_projection(seed(), projection([item(href=unsigned), item(href=href)]), TRACKS)
 
     def test_current_feed_hash_extra_fields_and_tombstones_are_verified_even_for_noop(self):
         current, _ = apply_projection(seed(), projection(), TRACKS)
