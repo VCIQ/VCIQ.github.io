@@ -168,6 +168,12 @@ export function materialUrl(value: string): string {
     const url = new URL(value);
     url.hash = "";
     for (const key of [...url.searchParams.keys()]) if (/^utm_/iu.test(key)) url.searchParams.delete(key);
+    // Only the comparison key drops `sn`; retain the full signed URL in
+    // the article's href so clicking still uses the original publisher link.
+    if (url.hostname === "mp.weixin.qq.com" && url.pathname === "/s"
+      && ["__biz", "mid", "idx", "sn"].every((key) => url.searchParams.has(key))) {
+      url.searchParams.delete("sn");
+    }
     url.searchParams.sort();
     return url.toString();
   } catch { return value; }
