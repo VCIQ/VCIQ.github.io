@@ -78,6 +78,16 @@ class AlternateEvidencePreflightTests(unittest.TestCase):
                     "publisher_identity_mismatch",
                 )
 
+    def test_terms_evidence_must_belong_to_selected_publisher_host(self):
+        for terms in ("https://other.example.org/terms", "http://example.org/terms",
+                      "https://example.org:8080/terms", None):
+            with self.subTest(terms=terms):
+                review = {**REVIEW, "terms_url": terms}
+                self.assertEqual(
+                    self.assess(review=review)["reason"],
+                    "publisher_identity_mismatch",
+                )
+
     def test_waf_and_restricted_responses_never_succeed(self):
         for status in (401, 403, 429):
             self.assertEqual(
