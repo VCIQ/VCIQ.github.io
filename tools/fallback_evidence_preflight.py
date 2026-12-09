@@ -7,6 +7,7 @@ Caller-supplied approvals require separate human provenance verification.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from ipaddress import ip_address
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -30,7 +31,27 @@ def _https_host(value: Any) -> str | None:
             return None
         if parsed.port not in (None, 443):
             return None
-        return parsed.hostname.lower().rstrip(".")
+        host = parsed.hostname.lower().rstrip(".")
+        # Future network-facing callers must never accept an internal host as
+        # a purported public publisher. This helper itself performs no I/O.
+        if (host in {"localhost", "localhost.localdomain"} or
+                host.endswith((".localhost", ".local", ".internal"))):
+            return None
+        try:
+            address = ip_address(host)
+        except ValueError:
+            # Public DNS names require an actual dot and normal label syntax;
+            # syntactic validity is not DNS/ownership/permission verification.
+            labels = host.split(".")
+            if (len(labels) < 2 or any(
+                not label or len(label) > 63 or label[0] == "-" or
+                label[-1] == "-" or
+                not all(ch.isascii() and (ch.isalnum() or ch == "-") for ch in label)
+                for label in labels
+            )):
+                return None
+            return host
+        return host if address.is_global else None
     except ValueError:
         return None
 
