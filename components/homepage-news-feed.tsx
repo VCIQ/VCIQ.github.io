@@ -829,7 +829,9 @@ export function HomepageNewsFeed({
                       </h2>
 
                       <p className={styles.cardSummary}>
-                        {compactSummary(homepageEventSummary(item), hero ? 230 : major ? 170 : 125)}
+                        {compactSummary(isReviewedRssArticle(item) && !item.summary.trim()
+                            ? "这条 RSS 仅有标题及来源，尚无可核实的事件摘要；请结合可访问的原文或其他可信来源核对。"
+                            : homepageEventSummary(item), hero ? 230 : major ? 170 : 125)}
                       </p>
 
                       <EventQualityIndicator item={item} />
