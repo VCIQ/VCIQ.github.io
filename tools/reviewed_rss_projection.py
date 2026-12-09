@@ -88,12 +88,17 @@ def public_url(value: Any) -> str:
             raise ValueError("short WeChat article URLs must not have query parameters")
         return url
     pairs = parse_qsl(parts.query, keep_blank_values=True)
-    if parts.path != "/s" or [key for key, _ in pairs] != ["__biz", "mid", "idx"]:
-        raise ValueError("long WeChat article URL requires canonical __biz, mid and idx only")
+    # Legacy unsigned links remain readable; new publisher-signed originals
+    # must preserve a bounded 32-hex sn. All tracking and unknown fields fail.
+    names = [key for key, _ in pairs]
+    if parts.path != "/s" or names not in (["__biz", "mid", "idx"], ["__biz", "mid", "idx", "sn"]):
+        raise ValueError("long WeChat article URL must use canonical identity fields and optional sn")
     if any(not text or re.search(r"[\s\\\x00-\x1f\x7f-\x9f\ufeff]", text) for _, text in pairs):
         raise ValueError("invalid WeChat article identity")
     if re.fullmatch(r"[0-9]+", pairs[1][1]) is None or re.fullmatch(r"[0-9]+", pairs[2][1]) is None:
         raise ValueError("invalid WeChat article identity")
+    if len(pairs) == 4 and re.fullmatch(r"[a-f0-9]{32}", pairs[3][1]) is None:
+        raise ValueError("invalid WeChat article signature")
     canonical = "&".join(key + "=" + quote_plus(text, safe="*-._").replace("~", "%7E") for key, text in pairs)
     if url != "https://mp.weixin.qq.com/s?" + canonical:
         raise ValueError("WeChat article URL encoding is not canonical")
@@ -111,8 +116,16 @@ def public_date(value: Any) -> str:
     return date.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+def publication_identity_url(href: str) -> str:
+    # Identity comparison only: the original clickable href retains its sn.
+    # The caller must first validate the canonical WeChat URL via public_url.
+    return href.split("&sn=", 1)[0] if "&sn=" in href and "/s?" in href else href
+
+
 def item_id(href: str) -> str:
-    return "rss-" + hashlib.sha256(href.encode("utf-8")).hexdigest()[:24]
+    # Keep public article IDs and existing preference references stable while
+    # upgrading navigable hrefs from unsigned to publisher-signed originals.
+    return "rss-" + hashlib.sha256(publication_identity_url(href).encode("utf-8")).hexdigest()[:24]
 
 
 def normalize_item(value: Any, *, published: bool = False, allowed_tracks: set[str] | None = None) -> dict:
@@ -152,7 +165,7 @@ def validate_feed(value: Any) -> dict:
     if not isinstance(value["items"], list) or len(value["items"]) > MAX_ITEMS:
         raise ValueError("RSS feed exceeds its item limit")
     items = [normalize_item(item, published=True) for item in value["items"]]
-    if len({item["href"] for item in items}) != len(items) or len({item["id"] for item in items}) != len(items):
+    if len({publication_identity_url(item["href"]) for item in items}) != len(items) or len({item["id"] for item in items}) != len(items):
         raise ValueError("RSS feed contains duplicate article identities")
     tombstones = value["tombstones"]
     if not isinstance(tombstones, list) or len(tombstones) > MAX_TOMBSTONES:

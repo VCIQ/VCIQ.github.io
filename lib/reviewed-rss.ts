@@ -59,9 +59,13 @@ function canonicalWechatUrl(value: string): boolean {
     if (url.username || url.password || url.port || url.hostname !== "mp.weixin.qq.com" || url.href !== value) return false;
     if (/^\/s\/[A-Za-z0-9_-]+$/u.test(url.pathname)) return !value.includes("?");
     const entries = [...url.searchParams.entries()];
-    if (url.pathname !== "/s" || entries.map(([key]) => key).join("|") !== "__biz|mid|idx"
+    const names = entries.map(([name]) => name).join("|");
+    // Retain legacy three-field URLs for existing published feeds. New signed
+    // four-field links preserve the article-specific `sn` from the RSS source.
+    if (url.pathname !== "/s" || !["__biz|mid|idx", "__biz|mid|idx|sn"].includes(names)
       || entries.some(([, text]) => !text || /[\s\\\u0000-\u001f\u007f-\u009f]/u.test(text))
-      || !/^[0-9]+$/u.test(entries[1][1]) || !/^[0-9]+$/u.test(entries[2][1])) return false;
+      || !/^[0-9]+$/u.test(entries[1][1]) || !/^[0-9]+$/u.test(entries[2][1])
+      || (entries.length === 4 && !/^[a-f0-9]{32}$/u.test(entries[3][1]))) return false;
     return value === `https://mp.weixin.qq.com/s?${new URLSearchParams(entries).toString()}`;
   } catch { return false; }
 }
@@ -91,7 +95,7 @@ export function parseReviewedRssFeed(value: unknown, allowedTracks: ReadonlySet<
     return { id: articleId(row.id), revision: revision(row.revision), withdrawn: true as const };
   });
   const ids = [...items, ...tombstones].map((row) => row.id);
-  if (new Set(ids).size !== ids.length || new Set(items.map((row) => row.href)).size !== items.length) throw new Error("Duplicate RSS identity");
+  if (new Set(ids).size !== ids.length || new Set(items.map((row) => materialUrl(row.href))).size !== items.length) throw new Error("Duplicate RSS identity");
   const generatedAt = root.generatedAt === "" && !items.length && !tombstones.length ? "" : timestamp(root.generatedAt);
   return { schemaVersion: 1, source: REVIEWED_RSS_SOURCE, generatedAt, contentHash: root.contentHash, items, tombstones };
 }
@@ -114,7 +118,7 @@ export async function verifyReviewedRssFeed(value: unknown, allowedTracks: Reado
   const feed = parseReviewedRssFeed(value, allowedTracks);
   const hash = await sha256(stableJson({ items: feed.items, tombstones: feed.tombstones }));
   if (hash !== feed.contentHash) throw new Error("RSS feed content does not match its hash");
-  const identities = await Promise.all(feed.items.map(async (row) => `rss-${(await sha256(row.href)).slice(0, 24)}`));
+  const identities = await Promise.all(feed.items.map(async (row) => `rss-${(await sha256(rssArticleIdentityHref(row.href))).slice(0, 24)}`));
   if (identities.some((id, index) => id !== feed.items[index].id)) throw new Error("RSS article ID does not match its URL");
   return feed;
 }
@@ -159,11 +163,28 @@ export function reviewedRssItemToArticle(item: ReviewedRssItem): RssEvent {
     curated: true, mentionedCompanies: [], mentionedPeople: [], matchedTrackingTerms: [item.track],
     reviewedRss: { innovation: item.innovation } };
 }
+/** Hash identity without `sn` so old saved RSS IDs survive signed-link upgrades.
+ * Only the validated long-form WeChat URL ends in the permitted signature.
+ * Keep the actual, signed article href unchanged for navigation.
+ */
+export function rssArticleIdentityHref(value: string): string {
+  if (value.startsWith("https://mp.weixin.qq.com/s?") && /&sn=[a-f0-9]{32}$/u.test(value)) {
+    return value.slice(0, value.lastIndexOf("&sn="));
+  }
+  return value;
+}
+
 export function materialUrl(value: string): string {
   try {
     const url = new URL(value);
     url.hash = "";
     for (const key of [...url.searchParams.keys()]) if (/^utm_/iu.test(key)) url.searchParams.delete(key);
+    // Only the comparison key drops `sn`; retain the full signed URL in
+    // the article's href so clicking still uses the original publisher link.
+    if (url.hostname === "mp.weixin.qq.com" && url.pathname === "/s"
+      && ["__biz", "mid", "idx", "sn"].every((key) => url.searchParams.has(key))) {
+      url.searchParams.delete("sn");
+    }
     url.searchParams.sort();
     return url.toString();
   } catch { return value; }

@@ -68,6 +68,26 @@ test("private fields, noncanonical links and stale hashes are rejected", async (
   await assert.rejects(verifyReviewedRssFeed(invalid), /hash/u);
 });
 
+test("signed long-form WeChat RSS links retain the source signature with strict validation", async () => {
+  const href = "https://mp.weixin.qq.com/s?__biz=ABC%3D%3D&mid=123&idx=2&sn=0123456789abcdef0123456789abcdef";
+  const unsigned = href.replace(/&sn=.*$/u, "");
+  const signed: ReviewedRssItem = { ...item(), href,
+    id: `rss-${createHash("sha256").update(unsigned).digest("hex").slice(0, 24)}` };
+  assert.equal((await verifyReviewedRssFeed(feed([signed]))).items[0].href, href);
+  const legacy: ReviewedRssItem = { ...item(), href: unsigned,
+    id: `rss-${createHash("sha256").update(unsigned).digest("hex").slice(0, 24)}` };
+  assert.throws(() => parseReviewedRssFeed(feed([signed, legacy])), /Duplicate RSS identity/u);
+  for (const invalid of [
+    href.replace("&sn=", "&scene=1&sn="),
+    href.replace(/&sn=.*$/u, "&sn=nothex"),
+    href.replace(/&sn=.*$/u, "&sn=0123456789abcdef"),
+    href.replace("&sn=", "&sn=0123456789abcdef0123456789abcdef&sn="),
+    href.replace("&sn=", "&chksm=1&sn="),
+  ]) {
+    assert.throws(() => parseReviewedRssFeed(feed([{ ...signed, href: invalid }])));
+  }
+});
+
 test("canonical URL duplicate keeps canonical quality in shared channels while RSS keeps reviewed editorial fields", () => {
   const rss = item();
   const canonical: LiveIntelligenceEvent = { id: "canonical", sourceId: "official", title: "原有正式标题", summary: "原有正式摘要",

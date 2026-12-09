@@ -97,6 +97,18 @@ class AutomaticRssProjectionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     apply_projection(seed(), request, TRACKS)
 
+    def test_automatic_projection_accepts_signed_wechat_originals(self):
+        href = ("https://mp.weixin.qq.com/s?__biz=ABC%3D%3D&mid=123&idx=2"
+                "&sn=0123456789abcdef0123456789abcdef")
+        result, _ = apply_projection(seed(), projection([item(href=href)]), TRACKS)
+        self.assertEqual(result["items"][0]["href"], href)
+        self.assertEqual(result["items"][0]["revision"], 1)
+        unsigned = href.split("&sn=")[0]
+        previous, _ = apply_projection(seed(), projection([item(href=unsigned)]), TRACKS)
+        self.assertEqual(result["items"][0]["id"], previous["items"][0]["id"])
+        with self.assertRaisesRegex(ValueError, "duplicate article identities"):
+            apply_projection(seed(), projection([item(href=unsigned), item(href=href)]), TRACKS)
+
     def test_current_feed_hash_extra_fields_and_tombstones_are_verified_even_for_noop(self):
         current, _ = apply_projection(seed(), projection(), TRACKS)
         for invalid in [
