@@ -44,7 +44,8 @@ def project_crossref_journal_metadata(work: dict[str, Any]) -> dict[str, Any] | 
     """Return a minimal DOI-backed journal record, or None on invalid input.
 
     No abstract, full text, author profile or inferred publication day is
-    copied. A day-precision record still never grants publication permission.
+    copied. Even day-level precision is Crossref-reported, not independent
+    verification of the publisher's actual release day or rights.
     """
     if not isinstance(work, dict) or work.get("type") != "journal-article":
         return None
@@ -69,7 +70,7 @@ def project_crossref_journal_metadata(work: dict[str, Any]) -> dict[str, Any] | 
         "date_precision": precision,
         "doi_url": "https://doi.org/" + quote(doi, safe="/-._~()"),
         "metadata_only": True,
-        "day_verified": precision == "day",
+        "day_precision_available": precision == "day",
         "publisher_rights_verified": False,
         "publication_allowed": False,
         "original_source_recovered": False,
