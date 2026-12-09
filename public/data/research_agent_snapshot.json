@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T10:56:49+00:00",
+  "generatedAt": "2026-12-09T13:00:51+00:00",
   "datasets": {
     "ventureCompany": {
       "agibot": {
@@ -627,15 +627,19 @@
       },
       "asml": {
         "background": "研发和制造半导体光刻系统及相关技术产品。",
-        "capitalMarkets": [],
+        "capitalMarkets": [
+          {
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://investor.asml.com/",
+            "summary": "目录将ASML标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "ASML已进入公开市场",
+            "type": "上市"
+          }
+        ],
         "financing": [],
         "name": "ASML",
         "products": [
-          "ASML reports €11.7 billion total net sales",
-          "ASML reports €9.3 billion total net sales",
-          "Pushing k1 further",
-          "€2.9 billion net income in Q2 2026",
-          "€5.0 billion net income in Q3 2026",
           "光刻系统",
           "计算光刻及相关服务"
         ],
@@ -684,10 +688,13 @@
             "url": "https://www.asml.com/en/company/about-asml/history"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [],
-        "technology": "Intel Foundry uses ASML’s High NA EUV technology to produce a subset of Intel® Core™ Ultra Series 3 processors, marking a milestone in high-volume chip manufacturing",
-        "warnings": []
+        "technology": "核心技术与产品包括光刻系统、计算光刻及相关服务",
+        "warnings": [
+          "homepage FetchError: HTTPError: HTTP Error 403: Forbidden",
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
+        ]
       },
       "aurora": {
         "background": "开发面向卡车运输和出行服务的自动驾驶系统。",
@@ -839,19 +846,11 @@
       },
       "bgi-genomics": {
         "background": "提供基因检测、科研服务与多组学解决方案。",
-        "capitalMarkets": [
-          {
-            "investors": [],
-            "round": "已上市",
-            "sourceUrl": "https://www.bgi.com/",
-            "summary": "目录将华大基因标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
-            "title": "华大基因已进入公开市场",
-            "type": "上市"
-          }
-        ],
+        "capitalMarkets": [],
         "financing": [],
         "name": "华大基因",
         "products": [
+          "AI4S：让模型“越用越聪明”",
           "生育健康",
           "肿瘤防控和感染防控检测"
         ],
@@ -860,7 +859,7 @@
           {
             "level": "官方披露",
             "name": "华大基因",
-            "section": "products",
+            "section": "technology",
             "title": "华大基因 - 基因科技造福人类",
             "url": "https://www.bgi.com/"
           },
@@ -881,43 +880,31 @@
           {
             "level": "官方披露",
             "name": "华大基因",
-            "publishedAt": "2026-09-24",
-            "section": "financing",
-            "title": "华大基因墨西哥战略合作伙伴Géntodos实验室启用，助力精准检测服务惠及拉美更多人群",
-            "url": "https://www.bgi.com/news/2026092805"
+            "section": "background",
+            "title": "业务区域",
+            "url": "https://www.bgi.com/area?t=northwest_area"
           },
           {
             "level": "官方披露",
             "name": "华大基因",
-            "publishedAt": "2026-10-22",
+            "publishedAt": "2026-11-25",
             "section": "financing",
-            "title": "重磅！华大基因VISTA™染色体测序产品获CE-IVDR认证",
-            "url": "https://www.bgi.com/news/2026102201"
-          }
-        ],
-        "status": "retained",
-        "team": [
-          {
-            "name": "侯勇",
-            "role": "CEO",
-            "sourceUrl": "https://www.bgi.com/"
+            "title": "华大基因新闻动态",
+            "url": "https://www.bgi.com/news"
           },
           {
-            "name": "尹烨受邀出",
-            "role": "首席执行官",
-            "sourceUrl": "https://www.bgi.com/news/2026092805"
-          },
-          {
-            "name": "尹烨表示",
-            "role": "首席执行官",
-            "sourceUrl": "https://www.bgi.com/news/2026092805"
+            "level": "官方披露",
+            "name": "华大基因",
+            "publishedAt": "2026-11-17",
+            "section": "financing",
+            "title": "APEC健康行 | 从黑灯工厂到AI4S，让技术越用越聪明",
+            "url": "https://www.bgi.com/news/2026111906"
           }
         ],
+        "status": "ok",
+        "team": [],
         "technology": "核心技术与产品包括生育健康、肿瘤防控和感染防控检测",
-        "warnings": [
-          "homepage IncompleteRead: IncompleteRead(81546 bytes read)",
-          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
-        ]
+        "warnings": []
       },
       "biren": {
         "background": "研发面向通用计算和 AI 的高性能 GPU。",
@@ -978,7 +965,16 @@
       },
       "broadcom": {
         "background": "提供半导体和基础设施软件，覆盖计算、网络与连接技术。",
-        "capitalMarkets": [],
+        "capitalMarkets": [
+          {
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://investors.broadcom.com/",
+            "summary": "目录将博通标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "博通已进入公开市场",
+            "type": "上市"
+          }
+        ],
         "financing": [],
         "name": "博通",
         "products": [
@@ -1035,10 +1031,13 @@
             "url": "https://investors.broadcom.com/news-releases/news-release-details/new-broadcom-enhancements-truesource-spring-enterprise-hub-and"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [],
-        "technology": "(NASDAQ: AVGO), a global technology leader that designs, develops, and supplies semiconductors and infrastructure software, today announced the launch of Arcot Scam Defense, a groundbreaking new feature of Arcot by Broadcom, designed (NASDAQ: AVGO) is a technology leader that designs, develops, and supplies semiconductors and infrastructure software for global organizations' complex, mission-critical needs. “While technological security systems have advanced and are highly ef",
-        "warnings": []
+        "technology": "定制计算芯片、网络与互连产品、基础设施软件",
+        "warnings": [
+          "homepage FetchError: HTTPError: HTTP Error 403: Forbidden",
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
+        ]
       },
       "bytedance": {
         "background": "运营全球内容平台、企业协作工具、人工智能产品与技术服务。",
@@ -1364,13 +1363,6 @@
           {
             "level": "官方披露",
             "name": "Cerebras",
-            "section": "financing",
-            "title": "Investor Relations | Cerebras",
-            "url": "https://investors.cerebras.ai/"
-          },
-          {
-            "level": "官方披露",
-            "name": "Cerebras",
             "section": "background",
             "title": "About Cerebras | AI Inference and Wafer-Scale Computing",
             "url": "https://www.cerebras.ai/company"
@@ -1407,7 +1399,9 @@
         "status": "ok",
         "team": [],
         "technology": "SÃO PAULO, BRAZIL — December 7, 2026 — Scala Data Centers, the leading sustainable hyperscale data center platform in Latin America, and Cerebras Systems (NASDAQ: CBRS), maker of the world’s fastest AI infrastructure, today announced an agreement to deploy Cerebras’ high-speed AI inference infrastru Cerebras Systems (NASDAQ: CBRS) builds the world’s fastest AI infrastructure",
-        "warnings": []
+        "warnings": [
+          "https://investors.cerebras.ai/: FetchError: HTTPError: HTTP Error 403: Forbidden"
+        ]
       },
       "commonwealth-fusion": {
         "background": "开发高温超导磁体和紧凑型托卡马克聚变装置。",
@@ -1545,7 +1539,7 @@
             "sourceUrl": "https://www.coursera.org/about/leadership"
           }
         ],
-        "technology": "I IBM IBM IT 项目经理 您将获得的技能 : 利益相关者的参与, 敏捷软件开发, 项目管理, 项目规划, 软件开发生命周期, 软件架构, 敏捷方法, 风险管理, 团队激励, 利益相关者管理, 同行评审, 人际沟通, 信息技术, 面试技巧, Scrum（软件开发）, 领导能力, 冲刺计划, 利益攸关方沟通, 交流, 项目管理生命周期 4.7 stars, 1.1万 reviews, 初级, 专业证书, 3-6 个月 ★ 4.7 (1.1万) · 初级 · 专业证书 · 3-6 个月 状态：当前热门 当前热门 您将获得的技能 : 新产品开发, 产品开发, 竞争分析, 敏捷产品开发, 产品路线图, 产品生命周期管理, 设定目标, 产品管理, 人工智能, 生成式人工智能, 创新, 生成模型架构, 产品战略, 商业化, 产品规划, 利益攸关方沟通, 生成式对抗网络（GANs）, 产品设计, 及时工程, 负责任的人工智能 通过 Coursera 上的 科学与工程课程 ，您可以提高批判性思维、 解决 复杂 问题 、定量分析和技术技能",
+        "technology": "I IBM IBM IT 项目经理 您将获得的技能 : 信息技术, 冲刺计划, 软件架构, 同行评审, 敏捷软件开发, 项目管理生命周期, 利益相关者的参与, 项目管理, 团队激励, 项目规划, 利益攸关方沟通, 面试技巧, Scrum（软件开发）, 风险管理, 软件开发生命周期, 利益相关者管理, 交流, 人际沟通, 领导能力, 敏捷方法 4.7 stars, 1.1万 reviews, 初级, 专业证书, 3-6 个月 ★ 4.7 (1.1万) · 初级 · 专业证书 · 3-6 个月 状态：当前热门 当前热门 您将获得的技能 : 生成式对抗网络（GANs）, 产品路线图, 生成式人工智能, 创新, 人工智能, 生成模型架构, 产品管理, 设定目标, 产品开发, 产品生命周期管理, 产品设计, 新产品开发, 及时工程, 利益攸关方沟通, 负责任的人工智能, 竞争分析, 商业化, 敏捷产品开发, 产品战略, 产品规划 通过 Coursera 上的 科学与工程课程 ，您可以提高批判性思维、 解决 复杂 问题 、定量分析和技术技能",
         "warnings": []
       },
       "cxmt": {
@@ -2067,9 +2061,40 @@
       "form-energy": {
         "background": "开发面向电网长时储能的铁空气电池。",
         "capitalMarkets": [],
-        "financing": [],
+        "financing": [
+          {
+            "amount": "$2 billion",
+            "date": "2022-08-05",
+            "investors": [],
+            "sourceUrl": "https://formenergy.com/about",
+            "summary": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+            "title": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+            "type": "融资"
+          },
+          {
+            "date": "2026-08-12",
+            "investors": [],
+            "round": "Series G",
+            "sourceUrl": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing",
+            "summary": "Weirton, WV – August 12, 2026 – Form Energy, Inc., an American technology company developing and commercializing a new class of cost-effective, multi-day energy storage systems, announced today a $750 million Series G financing round led by T. Rowe Price, which also led the company’s prior Series F round. This round brings Form Energy’s total […]",
+            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+            "type": "融资"
+          },
+          {
+            "amount": "$750M",
+            "date": "2026-08-12",
+            "investors": [],
+            "round": "Series G",
+            "sourceUrl": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+            "summary": "This round brings Form Energy’s total […] Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments | Form Energy Our Leadership Our Operations Our Progress Our Investors About Our Leadership Our Operations Our Progress Our Investor",
+            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+            "type": "融资"
+          }
+        ],
         "name": "Form Energy",
         "products": [
+          "Building the Largest Battery System in the World",
+          "GEC21: The Glasgow Effect – Michael Silverton & Mateo Jaramillo",
           "多日储能系统"
         ],
         "slug": "form-energy",
@@ -2122,13 +2147,10 @@
             "url": "https://formenergy.com/technology/grid-modeling-software/"
           }
         ],
-        "status": "retained",
+        "status": "ok",
         "team": [],
-        "technology": "核心技术与产品包括多日储能系统",
-        "warnings": [
-          "homepage FetchError: URLError: <urlopen error timed out>",
-          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
-        ]
+        "technology": "Form Energy’s Breakthrough Iron-Air Battery Technology Sets a New Benchmark for Safety in Energy Storage Systems Technology Battery Technology Grid Modeling Software Today, Formware is a fully-featured, technology-neutral resource adequacy, investment, and operational model for next generation power grids",
+        "warnings": []
       },
       "fourier-intelligence": {
         "background": "研发康复机器人和通用人形机器人平台。",
@@ -2438,7 +2460,16 @@
       "groq": {
         "background": "研发面向低延迟 AI 推理的 LPU 架构和云服务。",
         "capitalMarkets": [],
-        "financing": [],
+        "financing": [
+          {
+            "date": "2026-08-17",
+            "investors": [],
+            "sourceUrl": "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
+            "summary": "Groq is the AI cloud built for speed, security and reliability. Fast, secure and reliable inference for production AI, from the company that invented the LPU. Millions of developers run trillions of tokens on Groq every week.",
+            "title": "Groq raises $1 billion to build the world's leading AI inference cloud",
+            "type": "融资"
+          }
+        ],
         "name": "Groq",
         "products": [
           "GroqCloud",
@@ -3130,7 +3161,16 @@
       },
       "intuitive-surgical": {
         "background": "研发机器人辅助手术系统及配套产品。",
-        "capitalMarkets": [],
+        "capitalMarkets": [
+          {
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://isrg.intuitive.com/",
+            "summary": "目录将Intuitive Surgical标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "Intuitive Surgical已进入公开市场",
+            "type": "上市"
+          }
+        ],
         "financing": [],
         "name": "Intuitive Surgical",
         "products": [
@@ -3186,7 +3226,7 @@
             "url": "https://isrg.intuitive.com/shareholder-services/rss-feeds"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [
           {
             "name": "Dave Rosa",
@@ -3194,8 +3234,11 @@
             "sourceUrl": "https://isrg.intuitive.com/news-releases/news-release-details/intuitive-appoints-aaron-martin-its-board-directors"
           }
         ],
-        "technology": "You may automatically receive Intuitive Surgical financial information by e-mail",
-        "warnings": []
+        "technology": "核心技术与产品包括手术机器人、器械与相关技术服务",
+        "warnings": [
+          "homepage FetchError: HTTPError: HTTP Error 403: Forbidden",
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
+        ]
       },
       "ionq": {
         "background": "开发离子阱量子计算系统，并通过云平台和直接系统访问提供服务。",
@@ -3512,7 +3555,7 @@
           {
             "level": "官方披露",
             "name": "沐曦股份",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "background",
             "title": "沐曦MetaX | 致力于成为全球一流的GPU企业",
             "url": "https://www.metax-tech.com/"
@@ -3582,7 +3625,7 @@
             "sourceUrl": "https://www.metax-tech.com/about.html"
           }
         ],
-        "technology": "©沐曦股份 沪ICP备2020031767号-1 . 【智算芯闻】从仿真到智能设计：沐曦 GPU 驱动物理 AI 探索工业研发新范式",
+        "technology": "沐曦股份曦云C系列GPU率先完成大晓机器人具身世界模型Kairos 3.2 Day 0 适配 沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。©沐曦股份 沪ICP备2020031767号-1",
         "warnings": []
       },
       "mgi": {
@@ -4444,7 +4487,16 @@
       "openai": {
         "background": "开发通用人工智能模型、开发者平台与面向个人和企业的 AI 产品。",
         "capitalMarkets": [],
-        "financing": [],
+        "financing": [
+          {
+            "date": "2026-12-09",
+            "investors": [],
+            "sourceUrl": "https://finance.sina.com.cn/stock/usstock/c/2026-12-09/doc-inkcptsk5533132.shtml",
+            "summary": "临近年末，正是复盘那些曾经有望落地、或是仍存在变数的交易的时候。过去 11 个月里，本刊及其他媒体报道了数十笔正在推进的融资。",
+            "title": "从Anduril到OpenAI：融资动向观察清单",
+            "type": "融资"
+          }
+        ],
         "name": "OpenAI",
         "products": [
           "ChatGPT",
@@ -4559,13 +4611,6 @@
           {
             "level": "官方披露",
             "name": "Pony.ai",
-            "section": "capitalMarkets",
-            "title": "投资者关系 | 小马智行",
-            "url": "https://ir.pony.ai/zh-hans"
-          },
-          {
-            "level": "官方披露",
-            "name": "Pony.ai",
             "section": "background",
             "title": "小马智行介绍丨团队、招聘、历程、ESG",
             "url": "https://pony.ai/about?lang=zh"
@@ -4633,7 +4678,9 @@
           }
         ],
         "technology": "核心技术与产品包括自动驾驶软硬件系统与运营平台",
-        "warnings": []
+        "warnings": [
+          "https://ir.pony.ai/zh-hans: FetchError: HTTPError: HTTP Error 403: Forbidden"
+        ]
       },
       "psiquantum": {
         "background": "以光子路线开发容错量子计算系统。",
@@ -5035,13 +5082,6 @@
           {
             "level": "官方披露",
             "name": "Rigetti",
-            "section": "financing",
-            "title": "Investor Relations | Rigetti & Co, LLC",
-            "url": "https://investors.rigetti.com/"
-          },
-          {
-            "level": "官方披露",
-            "name": "Rigetti",
             "publishedAt": "2020-01-15",
             "section": "technology",
             "title": "Rigetti Computing",
@@ -5089,7 +5129,9 @@
           }
         ],
         "technology": "Rigetti offers a suite of open source tools through its Quil SDK, ranging from higher level language interfaces for Quil and device simulation, to circuit optimization and compilation software for efficiently designing experiments and performing algorithm research. Quantum computing research | Rigetti Computing",
-        "warnings": []
+        "warnings": [
+          "https://investors.rigetti.com/: FetchError: HTTPError: HTTP Error 403: Forbidden"
+        ]
       },
       "rocket-lab": {
         "background": "提供小型运载发射、卫星平台、航天器部件和任务服务。",
@@ -5392,16 +5434,7 @@
       },
       "shield-ai": {
         "background": "开发面向航空器的自主驾驶软件和无人系统。",
-        "capitalMarkets": [
-          {
-            "amount": "$28.8 Billion",
-            "investors": [],
-            "sourceUrl": "https://shield.ai/newsroom/",
-            "summary": "November 10, 2026 Shield’s Hivemind flies multiple Air Force CCAs as a coordinated team for the first time Shield’s Hivemind flies multiple Air Force CCAs as a coordinated team for the first time November 9, 2026 Shield AI To Hit $28.8 Billion Value With $5.3 Billion Radar Acquisition Shield AI To H",
-            "title": "November 10, 2026 Shield’s Hivemind flies multiple Air Force CCAs as a coordinated team for the first time Shield’s Hive",
-            "type": "并购/退出"
-          }
-        ],
+        "capitalMarkets": [],
         "financing": [],
         "name": "Shield AI",
         "products": [
@@ -5453,7 +5486,7 @@
             "url": "https://shield.ai/we-built-the-first-x-bat-prototype-in-one-year-now-we-put-it-to-the-test/"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [
           {
             "name": "Gary Steele Gary Steele",
@@ -5497,7 +5530,9 @@
           }
         ],
         "technology": "Founded in 2015, Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Shield AI and Kraken Technology Group demonstrate Hivemind-enabled autonomous maritime teaming IMPLAN Group LLC, IMPLAN System (data and software),",
-        "warnings": []
+        "warnings": [
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
+        ]
       },
       "shopify": {
         "background": "为全球商家提供电商建站、支付、营销、线下零售和企业级商业基础设施。",
@@ -6182,12 +6217,19 @@
       },
       "tsmc": {
         "background": "美股证券为ADR，不代表公司注册地在美国。",
-        "capitalMarkets": [],
+        "capitalMarkets": [
+          {
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://investor.tsmc.com/english",
+            "summary": "目录将台积电标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "台积电已进入公开市场",
+            "type": "上市"
+          }
+        ],
         "financing": [],
         "name": "台积电",
         "products": [
-          "Open Innovation Platform®",
-          "TWSE Market Observation Post System",
           "先进制程",
           "先进封装",
           "晶圆代工"
@@ -6209,14 +6251,12 @@
             "url": "https://investor.tsmc.com/english/shareholder-services/stock-quotes"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [],
-        "technology": "Technology Overview Logic Technology Specialty Technology TSMC 3DFabric® Technology Platforms Future R&D Plans Dedicated IC Foundry Overview Technology Manufacturing Open Innovation Platform® Services Grand Alliance Open Innovation Platform® Overview IP Alliance EDA Alliance Design Center Alliance Cloud Alliance Value Chain Aggregator TSMC 3DFabric® Alliance",
+        "technology": "核心技术与产品包括晶圆代工、先进制程与先进封装",
         "warnings": [
-          "https://investor.tsmc.com/english/shareholder-services/contacts: FetchError: HTTPError: HTTP Error 403: Forbidden",
-          "https://investor.tsmc.com/shareholder-services/contacts: FetchError: HTTPError: HTTP Error 403: Forbidden",
-          "https://investor.tsmc.com/shareholder-services/stock-quotes: FetchError: HTTPError: HTTP Error 403: Forbidden",
-          "thin page: https://investor.tsmc.com/sites/ir/media-files/NYSE_Section_303A.pdf"
+          "homepage FetchError: HTTPError: HTTP Error 403: Forbidden",
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
         ]
       },
       "ubtech": {
@@ -6518,7 +6558,7 @@
           {
             "level": "官方披露",
             "name": "Verizon",
-            "publishedAt": "2026-12-08",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "Products & plan perks | Verizon",
             "url": "https://www.verizon.com/products-perks/"
@@ -6745,10 +6785,11 @@
         "capitalMarkets": [
           {
             "investors": [],
-            "sourceUrl": "https://ir.mi.com/corporate-information/management",
-            "summary": "In 2000, Lei Jun founded joyo.com, an online retailing platform, which was acquired by Amazon in 2004.",
-            "title": "Management | Xiaomi Corporation",
-            "type": "并购/退出"
+            "round": "已上市",
+            "sourceUrl": "https://ir.mi.com/",
+            "summary": "目录将小米集团标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "小米集团已进入公开市场",
+            "type": "上市"
           }
         ],
         "financing": [],
@@ -6804,10 +6845,13 @@
             "url": "https://ir.mi.com/news-events/announcements"
           }
         ],
-        "status": "ok",
+        "status": "retained",
         "team": [],
-        "technology": "Qu Heng joined Xiaomi in 2010 and served as general manager of the Ecosystem Department from 2018 to 2023. Before joining Xiaomi, Lu Weibing founded Shenzhen Chenyee Technology Co., Ltd and served as CEO of the company from 2017 to 2018. Prior to joining Xiaomi, Alain worked at Credit Suisse (Hong Kong) as managing director and head of the Asian Technology, Media and Telecommunications (TMT) Investment Banking Division from 2016 to 2020",
-        "warnings": []
+        "technology": "智能终端、端侧AI、IoT与汽车技术",
+        "warnings": [
+          "homepage FetchError: HTTPError: HTTP Error 403: Forbidden",
+          "本轮公开页面信息少于上一版，已保留更完整的历史档案。"
+        ]
       },
       "xpeng-aeroht": {
         "background": "研发面向低空出行的飞行汽车产品。",
@@ -6914,7 +6958,7 @@
             "level": "官方披露",
             "name": "晶泰科技",
             "publishedAt": "2026-12-02",
-            "section": "technology",
+            "section": "capitalMarkets",
             "title": "再次提速：7个月拿下 siRNA 候选 晶泰 Kodexia™打造可复制的新药研发能力",
             "url": "https://www.xtalpi.com/7%e4%b8%aa%e6%9c%88%e6%8b%bf%e4%b8%8b-sirna-%e5%80%99%e9%80%89-%e6%99%b6%e6%b3%b0-kodexia%e6%89%93%e9%80%a0%e5%8f%af%e5%a4%8d%e5%88%b6%e7%9a%84%e6%96%b0%e8%8d%af%e7%a0%94%e5%8f%91%e8%83%bd/"
           },
@@ -7030,7 +7074,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "background",
             "title": "ZTE - ZTE Offical Website | Leading 5G Innovations The world's leading communications service provider",
             "url": "https://www.zte.com.cn/global/"
@@ -7038,7 +7082,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "Services",
             "url": "https://www.zte.com.cn/global/servicesolutions/service_level_2_aggregation_page.html"
@@ -7046,7 +7090,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "Digital Network Deployment",
             "url": "https://www.zte.com.cn/global/servicesolutions/service_level_2_aggregation_page/digital_network_deployment.html"
@@ -7054,7 +7098,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "Superb Network Construction",
             "url": "https://www.zte.com.cn/global/servicesolutions/service_level_2_aggregation_page/superb_network.html"
@@ -7062,7 +7106,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "5G New Service",
             "url": "https://www.zte.com.cn/global/solutions_latest/5g_new_service.html"
@@ -7070,7 +7114,7 @@
           {
             "level": "官方披露",
             "name": "中兴通讯",
-            "publishedAt": "2026-12-07",
+            "publishedAt": "2026-12-09",
             "section": "products",
             "title": "Service and Digital Platform",
             "url": "https://www.zte.com.cn/global/solutions_latest/service_and_dgital_patform_01.html"
@@ -60286,10 +60330,10 @@
     "track": 30,
     "technology": 9
   },
-  "contentHash": "e4d74c81d578629e0fe2",
+  "contentHash": "91e0f73bfaecc05f6084",
   "researchObjectSnapshot": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-09T10:56:49.397Z",
+    "generatedAt": "2026-12-09T13:00:51.313Z",
     "articleSnapshotDate": "2026-12-09"
   }
 }
