@@ -33,6 +33,7 @@ on:
       - tools/source_health_summary.py
       - tools/source_fallback_status.py
       - tools/source_fallback_ledger_adapter.py
+      - tools/fallback_evidence_preflight.py
       - tools/tracking_source_governance.py
       - public/data/source_health.json
       - tests/test_professional_media_sources.py
@@ -46,6 +47,7 @@ on:
       - tests/test_source_health_summary.py
       - tests/test_source_fallback_status.py
       - tests/test_source_fallback_ledger_adapter.py
+      - tests/test_fallback_evidence_preflight.py
       - tests/test_source_fallback_health_projection.py
       - tests/test_scheduled_sync_workflow.py
       - tests/test_full_refresh_input_guard.py
@@ -86,6 +88,7 @@ jobs:
             tools/source_health_summary.py \
             tools/source_fallback_status.py \
             tools/source_fallback_ledger_adapter.py \
+            tools/fallback_evidence_preflight.py \
             tools/tracking_source_governance.py
           python -m unittest \
             tests.test_professional_media_sources \
@@ -99,6 +102,7 @@ jobs:
             tests.test_source_health_summary \
             tests.test_source_fallback_status \
             tests.test_source_fallback_ledger_adapter \
+            tests.test_fallback_evidence_preflight \
             tests.test_source_fallback_health_projection \
             tests.test_full_refresh_input_guard \
             tests.test_full_refresh_candidate_audit \
