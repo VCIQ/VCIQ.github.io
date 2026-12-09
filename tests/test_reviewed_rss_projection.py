@@ -103,6 +103,7 @@ class ReviewedRssProjectionTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["href"], href)
         legacy_href = href.split("&sn=")[0]
         current, _ = apply_change(empty_feed(), change({**item(), "href": legacy_href}), "absent")
+        self.assertEqual(result["items"][0]["id"], current["items"][0]["id"])
         with self.assertRaisesRegex(ValueError, "duplicate article identities"):
             apply_change(current, change({**item(), "href": href}), "absent")
         for invalid in [
