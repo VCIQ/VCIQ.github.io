@@ -1,0 +1,30 @@
+name: Validate NIST editorial metadata triage
+
+on:
+  pull_request:
+    paths:
+      - tools/nist_metadata_editorial_triage.py
+      - tests/test_nist_metadata_editorial_triage.py
+      - .github/workflows/validate-nist-editorial-triage.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate triage only (no RSS network, storage or publication)
+        run: |
+          python -m py_compile tools/nist_metadata_editorial_triage.py
+          python -m unittest -v tests.test_nist_metadata_editorial_triage
