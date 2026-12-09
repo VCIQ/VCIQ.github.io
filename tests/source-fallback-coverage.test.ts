@@ -88,3 +88,20 @@ test("ambiguous runtime mapping fails closed rather than choosing an incorrect p
   ]);
   assert.equal(labels.has("shared-id"), false);
 });
+
+test("same display name cannot hide shared runtime ownership across distinct entities", () => {
+  const labels = fallbackRuntimeLabels([
+    {name: "同名媒体", endpoints: [{sourceIds: ["shared-id", "entity-a-only"]}]},
+    {name: "同名媒体", endpoints: [{sourceIds: ["shared-id", "entity-b-only"]}]},
+  ]);
+  assert.equal(labels.has("shared-id"), false);
+  assert.equal(labels.get("entity-a-only"), "同名媒体");
+  assert.equal(labels.get("entity-b-only"), "同名媒体");
+});
+
+test("repeated endpoints within one entity retain their unambiguous mapping", () => {
+  const labels = fallbackRuntimeLabels([
+    {name: "媒体 A", endpoints: [{sourceIds: ["collector-a"]}, {sourceIds: ["collector-a"]}]},
+  ]);
+  assert.equal(labels.get("collector-a"), "媒体 A");
+});
