@@ -123,7 +123,9 @@ def publication_identity_url(href: str) -> str:
 
 
 def item_id(href: str) -> str:
-    return "rss-" + hashlib.sha256(href.encode("utf-8")).hexdigest()[:24]
+    # Keep public article IDs and existing preference references stable while
+    # upgrading navigable hrefs from unsigned to publisher-signed originals.
+    return "rss-" + hashlib.sha256(publication_identity_url(href).encode("utf-8")).hexdigest()[:24]
 
 
 def normalize_item(value: Any, *, published: bool = False, allowed_tracks: set[str] | None = None) -> dict:
