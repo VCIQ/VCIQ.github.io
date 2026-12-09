@@ -7,6 +7,7 @@ or stored; only minimal provenance + metadata are emitted to stdout.
 
 Usage (a deliberate one-off research action):
     python -m tools.nist_live_readonly_audit --run-once
+    python -m tools.nist_live_readonly_audit --run-once --transport curl
 
 A feed HTTP 200 or published RSS timestamp is NOT a claim of article body
 access, independent date verification, redistribution permission or recovery
@@ -17,6 +18,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -75,6 +78,51 @@ def fetch_official_endpoint(url: str, byte_limit: int) -> EvidenceResponse:
     except error.HTTPError as exc:
         # Do not retry or bypass access restrictions or anti-bot challenges.
         raise ValueError("HTTP access denied or redirected: " + str(exc.code)) from exc
+
+
+
+def fetch_official_endpoint_curl(
+    url: str, byte_limit: int, *, runner: Callable = subprocess.run,
+) -> EvidenceResponse:
+    """Same fixed-endpoint policy using system curl TLS verification.
+
+    Explicit option for macOS Python environments without a configured CA
+    trust bundle. Never sets --insecure, follows redirects, or reads ~/.curlrc.
+    A nonzero exit status or ambiguous response metadata fails closed.
+    """
+    if url not in {*FEEDS, ROBOTS_URL} or byte_limit <= 0:
+        raise ValueError("unapproved NIST read-only endpoint")
+    command = [
+        "/usr/bin/curl", "--disable", "--silent", "--show-error", "--fail",
+        "--proto", "=https", "--max-redirs", "0", "--retry", "0",
+        "--max-time", "15", "--max-filesize", str(byte_limit),
+        "--user-agent", USER_AGENT,
+        "--header", "Accept: application/rss+xml, text/plain",
+        "--write-out",
+        "%{stderr}\nVCIQ_HTTP_CODE=%{http_code}\nVCIQ_CONTENT_TYPE=%{content_type}\n",
+        url,
+    ]
+    try:
+        result = runner(command, capture_output=True, timeout=20, check=False)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        raise ValueError("curl could not securely fetch the NIST endpoint") from exc
+    if result.returncode != 0:
+        raise ValueError("curl refused HTTP, TLS, time, or size policy")
+    if not isinstance(result.stdout, bytes) or len(result.stdout) > byte_limit:
+        raise ValueError("invalid or oversized curl response body")
+    if not isinstance(result.stderr, bytes):
+        raise ValueError("curl response metadata missing")
+    match = re.search(
+        rb"VCIQ_HTTP_CODE=(\d{3})\r?\nVCIQ_CONTENT_TYPE=([^\r\n]*)\r?\n?\Z",
+        result.stderr,
+    )
+    if match is None or int(match.group(1)) != 200:
+        raise ValueError("curl status or content-type evidence is untrusted")
+    return EvidenceResponse(
+        status=200,
+        content_type=match.group(2).decode("ascii", "strict"),
+        body=result.stdout,
+    )
 
 
 def _media_type(response: EvidenceResponse) -> str:
@@ -187,12 +235,17 @@ def main(argv: list[str] | None = None) -> int:
         "--run-once", action="store_true",
         help="Manually fetch only NIST robots.txt and two official RSS feeds once",
     )
+    parser.add_argument(
+        "--transport", choices=("python", "curl"), default="python",
+        help="Use explicit system curl TLS transport on macOS if Python CA validation fails",
+    )
     args = parser.parse_args(argv)
     if not args.run_once:
         parser.error("no network is used unless --run-once is explicitly passed")
+    transport = fetch_official_endpoint if args.transport == "python" else fetch_official_endpoint_curl
     try:
         report = collect_nist_readonly_evidence(
-            fetch=fetch_official_endpoint, now=datetime.now(timezone.utc),
+            fetch=transport, now=datetime.now(timezone.utc),
             batch_id="nist-shadow-" + uuid4().hex,
         )
     except (ValueError, OSError, UnicodeError) as exc:
