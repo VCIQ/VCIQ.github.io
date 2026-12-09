@@ -67,7 +67,7 @@ def preflight_alternate_evidence(
         reason = "permission_unverified"
     elif review.get("identity_verified") is not True or review.get("reviewer_approved") is not True:
         reason = "identity_pending"
-    elif (source_host is None or evidence_host is None or article_host != source_host
+    elif (source_host is None or evidence_host != source_host or article_host != source_host
           or review.get("publisher_id") == review.get("target_source_id")
           or not isinstance(review.get("publisher_id"), str)
           or not isinstance(review.get("target_source_id"), str)
