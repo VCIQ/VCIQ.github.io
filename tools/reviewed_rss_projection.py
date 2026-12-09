@@ -88,12 +88,17 @@ def public_url(value: Any) -> str:
             raise ValueError("short WeChat article URLs must not have query parameters")
         return url
     pairs = parse_qsl(parts.query, keep_blank_values=True)
-    if parts.path != "/s" or [key for key, _ in pairs] != ["__biz", "mid", "idx"]:
-        raise ValueError("long WeChat article URL requires canonical __biz, mid and idx only")
+    # Legacy unsigned links remain readable; new publisher-signed originals
+    # must preserve a bounded 32-hex sn. All tracking and unknown fields fail.
+    names = [key for key, _ in pairs]
+    if parts.path != "/s" or names not in (["__biz", "mid", "idx"], ["__biz", "mid", "idx", "sn"]):
+        raise ValueError("long WeChat article URL must use canonical identity fields and optional sn")
     if any(not text or re.search(r"[\s\\\x00-\x1f\x7f-\x9f\ufeff]", text) for _, text in pairs):
         raise ValueError("invalid WeChat article identity")
     if re.fullmatch(r"[0-9]+", pairs[1][1]) is None or re.fullmatch(r"[0-9]+", pairs[2][1]) is None:
         raise ValueError("invalid WeChat article identity")
+    if len(pairs) == 4 and re.fullmatch(r"[a-f0-9]{32}", pairs[3][1]) is None:
+        raise ValueError("invalid WeChat article signature")
     canonical = "&".join(key + "=" + quote_plus(text, safe="*-._").replace("~", "%7E") for key, text in pairs)
     if url != "https://mp.weixin.qq.com/s?" + canonical:
         raise ValueError("WeChat article URL encoding is not canonical")
