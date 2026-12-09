@@ -7,11 +7,21 @@ export type FallbackCoverageTarget = {
   observed: number;
   shadowEligible: number;
 };
+export type FallbackCoverageStates = {
+  blocked: number;
+  waf_challenge: number;
+  identity_pending: number;
+  date_unverified: number;
+  stale: number;
+  listing_only: number;
+  shadow_eligible: number;
+};
 export type FallbackCoverageSummary = {
   observed: number;
   observedAt: string;
   ignored: number;
   shadowEligible: number;
+  states: FallbackCoverageStates;
   targets: FallbackCoverageTarget[];
 };
 
@@ -56,9 +66,11 @@ export function parseFallbackCoverage(
   if (observed === null || ignored === null || eligible === null
     || !states || !Array.isArray(raw.targets)) return null;
   let sumStates = 0;
+  const stateCounts = {} as FallbackCoverageStates;
   for (const name of FALLBACK_STATES) {
     const value = count(states[name]);
     if (value === null) return null;
+    stateCounts[name] = value;
     sumStates += value;
   }
   if (sumStates !== observed || eligible !== states.shadow_eligible) return null;
@@ -89,7 +101,7 @@ export function parseFallbackCoverage(
   }
   if (targetObserved !== observed || targetEligible !== eligible) return null;
   return { observed, observedAt: new Date(observedTime).toISOString(),
-    ignored, shadowEligible: eligible, targets };
+    ignored, shadowEligible: eligible, states: stateCounts, targets };
 }
 
 /**
