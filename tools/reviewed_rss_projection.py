@@ -116,6 +116,12 @@ def public_date(value: Any) -> str:
     return date.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+def publication_identity_url(href: str) -> str:
+    # Identity comparison only: the original clickable href retains its sn.
+    # The caller must first validate the canonical WeChat URL via public_url.
+    return href.split("&sn=", 1)[0] if "&sn=" in href and "/s?" in href else href
+
+
 def item_id(href: str) -> str:
     return "rss-" + hashlib.sha256(href.encode("utf-8")).hexdigest()[:24]
 
@@ -157,7 +163,7 @@ def validate_feed(value: Any) -> dict:
     if not isinstance(value["items"], list) or len(value["items"]) > MAX_ITEMS:
         raise ValueError("RSS feed exceeds its item limit")
     items = [normalize_item(item, published=True) for item in value["items"]]
-    if len({item["href"] for item in items}) != len(items) or len({item["id"] for item in items}) != len(items):
+    if len({publication_identity_url(item["href"]) for item in items}) != len(items) or len({item["id"] for item in items}) != len(items):
         raise ValueError("RSS feed contains duplicate article identities")
     tombstones = value["tombstones"]
     if not isinstance(tombstones, list) or len(tombstones) > MAX_TOMBSTONES:
