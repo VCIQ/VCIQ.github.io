@@ -96,7 +96,7 @@ class NistLiveAuditTests(unittest.TestCase):
         self.assertEqual([x[0] for x in transport.calls], [ROBOTS_URL])
 
     def test_unknown_robots_policy_fails_closed(self):
-        for data in (b"", b"# missing user agent\n", b"<html>Challenge</html>"):
+        for data in (b"", b"# missing user agent\n", b"<html>Challenge</html>", b"# User-agent: *\n", b"User-agent: OtherBot\nDisallow: /admin/\n"):
             with self.subTest(data=data):
                 transport = FakeFetch({
                     ROBOTS_URL: EvidenceResponse(200, "text/plain", data),
