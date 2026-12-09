@@ -73,7 +73,7 @@ import {
 } from "@/lib/homepage-recommendation";
 import { canonicalHotnessKey, metricsByHref, recordArticleShare } from "@/lib/hotness";
 import { buildResearchInvestigationHref } from "@/lib/research-workspace-handoff";
-import { isNonDurableWeChatArticleUrl } from "@/lib/wechat-link-policy";
+import { classifyWeChatArticleUrl, isNonDurableWeChatArticleUrl } from "@/lib/wechat-link-policy";
 import { flushPendingSharePreferences, syncSharePreference } from "@/lib/share-preference-sync";
 import { buildTrackingCaptureLink } from "@/lib/tracking-admin-link";
 import {
@@ -368,6 +368,7 @@ export function HomepageNewsFeed({
   const [qualityScope, setQualityScope] = useState<QualityScope>("trusted");
   const [query, setQuery] = useState("");
   const [rssSort, setRssSort] = useState<"recommend" | "latest">("recommend");
+  const [sourceCopyFeedback, setSourceCopyFeedback] = useState<{ key: string; status: "copied" | "failed" } | null>(null);
   const [feedLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
   const [clockMs, setClockMs] = useState<number | null>(null);
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
@@ -746,6 +747,13 @@ export function HomepageNewsFeed({
         </div>
       ) : null}
 
+      {(channel === "rss" || channel === "business") ? (
+        <p className={styles.rssAccessNotice}>
+          微信原文由微信平台提供访问。RSS 链接格式有效不代表任何地区、浏览器均能打开。
+          如遇“访问受限”，可复制原文链接在微信内尝试；若仍受限，须以原平台的访问提示为准。
+        </p>
+      ) : null}
+
       <div className={styles.contentGrid}>
         <main className={styles.feedColumn}>
           {channel === "focus" && focusSelection ? <FocusDiagnostics selection={focusSelection}
@@ -783,6 +791,8 @@ export function HomepageNewsFeed({
                 const reasonOpen = expandedReasonKey === eventKey;
                 const canonicalResearchReady = channel !== "focus" || articles.some((row) => row.id === item.id);
                 const sourceLinkUnavailable = isNonDurableWeChatArticleUrl(item.source.url);
+                const canCopyWechatSource = isReviewedRssArticle(item)
+                  && classifyWeChatArticleUrl(item.source.url) === "durable";
                 const innovationAnnotation = channel === "innovation"
                   ? homepageInnovationCapitalAnnotation(item, innovationCapital)
                   : null;
@@ -819,7 +829,9 @@ export function HomepageNewsFeed({
                       </h2>
 
                       <p className={styles.cardSummary}>
-                        {compactSummary(homepageEventSummary(item), hero ? 230 : major ? 170 : 125)}
+                        {compactSummary(isReviewedRssArticle(item) && !item.summary.trim()
+                            ? "这条 RSS 仅有标题及来源，尚无可核实的事件摘要；请结合可访问的原文或其他可信来源核对。"
+                            : homepageEventSummary(item), hero ? 230 : major ? 170 : 125)}
                       </p>
 
                       <EventQualityIndicator item={item} />
@@ -908,8 +920,29 @@ export function HomepageNewsFeed({
 
                       <div className={`${styles.cardActions} ${polishStyles.mobileActions}`}>
                         <SourceArticleLink href={item.source.url} unavailableText="原文链接待更新">
-                          查看来源 <ArrowUpRight size={13} aria-hidden="true" />
+                          {canCopyWechatSource ? "尝试打开微信原文" : "查看来源"} <ArrowUpRight size={13} aria-hidden="true" />
                         </SourceArticleLink>
+                        {canCopyWechatSource ? (
+                          <button
+                            type="button"
+                            className={actionStyles.shareButton}
+                            title="复制原始文章地址，供微信内手动尝试打开；不能绕过平台访问限制"
+                            aria-label={`复制微信原文链接：${item.title}`}
+                            aria-live="polite"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(item.source.url);
+                                setSourceCopyFeedback({ key: eventKey, status: "copied" });
+                              } catch {
+                                setSourceCopyFeedback({ key: eventKey, status: "failed" });
+                              }
+                            }}
+                          >
+                            {sourceCopyFeedback?.key === eventKey
+                              ? sourceCopyFeedback.status === "copied" ? "已复制原文链接" : "复制失败，请使用浏览器复制链接地址"
+                              : "复制原文链接"}
+                          </button>
+                        ) : null}
                         {sourceLinkUnavailable
                           ? <span title="原文链接待核验，暂不能作为可用来源提交追踪。">来源待核验</span>
                           : <a href={trackingHref(item)} target="_blank" rel="noreferrer">
