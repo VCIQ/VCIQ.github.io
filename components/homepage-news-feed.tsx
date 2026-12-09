@@ -861,6 +861,12 @@ export function HomepageNewsFeed({
                         <strong>重要度 {item.importance}</strong>
                       </div>
 
+                      {isReviewedRssArticle(item) ? (
+                        <p className={styles.wechatAccessNotice}>
+                          微信原文链接已按 RSS 元数据收录，但尚未验证可访问性；部分地区可能因微信公众号运营者认证或平台访问限制出现 403。可尝试在微信客户端打开，无法访问时请以公众号官方渠道为准。
+                        </p>
+                      ) : null}
+
                       <div className={preferenceStyles.preferenceActions} aria-label="推荐反馈">
                         <button
                           type="button"
