@@ -42,7 +42,8 @@ import {
 import { homepageMaterialUrl } from "@/lib/homepage-event-identity";
 import { mergePriorityCandidates } from "@/lib/priority-intelligence";
 import { isReviewedRssArticle, parseReviewedRssFeed } from "@/lib/reviewed-rss";
-import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap } from "@/lib/automatic-rss";
+import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle } from "@/lib/automatic-rss";
+import { projectOfficialWebsiteRss } from "@/lib/official-website-rss";
 import rawUserTracking from "@/config/user_tracking.json";
 import { trackedSectors } from "@/lib/tracked-sectors";
 import type { ArticlePayload, LiveIntelligenceEvent } from "@/lib/use-articles";
@@ -176,9 +177,14 @@ const investorMaterialUrls = new Set(investorEvents.map((item) => homepageMateri
 const investorFirstPaint = activeArticles.filter((item) =>
   investorMaterialUrls.has(homepageMaterialUrl(item.source.url)),
 );
+// Preserve recent approved website RSS in first-paint data even when it
+// falls outside the generic ranking bootstrap. Keep the existing article ID.
+const websiteRssFirstPaint = projectOfficialWebsiteRss(
+  activeArticles, rssChannelItems.map(rssChannelItemToArticle), rssTracks, Date.parse(snapshot.generatedAt),
+);
 const initialArticles: LiveIntelligenceEvent[] = mergePriorityCandidates(
-  rankedFirstPaint,
-  investorFirstPaint,
+  mergePriorityCandidates(rankedFirstPaint, investorFirstPaint),
+  websiteRssFirstPaint,
 ).map(compactHomepageArticle);
 
 function marketSourceCount(market: "中国" | "美国") {
