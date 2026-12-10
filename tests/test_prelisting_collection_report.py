@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from tools.article_candidate_ledger import CandidateLedger, identity
 from tools.prelisting_company_scope import companies_for, title_company_mentions
-from tools.prelisting_collection_report import build_report, digest
+from tools.prelisting_collection_report import build_report, digest, public_summary
 from tools.source_health_summary import reconcile_retained_snapshot
 from tools import finalize_frequent_refresh, finalize_full_refresh
 
@@ -54,6 +54,75 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         report = self.report(ledger=ledger)
         self.assertIsNone(report["summary"]["companiesWithCurrentRunRetention"])
         self.assertIn("current-run-ledger-not-bound-to-snapshot", report["companies"][0]["incompleteReasons"])
+
+    def test_embedded_direct_source_stages_do_not_claim_a_bound_candidate_ledger(self):
+        config, registry, _, data, _ = fixtures()
+        snapshot = json.loads(data)
+        specs = [{"kind": "cardopt", "family": "expanded", "company": "重点企业1"},
+                 {"kind": "deep", "family": "changelog", "company": "DeepSeek"}]
+        def source(kind, name, count):
+            return {"id": "prelisting-direct-" + kind, "company": name,
+                    "adapter": "prelisting-direct-v1", "status": "ok",
+                    "lastAttemptAt": "2026-12-05T05:56:00Z",
+                    "indexFetch": {"status": "ok", "http": "200", "curlExit": 0,
+                                   "privateUrl": "https://example.com?token=secret"},
+                    "discovered": count, "detailAttempted": count,
+                    "detailFetchSucceeded": count, "detailParsedAccepted": count,
+                    "accepted": count, "rejectedByReason": {},
+                    "privateRawCandidate": "must-not-leak"}
+        snapshot["sourceStatus"] = [source("cardopt", "重点企业1", 1),
+                                    source("deep", "DeepSeek", 0)]
+        report = build_report(config, registry, json.dumps(snapshot).encode(),
+                              direct_source_specs=specs)
+        summary = public_summary(report)
+        stage = summary["embeddedDirectSourceStages"]
+        self.assertEqual(stage["sourceCount"], 2)
+        self.assertEqual(stage["indexFetchSuccessCount"], 2)
+        self.assertEqual(stage["articleProducingSourceCount"], 1)
+        self.assertEqual(stage["detailParsedAcceptedCount"], 1)
+        self.assertFalse(summary["summary"]["currentRunLedgerBound"])
+        self.assertIsNone(summary["companies"][0]["currentRun"])
+        self.assertIn("not-current-run-ledger", stage["scope"])
+        for forbidden in ("privateUrl", "privateRawCandidate", "token=secret",
+                          "rawCandidates", "candidateLedger"):
+            self.assertNotIn(forbidden, json.dumps(summary))
+
+        old = snapshot["sourceStatus"][0]
+        old.update(status="empty", discovered=0, detailAttempted=0,
+                   detailFetchSucceeded=0, detailParsedAccepted=0, accepted=0,
+                   indexSummary={"scopedDetailUrls": 2, "indexOutsideWindow": 2,
+                                 "eligibleForDetail": 0})
+        stage = public_summary(build_report(config, registry, json.dumps(snapshot).encode(),
+                direct_source_specs=specs))["embeddedDirectSourceStages"]
+        self.assertEqual(stage["historicalOnlySourceCount"], 1)
+        self.assertEqual(stage["articleProducingSourceCount"], 0)
+
+    def test_embedded_source_stages_fail_closed_on_stale_missing_or_ambiguous_evidence(self):
+        config, registry, _, data, _ = fixtures()
+        snapshot = json.loads(data)
+        spec = [{"kind": "deep", "family": "changelog", "company": "DeepSeek"}]
+        healthy = {"id": "prelisting-direct-deep", "company": "DeepSeek",
+                   "adapter": "prelisting-direct-v1", "status": "ok",
+                   "lastAttemptAt": "2026-12-05T05:58:00Z",
+                   "indexFetch": {"status": "ok", "http": "200", "curlExit": 0},
+                   "discovered": 0, "detailAttempted": 0, "detailFetchSucceeded": 0,
+                   "detailParsedAccepted": 0, "accepted": 0}
+        def inspect(rows):
+            snapshot["sourceStatus"] = rows
+            result = build_report(config, registry, json.dumps(snapshot).encode(),
+                                  direct_source_specs=spec)
+            self.assertFalse(result["summary"]["currentRunLedgerBound"])
+            return public_summary(result)["embeddedDirectSourceStages"]
+        self.assertEqual(inspect([healthy])["indexFetchSuccessCount"], 1)
+        self.assertIsNone(inspect([]))
+        self.assertIsNone(inspect([healthy, healthy]))
+        for override in ({"company": "重点企业1"},
+                         {"lastAttemptAt": "2026-12-04T00:00:00Z"},
+                         {"accepted": True},
+                         {"detailFetchSucceeded": 1},
+                         {"status": "unknown"}):
+            with self.subTest(override=override):
+                self.assertIsNone(inspect([{**healthy, **override}]))
 
     def test_parser_acceptance_does_not_prove_body_fetch_or_new_article(self):
         ledger = fixtures()[-1]

@@ -215,10 +215,104 @@ def _source_stage_counters(snapshot, ledger, companies):
     return result
 
 
+def _embedded_direct_source_stages(snapshot, companies, specs):
+    """Public, snapshot-local source attempts; never a substitute for a bound ledger.
+
+    Require all approved direct sources and their exact identities, counters and
+    recent timestamps. An incomplete or stale snapshot reports unknown, not a
+    fabricated zero or a historical success.
+    """
+    if not isinstance(specs, list) or not 1 <= len(specs) <= 42:
+        return None
+    generated = timestamp(snapshot.get("generatedAt"))
+    source_rows = snapshot.get("sourceStatus")
+    if generated is None or not isinstance(source_rows, list):
+        return None
+    names = {company["company"] for company in companies}
+    expected = {}
+    for spec in specs:
+        if not isinstance(spec, dict):
+            return None
+        kind, company, family = (spec.get(k) for k in ("kind", "company", "family"))
+        if (not isinstance(kind, str) or not re.fullmatch(r"[a-z][a-z0-9]*", kind)
+                or not isinstance(company, str) or company not in names
+                or family not in {"legacy", "expanded", "cohort3", "cohort4",
+                                  "cohort5", "observation", "changelog"}):
+            return None
+        source_id = "prelisting-direct-" + kind
+        if source_id in expected:
+            return None
+        expected[source_id] = (company, family)
+    matched = {}
+    for status in source_rows:
+        if not isinstance(status, dict) or status.get("id") not in expected:
+            continue
+        source_id = status["id"]
+        company, family = expected[source_id]
+        observed = timestamp(status.get("lastAttemptAt"))
+        counts = ("discovered", "detailAttempted", "detailFetchSucceeded",
+                  "detailParsedAccepted", "accepted")
+        if (source_id in matched or status.get("company") != company
+                or status.get("adapter") != "prelisting-direct-v1"
+                or observed is None
+                or not timedelta(0) <= generated - observed <= timedelta(hours=2)
+                or status.get("status") not in {"ok", "empty", "partial", "error", "skipped"}
+                or any(type(status.get(key)) is not int or status[key] < 0 for key in counts)
+                or not status["detailParsedAccepted"] <= status["detailFetchSucceeded"]
+                   <= status["detailAttempted"]
+                or status["accepted"] > status["detailParsedAccepted"]):
+            return None
+        fetch = status.get("indexFetch")
+        index_ok = (isinstance(fetch, dict) and fetch.get("status") == "ok"
+                    and fetch.get("http") == "200" and fetch.get("curlExit") == 0)
+        index = status.get("indexSummary")
+        rejected = status.get("rejectedByReason")
+        outside_by_index = (isinstance(index, dict)
+            and type(index.get("scopedDetailUrls")) is int
+            and index["scopedDetailUrls"] > 0
+            and index.get("indexOutsideWindow") == index["scopedDetailUrls"]
+            and index.get("eligibleForDetail") == 0 and status["detailAttempted"] == 0)
+        outside_by_detail = (isinstance(rejected, dict)
+            and status["detailAttempted"] > 0
+            and status["detailFetchSucceeded"] == status["detailAttempted"]
+            and rejected.get("detail_date_outside_window") == status["detailAttempted"]
+            and sum(v for v in rejected.values() if type(v) is int and v >= 0)
+                == status["detailAttempted"])
+        historical_only = bool(index_ok and status["status"] == "empty"
+                               and status["accepted"] == 0
+                               and (outside_by_index or outside_by_detail))
+        matched[source_id] = {
+            "company": company, "sourceId": source_id, "lastAttemptAt": status["lastAttemptAt"],
+            "status": status["status"], "indexFetchSucceeded": index_ok,
+            "articleEligible": family != "changelog",
+            "detailAttempted": status["detailAttempted"],
+            "detailFetchSucceeded": status["detailFetchSucceeded"],
+            "detailParsedAccepted": status["detailParsedAccepted"],
+            "accepted": status["accepted"], "historicalOnlyEvidence": historical_only,
+        }
+    if set(matched) != set(expected):
+        return None
+    rows = [matched[key] for key in sorted(expected)]
+    return {
+        "scope": "snapshot-embedded-source-attempts-not-current-run-ledger-or-financing-events",
+        "snapshotGeneratedAt": snapshot["generatedAt"],
+        "sourceCount": len(rows),
+        "indexFetchSuccessCount": sum(row["indexFetchSucceeded"] for row in rows),
+        "articleProducingSourceCount": sum(row["articleEligible"] and row["accepted"] > 0
+                                           for row in rows),
+        "historicalOnlySourceCount": sum(row["historicalOnlyEvidence"] for row in rows),
+        "detailAttemptedCount": sum(row["detailAttempted"] for row in rows),
+        "detailFetchSucceededCount": sum(row["detailFetchSucceeded"] for row in rows),
+        "detailParsedAcceptedCount": sum(row["detailParsedAccepted"] for row in rows),
+        "sources": rows,
+    }
+
+
 def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=None,
                  raw_ledger=None,
                  display_receipt=None, config_sha256=None, registry_sha256=None,
-                 ledger_sha256=None, display_receipt_sha256=None) -> dict:
+                 ledger_sha256=None, display_receipt_sha256=None,
+                 direct_source_specs=None) -> dict:
     companies = companies_for(config, registry)
     snapshot = json.loads(snapshot_bytes)
     articles = snapshot.get("articles") if isinstance(snapshot, dict) else None
@@ -257,6 +351,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     unattributed_accepted = 0
     raw_attribution_complete = True
     stage_counters = _source_stage_counters(snapshot, bound, companies) if bound is not None else {}
+    embedded_stages = _embedded_direct_source_stages(snapshot, companies, direct_source_specs)
     if bound is not None:
         for row in bound["candidates"]:
             if not isinstance(row, dict):
@@ -369,6 +464,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
             "rawCandidatesWithoutCompanyAttribution": unassigned_raw if bound is not None else None,
             "crawlAcceptedWithoutStructuredCompany": unattributed_accepted if bound is not None else None,
         },
+        "embeddedDirectSourceStages": embedded_stages,
         "limitations": ["Snapshot totals include retained history; they are not the current crawl yield.",
             "Discovery mentions are not company identity or financing verification.",
             "The ledger records observed candidates only; discovery is not exhaustive.",
@@ -422,6 +518,7 @@ def public_summary(report: dict) -> dict:
             "evidence": {"scope": "current-run-ledger",
                          "currentRunKind": provenance.get("currentRunEvidenceKind", "unavailable"),
                          "publicationVerified": False, "deploymentVerified": False},
+            "embeddedDirectSourceStages": report.get("embeddedDirectSourceStages"),
             "summary": {key: report["summary"].get(key) for key in (
                 "companyCount", "snapshotArticleCount", "companiesWithRetainedArticles",
                 "companiesWithCurrentRunRetention", "companiesWithVerifiedDisplayedArticles",
@@ -547,13 +644,17 @@ def main(argv=None):
     ledger_bytes = args.ledger.read_bytes() if args.ledger else None
     raw_bytes = private_ledger_path(args.raw_ledger).read_bytes() if args.raw_ledger else None
     display_bytes = args.display_receipt.read_bytes() if args.display_receipt else None
+    direct_specs_path = ROOT / "config/prelisting_direct_sources.json"
+    direct_specs = (json.loads(direct_specs_path.read_text(encoding="utf-8")).get("sources")
+                    if direct_specs_path.is_file() else None)
     report = build_report(json.loads(config_bytes), json.loads(registry_bytes), snapshot_bytes,
         ledger=json.loads(ledger_bytes) if ledger_bytes is not None else None,
         raw_ledger=json.loads(raw_bytes) if raw_bytes is not None else None,
         display_receipt=json.loads(display_bytes) if display_bytes else None,
         config_sha256=digest(config_bytes), registry_sha256=digest(registry_bytes),
         ledger_sha256=digest(ledger_bytes or raw_bytes) if ledger_bytes or raw_bytes else None,
-        display_receipt_sha256=digest(display_bytes) if display_bytes else None)
+        display_receipt_sha256=digest(display_bytes) if display_bytes else None,
+        direct_source_specs=direct_specs)
     if output:
         write_private_ledger(output, report)
     public_written = False
