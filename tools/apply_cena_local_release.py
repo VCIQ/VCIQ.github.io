@@ -91,6 +91,27 @@ def prepare_bundle(root, packet, now):
     )
     if not accepted:
         return before, {}, {**report, "changed": False, "published": False}
+    # A local RSS append cannot recreate a full-run ledger or a public-page
+    # observation bound to the previous article snapshot. Fail closed rather
+    # than silently erase those receipts or attach them to different bytes.
+    prior_summary = load_object(before[SUMMARY])
+    prior_counts = prior_summary.get("summary", {})
+    prior_evidence = prior_summary.get("evidence", {})
+    handoff.require(isinstance(prior_counts, dict) and isinstance(prior_evidence, dict),
+                    "invalid-baseline-summary-evidence")
+    handoff.require(
+        prior_summary.get("batchObservedAt") is None
+        and prior_summary.get("displayObservedAt") is None
+        and prior_counts.get("currentRunLedgerBound") in (None, False)
+        and prior_counts.get("companiesWithCurrentRunRetention") is None
+        and prior_counts.get("companiesWithVerifiedDisplayedArticles") is None
+        and prior_counts.get("companyPagesVerified", 0) in (None, 0)
+        and prior_counts.get("displayCoverageComplete") in (None, False)
+        and prior_evidence.get("currentRunKind") in (None, "unavailable")
+        and prior_evidence.get("publicationVerified") in (None, False)
+        and prior_evidence.get("deploymentVerified") in (None, False),
+        "release-would-discard-bound-prelisting-evidence",
+    )
     existing = baseline["articles"]
     existing_by_id = {row["id"]: row for row in existing}
     handoff.require(len(existing_by_id) == len(existing), "duplicate-baseline-id")

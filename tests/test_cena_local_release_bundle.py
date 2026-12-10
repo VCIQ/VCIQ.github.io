@@ -155,6 +155,50 @@ class CenaReleaseBundleTests(unittest.TestCase):
         self.assertFalse(report["changed"])
         self.assertFalse(report["published"])
 
+    def test_bound_prelisting_evidence_cannot_be_discarded(self):
+        summaries = [
+            {"summary": {"currentRunLedgerBound": True}},
+            {"batchObservedAt": "2026-12-10T07:34:33+00:00",
+             "evidence": {"currentRunKind": "runtime-final-snapshot"},
+             "summary": {"companiesWithCurrentRunRetention": 9}},
+            {"displayObservedAt": "2026-12-10T07:34:33+00:00"},
+            {"summary": {"companyPagesVerified": 1}},
+            {"summary": {"companiesWithVerifiedDisplayedArticles": 0}},
+            {"evidence": {"currentRunKind": "committed-snapshot"}},
+            {"evidence": {"deploymentVerified": True}},
+        ]
+        for summary in summaries:
+            with self.subTest(summary=summary):
+                before = dict(self.before)
+                before[release.SUMMARY] = release.encoded(summary)
+                with self.assertRaisesRegex(ValueError, "release-would-discard-bound-prelisting-evidence"):
+                    self.prepare(before=before)
+
+    def test_unbound_summary_remains_rebuildable(self):
+        before = dict(self.before)
+        before[release.SUMMARY] = release.encoded({
+            "batchObservedAt": None, "displayObservedAt": None,
+            "evidence": {"scope": "current-run-ledger", "currentRunKind": "unavailable",
+                         "publicationVerified": False, "deploymentVerified": False},
+            "summary": {"currentRunLedgerBound": False, "companiesWithCurrentRunRetention": None,
+                        "companiesWithVerifiedDisplayedArticles": None, "companyPagesVerified": 0,
+                        "displayCoverageComplete": False},
+        })
+        _, after, report = self.prepare(before=before)
+        self.assertEqual(set(after), {release.ARTICLES, release.SUMMARY})
+        self.assertTrue(report["changed"])
+
+    def test_empty_packet_preserves_bound_evidence(self):
+        before = dict(self.before)
+        before[release.SUMMARY] = release.encoded({"summary": {"currentRunLedgerBound": True}})
+        packet = copy.deepcopy(self.packet)
+        packet["items"] = []
+        packet["reasons"] = {"topic-or-noise-hold": 1}
+        original, after, report = self.prepare(packet=packet, before=before)
+        self.assertEqual(original, before)
+        self.assertEqual(after, {})
+        self.assertFalse(report["changed"])
+
     def test_unrelated_row_mutation_rejected(self):
         original = enrich_tracking_snapshot.enrich
         def mutation(payload, config):
