@@ -35,10 +35,67 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 16)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 15)
-        self.assertEqual(len({s["company"] for s in self.specs}), 16)
+        self.assertEqual(len(self.specs), 18)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 17)
+        self.assertEqual(len({s["company"] for s in self.specs}), 18)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
+
+
+    def test_reviewed_documents_use_exact_scoped_evidence_without_official_promotion(self):
+        from tools import source_evidence, article_publication_gate
+        title = "凌川科技完成10亿元B轮融资"
+        html = (f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-11-09 14:30">'
+                '<meta name="ContentSource" content="亦城时报">'
+                f'<h2>{title}</h2>'
+                '<div class="article-info">来源：亦城时报 时间：2026年11月09日 14:30 分享</div>'
+                '<div id="div_zhengwen">' + ("凌川科技宣布完成10亿元B轮融资。" * 10) + '</div>')
+        spec = next(s for s in self.specs if s["kind"] == "lingchuanbda")
+        calls, ledger = [], RawLedger()
+        def get(url):
+            calls.append(url)
+            return html, {"status": "ok", "http": "200", "curlExit": 0}
+        with patch.object(direct, "utc_now", return_value="2026-12-05T10:00:00+00:00"):
+            rows, status = direct.collect_one(spec, self.day, get=get, robots=lambda _: True, ledger=ledger)
+        self.assertEqual(calls, [spec["indexUrl"]])
+        self.assertEqual(status["scanScope"], "exact-reviewed-document")
+        self.assertNotIn("indexFetch", status)
+        self.assertEqual(status["detailAttempted"], 1)
+        self.assertEqual(status["accepted"], 1)
+        self.assertEqual(len(rows), 1)
+        article = rows[0]
+        self.assertEqual(article["publishedAt"], "2026-11-09")
+        self.assertEqual(article["source"]["evidenceGrade"], "C")
+        self.assertTrue(direct.verified_company_attribution(article))
+        enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+        self.assertEqual(enriched[0]["company"], "凌川科技")
+        self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+        self.assertEqual(enriched[0]["sourceRole"], "corroboration")
+        self.assertEqual(crawler.validate_article(enriched[0]), [])
+        self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+        self.assertNotIn("canonicalEventId", article)
+        self.assertNotIn("融资", article["summary"].split("独立融资事件确认")[0].split("公开报道。")[-1])
+        self.assertFalse(direct.verified_company_attribution({**article, "publishedAt": "2026-12-05"}))
+        with self.assertRaises(ValueError):
+            direct.collect_one({**spec, "indexUrl": "https://example.org/"}, self.day, get=get)
+        self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
+        self.assertEqual(direct.collect_one(spec, date(2027, 1, 1), get=get, robots=lambda _: True)[0], [])
+        self.assertEqual(calls, [spec["indexUrl"]])
+
+    def test_reviewed_investor_document_keeps_participant_report_and_body_gate(self):
+        spec = next(s for s in self.specs if s["kind"] == "xinlianzjfh")
+        title = "浙江省产业基金直投项目芯联动力完成近20亿元C轮融资"
+        html = (f'<div class="t1 f_32 fbd">{title}</div><div class="tim">2026-11-04</div>'
+                '<div class="edit">' + ("芯联动力科技（绍兴）有限公司完成近20亿元C轮融资。" * 10) + "</div>")
+        with patch.object(direct, "utc_now", return_value="2026-12-05T10:00:00+00:00"):
+            rows, status = direct.collect_one(spec, self.day, get=lambda _: (
+                html, {"status": "ok", "http": "200", "curlExit": 0}), robots=lambda _: True)
+        self.assertEqual(status["accepted"], 1)
+        self.assertEqual(rows[0]["collectionEvidence"]["contentRelation"], "participant_report")
+        self.assertEqual(rows[0]["source"]["name"], "浙江省创新投资集团")
+        self.assertTrue(direct.verified_company_attribution(rows[0]))
+        self.assertEqual(direct.collect_one(spec, self.day, get=lambda _: (
+            html.replace("2026-11-04", "2026-12-05"), {"status": "ok", "http": "200", "curlExit": 0}), robots=lambda _: True)[0], [])
 
     def test_qzb_registered_route_reaches_parser_raw_ledger_and_identity_gate(self):
         spec = next(s for s in self.specs if s["kind"] == "qzb")

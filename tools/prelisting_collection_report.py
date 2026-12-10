@@ -370,8 +370,12 @@ def _source_stage_counters(snapshot, ledger, companies):
         observed["indexFetchSucceeded"] = (True if index_status == "ok" else False
             if index_status in {"access_limited", "fetch_error", "decode_error"} else None)
         observed["discoveryComplete"] = row.get("discoveryComplete") if type(row.get("discoveryComplete")) is bool else None
-        if row.get("scanScope") == "first-index-page-bounded":
-            observed["scanScope"] = "first-index-page-bounded"
+        if row.get("scanScope") in {"first-index-page-bounded", "exact-reviewed-document"}:
+            observed["scanScope"] = row["scanScope"]
+        if row.get("scanScope") == "exact-reviewed-document":
+            document = row.get("documentFetch")
+            observed["documentFetchSucceeded"] = (document.get("status") == "ok"
+                if isinstance(document, dict) else None)
         for field in ("scopedDetailUrls", "outsideWindow", "datedSectionCount",
                       "indexDateMissing", "detailDateRecoveredFromUndatedIndex",
                       "detailOutsideWindowCount"):
@@ -427,7 +431,7 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
         if (not isinstance(kind, str) or not re.fullmatch(r"[a-z][a-z0-9]*", kind)
                 or not isinstance(company, str) or company not in names
                 or family not in {"legacy", "expanded", "cohort3", "cohort4",
-                                  "cohort5", "observation", "changelog"}):
+                                  "cohort5", "observation", "changelog", "reviewed-document"}):
             return None
         source_id = "prelisting-direct-" + kind
         if source_id in expected:
@@ -455,6 +459,10 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
         fetch = status.get("indexFetch")
         index_ok = (isinstance(fetch, dict) and fetch.get("status") == "ok"
                     and fetch.get("http") == "200" and fetch.get("curlExit") == 0)
+        document = status.get("documentFetch")
+        document_ok = (family == "reviewed-document" and isinstance(document, dict)
+                       and document.get("status") == "ok" and document.get("http") == "200"
+                       and document.get("curlExit") == 0 and status.get("robotsAllowed") is True)
         index = status.get("indexSummary")
         rejected = status.get("rejectedByReason")
         outside_by_index = (isinstance(index, dict)
@@ -473,8 +481,10 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
                                and (outside_by_index or outside_by_detail))
         matched[source_id] = {
             "company": company, "sourceId": source_id, "lastAttemptAt": status["lastAttemptAt"],
-            "status": status["status"], "indexFetchSucceeded": index_ok,
+            "status": status["status"], "indexFetchSucceeded": index_ok and family != "reviewed-document",
             "articleEligible": family != "changelog",
+            **({"scanScope": "exact-reviewed-document", "documentFetchSucceeded": document_ok}
+               if family == "reviewed-document" else {}),
             "detailAttempted": status["detailAttempted"],
             "detailFetchSucceeded": status["detailFetchSucceeded"],
             "detailParsedAccepted": status["detailParsedAccepted"],
@@ -489,6 +499,9 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
         "stageEvidenceClock": stage_clock.isoformat(),
         "sourceCount": len(rows),
         "indexFetchSuccessCount": sum(row["indexFetchSucceeded"] for row in rows),
+        "indexSourceCount": sum(row.get("scanScope") != "exact-reviewed-document" for row in rows),
+        "reviewedDocumentSourceCount": sum(row.get("scanScope") == "exact-reviewed-document" for row in rows),
+        "reviewedDocumentFetchSuccessCount": sum(row.get("documentFetchSucceeded") is True for row in rows),
         "articleProducingSourceCount": sum(row["articleEligible"] and row["accepted"] > 0
                                            for row in rows),
         "historicalOnlySourceCount": sum(row["historicalOnlyEvidence"] for row in rows),
@@ -712,7 +725,7 @@ def public_summary(report: dict) -> dict:
             return None
         fields = ("sourceId", "lastAttemptAt", *counters, "scopedDetailUrls", "outsideWindow",
                   "datedSectionCount", "articleEligible", "status", "indexFetchSucceeded",
-                  "discoveryComplete", "scanScope")
+                  "discoveryComplete", "scanScope", "documentFetchSucceeded")
         totals = value.get("totals")
         return {"scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
                 "totals": {key: totals.get(key) for key in counters} if isinstance(totals, dict) else None,

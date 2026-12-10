@@ -43,6 +43,8 @@ LIVE_REFRESH_INPUTS: tuple[str, ...] = (
     "tools/audit_prelisting_direct_cohort4.py",
     "tools/audit_prelisting_direct_cohort5.py",
     "tools/audit_prelisting_direct_observation.py",
+    "tools/audit_prelisting_direct_evidence.py",
+    "tools/audit_institution_news_live.py",
     "config/prelisting_direct_sources.json",
     "tools/article_publication_gate.py",
     "tools/core_official_adapters.py",
