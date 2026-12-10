@@ -253,3 +253,7 @@ python tools/source_health_summary.py --check --articles public/data/articles.js
 
 `retainedSnapshotSourceFingerprint` fingerprints the source count map, not all
 article bytes. Per-company evidence uses the full article byte hash instead.
+
+## First observed crawler removal stage
+
+For an exact-snapshot bound candidate disposition, `currentRun.crawlerRemovalStages` partitions `notRetainedByCrawlerCount` into fixed numeric stage counters plus `unknown`. A stage requires a positive-input/zero-output ledger observation consistent with the recorded first removal and no later observed reappearance. Missing, malformed, conflicting, or unreviewed stage observations count as unknown. This identifies the recorded pipeline stage, not an exact quality rejection reason, an editorial verdict, or a financing event. Repeated identities within a company are counted once; a raw mention does not establish company identity. No raw stage names outside the allowlist, candidate identities, URLs, titles, scores, or private ledger rows are published. Older snapshots cannot be reconstructed from aggregate disposition counts.

@@ -175,6 +175,72 @@ class PrelistingCollectionReportTest(unittest.TestCase):
                 self.assertIsNone(projected["candidateDisposition"])
                 self.assertNotIn("must-not-leak", json.dumps(projected))
 
+    def removal_fixture(self):
+        cfg, reg, _, data, ledger = fixtures()
+        ledger["candidates"][0]["snapshotOutcome"] = "retained"
+        row = {"origin": "crawl-accepted", "articleId": "private-test-identity",
+               "sourceId": "private-test-source", "urlSha256": digest(b"https://example.org/held"),
+               "initialClassification": {"company": "科技产业"},
+               "finalStatus": "not-retained", "snapshotOutcome": "not-retained-by-crawler",
+               "removedAt": "tracking-quality", "stages": [
+                   {"stage": "classification-repair", "inputOccurrences": 1, "outputOccurrences": 1},
+                   {"stage": "tracking-quality", "inputOccurrences": 1, "outputOccurrences": 0}],
+               "trackingQualityEvaluations": [{"privateScore": 19}]}
+        ledger["candidates"].append(row)
+        ledger["rawCandidates"].append({"sourceId": row["sourceId"], "urlSha256": row["urlSha256"],
+            "acceptedIdentity": {k: row[k] for k in ("articleId", "sourceId", "urlSha256")},
+            "companyMatches": ["DeepSeek"], "companyMatchMethod": "exact-alias-title-mention-v1"})
+        return cfg, reg, data, ledger, row
+
+    def test_crawler_removal_stage_binds_to_accepted_dispositions(self):
+        cfg, reg, data, ledger, _ = self.removal_fixture()
+        current = public_summary(build_report(cfg, reg, data, ledger=ledger))["companies"][0]["currentRun"]
+        self.assertEqual(current["candidateDisposition"]["notRetainedByCrawlerCount"], 1)
+        counts = current["crawlerRemovalStages"]["counts"]
+        self.assertEqual(counts["tracking-quality"], 1)
+        self.assertEqual(sum(counts.values()), 1)
+        for secret in ("private-test-identity", "private-test-source", "privateScore", "https://example.org/held"):
+            self.assertNotIn(secret, json.dumps(current))
+
+    def test_removal_stage_missing_mismatched_or_reappearing_is_unknown(self):
+        import copy
+        cfg, reg, data, ledger, row = self.removal_fixture()
+        for change in (
+            {"stages": []}, {"removedAt": "source-quarantine"},
+            {"stages": [{"stage": "unknown-private-stage", "inputOccurrences": 1, "outputOccurrences": 0}],
+             "removedAt": "unknown-private-stage"},
+            {"stages": row["stages"] + [{"stage": "title-dedup", "inputOccurrences": 1, "outputOccurrences": 1}]},
+            {"stages": [{"stage": "tracking-quality", "inputOccurrences": True, "outputOccurrences": 0}]},
+        ):
+            with self.subTest(change=change):
+                trial = copy.deepcopy(ledger)
+                trial["candidates"][-1].update(change)
+                current = public_summary(build_report(cfg, reg, data, ledger=trial))["companies"][0]["currentRun"]
+                self.assertEqual(current["crawlerRemovalStages"]["counts"]["unknown"], 1)
+                self.assertNotIn("unknown-private-stage", json.dumps(current))
+
+    def test_conflicting_removal_stage_rows_are_unknown(self):
+        cfg, reg, data, ledger, row = self.removal_fixture()
+        ledger["candidates"].append({**row, "removedAt": "source-quarantine",
+            "stages": [{"stage": "source-quarantine", "inputOccurrences": 1, "outputOccurrences": 0}]})
+        current = public_summary(build_report(cfg, reg, data, ledger=ledger))["companies"][0]["currentRun"]
+        self.assertEqual(current["crawlerRemovalStages"]["counts"]["unknown"], 1)
+
+    def test_removal_stage_projection_rejects_extra_fields_and_nonconservation(self):
+        import copy
+        cfg, reg, data, ledger, _ = self.removal_fixture()
+        report = build_report(cfg, reg, data, ledger=ledger)
+        for change in ({"private-stage": 1}, {"tracking-quality": True},
+                       {"tracking-quality": -1}, {"tracking-quality": 2}):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(report)
+                bad["companies"][0]["currentRun"]["crawlerRemovalStages"]["counts"].update(change)
+                current = public_summary(bad)["companies"][0]["currentRun"]
+                self.assertIsNone(current["crawlerRemovalStages"])
+                self.assertNotIn("private-stage", json.dumps(current))
+        ledger["publicationBinding"]["snapshotBytesSha256"] = "0" * 64
+        self.assertIsNone(public_summary(build_report(cfg, reg, data, ledger=ledger))["companies"][0]["currentRun"])
+
     def test_embedded_direct_source_stages_do_not_claim_a_bound_candidate_ledger(self):
         config, registry, _, data, _ = fixtures()
         snapshot = json.loads(data)

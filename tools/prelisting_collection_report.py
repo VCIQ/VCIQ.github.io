@@ -152,6 +152,85 @@ def _public_candidate_disposition(current):
     return {"scope": DISPOSITION_SCOPE, **{k: value[k] for k in DISPOSITION_COUNT_FIELDS}}
 
 
+REMOVAL_STAGE_SCOPE = "first-observed-crawler-stage-loss-not-rejection-cause"
+REMOVAL_STAGES = (
+    "source-quarantine", "wechat-link-policy", "source-window-preservation",
+    "source-policy", "classification-repair", "classification-and-publication",
+    "tracking-quality", "article-publication-gate", "canonical-url-dedup",
+    "snapshot-url-dedup", "title-dedup", "event-dedup",
+    "adaptive-source-retention", "capacity-retention", "unknown",
+)
+
+
+def _observed_removal_stage(row):
+    """Require a recorded positive-input/zero-output transition.
+
+    A stage is an observation, not an inferred reason. Nested stage logs can
+    record the same removal again. An identity that subsequently reappeared
+    cannot establish a terminal stage from this first-loss receipt.
+    """
+    if (row.get("finalStatus") not in ("not-retained", "deduplicated-representative-not-retained")
+            or row.get("snapshotOutcome") != "not-retained-by-crawler"
+            or not isinstance(row.get("stages"), list)):
+        return "unknown"
+    first = None
+    for stage in row["stages"]:
+        if not isinstance(stage, dict):
+            return "unknown"
+        before, after = stage.get("inputOccurrences"), stage.get("outputOccurrences")
+        name = stage.get("stage")
+        if (type(before) is not int or before < 0 or type(after) is not int or after < 0
+                or not isinstance(name, str)):
+            return "unknown"
+        if first is not None and after > 0:
+            return "unknown"
+        if first is None and before > 0 and after == 0:
+            first = name
+    if first not in REMOVAL_STAGES[:-1] or first != row.get("removedAt"):
+        return "unknown"
+    return first
+
+
+def _crawler_removal_stage_counts(bound, accepted, dispositions):
+    if bound is None:
+        return {}
+    by_identity = defaultdict(list)
+    for row in bound["candidates"]:
+        if isinstance(row, dict) and row.get("origin") == "crawl-accepted":
+            key = ledger_key(row)
+            if key is not None:
+                by_identity[key].append(row)
+    result = {}
+    for name, disposition in dispositions.items():
+        if disposition is None:
+            result[name] = None
+            continue
+        counts = dict.fromkeys(REMOVAL_STAGES, 0)
+        for key in accepted[name]:
+            rows = by_identity[key]
+            if not rows or not all(row.get("snapshotOutcome") == "not-retained-by-crawler" for row in rows):
+                continue
+            observed = {_observed_removal_stage(row) for row in rows}
+            stage = next(iter(observed)) if len(observed) == 1 else "unknown"
+            counts[stage] += 1
+        result[name] = ({"scope": REMOVAL_STAGE_SCOPE, "counts": counts}
+                        if sum(counts.values()) == disposition["notRetainedByCrawlerCount"] else None)
+    return result
+
+
+def _public_crawler_removal_stages(current, disposition):
+    value = current.get("crawlerRemovalStages")
+    if (disposition is None or not isinstance(value, dict)
+            or set(value) != {"scope", "counts"} or value.get("scope") != REMOVAL_STAGE_SCOPE):
+        return None
+    counts = value["counts"]
+    if (not isinstance(counts, dict) or set(counts) != set(REMOVAL_STAGES)
+            or any(type(counts[k]) is not int or counts[k] < 0 for k in REMOVAL_STAGES)
+            or sum(counts.values()) != disposition["notRetainedByCrawlerCount"]):
+        return None
+    return {"scope": REMOVAL_STAGE_SCOPE, "counts": {k: counts[k] for k in REMOVAL_STAGES}}
+
+
 def _runtime_ledger(raw, snapshot, snapshot_bytes):
     """Reconcile an explicitly supplied current-run ledger without publishing it.
 
@@ -523,6 +602,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                     if key in crawl_keys:
                         accepted[company].add(key)
     candidate_fates = _candidate_disposition_counts(bound, companies, final_companies, accepted)
+    removal_stages = _crawler_removal_stage_counts(bound, accepted, candidate_fates)
     rows = []
     for company in companies:
         name = company["company"]
@@ -557,6 +637,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                     and len(accepted[name] & set(kept)) ==
                     (candidate_fates.get(name) or {}).get("retainedAsOriginalCompanyCount"))
                 else None),
+            "crawlerRemovalStages": removal_stages.get(name),
             "retainedArticleIds": sorted(k[0] for k in accepted[name] & set(kept)),
             "sourceStageCounters": stage_counters.get(name),
         }
@@ -642,6 +723,8 @@ def public_summary(report: dict) -> dict:
         if projected is not None:
             projected["sourceStageCounters"] = stage_projection(current.get("sourceStageCounters"))
             projected["candidateDisposition"] = _public_candidate_disposition(current)
+            projected["crawlerRemovalStages"] = _public_crawler_removal_stages(
+                current, projected["candidateDisposition"])
         rows.append({**{key: row.get(key) for key in ("company", "companySlug", "trackSlug", "trackName")},
                      "currentRun": projected,
                      "snapshotRetainedCount": row["snapshotRetainedCount"],
