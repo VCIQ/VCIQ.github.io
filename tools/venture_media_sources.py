@@ -27,6 +27,8 @@ INDEX_HOSTS = {
         "chinaventure.com.cn", "www.chinaventure.com.cn", "m.chinaventure.com.cn",
     }),
 }
+PEDAILY_CHIP_ROOT = "https://news.pedaily.cn/i-chip/"
+PEDAILY_CHIP_MAX_PAGES = 5
 MAX_WINDOW_DAYS = 45
 MAX_HTML_CHARS = 2_000_000
 MIN_BODY_CHARS = 80
@@ -301,6 +303,31 @@ def discover_detail_candidates(index_url: str, html: str, publisher: str) -> lis
         elif not found[url]["title"] and title:
             found[url]["title"] = title
     return list(found.values())
+
+
+def pedaily_chip_next_index_url(index_url: str, html: str) -> str:
+    """Only follow a unique, visible, sequential next link on the reviewed chip index."""
+    if index_url == PEDAILY_CHIP_ROOT:
+        page = 1
+    else:
+        match = re.fullmatch(r"https://news\.pedaily\.cn/i-chip/([2-5])/", index_url)
+        if not match:
+            return ""
+        page = int(match[1])
+    if page >= PEDAILY_CHIP_MAX_PAGES:
+        return ""
+    parser = _parse_html(html)
+    expected = PEDAILY_CHIP_ROOT + str(page + 1) + "/"
+    links = set()
+    for link in parser.links:
+        if not link.closed or link.text() != "下一页":
+            continue
+        # Restrict raw links to the two observed forms before normalization.
+        if link.href not in (expected, urlsplit(expected).path):
+            return ""
+        links.add(link.href)
+    # A relative and an absolute reference to the identical target are harmless.
+    return expected if links else ""
 
 
 def _metadata_date(parser: _VisiblePublisherHTML, *, required: bool) -> str | None:
