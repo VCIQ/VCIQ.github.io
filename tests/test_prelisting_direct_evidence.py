@@ -12,9 +12,60 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 26)
+        self.assertEqual(len(pilot.select_evidence([])), 28)
+        self.assertEqual(len(pilot.select_evidence(["凌川科技", "趋境科技"])), 4)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
+    def test_bda_republication_requires_visible_date_source_and_scoped_body(self):
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "bda-reprint")
+        title = "凌川科技完成10亿元B轮融资"
+        body = (f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-11-09 14:30">'
+                '<meta name="ContentSource" content="亦城时报">'
+                f'<h2>{title}</h2>'
+                '<div class="article-info">来源：亦城时报 时间：2026年11月09日 14:30 分享</div>'
+                '<div id="div_zhengwen">凌川科技宣布完成10亿元B轮融资。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2026-11-09")
+        self.assertEqual(row["evidenceClass"], "republication-context")
+        self.assertEqual(row["scope"], "same-reported-b-round-not-independent-financing-event")
+        self.assertEqual(row["priorUrl"], "https://www.qimingvc.com/en/node/7704")
+        for changed in (
+            body.replace("div_zhengwen", "sidebar"),
+            body.replace("2026年11月09日", "2026年11月10日"),
+            body.replace('content="亦城时报"', 'content="其他媒体"'),
+            body + '<meta name="PubDate" content="2026-11-10 14:30">',
+            body.replace("凌川科技宣布完成10亿元B轮融资。", "<script>凌川科技10亿元B轮融资</script>"),
+        ):
+            self.assertNotEqual(pilot.extract_evidence(spec, changed)["status"], "source-evidence-observed")
+
+    def test_ncsti_republication_checks_three_dates_and_original_attribution(self):
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "ncsti-reprint")
+        title = "13亿！趋境科技B轮融资落地，中关村科学城共同领投"
+        body = (f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-10-28 10:44:28">'
+                '<meta name="PublishDate" content="2026-10-28">'
+                '<meta name="ContentSource" content="中关村科学城官微">'
+                f'<h1>{title}</h1>'
+                '<div class="NewsArticlePubDay">2026-10-28</div>'
+                '<div class="dydetail1 mobileNone">发布时间：2026-10-28 信息来源：中关村科学城官微 字体：大</div>'
+                '<div class="trs_editor_view">趋境科技B轮融资超13亿元。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2026-10-28")
+        self.assertEqual(row["evidenceClass"], "republication-context")
+        self.assertEqual(len(row["scopedBodySha256"]), 64)
+        for changed in (
+            body.replace('name="PublishDate" content="2026-10-28"', 'name="PublishDate" content="2026-10-29"'),
+            body.replace('NewsArticlePubDay">2026-10-28', 'NewsArticlePubDay">2026-10-29'),
+            body.replace("信息来源：中关村科学城官微", "信息来源：其他媒体"),
+            body.replace("trs_editor_view", "sidebar"),
+            body.replace("趋境科技B轮融资超13亿元。", "行业融资资讯。"),
+            body + '<h1>另一篇文章</h1>',
+        ):
+            self.assertNotEqual(pilot.extract_evidence(spec, changed)["status"], "source-evidence-observed")
+
     def test_qiming_explicit_date_and_event_in_title(self):
         spec = pilot.EVIDENCE[0]
         body = '<h2>凌川科技完成10亿元B轮融资，启明创投联合领投</h2><div class="news-source"><span class="date-display-single">04/11/2026</span> | 来源</div><div class="news-main">Body</div>'
