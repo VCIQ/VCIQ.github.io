@@ -916,13 +916,10 @@ export function HomepageNewsFeed({
                         <SourceArticleLink href={item.source.url} unavailableText="原文链接待更新">
                           查看来源 <ArrowUpRight size={13} aria-hidden="true" />
                         </SourceArticleLink>
-                        {isReviewedRssArticle(item) && !sourceLinkUnavailable
-                          && item.id === "rss-261e248fd9f6238716ecf8ea"
-                          && item.title === "创业方向靠不靠谱？这12条原则帮你看清真相"
+                        {isReviewedRssArticle(item) && item.id === "rss-261e248fd9f6238716ecf8ea"
                           && item.source.name === "哈佛商业评论" ? (
                             <a href="https://eu.36kr.com/zh/p/4102822538348040"
-                              target="_blank" rel="noopener noreferrer"
-                              title="36氪标注经哈佛商业评论授权发布">
+                              target="_blank" rel="noopener noreferrer">
                               36氪授权转载
                             </a>
                           ) : null}
