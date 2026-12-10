@@ -181,6 +181,21 @@ jobs:
           fi
           expected_commit="$(jq -r '.headSha' diagnostics/pages-latest-status.json)"
           [[ "$expected_commit" =~ ^[0-9a-f]{40}$ ]]
+          # Compare the exact deployed inputs before any network capture.
+          # A different HEAD is fine for unrelated/diagnostic commits, but
+          # an older deployment cannot verify a newer article or company scope.
+          if ! git cat-file -e "${expected_commit}^{commit}" 2>/dev/null || \
+             ! git merge-base --is-ancestor "$expected_commit" HEAD; then
+            echo "Display observation deferred: deployed commit is not a known main ancestor."
+            exit 0
+          fi
+          if ! git diff --quiet "$expected_commit" HEAD -- \
+              public/data/articles.json config/user_tracking.json config/company_registry.json || \
+             ! git diff --quiet HEAD -- \
+              public/data/articles.json config/user_tracking.json config/company_registry.json; then
+            echo "Display observation deferred: deployed article or company-scope inputs differ from current checkout."
+            exit 0
+          fi
           # The live site belongs to the observed Pages run, which can predate
           # this checkout's diagnostic-only commits. Never substitute HEAD.
           echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

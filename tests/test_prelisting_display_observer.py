@@ -192,8 +192,10 @@ class DisplayObserverPublicationTests(unittest.TestCase):
                 stream.write(json.dumps(sys.argv[1:]) + "\\n")
             '''))
         (self.bin / "gh").chmod(0o755)
-        for path in ("diagnostics", "public/data"):
+        for path in ("diagnostics", "public/data", "config"):
             (self.root / path).mkdir(parents=True)
+        (self.root / "config/user_tracking.json").write_text('{"tracks": []}')
+        (self.root / "config/company_registry.json").write_text('{"companies": []}')
         (self.root / "diagnostics/pages-latest-status.json").write_text('{"databaseId": 123}')
         (self.root / "diagnostics/pages-latest-failure.txt").write_text("")
         articles = b'{"articleCount": 0, "articles": []}'
@@ -331,10 +333,10 @@ class DisplayObserverPublicationTests(unittest.TestCase):
         self.assertNotEqual(self.git("rev-parse", "origin/main"), self.git("rev-parse", "HEAD"))
         self.assertEqual(self.gh_calls(), [])
 
-    def run_capture(self, *, verification_exit=0):
+    def run_capture(self, *, verification_exit=0, expected_commit=None):
+        expected_commit = expected_commit or self.base
         (self.root / "diagnostics/pages-latest-status.json").write_text(json.dumps({
-            "deploymentStatus": "deployed", "deployConclusion": "success", "headSha": "a" * 40}))
-        self.assertNotEqual(self.base, "a" * 40)
+            "deploymentStatus": "deployed", "deployConclusion": "success", "headSha": expected_commit}))
         output, calls = self.directory / "outputs", self.directory / "python-calls.jsonl"
         output.write_text("")
         calls.unlink(missing_ok=True)
@@ -360,20 +362,54 @@ class DisplayObserverPublicationTests(unittest.TestCase):
         result = subprocess.run(["bash", "-c", workflow_shell(self.source, "Observe the deployed 42-company display")],
             cwd=self.root, env=self.env, capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        invocations = [json.loads(line) for line in calls.read_text().splitlines()]
+        invocations = [json.loads(line) for line in calls.read_text().splitlines()] if calls.exists() else []
         values = dict(line.split("=", 1) for line in output.read_text().splitlines())
         return result, invocations, values
 
     def test_capture_uses_pages_head_sha_and_keeps_identical_counts_a_noop(self):
         self.git("restore", "public/data/prelisting_collection_summary.json")
-        _, invocations, values = self.run_capture()
+        deployed_commit = self.base
+        (self.root / "unrelated.txt").write_text("diagnostic-only change")
+        self.git("add", "unrelated.txt")
+        self.git("commit", "-qm", "unrelated change after deploy")
+        current = self.git("rev-parse", "HEAD")
+        _, invocations, values = self.run_capture(expected_commit=deployed_commit)
         self.assertEqual(len(invocations), 2)
         for args in invocations:
-            self.assertEqual(args[args.index("--expected-commit") + 1], "a" * 40)
-        self.assertEqual(values["base_sha"], self.base)
+            self.assertEqual(args[args.index("--expected-commit") + 1], deployed_commit)
+        self.assertEqual(values["base_sha"], current)
         self.assertEqual(values["changed"], "false")
         self.assertEqual(values["articles_sha"], self.env["DISPLAY_ARTICLES_SHA"])
         self.assertEqual(list(self.directory.glob("prelisting-display.*.json")), [])
+
+    def test_changed_deployed_inputs_defer_before_network_capture(self):
+        for path in ("public/data/articles.json", "config/user_tracking.json",
+                     "config/company_registry.json"):
+            with self.subTest(path=path):
+                self.git("reset", "--hard", self.base)
+                (self.root / path).write_text('{"changed": true}')
+                self.git("add", path)
+                self.git("commit", "-qm", "changed deployed input")
+                before = self.summary_path.read_bytes()
+                result, invocations, values = self.run_capture(expected_commit=self.base)
+                self.assertIn("inputs differ from current checkout", result.stdout)
+                self.assertEqual(invocations, [])
+                self.assertEqual(values["changed"], "false")
+                self.assertEqual(self.summary_path.read_bytes(), before)
+                self.assertEqual(self.gh_calls(), [])
+
+    def test_unknown_deployed_commit_defers_before_network_capture(self):
+        result, invocations, values = self.run_capture(expected_commit="f" * 40)
+        self.assertIn("not a known main ancestor", result.stdout)
+        self.assertEqual(invocations, [])
+        self.assertEqual(values["changed"], "false")
+
+    def test_uncommitted_scope_change_cannot_supply_display_receipt(self):
+        (self.root / "config/user_tracking.json").write_text('{"changed": true}')
+        result, invocations, values = self.run_capture()
+        self.assertIn("inputs differ from current checkout", result.stdout)
+        self.assertEqual(invocations, [])
+        self.assertEqual(values["changed"], "false")
 
     def test_partial_or_transient_capture_preserves_old_display_and_does_not_dispatch(self):
         self.git("add", "public/data/prelisting_collection_summary.json")
