@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { licensedRssReadingAlternate } from "@/lib/rss-verified-reading-alternates";
 import styles from "./rss-reading-options.module.css";
 
@@ -41,7 +40,7 @@ export function RssReadingOptions({ id, title, publisher, originalHref }: RssRea
           title={alternate.evidence}
           data-rss-reading-alternate="licensed-republication"
         >
-          {alternate.label} <ArrowUpRight size={12} aria-hidden="true" />
+          {alternate.label}
         </a>
       ) : null}
       <button
@@ -50,9 +49,6 @@ export function RssReadingOptions({ id, title, publisher, originalHref }: RssRea
         onClick={() => void copyWechatLink()}
         aria-label={copyStatus === "copied" ? "已复制微信原文链接" : "复制微信原文链接，以便在微信客户端打开"}
       >
-        {copyStatus === "copied"
-          ? <Check size={12} aria-hidden="true" />
-          : <Copy size={12} aria-hidden="true" />}
         {copyStatus === "copied" ? "已复制原文" : "复制微信链接"}
       </button>
       {copyStatus === "failed" ? (
