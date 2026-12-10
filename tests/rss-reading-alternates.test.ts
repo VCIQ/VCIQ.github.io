@@ -29,13 +29,13 @@ test("a verified licensed republication is shown only for an exact article and p
   }), null, "do not invent a licensed mirror for the second article");
 });
 
-test("homepage retains the original WeChat link and mounts fallback actions only for valid RSS links", () => {
+test("homepage retains the original WeChat link and mounts licensed alternatives only for valid RSS links", () => {
   const homepage = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
   const options = readFileSync(new URL("../components/rss-reading-options.tsx", import.meta.url), "utf8");
   assert.match(homepage, /<SourceArticleLink href=\{item\.source\.url\} unavailableText="原文链接待更新">/u);
   assert.match(homepage, /isReviewedRssArticle\(item\) && !sourceLinkUnavailable/u);
   assert.match(homepage, /<RssReadingOptions/u);
-  assert.match(options, /navigator\.clipboard\.writeText\(originalHref\)/u);
+  assert.doesNotMatch(options, /navigator\.clipboard|fetch\(/u);
   assert.match(options, /data-rss-reading-alternate="licensed-republication"/u);
   assert.match(options, /rel="noopener noreferrer"/u);
 });
