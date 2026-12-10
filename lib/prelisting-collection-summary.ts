@@ -20,6 +20,68 @@ const timestamp = (value: unknown): string | null => typeof value === "string"
   && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/u.test(value)
   && Number.isFinite(Date.parse(value)) ? value : null;
 
+// Match the public Python projection, including its three conserved totals.
+// Do not read private candidate details or infer rejection reasons from scores.
+const QUALITY_FIELDS = ["irrelevantOnlyCount", "belowMinimumOnlyCount", "bothCount", "unknownCount"] as const;
+const QUALITY_SCOPE = "observed-tracking-quality-rejection-evidence-not-publication-verdict";
+const REMOVAL_SCOPE = "first-observed-crawler-stage-loss-not-rejection-cause";
+const REMOVAL_FIELDS = [
+  "source-quarantine", "wechat-link-policy", "source-window-preservation",
+  "source-policy", "classification-repair", "classification-and-publication",
+  "tracking-quality", "article-publication-gate", "canonical-url-dedup",
+  "snapshot-url-dedup", "title-dedup", "event-dedup",
+  "adaptive-source-retention", "capacity-retention", "unknown",
+] as const;
+const DISPOSITION_SCOPE = "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication";
+const DISPOSITION_FIELDS = [
+  "acceptedIdentityCount", "retainedIdentityCount", "retainedAsOriginalCompanyCount",
+  "retainedElsewhereOrUnattributedCount", "deduplicatedIdentityCount",
+  "deduplicatedToOriginalCompanyCount", "deduplicatedElsewhereOrUnattributedCount",
+  "notRetainedByCrawlerCount", "removedDownstreamOrIdentityChangedCount",
+] as const;
+
+export type QualityReasonCounts = Record<typeof QUALITY_FIELDS[number], number> & { total: number };
+
+function exactKeys(row: RecordValue, keys: readonly string[]): boolean {
+  return Object.keys(row).length === keys.length && keys.every((key) => Object.hasOwn(row, key));
+}
+function countFields<K extends string>(row: RecordValue, keys: readonly K[]): Record<K, number> | null {
+  if (keys.some((key) => integer(row[key]) === null)) return null;
+  return Object.fromEntries(keys.map((key) => [key, row[key]])) as Record<K, number>;
+}
+function exactSum(values: number[]): number | null {
+  const sum = values.reduce((a, b) => a + b, 0);
+  return integer(sum);
+}
+
+function qualityReasonCounts(current: RecordValue, snapshotCount: number): QualityReasonCounts | null {
+  const disposition = record(current.candidateDisposition);
+  if (disposition.scope !== DISPOSITION_SCOPE || !exactKeys(disposition, ["scope", ...DISPOSITION_FIELDS])) return null;
+  const d = countFields(disposition, DISPOSITION_FIELDS);
+  if (!d || d.acceptedIdentityCount !== current.crawlAcceptedCount
+    || d.retainedAsOriginalCompanyCount !== current.retainedCount
+    || d.retainedAsOriginalCompanyCount > snapshotCount
+    || d.retainedIdentityCount !== exactSum([d.retainedAsOriginalCompanyCount, d.retainedElsewhereOrUnattributedCount])
+    || d.deduplicatedIdentityCount !== exactSum([d.deduplicatedToOriginalCompanyCount, d.deduplicatedElsewhereOrUnattributedCount])
+    || d.acceptedIdentityCount !== exactSum([d.retainedIdentityCount, d.deduplicatedIdentityCount, d.notRetainedByCrawlerCount, d.removedDownstreamOrIdentityChangedCount])) return null;
+
+  const removal = record(current.crawlerRemovalStages);
+  const removalCounts = record(removal.counts);
+  if (removal.scope !== REMOVAL_SCOPE || !exactKeys(removal, ["scope", "counts"])
+    || !exactKeys(removalCounts, REMOVAL_FIELDS)) return null;
+  const stages = countFields(removalCounts, REMOVAL_FIELDS);
+  if (!stages || exactSum(Object.values(stages)) !== d.notRetainedByCrawlerCount) return null;
+
+  const quality = record(current.trackingQualityReasonCounts);
+  const qualityCounts = record(quality.counts);
+  if (quality.scope !== QUALITY_SCOPE || !exactKeys(quality, ["scope", "counts"])
+    || !exactKeys(qualityCounts, QUALITY_FIELDS)) return null;
+  const counts = countFields(qualityCounts, QUALITY_FIELDS);
+  const total = counts ? exactSum(Object.values(counts)) : null;
+  if (!counts || total === null || total !== stages["tracking-quality"]) return null;
+  return { ...counts, total };
+}
+
 export type PrelistingCompany = {
   company: string; companySlug: string | null; trackSlug: string; trackName: string; aliases: string[];
 };
@@ -27,6 +89,7 @@ export type CollectionCount = { value: number | null; kind: "exact" | "lower-bou
 export type PrelistingCollectionRow = PrelistingCompany & {
   href: string;
   discovered: CollectionCount; fetched: CollectionCount; parsed: CollectionCount;
+  qualityReasons: QualityReasonCounts | null;
   retained: CollectionCount; snapshotRetained: CollectionCount; displayed: CollectionCount;
   officialStatus: string; officialDetail: string; officialConnected: boolean | null;
   status: "observed" | "partial" | "pending" | "not-connected";
@@ -214,6 +277,7 @@ export function buildPrelistingCollectionSummary(input: {
       discovered: stageCount("discovered", "observedDiscoveryCountLowerBound"),
       fetched: stageCount("detailFetchSucceeded", "observedSuccessfulFetchCountLowerBound"),
       parsed: stageCount("detailParsedAccepted", "observedParsedAcceptedCountLowerBound"),
+      qualityReasons: qualityReasonCounts(current, snapshotCount),
       retained: hasArticleEvidence && retainedCount !== null && retainedCount <= snapshotCount
         ? exactCount(retainedCount, "本轮采集候选与最终快照的精确交集") : unknownCount(),
       snapshotRetained: articlesValid ? exactCount(snapshotCount, "当前完整快照中按明确企业身份归属的全部文章，包含历史留存")
