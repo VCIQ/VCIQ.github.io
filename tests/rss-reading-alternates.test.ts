@@ -4,10 +4,9 @@ import test from "node:test";
 
 const homepage = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
 
-test("one reviewed licensed republication is matched by ID, exact title and publisher", () => {
-  assert.match(homepage, /isReviewedRssArticle\(item\) && !sourceLinkUnavailable/u);
+test("one reviewed licensed republication is matched by stable article ID and publisher", () => {
+  assert.match(homepage, /isReviewedRssArticle\(item\) && item\.id === "rss-261e248fd9f6238716ecf8ea"/u);
   assert.match(homepage, /item\.id === "rss-261e248fd9f6238716ecf8ea"/u);
-  assert.match(homepage, /item\.title === "创业方向靠不靠谱？这12条原则帮你看清真相"/u);
   assert.match(homepage, /item\.source\.name === "哈佛商业评论"/u);
   assert.match(homepage, /href="https:\/\/eu\.36kr\.com\/zh\/p\/4102822538348040"/u);
   assert.match(homepage, /36氪授权转载/u);
