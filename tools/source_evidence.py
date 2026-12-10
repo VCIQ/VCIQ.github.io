@@ -4,7 +4,8 @@ Evidence grade describes factual authority.  `sourceRole` is a separate control
 plane decision:
 
 primary        -- regulator, exchange, first-party organization/person material;
-corroboration  -- independent professional media/database material;
+corroboration  -- professional media/database material for cross-checking;
+                  independence is assessed separately, not implied by role.
 discovery      -- search indexes, automatic media discovery and other lead-only rows.
 
 A source may be reputable and still be `discovery` when the crawler reached it
@@ -52,7 +53,7 @@ EVIDENCE_GRADE_POLICIES = {
 }
 SOURCE_ROLE_LABELS = {
     "primary": "直接事实来源",
-    "corroboration": "独立交叉验证来源",
+    "corroboration": "交叉核验参考来源",
     "discovery": "线索发现来源",
 }
 

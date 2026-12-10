@@ -57,6 +57,7 @@ class SourceEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(source["evidenceGrade"], "C")
         self.assertEqual(source["sourceRole"], "corroboration")
+        self.assertEqual(source["sourceRoleLabel"], "交叉核验参考来源")
         self.assertEqual(
             classify_source_evidence(
                 level="数据库记录",
@@ -220,6 +221,37 @@ class SourceEvidenceTests(unittest.TestCase):
             item = deepcopy(row)
             mutation(item)
             self.assertEqual(enrich_article_sources([item])[0]["source"]["evidenceGrade"], "B")
+
+    def test_reviewed_document_roles_do_not_claim_independence(self):
+        from copy import deepcopy
+
+        for relation, source_id, platform in (
+            ("repost", "prelisting-direct-lingchuanbda", "专业媒体"),
+            ("participant_report", "prelisting-direct-xinlianzjfh", "投资机构报道"),
+        ):
+            with self.subTest(relation=relation):
+                row = {
+                    "sourceId": source_id,
+                    "sourceRole": "corroboration",
+                    "source": {"level": "媒体报道", "platform": platform,
+                               "url": "https://example.com/story",
+                               "sourceRole": "corroboration",
+                               "sourceRoleLabel": "独立交叉验证来源"},
+                    "collectionEvidence": {"adapter": "prelisting-direct-v1",
+                                           "contentRelation": relation,
+                                           "originHint": "原始报道",
+                                           "originIndependence": "unverified"},
+                }
+                before = deepcopy(row)
+                actual = enrich_article_sources([row])[0]
+                self.assertEqual(row, before)
+                self.assertEqual(actual["source"]["evidenceGrade"], "C")
+                self.assertEqual(actual["sourceRole"], "corroboration")
+                self.assertEqual(actual["source"]["sourceRole"], "corroboration")
+                self.assertEqual(actual["source"]["sourceRoleLabel"], "交叉核验参考来源")
+                self.assertEqual(actual["collectionEvidence"], before["collectionEvidence"])
+                self.assertEqual(enrich_article_sources([actual])[0], actual)
+                self.assertEqual(validate_source_evidence(actual["source"]), [])
 
     def test_article_index_keeps_strongest_observed_grade(self) -> None:
         payload = {

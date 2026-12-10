@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -17,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -36,6 +39,163 @@ TRACKS = ("track-jq5v2n", "track-6l9y0y")
 MAX_WORKERS = 2
 
 
+# Exact documents, not general publisher-domain authority or permanent RSS
+# feeds. Keep the original article date, source identity, and evidence scope.
+REVIEWED_DOCUMENTS = {
+    "lingchuanbda": {
+        "company": "凌川科技", "sector": "半导体",
+        "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261109_4938448.html",
+        "parser": "bda-reprint", "publishedAt": "2026-11-09",
+        "name": "北京经济技术开发区门户（亦城时报）", "platform": "专业媒体",
+        "relation": "repost", "origin": "亦城时报",
+    },
+    "xinlianzjfh": {
+        "company": "芯联动力", "sector": "新能源",
+        "url": "https://www.zjfh.cn/newsDetail_6_1410",
+        "parser": "zjfh", "publishedAt": "2026-11-04",
+        "name": "浙江省创新投资集团", "platform": "投资机构报道",
+        "relation": "participant_report", "origin": "浙江省创新投资集团",
+    },
+}
+
+
+def _document_policy(spec):
+    policy = REVIEWED_DOCUMENTS.get(spec.get("kind"))
+    if (policy is None or spec.get("family") != "reviewed-document"
+            or spec.get("id") != PREFIX + spec["kind"]
+            or spec.get("indexUrl") != policy["url"]
+            or any(spec.get(k) != policy[k] for k in ("company", "sector"))
+            or spec.get("trackSlug") != "track-jq5v2n"):
+        raise ValueError("unreviewed-document-identity")
+    return policy
+
+
+def reviewed_document_robots_allowed(url):
+    """No redirects, credentials or TLS bypass; fail closed on uncertainty."""
+    if url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
+        return False
+    parts = urlsplit(url)
+    robots_url = f"https://{parts.netloc}/robots.txt"
+    try:
+        proc = subprocess.run(
+            ["curl", "--silent", "--show-error", "--proto", "=https",
+             "--connect-timeout", "5", "--max-time", "10", "--max-filesize", "262144",
+             "--write-out", "\n%{http_code}\t%{content_type}", robots_url],
+            capture_output=True, check=False, timeout=12)
+        body, separator, tail = proc.stdout.rpartition(b"\n")
+        status, _, content_type = tail.partition(b"\t")
+        if proc.returncode or not separator or len(body) > 262144:
+            return False
+        if status in {b"404", b"410"}:
+            return True
+        if status != b"200" or not content_type.lower().startswith(b"text/plain"):
+            return False
+        parser = RobotFileParser()
+        parser.parse(body.decode("utf-8", errors="strict").splitlines())
+        return parser.can_fetch("curl", url) and parser.can_fetch("*", url)
+    except (OSError, subprocess.TimeoutExpired, UnicodeError, ValueError):
+        return False
+
+
+def verify_reviewed_document(spec, html, day):
+    """Reuse the reviewed source parser and check the exact scoped body."""
+    from tools import audit_prelisting_direct_evidence as evidence
+    policy = _document_policy(spec)
+    reviewed = [row for row in evidence.EVIDENCE if row["url"] == policy["url"]]
+    if (len(reviewed) != 1 or reviewed[0].get("company") != policy["company"]
+            or reviewed[0].get("parser") != policy["parser"]
+            or reviewed[0].get("expectedDate") != policy["publishedAt"]):
+        return {"status": "held", "reason": "reviewed_document_spec_drift"}
+    entry = reviewed[0]
+    sanitized = re.sub(r"(?is)<(script|style|noscript)\\b[^>]*>.*?</\\1\\s*>", " ", html)
+    checked = evidence.extract_evidence(entry, sanitized)
+    if checked.get("status") != "source-evidence-observed":
+        return {"status": "held", "reason": "reviewed_document_evidence_unverified"}
+    if policy["parser"] == "bda-reprint":
+        title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
+        if failure:
+            return {"status": "held", "reason": "reviewed_document_repost_unverified"}
+    else:
+        title, stamp, body = evidence.participant_fields(policy["parser"], sanitized)
+    if (stamp != policy["publishedAt"] or checked.get("sourceDate") != stamp
+            or not isinstance(title, str) or not 1 <= len(title) <= 220
+            or not isinstance(body, str) or len(body) < 80
+            or hashlib.sha256(title.encode()).hexdigest() != checked.get("titleSha256")
+            or hashlib.sha256(body.encode()).hexdigest() != checked.get("scopedBodySha256")):
+        return {"status": "held", "reason": "reviewed_document_scope_unverified"}
+    if not 0 <= (day - date.fromisoformat(stamp)).days <= 45:
+        return {"status": "outside_window", "reason": "detail_date_outside_window"}
+    return {"status": "review_candidate", "url": policy["url"], "title": title,
+            "publishedAt": stamp, "dateEvidence": "detail_only",
+            "bodySha256": hashlib.sha256(body.encode()).hexdigest(), "bodyLength": len(body),
+            "htmlSha256": hashlib.sha256(html.encode()).hexdigest()}
+
+
+def _make_reviewed_document_article(spec, checked, observed_at):
+    policy = _document_policy(spec)
+    if (checked.get("status") != "review_candidate"
+            or checked.get("url") != policy["url"]
+            or checked.get("publishedAt") != policy["publishedAt"]):
+        raise ValueError("unverified-reviewed-document")
+    url = normalize_url(policy["url"])
+    summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
+               + ("该页面为转载，" if policy["relation"] == "repost" else "该页面为投资参与方报道，")
+               + "保留原刊发日期及来源，不构成独立融资事件确认，详情见原文。")
+    event_type, importance = infer_event_type(checked["title"], summary)
+    return {
+        "id": article_id(spec["id"], url), "sourceId": spec["id"],
+        "title": checked["title"], "summary": summary, "type": event_type,
+        "region": "中国", "sector": spec["sector"], "company": spec["company"],
+        "publishedAt": policy["publishedAt"], "importance": max(75, importance),
+        "source": {"name": policy["name"], "url": url, "level": "媒体报道",
+                   "platform": policy["platform"], "sourceRole": "corroboration",
+                   "evidenceGrade": "C"},
+        "sourceRole": "corroboration", "trackSlugs": [spec["trackSlug"]],
+        "publicationDateEvidence": {"method": "detail_only", "publishedAt": policy["publishedAt"],
+                                    "sourceUrl": url},
+        "collectionEvidence": {"adapter": "prelisting-direct-v1", "observedAt": observed_at,
+                               "bodySha256": checked["bodySha256"], "bodyLength": checked["bodyLength"],
+                               "htmlSha256": checked["htmlSha256"],
+                               "originIndependence": "unverified", "contentRelation": policy["relation"],
+                               "originHint": policy["origin"]},
+    }
+
+
+def collect_reviewed_document(spec, day, *, ledger, get, robots):
+    policy = _document_policy(spec)
+    status = {"id": spec["id"], "name": policy["name"], "company": policy["company"],
+              "adapter": "prelisting-direct-v1", "platform": policy["platform"],
+              "coverage": "attempted", "documentUrl": policy["url"], "windowDays": 45,
+              "scanScope": "exact-reviewed-document", "scanned": 0, "discovered": 0,
+              "detailAttempted": 0, "detailFetchSucceeded": 0, "detailParsedAccepted": 0,
+              "accepted": 0, "failed": 0, "rejectedByReason": {}, "discoveryComplete": False}
+    def finish(articles, **updates):
+        status.update(**updates, lastAttemptAt=utc_now())
+        return articles, status
+    if not 0 <= (day - date.fromisoformat(policy["publishedAt"])).days <= 45:
+        return finish([], status="skipped", reviewedDocumentWindowEnded=True, discoveryComplete=True)
+    status["discovered"] = 1
+    if robots(policy["url"]) is not True:
+        return finish([], status="error", failed=1, error="reviewed-document-robots-unverified-or-disallowed")
+    status.update(robotsAllowed=True, scanned=1, detailAttempted=1)
+    html, receipt = get(policy["url"])
+    status["documentFetch"] = receipt
+    if (html is None or receipt.get("status") != "ok"
+            or receipt.get("http") != "200" or receipt.get("curlExit") != 0):
+        _raw(ledger, spec, 1, {"url": policy["url"]}, "reviewed-document-fetch-error", fetched=False)
+        return finish([], status="error", failed=1, error="reviewed-document-fetch-error")
+    status["detailFetchSucceeded"] = 1
+    checked = verify_reviewed_document(spec, html, day)
+    if checked["status"] != "review_candidate":
+        reason = checked["reason"]
+        _raw(ledger, spec, 1, {"url": policy["url"]}, reason, fetched=True)
+        return finish([], status="empty" if checked["status"] == "outside_window" else "partial",
+                      rejectedByReason={reason: 1}, discoveryComplete=True)
+    article = _make_reviewed_document_article(spec, checked, utc_now())
+    _raw(ledger, spec, 1, checked, "accepted", article, fetched=True)
+    return finish([article], status="ok", accepted=1, detailParsedAccepted=1, discoveryComplete=True)
+
+
 def utc_now() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
 
@@ -47,6 +207,9 @@ def is_evergreen_company_profile(title: Any) -> bool:
 
 
 def route(kind: str, family: str) -> tuple[str, str]:
+    if family == "reviewed-document" and kind in REVIEWED_DOCUMENTS:
+        policy = REVIEWED_DOCUMENTS[kind]
+        return policy["company"], policy["url"]
     if family == "legacy":
         return next((name, url) for name, url, key in legacy.SITES if key == kind)
     if family == "expanded":
@@ -83,6 +246,8 @@ def load_registry(path: Path = REGISTRY, tracking_path: Path = TRACKING) -> list
             raise ValueError("duplicate or mismatched prelisting route identity")
         seen.add(kind)
         spec.update(id=PREFIX + kind, indexUrl=index, trackSlug=company_tracks[company])
+        if family == "reviewed-document":
+            _document_policy(spec)
         specs.append(spec)
     if not specs:
         raise ValueError("empty prelisting source registry")
@@ -200,6 +365,20 @@ This is a source/identity invariant; it does not confirm financing assertions.
             return False
         url = str(source.get("url") or "")
         kind, family = spec["kind"], spec["family"]
+        if family == "reviewed-document":
+            policy = _document_policy(spec)
+            return (url == normalize_url(policy["url"])
+                    and article.get("id") == article_id(spec["id"], url)
+                    and article.get("publishedAt") == policy["publishedAt"]
+                    and article.get("sector") == policy["sector"]
+                    and source.get("name") == policy["name"]
+                    and source.get("platform") == policy["platform"]
+                    and source.get("level") == "媒体报道"
+                    and source.get("evidenceGrade") == "C"
+                    and source.get("sourceRole") == "corroboration"
+                    and evidence.get("contentRelation") == policy["relation"]
+                    and evidence.get("originHint") == policy["origin"]
+                    and evidence.get("originIndependence") == "unverified")
         if family == "legacy":
             scoped = legacy.detail_url(kind, spec["indexUrl"], url)
         elif family == "expanded":
@@ -229,7 +408,10 @@ def _raw(ledger, spec, ordinal, row, decision, article=None, fetched=None):
                    company_matches=[spec["company"]])
 
 
-def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep):
+def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep,
+                robots=reviewed_document_robots_allowed):
+    if spec.get("family") == "reviewed-document":
+        return collect_reviewed_document(spec, day, ledger=ledger, get=get, robots=robots)
     started_at = utc_now()
     status = {
         "id": spec["id"], "name": spec["company"] + " 官方动态", "company": spec["company"],

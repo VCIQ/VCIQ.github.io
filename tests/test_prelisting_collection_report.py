@@ -302,6 +302,34 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         self.assertEqual(stage["historicalOnlySourceCount"], 1)
         self.assertEqual(stage["articleProducingSourceCount"], 0)
 
+    def test_reviewed_document_receipt_never_counts_as_an_index_fetch(self):
+        config, registry, _, data, _ = fixtures()
+        snapshot = json.loads(data)
+        specs = [{"kind": "lingchuanbda", "family": "reviewed-document", "company": "重点企业1"}]
+        snapshot["sourceStatus"] = [{
+            "id": "prelisting-direct-lingchuanbda", "company": "重点企业1",
+            "adapter": "prelisting-direct-v1", "status": "ok",
+            "lastAttemptAt": "2026-12-05T05:56:00Z",
+            "scanScope": "exact-reviewed-document", "robotsAllowed": True,
+            "documentFetch": {"status": "ok", "http": "200", "curlExit": 0,
+                              "privateUrl": "must-not-leak"},
+            "discovered": 1, "detailAttempted": 1, "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1, "accepted": 1,
+        }]
+        projected = public_summary(build_report(config, registry, json.dumps(snapshot).encode(),
+                                               direct_source_specs=specs))
+        stage = projected["embeddedDirectSourceStages"]
+        self.assertEqual(stage["sourceCount"], 1)
+        self.assertEqual(stage["indexSourceCount"], 0)
+        self.assertEqual(stage["indexFetchSuccessCount"], 0)
+        self.assertEqual(stage["reviewedDocumentSourceCount"], 1)
+        self.assertEqual(stage["reviewedDocumentFetchSuccessCount"], 1)
+        self.assertNotIn("must-not-leak", json.dumps(projected))
+        snapshot["sourceStatus"][0]["robotsAllowed"] = False
+        stage = public_summary(build_report(config, registry, json.dumps(snapshot).encode(),
+                              direct_source_specs=specs))["embeddedDirectSourceStages"]
+        self.assertEqual(stage["reviewedDocumentFetchSuccessCount"], 0)
+
     def test_embedded_source_stages_fail_closed_on_stale_missing_or_ambiguous_evidence(self):
         config, registry, _, data, _ = fixtures()
         snapshot = json.loads(data)

@@ -16,7 +16,7 @@ type EvidenceWithSourceDetails = ResearchAgentEvidence & {
 
 const sourceRoleLabels: Record<string, string> = {
   primary: "直接事实来源",
-  corroboration: "独立交叉验证",
+  corroboration: "交叉核验参考",
   discovery: "发现线索",
 };
 
