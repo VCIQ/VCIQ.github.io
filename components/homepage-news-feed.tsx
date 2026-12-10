@@ -16,7 +16,6 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
-import { RssReadingOptions } from "@/components/rss-reading-options";
 import { useFavorites } from "@/components/use-favorites";
 import { useHomepagePreferences } from "@/components/use-homepage-preferences";
 import { useHotness } from "@/components/use-hotness";
@@ -917,13 +916,16 @@ export function HomepageNewsFeed({
                         <SourceArticleLink href={item.source.url} unavailableText="原文链接待更新">
                           查看来源 <ArrowUpRight size={13} aria-hidden="true" />
                         </SourceArticleLink>
-                        {isReviewedRssArticle(item) && !sourceLinkUnavailable ? (
-                          <RssReadingOptions
-                            id={item.id}
-                            title={item.title}
-                            publisher={item.source.name}
-                          />
-                        ) : null}
+                        {isReviewedRssArticle(item) && !sourceLinkUnavailable
+                          && item.id === "rss-261e248fd9f6238716ecf8ea"
+                          && item.title === "创业方向靠不靠谱？这12条原则帮你看清真相"
+                          && item.source.name === "哈佛商业评论" ? (
+                            <a href="https://eu.36kr.com/zh/p/4102822538348040"
+                              target="_blank" rel="noopener noreferrer"
+                              title="36氪标注经哈佛商业评论授权发布">
+                              36氪授权转载
+                            </a>
+                          ) : null}
                         {sourceLinkUnavailable
                           ? <span title="原文链接待核验，暂不能作为可用来源提交追踪。">来源待核验</span>
                           : <a href={trackingHref(item)} target="_blank" rel="noreferrer">
