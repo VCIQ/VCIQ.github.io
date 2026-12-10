@@ -56,7 +56,7 @@ def ledger_key(value):
     return article_id, source_id, url_hash
 
 
-def _candidate_disposition_counts(bound, companies, final_keys):
+def _candidate_disposition_counts(bound, companies, final_companies):
     """Summarize already-bound identity outcomes without exposing candidates.
 
     These are observed stage dispositions, *not* verified rejection causes,
@@ -75,29 +75,45 @@ def _candidate_disposition_counts(bound, companies, final_keys):
         if not company:
             continue
         key, status = ledger_key(row), row.get("snapshotOutcome")
+        representative = ledger_key(row.get("representative"))
         if (key is None or status not in CANDIDATE_OUTCOMES
-                or ((key in final_keys) != (status == "retained"))
+                or ((key in final_companies) != (status == "retained"))
                 or (status == "deduplicated"
-                    and ledger_key(row.get("representative")) not in final_keys)):
+                    and representative not in final_companies)):
             incomplete.add(company)
             continue
+        # Being retained in the global article snapshot is not proof of
+        # retention *under the originally attributed company*. Distinguish
+        # reassigned or unattributed final rows before claiming coverage.
+        final_company = (final_companies[key] if status == "retained"
+                         else final_companies[representative] if status == "deduplicated"
+                         else None)
+        fate = (status, final_company == company if final_company is not None else False)
         prior = by_company[company].get(key)
-        if prior is not None and prior != status:
+        if prior is not None and prior != fate:
             incomplete.add(company)
-        by_company[company][key] = status
+        by_company[company][key] = fate
     return {
         company["company"]: (
             None if company["company"] in incomplete else {
                 "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
                 "acceptedIdentityCount": len(by_company[company["company"]]),
-                "retainedIdentityCount": sum(value == "retained"
+                "retainedIdentityCount": sum(value[0] == "retained"
                     for value in by_company[company["company"]].values()),
-                "deduplicatedIdentityCount": sum(value == "deduplicated"
+                "retainedAsOriginalCompanyCount": sum(value == ("retained", True)
                     for value in by_company[company["company"]].values()),
-                "notRetainedByCrawlerCount": sum(value == "not-retained-by-crawler"
+                "retainedElsewhereOrUnattributedCount": sum(value == ("retained", False)
+                    for value in by_company[company["company"]].values()),
+                "deduplicatedIdentityCount": sum(value[0] == "deduplicated"
+                    for value in by_company[company["company"]].values()),
+                "deduplicatedToOriginalCompanyCount": sum(value == ("deduplicated", True)
+                    for value in by_company[company["company"]].values()),
+                "deduplicatedElsewhereOrUnattributedCount": sum(value == ("deduplicated", False)
+                    for value in by_company[company["company"]].values()),
+                "notRetainedByCrawlerCount": sum(value[0] == "not-retained-by-crawler"
                     for value in by_company[company["company"]].values()),
                 "removedDownstreamOrIdentityChangedCount": sum(
-                    value == "removed-downstream-or-identity-changed"
+                    value[0] == "removed-downstream-or-identity-changed"
                     for value in by_company[company["company"]].values()),
             })
         for company in companies
@@ -434,7 +450,9 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     raw_attribution_complete = True
     stage_counters = _source_stage_counters(snapshot, bound, companies) if bound is not None else {}
     embedded_stages = _embedded_direct_source_stages(snapshot, companies, direct_source_specs)
-    candidate_fates = _candidate_disposition_counts(bound, companies, set(keys))
+    final_companies = {key: classified_company(article, companies)
+                       for article, key in zip(articles, keys)}
+    candidate_fates = _candidate_disposition_counts(bound, companies, final_companies)
     if bound is not None:
         for row in bound["candidates"]:
             if not isinstance(row, dict):
@@ -502,7 +520,10 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
             "retainedCount": len(accepted[name] & set(kept)),
             "retainedNewIdentityCount": len((accepted[name] & set(kept)) - baseline_keys),
             "candidateDisposition": (candidate_fates.get(name)
-                if len(accepted[name]) == (candidate_fates.get(name) or {}).get("acceptedIdentityCount")
+                if (len(accepted[name]) ==
+                    (candidate_fates.get(name) or {}).get("acceptedIdentityCount")
+                    and len(accepted[name] & set(kept)) ==
+                    (candidate_fates.get(name) or {}).get("retainedAsOriginalCompanyCount"))
                 else None),
             "retainedArticleIds": sorted(k[0] for k in accepted[name] & set(kept)),
             "sourceStageCounters": stage_counters.get(name),

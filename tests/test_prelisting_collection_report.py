@@ -82,7 +82,11 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         self.assertEqual(curr["retainedCount"], 1)
         self.assertEqual(fate["acceptedIdentityCount"], 4)
         self.assertEqual(fate["retainedIdentityCount"], 1)
+        self.assertEqual(fate["retainedAsOriginalCompanyCount"], 1)
+        self.assertEqual(fate["retainedElsewhereOrUnattributedCount"], 0)
         self.assertEqual(fate["deduplicatedIdentityCount"], 1)
+        self.assertEqual(fate["deduplicatedToOriginalCompanyCount"], 1)
+        self.assertEqual(fate["deduplicatedElsewhereOrUnattributedCount"], 0)
         self.assertEqual(fate["notRetainedByCrawlerCount"], 1)
         self.assertEqual(fate["removedDownstreamOrIdentityChangedCount"], 1)
         self.assertIn("not-quality-or-financing-adjudication", fate["scope"])
@@ -100,6 +104,23 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         ledger["candidates"][0]["snapshotOutcome"] = "not-retained-by-crawler"
         self.assertIsNone(public_summary(build_report(
             config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
+    def test_retained_global_identity_must_not_masquerade_as_company_retention(self):
+        config, registry, article, _, ledger = fixtures()
+        # The same source/article URL identity survives in the final public
+        # snapshot, but the final classification is not this original company.
+        article["company"] = "科技产业"
+        article["companySlug"] = None
+        snapshot = json.dumps({"articles": [article], "articleCount": 1}).encode()
+        ledger["publicationBinding"]["snapshotBytesSha256"] = digest(snapshot)
+        ledger["candidates"][0]["snapshotOutcome"] = "retained"
+        public = public_summary(build_report(config, registry, snapshot, ledger=ledger))
+        deep = public["companies"][0]["currentRun"]
+        self.assertEqual(deep["retainedCount"], 0)
+        self.assertEqual(deep["candidateDisposition"]["retainedIdentityCount"], 1)
+        self.assertEqual(deep["candidateDisposition"]["retainedAsOriginalCompanyCount"], 0)
+        self.assertEqual(deep["candidateDisposition"]["retainedElsewhereOrUnattributedCount"], 1)
+        self.assertNotIn("科技产业", json.dumps(deep["candidateDisposition"]))
 
     def test_embedded_direct_source_stages_do_not_claim_a_bound_candidate_ledger(self):
         config, registry, _, data, _ = fixtures()
