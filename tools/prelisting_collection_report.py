@@ -338,6 +338,63 @@ def read_direct_source_specs(root=None):
             else None)
 
 
+# These buckets describe observed identity outcomes, not inferred rejection
+# causes. One identity may be attributed to multiple companies by raw
+# discovery evidence, so counts must not be summed across companies.
+CANDIDATE_OUTCOMES = (
+    "retainedWithCompany",
+    "retainedWithoutMatchingCompany",
+    "deduplicatedWithRetainedRepresentative",
+    "deduplicatedWithoutRetainedRepresentative",
+    "notRetainedByCrawler",
+    "downstreamMissingOrIdentityChanged",
+    "unknown",
+)
+
+
+def _candidate_outcome_counts(accepted_keys, kept_keys, final_keys, crawl_rows):
+    counts = dict.fromkeys(CANDIDATE_OUTCOMES, 0)
+    for key in accepted_keys:
+        # Exact final snapshot identity and company attribution are stronger
+        # evidence than historical crawler statuses or raw title mentions.
+        if key in final_keys:
+            outcome = ("retainedWithCompany" if key in kept_keys
+                       else "retainedWithoutMatchingCompany")
+        else:
+            observations = set()
+            for row in crawl_rows.get(key, ()):
+                status = row.get("finalStatus")
+                representative = ledger_key(row.get("representative"))
+                if (status in ("deduplicated", "deduplicated-representative-not-retained")
+                        and representative is not None and representative != key):
+                    bucket = ("deduplicatedWithRetainedRepresentative" if representative in final_keys
+                              else "deduplicatedWithoutRetainedRepresentative")
+                    observations.add((bucket, representative))
+                elif row.get("representative") is None and status == "not-retained":
+                    observations.add(("notRetainedByCrawler", None))
+                elif (row.get("representative") is None
+                      and status in ("retained", "shared-identity-retained")):
+                    observations.add(("downstreamMissingOrIdentityChanged", None))
+                else:
+                    observations.add(("unknown", None))
+            # Conflicting duplicate ledger observations cannot establish a
+            # disposition, even if the recorded representative is also absent.
+            outcome = next(iter(observations))[0] if len(observations) == 1 else "unknown"
+        counts[outcome] += 1
+    return counts
+
+
+def _public_candidate_outcome_counts(current):
+    value = current.get("candidateOutcomeCounts")
+    accepted, retained = current.get("crawlAcceptedCount"), current.get("retainedCount")
+    if (not isinstance(value, dict) or type(accepted) is not int or type(retained) is not int
+            or set(value) != set(CANDIDATE_OUTCOMES)
+            or any(type(value[k]) is not int or value[k] < 0 for k in CANDIDATE_OUTCOMES)
+            or sum(value.values()) != accepted or value["retainedWithCompany"] != retained):
+        return None
+    return {key: value[key] for key in CANDIDATE_OUTCOMES}
+
+
 def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=None,
                  raw_ledger=None,
                  display_receipt=None, config_sha256=None, registry_sha256=None,
@@ -375,6 +432,8 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     accepted = defaultdict(set)
     parser_accepted = defaultdict(set)
     crawl_keys = set()
+    crawl_rows = defaultdict(list)
+    final_keys = set(keys)
     baseline_keys = set()
     raw_by_company = defaultdict(list)
     unassigned_raw = 0
@@ -393,6 +452,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                 continue
             if key:
                 crawl_keys.add(key)
+                crawl_rows[key].append(row)
             classification = row.get("initialClassification")
             company = classified_company(classification, companies) if isinstance(classification, dict) else None
             if key and company:
@@ -449,6 +509,8 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
             "retainedCount": len(accepted[name] & set(kept)),
             "retainedNewIdentityCount": len((accepted[name] & set(kept)) - baseline_keys),
             "retainedArticleIds": sorted(k[0] for k in accepted[name] & set(kept)),
+            "candidateOutcomeCounts": _candidate_outcome_counts(
+                accepted[name], set(kept), final_keys, crawl_rows),
             "sourceStageCounters": stage_counters.get(name),
         }
         rows.append({
@@ -532,6 +594,7 @@ def public_summary(report: dict) -> dict:
         projected = {key: current.get(key) for key in current_fields} if isinstance(current, dict) else None
         if projected is not None:
             projected["sourceStageCounters"] = stage_projection(current.get("sourceStageCounters"))
+            projected["candidateOutcomeCounts"] = _public_candidate_outcome_counts(current)
         rows.append({**{key: row.get(key) for key in ("company", "companySlug", "trackSlug", "trackName")},
                      "currentRun": projected,
                      "snapshotRetainedCount": row["snapshotRetainedCount"],

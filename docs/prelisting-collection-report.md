@@ -253,3 +253,7 @@ python tools/source_health_summary.py --check --articles public/data/articles.js
 
 `retainedSnapshotSourceFingerprint` fingerprints the source count map, not all
 article bytes. Per-company evidence uses the full article byte hash instead.
+
+### Current-run candidate identity outcomes
+
+`currentRun.candidateOutcomeCounts` partitions the existing unique `crawlAcceptedCount` for each company: retained with matching structured company identity; exact identity retained without matching company attribution; explicitly deduplicated with or without a surviving exact representative; not retained by the crawler; missing downstream or identity changed; and unknown/conflicting evidence. These are observed identity dispositions, not inferred editorial rejection causes. Raw mentions do not establish company attribution, and the same identity can contribute to several companies' counts. The seven fixed numeric buckets sum to `crawlAcceptedCount`; the first equals `retainedCount`. Missing/stale ledger evidence remains unknown, not zero. No candidate IDs, links, titles, arbitrary reason strings or raw ledger rows are added to the public summary. Older snapshots cannot be retroactively reconstructed from aggregate counts.
