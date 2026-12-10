@@ -252,3 +252,73 @@ test("a missing route manifest remains unknown rather than declaring 42 official
   assert.equal(view.officialConnectedCount, null);
   assert.ok(view.rows.every((row) => row.officialConnected === null && row.officialStatus === "官网接入待核验"));
 });
+
+
+function qualityFixture() {
+  const data = fixture();
+  const current = data.publicSummary.companies[0].currentRun;
+  current.crawlAcceptedCount = 5;
+  current.retainedCount = 1;
+  const disposition = {
+    scope: "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+    acceptedIdentityCount: 5, retainedIdentityCount: 1, retainedAsOriginalCompanyCount: 1,
+    retainedElsewhereOrUnattributedCount: 0, deduplicatedIdentityCount: 0,
+    deduplicatedToOriginalCompanyCount: 0, deduplicatedElsewhereOrUnattributedCount: 0,
+    notRetainedByCrawlerCount: 4, removedDownstreamOrIdentityChangedCount: 0,
+  };
+  const stage = { scope: "first-observed-crawler-stage-loss-not-rejection-cause", counts: {
+    "source-quarantine": 0, "wechat-link-policy": 0, "source-window-preservation": 0,
+    "source-policy": 0, "classification-repair": 0, "classification-and-publication": 0,
+    "tracking-quality": 3, "article-publication-gate": 1, "canonical-url-dedup": 0,
+    "snapshot-url-dedup": 0, "title-dedup": 0, "event-dedup": 0,
+    "adaptive-source-retention": 0, "capacity-retention": 0, unknown: 0,
+  } };
+  const quality = { scope: "observed-tracking-quality-rejection-evidence-not-publication-verdict", counts: {
+    irrelevantOnlyCount: 0, belowMinimumOnlyCount: 1, bothCount: 1, unknownCount: 1,
+  } };
+  Object.assign(current, { candidateDisposition: disposition, crawlerRemovalStages: stage, trackingQualityReasonCounts: quality });
+  return { data, current, disposition, stage, quality };
+}
+
+test("quality reasons project only four conserved counts from the exact bound current run", () => {
+  const f = qualityFixture();
+  const view = buildPrelistingCollectionSummary(f.data);
+  assert.deepEqual(view.rows[0].qualityReasons, f.quality.counts);
+  assert.equal(view.rows[1].qualityReasons, null);
+  assert.equal(view.rows[0].snapshotRetained.value, 2);
+  assert.equal(view.rows[0].displayed.value, 1);
+});
+
+test("quality reason evidence fails closed on missing, stale, unbound, malformed and nonconserved data", () => {
+  for (const change of [
+    (f: ReturnType<typeof qualityFixture>) => { f.data.articlesSha256 = "b".repeat(64); },
+    (f: ReturnType<typeof qualityFixture>) => { f.data.publicSummary.summary.currentRunLedgerBound = false; },
+    (f: ReturnType<typeof qualityFixture>) => { f.data.publicSummary.companies[0].verification.currentRunBound = false; },
+    (f: ReturnType<typeof qualityFixture>) => { f.data.publicSummary.companies[0].snapshotRetainedCount = 1; },
+    (f: ReturnType<typeof qualityFixture>) => { f.data.publicSummary.evidence.currentRunKind = "unknown"; },
+    (f: ReturnType<typeof qualityFixture>) => { Object.assign(f.current, { trackingQualityReasonCounts: null }); },
+    (f: ReturnType<typeof qualityFixture>) => { f.quality.scope = "private"; },
+    (f: ReturnType<typeof qualityFixture>) => { Object.assign(f.quality.counts, { rawScore: 19 }); },
+    (f: ReturnType<typeof qualityFixture>) => { f.quality.counts.belowMinimumOnlyCount = -1; },
+    (f: ReturnType<typeof qualityFixture>) => { Object.assign(f.quality.counts, { bothCount: true }); },
+    (f: ReturnType<typeof qualityFixture>) => { f.quality.counts.unknownCount = 2; },
+    (f: ReturnType<typeof qualityFixture>) => { f.stage.counts["tracking-quality"] = 4; },
+    (f: ReturnType<typeof qualityFixture>) => { f.disposition.notRetainedByCrawlerCount = 5; },
+    (f: ReturnType<typeof qualityFixture>) => { Object.assign(f.quality, { privateTitle: "not public" }); },
+  ]) {
+    const f = qualityFixture(); change(f);
+    assert.equal(buildPrelistingCollectionSummary(f.data).rows[0].qualityReasons, null);
+  }
+});
+
+test("observed zero quality removals is distinct from unavailable evidence", () => {
+  const f = qualityFixture();
+  f.stage.counts["tracking-quality"] = 0;
+  f.stage.counts["article-publication-gate"] = 4;
+  f.quality.counts.belowMinimumOnlyCount = 0;
+  f.quality.counts.bothCount = 0;
+  f.quality.counts.unknownCount = 0;
+  assert.deepEqual(buildPrelistingCollectionSummary(f.data).rows[0].qualityReasons, f.quality.counts);
+  Object.assign(f.current, { trackingQualityReasonCounts: null });
+  assert.equal(buildPrelistingCollectionSummary(f.data).rows[0].qualityReasons, null);
+});
