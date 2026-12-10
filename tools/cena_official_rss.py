@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 import re
 import unicodedata
 from urllib.parse import urlsplit
+from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
@@ -124,13 +125,25 @@ def fetch(url, user_agent, cap):
     if url not in (FEED, ROBOTS) and not article_url(url):
         raise ValueError("unreviewed URL")
     req = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "identity"})
-    with build_opener(NoRedirect()).open(req, timeout=10) as response:
-        if response.status != 200 or response.headers.get("Content-Encoding", "identity").lower() != "identity":
-            raise ValueError("unverified response")
-        data = response.read(cap + 1)
-    if len(data) > cap:
-        raise ValueError("response too large")
-    return data
+    # A single retry is limited to transient timeouts on robots/feed.
+    # Do not retry HTTP denial, rate limits, certificate errors or article pages.
+    attempts = 2 if url in (FEED, ROBOTS) else 1
+    for attempt in range(attempts):
+        try:
+            with build_opener(NoRedirect()).open(req, timeout=15) as response:
+                if response.status != 200 or response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                    raise ValueError("unverified response")
+                data = response.read(cap + 1)
+            if len(data) > cap:
+                raise ValueError("response too large")
+            return data
+        except (TimeoutError, URLError) as exc:
+            timed_out = isinstance(exc, TimeoutError) or (
+                isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError)
+            )
+            if not timed_out or attempt + 1 >= attempts:
+                raise
+    raise RuntimeError("unreachable transport state")
 
 
 def robots_policy(payload):
