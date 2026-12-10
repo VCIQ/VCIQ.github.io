@@ -112,6 +112,11 @@ def prepare_bundle(root, packet, now):
     candidate, removed = snapshot_retention.apply_retention(candidate)
     handoff.require(removed == 0, "release-would-remove-existing-material")
     candidate = enrich_tracking_snapshot.enrich(candidate, tracking)
+    # Only the CENA route ran. Recomputed coverage counts may change, but the
+    # previous discovery-run timestamps must not be represented as fresh crawls.
+    for slug, old_coverage in baseline.get("trackCoverage", {}).items():
+        if slug in candidate["trackCoverage"] and "lastRun" in old_coverage:
+            candidate["trackCoverage"][slug]["lastRun"] = old_coverage["lastRun"]
     candidate, removed = snapshot_retention.apply_retention(candidate)
     handoff.require(removed == 0, "enrichment-would-remove-material")
     next_by_id = {row["id"]: row for row in candidate["articles"]}
@@ -123,6 +128,11 @@ def prepare_bundle(root, packet, now):
     handoff.require(old_status == next_status, "release-would-change-unrelated-source-status")
     candidate["qualityGate"] = crawl_articles.evaluate_quality(
         candidate["articles"], candidate["sourceStatus"], config.get("qualityGate", {}))
+    # This scoped release has not rerun user-source scoring. Preserve that
+    # historical report, just as the original full/frequent crawl audit is kept.
+    previous_quality = baseline.get("qualityGate", {})
+    if isinstance(previous_quality.get("trackingQuality"), dict):
+        candidate["qualityGate"]["trackingQuality"] = previous_quality["trackingQuality"]
     handoff.require(candidate["qualityGate"].get("passed") is True, "snapshot-quality-held")
     handoff.require(not snapshot_retention.validate_retention(candidate), "snapshot-retention-held")
     article_bytes = encoded(candidate)
