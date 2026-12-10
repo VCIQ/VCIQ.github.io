@@ -66,13 +66,16 @@ class SectorTests(unittest.TestCase):
         return rows, receipt, transport.calls
 
     def test_live_shape_discovers_detail_under_same_source_identity(self):
-        pages = {HOME: "<div>home</div>", ROOT: link("/i-chip/2/"),
+        pages = {**{root: "<div>no more</div>" for root in strict.PEDAILY_SECTOR_ROOTS[1:]},
+                 HOME: "<div>home</div>", ROOT: link("/i-chip/2/"),
                  ROOT+"2/": link("/i-chip/3/"), ROOT+"3/": link("/i-chip/4/"),
                  ROOT+"4/": link("/i-chip/5/"),
                  ROOT+"5/": link(DETAIL, TITLE)+link("/i-chip/6/"), DETAIL: detail_html()}
         rows, receipt, calls = self.collect(pages)
-        self.assertEqual(calls, [HOME, ROOT, ROOT+"2/", ROOT+"3/", ROOT+"4/", ROOT+"5/", DETAIL])
-        self.assertEqual(receipt["sectorIndexPages"], 5)
+        self.assertEqual(calls, [HOME, ROOT, *strict.PEDAILY_SECTOR_ROOTS[1:],
+                                 ROOT+"2/", ROOT+"3/", ROOT+"4/", ROOT+"5/", DETAIL])
+        self.assertEqual(receipt["sectorIndexPages"], 8)
+        self.assertEqual(receipt["sectorPagesByRoot"][ROOT], 5)
         self.assertFalse(receipt["discoveryComplete"])
         self.assertEqual(receipt["verified"], 1)
         self.assertEqual(rows[0]["sourceId"], SPEC["id"])
@@ -81,11 +84,12 @@ class SectorTests(unittest.TestCase):
         self.assertEqual(rows[0]["publishedAt"], "2026-11-05")
 
     def test_sector_failure_does_not_guess_or_retry_next_page(self):
-        pages = {HOME: link(DETAIL, TITLE), ROOT: link("/i-chip/2/"),
+        pages = {**{root: "<div>no more</div>" for root in strict.PEDAILY_SECTOR_ROOTS[1:]},
+                 HOME: link(DETAIL, TITLE), ROOT: link("/i-chip/2/"),
                  ROOT+"2/": RuntimeError("http_status: 403"), DETAIL: detail_html()}
         rows, receipt, calls = self.collect(pages)
-        self.assertEqual(calls, [HOME, ROOT, ROOT+"2/", DETAIL])
-        self.assertEqual(receipt["sectorIndexPages"], 1)
+        self.assertEqual(calls, [HOME, ROOT, *strict.PEDAILY_SECTOR_ROOTS[1:], ROOT+"2/", DETAIL])
+        self.assertEqual(receipt["sectorIndexPages"], 4)
         self.assertEqual(len(rows), 1)
         self.assertTrue(receipt["errors"])
 

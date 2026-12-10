@@ -24,7 +24,7 @@ MAX_TIMEOUT_SECONDS = 12
 MAX_REQUESTS = 60
 SEARCH_URL = "https://esdata.chinaventure.com.cn/search/api/es/search/fulltext/news"
 MOBILE_ORIGIN = "https://m.chinaventure.com.cn"
-ALLOWED_HOSTS = frozenset({"news.pedaily.cn", "m.chinaventure.com.cn", "esdata.chinaventure.com.cn"})
+ALLOWED_HOSTS = frozenset({"news.pedaily.cn", "www.pedaily.cn", "m.chinaventure.com.cn", "esdata.chinaventure.com.cn"})
 _META_MARKER = b"\nVCIQ_CURL_META\t"
 _FORBIDDEN_CHARACTERS = re.compile(r"[\x00-\x20\x7f\\]")
 
@@ -95,6 +95,12 @@ def _validate_url(url: str, method: str) -> Any:
             and not parts.query
             and "?" not in url
         )
+    elif host == "www.pedaily.cn":
+        # The www host is used only for these reviewed index paths.
+        # Details must remain on news.pedaily.cn; no cross-host fallback.
+        allowed = method == "GET" and bool(
+            re.fullmatch(r"/(?:i-ai|i107|i109)/(?:[2-5]/)?", path)
+        ) and not parts.query and "?" not in url
     else:
         allowed = method == "GET" and (
             path == "/"
