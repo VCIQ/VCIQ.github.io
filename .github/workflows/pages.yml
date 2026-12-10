@@ -361,3 +361,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run research-agent-v1.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - name: Request observation after successful deployment
+        if: >-
+          !cancelled() && github.ref == 'refs/heads/main' &&
+          steps.deployment.outcome == 'success' &&
+          (needs.build.outputs.candidate_ledger_sha256 == '' ||
+           steps.publication_acceptance.outputs.verified == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The observer waits for this run to complete before selecting the
+          # latest terminal Pages attempt. Never wait for the observer here.
+          if ! gh workflow run observe-pages-deployment.yml \
+              --ref main \
+              --repo "$GITHUB_REPOSITORY" \
+              -f observation_only=true \
+              -f pages_run_id="$GITHUB_RUN_ID"; then
+            echo "::warning::Pages observation dispatch failed; completed-run and scheduled reconciliation remain available."
+          fi

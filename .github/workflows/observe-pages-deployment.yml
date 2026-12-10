@@ -6,6 +6,17 @@ on:
       - Build and deploy GitHub Pages
     types: [completed]
   workflow_dispatch:
+    inputs:
+      observation_only:
+        description: Observe deployment without dispatching deferred recovery
+        type: boolean
+        required: false
+        default: false
+      pages_run_id:
+        description: Pages run that must complete before observation-only reconciliation
+        type: string
+        required: false
+        default: ""
   # Independent reconciliation also covers missed/chained workflow_run events.
   schedule:
     - cron: "17,47 * * * *"
@@ -48,12 +59,46 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          OBSERVATION_ONLY: ${{ inputs.observation_only || false }}
+          REQUESTED_RUN_ID: ${{ inputs.pages_run_id || '' }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p diagnostics
           echo "recorded=false" >> "$GITHUB_OUTPUT"
           RUN_JSON="${RUNNER_TEMP:-/tmp}/pages-observer-run.json"
+
+          # A Pages callback is dispatched before its own workflow completes.
+          # Wait for that exact main-branch Pages run, then retain the normal
+          # latest-completed selection below instead of pinning an older run.
+          if [ "${OBSERVATION_ONLY:-false}" = "true" ]; then
+            if [[ ! "${REQUESTED_RUN_ID:-}" =~ ^[1-9][0-9]{0,19}$ ]]; then
+              echo "::error::Observation-only reconciliation requires a valid Pages run ID."
+              exit 1
+            fi
+            REQUEST_JSON="${RUNNER_TEMP:-/tmp}/pages-observer-requested-run.json"
+            request_completed=false
+            # Bound the completion barrier to at most 55 seconds, leaving
+            # most of the five-minute job budget for public-page verification.
+            for attempt in 1 2 3 4 5 6; do
+              timeout 5s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REQUESTED_RUN_ID" > "$REQUEST_JSON"
+              jq -e --argjson runId "$REQUESTED_RUN_ID" \
+                '.id == $runId and .path == ".github/workflows/pages.yml" and .head_branch == "main" and
+                 (.created_at | type) == "string" and (.updated_at | type) == "string"' \
+                "$REQUEST_JSON" > /dev/null
+              if [ "$(jq -r '.status' "$REQUEST_JSON")" = "completed" ]; then
+                request_completed=true
+                break
+              fi
+              if [ "$attempt" -lt 6 ]; then
+                sleep 5
+              fi
+            done
+            if [ "$request_completed" != "true" ]; then
+              echo "::notice::Requested Pages run is not complete; preserving observation state for later reconciliation."
+              exit 0
+            fi
+          fi
 
           # Record the latest completed attempt, not merely the event that
           # happened to wake this job. Do not hide a newer failure by asking
@@ -74,6 +119,18 @@ jobs:
           jq -e --argjson runId "$RUN_ID" \
             '.databaseId == $runId and .status == "completed" and (.jobs | type) == "array"' \
             "$RUN_JSON" > /dev/null
+
+          # The list API can lag the callback's completed-run response. Never
+          # observe an older run in that race; a genuinely newer failure still
+          # wins the unchanged latest-completed selection.
+          if [ "${OBSERVATION_ONLY:-false}" = "true" ] && \
+             jq -e --slurpfile requested "$REQUEST_JSON" \
+               '[.createdAt // "", .databaseId // 0, .updatedAt // ""] <
+                [$requested[0].created_at, $requested[0].id, $requested[0].updated_at]' \
+               "$RUN_JSON" > /dev/null; then
+            echo "::notice::Latest completed Pages response predates the callback; preserving observation state."
+            exit 0
+          fi
 
           # A delayed event/API response must never move the snapshot backward.
           # Creation time dominates update time: rerunning an old run is not a
@@ -142,9 +199,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          OBSERVATION_ONLY: ${{ inputs.observation_only || false }}
         shell: bash
         run: |
           set -euo pipefail
+          if [ "${OBSERVATION_ONLY:-false}" = "true" ]; then
+            echo "Observation-only reconciliation; no recovery dispatch."
+            exit 0
+          fi
           # Periodic/bootstrap reconciliation is diagnostic-only. A delayed
           # event must not dispatch recovery for a different, newer run.
           if [ "$EVENT_NAME" != "workflow_dispatch" ]; then
@@ -181,6 +243,21 @@ jobs:
           fi
           expected_commit="$(jq -r '.headSha' diagnostics/pages-latest-status.json)"
           [[ "$expected_commit" =~ ^[0-9a-f]{40}$ ]]
+          # Compare the exact deployed inputs before any network capture.
+          # A different HEAD is fine for unrelated/diagnostic commits, but
+          # an older deployment cannot verify a newer article or company scope.
+          if ! git cat-file -e "${expected_commit}^{commit}" 2>/dev/null || \
+             ! git merge-base --is-ancestor "$expected_commit" HEAD; then
+            echo "Display observation deferred: deployed commit is not a known main ancestor."
+            exit 0
+          fi
+          if ! git diff --quiet "$expected_commit" HEAD -- \
+              public/data/articles.json config/user_tracking.json config/company_registry.json || \
+             ! git diff --quiet HEAD -- \
+              public/data/articles.json config/user_tracking.json config/company_registry.json; then
+            echo "Display observation deferred: deployed article or company-scope inputs differ from current checkout."
+            exit 0
+          fi
           # The live site belongs to the observed Pages run, which can predate
           # this checkout's diagnostic-only commits. Never substitute HEAD.
           echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
