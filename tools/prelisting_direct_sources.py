@@ -70,12 +70,10 @@ def _document_policy(spec):
     return policy
 
 
-def reviewed_document_robots_allowed(url):
-    """No redirects, credentials or TLS bypass; fail closed on uncertainty."""
-    if url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
-        return False
+def _reviewed_document_robots_attempt(url):
     parts = urlsplit(url)
     robots_url = f"https://{parts.netloc}/robots.txt"
+    receipt = {"allowed": False, "reason": "transport-unverified", "http": None, "curlExit": None}
     try:
         proc = subprocess.run(
             ["curl", "--silent", "--show-error", "--proto", "=https",
@@ -83,18 +81,50 @@ def reviewed_document_robots_allowed(url):
              "--write-out", "\n%{http_code}\t%{content_type}", robots_url],
             capture_output=True, check=False, timeout=12)
         body, separator, tail = proc.stdout.rpartition(b"\n")
-        status, _, content_type = tail.partition(b"\t")
-        if proc.returncode or not separator or len(body) > 262144:
-            return False
+        status, tab, content_type = tail.partition(b"\t")
+        receipt["curlExit"] = proc.returncode
+        if separator and tab and re.fullmatch(rb"[0-9]{3}", status):
+            receipt["http"] = status.decode("ascii")
+        if proc.returncode:
+            return receipt
+        if not receipt["http"] or len(body) > 262144:
+            return {**receipt, "reason": "response-unverified"}
         if status in {b"404", b"410"}:
-            return True
-        if status != b"200" or not content_type.lower().startswith(b"text/plain"):
-            return False
+            return {**receipt, "allowed": True, "reason": "robots-not-found"}
+        if status != b"200":
+            return {**receipt, "reason": "http-not-eligible"}
+        if not content_type.lower().startswith(b"text/plain"):
+            return {**receipt, "reason": "content-type-unverified"}
         parser = RobotFileParser()
         parser.parse(body.decode("utf-8", errors="strict").splitlines())
-        return parser.can_fetch("curl", url) and parser.can_fetch("*", url)
-    except (OSError, subprocess.TimeoutExpired, UnicodeError, ValueError):
-        return False
+        allowed = parser.can_fetch("curl", url) and parser.can_fetch("*", url)
+        return {**receipt, "allowed": allowed, "reason": "robots-allowed" if allowed else "robots-disallowed"}
+    except subprocess.TimeoutExpired:
+        return {**receipt, "reason": "subprocess-timeout"}
+    except (UnicodeError, ValueError):
+        return {**receipt, "reason": "response-unverified"}
+    except OSError:
+        return receipt
+
+
+def reviewed_document_robots_check(url, *, sleep=time.sleep):
+    """Exact reviewed URLs only; one bounded retry of pre-response network errors."""
+    if url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
+        return {"allowed": False, "reason": "unreviewed-url", "attempts": []}
+    first = _reviewed_document_robots_attempt(url)
+    attempts = [first]
+    # Never retry an HTTP response, a TLS verification error, or a disallow.
+    if (first["http"] == "000" and first["curlExit"] in {6, 7, 28, 52, 56}
+            and first["reason"] == "transport-unverified"):
+        sleep(1)
+        attempts.append(_reviewed_document_robots_attempt(url))
+    last = attempts[-1]
+    return {"allowed": last["allowed"], "reason": last["reason"], "attempts": attempts}
+
+
+def reviewed_document_robots_allowed(url):
+    """Compatibility boolean; uncertainty still prevents document access."""
+    return reviewed_document_robots_check(url)["allowed"] is True
 
 
 def verify_reviewed_document(spec, html, day):
@@ -175,7 +205,11 @@ def collect_reviewed_document(spec, day, *, ledger, get, robots):
     if not 0 <= (day - date.fromisoformat(policy["publishedAt"])).days <= 45:
         return finish([], status="skipped", reviewedDocumentWindowEnded=True, discoveryComplete=True)
     status["discovered"] = 1
-    if robots(policy["url"]) is not True:
+    permission = robots(policy["url"])
+    if isinstance(permission, dict):
+        status["robotsCheck"] = permission
+        permission = permission.get("allowed")
+    if permission is not True:
         return finish([], status="error", failed=1, error="reviewed-document-robots-unverified-or-disallowed")
     status.update(robotsAllowed=True, scanned=1, detailAttempted=1)
     html, receipt = get(policy["url"])
@@ -409,7 +443,7 @@ def _raw(ledger, spec, ordinal, row, decision, article=None, fetched=None):
 
 
 def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep,
-                robots=reviewed_document_robots_allowed):
+                robots=reviewed_document_robots_check):
     if spec.get("family") == "reviewed-document":
         return collect_reviewed_document(spec, day, ledger=ledger, get=get, robots=robots)
     started_at = utc_now()
@@ -535,6 +569,9 @@ def crawl_all(*, ledger=None, specs=None, day=None, get=expanded.fetch, sleep=ti
                     "adapter": "prelisting-direct-v1", "status": "error", "error": error,
                     "discoveryComplete": False, "accepted": 0, "failed": 1,
                     "lastAttemptAt": utc_now(), "platform": "官方网站"})
-            print(json.dumps({"source": spec["id"], "status": statuses[-1]["status"],
-                              "accepted": statuses[-1]["accepted"]}, ensure_ascii=False), file=sys.stderr)
+            log_row = {"source": spec["id"], "status": statuses[-1]["status"],
+                       "accepted": statuses[-1]["accepted"]}
+            if "robotsCheck" in statuses[-1]:
+                log_row["robotsCheck"] = statuses[-1]["robotsCheck"]
+            print(json.dumps(log_row, ensure_ascii=False), file=sys.stderr)
     return sorted(articles, key=lambda r: r["id"]), sorted(statuses, key=lambda r: r["id"]), errors

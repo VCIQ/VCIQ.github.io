@@ -1,11 +1,31 @@
 "use client";
 
 import { Copy, ExternalLink, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { QRCodeSVG } from "qrcode.react";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { isNonDurableWeChatArticleUrl } from "@/lib/wechat-link-policy";
+
+// Keep the encoder out of the initial page load; the share listener remains eager.
+const QRCodeSVG = lazy(() =>
+  import("qrcode.react").then((module) => ({ default: module.QRCodeSVG })),
+);
+
+class ShareQrBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? (
+      <p className="wechat-share-qr-status" role="status">
+        二维码加载失败，可复制原始链接。
+      </p>
+    ) : this.props.children;
+  }
+}
 
 type ShareTarget = {
   title: string;
@@ -211,13 +231,21 @@ export function WechatShareCompat() {
             ) : (
               <>
                 <div>
-                  <QRCodeSVG
-                    value={target.url}
-                    size={212}
-                    level="M"
-                    includeMargin
-                    title={`微信扫码打开：${target.title}`}
-                  />
+                  <ShareQrBoundary key={target.url}>
+                    <Suspense
+                      fallback={
+                        <p className="wechat-share-qr-status" role="status">二维码加载中…</p>
+                      }
+                    >
+                      <QRCodeSVG
+                        value={target.url}
+                        size={212}
+                        level="M"
+                        includeMargin
+                        title={`微信扫码打开：${target.title}`}
+                      />
+                    </Suspense>
+                  </ShareQrBoundary>
                 </div>
                 <strong>手机微信扫码</strong>
                 <p>扫码后直接打开原始情报，再通过微信右上角菜单发送给朋友或分享到朋友圈。</p>
@@ -326,6 +354,14 @@ export function WechatShareCompat() {
           display: block;
           max-width: 100%;
           height: auto;
+        }
+
+        .wechat-share-qr .wechat-share-qr-status {
+          display: grid;
+          place-items: center;
+          width: 212px;
+          min-height: 212px;
+          color: #4b5563;
         }
 
         .wechat-share-qr strong {
