@@ -524,8 +524,19 @@ def fetch_document_with_system_tls(url):
     body, delim, trailer = result.stdout.rpartition(b"\n")
     http_status, tab, mime = trailer.partition(b"\t")
     accepted_types = (b"text/html", b"application/xhtml+xml", b"text/plain", b"text/markdown")
+    # The reviewed CLS document serves an HTML page without a Content-Type.
+    # Only this exact allowlisted publisher URL may pass on a visible HTML
+    # signature; source-specific title, date and body gates remain mandatory.
+    explicitly_reviewed_cls = any(
+        spec["url"] == url and spec["parser"] == "cls" for spec in EVIDENCE)
+    html_prefix = body[:512].lstrip().lower()
+    cls_html_without_mime = (mime == b"" and explicitly_reviewed_cls
+                             and html_prefix.startswith(b"<!doctype html>")
+                             and b"<html" in html_prefix)
+    valid_mime = (any(mime.lower().startswith(value) for value in accepted_types)
+                  or cls_html_without_mime)
     if (result.returncode or not delim or not tab or http_status != b"200"
-            or not any(mime.lower().startswith(value) for value in accepted_types)
+            or not valid_mime
             or not body or len(body) > MAX_BYTES):
         raise ConnectionError("verified system TLS evidence response rejected")
     match = re.search(rb"charset\s*=\s*['\"]?([A-Za-z0-9_.-]+)", mime, re.IGNORECASE)
