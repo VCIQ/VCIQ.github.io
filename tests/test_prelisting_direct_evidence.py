@@ -1,5 +1,9 @@
 import unittest
 import json
+import ssl
+import subprocess
+from urllib.error import URLError
+from unittest.mock import Mock, patch
 
 from tools import audit_prelisting_direct_evidence as pilot
 
@@ -41,6 +45,44 @@ class DirectEvidencePilotTests(unittest.TestCase):
         row = pilot.observe(pilot.EVIDENCE[0], fail)
         self.assertEqual(row["status"], "fetch-error")
         self.assertNotIn("sourceDate", row)
+
+    def test_certificate_only_system_tls_fallback_is_scoped_and_verified(self):
+        url = pilot.EVIDENCE[3]["url"]
+        opener = Mock()
+        opener.open.side_effect = URLError(ssl.SSLCertVerificationError("untrusted python CA"))
+        completed = subprocess.CompletedProcess(
+            [], 0, stdout=b"<html>reviewed</html>\n200\ttext/html; charset=utf-8", stderr=b"")
+        with patch.object(pilot, "build_opener", return_value=opener), \
+             patch.object(pilot.subprocess, "run", return_value=completed) as curl:
+            self.assertEqual(pilot.fetch_document(url), "<html>reviewed</html>")
+            argv = curl.call_args.args[0]
+            self.assertEqual(argv[-1], url)
+            self.assertIn("--proto", argv)
+            self.assertIn("=https", argv)
+            self.assertIn("--max-filesize", argv)
+            self.assertNotIn("--location", argv)
+            self.assertNotIn("--insecure", argv)
+            self.assertNotIn("-k", argv)
+
+    def test_other_transport_failure_never_uses_fallback(self):
+        url = pilot.EVIDENCE[3]["url"]
+        opener = Mock()
+        opener.open.side_effect = URLError("HTTP 403")
+        with patch.object(pilot, "build_opener", return_value=opener), \
+             patch.object(pilot.subprocess, "run") as curl:
+            with self.assertRaises(URLError):
+                pilot.fetch_document(url)
+            curl.assert_not_called()
+
+    def test_bad_system_tls_response_and_unknown_url_are_rejected(self):
+        url = pilot.EVIDENCE[3]["url"]
+        with self.assertRaises(ValueError):
+            pilot.fetch_document_with_system_tls("https://example.com/nonreviewed")
+        completed = subprocess.CompletedProcess(
+            [], 0, stdout=b"redirect\n302\ttext/html", stderr=b"")
+        with patch.object(pilot.subprocess, "run", return_value=completed):
+            with self.assertRaises(ConnectionError):
+                pilot.fetch_document_with_system_tls(url)
 
     def test_inventory_uses_exact_names_not_keyword_matches(self):
         config = pilot.tracking.load_tracking()

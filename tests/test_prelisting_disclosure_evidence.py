@@ -1,5 +1,9 @@
 import hashlib
+import ssl
+import subprocess
 import unittest
+from unittest.mock import Mock, patch
+from urllib.error import URLError
 
 from tools import audit_prelisting_disclosure_evidence as pilot
 
@@ -31,7 +35,48 @@ class DisclosureEvidenceTests(unittest.TestCase):
         self.assertEqual(row["status"], "invalid-or-oversized-pdf")
         def fail(_):
             raise TimeoutError()
-        self.assertEqual(pilot.observe(self.doc, fail)["status"], "fetch-error")
+        failed = pilot.observe(self.doc, fail)
+        self.assertEqual(failed["status"], "fetch-error")
+        self.assertEqual(failed["transportFailureClass"], "timeout")
+        self.assertNotIn("priorPageReviewedFacts", failed)
+
+    def test_transport_failure_is_safe_and_categorized(self):
+        exc = URLError(ssl.SSLCertVerificationError("private connection details"))
+        row = pilot.observe(self.doc, lambda _: (_ for _ in ()).throw(exc))
+        self.assertEqual(row["transportFailureClass"], "tls_certificate_verification")
+        self.assertEqual(row["causeType"], "SSLCertVerificationError")
+        self.assertNotIn("private connection details", repr(row))
+
+    def test_certificate_only_fallback_preserves_tls_and_document_scope(self):
+        opener = Mock()
+        opener.open.side_effect = URLError(ssl.SSLCertVerificationError("untrusted python CA"))
+        completed = subprocess.CompletedProcess([], 0, stdout=self.data + b"\n200\tapplication/pdf", stderr=b"")
+        with patch.object(pilot, "build_opener", return_value=opener), \
+             patch.object(pilot.subprocess, "run", return_value=completed) as curl:
+            self.assertEqual(pilot.fetch_pdf(self.doc["url"]), self.data)
+            args = curl.call_args.args[0]
+            self.assertIn("--proto", args)
+            self.assertIn("=https", args)
+            self.assertIn("--max-filesize", args)
+            self.assertEqual(args[-1], self.doc["url"])
+            self.assertNotIn("--location", args)
+            self.assertNotIn("--insecure", args)
+            self.assertNotIn("-k", args)
+
+    def test_no_fallback_for_non_certificate_failures(self):
+        opener = Mock()
+        opener.open.side_effect = URLError("HTTP 403 forbidden")
+        with patch.object(pilot, "build_opener", return_value=opener), \
+             patch.object(pilot.subprocess, "run") as curl:
+            with self.assertRaises(URLError):
+                pilot.fetch_pdf(self.doc["url"])
+            curl.assert_not_called()
+
+    def test_bad_fallback_response_never_yields_pdf_evidence(self):
+        completed = subprocess.CompletedProcess([], 0, stdout=self.data + b"\n302\tapplication/pdf", stderr=b"")
+        with patch.object(pilot.subprocess, "run", return_value=completed):
+            with self.assertRaises(ConnectionError):
+                pilot.fetch_pdf_with_system_tls(self.doc["url"])
 
     def test_publication_signature_and_transaction_dates_are_separate(self):
         docs = {r["sourceId"]: r for r in pilot.DOCUMENTS}

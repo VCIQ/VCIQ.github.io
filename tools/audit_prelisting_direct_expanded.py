@@ -242,6 +242,23 @@ def verify(kind, row, html, as_of):
             "dateEvidence": "index_and_detail" if row.get("indexDate") else "detail_only"}
 
 
+def transport_failure_class(curl_exit, http_code):
+    """Diagnostic labels only; leave all existing fetch/publication gates intact."""
+    if curl_exit in {51, 60, 77, 83}:
+        return "tls_certificate_verification"
+    if curl_exit in {35, 58, 59, 90, 91}:
+        return "tls_handshake_or_identity"
+    if curl_exit == 28:
+        return "timeout"
+    if curl_exit == 6:
+        return "dns_resolution"
+    if curl_exit == 7:
+        return "connection"
+    if curl_exit:
+        return "other_curl_failure"
+    return "http_status" if http_code != "200" else "invalid_or_oversized_response"
+
+
 def fetch(url):
     # No redirects, no TLS bypass, no credentials; bounded response and timeout.
     try:
@@ -256,13 +273,16 @@ def fetch(url):
         if http in {"403", "429"}:
             return None, {**result, "status": "access_limited"}
         if p.returncode or http != "200" or len(raw) > MAX_BYTES or "html" not in ctype.lower():
-            return None, {**result, "status": "fetch_error"}
+            return None, {**result, "status": "fetch_error",
+                          "transportFailureClass": transport_failure_class(p.returncode, http)}
         try:
             return raw.decode("utf-8", errors="strict"), {**result, "status": "ok"}
         except UnicodeError:
             return None, {**result, "status": "decode_error"}
-    except (OSError, subprocess.TimeoutExpired):
-        return None, {"status": "fetch_error", "http": "unknown"}
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return None, {"status": "fetch_error", "http": "unknown",
+                      "transportFailureClass": "timeout" if isinstance(exc, subprocess.TimeoutExpired)
+                      else "local_process_error"}
 
 
 def run_site(kind, as_of, get=fetch, sleep=time.sleep):
@@ -273,6 +293,12 @@ def run_site(kind, as_of, get=fetch, sleep=time.sleep):
         return {**out, "status": receipt["status"]}
     rows, stats = discover(kind, html, as_of)
     out.update(stats)
+    out["currentWindowFinding"] = (
+        "all_scoped_index_dates_outside_window"
+        if (stats["scopedDetailUrls"] > 0
+            and stats["indexOutsideWindow"] == stats["scopedDetailUrls"])
+        else "details_required_for_recency" if rows
+        else "index_uncertain")
     failures = 0
     for row in rows:
         if failures >= 2:
@@ -291,6 +317,7 @@ def run_site(kind, as_of, get=fetch, sleep=time.sleep):
                      "partial" if stats["indexDateConflict"] or stats["omittedByLimit"]
                      or any(a["status"] not in acceptable for a in out["articles"])
                      else "complete_bounded_scan")
+    out["recentReviewCandidateCount"] = sum(a["status"] == "review_candidate" for a in out["articles"])
     return out
 
 
@@ -401,6 +428,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(stats["omittedByLimit"], 19 - MAX_DETAILS)
         got = run_site("renshine", self.day, lambda u: ("<html>empty</html>", {"status": "ok"}), lambda _: None)
         self.assertEqual(got["status"], "uncertain_empty_index")
+
+    def test_renshine_historical_index_is_not_recent_coverage(self):
+        listing = ('<div class="list"><a href="/article/detail?id=91">'
+                   '2026-08-20 仁烁光能动态</a></div>')
+        got = run_site("renshine", self.day,
+                       lambda _: (listing, {"status": "ok", "http": "200"}), lambda _: None)
+        self.assertEqual(got["status"], "complete_bounded_scan")
+        self.assertEqual(got["currentWindowFinding"], "all_scoped_index_dates_outside_window")
+        self.assertEqual(got["recentReviewCandidateCount"], 0)
+        self.assertEqual(got["indexOutsideWindow"], 1)
+
+    def test_transport_diagnostic_preserves_existing_fetch_statuses(self):
+        self.assertEqual(transport_failure_class(60, "000"), "tls_certificate_verification")
+        self.assertEqual(transport_failure_class(35, "000"), "tls_handshake_or_identity")
+        self.assertEqual(transport_failure_class(28, "000"), "timeout")
+        self.assertEqual(transport_failure_class(0, "500"), "http_status")
 
 
 def main():

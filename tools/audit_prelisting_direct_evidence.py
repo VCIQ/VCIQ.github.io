@@ -10,9 +10,12 @@ import argparse
 import hashlib
 import json
 import re
+import ssl
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -491,11 +494,43 @@ def fetch_document(url):
         raise ValueError("unreviewed evidence URL")
     opener = build_opener(SameDocumentRedirect(url))
     request = Request(url, headers={"User-Agent": transport.BROWSER_USER_AGENT})
-    with opener.open(request, timeout=8) as response:
-        payload = response.read(MAX_BYTES + 1)
-        if len(payload) > MAX_BYTES:
-            raise ValueError("evidence response exceeds byte budget")
-        return transport.decode_public_bytes(payload, url, response.headers.get_content_charset())
+    try:
+        with opener.open(request, timeout=8) as response:
+            payload = response.read(MAX_BYTES + 1)
+            if len(payload) > MAX_BYTES:
+                raise ValueError("evidence response exceeds byte budget")
+            return transport.decode_public_bytes(payload, url, response.headers.get_content_charset())
+    except URLError as exc:
+        # Mac Python may lack the system certificate roots; system curl still
+        # validates TLS. Do not retry HTTP, proxy, DNS or other failures.
+        if not isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise
+        return fetch_document_with_system_tls(url)
+
+
+def fetch_document_with_system_tls(url):
+    """Read exact reviewed documents with verified HTTPS, without redirects."""
+    if url not in {row["url"] for row in EVIDENCE}:
+        raise ValueError("unreviewed evidence URL")
+    try:
+        result = subprocess.run(
+            ["curl", "--silent", "--show-error", "--compressed",
+             "--proto", "=https", "--connect-timeout", "5", "--max-time", "12",
+             "--max-filesize", str(MAX_BYTES), "--user-agent", transport.BROWSER_USER_AGENT,
+             "--write-out", "\n%{http_code}\t%{content_type}", url],
+            capture_output=True, check=False, timeout=15)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ConnectionError("verified system TLS evidence transport unavailable") from exc
+    body, delim, trailer = result.stdout.rpartition(b"\n")
+    http_status, tab, mime = trailer.partition(b"\t")
+    accepted_types = (b"text/html", b"application/xhtml+xml", b"text/plain", b"text/markdown")
+    if (result.returncode or not delim or not tab or http_status != b"200"
+            or not any(mime.lower().startswith(value) for value in accepted_types)
+            or not body or len(body) > MAX_BYTES):
+        raise ConnectionError("verified system TLS evidence response rejected")
+    match = re.search(rb"charset\s*=\s*['\"]?([A-Za-z0-9_.-]+)", mime, re.IGNORECASE)
+    header_charset = match.group(1).decode("ascii") if match else None
+    return transport.decode_public_bytes(body, url, header_charset)
 
 
 def observe(spec, fetch):
