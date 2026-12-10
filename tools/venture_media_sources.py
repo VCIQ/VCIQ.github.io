@@ -457,6 +457,11 @@ def _contains_term(text: str, term: str) -> bool:
     # ASCII names retain word boundaries, so OpenAI does not match OpenAIFake.
     if re.search(r"[\u3400-\u9fff]", term):
         text, term = re.sub(r"\s+", "", text), re.sub(r"\s+", "", term)
+    # Observed false discovery on a Deep Medical financing article: the
+    # ordinary phrase 加速显微镜 contains 速显微 but does not name the company.
+    # Mask only this reviewed collision, retaining any separate company mention.
+    if term == "速显微":
+        text = text.replace("加速显微镜", " ")
     left = r"(?<![a-z0-9_])" if term[0].isascii() and term[0].isalnum() else ""
     right = r"(?![a-z0-9_])" if term[-1].isascii() and term[-1].isalnum() else ""
     return bool(re.search(left + re.escape(term) + right, text))

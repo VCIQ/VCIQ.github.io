@@ -10,6 +10,47 @@ from test_venture_media_pedaily_sector import (
 )
 
 class MultiSectorTests(unittest.TestCase):
+    def test_observed_microscope_phrase_is_not_company_attribution(self):
+        company = {"company": "速显微", "aliases": []}
+        false_title = "深度医疗完成近亿元B轮融资，加速显微镜手术机器人多适应症临床与海外拓展"
+        false_body = "深度医疗宣布完成融资，将加速显微镜手术机器人研发及市场拓展。" * 8
+        true_title = "速显微科技发布新产品，加速显微镜技术研发"
+        true_body = "速显微科技发布新产品并介绍研发进展，将加速显微镜相关技术创新。" * 8
+        day = date(2026, 12, 10)
+        url = HOME + "202612/580001.shtml"
+        for title in (false_title, false_title.replace("加速显微镜", "加速 显微 镜")):
+            with self.subTest(title=title):
+                self.assertFalse(runtime._mentions(title, company))
+                fields = {"url": url, "publisher": "pedaily", "title": title,
+                          "body": false_body, "publishedAt": "2026-12-04"}
+                self.assertEqual(strict.evaluate_watchlist_candidate(fields, [company], day)["reason"],
+                                 "watchlist_title_missing")
+        self.assertTrue(runtime._mentions(true_title, company))
+        fields = {"url": url, "publisher": "pedaily", "title": true_title,
+                  "body": false_body, "publishedAt": "2026-12-04"}
+        self.assertEqual(strict.evaluate_watchlist_candidate(fields, [company], day)["reason"],
+                         "watchlist_body_missing")
+        fields["body"] = true_body
+        result = strict.evaluate_watchlist_candidate(fields, [company], day)
+        self.assertTrue(result["eligible"])
+        self.assertEqual([m["company"] for m in result["matches"]], ["速显微"])
+        # A separate true mention must survive even when the collision comes first.
+        self.assertTrue(runtime._mentions("加速显微镜创新，速显微科技发布新品", company))
+
+    def test_false_microscope_title_spends_no_detail_budget(self):
+        false_url = HOME + "202612/580001.shtml"
+        pages = {HOME: link(false_url, "深度医疗融资，加速显微镜机器人研发")}
+        pages.update({root: "<div>no more</div>" for root in strict.PEDAILY_SECTOR_ROOTS})
+        transport = FakeTransport(pages)
+        audit = []
+        rows, receipt = runtime.collect_verified_documents(
+            SPEC, Crawler, [{"company": "速显微", "aliases": []}], transport,
+            date(2026, 12, 10), audit=lambda *a, **k: audit.append(a[4]), clock=lambda: 0)
+        self.assertEqual(rows, [])
+        self.assertEqual(receipt["detailAttempts"], 0)
+        self.assertEqual(audit, ["no-watchlist-title-mention"])
+        self.assertNotIn(false_url, transport.calls)
+
     def test_only_exact_observed_category_next_links(self):
         for root in strict.PEDAILY_SECTOR_ROOTS:
             with self.subTest(root=root):

@@ -55,6 +55,9 @@ def _mentions(title: str, company: dict) -> bool:
                 r"(?<![a-z0-9_])" + re.escape(term) + r"(?![a-z0-9_])", value
             ):
                 return True
+        elif term == "速显微":
+            if strict._contains_term(value, term):
+                return True
         elif term in value:
             return True
     return False
