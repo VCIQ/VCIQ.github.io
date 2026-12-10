@@ -252,3 +252,87 @@ test("a missing route manifest remains unknown rather than declaring 42 official
   assert.equal(view.officialConnectedCount, null);
   assert.ok(view.rows.every((row) => row.officialConnected === null && row.officialStatus === "官网接入待核验"));
 });
+
+function addQuality(data: ReturnType<typeof fixture>, buckets = { irrelevantOnlyCount: 0, belowMinimumOnlyCount: 2, bothCount: 0, unknownCount: 1 }) {
+  const current = addStage(data).currentRun;
+  const total = Object.values(buckets).reduce((a, b) => a + b, 0);
+  const stages = Object.fromEntries([
+    "source-quarantine", "wechat-link-policy", "source-window-preservation",
+    "source-policy", "classification-repair", "classification-and-publication",
+    "tracking-quality", "article-publication-gate", "canonical-url-dedup",
+    "snapshot-url-dedup", "title-dedup", "event-dedup",
+    "adaptive-source-retention", "capacity-retention", "unknown",
+  ].map((key) => [key, key === "tracking-quality" ? total : 0]));
+  const quality = {
+    scope: "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+    counts: { ...buckets } as Record<string, unknown>,
+  };
+  const removal = { scope: "first-observed-crawler-stage-loss-not-rejection-cause", counts: stages as Record<string, unknown> };
+  const disposition = {
+    scope: "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+    acceptedIdentityCount: total + 1, retainedIdentityCount: 1, retainedAsOriginalCompanyCount: 1,
+    retainedElsewhereOrUnattributedCount: 0, deduplicatedIdentityCount: 0,
+    deduplicatedToOriginalCompanyCount: 0, deduplicatedElsewhereOrUnattributedCount: 0,
+    notRetainedByCrawlerCount: total, removedDownstreamOrIdentityChangedCount: 0,
+  };
+  Object.assign(current, {
+    crawlAcceptedCount: total + 1, retainedCount: 1, candidateDisposition: disposition,
+    crawlerRemovalStages: removal, trackingQualityReasonCounts: quality,
+  });
+  return { current, quality, removal, disposition };
+}
+
+test("quality reasons are exact only when all three public projections conserve counts", () => {
+  const data = fixture(); addQuality(data);
+  const view = buildPrelistingCollectionSummary(data);
+  assert.deepEqual(view.rows[0].qualityReasons, {
+    total: 3, belowMinimumOnlyCount: 2, irrelevantOnlyCount: 0, bothCount: 0, unknownCount: 1,
+  });
+  assert.equal(view.rows[0].retained.value, 1);
+  assert.equal(view.rows[0].snapshotRetained.value, 2);
+  assert.equal(view.rows[0].displayed.value, 1);
+  assert.ok(view.rows.slice(1).every((row) => row.qualityReasons === null));
+});
+
+test("verified zero differs from unavailable or stale evidence", () => {
+  const data = fixture();
+  addQuality(data, { irrelevantOnlyCount: 0, belowMinimumOnlyCount: 0, bothCount: 0, unknownCount: 0 });
+  assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons?.total, 0);
+  data.publicSummary.summary.currentRunLedgerBound = false;
+  assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons, null);
+  data.publicSummary.summary.currentRunLedgerBound = true;
+  data.articlesSha256 = "b".repeat(64);
+  assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons, null);
+});
+
+test("invalid scopes, missing fields, numeric coercion, private fields and conservation failures stay unknown", () => {
+  for (const change of [
+    (x: ReturnType<typeof addQuality>) => { x.quality.scope = "wrong"; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.belowMinimumOnlyCount = "2"; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.unknownCount = -1; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.bothCount = true; },
+    (x: ReturnType<typeof addQuality>) => { delete x.quality.counts.unknownCount; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.privateField = "never project"; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.belowMinimumOnlyCount = 3; },
+    (x: ReturnType<typeof addQuality>) => { x.quality.counts.unknownCount = Number.MAX_SAFE_INTEGER; },
+    (x: ReturnType<typeof addQuality>) => { x.removal.scope = "wrong"; },
+    (x: ReturnType<typeof addQuality>) => { x.removal.counts["capacity-retention"] = 1; },
+    (x: ReturnType<typeof addQuality>) => { x.removal.counts["tracking-quality"] = 4; },
+    (x: ReturnType<typeof addQuality>) => { x.disposition.notRetainedByCrawlerCount = 4; },
+    (x: ReturnType<typeof addQuality>) => { x.current.crawlAcceptedCount = 5; },
+  ]) {
+    const data = fixture(); const x = addQuality(data); change(x);
+    assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons, null);
+  }
+});
+
+test("row binding and company snapshot verification must hold for quality reasons", () => {
+  const data = fixture(); addQuality(data);
+  data.publicSummary.companies[0].verification.currentRunBound = false;
+  assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons, null);
+  data.publicSummary.companies[0].verification.currentRunBound = true;
+  data.publicSummary.companies[0].snapshotRetainedCount = 1;
+  assert.equal(buildPrelistingCollectionSummary(data).rows[0].qualityReasons, null);
+  assert.equal(buildPrelistingCollectionSummary(data).rows.length, 42);
+});
+
