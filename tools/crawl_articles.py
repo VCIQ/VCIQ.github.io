@@ -1649,6 +1649,22 @@ def _crawl_config_source(
     spec: dict[str, Any], user_agent: str
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     started = time.monotonic()
+    if spec.get("adapter") == "cena_official_rss":
+        try:
+            from . import cena_official_rss
+        except ImportError:
+            import cena_official_rss
+        articles, scanned, reasons = cena_official_rss.collect(
+            spec, user_agent, make_article=_external_article,
+            infer_sector=infer_sector, audit=article_candidate_ledger.record_raw,
+        )
+        status = _status(
+            spec["id"], spec["name"], "ok" if articles else "empty",
+            scanned, len(articles), platform=spec["platform"],
+        )
+        status["rssRawEntries"] = scanned
+        status["rssAdmissionCounts"] = reasons
+        return articles, status
     body = fetch_text(spec["url"], user_agent)
     raw_feed_entries: int | None = None
     if spec.get("adapter") == "sina_json":

@@ -362,9 +362,35 @@ def cluster_tracking_articles(
     if ACTIVE.get() is not None:
         rank = lambda row: (*publication_priority(row), *_article_rank(row), row.get("id", ""))
     ranked = sorted(accepted, key=rank, reverse=True)
+    # The CENA canary is an ordinary media source, so the historical
+    # user-source-only predicate would miss otherwise matching media reports.
+    # Hold only this source's duplicate; never merge or remove another source
+    # on its behalf, and keep the existing rule for all other pairs.
+    cena_source_id = "cena-official-rss"
+    cena_held = 0
+    if any(_source_id(row) == cena_source_id for row in ranked):
+        other_by_sector: dict[str, list[tuple[dict[str, Any], tuple]]] = {}
+        for row in ranked:
+            if _source_id(row) != cena_source_id:
+                features = _event_features(row)
+                other_by_sector.setdefault(features[1], []).append((row, features))
+        remaining = []
+        for row in ranked:
+            if _source_id(row) == cena_source_id:
+                features = _event_features(row)
+                # A missing date must not become positive duplicate evidence.
+                match = next((candidate for candidate, other in other_by_sector.get(features[1], [])
+                              if features[2] is not None and other[2] is not None
+                              and _same_event_features((True, *features[1:]), other)), None)
+                if match is not None:
+                    record_duplicate(row, match)
+                    cena_held += 1
+                    continue
+            remaining.append(row)
+        ranked = remaining
     representatives: list[dict[str, Any]] = []
     by_sector: dict[str, list[tuple[dict[str, Any], tuple]]] = {}
-    clustered = 0
+    clustered = cena_held
     for article in ranked:
         features = _event_features(article)
         # The original predicate cannot match across sectors. Retain the
