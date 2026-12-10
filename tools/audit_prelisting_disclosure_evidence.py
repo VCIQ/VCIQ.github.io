@@ -10,9 +10,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import socket
+import ssl
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 
 try:
@@ -92,10 +96,64 @@ def fetch_pdf(url):
         raise ValueError("unreviewed disclosure URL")
     opener = build_opener(SameDocumentRedirect(url))
     request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/pdf"})
-    with opener.open(request, timeout=10) as response:
-        if response.geturl() != url:
-            raise ValueError("unexpected disclosure URL")
-        return response.read(MAX_BYTES + 1)
+    try:
+        with opener.open(request, timeout=10) as response:
+            if response.geturl() != url:
+                raise ValueError("unexpected disclosure URL")
+            return response.read(MAX_BYTES + 1)
+    except URLError as exc:
+        # Python on some Macs lacks the system trust store. System curl still
+        # verifies the peer certificate; do not fall back for 403/429, DNS,
+        # proxy, handshake, HTTP, or any unrelated failure. Never use -k.
+        if not isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise
+        return fetch_pdf_with_system_tls(url)
+
+
+def fetch_pdf_with_system_tls(url):
+    """Bounded same-document curl GET with independent, verified system TLS."""
+    if url not in {document["url"] for document in DOCUMENTS}:
+        raise ValueError("unreviewed disclosure URL")
+    try:
+        run = subprocess.run([
+            "curl", "--silent", "--show-error", "--proto", "=https",
+            "--connect-timeout", "5", "--max-time", "12",
+            "--max-filesize", str(MAX_BYTES),
+            "--user-agent", "Mozilla/5.0", "--header", "Accept: application/pdf",
+            "--write-out", "\n%{http_code}\t%{content_type}", url,
+        ], capture_output=True, timeout=15, check=False)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ConnectionError("verified system TLS transport unavailable") from exc
+    payload, delim, trailer = run.stdout.rpartition(b"\n")
+    status, tab, content_type = trailer.partition(b"\t")
+    if (run.returncode != 0 or not delim or not tab or status != b"200"
+            or b"application/pdf" not in content_type.lower()
+            or not payload.startswith(b"%PDF-") or len(payload) > MAX_BYTES):
+        raise ConnectionError("verified system TLS document fetch rejected")
+    # Do not follow redirects, do not add credentials or cookies, and never
+    # waive the independent pinned fingerprint check in observe().
+    return payload
+
+
+def transport_failure(exc):
+    """Safe error classes only: never emit proxy URLs, request headers or error text."""
+    cause = exc.reason if isinstance(exc, URLError) else exc
+    if isinstance(cause, ssl.SSLCertVerificationError):
+        category = "tls_certificate_verification"
+    elif isinstance(cause, ssl.SSLError):
+        category = "tls_handshake"
+    elif isinstance(cause, (TimeoutError, socket.timeout)):
+        category = "timeout"
+    elif isinstance(cause, socket.gaierror):
+        category = "dns_resolution"
+    elif isinstance(cause, HTTPError):
+        category = "http_status"
+    elif isinstance(cause, ConnectionError):
+        category = "connection"
+    else:
+        category = "other_transport_error"
+    return {"errorType": type(exc).__name__, "causeType": type(cause).__name__,
+            "transportFailureClass": category}
 
 
 def observe(document, fetch):
@@ -109,7 +167,7 @@ def observe(document, fetch):
     try:
         data = fetch(document["url"])
     except Exception as exc:
-        row.update(status="fetch-error", errorType=type(exc).__name__)
+        row.update(status="fetch-error", **transport_failure(exc))
         return row
     row["bytes"] = len(data)
     if len(data) > MAX_BYTES or not data.startswith(b"%PDF-"):

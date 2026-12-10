@@ -192,7 +192,9 @@ def _source_stage_counters(snapshot, ledger, companies):
         observed["discoveryComplete"] = row.get("discoveryComplete") if type(row.get("discoveryComplete")) is bool else None
         if row.get("scanScope") == "first-index-page-bounded":
             observed["scanScope"] = "first-index-page-bounded"
-        for field in ("scopedDetailUrls", "outsideWindow", "datedSectionCount"):
+        for field in ("scopedDetailUrls", "outsideWindow", "datedSectionCount",
+                      "indexDateMissing", "detailDateRecoveredFromUndatedIndex",
+                      "detailOutsideWindowCount"):
             if type(row.get(field)) is int and row[field] >= 0:
                 observed[field] = row[field]
         if row.get("articleEligible") is False:

@@ -88,6 +88,35 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(status["indexSummary"]["indexOutsideWindow"], 2)
         self.assertEqual([status[k] for k in ("discovered", "detailAttempted", "detailFetchSucceeded", "detailParsedAccepted", "accepted")], [0, 0, 0, 0, 0])
 
+    def test_thor_detail_date_recovery_is_not_automatic_recency(self):
+        spec = next(s for s in self.specs if s["kind"] == "thor")
+        detail_url = direct.third.scoped_url("thor", "/about/news_detail/69fab1eda723c74c0dfec468")
+        index = ('<div class="_page__news_content__2JB1z">'
+                 '<a class="_page__news_item__1H2z7" href="' + detail_url + '">'
+                 '2026-12-01 技术活动</a></div>')
+        def html(day):
+            return ('<div class="_id__details_main__1T892">'
+                    '<h3 class="_id__title__2USLj">速显微业务进展</h3>'
+                    '<div class="_id__time__7w2ez">发布日期：' + day + '</div>'
+                    '<div class="_id__text__3qBLJ">' + "速显微产品研发进展。" * 20
+                    + '</div></div>')
+        def scan(detail):
+            return direct.collect_one(spec, self.day,
+                get=lambda url: (index if url == spec["indexUrl"] else detail,
+                                 {"status": "ok", "http": "200"}),
+                sleep=lambda _: None)
+        recent, current_status = scan(html("2026/11/28"))
+        self.assertEqual(current_status["indexDateMissing"], 1)
+        self.assertEqual(current_status["detailDateRecoveredFromUndatedIndex"], 1)
+        self.assertEqual(current_status["detailOutsideWindowCount"], 0)
+        self.assertEqual(len(recent), 1)
+        self.assertEqual(recent[0]["publicationDateEvidence"]["method"], "detail_only")
+        old, historical_status = scan(html("2026/04/28"))
+        self.assertEqual(old, [])
+        self.assertEqual(historical_status["detailDateRecoveredFromUndatedIndex"], 1)
+        self.assertEqual(historical_status["detailOutsideWindowCount"], 1)
+        self.assertEqual(historical_status["accepted"], 0)
+
     def test_actual_details_have_independent_stage_counters_and_raw_identities(self):
         get, calls = self.fetcher()
         ledger = RawLedger()
