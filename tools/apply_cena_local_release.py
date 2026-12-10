@@ -18,6 +18,7 @@ from . import crawl_articles, source_evidence, article_publication_gate
 from . import article_observation, tracking_quality, snapshot_retention
 from . import enrich_tracking_snapshot, source_health_runtime
 from . import prelisting_collection_report
+from . import reviewed_rss_projection, automatic_rss_projection
 from .apply_social_reviewed_release import worktree_guard, stage_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 def load_object(raw):
-    value = json.loads(raw)
+    value = reviewed_rss_projection.strict_json(raw.decode('utf-8'))
     handoff.require(isinstance(value, dict), "invalid-release-input-object")
     return value
 
@@ -52,24 +53,17 @@ def read_inputs(root):
         before[name] = path.read_bytes()
     return before
 
-def verified_wechat_items(before):
-    result = []
-    seen = set()
-    for name, kind in (("public/data/reviewed-rss.json", "wechat-rss-reviewed"),
-                       ("public/data/automatic-rss.json", "wechat-rss-automatic")):
-        feed = load_object(before[name])
-        handoff.require(isinstance(feed.get("items"), list), "invalid-wechat-feed")
-        for item in feed["items"]:
-            handoff.require(isinstance(item, dict)
-                            and isinstance(item.get("href"), str)
-                            and isinstance(item.get("title"), str)
-                            and isinstance(item.get("publishedAt"), str),
-                            "invalid-wechat-material")
-            handoff.stamp(item["publishedAt"])
-            if item["href"] not in seen:
-                seen.add(item["href"])
-                result.append(item)
-    return result
+def verified_wechat_items(before, tracks):
+    manual = reviewed_rss_projection.validate_feed(load_object(before["public/data/reviewed-rss.json"]))
+    automatic = automatic_rss_projection.validate_feed(
+        load_object(before["public/data/automatic-rss.json"]), {track["name"] for track in tracks})
+    # Respect the existing manual override and withdrawal identity contract.
+    manual_ids = {item["id"] for item in [*manual["items"], *manual["tombstones"]]}
+    manual_urls = {reviewed_rss_projection.publication_identity_url(item["href"])
+                   for item in manual["items"]}
+    return [*manual["items"], *(item for item in automatic["items"]
+            if item["id"] not in manual_ids
+            and reviewed_rss_projection.publication_identity_url(item["href"]) not in manual_urls)]
 
 def prepare_bundle(root, packet, now):
     """Recompute only this release; do not delete or rewrite unrelated rows."""
@@ -86,12 +80,14 @@ def prepare_bundle(root, packet, now):
     tracks = enrich_tracking_snapshot.enabled_tracks(tracking)
     handoff.require(bool(tracks), "empty-tracking-config")
     handoff.require(isinstance(baseline.get("sourceStatus"), list), "invalid-baseline-status")
+    for item in packet.get("items", []) if isinstance(packet.get("items"), list) else []:
+        handoff.require(isinstance(item, dict) and reviewed_rss_projection.public_text(item.get("title"), 220) == item["title"], "noncanonical-public-title")
     accepted, report = handoff.replay(
         packet, before[ARTICLES], now, native=crawl_articles,
         source_evidence=source_evidence, publication_gate=article_publication_gate,
         observation=article_observation, tracking_quality=tracking_quality,
         retention=snapshot_retention, enabled_tracks=[x["name"] for x in tracks],
-        quarantined_ids=quarantined, wechat_items=verified_wechat_items(before),
+        quarantined_ids=quarantined, wechat_items=verified_wechat_items(before, tracks),
     )
     if not accepted:
         return before, {}, {**report, "changed": False, "published": False}
