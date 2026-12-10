@@ -181,14 +181,15 @@ def assign_track_slugs(
     for track in person_values:
         aliases = {taxonomy.normalize_term(value)
                    for value in taxonomy.name_aliases(track["name"])}
+        name_terms = normalized_terms(_matchable_name_terms(track["name"]))
         terms = (
-            *normalized_terms(_matchable_name_terms(track["name"])),
+            *name_terms,
             *normalized_terms(_unique_terms(track, "keywords", keyword_counts)),
             *normalized_terms(_unique_terms(track, "sampleCompanies", company_counts)),
             *normalized_terms(value for value in track["personSearchTerms"]
                               if person_counts[taxonomy.normalize_term(value)] == 1),
         )
-        prepared.append((track["slug"], aliases, tuple(dict.fromkeys(terms))))
+        prepared.append((track["slug"], aliases, name_terms, tuple(dict.fromkeys(terms))))
 
     for article in articles:
         social_publications.restore_reviewed_links(article, social_manifest)
@@ -209,12 +210,20 @@ def assign_track_slugs(
             if reviewed and article["company"] in enabled_company_groups.get(reviewed["trackSlug"], set()):
                 verified_group = reviewed["trackSlug"]
 
-        for slug, name_alias_keys, terms in prepared:
+        cena_metadata = article.get("sourceId") == "cena-official-rss"
+        title_text = taxonomy.normalize_term(article.get("title")) if cena_metadata else ""
+        for slug, name_alias_keys, name_terms, terms in prepared:
             direct = sector_key in name_alias_keys
             # A formally verified company route also belongs to its registered
             # watchlist, even when its name is shared with another track. This
             # never trusts prior article.trackSlugs or changes ordinary matching.
-            if direct or slug == verified_group or any(term in normalized_text for term in terms):
+            if cena_metadata:
+                # A title-only publisher handoff has no evidence for broad actor
+                # or keyword matches against its generic company/summary fields.
+                matched = direct or any(term in title_text for term in name_terms)
+            else:
+                matched = direct or slug == verified_group or any(term in normalized_text for term in terms)
+            if matched:
                 assigned.append(slug)
                 matched_counts[slug] += 1
                 if not direct:

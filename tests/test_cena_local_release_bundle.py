@@ -38,10 +38,11 @@ class CenaReleaseBundleTests(unittest.TestCase):
         existing["firstSeenAt"] = existing["lastVerifiedAt"] = observed
         existing["firstSeenEstimated"] = existing["lastVerifiedEstimated"] = False
         baseline = {
-            "schemaVersion":1,"generatedAt":observed,"articleCount":1,
+            "schemaVersion":1,"generatedAt":(self.now-timedelta(minutes=5)).isoformat(),"articleCount":1,
             "articles":[existing],
             "sourceStatus":[{"id":"fixture-existing","name":"Synthetic fixture","status":"ok","accepted":1,"scanned":1}],
-            "refreshAudit":{"mode":"frequent","pipelineCompleted":True,"completedAt":observed}
+            "refreshAudit":{"mode":"frequent","pipelineCompleted":True,"completedAt":observed},
+            "qualityGate":{"trackingQuality":{"scoredUserArticles":9,"acceptedUserArticles":4,"rejectedUserArticles":5}}
         }
         baseline = enrich_tracking_snapshot.enrich(baseline, self.tracking)
         baseline, _ = snapshot_retention.apply_retention(baseline)
@@ -88,6 +89,10 @@ class CenaReleaseBundleTests(unittest.TestCase):
         self.assertEqual(new["articleCount"],2)
         self.assertIn(old["articles"][0], new["articles"])
         self.assertEqual(old["refreshAudit"],new["refreshAudit"])
+        self.assertEqual(old["qualityGate"]["trackingQuality"],new["qualityGate"]["trackingQuality"])
+        self.assertNotEqual(old["generatedAt"],new["generatedAt"])
+        self.assertEqual({k:v["lastRun"] for k,v in old["trackCoverage"].items()},
+                         {k:v["lastRun"] for k,v in new["trackCoverage"].items()})
         self.assertIn(old["sourceStatus"][0],new["sourceStatus"])
         self.assertTrue(new["qualityGate"]["passed"])
         self.assertEqual(snapshot_retention.validate_retention(new),[])
@@ -97,6 +102,23 @@ class CenaReleaseBundleTests(unittest.TestCase):
         self.assertEqual(report["newArticleCount"],1)
         self.assertFalse(report["published"])
         self.assertFalse(report["publicationAllowed"])
+
+    def test_title_only_cena_does_not_inherit_generic_keywords(self):
+        tracks = [
+            {"slug":"ai","name":"AI / AGI","keywords":[]},
+            {"slug":"robotics","name":"机器人","keywords":[]},
+            {"slug":"humanoid","name":"人形机器人","keywords":[]},
+            {"slug":"fusion","name":"可控核聚变","keywords":["科技产业"]},
+            {"slug":"biotech","name":"生物科技","keywords":["EDA"]},
+        ]
+        ai = {"sourceId":handoff.SOURCE,"sector":"AI / AGI","title":"AI给国产EDA带来机会","company":"科技产业"}
+        robot = {"sourceId":handoff.SOURCE,"sector":"机器人","title":"人形机器人市场研究报告","company":"科技产业"}
+        ordinary = {**ai,"sourceId":"ordinary-fixture"}
+        enrich_tracking_snapshot.assign_track_slugs([ai, robot, ordinary], tracks)
+        self.assertEqual(ai["trackSlugs"],["ai"])
+        self.assertEqual(robot["trackSlugs"],["robotics","humanoid"])
+        self.assertIn("fusion",ordinary["trackSlugs"])
+        self.assertIn("biotech",ordinary["trackSlugs"])
 
     def test_unknown_policy_rejected(self):
         before = dict(self.before)
