@@ -55,6 +55,126 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         self.assertIsNone(report["summary"]["companiesWithCurrentRunRetention"])
         self.assertIn("current-run-ledger-not-bound-to-snapshot", report["companies"][0]["incompleteReasons"])
 
+    def test_candidate_dispositions_reconcile_without_leaking_private_details(self):
+        config, registry, _, data, ledger = fixtures()
+        kept = ledger["candidates"][0]
+        kept["snapshotOutcome"] = "retained"
+        cases = [
+            ("duplicate", "deduplicated"),
+            ("filtered", "not-retained-by-crawler"),
+            ("changed", "removed-downstream-or-identity-changed"),
+        ]
+        for key, outcome in cases:
+            row = {"origin": "crawl-accepted", "articleId": key,
+                   "sourceId": "private-" + key,
+                   "urlSha256": digest(("https://example.com/" + key).encode()),
+                   "initialClassification": {"company": "DeepSeek", "companySlug": "deepseek"},
+                   "snapshotOutcome": outcome,
+                   "privateTitle": "private evidence must not be public"}
+            if outcome == "deduplicated":
+                row["representative"] = {field: kept[field] for field in
+                    ("articleId", "sourceId", "urlSha256")}
+            ledger["candidates"].append(row)
+        summary = public_summary(build_report(config, registry, data, ledger=ledger))
+        curr = summary["companies"][0]["currentRun"]
+        fate = curr["candidateDisposition"]
+        self.assertEqual(curr["crawlAcceptedCount"], 4)
+        self.assertEqual(curr["retainedCount"], 1)
+        self.assertEqual(fate["acceptedIdentityCount"], 4)
+        self.assertEqual(fate["retainedIdentityCount"], 1)
+        self.assertEqual(fate["retainedAsOriginalCompanyCount"], 1)
+        self.assertEqual(fate["retainedElsewhereOrUnattributedCount"], 0)
+        self.assertEqual(fate["deduplicatedIdentityCount"], 1)
+        self.assertEqual(fate["deduplicatedToOriginalCompanyCount"], 1)
+        self.assertEqual(fate["deduplicatedElsewhereOrUnattributedCount"], 0)
+        self.assertEqual(fate["notRetainedByCrawlerCount"], 1)
+        self.assertEqual(fate["removedDownstreamOrIdentityChangedCount"], 1)
+        self.assertIn("not-quality-or-financing-adjudication", fate["scope"])
+        for secret in ("privateTitle", "private evidence", "https://example.com/duplicate",
+                       "private-duplicate", "urlSha256", "representative"):
+            self.assertNotIn(secret, json.dumps(summary))
+        ledger["candidates"][1].pop("representative")
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
+    def test_unverified_candidate_disposition_stays_unknown(self):
+        config, registry, _, data, ledger = fixtures()
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+        ledger["candidates"][0]["snapshotOutcome"] = "not-retained-by-crawler"
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
+    def test_retained_global_identity_must_not_masquerade_as_company_retention(self):
+        config, registry, article, _, ledger = fixtures()
+        # The same source/article URL identity survives in the final public
+        # snapshot, but the final classification is not this original company.
+        article["company"] = "科技产业"
+        article["companySlug"] = None
+        snapshot = json.dumps({"articles": [article], "articleCount": 1}).encode()
+        ledger["publicationBinding"]["snapshotBytesSha256"] = digest(snapshot)
+        ledger["candidates"][0]["snapshotOutcome"] = "retained"
+        public = public_summary(build_report(config, registry, snapshot, ledger=ledger))
+        deep = public["companies"][0]["currentRun"]
+        self.assertEqual(deep["retainedCount"], 0)
+        self.assertEqual(deep["candidateDisposition"]["retainedIdentityCount"], 1)
+        self.assertEqual(deep["candidateDisposition"]["retainedAsOriginalCompanyCount"], 0)
+        self.assertEqual(deep["candidateDisposition"]["retainedElsewhereOrUnattributedCount"], 1)
+        self.assertNotIn("科技产业", json.dumps(deep["candidateDisposition"]))
+
+    def test_raw_attributed_identity_disposition_uses_the_same_accepted_set(self):
+        config, registry, _, data, ledger = fixtures()
+        row = ledger["candidates"][0]
+        row["initialClassification"] = {"company": "科技产业"}
+        row["snapshotOutcome"] = "retained"
+        report = build_report(config, registry, data, ledger=ledger)
+        current = public_summary(report)["companies"][0]["currentRun"]
+        self.assertEqual(current["crawlAcceptedCount"], 1)
+        self.assertEqual(current["retainedCount"], 1)
+        self.assertEqual(current["candidateDisposition"]["retainedAsOriginalCompanyCount"], 1)
+        # The same observed identity can be attributed to another company by
+        # a raw mention; that is not structured final coverage for that company.
+        ledger["rawCandidates"][0]["companyMatches"].append("重点企业1")
+        other = public_summary(build_report(config, registry, data, ledger=ledger))["companies"][1]["currentRun"]
+        self.assertEqual(other["crawlAcceptedCount"], 1)
+        self.assertEqual(other["retainedCount"], 0)
+        self.assertEqual(other["candidateDisposition"]["retainedElsewhereOrUnattributedCount"], 1)
+
+    def test_raw_only_deduplicated_candidate_is_counted(self):
+        config, registry, _, data, ledger = fixtures()
+        kept = ledger["candidates"][0]
+        kept["snapshotOutcome"] = "retained"
+        other = {"articleId": "synthetic-duplicate", "sourceId": "fixture",
+                 "urlSha256": digest(b"https://example.com/duplicate")}
+        ledger["candidates"].append({**other, "origin": "crawl-accepted",
+            "initialClassification": {"company": "科技产业"}, "snapshotOutcome": "deduplicated",
+            "representative": {k: kept[k] for k in ("articleId", "sourceId", "urlSha256")}})
+        ledger["rawCandidates"].append({"sourceId": "fixture",
+            "urlSha256": other["urlSha256"], "acceptedIdentity": other,
+            "companyMatches": ["DeepSeek"], "companyMatchMethod": "exact-alias-title-mention-v1"})
+        current = public_summary(build_report(config, registry, data, ledger=ledger))["companies"][0]["currentRun"]
+        self.assertEqual(current["crawlAcceptedCount"], 2)
+        self.assertEqual(current["retainedCount"], 1)
+        self.assertEqual(current["candidateDisposition"]["deduplicatedToOriginalCompanyCount"], 1)
+        ledger["candidates"][-1]["snapshotOutcome"] = "not-retained-by-crawler"
+        self.assertIsNone(public_summary(build_report(config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
+    def test_candidate_disposition_public_projection_rejects_untrusted_fields(self):
+        config, registry, _, data, ledger = fixtures()
+        ledger["candidates"][0]["snapshotOutcome"] = "retained"
+        report = build_report(config, registry, data, ledger=ledger)
+        import copy
+        self.assertIsNotNone(public_summary(report)["companies"][0]["currentRun"]["candidateDisposition"])
+        for change in ({"privateTitle": "must-not-leak"}, {"retainedIdentityCount": True},
+                       {"retainedIdentityCount": -1}, {"retainedIdentityCount": 9},
+                       {"scope": "unreviewed"}):
+            with self.subTest(change=change):
+                bad = copy.deepcopy(report)
+                bad["companies"][0]["currentRun"]["candidateDisposition"].update(change)
+                projected = public_summary(bad)["companies"][0]["currentRun"]
+                self.assertIsNone(projected["candidateDisposition"])
+                self.assertNotIn("must-not-leak", json.dumps(projected))
+
     def test_embedded_direct_source_stages_do_not_claim_a_bound_candidate_ledger(self):
         config, registry, _, data, _ = fixtures()
         snapshot = json.loads(data)
