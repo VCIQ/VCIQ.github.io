@@ -157,6 +157,70 @@ class SourceEvidenceTests(unittest.TestCase):
         self.assertEqual(rows[0]["sourceRole"], "discovery")
         self.assertEqual(validate_source_evidence(rows[0]["source"]), [])
 
+    def test_explicit_prelisting_repost_keeps_media_grade_after_enrichment(self):
+        from copy import deepcopy
+
+        row = {
+            "sourceId": "prelisting-direct-cardopt",
+            "company": "杉数科技",
+            "type": "融资",
+            "publishedAt": "2026-11-23",
+            "source": {"name": "杉数科技 官方动态", "level": "媒体报道",
+                       "platform": "官方网站", "url": "https://www.cardopt.com/news/detail?id=5",
+                       "evidenceGrade": "C", "sourceRole": "corroboration"},
+            "collectionEvidence": {"adapter": "prelisting-direct-v1", "contentRelation": "repost",
+                                   "originHint": "钛媒体", "originIndependence": "unverified"},
+        }
+        for stale in (False, True):
+            with self.subTest(stale=stale):
+                item = deepcopy(row)
+                if stale:
+                    item["sourceRole"] = "primary"
+                    item["source"].update(evidenceGrade="B", sourceRole="primary")
+                before = deepcopy(item)
+                actual = enrich_article_sources([item])[0]
+                self.assertEqual(item, before)
+                self.assertEqual(actual["source"]["evidenceGrade"], "C")
+                self.assertEqual(actual["source"]["sourceRole"], "corroboration")
+                self.assertEqual(actual["sourceRole"], "corroboration")
+                self.assertEqual(actual["source"]["platform"], "官方网站")
+                self.assertEqual(actual["collectionEvidence"], before["collectionEvidence"])
+                self.assertEqual(actual["company"], before["company"])
+                self.assertEqual(actual["type"], before["type"])
+                self.assertEqual(actual["publishedAt"], before["publishedAt"])
+                self.assertEqual(validate_source_evidence(actual["source"]), [])
+                self.assertEqual(enrich_article_sources([actual])[0], actual)
+
+    def test_prelisting_repost_never_promotes_discovery_or_changes_unrelated_rows(self):
+        from copy import deepcopy
+        row = {
+            "sourceId": "prelisting-direct-cardopt",
+            "source": {"level": "媒体报道", "platform": "官方网站",
+                       "url": "https://www.cardopt.com/news/detail?id=5"},
+            "collectionEvidence": {"adapter": "prelisting-direct-v1",
+                                   "contentRelation": "repost", "originHint": "媒体"},
+        }
+        for field in ("source", "article"):
+            item = deepcopy(row)
+            if field == "source":
+                item["source"]["sourceRole"] = "discovery"
+            else:
+                item["sourceRole"] = "discovery"
+            actual = enrich_article_sources([item])[0]
+            self.assertEqual(actual["source"]["evidenceGrade"], "C")
+            self.assertEqual(actual["sourceRole"], "discovery")
+        for mutation in (
+            lambda r: r["collectionEvidence"].update(contentRelation="company_publication"),
+            lambda r: r["collectionEvidence"].update(adapter="other"),
+            lambda r: r["collectionEvidence"].update(originHint=""),
+            lambda r: r.update(sourceId="official-other"),
+            lambda r: r.update(curated=True),
+            lambda r: r["source"].update(level="官方披露"),
+        ):
+            item = deepcopy(row)
+            mutation(item)
+            self.assertEqual(enrich_article_sources([item])[0]["source"]["evidenceGrade"], "B")
+
     def test_article_index_keeps_strongest_observed_grade(self) -> None:
         payload = {
             "articles": [
