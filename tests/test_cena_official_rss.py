@@ -171,3 +171,39 @@ class CenaNativeWiringTests(TestCase):
             self.assertEqual(count,0)
             self.assertEqual(len(rows),2)
 
+class CenaTransportTests(TestCase):
+    def test_timeout_retry_for_robots_and_feed_only(self):
+        from urllib.error import URLError
+        for url in (cena.ROBOTS, cena.FEED):
+            response=mock.MagicMock()
+            response.__enter__.return_value=response
+            response.status=200
+            response.headers={}
+            response.read.return_value=b"data"
+            opener=mock.Mock()
+            opener.open.side_effect=[URLError(TimeoutError("timed out")),response]
+            with mock.patch.object(cena,"build_opener",return_value=opener):
+                self.assertEqual(cena.fetch(url,"VCIQ/1.0",100),b"data")
+            self.assertEqual(opener.open.call_count,2)
+
+    def test_detail_timeout_no_retry(self):
+        opener=mock.Mock()
+        opener.open.side_effect=TimeoutError("timed out")
+        with mock.patch.object(cena,"build_opener",return_value=opener):
+            with self.assertRaises(TimeoutError):
+                cena.fetch(URL,"VCIQ/1.0",100)
+        self.assertEqual(opener.open.call_count,1)
+
+    def test_http_denials_and_certificates_no_retry(self):
+        from urllib.error import HTTPError, URLError
+        from ssl import SSLCertVerificationError
+        for exc in (HTTPError(cena.FEED,403,"Forbidden",None,None),
+                    HTTPError(cena.FEED,429,"Too Many Requests",None,None),
+                    URLError(SSLCertVerificationError("certificate error"))):
+            opener=mock.Mock()
+            opener.open.side_effect=exc
+            with mock.patch.object(cena,"build_opener",return_value=opener):
+                with self.assertRaises(URLError):
+                    cena.fetch(cena.FEED,"VCIQ/1.0",100)
+            self.assertEqual(opener.open.call_count,1)
+
