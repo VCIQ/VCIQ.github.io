@@ -114,6 +114,31 @@ class FullRefreshInputGuardTests(unittest.TestCase):
             self.assertFalse(result["current"])
             self.assertEqual(set(result["changedPaths"]), set(paths))
 
+    def test_each_quality_runtime_change_independently_supersedes_a_running_refresh(self):
+        paths = ("tools/source_evidence.py", "tools/tracking_quality.py",
+                 "tools/prelisting_quality_reason_counts.py")
+        with TemporaryDirectory() as raw:
+            root = Path(raw)
+            self._git(root, "init")
+            self._git(root, "config", "user.email", "tests@example.com")
+            self._git(root, "config", "user.name", "VCIQ Tests")
+            (root / "tools").mkdir()
+            for path in paths:
+                (root / path).write_text("VERSION = 1\n")
+            base = self._commit(root, "runtime baseline")
+            for path in paths:
+                with self.subTest(path=path):
+                    (root / path).write_text("VERSION = 2\n")
+                    target = self._commit(root, path)
+                    result = guard.evaluate_currentness(
+                        base, target, cwd=root, snapshot_base=base,
+                        protected_paths=["public/data/articles.json"],
+                    )
+                    self.assertFalse(result["current"])
+                    self.assertEqual(result["changedPaths"], [path])
+                    self.assertEqual(result["changedSnapshotPaths"], [])
+                    base = target
+
     def test_protected_snapshot_conflict_reproduces_duplicate_ids_without_guard(self) -> None:
         with TemporaryDirectory() as raw:
             root = Path(raw)
