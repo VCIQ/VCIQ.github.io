@@ -377,18 +377,16 @@ export function HomepageNewsFeed({
   const [projectWebsiteRss, setProjectWebsiteRss] = useState<typeof import("@/lib/official-website-rss").projectOfficialWebsiteRss | null>(null);
   const hasWebsiteRss = archiveArticles.some(item => item.sourceId === "cena-official-rss");
   useEffect(() => {
-    if (!hasWebsiteRss || projectWebsiteRss) return;
-    let active = true;
-    void import("@/lib/official-website-rss").then(module => {
-      if (active) setProjectWebsiteRss(() => module.projectOfficialWebsiteRss);
+    if (hasWebsiteRss) void import("@/lib/official-website-rss").then(module => {
+      setProjectWebsiteRss(() => module.projectOfficialWebsiteRss);
     }).catch(() => { /* Preserve the ordinary archive and WeChat feed. */ });
-    return () => { active = false; };
-  }, [hasWebsiteRss, projectWebsiteRss]);
+  }, [hasWebsiteRss]);
   const websiteRssArticles = useMemo(() => projectWebsiteRss?.(
     archiveArticles, wechatRssArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt),
   ) ?? [], [projectWebsiteRss, archiveArticles, wechatRssArticles, rssTracks, clockMs, archiveGeneratedAt]);
   const websiteRssIds = useMemo(() => new Set(websiteRssArticles.map(item => item.id)), [websiteRssArticles]);
   const rssArticles = useMemo(() => [...wechatRssArticles, ...websiteRssArticles], [wechatRssArticles, websiteRssArticles]);
+  const rssTotal = reviewedRss.snapshot.totalCount + websiteRssArticles.length;
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
   const [dismissedNotice, setDismissedNotice] = useState<DismissedNotice | null>(null);
   const priorityFeed = usePriorityIntelligence(channel === "focus");
@@ -622,7 +620,7 @@ export function HomepageNewsFeed({
     : channel === "innovation"
       ? "科创频道展示重点券商项目、上市生命周期、硬科技投资机构和成熟期候选，并汇集符合科创分类的 RSS 资讯；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
     : channel === "rss"
-      ? "微信公众号及已核验官网 RSS 资讯经过独立质量筛选后更新，也保留人工确认的微信公众号内容。推荐排序结合关注赛道与收藏偏好；可切换最新，文章事实与企业归属仍待核对。"
+      ? "微信及官网 RSS 独立筛选、统一展示，保留人工确认内容。可按偏好推荐或最新排序；事实与企业归属仍待核对。"
     : channel === "business"
       ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯，按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
     : channel === "people"
@@ -748,10 +746,10 @@ export function HomepageNewsFeed({
 
       {channel === "rss" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
-          <span>已收录 {reviewedRss.snapshot.totalCount + websiteRssArticles.length} 篇</span>
+          <span>已收录 {rssTotal} 篇</span>
           <span>微信自动筛选 {reviewedRss.snapshot.automaticCount} · 人工确认 {reviewedRss.snapshot.manualCount}</span>
           <span>官网 RSS {websiteRssArticles.length} 篇</span>
-          {websiteRssArticles.length > 0 && archiveGeneratedAt ? <span>官网资讯快照 {formatPublishedAt(archiveGeneratedAt, clockMs)}</span> : null}
+          {websiteRssArticles.length > 0 && archiveGeneratedAt ? <span>官网更新 {formatPublishedAt(archiveGeneratedAt, clockMs)}</span> : null}
           {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
           {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
           {reviewedRss.error ? <span>最新列表暂时读取失败，保留当前已加载内容。</span> : null}
@@ -988,8 +986,8 @@ export function HomepageNewsFeed({
               })
             ) : (
               <div className={styles.emptyState}>
-                <strong>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 && websiteRssArticles.length === 0 ? "尚无已收录的 RSS 文章" : channel === "business" ? "暂无符合筛选条件的商业文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
-                <p>{channel === "rss" && reviewedRss.snapshot.totalCount === 0 && websiteRssArticles.length === 0 ? "自动筛选通过或人工确认的文章将在完成发布后出现在这里；没有通过的材料仍保留在管理台。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
+                <strong>{channel === "rss" && rssTotal === 0 ? "尚无已收录的 RSS 文章" : channel === "business" ? "暂无符合筛选条件的商业文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
+                <p>{channel === "rss" && rssTotal === 0 ? "通过筛选或人工确认的文章将在发布后显示。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
               </div>
             )}
           </div>
