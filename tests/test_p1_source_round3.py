@@ -25,29 +25,32 @@ class P1RoundThreeSourceTests(unittest.TestCase):
 
     def test_epoch_cms_placeholders_are_ignored_only_with_real_detail_date(self):
         spec = self.specs["tsmc"]
+        # Keep the positive fixture inside the real 90-day freshness policy.
+        # The epoch-only negative control remains invalid on every test date.
+        detail_date = (datetime.now(UTC).date() - timedelta(days=1)).isoformat()
         url = "https://pr.tsmc.com/english/news/9999"
         body = (
-            '<title>TSMC September 2026 Technology Update</title>'
+            '<title>TSMC Technology Update</title>'
             '<script type="application/ld+json">'
             '{"dateCreated":"1969-12-31T08:00:00+08:00",'
             '"datePublished":"1970-01-01T08:00:00+08:00"}'
             '</script>'
-            '<time datetime="2026-09-10T12:00:00Z">2026/09/10</time>'
+            f'<time datetime="{detail_date}T12:00:00Z">{detail_date}</time>'
         )
         article = c._article_from_page(spec, url, body)
         self.assertIsNotNone(article)
-        self.assertEqual(article["publishedAt"], "2026-09-10")
+        self.assertEqual(article["publishedAt"], detail_date)
 
         counts = {}
         placeholder_only = (
-            '<title>TSMC September 2026 Technology Update</title>'
+            '<title>TSMC Technology Update</title>'
             '<script type="application/ld+json">'
             '{"datePublished":"1970-01-01T08:00:00+08:00"}'
             '</script>'
         )
         evidence = [{
-            "title": "TSMC September 2026 Technology Update",
-            "publishedAt": "2026-09-10",
+            "title": "TSMC Technology Update",
+            "publishedAt": detail_date,
             "sourceUrl": "https://pr.tsmc.com/english",
             "method": "official-index-link",
         }]
