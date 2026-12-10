@@ -922,7 +922,6 @@ export function HomepageNewsFeed({
                             id={item.id}
                             title={item.title}
                             publisher={item.source.name}
-                            originalHref={item.source.url}
                           />
                         ) : null}
                         {sourceLinkUnavailable
