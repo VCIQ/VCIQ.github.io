@@ -25,6 +25,10 @@ HEX64 = re.compile(r"[0-9a-f]{64}")
 HEX40 = re.compile(r"[0-9a-f]{40}")
 MATCH_METHODS = {"exact-alias-title-mention-v1", "adapter-declared-canonical-company-v1"}
 RUNTIME_STAGE = "runtime-final-snapshot"
+CANDIDATE_OUTCOMES = frozenset({
+    "retained", "deduplicated", "not-retained-by-crawler",
+    "removed-downstream-or-identity-changed",
+})
 
 
 def digest(data: bytes) -> str:
@@ -50,6 +54,54 @@ def ledger_key(value):
             or HEX64.fullmatch(url_hash) is None):
         return None
     return article_id, source_id, url_hash
+
+
+def _candidate_disposition_counts(bound, companies, final_keys):
+    """Summarize already-bound identity outcomes without exposing candidates.
+
+    These are observed stage dispositions, *not* verified rejection causes,
+    current publication status, or unique financing events. Fail closed for a
+    missing outcome or an identity inconsistent with the same final snapshot.
+    """
+    if bound is None:
+        return {}
+    by_company = defaultdict(dict)
+    incomplete = set()
+    for row in bound["candidates"]:
+        if not isinstance(row, dict) or row.get("origin") != "crawl-accepted":
+            continue
+        cls = row.get("initialClassification")
+        company = classified_company(cls, companies) if isinstance(cls, dict) else None
+        if not company:
+            continue
+        key, status = ledger_key(row), row.get("snapshotOutcome")
+        if (key is None or status not in CANDIDATE_OUTCOMES
+                or ((key in final_keys) != (status == "retained"))
+                or (status == "deduplicated"
+                    and ledger_key(row.get("representative")) not in final_keys)):
+            incomplete.add(company)
+            continue
+        prior = by_company[company].get(key)
+        if prior is not None and prior != status:
+            incomplete.add(company)
+        by_company[company][key] = status
+    return {
+        company["company"]: (
+            None if company["company"] in incomplete else {
+                "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+                "acceptedIdentityCount": len(by_company[company["company"]]),
+                "retainedIdentityCount": sum(value == "retained"
+                    for value in by_company[company["company"]].values()),
+                "deduplicatedIdentityCount": sum(value == "deduplicated"
+                    for value in by_company[company["company"]].values()),
+                "notRetainedByCrawlerCount": sum(value == "not-retained-by-crawler"
+                    for value in by_company[company["company"]].values()),
+                "removedDownstreamOrIdentityChangedCount": sum(
+                    value == "removed-downstream-or-identity-changed"
+                    for value in by_company[company["company"]].values()),
+            })
+        for company in companies
+    }
 
 
 def _runtime_ledger(raw, snapshot, snapshot_bytes):
@@ -382,6 +434,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     raw_attribution_complete = True
     stage_counters = _source_stage_counters(snapshot, bound, companies) if bound is not None else {}
     embedded_stages = _embedded_direct_source_stages(snapshot, companies, direct_source_specs)
+    candidate_fates = _candidate_disposition_counts(bound, companies, set(keys))
     if bound is not None:
         for row in bound["candidates"]:
             if not isinstance(row, dict):
@@ -448,6 +501,9 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
             "crawlAcceptedCount": len(accepted[name]),
             "retainedCount": len(accepted[name] & set(kept)),
             "retainedNewIdentityCount": len((accepted[name] & set(kept)) - baseline_keys),
+            "candidateDisposition": (candidate_fates.get(name)
+                if len(accepted[name]) == (candidate_fates.get(name) or {}).get("acceptedIdentityCount")
+                else None),
             "retainedArticleIds": sorted(k[0] for k in accepted[name] & set(kept)),
             "sourceStageCounters": stage_counters.get(name),
         }
@@ -510,7 +566,8 @@ def public_summary(report: dict) -> dict:
     current_fields = ("discoveredCount", "observedDiscoveryCountLowerBound", "discoveryComplete",
                       "fetchSucceededCount", "observedSuccessfulFetchCountLowerBound",
                       "parsedAcceptedCount", "observedParsedAcceptedCountLowerBound",
-                      "crawlAcceptedCount", "retainedCount", "retainedNewIdentityCount")
+                      "crawlAcceptedCount", "retainedCount", "retainedNewIdentityCount",
+                      "candidateDisposition")
 
     def stage_projection(value):
         if not isinstance(value, dict):

@@ -55,6 +55,52 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         self.assertIsNone(report["summary"]["companiesWithCurrentRunRetention"])
         self.assertIn("current-run-ledger-not-bound-to-snapshot", report["companies"][0]["incompleteReasons"])
 
+    def test_candidate_dispositions_reconcile_without_leaking_private_details(self):
+        config, registry, _, data, ledger = fixtures()
+        kept = ledger["candidates"][0]
+        kept["snapshotOutcome"] = "retained"
+        cases = [
+            ("duplicate", "deduplicated"),
+            ("filtered", "not-retained-by-crawler"),
+            ("changed", "removed-downstream-or-identity-changed"),
+        ]
+        for key, outcome in cases:
+            row = {"origin": "crawl-accepted", "articleId": key,
+                   "sourceId": "private-" + key,
+                   "urlSha256": digest(("https://example.com/" + key).encode()),
+                   "initialClassification": {"company": "DeepSeek", "companySlug": "deepseek"},
+                   "snapshotOutcome": outcome,
+                   "privateTitle": "private evidence must not be public"}
+            if outcome == "deduplicated":
+                row["representative"] = {field: kept[field] for field in
+                    ("articleId", "sourceId", "urlSha256")}
+            ledger["candidates"].append(row)
+        summary = public_summary(build_report(config, registry, data, ledger=ledger))
+        curr = summary["companies"][0]["currentRun"]
+        fate = curr["candidateDisposition"]
+        self.assertEqual(curr["crawlAcceptedCount"], 4)
+        self.assertEqual(curr["retainedCount"], 1)
+        self.assertEqual(fate["acceptedIdentityCount"], 4)
+        self.assertEqual(fate["retainedIdentityCount"], 1)
+        self.assertEqual(fate["deduplicatedIdentityCount"], 1)
+        self.assertEqual(fate["notRetainedByCrawlerCount"], 1)
+        self.assertEqual(fate["removedDownstreamOrIdentityChangedCount"], 1)
+        self.assertIn("not-quality-or-financing-adjudication", fate["scope"])
+        for secret in ("privateTitle", "private evidence", "https://example.com/duplicate",
+                       "private-duplicate", "urlSha256", "representative"):
+            self.assertNotIn(secret, json.dumps(summary))
+        ledger["candidates"][1].pop("representative")
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
+    def test_unverified_candidate_disposition_stays_unknown(self):
+        config, registry, _, data, ledger = fixtures()
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+        ledger["candidates"][0]["snapshotOutcome"] = "not-retained-by-crawler"
+        self.assertIsNone(public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]["candidateDisposition"])
+
     def test_embedded_direct_source_stages_do_not_claim_a_bound_candidate_ledger(self):
         config, registry, _, data, _ = fixtures()
         snapshot = json.loads(data)
