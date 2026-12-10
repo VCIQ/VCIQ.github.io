@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { collectionCountLabel, type CollectionCount, type PrelistingCollectionView } from "@/lib/prelisting-collection-summary";
+import { collectionCountLabel, type CollectionCount, type PrelistingCollectionView, type TrackingQualityReasons } from "@/lib/prelisting-collection-summary";
 import { loadPrelistingCollectionSummary } from "@/lib/prelisting-collection-summary-loader";
 import styles from "./prelisting-collection-summary.module.css";
 
@@ -15,6 +15,14 @@ function SnapshotTime({ value }: { value: string | null }) {
 function Count({ count }: { count: CollectionCount }) {
   return <td className={`${styles.number} ${count.kind === "unknown" ? styles.unknown : ""}`} title={count.explanation}>
     <span>{collectionCountLabel(count)}</span>
+  </td>;
+}
+
+function QualityReasons({ counts }: { counts: TrackingQualityReasons | null }) {
+  if (!counts) return <td className={styles.unknown}>待核验</td>;
+  return <td className={styles.number}>
+    <span>仅低分 {counts.belowMinimumOnlyCount} · 仅不相关 {counts.irrelevantOnlyCount}</span><br />
+    <span>两项均触发 {counts.bothCount} · 原因未知 {counts.unknownCount}</span>
   </td>;
 }
 
@@ -41,19 +49,22 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
         ? "本轮汇总与当前快照尚未完成一致性核验，采集与网页展示数暂记待核验。快照保留数按当前文章数据独立统计。"
         : summary.evidenceKind === "runtime-final-snapshot"
           ? "本轮计数来自最终快照对账；网页展示数采用独立的生产页面核验记录。"
-          : "本轮结果与当前快照一致；网页展示数仅采用同一快照对应的逐企业页面核验。"}
+          : summary.evidenceKind === "committed-snapshot"
+            ? "本轮结果与当前快照一致；网页展示数仅采用同一快照对应的逐企业页面核验。"
+            : "文章快照一致；缺少与当前快照绑定的本轮采集证据，本轮计数待核验。网页核验单独统计。"}
     </p>
     <div className={styles.tableScroll} role="region" aria-label="42家企业采集进度，窄屏可横向滚动" tabIndex={0}>
       <table className={styles.table}>
         <caption>42家完整名单 · 窄屏可横向滚动 · ≥ 表示已确认下界</caption>
         <thead><tr>
           <th scope="col">企业</th><th scope="col">本轮发现</th><th scope="col">正文抓取成功</th>
-          <th scope="col">解析候选</th><th scope="col">本轮最终保留</th><th scope="col">当前快照全部保留</th>
+          <th scope="col">解析候选</th><th scope="col">质量筛选首次移除</th><th scope="col">本轮最终保留</th><th scope="col">当前快照全部保留</th>
           <th scope="col">已验证网页显示</th><th scope="col">状态 / 官网接入</th>
         </tr></thead>
         <tbody>{summary.rows.map((row) => <tr key={row.company} data-collection-company={row.company}>
           <th scope="row" className={styles.company}><Link href={row.href}>{row.company}</Link><small>{row.trackName}</small></th>
           <Count count={row.discovered} /><Count count={row.fetched} /><Count count={row.parsed} />
+          <QualityReasons counts={row.qualityReasons} />
           <Count count={row.retained} /><Count count={row.snapshotRetained} /><Count count={row.displayed} />
           <td className={styles.status}>
             <span className={`${styles.badge} ${row.status === "observed" ? styles.observed : ""}`}>{row.officialStatus}</span>
@@ -64,6 +75,7 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
     </div>
     <div className={styles.notes}>
       <p>本轮发现、抓取和解析按已接入来源的本轮尝试计数，同一事件可能被多个来源计入；发现范围限于本次扫描。证据不完整时显示下界，空白或失败索引显示待核验。</p>
+      <p>质量筛选仅统计本轮首次在质量筛选阶段移除的候选身份，四类互斥，不代表编辑结论或融资事件。原因未知表示已有移除记录但具体原因不可确认；待核验表示缺少有效对账证据。</p>
       <p>本轮最终保留按候选与最终快照对账；当前快照全部保留包含历史文章，仅按明确企业身份归属。网页显示须有对应企业页面的独立核验。官网更新日志的带日期条目单列说明。</p>
     </div>
   </section>;
