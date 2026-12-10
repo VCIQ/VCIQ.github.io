@@ -20,6 +20,54 @@ const timestamp = (value: unknown): string | null => typeof value === "string"
   && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/u.test(value)
   && Number.isFinite(Date.parse(value)) ? value : null;
 
+const QUALITY_FIELDS = ["irrelevantOnlyCount", "belowMinimumOnlyCount", "bothCount", "unknownCount"] as const;
+export type TrackingQualityReasons = Record<typeof QUALITY_FIELDS[number], number>;
+const DISPOSITION_FIELDS = [
+  "acceptedIdentityCount", "retainedIdentityCount", "retainedAsOriginalCompanyCount",
+  "retainedElsewhereOrUnattributedCount", "deduplicatedIdentityCount",
+  "deduplicatedToOriginalCompanyCount", "deduplicatedElsewhereOrUnattributedCount",
+  "notRetainedByCrawlerCount", "removedDownstreamOrIdentityChangedCount",
+] as const;
+const REMOVAL_FIELDS = [
+  "source-quarantine", "wechat-link-policy", "source-window-preservation",
+  "source-policy", "classification-repair", "classification-and-publication",
+  "tracking-quality", "article-publication-gate", "canonical-url-dedup",
+  "snapshot-url-dedup", "title-dedup", "event-dedup",
+  "adaptive-source-retention", "capacity-retention", "unknown",
+] as const;
+
+function fixedCounts<K extends string>(input: unknown, fields: readonly K[]): Record<K, number> | null {
+  const obj = record(input);
+  if (Object.keys(obj).length !== fields.length || fields.some((field) => integer(obj[field]) === null)) return null;
+  return Object.fromEntries(fields.map((field) => [field, obj[field]])) as Record<K, number>;
+}
+function safeSum(values: number[]): number | null {
+  return integer(values.reduce((sum, value) => sum + value, 0));
+}
+
+/** Mirror the public backend conservation contract. Never project raw ledger or score fields. */
+function qualityReasons(current: RecordValue): TrackingQualityReasons | null {
+  const disposition = record(current.candidateDisposition);
+  if (disposition.scope !== "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication") return null;
+  const { scope: _scope, ...dispositionCounts } = disposition;
+  void _scope;
+  const d = fixedCounts(dispositionCounts, DISPOSITION_FIELDS);
+  if (!d || d.acceptedIdentityCount !== integer(current.crawlAcceptedCount)
+    || d.retainedAsOriginalCompanyCount !== integer(current.retainedCount)
+    || d.retainedIdentityCount !== safeSum([d.retainedAsOriginalCompanyCount, d.retainedElsewhereOrUnattributedCount])
+    || d.deduplicatedIdentityCount !== safeSum([d.deduplicatedToOriginalCompanyCount, d.deduplicatedElsewhereOrUnattributedCount])
+    || d.acceptedIdentityCount !== safeSum([d.retainedIdentityCount, d.deduplicatedIdentityCount,
+      d.notRetainedByCrawlerCount, d.removedDownstreamOrIdentityChangedCount])) return null;
+  const stage = record(current.crawlerRemovalStages);
+  if (Object.keys(stage).length !== 2 || stage.scope !== "first-observed-crawler-stage-loss-not-rejection-cause") return null;
+  const stages = fixedCounts(stage.counts, REMOVAL_FIELDS);
+  if (!stages || safeSum(Object.values(stages)) !== d.notRetainedByCrawlerCount) return null;
+  const quality = record(current.trackingQualityReasonCounts);
+  if (Object.keys(quality).length !== 2 || quality.scope !== "observed-tracking-quality-rejection-evidence-not-publication-verdict") return null;
+  const counts = fixedCounts(quality.counts, QUALITY_FIELDS);
+  return counts && safeSum(Object.values(counts)) === stages["tracking-quality"] ? counts : null;
+}
+
 export type PrelistingCompany = {
   company: string; companySlug: string | null; trackSlug: string; trackName: string; aliases: string[];
 };
@@ -28,6 +76,7 @@ export type PrelistingCollectionRow = PrelistingCompany & {
   href: string;
   discovered: CollectionCount; fetched: CollectionCount; parsed: CollectionCount;
   retained: CollectionCount; snapshotRetained: CollectionCount; displayed: CollectionCount;
+  qualityReasons: TrackingQualityReasons | null;
   officialStatus: string; officialDetail: string; officialConnected: boolean | null;
   status: "observed" | "partial" | "pending" | "not-connected";
 };
@@ -170,7 +219,7 @@ export function buildPrelistingCollectionSummary(input: {
   const evidenceKind = ["runtime-final-snapshot", "committed-snapshot"].includes(String(evidence.currentRunKind))
     ? evidence.currentRunKind as PrelistingCollectionView["evidenceKind"] : "unavailable";
   const runBound = snapshotState === "matched" && summary.currentRunLedgerBound === true && batchAt !== null
-    && Date.parse(batchAt) <= Date.parse(generatedAt!) && evidence.currentRunKind !== "unavailable";
+    && Date.parse(batchAt) <= Date.parse(generatedAt!) && evidenceKind !== "unavailable";
   const displayAt = timestamp(report.displayObservedAt);
   // Ledger evidence describes collection only. Independent display receipts carry their own deployment checks.
   const displayBound = snapshotState === "matched" && displayAt !== null && Date.parse(displayAt) >= Date.parse(generatedAt!);
@@ -220,6 +269,7 @@ export function buildPrelistingCollectionSummary(input: {
         : unknownCount("当前文章快照尚未通过结构校验"),
       displayed: displayBound && rowSnapshotMatches && verification.companyPageObserved === true && displayedCount !== null && displayedCount <= snapshotCount
         ? exactCount(displayedCount, "同一快照对应的生产页面已逐企业核验到的文章") : unknownCount("等待与当前快照一致的生产页面核验"),
+      qualityReasons: qualityReasons(current),
       officialStatus, officialDetail, officialConnected: connected,
       status: connected === false ? "not-connected" : routeComplete ? "observed" : observations.length ? "partial" : "pending",
     };
