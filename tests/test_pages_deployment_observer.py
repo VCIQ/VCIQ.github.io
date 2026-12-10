@@ -60,13 +60,23 @@ class PagesDeploymentObserverWorkflowTests(unittest.TestCase):
         )
         self.assertIn("queue: max", record_job)
 
+    def test_observation_only_callback_does_not_replace_manual_recovery(self):
+        trigger = self.source.split("\npermissions:", 1)[0]
+        self.assertIn("observation_only:", trigger)
+        self.assertIn("type: boolean", trigger)
+        self.assertIn("default: false", trigger)
+        self.assertIn("pages_run_id:", trigger)
+        recovery = workflow_shell(self.source, "Recover a deferred stale-tracking publication")
+        self.assertLess(recovery.index("OBSERVATION_ONLY"),
+                        recovery.index('if [ "$EVENT_NAME" != "workflow_dispatch" ]'))
+
 
 class PagesObserverShellTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # jq/bash are already required by the production observer. Missing
         # dependencies fail the tests rather than reporting a skipped success.
-        for executable in ("bash", "jq", "python3", "git"):
+        for executable in ("bash", "jq", "python3", "git", "timeout"):
             if not shutil.which(executable):
                 raise RuntimeError(f"Observer shell tests require {executable}")
         cls.source = WORKFLOW.read_text(encoding="utf-8")
@@ -83,6 +93,7 @@ class PagesObserverShellTests(unittest.TestCase):
         self.output.write_text("")
         self.calls = self.root / "calls.jsonl"
         self.fixture = self.root / "run.json"
+        self.request_fixture = self.root / "requested-run.json"
         self.env = {
             "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}",
             "HOME": str(self.root),
@@ -91,20 +102,36 @@ class PagesObserverShellTests(unittest.TestCase):
             "RUNNER_TEMP": str(self.root),
             "EVENT_NAME": "schedule",
             "EVENT_RUN_ID": "",
+            "OBSERVATION_ONLY": "false",
+            "REQUESTED_RUN_ID": "",
             "FAKE_LATEST_ID": "3141",
             "FAKE_FIXTURE": str(self.fixture),
             "FAKE_CALLS": str(self.calls),
+            "FAKE_REQUEST_FIXTURE": str(self.request_fixture),
+            "FAKE_REQUEST_COUNT": str(self.root / "request-count"),
         }
         fake = self.root / "bin/gh"
         fake.write_text(textwrap.dedent('''\
             #!/usr/bin/env python3
-            import json, os, sys
+            import json, os, sys, time
+            from pathlib import Path
             args = sys.argv[1:]
             with open(os.environ["FAKE_CALLS"], "a") as stream:
                 stream.write(json.dumps(args) + "\\n")
             if os.environ.get("FAKE_ERROR"):
                 sys.exit(1)
-            if args[:2] == ["run", "list"]:
+            if args[:1] == ["api"]:
+                count_path = Path(os.environ["FAKE_REQUEST_COUNT"])
+                count = int(count_path.read_text()) if count_path.exists() else 0
+                count_path.write_text(str(count + 1))
+                if os.environ.get("FAKE_API_DELAY"):
+                    time.sleep(float(os.environ["FAKE_API_DELAY"]))
+                with open(os.environ["FAKE_REQUEST_FIXTURE"]) as stream:
+                    payload = json.load(stream)
+                states = json.loads(os.environ.get("FAKE_REQUEST_STATES", '["completed"]'))
+                payload["status"] = states[min(count, len(states) - 1)]
+                print(json.dumps(payload))
+            elif args[:2] == ["run", "list"]:
                 print(os.environ["FAKE_LATEST_ID"])
             elif args[:2] == ["run", "view"] and "--json" in args:
                 with open(os.environ["FAKE_FIXTURE"]) as stream:
@@ -119,7 +146,24 @@ class PagesObserverShellTests(unittest.TestCase):
                 sys.exit(92)
             '''))
         fake.chmod(0o755)
+        sleeper = self.root / "bin/sleep"
+        sleeper.write_text(textwrap.dedent('''\
+            #!/usr/bin/env python3
+            import json, os, sys
+            with open(os.environ["FAKE_CALLS"], "a") as stream:
+                print(json.dumps(["sleep", *sys.argv[1:]]), file=stream)
+            '''))
+        sleeper.chmod(0o755)
         self.set_fixture()
+        self.set_requested()
+
+    def set_requested(self, **overrides):
+        payload = {
+            "id": 3141, "path": ".github/workflows/pages.yml", "head_branch": "main",
+            "created_at": "2026-09-10T05:15:04Z", "updated_at": "2026-09-10T05:21:17Z",
+        }
+        payload.update(overrides)
+        self.request_fixture.write_text(json.dumps(payload))
 
     def set_fixture(self, **overrides):
         payload = {
@@ -165,6 +209,98 @@ class PagesObserverShellTests(unittest.TestCase):
         self.assertEqual(args[args.index("--status") + 1], "completed")
         self.assertEqual(args[args.index("--branch") + 1], "main")
         self.assertEqual(args[args.index("--workflow") + 1], "pages.yml")
+
+    def test_callback_waits_for_its_pages_run_before_selecting_latest_completed(self):
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141",
+                        FAKE_REQUEST_STATES='["in_progress", "completed"]')
+        self.run_step()
+        calls = self.gh_calls()
+        api_indices = [i for i, call in enumerate(calls) if call[0] == "api"]
+        list_index = next(i for i, call in enumerate(calls) if call[:2] == ["run", "list"])
+        self.assertEqual(len(api_indices), 2)
+        self.assertGreater(list_index, api_indices[-1])
+        self.assertEqual([call for call in calls if call[0] == "sleep"], [["sleep", "5"]])
+        self.assertEqual(calls[api_indices[0]], [
+            "api", "repos/VCIQ/VCIQ.github.io/actions/runs/3141"])
+        self.assertTrue(self.recorded())
+        self.assertEqual(json.loads(self.status_path.read_text())["databaseId"], 3141)
+
+    def test_callback_timeout_preserves_existing_evidence_without_reading_an_older_run(self):
+        self.status_path.write_text('{"sentinel": true}')
+        self.failure_path.write_text("previous failure")
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141",
+                        FAKE_REQUEST_STATES='["in_progress"]')
+        self.run_step()
+        calls = self.gh_calls()
+        self.assertEqual(sum(call[0] == "api" for call in calls), 6)
+        self.assertEqual(sum(call[0] == "sleep" for call in calls), 5)
+        self.assertFalse(any(call[:2] == ["run", "list"] for call in calls))
+        self.assertFalse(self.recorded())
+        self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+        self.assertEqual(self.failure_path.read_text(), "previous failure")
+
+    def test_callback_rejects_invalid_ids_before_api_access(self):
+        self.status_path.write_text('{"sentinel": true}')
+        for run_id in ("", "0", "3141; touch injected", "$(touch injected)", "1" * 21):
+            with self.subTest(run_id=run_id):
+                self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID=run_id)
+                self.assertNotEqual(self.run_step(check=False).returncode, 0)
+                self.assertFalse(self.calls.exists())
+                self.assertFalse(self.recorded())
+                self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+        self.assertFalse((self.root / "injected").exists())
+
+    def test_callback_requires_the_exact_main_branch_pages_run(self):
+        self.status_path.write_text('{"sentinel": true}')
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141")
+        for override in (
+            {"id": 3139}, {"path": ".github/workflows/research-agent-v1.yml"},
+            {"head_branch": "feature"}, {"created_at": None}, {"updated_at": None},
+        ):
+            with self.subTest(override=override):
+                self.calls.unlink(missing_ok=True)
+                self.set_requested(**override)
+                self.assertNotEqual(self.run_step(check=False).returncode, 0)
+                self.assertEqual(len(self.gh_calls()), 1)
+                self.assertFalse(self.recorded())
+                self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+
+    def test_callback_api_failure_preserves_existing_evidence(self):
+        self.status_path.write_text('{"sentinel": true}')
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141", FAKE_ERROR="1")
+        self.assertNotEqual(self.run_step(check=False).returncode, 0)
+        self.assertEqual(self.gh_calls(), [["api", "repos/VCIQ/VCIQ.github.io/actions/runs/3141"]])
+        self.assertFalse(self.recorded())
+        self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+
+    def test_callback_api_request_has_its_own_timeout(self):
+        self.status_path.write_text('{"sentinel": true}')
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141", FAKE_API_DELAY="6")
+        self.assertEqual(self.run_step(check=False).returncode, 124)
+        self.assertEqual(len(self.gh_calls()), 1)
+        self.assertFalse(self.recorded())
+        self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+
+    def test_callback_does_not_observe_a_stale_latest_completed_response(self):
+        self.status_path.write_text('{"sentinel": true}')
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3141", FAKE_LATEST_ID="3140")
+        self.set_fixture(databaseId=3140, createdAt="2026-09-10T05:07:20Z")
+        result = self.run_step()
+        self.assertIn("predates the callback", result.stdout)
+        self.assertFalse(self.recorded())
+        self.assertEqual(self.status_path.read_text(), '{"sentinel": true}')
+
+    def test_callback_does_not_hide_a_newer_completed_failure(self):
+        self.env.update(OBSERVATION_ONLY="true", REQUESTED_RUN_ID="3140")
+        self.set_requested(id=3140, created_at="2026-09-10T05:07:20Z")
+        self.set_fixture(conclusion="failure", jobs=[
+            {"name": "build", "databaseId": 1, "conclusion": "failure"},
+            {"name": "deploy", "databaseId": 2, "conclusion": "skipped"},
+        ])
+        self.run_step()
+        snapshot = json.loads(self.status_path.read_text())
+        self.assertEqual((snapshot["databaseId"], snapshot["deploymentStatus"]), (3141, "failed"))
+        self.assertTrue(self.recorded())
 
     def test_newer_failure_is_not_hidden_by_an_older_success(self):
         previous = self.set_fixture(databaseId=3140, createdAt="2026-09-10T05:07:20Z")
@@ -245,6 +381,16 @@ class PagesObserverShellTests(unittest.TestCase):
                 self.env.update(EVENT_NAME=event, EVENT_RUN_ID=event_id)
                 self.run_step("Recover a deferred stale-tracking publication")
                 self.assertEqual(self.gh_calls()[-1][:3], ["workflow", "run", "scheduled-sync.yml"])
+
+    def test_observation_only_callback_can_never_dispatch_deferred_recovery(self):
+        self.status_path.write_text(json.dumps({
+            "databaseId": 3141, "deploymentStatus": "deferred",
+            "deferredReason": "tracking_snapshot_refresh",
+        }))
+        self.env.update(EVENT_NAME="workflow_dispatch", OBSERVATION_ONLY="true",
+                        REQUESTED_RUN_ID="3141")
+        self.run_step("Recover a deferred stale-tracking publication")
+        self.assertFalse(self.calls.exists())
 
     def test_same_receipt_is_idempotent_and_clears_stale_failure_text(self):
         self.failure_path.write_text("old failure")
