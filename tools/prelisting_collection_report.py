@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 from .article_candidate_ledger import identity, private_ledger_path, reconcile_snapshot, write_private_ledger
 from .finalize_candidate_ledger import _validate_and_reconcile
+from .prelisting_quality_reason_counts import public_projection as project_quality_reasons, summarize_quality_reasons
 from .prelisting_company_scope import ROOT, classified_company, companies_for, title_company_mentions
 
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -603,6 +604,9 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                         accepted[company].add(key)
     candidate_fates = _candidate_disposition_counts(bound, companies, final_companies, accepted)
     removal_stages = _crawler_removal_stage_counts(bound, accepted, candidate_fates)
+    quality_reasons = summarize_quality_reasons(
+        bound, accepted, candidate_fates, removal_stages,
+        ledger_key=ledger_key, first_removal_stage=_observed_removal_stage)
     rows = []
     for company in companies:
         name = company["company"]
@@ -638,6 +642,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                     (candidate_fates.get(name) or {}).get("retainedAsOriginalCompanyCount"))
                 else None),
             "crawlerRemovalStages": removal_stages.get(name),
+            "trackingQualityReasonCounts": quality_reasons.get(name),
             "retainedArticleIds": sorted(k[0] for k in accepted[name] & set(kept)),
             "sourceStageCounters": stage_counters.get(name),
         }
@@ -725,6 +730,9 @@ def public_summary(report: dict) -> dict:
             projected["candidateDisposition"] = _public_candidate_disposition(current)
             projected["crawlerRemovalStages"] = _public_crawler_removal_stages(
                 current, projected["candidateDisposition"])
+            projected["trackingQualityReasonCounts"] = project_quality_reasons(
+                current.get("trackingQualityReasonCounts"),
+                projected["candidateDisposition"], projected["crawlerRemovalStages"])
         rows.append({**{key: row.get(key) for key in ("company", "companySlug", "trackSlug", "trackName")},
                      "currentRun": projected,
                      "snapshotRetainedCount": row["snapshotRetainedCount"],

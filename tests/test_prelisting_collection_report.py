@@ -202,6 +202,25 @@ class PrelistingCollectionReportTest(unittest.TestCase):
         for secret in ("private-test-identity", "private-test-source", "privateScore", "https://example.org/held"):
             self.assertNotIn(secret, json.dumps(current))
 
+    def test_tracking_quality_reason_counts_bind_to_removal_stage(self):
+        config, registry, data, ledger, row = self.removal_fixture()
+        row["trackingQualityEvaluations"] = [{
+            "score": 19, "minimumScore": 31, "relevant": False,
+            "gateApplicable": True, "decision": "rejected",
+            "reasonCodes": ["irrelevant-to-track", "below-minimum-score"],
+            "occurrences": 1, "privateTitle": "must-never-leak",
+        }]
+        current = public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]
+        self.assertEqual(current["trackingQualityReasonCounts"]["counts"]["bothCount"], 1)
+        self.assertEqual(current["crawlerRemovalStages"]["counts"]["tracking-quality"], 1)
+        self.assertNotIn("must-never-leak", json.dumps(current))
+        self.assertNotIn("19", json.dumps(current["trackingQualityReasonCounts"]))
+        row["trackingQualityEvaluations"] = [{"privateScore": 19}]
+        current = public_summary(build_report(
+            config, registry, data, ledger=ledger))["companies"][0]["currentRun"]
+        self.assertEqual(current["trackingQualityReasonCounts"]["counts"]["unknownCount"], 1)
+
     def test_removal_stage_missing_mismatched_or_reappearing_is_unknown(self):
         import copy
         cfg, reg, data, ledger, row = self.removal_fixture()
