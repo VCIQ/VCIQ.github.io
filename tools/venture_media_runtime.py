@@ -105,32 +105,38 @@ def collect_verified_documents(
     }
     candidates: list[dict] = []
     if publisher == "pedaily":
-        # Supplement the original homepage with one verified public industry
-        # index. Follow only observed, sequential links; never probe blocked
-        # search/general archive paths, or change the original source identity.
+        # One existing publisher route, four independently reviewed discovery
+        # categories, no new source identity or retry of denied surfaces.
         index = "https://news.pedaily.cn/"
         receipt["sectorIndexPages"] = 0
-        receipt["sectorIndexBudget"] = strict.PEDAILY_CHIP_MAX_PAGES
-        receipt["scope"] = "homepage-plus-chip-sector-first-five-pages"
+        receipt["sectorIndexBudget"] = len(strict.PEDAILY_SECTOR_ROOTS) * strict.PEDAILY_CHIP_MAX_PAGES
+        receipt["scope"] = "homepage-plus-four-sectors-first-five-pages"
+        receipt["sectorPagesByRoot"] = {root: 0 for root in strict.PEDAILY_SECTOR_ROOTS}
         try:
             if clock() - started >= MAX_SECONDS:
                 raise ValueError("discovery-deadline")
             body = transport.request(index)
             candidates = strict.discover_detail_candidates(index, body, publisher)
-            index = strict.PEDAILY_CHIP_ROOT
+            # Round-robin across roots before following deeper pages so a
+            # deadline cannot spend the entire scan on one category.
+            pending = {root: root for root in strict.PEDAILY_SECTOR_ROOTS}
             for _ in range(strict.PEDAILY_CHIP_MAX_PAGES):
-                if clock() - started >= MAX_SECONDS:
-                    receipt["errors"].append("discovery-deadline")
-                    break
-                body = transport.request(index)
-                receipt["sectorIndexPages"] += 1
-                candidates.extend(strict.discover_detail_candidates(index, body, publisher))
-                index = strict.pedaily_chip_next_index_url(index, body)
-                if not index:
+                for root in strict.PEDAILY_SECTOR_ROOTS:
+                    index = pending.get(root)
+                    if not index:
+                        continue
+                    if clock() - started >= MAX_SECONDS:
+                        raise ValueError("discovery-deadline")
+                    body = transport.request(index)
+                    receipt["sectorIndexPages"] += 1
+                    receipt["sectorPagesByRoot"][root] += 1
+                    candidates.extend(strict.discover_detail_candidates(index, body, publisher))
+                    pending[root] = strict.pedaily_sector_next_index_url(index, body)
+                if not any(pending.values()):
                     break
         except (ValueError, OSError, RuntimeError) as exc:
-            # Retain previously verified discovery hints; do not retry a
-            # denied/failed index, switch host, or guess the following page.
+            # Fail closed on denied/failed index access; keep collected hints
+            # and do not switch to another origin to retry the failed page.
             receipt["errors"].append(str(exc)[:160])
     else:
         # A fixed request limit bounds every run. Rotate the configured list so
@@ -173,8 +179,17 @@ def collect_verified_documents(
 
     # Hints only rank a bounded detail budget; they never supply an accepted
     # publication date or cause a detail to pass the 45-day check.
-    ordered = sorted(unique.values(), key=lambda row: str(
-        row.get("dateHint") or row.get("crtTimeLable") or ""), reverse=True)
+    if publisher == "pedaily":
+        # URL month/sequence are ordering hints only. The strict detail
+        # parser still supplies every accepted date. This prioritizes newer
+        # hints if the shared 16-detail budget is exhausted.
+        def hint(row):
+            match = re.search(r"/([0-9]{6})/([0-9]+)\.shtml$", row["url"])
+            return (match[1], int(match[2])) if match else ("", 0)
+        ordered = sorted(unique.values(), key=hint, reverse=True)
+    else:
+        ordered = sorted(unique.values(), key=lambda row: str(
+            row.get("dateHint") or row.get("crtTimeLable") or ""), reverse=True)
     articles: list[dict] = []
     for candidate in ordered:
         ordinal, url = candidate["ordinal"], candidate["url"]
@@ -225,6 +240,10 @@ def collect_verified_documents(
                   detail_fetch_attempted=True, detail_fetch_succeeded=fetched)
     receipt["verified"] = len(articles)
     receipt["errors"] = sorted(set(receipt["errors"]))[:8]
+    if publisher == "pedaily":
+        # Under the unchanged final source cap, prefer the newest verified
+        # publication days. URL hints cannot determine final freshness.
+        articles.sort(key=lambda row: str(row.get("publishedAt") or ""), reverse=True)
     return articles, receipt
 
 

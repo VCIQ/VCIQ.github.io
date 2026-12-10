@@ -29,6 +29,14 @@ INDEX_HOSTS = {
 }
 PEDAILY_CHIP_ROOT = "https://news.pedaily.cn/i-chip/"
 PEDAILY_CHIP_MAX_PAGES = 5
+# Independently verified publisher category roots; these are discovery
+# surfaces, not alternative hosts for a rejected article or archive.
+PEDAILY_SECTOR_ROOTS = (
+    PEDAILY_CHIP_ROOT,
+    "https://www.pedaily.cn/i-ai/",
+    "https://www.pedaily.cn/i107/",
+    "https://www.pedaily.cn/i109/",
+)
 MAX_WINDOW_DAYS = 45
 MAX_HTML_CHARS = 2_000_000
 MIN_BODY_CHARS = 80
@@ -305,19 +313,17 @@ def discover_detail_candidates(index_url: str, html: str, publisher: str) -> lis
     return list(found.values())
 
 
-def pedaily_chip_next_index_url(index_url: str, html: str) -> str:
-    """Only follow a unique, visible, sequential next link on the reviewed chip index."""
-    if index_url == PEDAILY_CHIP_ROOT:
-        page = 1
-    else:
-        match = re.fullmatch(r"https://news\.pedaily\.cn/i-chip/([2-5])/", index_url)
-        if not match:
-            return ""
-        page = int(match[1])
+def pedaily_sector_next_index_url(index_url: str, html: str) -> str:
+    """Follow only an observed visible sequential link in an approved category."""
+    root = next((value for value in PEDAILY_SECTOR_ROOTS
+                 if index_url == value or re.fullmatch(re.escape(value) + r"[2-5]/", index_url)), "")
+    if not root:
+        return ""
+    page = 1 if index_url == root else int(index_url[len(root):].rstrip("/"))
     if page >= PEDAILY_CHIP_MAX_PAGES:
         return ""
     parser = _parse_html(html)
-    expected = PEDAILY_CHIP_ROOT + str(page + 1) + "/"
+    expected = root + str(page + 1) + "/"
     links = set()
     for link in parser.links:
         if not link.closed or link.text() != "下一页":
@@ -326,8 +332,15 @@ def pedaily_chip_next_index_url(index_url: str, html: str) -> str:
         if link.href not in (expected, urlsplit(expected).path):
             return ""
         links.add(link.href)
-    # A relative and an absolute reference to the identical target are harmless.
     return expected if links else ""
+
+
+def pedaily_chip_next_index_url(index_url: str, html: str) -> str:
+    """Retain the existing chip-only helper contract for existing callers."""
+    if index_url != PEDAILY_CHIP_ROOT and not re.fullmatch(
+            re.escape(PEDAILY_CHIP_ROOT) + r"[2-5]/", index_url):
+        return ""
+    return pedaily_sector_next_index_url(index_url, html)
 
 
 def _metadata_date(parser: _VisiblePublisherHTML, *, required: bool) -> str | None:
