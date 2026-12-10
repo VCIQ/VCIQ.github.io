@@ -124,6 +124,18 @@ class PrelistingCollectionReportTest(unittest.TestCase):
             with self.subTest(override=override):
                 self.assertIsNone(inspect([{**healthy, **override}]))
 
+        # In a completed full refresh, the stage source-status clock can
+        # legitimately be later than the article JSON generatedAt clock.
+        later = {**healthy, "lastAttemptAt": "2026-12-05T06:02:00Z"}
+        self.assertIsNone(inspect([later]))
+        snapshot["refreshAudit"] = {"pipelineCompleted": True,
+                                    "completedAt": "2026-12-05T06:03:00Z"}
+        observed = inspect([later])
+        self.assertEqual(observed["stageEvidenceClock"], "2026-12-05T06:03:00+00:00")
+        self.assertEqual(observed["indexFetchSuccessCount"], 1)
+        snapshot["refreshAudit"]["completedAt"] = "2026-12-05T09:30:00Z"
+        self.assertIsNone(inspect([later]))
+
     def test_parser_acceptance_does_not_prove_body_fetch_or_new_article(self):
         ledger = fixtures()[-1]
         ledger["candidates"].append({**ledger["candidates"][0], "origin": "baseline"})

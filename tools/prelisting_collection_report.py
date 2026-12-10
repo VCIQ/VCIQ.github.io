@@ -228,6 +228,16 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
     source_rows = snapshot.get("sourceStatus")
     if generated is None or not isinstance(source_rows, list):
         return None
+    # A successful full refresh can finalize sourceStatus after the article
+    # payload clock. Use only a verified completed refresh clock from these
+    # same snapshot bytes, never the wall clock or a prior audit's stale date.
+    audit = snapshot.get("refreshAudit")
+    completed = (timestamp(audit.get("completedAt"))
+                 if isinstance(audit, dict) and audit.get("pipelineCompleted") is True
+                 else None)
+    if completed is not None and completed - generated > timedelta(hours=2):
+        return None
+    stage_clock = max((t for t in (generated, completed) if t is not None))
     names = {company["company"] for company in companies}
     expected = {}
     for spec in specs:
@@ -255,7 +265,7 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
         if (source_id in matched or status.get("company") != company
                 or status.get("adapter") != "prelisting-direct-v1"
                 or observed is None
-                or not timedelta(0) <= generated - observed <= timedelta(hours=2)
+                or not timedelta(0) <= stage_clock - observed <= timedelta(hours=1)
                 or status.get("status") not in {"ok", "empty", "partial", "error", "skipped"}
                 or any(type(status.get(key)) is not int or status[key] < 0 for key in counts)
                 or not status["detailParsedAccepted"] <= status["detailFetchSucceeded"]
@@ -296,6 +306,7 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
     return {
         "scope": "snapshot-embedded-source-attempts-not-current-run-ledger-or-financing-events",
         "snapshotGeneratedAt": snapshot["generatedAt"],
+        "stageEvidenceClock": stage_clock.isoformat(),
         "sourceCount": len(rows),
         "indexFetchSuccessCount": sum(row["indexFetchSucceeded"] for row in rows),
         "articleProducingSourceCount": sum(row["articleEligible"] and row["accepted"] > 0
