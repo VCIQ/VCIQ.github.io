@@ -28,6 +28,9 @@ class FullRefreshInputGuardTests(unittest.TestCase):
             "tools/core_official_adapters.py",
             "tools/source_portfolio.py",
             "tools/full_refresh_input_guard.py",
+            "tools/venture_media_sources.py",
+            "tools/venture_media_transport.py",
+            "tools/venture_media_runtime.py",
             "config/user_tracking.json",
             "config/official_company_sources.json",
             "config/professional_technology_media_sources.json",
@@ -116,7 +119,8 @@ class FullRefreshInputGuardTests(unittest.TestCase):
 
     def test_each_quality_runtime_change_independently_supersedes_a_running_refresh(self):
         paths = ("tools/source_evidence.py", "tools/tracking_quality.py",
-                 "tools/prelisting_quality_reason_counts.py")
+                 "tools/prelisting_quality_reason_counts.py",
+                 "tools/venture_media_sources.py", "tools/venture_media_transport.py", "tools/venture_media_runtime.py")
         with TemporaryDirectory() as raw:
             root = Path(raw)
             self._git(root, "init")
