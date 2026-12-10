@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import re
 import unittest
+from collections import Counter
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 from tools import crawl_with_tracking as tracking
 from tools import tracking_taxonomy as taxonomy
+from tools import validate_prelisting_track_routes as validator
 
 
 class TrackingTaxonomyTests(unittest.TestCase):
@@ -97,6 +102,70 @@ class TrackingTaxonomyTests(unittest.TestCase):
         finally:
             tracking._track_terms = original_track_terms
             tracking._generated_track_sources = original_generated
+
+    def test_exact_prelisting_watchlists_cover_every_company_twice_with_existing_routes(self) -> None:
+        tracks = []
+        names_by_slug = {}
+        for slug, (label, count) in validator.TARGETS.items():
+            names = [f"{label}公司{i:02d}" for i in range(count)]
+            names_by_slug[slug] = names
+            tracks.append({"slug": slug, "name": label, "keywords": ["Pre-IPO"],
+                           "people": [], "sampleCompanies": names})
+        shared = [names[0] for names in names_by_slug.values()]
+        tracks.append({"slug": "other", "name": "人工智能", "keywords": ["AI"],
+                       "people": [], "sampleCompanies": shared + ["独立企业"]})
+        sources = {source["id"]: source for source in
+                   taxonomy.generated_track_sources(tracks, tracking)}
+        self.assertEqual(len(sources), 12)
+        for slug, names in names_by_slug.items():
+            counts = Counter()
+            for suffix in taxonomy.TRACK_SOURCE_SUFFIXES:
+                spec = sources[f"user-track-{slug}-{suffix}"]
+                self.assertEqual(spec["keywords"], names)
+                self.assertEqual(spec["maxItems"], 8)
+                if suffix == "toutiao":
+                    self.assertEqual(spec["adapter"], "toutiao_feed")
+                    continue
+                self.assertEqual(spec["sourceLevel"], "待交叉验证")
+                query = parse_qs(urlsplit(spec["url"]).query)["q"][0]
+                terms = re.findall(r'"([^"]+)"', query)
+                self.assertLessEqual(len(terms), 16)
+                self.assertTrue(set(terms).issubset(names))
+                counts.update(terms)
+            self.assertEqual(counts, Counter({name: 2 for name in names}))
+        for suffix in taxonomy.TRACK_SOURCE_SUFFIXES:
+            other = sources[f"user-track-other-{suffix}"]["keywords"]
+            self.assertNotIn(shared[0], other)
+            self.assertNotIn(shared[1], other)
+            self.assertIn("独立企业", other)
+        report = validator.validate({"tracks": tracks})
+        self.assertEqual(report["companyCount"], 42)
+        self.assertEqual(report["routeCount"], 8)
+        for slug, names in names_by_slug.items():
+            self.assertEqual(report["routes"][slug]["queryCompanyCoverage"], len(names))
+            self.assertEqual(report["routes"][slug]["minimumQueryRoutesPerCompany"], 2)
+
+    def test_real_production_config_has_complete_watchlist_query_coverage(self) -> None:
+        report = validator.validate(tracking.load_tracking())
+        self.assertEqual(report["routeCount"], 8)
+        self.assertEqual(sum(row["queryCompanyCoverage"] for row in report["routes"].values()), 42)
+        self.assertTrue(all(row["minimumQueryRoutesPerCompany"] == 2
+                            for row in report["routes"].values()))
+
+    def test_prelisting_route_validator_rejects_missing_query_names(self) -> None:
+        config = tracking.load_tracking()
+        generate = taxonomy.generated_track_sources
+
+        def incomplete(tracks, tracking_module):
+            sources = generate(tracks, tracking_module)
+            for source in sources:
+                if source["id"] == "user-track-track-jq5v2n-bing":
+                    source["url"] = tracking_module._bing_rss('("无关企业") (融资)')
+            return sources
+
+        with patch.object(taxonomy, "generated_track_sources", incomplete):
+            with self.assertRaisesRegex(ValueError, "out-of-scope query terms"):
+                validator.validate(config)
 
     def test_every_track_gets_a_whitelisted_toutiao_source(self) -> None:
         tracks = [
