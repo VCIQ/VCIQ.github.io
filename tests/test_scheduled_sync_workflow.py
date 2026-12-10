@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import re
 import unittest
+
+from tools import full_refresh_input_guard as guard
 from pathlib import Path
 
 
@@ -55,6 +58,17 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         ):
             with self.subTest(test_module=test_module):
                 self.assertIn(test_module, text)
+
+    def test_every_explicit_full_refresh_push_input_is_guarded(self) -> None:
+        trigger = WORKFLOW.read_text(encoding="utf-8").split("  schedule:", 1)[0]
+        paths_block = trigger.split("    paths:\n", 1)[1]
+        paths = re.findall(r"^      - (\S+)$", paths_block, re.MULTILINE)
+        self.assertGreater(len(paths), 50)
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertFalse(any("*" in path or path.startswith("public/data/") for path in paths))
+        self.assertIn("tools/prelisting_collection_report.py", paths)
+        self.assertIn("tools/prelisting_quality_reason_counts.py", paths)
+        self.assertEqual(set(paths) - set(guard.LIVE_REFRESH_INPUTS), set())
 
     def test_test_only_changes_do_not_start_a_production_full_refresh(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
