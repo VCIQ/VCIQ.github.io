@@ -56,68 +56,100 @@ def ledger_key(value):
     return article_id, source_id, url_hash
 
 
-def _candidate_disposition_counts(bound, companies, final_companies):
-    """Summarize already-bound identity outcomes without exposing candidates.
+DISPOSITION_SCOPE = "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication"
+DISPOSITION_COUNT_FIELDS = (
+    "acceptedIdentityCount", "retainedIdentityCount", "retainedAsOriginalCompanyCount",
+    "retainedElsewhereOrUnattributedCount", "deduplicatedIdentityCount",
+    "deduplicatedToOriginalCompanyCount", "deduplicatedElsewhereOrUnattributedCount",
+    "notRetainedByCrawlerCount", "removedDownstreamOrIdentityChangedCount",
+)
 
-    These are observed stage dispositions, *not* verified rejection causes,
-    current publication status, or unique financing events. Fail closed for a
-    missing outcome or an identity inconsistent with the same final snapshot.
+
+def _candidate_disposition_counts(bound, companies, final_companies, accepted):
+    """Use the exact same attributed identities as crawlAcceptedCount.
+
+    This includes raw-discovery attribution, not just initial structured
+    classification. Raw attribution does not establish final company coverage.
+    Missing or contradictory observations remain unknown for that company.
     """
     if bound is None:
         return {}
-    by_company = defaultdict(dict)
-    incomplete = set()
+    by_identity = defaultdict(list)
     for row in bound["candidates"]:
-        if not isinstance(row, dict) or row.get("origin") != "crawl-accepted":
+        if isinstance(row, dict) and row.get("origin") == "crawl-accepted":
+            key = ledger_key(row)
+            if key is not None:
+                by_identity[key].append(row)
+    result = {}
+    for company in companies:
+        name = company["company"]
+        observations = []
+        complete = True
+        for key in accepted[name]:
+            fates = set()
+            for row in by_identity.get(key, ()):
+                status = row.get("snapshotOutcome")
+                representative = ledger_key(row.get("representative"))
+                if (not isinstance(status, str) or status not in CANDIDATE_OUTCOMES
+                        or ((key in final_companies) != (status == "retained"))
+                        or (row.get("representative") is not None and representative is None)
+                        or representative == key
+                        or (status == "deduplicated" and representative not in final_companies)
+                        or (status not in ("retained", "deduplicated")
+                            and representative in final_companies)):
+                    complete = False
+                    break
+                final_company = (final_companies[key] if status == "retained"
+                                 else final_companies[representative] if status == "deduplicated"
+                                 else None)
+                # Keep representative identity in the private comparison so
+                # contradictory duplicate rows cannot collapse to one fate.
+                fates.add((status, final_company == name, representative))
+            if not complete or len(fates) != 1:
+                complete = False
+                break
+            status, same_company, _ = next(iter(fates))
+            observations.append((status, same_company))
+        if not complete:
+            result[name] = None
             continue
-        cls = row.get("initialClassification")
-        company = classified_company(cls, companies) if isinstance(cls, dict) else None
-        if not company:
-            continue
-        key, status = ledger_key(row), row.get("snapshotOutcome")
-        representative = ledger_key(row.get("representative"))
-        if (key is None or status not in CANDIDATE_OUTCOMES
-                or ((key in final_companies) != (status == "retained"))
-                or (status == "deduplicated"
-                    and representative not in final_companies)):
-            incomplete.add(company)
-            continue
-        # Being retained in the global article snapshot is not proof of
-        # retention *under the originally attributed company*. Distinguish
-        # reassigned or unattributed final rows before claiming coverage.
-        final_company = (final_companies[key] if status == "retained"
-                         else final_companies[representative] if status == "deduplicated"
-                         else None)
-        fate = (status, final_company == company if final_company is not None else False)
-        prior = by_company[company].get(key)
-        if prior is not None and prior != fate:
-            incomplete.add(company)
-        by_company[company][key] = fate
-    return {
-        company["company"]: (
-            None if company["company"] in incomplete else {
-                "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
-                "acceptedIdentityCount": len(by_company[company["company"]]),
-                "retainedIdentityCount": sum(value[0] == "retained"
-                    for value in by_company[company["company"]].values()),
-                "retainedAsOriginalCompanyCount": sum(value == ("retained", True)
-                    for value in by_company[company["company"]].values()),
-                "retainedElsewhereOrUnattributedCount": sum(value == ("retained", False)
-                    for value in by_company[company["company"]].values()),
-                "deduplicatedIdentityCount": sum(value[0] == "deduplicated"
-                    for value in by_company[company["company"]].values()),
-                "deduplicatedToOriginalCompanyCount": sum(value == ("deduplicated", True)
-                    for value in by_company[company["company"]].values()),
-                "deduplicatedElsewhereOrUnattributedCount": sum(value == ("deduplicated", False)
-                    for value in by_company[company["company"]].values()),
-                "notRetainedByCrawlerCount": sum(value[0] == "not-retained-by-crawler"
-                    for value in by_company[company["company"]].values()),
-                "removedDownstreamOrIdentityChangedCount": sum(
-                    value[0] == "removed-downstream-or-identity-changed"
-                    for value in by_company[company["company"]].values()),
-            })
-        for company in companies
-    }
+        counts = Counter(observations)
+        result[name] = {
+            "scope": DISPOSITION_SCOPE,
+            "acceptedIdentityCount": len(observations),
+            "retainedIdentityCount": counts[("retained", True)] + counts[("retained", False)],
+            "retainedAsOriginalCompanyCount": counts[("retained", True)],
+            "retainedElsewhereOrUnattributedCount": counts[("retained", False)],
+            "deduplicatedIdentityCount": counts[("deduplicated", True)] + counts[("deduplicated", False)],
+            "deduplicatedToOriginalCompanyCount": counts[("deduplicated", True)],
+            "deduplicatedElsewhereOrUnattributedCount": counts[("deduplicated", False)],
+            "notRetainedByCrawlerCount": counts[("not-retained-by-crawler", False)],
+            "removedDownstreamOrIdentityChangedCount": counts[("removed-downstream-or-identity-changed", False)],
+        }
+    return result
+
+
+def _public_candidate_disposition(current):
+    """Project only fixed, nonnegative integer counts with conserved totals."""
+    value = current.get("candidateDisposition")
+    if (not isinstance(value, dict)
+            or set(value) != {"scope", *DISPOSITION_COUNT_FIELDS}
+            or value.get("scope") != DISPOSITION_SCOPE
+            or any(type(value[k]) is not int or value[k] < 0 for k in DISPOSITION_COUNT_FIELDS)
+            or type(current.get("crawlAcceptedCount")) is not int
+            or type(current.get("retainedCount")) is not int):
+        return None
+    if (value["acceptedIdentityCount"] != current["crawlAcceptedCount"]
+            or value["retainedAsOriginalCompanyCount"] != current["retainedCount"]
+            or value["retainedIdentityCount"] != (
+                value["retainedAsOriginalCompanyCount"] + value["retainedElsewhereOrUnattributedCount"])
+            or value["deduplicatedIdentityCount"] != (
+                value["deduplicatedToOriginalCompanyCount"] + value["deduplicatedElsewhereOrUnattributedCount"])
+            or value["acceptedIdentityCount"] != (
+                value["retainedIdentityCount"] + value["deduplicatedIdentityCount"]
+                + value["notRetainedByCrawlerCount"] + value["removedDownstreamOrIdentityChangedCount"])):
+        return None
+    return {"scope": DISPOSITION_SCOPE, **{k: value[k] for k in DISPOSITION_COUNT_FIELDS}}
 
 
 def _runtime_ledger(raw, snapshot, snapshot_bytes):
@@ -452,7 +484,6 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     embedded_stages = _embedded_direct_source_stages(snapshot, companies, direct_source_specs)
     final_companies = {key: classified_company(article, companies)
                        for article, key in zip(articles, keys)}
-    candidate_fates = _candidate_disposition_counts(bound, companies, final_companies)
     if bound is not None:
         for row in bound["candidates"]:
             if not isinstance(row, dict):
@@ -491,6 +522,7 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
                     parser_accepted[company].add(key)
                     if key in crawl_keys:
                         accepted[company].add(key)
+    candidate_fates = _candidate_disposition_counts(bound, companies, final_companies, accepted)
     rows = []
     for company in companies:
         name = company["company"]
@@ -587,8 +619,7 @@ def public_summary(report: dict) -> dict:
     current_fields = ("discoveredCount", "observedDiscoveryCountLowerBound", "discoveryComplete",
                       "fetchSucceededCount", "observedSuccessfulFetchCountLowerBound",
                       "parsedAcceptedCount", "observedParsedAcceptedCountLowerBound",
-                      "crawlAcceptedCount", "retainedCount", "retainedNewIdentityCount",
-                      "candidateDisposition")
+                      "crawlAcceptedCount", "retainedCount", "retainedNewIdentityCount")
 
     def stage_projection(value):
         if not isinstance(value, dict):
@@ -610,6 +641,7 @@ def public_summary(report: dict) -> dict:
         projected = {key: current.get(key) for key in current_fields} if isinstance(current, dict) else None
         if projected is not None:
             projected["sourceStageCounters"] = stage_projection(current.get("sourceStageCounters"))
+            projected["candidateDisposition"] = _public_candidate_disposition(current)
         rows.append({**{key: row.get(key) for key in ("company", "companySlug", "trackSlug", "trackName")},
                      "currentRun": projected,
                      "snapshotRetainedCount": row["snapshotRetainedCount"],
