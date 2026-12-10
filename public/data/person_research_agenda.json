@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T07:19:05+00:00",
-  "personCount": 197,
-  "taskCount": 468,
-  "openTaskCount": 468,
+  "generatedAt": "2026-12-10T07:53:43+00:00",
+  "personCount": 198,
+  "taskCount": 467,
+  "openTaskCount": 467,
   "people": {
     "ali-ghodsi": {
       "personName": "Ali Ghodsi",
@@ -457,31 +457,9 @@
           "evidenceBasis": [],
           "candidateEvidence": [],
           "status": "open"
-        },
-        {
-          "id": "person-research-0c2531830145",
-          "taskType": "freshness_update",
-          "priority": "P2",
-          "target": "AI / AGI",
-          "question": "Chris Lattner 最近 180 天是否有新的本人公开表达、论文、产品/项目动作或任职变化？",
-          "objective": "补齐近期时间窗口，避免用多年以前的材料代表人物当前判断。",
-          "preferredEvidence": [
-            "本人/机构官方更新",
-            "近期演讲或采访",
-            "近期论文/公开文件"
-          ],
-          "searchQueries": [
-            "Chris Lattner AI / AGI",
-            "Chris Lattner AI / AGI 2026",
-            "Chris Lattner 最新演讲 访谈"
-          ],
-          "successCriteria": "找到至少 1 条最近 180 天的一手或机构官方材料；否则保持 open 并明确近期证据空窗。",
-          "evidenceBasis": [],
-          "candidateEvidence": [],
-          "status": "open"
         }
       ],
-      "openCount": 2
+      "openCount": 1
     },
     "clay-bavor": {
       "personName": "Clay Bavor",
@@ -766,6 +744,46 @@
         }
       ],
       "openCount": 2
+    },
+    "elon-musk": {
+      "personName": "埃隆·马斯克",
+      "tasks": [
+        {
+          "id": "person-research-268c7fd9f288",
+          "taskType": "execution_verification",
+          "priority": "P1",
+          "target": "SpaceX · Tesla",
+          "question": "埃隆·马斯克 的最新公开事件涉及“Tesla”后，SpaceX 是否出现独立的产品、技术、组织或商业执行证据？",
+          "objective": "把“人物表达”与“组织执行”分开验证；人物观点本身不自动等同于公司战略或产品落地。",
+          "preferredEvidence": [
+            "公司官方公告/博客",
+            "产品或技术官方发布",
+            "监管文件",
+            "公司官方开发者/研究页面"
+          ],
+          "searchQueries": [],
+          "successCriteria": "至少存在 1 条独立于人物表述、且 URL 不与人物证据重合的一手/官方组织来源，同时直接命中组织与目标技术/产品；第三方报道或同一来源复用只能形成 candidate_found。",
+          "evidenceBasis": [
+            {
+              "title": "Elon Musk Fails To Bury His Failing Tesla/Optimus Memestock Bullshit Deep Within SpaceX",
+              "url": "https://www.techdirt.com/2026/12/09/elon-musk-fails-to-bury-his-failing-tesla-optimum-memestock-bullshit-deep-within-spacex",
+              "source": "Techdirt",
+              "date": "2026-12-09"
+            }
+          ],
+          "candidateEvidence": [
+            {
+              "title": "Elon Musk Fails To Bury His Failing Tesla/Optimus Memestock Bullshit Deep Within SpaceX",
+              "url": "https://www.techdirt.com/2026/12/09/elon-musk-fails-to-bury-his-failing-tesla-optimum-memestock-bullshit-deep-within-spacex",
+              "source": "Techdirt",
+              "sourceLevel": "媒体报道",
+              "date": "2026-12-09"
+            }
+          ],
+          "status": "candidate_found"
+        }
+      ],
+      "openCount": 1
     },
     "gary-dickerson": {
       "personName": "Gary Dickerson",
@@ -2519,39 +2537,9 @@
           "evidenceBasis": [],
           "candidateEvidence": [],
           "status": "open"
-        },
-        {
-          "id": "person-research-3be3b6aa0b86",
-          "taskType": "first_party_evidence",
-          "priority": "P1",
-          "target": "AI / AGI",
-          "question": "能否找到 兼首席执行 围绕“AI / AGI”的本人演讲、访谈、论文、公开发文或官方文件？",
-          "objective": "增加可归因于人物本人的一手材料，避免人物研究长期依赖第三方报道。",
-          "preferredEvidence": [
-            "本人论文/著作",
-            "个人或机构官方主页",
-            "官方 YouTube/视频号",
-            "公开演讲/问答原始视频"
-          ],
-          "searchQueries": [
-            "兼首席执行 AI / AGI",
-            "兼首席执行 AI / AGI 演讲",
-            "兼首席执行 AI / AGI 访谈"
-          ],
-          "successCriteria": "人物档案至少补齐到 2 条可直接归因于本人的独立公开材料；若用于观点演进，仍需形成跨时间的同主题证据点。",
-          "evidenceBasis": [
-            {
-              "title": "科技 演讲 考古～【2014品牌分享会，vivo创始人、总裁 兼首席执行 官沈炜 演讲 】",
-              "url": "https://www.bilibili.com/video/BV1QEJ6zcE4r",
-              "source": "Bilibili · 小可爱的鹿",
-              "date": "2025-05-21"
-            }
-          ],
-          "candidateEvidence": [],
-          "status": "open"
         }
       ],
-      "openCount": 2
+      "openCount": 1
     },
     "person-2d430fd157": {
       "personName": "刘哲",
