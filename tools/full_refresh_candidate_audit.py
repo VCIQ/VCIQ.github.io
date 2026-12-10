@@ -365,16 +365,22 @@ def refresh_summary(snapshot_path=ARTICLES, output_path=PUBLIC_SUMMARY):
     registry_bytes = (ROOT / "config/company_registry.json").read_bytes()
     config, registry = json.loads(config_bytes), json.loads(registry_bytes)
     provenance = {"config_sha256": digest(config_bytes), "registry_sha256": digest(registry_bytes)}
+    # The full-refresh writer calls build_report directly, unlike the
+    # frequent-refresh CLI. Both must project the identical reviewed
+    # snapshot-local source receipts independently of private ledger status.
+    direct_specs = reporting.read_direct_source_specs(ROOT)
     reason, combined = None, None
     try:
         combined = combine(snapshot)
         combined_bytes = (json.dumps(combined, ensure_ascii=False, indent=2) + "\n").encode()
         report = reporting.build_report(config, registry, data, raw_ledger=combined,
+                                        direct_source_specs=direct_specs,
                                         ledger_sha256=digest(combined_bytes), **provenance)
         ledger_api.write_private_ledger(directory() / "combined.json", combined)
     except Exception as error:
         reason = "full-candidate-audit-unavailable"
-        report = reporting.build_report(config, registry, data, **provenance)
+        report = reporting.build_report(config, registry, data,
+                                        direct_source_specs=direct_specs, **provenance)
         diagnostic(reason, reason=error_code(error))
     public = reporting.public_summary(report)
     public["evidence"]["privateLedgerStorage"] = "runner-temporary-only"

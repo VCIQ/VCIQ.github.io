@@ -319,6 +319,25 @@ def _embedded_direct_source_stages(snapshot, companies, specs):
     }
 
 
+def read_direct_source_specs(root=None):
+    """Load reviewed route identities for both frequent and full refreshes.
+
+    An unavailable or invalid registry leaves the public stage projection
+    unknown; it never authorizes a wider source set.
+    """
+    path = (Path(root) if root is not None else ROOT) / "config/prelisting_direct_sources.json"
+    if not path.is_file() or path.is_symlink():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return (data.get("sources") if isinstance(data, dict)
+            and data.get("schemaVersion") == 1
+            and data.get("scope") == "owner-requested-42-company-tracking"
+            else None)
+
+
 def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=None,
                  raw_ledger=None,
                  display_receipt=None, config_sha256=None, registry_sha256=None,
@@ -655,9 +674,6 @@ def main(argv=None):
     ledger_bytes = args.ledger.read_bytes() if args.ledger else None
     raw_bytes = private_ledger_path(args.raw_ledger).read_bytes() if args.raw_ledger else None
     display_bytes = args.display_receipt.read_bytes() if args.display_receipt else None
-    direct_specs_path = ROOT / "config/prelisting_direct_sources.json"
-    direct_specs = (json.loads(direct_specs_path.read_text(encoding="utf-8")).get("sources")
-                    if direct_specs_path.is_file() else None)
     report = build_report(json.loads(config_bytes), json.loads(registry_bytes), snapshot_bytes,
         ledger=json.loads(ledger_bytes) if ledger_bytes is not None else None,
         raw_ledger=json.loads(raw_bytes) if raw_bytes is not None else None,
@@ -665,7 +681,7 @@ def main(argv=None):
         config_sha256=digest(config_bytes), registry_sha256=digest(registry_bytes),
         ledger_sha256=digest(ledger_bytes or raw_bytes) if ledger_bytes or raw_bytes else None,
         display_receipt_sha256=digest(display_bytes) if display_bytes else None,
-        direct_source_specs=direct_specs)
+        direct_source_specs=read_direct_source_specs())
     if output:
         write_private_ledger(output, report)
     public_written = False

@@ -54,7 +54,9 @@ class PassiveAuditTests(unittest.TestCase):
         (self.root / "config/user_tracking.json").write_text(json.dumps(config))
         (self.root / "config/company_registry.json").write_text(json.dumps(registry))
         self.env = {audit.DIRECTORY_ENV: str(self.private), "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1"}
-        for manager in (patch.dict(os.environ, self.env), patch.object(audit, "ROOT", self.root),
+        for manager in (patch.dict(os.environ, self.env),
+                        patch.object(audit, "ROOT", self.root.resolve()),
+                        patch.object(reporting, "ROOT", self.root.resolve()),
                         patch.object(audit, "utc_now", return_value=NOW)):
             manager.start()
             self.addCleanup(manager.stop)
@@ -80,6 +82,43 @@ class PassiveAuditTests(unittest.TestCase):
 
     def init(self):
         audit.initialize(self.path)
+
+    def test_full_refresh_reports_approved_source_stages_without_ledger_promotion(self):
+        specs = {"schemaVersion": 1,
+                 "scope": "owner-requested-42-company-tracking",
+                 "sources": [{"kind": "deep", "company": "DeepSeek",
+                              "family": "changelog"}]}
+        (self.root / "config/prelisting_direct_sources.json").write_text(json.dumps(specs))
+        source_status = [{"id": "prelisting-direct-deep", "company": "DeepSeek",
+                          "adapter": "prelisting-direct-v1", "status": "ok",
+                          "indexFetch": {"status": "ok", "http": "200", "curlExit": 0,
+                                         "privateUrl": "https://x.test/?secret=1"},
+                          "lastAttemptAt": NOW, "discovered": 0,
+                          "detailAttempted": 0, "detailFetchSucceeded": 0,
+                          "detailParsedAccepted": 0, "accepted": 0}]
+        self.write([article("old")], sourceStatus=source_status)
+        # Missing private producer phases must not hide a valid public source
+        # receipt, and must not claim an attributed current-run ledger.
+        without_ledger = audit.refresh_summary(self.path, self.output)
+        self.assertEqual(without_ledger["embeddedDirectSourceStages"]["sourceCount"], 1)
+        self.assertFalse(without_ledger["summary"]["currentRunLedgerBound"])
+        self.assertNotIn("privateUrl", self.output.read_text())
+        self.assertNotIn("secret=1", self.output.read_text())
+
+        # Run the two actual producer phases, then restamp only the public
+        # sourceStatus; the same allowlisted projection must survive both
+        # branches of the writer.
+        self.init()
+        self.phase("core", [article("core-new")])
+        self.phase("official", [])
+        self.write([article("old"), article("core-new")],
+                   sourceStatus=source_status)
+        with_ledger = audit.refresh_summary(self.path, self.output)
+        self.assertTrue(with_ledger["summary"]["currentRunLedgerBound"])
+        self.assertEqual(with_ledger["embeddedDirectSourceStages"]["sourceCount"], 1)
+        self.assertEqual(with_ledger["embeddedDirectSourceStages"]["indexFetchSuccessCount"], 1)
+        self.assertEqual(with_ledger["embeddedDirectSourceStages"]["articleProducingSourceCount"], 0)
+        self.assertNotIn("privateUrl", self.output.read_text())
 
     def test_two_real_producers_reconcile_without_phase_two_baseline_hiding_new_rows(self):
         self.init()
