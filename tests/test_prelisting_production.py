@@ -97,6 +97,59 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(direct.collect_one(spec, self.day, get=lambda _: (
             html.replace("2026-11-04", "2026-12-05"), {"status": "ok", "http": "200", "curlExit": 0}), robots=lambda _: True)[0], [])
 
+    def test_robots_receipt_retries_only_pre_response_transport_errors(self):
+        from subprocess import CompletedProcess
+        url = direct.REVIEWED_DOCUMENTS["xinlianzjfh"]["url"]
+        response = lambda code, http, body=b"", kind=b"text/plain": CompletedProcess(
+            [], code, body + b"\n" + http + b"\t" + kind, b"private transport detail")
+        with patch.object(direct.subprocess, "run", side_effect=[
+                response(28, b"000"), response(0, b"404", b"not found")]) as run:
+            sleeps = []
+            receipt = direct.reviewed_document_robots_check(url, sleep=sleeps.append)
+            self.assertIs(receipt["allowed"], True)
+            self.assertEqual(receipt["reason"], "robots-not-found")
+            self.assertEqual(sleeps, [1])
+            self.assertEqual(run.call_count, 2)
+            self.assertEqual([r["http"] for r in receipt["attempts"]], ["000", "404"])
+            self.assertEqual([r["curlExit"] for r in receipt["attempts"]], [28, 0])
+            self.assertNotIn("private transport detail", json.dumps(receipt))
+        with patch.object(direct.subprocess, "run", side_effect=[
+                response(6, b"000"), response(28, b"000")]) as run:
+            self.assertIs(direct.reviewed_document_robots_check(url, sleep=lambda _: None)["allowed"], False)
+            self.assertEqual(run.call_count, 2)
+        for code, http, body, kind, reason in (
+            (60, b"000", b"", b"", "transport-unverified"),
+            (28, b"403", b"", b"text/plain", "transport-unverified"),
+            (0, b"403", b"", b"text/plain", "http-not-eligible"),
+            (0, b"429", b"", b"text/plain", "http-not-eligible"),
+            (0, b"503", b"", b"text/plain", "http-not-eligible"),
+            (0, b"302", b"", b"text/plain", "http-not-eligible"),
+            (0, b"200", b"<html>challenge</html>", b"text/html", "content-type-unverified"),
+            (0, b"200", b"User-agent: *\nDisallow: /", b"text/plain", "robots-disallowed"),
+            (0, b"200", b"\xff", b"text/plain", "response-unverified"),
+        ):
+            with self.subTest(code=code, http=http, reason=reason):
+                with patch.object(direct.subprocess, "run", return_value=response(code, http, body, kind)) as run:
+                    receipt = direct.reviewed_document_robots_check(url, sleep=lambda _: self.fail("unexpected retry"))
+                    self.assertIs(receipt["allowed"], False)
+                    self.assertEqual(receipt["reason"], reason)
+                    self.assertEqual(run.call_count, 1)
+        with patch.object(direct.subprocess, "run") as run:
+            self.assertIs(direct.reviewed_document_robots_check("https://example.org/")["allowed"], False)
+            run.assert_not_called()
+
+    def test_robots_receipt_stops_document_fetch_and_preserves_attempt_evidence(self):
+        spec = next(s for s in self.specs if s["kind"] == "xinlianzjfh")
+        receipt = {"allowed": False, "reason": "robots-disallowed", "attempts": [
+            {"allowed": False, "reason": "robots-disallowed", "http": "200", "curlExit": 0}]}
+        rows, status = direct.collect_one(spec, self.day,
+            robots=lambda _: receipt, get=lambda _: self.fail("forbidden document requested"))
+        self.assertEqual(rows, [])
+        self.assertEqual(status["robotsCheck"], receipt)
+        self.assertEqual(status["detailAttempted"], 0)
+        self.assertEqual(status["error"], "reviewed-document-robots-unverified-or-disallowed")
+        self.assertFalse(status["discoveryComplete"])
+
     def test_qzb_registered_route_reaches_parser_raw_ledger_and_identity_gate(self):
         spec = next(s for s in self.specs if s["kind"] == "qzb")
         self.assertEqual((spec["company"], spec["family"], spec["sector"], spec["trackSlug"]),
