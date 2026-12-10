@@ -20,6 +20,7 @@ try:  # Imported by tests as tools.crawl_with_source_categories.
     from . import adaptive_public_sources
     from . import crawl_with_tracking as tracking
     from . import generic_web_sources
+    from . import venture_media_runtime
     from . import robust_web_fallback
     from . import strict_tracking_config
     from . import tracking_taxonomy
@@ -30,6 +31,7 @@ except ImportError:  # Executed directly with ``python tools/...``.
     import adaptive_public_sources
     import crawl_with_tracking as tracking
     import generic_web_sources
+    import venture_media_runtime
     import robust_web_fallback
     import strict_tracking_config
     import tracking_taxonomy
@@ -320,6 +322,10 @@ def _install_generic_adapter() -> None:
         def crawl_source(
             spec: dict[str, Any], user_agent: str
         ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+            if venture_media_runtime.publisher_for_spec(spec):
+                return venture_media_runtime.crawl_with_venture_media(
+                    spec, user_agent, tracking.crawler, original_crawl_source
+                )
             if spec.get("adapter") != "generic_web":
                 return original_crawl_source(spec, user_agent)
             if _direct_only_generic_source(spec):
@@ -383,3 +389,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
