@@ -184,6 +184,22 @@ EVIDENCE = (
      "expectedDate": "2026-11-20", "scope": "technical-background-not-financing",
      "priorSourceId": "nuoding_official_news_202611_checked", "evidenceClass": "issuer-technical-context",
      "priorUrl": "https://www.top-leading.com/news.html"},
+    {"company": "凌川科技", "kind": "government-portal-republication", "parser": "bda-reprint",
+     "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261109_4938448.html",
+     "markers": ("凌川科技", "10亿元", "B轮融资"),
+     "bodyMarkers": ("凌川科技", "10亿元", "B轮融资"),
+     "expectedDate": "2026-11-09", "expectedPublisher": "亦城时报",
+     "scope": "same-reported-b-round-not-independent-financing-event",
+     "evidenceClass": "republication-context",
+     "priorUrl": "https://www.qimingvc.com/en/node/7704"},
+    {"company": "趋境科技", "kind": "government-portal-republication", "parser": "ncsti-reprint",
+     "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202610/t20261028_259486.html",
+     "markers": ("趋境科技", "13亿", "B轮融资"),
+     "bodyMarkers": ("趋境科技", "13亿元", "B轮融资"),
+     "expectedDate": "2026-10-28", "expectedPublisher": "中关村科学城官微",
+     "scope": "same-reported-b-round-not-independent-financing-event",
+     "evidenceClass": "republication-context",
+     "priorUrl": "https://news.pedaily.cn/202610/570810.shtml"},
 )
 MAX_BYTES = 2_000_000
 
@@ -388,6 +404,64 @@ def additional_publisher_fields(parser, body):
     raise ValueError("unsupported additional publisher")
 
 
+class GovernmentMetadata(crawler.ArticleHTMLParser):
+    """Require unique explicit metadata rather than last-value-wins."""
+    def __init__(self):
+        super().__init__()
+        self.observed_meta = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            values = dict(attrs)
+            key = (values.get("property") or values.get("name") or "").casefold()
+            value = crawler.clean_text(values.get("content") or "")
+            if key and value:
+                self.observed_meta.setdefault(key, set()).add(value)
+        super().handle_starttag(tag, attrs)
+
+    def unique_meta(self, name):
+        values = self.observed_meta.get(name, set())
+        return next(iter(values)) if len(values) == 1 else ""
+
+
+def government_reprint_fields(spec, body):
+    """Fixed, reviewed repost layouts; never infer the original event date."""
+    # Ignore non-visible scripts and styles, including any fake event markers.
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", body)
+    page = GovernmentMetadata()
+    page.feed(body)
+    publisher = spec["expectedPublisher"]
+    parser = spec["parser"]
+    headings = set(page.texts("h2" if parser == "bda-reprint" else "h1"))
+    title = page.unique_meta("articletitle")
+    if not title or headings != {title}:
+        return "", None, "", "headline-unverified"
+    if page.unique_meta("contentsource") != publisher:
+        return "", None, "", "republication-source-unverified"
+    stamp = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}(?::\d{2})?", page.unique_meta("pubdate"))
+    metadata_date = valid_date(stamp[1]) if stamp else None
+    if parser == "bda-reprint":
+        info = scoped_text(body, "article-info")
+        visible = re.match(r"^来源\s*[：:]\s*" + re.escape(publisher) +
+                           r"\s+时间\s*[：:]\s*(\d{4})年(\d{2})月(\d{2})日\s+\d{2}:\d{2}(?:\s|$)", info)
+        visible_date = valid_date("-".join(visible.groups())) if visible else None
+        detail = scoped_text(body, "div_zhengwen")
+    else:
+        info = scoped_text(body, "dydetail1", required_classes=("mobileNone",))
+        visible = re.match(r"^发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2})\s+信息来源\s*[：:]\s*" +
+                           re.escape(publisher) + r"(?:\s|$)", info)
+        visible_date = valid_date(visible[1]) if visible else None
+        if (page.unique_meta("publishdate") != visible_date or
+                scoped_text(body, "NewsArticlePubDay") != visible_date):
+            visible_date = None
+        detail = scoped_text(body, "trs_editor_view")
+    if not metadata_date or not visible_date or metadata_date != visible_date:
+        return title, None, "", "date-unverified"
+    if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
+        return title, metadata_date, "", "detail-body-unverified"
+    return title, metadata_date, detail, None
+
+
 def extract_evidence(spec, body):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
@@ -444,6 +518,12 @@ def extract_evidence(spec, body):
         date_kind = "publisher-publication-date"
         if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
+    elif parser in {"bda-reprint", "ncsti-reprint"}:
+        title, date_value, detail, failure = government_reprint_fields(spec, body)
+        if failure:
+            return {"status": failure}
+        text = title
+        date_kind = "publisher-publication-date"
     elif parser in {"pku", "donews", "chinaventure", "36kr"}:
         title, date_value, detail, metadata_date = additional_publisher_fields(parser, body)
         text = title
