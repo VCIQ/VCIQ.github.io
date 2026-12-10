@@ -1,5 +1,11 @@
 from pathlib import Path
+import json
+import os
 import re
+import shutil
+import subprocess
+import tempfile
+import textwrap
 import unittest
 
 
@@ -181,7 +187,8 @@ class PagesWorkflowTests(unittest.TestCase):
 
         self.assertEqual(
             [line.strip() for line in deploy.splitlines() if "gh workflow run " in line],
-            ["run: " + research_command],
+            ["run: " + research_command,
+             "if ! gh workflow run observe-pages-deployment.yml \\"],
         )
         self.assertEqual(
             re.findall(r"(?m)^\s*(?:if\s+)?python(?:3)?\s+([^\n]+)", deploy),
@@ -203,6 +210,47 @@ class PagesWorkflowTests(unittest.TestCase):
         self.assertIn("expected=${expectedHash.slice(0, 12)}", self.tracking_validator)
         self.assertIn("actual=${actualHash.slice(0, 12)}", self.tracking_validator)
         self.assertNotIn("JSON.stringify(config)", self.tracking_validator)
+
+    def test_observation_callback_is_last_and_requires_verified_main_deployment(self):
+        deploy = self.workflow.split("  deploy:\n", 1)[1]
+        step = deploy.split("      - name: Request observation after successful deployment\n", 1)[1]
+        self.assertNotIn("\n      - name:", step)
+        self.assertIn("!cancelled() && github.ref == 'refs/heads/main'", step)
+        self.assertIn("steps.deployment.outcome == 'success'", step)
+        self.assertIn("needs.build.outputs.candidate_ledger_sha256 == ''", step)
+        self.assertIn("steps.publication_acceptance.outputs.verified == 'true'", step)
+        self.assertIn("-f observation_only=true", step)
+        self.assertIn('-f pages_run_id="$GITHUB_RUN_ID"', step)
+
+    def test_observation_callback_sends_exact_run_and_contains_dispatch_failure(self):
+        step = self.workflow.split("      - name: Request observation after successful deployment\n", 1)[1]
+        shell = textwrap.dedent(step.split("        run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            calls = root / "calls.jsonl"
+            fake = root / "gh"
+            fake.write_text(textwrap.dedent(f'''\
+                #!{shutil.which("python3")}
+                import json, os, sys
+                with open(os.environ["FAKE_CALLS"], "a") as stream:
+                    print(json.dumps(sys.argv[1:]), file=stream)
+                sys.exit(int(os.environ["FAKE_EXIT"]))
+                '''))
+            fake.chmod(0o755)
+            for code in (0, 1):
+                with self.subTest(code=code):
+                    calls.unlink(missing_ok=True)
+                    env = dict(os.environ, PATH=f"{root}:{os.environ['PATH']}",
+                               GITHUB_REPOSITORY="VCIQ/VCIQ.github.io", GITHUB_RUN_ID="3141",
+                               FAKE_CALLS=str(calls), FAKE_EXIT=str(code))
+                    result = subprocess.run(["bash", "-c", shell], cwd=root, env=env,
+                                            capture_output=True, text=True, timeout=15)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual([json.loads(line) for line in calls.read_text().splitlines()], [[
+                        "workflow", "run", "observe-pages-deployment.yml", "--ref", "main",
+                        "--repo", "VCIQ/VCIQ.github.io", "-f", "observation_only=true",
+                        "-f", "pages_run_id=3141"]])
+                    self.assertEqual("::warning::" in result.stdout, code != 0)
 
     def test_pages_build_is_pinned_to_the_event_commit(self):
         self.assertIn("ref: ${{ github.sha }}", self.workflow)
