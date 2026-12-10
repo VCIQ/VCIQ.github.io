@@ -105,15 +105,33 @@ def collect_verified_documents(
     }
     candidates: list[dict] = []
     if publisher == "pedaily":
-        # Only the live, publicly observed homepage is a discovery seed.
-        # Its blocked archive/search is not guessed or retried by this adapter.
+        # Supplement the original homepage with one verified public industry
+        # index. Follow only observed, sequential links; never probe blocked
+        # search/general archive paths, or change the original source identity.
         index = "https://news.pedaily.cn/"
+        receipt["sectorIndexPages"] = 0
+        receipt["sectorIndexBudget"] = strict.PEDAILY_CHIP_MAX_PAGES
+        receipt["scope"] = "homepage-plus-chip-sector-first-five-pages"
         try:
+            if clock() - started >= MAX_SECONDS:
+                raise ValueError("discovery-deadline")
             body = transport.request(index)
             candidates = strict.discover_detail_candidates(index, body, publisher)
+            index = strict.PEDAILY_CHIP_ROOT
+            for _ in range(strict.PEDAILY_CHIP_MAX_PAGES):
+                if clock() - started >= MAX_SECONDS:
+                    receipt["errors"].append("discovery-deadline")
+                    break
+                body = transport.request(index)
+                receipt["sectorIndexPages"] += 1
+                candidates.extend(strict.discover_detail_candidates(index, body, publisher))
+                index = strict.pedaily_chip_next_index_url(index, body)
+                if not index:
+                    break
         except (ValueError, OSError, RuntimeError) as exc:
+            # Retain previously verified discovery hints; do not retry a
+            # denied/failed index, switch host, or guess the following page.
             receipt["errors"].append(str(exc)[:160])
-        receipt["scope"] = "homepage-only"
     else:
         # A fixed request limit bounds every run. Rotate the configured list so
         # a deadline cannot permanently starve companies at the end of it.

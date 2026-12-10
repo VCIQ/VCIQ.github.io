@@ -100,6 +100,7 @@ def _validate_url(url: str, method: str) -> Any:
             path == "/"
             or _valid_article_path(host, path)
             or (host == "news.pedaily.cn" and re.fullmatch(r"/[1-9]\d{0,2}/", path) and int(path.strip("/")) >= 2)
+            or (host == "news.pedaily.cn" and re.fullmatch(r"/i-chip/(?:[2-5]/)?", path))
             or (host == "m.chinaventure.com.cn" and path in {"/search.html", "/searchword.html"})
         )
         if parts.query or "?" in url:

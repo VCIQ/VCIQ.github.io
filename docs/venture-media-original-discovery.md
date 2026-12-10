@@ -7,7 +7,7 @@ The configured source registry, source IDs, evidence levels and publication gate
 
 | Existing runtime source | Supplemental discovery |
 | --- | --- |
-| `user-source-source-track-rcvvao-2` | Visible detail links on `https://news.pedaily.cn/` |
+| `user-source-source-track-rcvvao-2` | Visible detail links on `https://news.pedaily.cn/` plus the reviewed chip-sector index, at most its first five pages |
 | `user-source-source-track-c6s6ma` | Anonymous native ChinaVenture search for the configured 42-company scope |
 
 The category adapter invokes the supplement only for the exact existing ID, source URL, media category and RSS adapter. The original RSS crawl still runs. Verified details take precedence over duplicate RSS URLs and the final batch keeps the original `maxItems` limit. All downstream source-evidence, tracking-quality, publication and quarantine handling remains in place. In particular, native search does not create a new `prelisting-direct-*` source or change the source's evidence grade/role.
@@ -68,7 +68,7 @@ Three known Pedaily originals separately passed the new parser as **controls**, 
 | 墨芯人工智能 | 2026-11-03 | https://news.pedaily.cn/202611/571246.shtml |
 | 天链测控 | 2026-11-02 | https://news.pedaily.cn/202611/571210.shtml |
 
-These URLs are absent from production seeds. Pedaily's observed search-domain robots and the homepage's second-page link returned HTTP 403 during investigation; those surfaces were not bypassed. The implemented Pedaily supplement stays homepage-only. Three parser controls do not establish historical automatic recall.
+These URLs are absent from production seeds. Pedaily's observed search-domain robots and the homepage's second-page link returned HTTP 403 during investigation; those surfaces were not bypassed. At the initial #811 implementation, the Pedaily supplement stayed homepage-only. The follow-up bounded chip-sector discovery is documented below. Three parser controls do not establish historical automatic recall.
 
 ## Reproduce
 
@@ -88,3 +88,10 @@ python3 -B tools/audit_venture_media_discovery.py \
 
 Only names already in the configured 42-company scope are accepted by the audit CLI. Its `publicationEligible=false` is deliberate: this report proves discovery/detail behavior, not publication permission or a source-health recovery run.
 
+## Follow-up: bounded Pedaily chip-sector discovery (2026-12-10)
+
+The public publisher category `https://news.pedaily.cn/i-chip/` was verified separately from the previously forbidden general archive/search surfaces. The existing adapter follows only unique visible sequential “下一页” links on this exact HTTPS category, at most five index pages starting at the root. No search, general archive retry, guessed pagination, alternative host, or seeded article URL is used. Existing robots, TLS, transport limits, detail budget, 45-day date check, source identity, final cap, source quarantine and publication policy remain in place. Every discovery receipt remains incomplete; this is not exhaustive historical recall.
+
+A read-only Mac156888 replay of the revised runtime, using the configured 42 company names without inferred aliases and the existing strict detail parser, returned 13 successful requests (one robots, one homepage, five category pages, six detail pages), 120 discovery links, 114 unrelated title holds and six verified details, all using the existing source ID and evidence level. The six detail URLs are recorded in #696, not seeded in runtime. Four of those companies had zero formal retention in the 727-article baseline; their evidence is not automatically publishable. One detail was on the inclusive 45-day boundary. The replay was not a production source-health recovery probe and did not write articles, source status or source health.
+
+Local parser, transport and new bounded-pagination regressions: 49 passed. Full repository runtime and CI validation remain required before merging.
