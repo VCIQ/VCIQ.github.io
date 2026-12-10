@@ -84,6 +84,20 @@ class DirectEvidencePilotTests(unittest.TestCase):
             with self.assertRaises(ConnectionError):
                 pilot.fetch_document_with_system_tls(url)
 
+    def test_only_reviewed_cls_html_can_recover_missing_content_type(self):
+        cls_url = next(spec["url"] for spec in pilot.EVIDENCE if spec["parser"] == "cls")
+        other_url = pilot.EVIDENCE[3]["url"]
+        real_html = b"<!DOCTYPE html><html lang='zh'><head></head><body>Reviewed</body></html>"
+        completed = subprocess.CompletedProcess([], 0, stdout=real_html + b"\n200\t", stderr=b"")
+        with patch.object(pilot.subprocess, "run", return_value=completed):
+            self.assertIn("Reviewed", pilot.fetch_document_with_system_tls(cls_url))
+            with self.assertRaises(ConnectionError):
+                pilot.fetch_document_with_system_tls(other_url)
+        ambiguous = subprocess.CompletedProcess([], 0, stdout=b"<html>short</html>\n200\t", stderr=b"")
+        with patch.object(pilot.subprocess, "run", return_value=ambiguous):
+            with self.assertRaises(ConnectionError):
+                pilot.fetch_document_with_system_tls(cls_url)
+
     def test_inventory_uses_exact_names_not_keyword_matches(self):
         config = pilot.tracking.load_tracking()
         report = pilot.inventory(config, {"companies": [
