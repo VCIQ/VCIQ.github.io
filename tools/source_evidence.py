@@ -272,6 +272,25 @@ def enrich_source_evidence(
     return result
 
 
+def _marked_prelisting_repost(article: dict[str, Any], source: dict[str, Any]) -> bool:
+    """Recognize only the existing direct-adapter's explicit media repost marker.
+
+    This limits an authority downgrade, not a new entitlement to corroborate
+    financing assertions. It never infers repost status from a title or host.
+    """
+    evidence = article.get("collectionEvidence")
+    origin = evidence.get("originHint") if isinstance(evidence, dict) else None
+    return (
+        not article.get("curated")
+        and _fold(article.get("sourceId")).startswith("prelisting-direct-")
+        and source.get("level") == "媒体报道"
+        and isinstance(evidence, dict)
+        and evidence.get("adapter") == "prelisting-direct-v1"
+        and evidence.get("contentRelation") == "repost"
+        and isinstance(origin, str) and bool(origin.strip())
+    )
+
+
 def enrich_article_sources(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
     enriched: list[dict[str, Any]] = []
     for raw in articles:
@@ -289,7 +308,23 @@ def enrich_article_sources(articles: list[dict[str, Any]]) -> list[dict[str, Any
                 source_id=article.get("sourceId", ""),
                 explicit_role=article.get("sourceRole", ""),
             )
-            article["sourceRole"] = article["source"]["sourceRole"]
+            # A company-hosted, explicitly attributed repost is not a
+            # first-party disclosure. Preserve the direct adapter's C-grade
+            # contract even when the generic official-platform heuristic
+            # would yield B, including an earlier persisted primary role.
+            classified = article["source"]
+            if _marked_prelisting_repost(article, source) and classified["evidenceGrade"] in {"B", "C"}:
+                classified["evidenceGrade"] = "C"
+                classified["evidenceLabel"] = EVIDENCE_GRADE_LABELS["C"]
+                classified["evidencePolicy"] = EVIDENCE_GRADE_POLICIES["C"]
+                # Do not increase any existing or computed discovery privilege.
+                role = "discovery" if "discovery" in (
+                    _fold(source.get("sourceRole")), _fold(article.get("sourceRole")),
+                    classified["sourceRole"]
+                ) else "corroboration"
+                classified["sourceRole"] = role
+                classified["sourceRoleLabel"] = SOURCE_ROLE_LABELS[role]
+            article["sourceRole"] = classified["sourceRole"]
         enriched.append(article)
     return enriched
 
