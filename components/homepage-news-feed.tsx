@@ -24,7 +24,7 @@ import { useRssChannel } from "@/components/use-rss-channel";
 import { isInnovationReviewedRssArticle, isReviewedRssArticle } from "@/lib/reviewed-rss";
 import { innovationRssChannelArticles, isBusinessRssArticle, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
   type RssChannelBootstrap } from "@/lib/automatic-rss";
-import { projectOfficialWebsiteRss, websiteRssPublishedAt } from "@/lib/official-website-rss";
+
 import { buildHomepageFocusSelection, HOMEPAGE_FOCUS_POLICY } from "@/lib/homepage-focus";
 import { FocusDiagnostics } from "@/components/focus-diagnostics";
 import { focusPreferenceIdentity } from "@/lib/focus-event-groups";
@@ -372,9 +372,21 @@ export function HomepageNewsFeed({
   const [rssSort, setRssSort] = useState<"recommend" | "latest">("recommend");
   const [feedLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
   const [clockMs, setClockMs] = useState<number | null>(null);
-  const websiteRssArticles = useMemo(() => projectOfficialWebsiteRss(
+  // Keep the optional publisher projection out of the initial homepage bundle.
+  // The validated server bootstrap still carries the candidate archive rows.
+  const [projectWebsiteRss, setProjectWebsiteRss] = useState<typeof import("@/lib/official-website-rss").projectOfficialWebsiteRss | null>(null);
+  const hasWebsiteRss = archiveArticles.some(item => item.sourceId === "cena-official-rss");
+  useEffect(() => {
+    if (!hasWebsiteRss || projectWebsiteRss) return;
+    let active = true;
+    void import("@/lib/official-website-rss").then(module => {
+      if (active) setProjectWebsiteRss(() => module.projectOfficialWebsiteRss);
+    }).catch(() => { /* Preserve the ordinary archive and WeChat feed. */ });
+    return () => { active = false; };
+  }, [hasWebsiteRss, projectWebsiteRss]);
+  const websiteRssArticles = useMemo(() => projectWebsiteRss?.(
     archiveArticles, wechatRssArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt),
-  ), [archiveArticles, wechatRssArticles, rssTracks, clockMs, archiveGeneratedAt]);
+  ) ?? [], [projectWebsiteRss, archiveArticles, wechatRssArticles, rssTracks, clockMs, archiveGeneratedAt]);
   const websiteRssIds = useMemo(() => new Set(websiteRssArticles.map(item => item.id)), [websiteRssArticles]);
   const rssArticles = useMemo(() => [...wechatRssArticles, ...websiteRssArticles], [wechatRssArticles, websiteRssArticles]);
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
@@ -795,6 +807,8 @@ export function HomepageNewsFeed({
                 const reasonOpen = expandedReasonKey === eventKey;
                 const canonicalResearchReady = channel !== "focus" || articles.some((row) => row.id === item.id);
                 const sourceLinkUnavailable = isNonDurableWeChatArticleUrl(item.source.url);
+                const isWebsiteRss = websiteRssIds.has(item.id);
+                const displayTime = isWebsiteRss ? (item.source as { publisherRssPublishedAt?: string }).publisherRssPublishedAt ?? item.publishedAt : item.publishedAt;
                 const innovationAnnotation = channel === "innovation"
                   ? homepageInnovationCapitalAnnotation(item, innovationCapital)
                   : null;
@@ -869,8 +883,8 @@ export function HomepageNewsFeed({
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
-                        {websiteRssIds.has(item.id) ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
-                        <time dateTime={websiteRssIds.has(item.id) ? websiteRssPublishedAt(item) ?? item.publishedAt : item.publishedAt}>{formatPublishedAt(websiteRssIds.has(item.id) ? websiteRssPublishedAt(item) ?? item.publishedAt : item.publishedAt, clockMs)}</time>
+                        {isWebsiteRss ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
+                        <time dateTime={displayTime}>{formatPublishedAt(displayTime, clockMs)}</time>
                         <strong>重要度 {item.importance}</strong>
                       </div>
 
