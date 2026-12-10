@@ -941,6 +941,13 @@ export function HomepageNewsFeed({
                         <SourceArticleLink href={item.source.url} unavailableText="原文链接待更新">
                           查看来源 <ArrowUpRight size={13} aria-hidden="true" />
                         </SourceArticleLink>
+                        {isReviewedRssArticle(item) && item.id === "rss-261e248fd9f6238716ecf8ea"
+                          && item.source.name === "哈佛商业评论" ? (
+                            <a href="https://eu.36kr.com/zh/p/4102822538348040"
+                              target="_blank" rel="noopener noreferrer">
+                              36氪授权转载
+                            </a>
+                          ) : null}
                         {sourceLinkUnavailable
                           ? <span title="原文链接待核验，暂不能作为可用来源提交追踪。">来源待核验</span>
                           : <a href={trackingHref(item)} target="_blank" rel="noreferrer">
