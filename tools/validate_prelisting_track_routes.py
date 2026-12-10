@@ -7,7 +7,10 @@ candidate events, or write to the public snapshot.
 from __future__ import annotations
 
 import json
+import re
 import sys
+from collections import Counter
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 from typing import Any
 
@@ -17,12 +20,7 @@ if str(ROOT) not in sys.path:
 
 from tools import crawl_with_tracking as tracking
 from tools import tracking_taxonomy
-
-
-TARGETS = {
-    "track-jq5v2n": ("拟上市重点企业", 20),
-    "track-6l9y0y": ("拟上市观察企业", 22),
-}
+from tools.prelisting_company_scope import TARGETS
 
 
 def validate(config: dict[str, Any]) -> dict[str, Any]:
@@ -53,7 +51,14 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
     if len({tracking_taxonomy.normalize_term(value) for value in companies}) != 42:
         errors.append("the combined pre-listing watchlist must contain exactly 42 unique companies")
 
-    generated = tracking_taxonomy.generated_track_sources(tracks, tracking)
+    if errors:
+        raise ValueError("; ".join(errors))
+
+    # Exercise the actual production enabled-track set, not just the two
+    # watchlists. Cross-sector actor suppression otherwise goes undetected.
+    generated = tracking_taxonomy.generated_track_sources(
+        tracking._enabled_tracks(config), tracking
+    )
     generated_by_id = {str(row.get("id")): row for row in generated}
     route_report = {}
     for slug in TARGETS:
@@ -74,12 +79,40 @@ def validate(config: dict[str, Any]) -> dict[str, Any]:
         }
         if missing:
             errors.append(f"{slug}: missing generated routes {missing}")
+        expected_names = {
+            tracking_taxonomy.normalize_term(name)
+            for name in by_slug.get(slug, {}).get("sampleCompanies", [])
+        }
+        query_counts: Counter[str] = Counter()
         for source_id in present:
             spec = generated_by_id[source_id]
             suffix = source_id.rsplit("-", 1)[-1]
             expected_adapter = "toutiao_feed" if suffix == "toutiao" else "rss"
             if not spec.get("url") or spec.get("adapter") != expected_adapter:
                 errors.append(f"{source_id}: expected {expected_adapter} route")
+            keyword_names = {
+                tracking_taxonomy.normalize_term(name) for name in spec.get("keywords", [])
+            }
+            if keyword_names != expected_names:
+                errors.append(f"{source_id}: exact watchlist keyword coverage mismatch")
+            if suffix != "toutiao":
+                query = parse_qs(urlsplit(spec.get("url") or "").query).get("q", [""])[0]
+                names = [
+                    tracking_taxonomy.normalize_term(name)
+                    for name in re.findall(r'"([^"]+)"', query)
+                ]
+                if (not 1 <= len(names) <= 16 or len(set(names)) != len(names)
+                        or not set(names).issubset(expected_names)):
+                    errors.append(f"{source_id}: unbounded or out-of-scope query terms")
+                query_counts.update(set(names))
+        if any(query_counts[name] != 2 for name in expected_names):
+            errors.append(f"{slug}: each company must appear in exactly two search routes")
+        route_report[slug]["queryCompanyCoverage"] = sum(
+            query_counts[name] > 0 for name in expected_names
+        )
+        route_report[slug]["minimumQueryRoutesPerCompany"] = min(
+            (query_counts[name] for name in expected_names), default=0
+        )
 
     if errors:
         raise ValueError("; ".join(errors))

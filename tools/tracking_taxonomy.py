@@ -14,6 +14,11 @@ from collections import Counter
 from typing import Any, Iterable
 from urllib.parse import quote_plus
 
+try:
+    from .prelisting_company_scope import TARGETS as PRELISTING_TARGETS
+except ImportError:
+    from prelisting_company_scope import TARGETS as PRELISTING_TARGETS
+
 SPLIT_PATTERN = re.compile(r"[/／|｜,，;；、&＆+＋()（）\[\]【】]+")
 TRIM_PATTERN = re.compile(r"^[\s._:：\-—–]+|[\s._:：\-—–]+$")
 NORMALIZE_PATTERN = re.compile(r"[\s._:：\-—–/／|｜,，;；、&＆+＋()（）\[\]【】]+")
@@ -173,6 +178,27 @@ def _google_news_url(query: str, *, chinese: bool) -> str:
     )
 
 
+def _prelisting_watchlist_terms(track: dict[str, Any]) -> list[str]:
+    """Special-case only the two explicitly configured, count-bound watchlists.
+
+    The same company may legitimately belong to a normal sector and an explicit
+    pre-listing watchlist. Do not remove its approved watchlist name merely
+    because sector discovery suppresses shared actor terms.
+    """
+    target = PRELISTING_TARGETS.get(clean(track.get("slug"), 80))
+    if target is None or track.get("name") != target[0]:
+        return []
+    names = unique(track.get("sampleCompanies", []), 40)
+    return names if len(names) == target[1] else []
+
+
+def _prelisting_query_terms(names: list[str], route_index: int) -> list[str]:
+    # Each of the three existing search routes omits a different third of the
+    # exact names. Every name appears in two routes, with <= 16 terms per query
+    # for both approved watchlists. No extra source IDs or requests.
+    return [name for index, name in enumerate(names) if index % 3 != route_index]
+
+
 def generated_track_sources(
     tracks: list[dict[str, Any]], tracking_module: Any
 ) -> list[dict[str, Any]]:
@@ -191,8 +217,19 @@ def generated_track_sources(
         terms = unique([*core, *actors], 80)
         if not core:
             continue
-        quoted_terms = tracking_module._quoted_or_query(terms)
-        query = f"({quoted_terms}) ({event_terms})"
+        watchlist = _prelisting_watchlist_terms(track)
+        if watchlist:
+            # Exact configured names only, including explicitly shared actors.
+            # The normal sector taxonomy continues to suppress shared terms.
+            terms = watchlist
+        query_terms = (
+            [_prelisting_query_terms(watchlist, index) for index in range(3)]
+            if watchlist else [terms] * 3
+        )
+        queries = [
+            f"({tracking_module._quoted_or_query(group)}) ({event_terms})"
+            for group in query_terms
+        ]
         common = {
             "name": track["name"],
             "adapter": "rss",
@@ -208,7 +245,7 @@ def generated_track_sources(
                     **common,
                     "id": f"user-track-{slug}-bing",
                     "name": f"{track['name']} · Bing 发现",
-                    "url": tracking_module._bing_rss(query),
+                    "url": tracking_module._bing_rss(queries[0]),
                     "platform": "Bing 搜索",
                     "region": "全球",
                     "maxItems": 8,
@@ -217,7 +254,7 @@ def generated_track_sources(
                     **common,
                     "id": f"user-track-{slug}-google-cn",
                     "name": f"{track['name']} · Google News 中文",
-                    "url": _google_news_url(query, chinese=True),
+                    "url": _google_news_url(queries[1], chinese=True),
                     "platform": "Google News",
                     "region": "中国",
                     "maxItems": 8,
@@ -226,7 +263,7 @@ def generated_track_sources(
                     **common,
                     "id": f"user-track-{slug}-google-us",
                     "name": f"{track['name']} · Google News 英文",
-                    "url": _google_news_url(query, chinese=False),
+                    "url": _google_news_url(queries[2], chinese=False),
                     "platform": "Google News",
                     "region": "美国",
                     "maxItems": 8,
