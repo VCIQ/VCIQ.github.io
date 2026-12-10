@@ -30,15 +30,6 @@ type ChannelMeta = {
   channelLabel: string;
 };
 
-const channelByNumber: Record<string, ChannelMeta> = {
-  "02": { channel: "technology", channelLabel: "新兴科技" },
-  "03": { channel: "companies", channelLabel: "创业案例" },
-  "04": { channel: "institutions", channelLabel: "投资机构" },
-  "05": { channel: "ipo", channelLabel: "上市跟踪" },
-  "06": { channel: "reports", channelLabel: "研究报告" },
-  "07": { channel: "people", channelLabel: "人物研究" },
-};
-
 const channelByKey: Record<FavoriteChannel, ChannelMeta> = {
   technology: { channel: "technology", channelLabel: "新兴科技" },
   companies: { channel: "companies", channelLabel: "创业案例" },
@@ -46,6 +37,15 @@ const channelByKey: Record<FavoriteChannel, ChannelMeta> = {
   ipo: { channel: "ipo", channelLabel: "上市跟踪" },
   reports: { channel: "reports", channelLabel: "研究报告" },
   people: { channel: "people", channelLabel: "人物研究" },
+};
+
+const channelByNumber: Record<string, ChannelMeta> = {
+  "02": channelByKey.technology,
+  "03": channelByKey.companies,
+  "04": channelByKey.institutions,
+  "05": channelByKey.ipo,
+  "06": channelByKey.reports,
+  "07": channelByKey.people,
 };
 
 function cleanText(value: string | null | undefined): string {
