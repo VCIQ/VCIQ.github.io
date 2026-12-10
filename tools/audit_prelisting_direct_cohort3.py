@@ -245,6 +245,13 @@ def run_site(kind, as_of, get=e.fetch, sleep=time.sleep):
                      or any(a["status"] not in ok for a in out["articles"])
                      or any(a["status"] != "outside_window" for a in out["historicalRouteChecks"])
                      else "complete_bounded_scan")
+    out["detailDateRecoveredFromUndatedIndex"] = sum(
+        row.get("indexDate") is None and row.get("dateEvidence") == "detail_only"
+        and bool(row.get("publishedAt")) for row in out["articles"])
+    out["detailOutsideWindowCount"] = sum(
+        row.get("status") == "outside_window" for row in out["articles"])
+    out["recentReviewCandidateCount"] = sum(
+        row.get("status") == "review_candidate" for row in out["articles"])
     out["detailRouteVerified"] = any(
         a["status"] in ok and a.get("bodySha256")
         for a in out["articles"] + out["historicalRouteChecks"])
@@ -328,6 +335,23 @@ class Tests(unittest.TestCase):
                               "indexDate": None}, html, self.day)
         self.assertEqual(out["publishedAt"], "2026-11-28")
         self.assertEqual(out["dateEvidence"], "detail_only")
+
+    def test_thor_undated_listing_recovered_only_by_detail_dates(self):
+        url = scoped_url("thor", "/about/news_detail/69fab1eda723c74c0dfec468")
+        listing = ('<div class="_page__news_content__2JB1z">'
+                   '<a class="_page__news_item__1H2z7" href="' + url + '">'
+                   '2026-11-30 展会记录</a></div>')
+        detail = ('<div class="_id__details_main__1T892">'
+                  '<h3 class="_id__title__2USLj">速显微动态</h3>'
+                  '<div class="_id__time__7w2ez">发布日期：2026/04/28</div>'
+                  '<div class="_id__text__3qBLJ">' + "速显微技术发展。" * 20 + '</div></div>')
+        out = run_site("thor", self.day,
+                       lambda u: (listing if u == SITES["thor"][1] else detail,
+                                  {"status": "ok", "http": "200"}), lambda _: None)
+        self.assertEqual(out["indexDateMissing"], 1)
+        self.assertEqual(out["detailDateRecoveredFromUndatedIndex"], 1)
+        self.assertEqual(out["detailOutsideWindowCount"], 1)
+        self.assertEqual(out["recentReviewCandidateCount"], 0)
 
     def test_qh_detail_body_scoped(self):
         html = ('<div class="newshow-l"><dl><dt>集团资讯 2026-11-24</dt><dd>青禾晶元新闻</dd></dl></div>'

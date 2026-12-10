@@ -260,6 +260,10 @@ def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep)
     rows, stats = discover(spec, html, day)
     discovered = int(stats.get("eligibleForDetail", stats.get("withinWindow", len(rows))))
     status.update(discovered=discovered, discoveryComplete=True, indexSummary=stats)
+    # Diagnostics are deliberately separate from accepted/discovered counts:
+    # undated index cards may have valid, but historical, detail dates.
+    if type(stats.get("indexDateMissing")) is int:
+        status["indexDateMissing"] = stats["indexDateMissing"]
     attempts, results = [], []
     consecutive_errors = 0
     for ordinal, row in enumerate(rows, 1):
@@ -309,6 +313,11 @@ def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep)
         _raw(ledger, spec, ordinal, checked or row, decision, article, fetched)
     status.update(accepted=len(articles), detailParsedAccepted=len(articles),
                   rejectedByReason=dict(rejected), lastAttemptAt=observed_at)
+    status["detailDateRecoveredFromUndatedIndex"] = sum(
+        row.get("indexDate") is None and row.get("dateEvidence") == "detail_only"
+        and bool(row.get("publishedAt")) for row in results)
+    status["detailOutsideWindowCount"] = sum(
+        row.get("status") == "outside_window" for row in results)
     scoped_count = stats.get("scopedDetailUrls", stats.get("datedDetailUrls", 0))
     routine_exclusions = {"detail_date_outside_window", "outside_window", "recruitment_title", "evergreen_company_profile",
                           "excluded_recruitment", "context_only", "duplicate_body_alias"}
