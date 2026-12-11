@@ -34,6 +34,58 @@ class CandidateRetentionTests(unittest.TestCase):
         retained, _ = self.process([old], [new], [status()])
         self.assertEqual([item["id"] for item in retained], ["new", "old"])
 
+    def test_passive_legacy_replacement_records_loss_without_changing_policy(self):
+        success = row("old-success", "feed-ok")
+        partial = row("old-partial", "feed-partial")
+        disabled = row("old-disabled", "feed-disabled")
+        curated = row("curated", "feed-disabled")
+        curated["curated"] = True
+        empty = row("old-empty", "feed-empty")
+        error = row("old-error", "feed-error")
+        direct = row("old-direct", "prelisting-direct-example")
+        incoming = [
+            row("new-success", "feed-ok", day="2026-12-02"),
+            row("new-partial", "feed-partial", day="2026-12-02"),
+            row("new-direct", "prelisting-direct-example", day="2026-12-02"),
+        ]
+        baseline = [success, partial, disabled, curated, empty, error, direct]
+        statuses = [
+            status("feed-ok"),
+            status("feed-partial", state="partial"),
+            status("feed-disabled", state="disabled", accepted=0),
+            status("feed-empty", state="empty", accepted=0),
+            status("feed-error", state="error", accepted=0),
+            status("prelisting-direct-example"),
+        ]
+        expected = crawler.replace_source_batches(baseline, incoming, statuses)
+        ledger = article_candidate_ledger.CandidateLedger(NOW)
+        ledger.add(baseline, "baseline")
+        ledger.add(incoming, "crawl-accepted")
+        token = article_candidate_ledger.PASSIVE_ACTIVE.set(ledger)
+        try:
+            actual = crawler.replace_source_batches(baseline, incoming, statuses)
+        finally:
+            article_candidate_ledger.PASSIVE_ACTIVE.reset(token)
+        self.assertEqual(actual, expected)
+        self.assertEqual({item["id"] for item in actual}, {
+            "curated", "old-empty", "old-error", "old-direct",
+            "new-success", "new-partial", "new-direct",
+        })
+        with patch.dict("os.environ", {"VCIQ_CANDIDATE_LEDGER": ""}):
+            ledger.finish(actual, "passive-test")
+        removed = {
+            item["articleId"]: item["removedAt"]
+            for item in ledger.rows if item.get("removedAt")
+        }
+        self.assertEqual(removed, {
+            "old-success": "source-window-preservation",
+            "old-partial": "source-window-preservation",
+            "old-disabled": "source-window-preservation",
+        })
+        stages = [stage["stage"] for stage in ledger.stages]
+        self.assertLess(stages.index("source-window-preservation"),
+                        stages.index("canonical-url-dedup"))
+
     def test_primary_media_level_preserves_authored_company(self):
         for source_fields, article_fields in [
             ({"sourceRole": "primary"}, {}),

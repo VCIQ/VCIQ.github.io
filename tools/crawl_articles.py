@@ -2273,6 +2273,14 @@ def replace_source_batches(
         or not article.get("sourceId")
         or article.get("sourceId") not in successful_ids
     ]
+    # Observe legacy source-batch replacement before URL/title deduplication.
+    # PASSIVE_ACTIVE records only; it must not select rolling retention or
+    # change the candidate list used by the production policy.
+    if article_candidate_ledger.PASSIVE_ACTIVE.get() is not None:
+        article_candidate_ledger.record_stage(
+            "source-window-preservation", [*existing, *incoming],
+            [*preserved, *incoming],
+        )
     return merge_articles(preserved, incoming)
 
 

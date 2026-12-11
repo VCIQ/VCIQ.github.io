@@ -144,6 +144,11 @@ jobs:
           git fetch --no-tags --depth=1 origin c72afedcfb4bc1797da6f7ce8cadc4b4ab42698f
           git fetch --no-tags --depth=1 origin 49940d4651accdc33c6798335ce5622985874947
           python -m tools.audit_article_retention_replay --before c72afedcfb4bc1797da6f7ce8cadc4b4ab42698f --after 49940d4651accdc33c6798335ce5622985874947 --ledger "$RUNNER_TEMP/article-retention-replay.json"
+      - name: Replay the observed December 10 full-to-frequent attrition
+        run: |
+          git fetch --no-tags --depth=1 origin 1d390cc4626a6ed625395f091dc2b4dea0ad693e
+          git fetch --no-tags --depth=1 origin ac625c64907ac516ebba149f834d9be0cd272ab0
+          python -m tools.audit_article_retention_replay --before 1d390cc4626a6ed625395f091dc2b4dea0ad693e --after ac625c64907ac516ebba149f834d9be0cd272ab0 --ledger "$RUNNER_TEMP/article-retention-821-replay.json"
       - name: Optional live news shadow collection
         if: github.event_name == 'workflow_dispatch' && inputs.live_news
         env:
