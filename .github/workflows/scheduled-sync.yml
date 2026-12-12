@@ -284,7 +284,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
           VCIQ_FULL_AUDIT_PHASE: core
-        run: python tools/crawl_with_wechat_registry.py --source all
+        run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history
       - name: Require executed professional media groups and original-domain articles
         if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_professional_media_snapshot.py --require-articles

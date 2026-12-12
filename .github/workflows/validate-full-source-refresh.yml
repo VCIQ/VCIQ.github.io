@@ -127,7 +127,7 @@ jobs:
         env:
           SEC_USER_AGENT: "LizeRoadOne/3.0 contact=No1Lize@users.noreply.github.com (+https://github.com/No1Lize/No1Lize.github.io)"
           VCIQ_FULL_AUDIT_PHASE: core
-        run: python tools/crawl_with_wechat_registry.py --source all
+        run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history
       - name: Require attempted professional media and original-domain articles
         run: python tools/validate_professional_media_snapshot.py --require-articles
       - name: Crawl all official company sources
