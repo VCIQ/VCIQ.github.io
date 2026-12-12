@@ -307,7 +307,7 @@ def _semantics(doc: dict[str, Any]) -> None:
             raise ContractError("window_order", "$.window")
         if window["filterMode"] == "none" and (window["from"] or window["to"]):
             raise ContractError("window_filter", "$.window")
-        expected_operation = "import-html" if doc["provider"] == OPERATOR_HTML else "search"
+        expected_operation = {OPERATOR_HTML: "import-html", "wechat-rss": "import-rss"}.get(doc["provider"], "search")
         if doc["operation"] != expected_operation:
             raise ContractError("provider_operation", "$.operation")
         if doc["queryId"] != query_id(doc) or doc["jobId"] != digest({"queryId": doc["queryId"], "operation": doc["operation"]}):
@@ -354,6 +354,11 @@ def _semantics(doc: dict[str, Any]) -> None:
                     or pages or counts["rawRows"] != 1 or counts["emittedRows"] != 1
                     or counts["detailFailures"] or doc["errorCode"] is not None):
                 raise ContractError("operator_html_receipt", "$.status")
+        elif doc["provider"] == "wechat-rss":
+            if (status != "ok" or doc["stopReason"] != "item_limit" or doc["completeness"] != "bounded"
+                    or pages or counts["searchItems"] or counts["rawRows"] < 1 or counts["emittedRows"] < 1
+                    or counts["detailFailures"] or doc["errorCode"] is not None):
+                raise ContractError("wechat_rss_receipt", "$.status")
         elif status in {"ok", "empty"}:
             if not healthy_pages or counts["detailFailures"] or doc["errorCode"] is not None:
                 raise ContractError("success_evidence", "$.status")

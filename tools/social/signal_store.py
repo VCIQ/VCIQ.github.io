@@ -173,12 +173,25 @@ class SignalStore:
         jobs, receipts = checked.records("jobs.jsonl"), checked.records("query_receipts.jsonl")
         observations = checked.records("observations.jsonl")
         receipt_map = {r["attemptId"]: r for r in receipts}
+        providers = {job["attemptId"]: job["provider"] for job in jobs}
         with self.transaction():
             previous = self.db.execute("SELECT manifest_hash FROM batches WHERE run_id=?", (manifest["runId"],)).fetchone()
             if previous:
                 if previous[0] != fingerprint: raise StoreError("store_run_conflict")
                 return {"ok": True, "duplicate": True, "batchIntegrityChecked": True,
                         "insertedSignals": 0, "insertedVersions": 0, "insertedObservations": 0, "manifestHash": fingerprint}
+            # RSS imports contain title evidence only. Recheck inside the write
+            # transaction so an intervening original observation cannot be
+            # replaced after an offline importer's preview. Existing immutable
+            # batches replay above without changing their original row counts.
+            for doc in observations:
+                if providers[doc["attemptId"]] != "wechat-rss":
+                    continue
+                current = self.get_signal(doc["signalId"])
+                latest = current["latest"] if current else None
+                if latest and (latest["accessStatus"] == "verified_public"
+                               or latest["textScope"] != "title_only" and latest["excerpt"]):
+                    raise StoreError("store_rss_richer_observation")
             before = self.counts()
             self.db.execute("INSERT INTO batches VALUES(?,?,?,?)", (manifest["runId"], fingerprint, checked.manifest_bytes.decode(), stamp()))
             for job in jobs:

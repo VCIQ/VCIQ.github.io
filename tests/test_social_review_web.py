@@ -8,8 +8,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tests.social_review_fixtures import add, registry
+from tests.social_review_fixtures import add, registry, rows
 from tools.social.batch import ROOT
+from tools.social.contracts import validate
 from tools.social.review import ReviewStore
 from tools.social.signal_store import SignalStore
 from tools.social import review_web as web
@@ -115,6 +116,152 @@ class ReviewWebTests(unittest.TestCase):
         with patch.object(http.server.HTTPServer, "__init__", lambda self, address, handler: captured.append(address)):
             web.create_server(self.root, (ROOT,), port=8767)
         self.assertEqual(captured, [("127.0.0.1", 8767)])
+
+    def test_topic_route_is_separate_readonly_and_paginated(self):
+        value = {"ok": True, "mode": "shadow", "publish": False, "items": [],
+                 "total": 0, "nextOffset": None, "topicVersion": "a" * 64}
+        before = {p.name: p.read_bytes() for p in self.root.glob("*.sqlite3")}
+        with patch.object(web, "TopicReviewStore") as constructor:
+            constructor.return_value.__enter__.return_value.view.return_value = value
+            status, _, body = self.fetch("/api/rss-topics?category=history&offset=25&limit=25")
+            self.assertEqual(status, 200)
+            shown = json.loads(body)
+            self.assertEqual({key: shown[key] for key in value}, value)
+            self.assertTrue(shown['rssBodyReadOnly'])
+            constructor.assert_called_once_with(self.root, repo_roots=(ROOT,), readonly=True)
+            constructor.return_value.__enter__.return_value.view.assert_called_once_with(
+                category="history", offset=25, limit=25)
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.glob("*.sqlite3")})
+
+    def test_topic_route_refuses_mutations_and_bad_filters(self):
+        for method in ("POST", "PUT", "PATCH", "DELETE"):
+            self.assertEqual(self.fetch("/api/rss-topics", method=method)[0], 405)
+        for query in ("category=../../x", "category=all&category=history",
+                      "history=true", "limit=0", "limit=101", "offset=-1", "offset"):
+            self.assertEqual(self.fetch("/api/rss-topics?" + query)[0], 400)
+        self.assertEqual(self.fetch("/api/rss-topics", headers={"Host": "evil.invalid:8767"})[0], 403)
+
+    def test_missing_topic_database_does_not_initialize_from_http(self):
+        self.assertFalse((self.root / "topic-reviews.sqlite3").exists())
+        self.assertEqual(self.fetch("/api/rss-topics")[0], 409)
+        self.assertFalse((self.root / "topic-reviews.sqlite3").exists())
+        self.assertEqual(self.fetch()[0], 200)
+
+    def test_topic_auxiliary_is_readonly_exact_identity_and_does_not_mutate_snapshot(self):
+        signal_id, content_hash = 'wechat:article:' + 'a' * 64, 'b' * 64
+        item = {'signalId': signal_id, 'contentHash': content_hash, 'title': '固定标题'}
+        value = {'ok': True, 'mode': 'shadow', 'publish': False, 'items': [item],
+                 'total': 1, 'nextOffset': None, 'topicVersion': 'c' * 64}
+        frozen = copy.deepcopy(value)
+        supplement = {'signalId': signal_id, 'contentHash': content_hash, 'excerpt': '二手摘录'}
+        with patch.object(web, 'TopicReviewStore') as topic, patch.object(web, 'BodyAuxiliaryStore') as body:
+            topic.return_value.__enter__.return_value.view.return_value = value
+            body.return_value.__enter__.return_value.lookup.return_value = {'items': [supplement], 'bodyVersion': 'd' * 64}
+            status, _, raw = self.fetch('/api/rss-topics')
+            self.assertEqual(status, 200)
+            body.assert_called_once_with(self.root, repo_roots=(ROOT,), readonly=True)
+            body.return_value.__enter__.return_value.lookup.assert_called_once_with([{'signalId': signal_id, 'contentHash': content_hash}])
+        shown = json.loads(raw)
+        self.assertEqual(shown['topicVersion'], frozen['topicVersion'])
+        self.assertEqual(shown['items'][0]['rssBodyAuxiliary'], supplement)
+        self.assertEqual(value, frozen)
+
+    def test_auxiliary_error_or_wrong_identity_never_leaks_or_hides_frozen_topic(self):
+        value = {'ok': True, 'mode': 'shadow', 'publish': False,
+                 'items': [{'signalId': 'wechat:article:' + 'a' * 64, 'contentHash': 'b' * 64}],
+                 'total': 1, 'nextOffset': None, 'topicVersion': 'c' * 64}
+        for wrong_identity in (False, True):
+            with patch.object(web, 'TopicReviewStore') as topic, patch.object(web, 'BodyAuxiliaryStore') as body:
+                topic.return_value.__enter__.return_value.view.return_value = value
+                if wrong_identity:
+                    body.return_value.__enter__.return_value.lookup.return_value = {'items': [
+                        {'signalId': 'wechat:article:' + 'e' * 64, 'contentHash': 'b' * 64, 'excerpt': 'PRIVATE_SECRET'}], 'bodyVersion': 'd' * 64}
+                else:
+                    body.side_effect = RuntimeError('PRIVATE_SECRET /private/body/path')
+                status, _, raw = self.fetch('/api/rss-topics')
+            shown = json.loads(raw)
+            self.assertEqual(status, 200); self.assertEqual(shown['items'], value['items'])
+            self.assertFalse(shown['rssBodyAvailable']); self.assertNotIn(b'PRIVATE_SECRET', raw)
+
+    def test_missing_auxiliary_store_is_not_created_by_topic_decoration(self):
+        before = {p.name: p.read_bytes() for p in self.root.glob('*.sqlite3')}
+        value = {'items': [{'signalId': 'wechat:article:' + 'a' * 64, 'contentHash': 'b' * 64}]}
+        shown = web.attach_rss_bodies(value, self.root, (ROOT,), topics=True)
+        self.assertEqual(shown['items'], value['items'])
+        self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.glob('*.sqlite3')})
+
+    def test_main_lead_types_share_one_auxiliary_lookup_without_duplicate_targets(self):
+        doc = rows(platform='wechat')[2][0]
+        validate(doc)
+        self.assertNotIn('provider', doc)
+        row = {'snapshot': {'observation': doc}}
+        value = {'items': [row, copy.deepcopy(row)]}
+        with patch.object(web, 'BodyAuxiliaryStore') as body:
+            body.return_value.__enter__.return_value.lookup.return_value = {'items': [], 'bodyVersion': None}
+            web.attach_rss_bodies(value, self.root, (ROOT,), topics=False)
+            body.return_value.__enter__.return_value.lookup.assert_called_once_with([
+                {'signalId': doc['signalId'], 'contentHash': doc['contentHash']}])
+
+    def test_body_scope_filters_before_paging_and_keeps_global_counts(self):
+        items = [dict(signalId='wechat:article:' + format(i + 1, '064x'), contentHash='b' * 64,
+                      sourceId='source-a' if i % 2 == 0 else 'source-b', sourceName='来源甲' if i % 2 == 0 else '来源乙')
+                 for i in range(4)]
+        frozen = copy.deepcopy(items)
+        def view(*, offset, limit):
+            return dict(ok=True, readOnly=True, publish=False, total=4, bodyVersion='c'*64,
+                        receiptCount=2, items=items[offset:offset+limit],
+                        nextOffset=offset+limit if offset+limit<4 else None)
+        with patch.object(web, 'BodyAuxiliaryStore') as body:
+            body.return_value.__enter__.return_value.view.side_effect = view
+            status, _, raw = self.fetch('/api/rss-bodies?source=source-b&offset=1&limit=1')
+            shown = json.loads(raw)
+            self.assertEqual(status, 200); self.assertEqual(shown['items'], [items[3]])
+            self.assertEqual((shown['total'], shown['catalogTotal'], shown['nextOffset']), (2, 4, None))
+            self.assertEqual([r['count'] for r in shown['sourceCounts']], [2, 2])
+            unknown = json.loads(self.fetch('/api/rss-bodies?source=source-missing')[2])
+            self.assertEqual(unknown['items'], []); self.assertEqual(unknown['total'], 0)
+            self.assertEqual(unknown['bodyVersion'], shown['bodyVersion'])
+            self.assertEqual(unknown['sourceCounts'], shown['sourceCounts'])
+            body.assert_called_with(self.root, repo_roots=(ROOT,), readonly=True)
+        self.assertEqual(items, frozen)
+        self.assertTrue(shown['readOnly']); self.assertFalse(shown['writesPerformed'])
+
+    def test_body_scope_reads_beyond_first_catalog_page_and_rejects_version_change(self):
+        items = [dict(signalId='wechat:article:' + format(i + 1, '064x'), contentHash='b'*64,
+                      sourceId='source-b' if i == 100 else 'source-a', sourceName='合成来源') for i in range(101)]
+        def view(*, offset, limit):
+            return dict(ok=True, readOnly=True, publish=False, total=101, bodyVersion='c'*64,
+                        receiptCount=51, items=items[offset:offset+limit],
+                        nextOffset=offset+limit if offset+limit<101 else None)
+        with patch.object(web, 'BodyAuxiliaryStore') as body:
+            body.return_value.__enter__.return_value.view.side_effect = view
+            status, _, raw = self.fetch('/api/rss-bodies?source=source-b&limit=1')
+            self.assertEqual(status, 200); self.assertEqual(json.loads(raw)['items'], [items[100]])
+            self.assertEqual(body.return_value.__enter__.return_value.view.call_count, 2)
+        def changed(*, offset, limit):
+            return {**view(offset=offset, limit=limit), 'bodyVersion': ('d' if offset else 'c')*64}
+        with patch.object(web, 'BodyAuxiliaryStore') as body:
+            body.return_value.__enter__.return_value.view.side_effect = changed
+            self.assertEqual(self.fetch('/api/rss-bodies')[0], 409)
+
+    def test_missing_body_scope_is_empty_without_creating_database(self):
+        before = {p.name:p.read_bytes() for p in self.root.glob('*.sqlite3')}
+        status, _, raw = self.fetch('/api/rss-bodies')
+        value = json.loads(raw)
+        self.assertEqual(status, 200); self.assertEqual(value['items'], [])
+        self.assertEqual(value['sourceCounts'], []); self.assertIsNone(value['bodyVersion'])
+        self.assertEqual(before, {p.name:p.read_bytes() for p in self.root.glob('*.sqlite3')})
+        self.assertFalse((self.root / 'rss-body-auxiliary.sqlite3').exists())
+
+    def test_body_scope_has_no_mutation_or_arbitrary_query_and_hides_errors(self):
+        self.assertEqual(self.fetch('/api/rss-bodies', method='POST')[0], 405)
+        for query in ('source=../x','source=','source=a&source=b','offset=-1','limit=101','category=all'):
+            with self.subTest(query=query):
+                self.assertEqual(self.fetch('/api/rss-bodies?' + query)[0], 400)
+        with patch.object(web, 'BodyAuxiliaryStore', side_effect=RuntimeError('PRIVATE_SECRET /private/path')):
+            status, _, raw = self.fetch('/api/rss-bodies')
+            self.assertEqual(status, 503); self.assertNotIn(b'PRIVATE_SECRET', raw)
+            self.assertEqual(self.fetch()[0], 200)
 
 
 class ReviewJavaScriptTests(unittest.TestCase):

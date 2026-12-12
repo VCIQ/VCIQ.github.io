@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import http.client
 import ipaddress
+import os
 import re
 import socket
 import ssl
@@ -13,11 +14,20 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 BING_SEARCH_HOSTS = frozenset({"www.bing.com", "cn.bing.com"})
+DESTINATION_FAILURE_CLASSES = frozenset({"FORMAT", "SCHEME", "AUTHORITY", "HOST", "PATH"})
+DESTINATION_FAILURE_STAGES = frozenset({"input", "redirect"})
 
 
 class FetchError(RuntimeError):
-    def __init__(self, status: str, code: str, *, retry_after: int = 0):
+    def __init__(self, status: str, code: str, *, retry_after: int = 0,
+                 destination_class: str | None = None, destination_stage: str | None = None):
         self.status, self.code, self.retry_after = status, code, retry_after
+        # Export fixed categories only. Never retain a Location header, URL,
+        # query string, or arbitrary exception text as diagnostic evidence.
+        self.destination_class = (destination_class if code == "UNSAFE_DESTINATION"
+            and isinstance(destination_class, str) and destination_class in DESTINATION_FAILURE_CLASSES else None)
+        self.destination_stage = (destination_stage if self.destination_class is not None
+            and isinstance(destination_stage, str) and destination_stage in DESTINATION_FAILURE_STAGES else None)
         super().__init__(code)
 
 
@@ -32,7 +42,7 @@ def decode_url(value: str) -> str:
     return re.sub(r"&(?:amp|#0*38|#x0*26);", "&", value.strip(), flags=re.I).replace("\\/", "/").replace("\\x26", "&")
 
 
-def checked_url(value: str) -> str:
+def checked_url(value: str, *, stage: str | None = None) -> str:
     value = decode_url(value)
     try:
         parts = urlsplit(value)
@@ -45,7 +55,8 @@ def checked_url(value: str) -> str:
             raise ValueError
         return value
     except ValueError:
-        raise FetchError("schema_error", "UNSAFE_DESTINATION") from None
+        raise FetchError("schema_error", "UNSAFE_DESTINATION",
+                         destination_class=destination_failure_class(value), destination_stage=stage) from None
 
 
 def destination_failure_class(value: str) -> str:
@@ -96,6 +107,27 @@ def _verification_redirect(source: str, target: str) -> bool:
         return False
 
 
+def _verified_tls_context() -> ssl.SSLContext:
+    """Keep default trust and optionally add the installed Mozilla CA bundle.
+
+    Explicit OpenSSL CA environment settings define an operator-selected trust
+    boundary. Respect those settings without adding another set of roots.
+    Missing certifi keeps normal system validation; malformed installed bundles
+    fail closed rather than silently disabling certificate verification.
+    """
+    context = ssl.create_default_context()
+    if any(name in os.environ for name in ("SSL_CERT_FILE", "SSL_CERT_DIR")):
+        return context
+    try:
+        import certifi
+    except ModuleNotFoundError as exc:
+        if exc.name != "certifi":
+            raise
+        return context
+    context.load_verify_locations(cafile=certifi.where())
+    return context
+
+
 class _PinnedConnection(http.client.HTTPSConnection):
     def connect(self):
         # No ambient proxy, no second DNS lookup by the connection implementation.
@@ -122,7 +154,7 @@ class PublicTransport:
         self._last = None
 
     def get(self, url: str) -> Response:
-        url = checked_url(url)
+        url = checked_url(url, stage="input")
         for redirect in range(4):
             if self._last is not None:
                 wait = max(0.0, 1.25 - (self.monotonic() - self._last))
@@ -136,7 +168,7 @@ class PublicTransport:
             self.requests += 1
             self._last = self.monotonic()
             parts = urlsplit(url)
-            connection = self.connection_factory(parts.hostname, timeout=min(16.0, remaining), context=ssl.create_default_context())
+            connection = self.connection_factory(parts.hostname, timeout=min(16.0, remaining), context=_verified_tls_context())
             try:
                 connection.request("GET", urlunsplit(("", "", parts.path, parts.query, "")), headers={
                     "User-Agent": "VCIQ-SocialShadow/1.0 (+https://github.com/VCIQ/VCIQ.github.io)",
@@ -146,12 +178,16 @@ class PublicTransport:
                     location = response.getheader("Location", "")
                     if not location:
                         raise FetchError("schema_error", "REDIRECT_LIMIT")
-                    destination = urljoin(url, decode_url(location))
+                    try:
+                        destination = urljoin(url, decode_url(location))
+                    except ValueError:
+                        raise FetchError("schema_error", "UNSAFE_DESTINATION",
+                                         destination_class="FORMAT", destination_stage="redirect") from None
                     if _verification_redirect(url, destination):
                         raise FetchError("verification_required", "SEARCH_VERIFICATION_REDIRECT")
                     if redirect == 3:
                         raise FetchError("schema_error", "REDIRECT_LIMIT")
-                    target = checked_url(destination)
+                    target = checked_url(destination, stage="redirect")
                     target_host = urlsplit(target).hostname
                     allowed_hosts = {parts.hostname}
                     if parts.hostname in BING_SEARCH_HOSTS and parts.path == "/search":

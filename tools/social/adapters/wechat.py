@@ -72,6 +72,22 @@ def _search_page(provider: str, body: str, url: str) -> tuple[list[dict], bool |
     return rows, more
 
 
+def _bing_non_wechat_result(value: str) -> bool:
+    """Recognize an off-site search card without authorizing any URL request.
+
+    Bing can return ordinary HTTPS sites despite a site: query. Exclude those
+    before the original-record budget; malformed URLs and invalid WeChat URLs
+    still go through the existing fail-closed resolution diagnostics.
+    """
+    if destination_failure_class(value) not in {"HOST", "ALLOWED"}:
+        return False
+    try:
+        host = urlsplit(decode_url(value)).hostname
+        return bool(host) and host != "mp.weixin.qq.com"
+    except (ValueError, TypeError):
+        return False
+
+
 def _resolve(row_url: str, transport) -> tuple[str, Response | None]:
     url = checked_url(row_url)
     if urlsplit(url).hostname == "mp.weixin.qq.com":
@@ -220,6 +236,11 @@ def run_job(job: dict, context: dict, transport, *, now=lambda: datetime.now(UTC
             rows, more = _search_page(job["provider"], response.body, response.url)
             page_receipt.update(schemaValid=True, contentItems=len(rows), hasMore=more)
             counts["searchItems"] += len(rows)
+            if job["provider"] == "bing-rss":
+                original_rows = [row for row in rows if not _bing_non_wechat_result(row["url"])]
+                diagnostics = result["diagnostics"]
+                diagnostics["nonWechatSearchItems"] = diagnostics.get("nonWechatSearchItems", 0) + len(rows) - len(original_rows)
+                rows = original_rows
             for row_index, row in enumerate(rows):
                 if monotonic() >= deadline:
                     raise FetchError("timeout", "JOB_DEADLINE")

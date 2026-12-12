@@ -12,13 +12,18 @@
   <main>
     <aside class="notice"><strong>接受线索 ≠ 确认事实</strong><p>这些材料尚未交叉验证。公司名称仅为候选提示，分类来自字面关键词，必须查看原文中的否定、猜测和引用语境。接受后仍需一手证据。</p></aside>
     <section class="toolbar" aria-label="队列操作">
-      <label>查看范围<select id="scope"><option value="current">当前候选</option><option value="history">旧证据版本（只读）</option></select></label>
+      <label>查看范围<select id="scope"><option value="current">当前候选</option><option value="history">旧证据版本（只读）</option><option value="topics">微信 RSS · 主题待归属</option><option value="bodies">微信 RSS · 已取得摘录</option></select></label>
+      <label id="topic-filter" hidden>主题分流<select id="topic-category"><option value="recent-topic">近期技术研究</option><option value="history">历史背景</option><option value="promotion">招聘、活动与推广</option><option value="insufficient">需进一步浏览</option><option value="all">全部补充材料</option></select></label>
+      <label id="body-filter" hidden>摘录来源<select id="body-source"><option value="all">全部来源</option></select></label>
+      <a id="snapshot-download" href="/api/rss-review-export" download="VCIQ_WeChat_RSS_review_snapshot.json">导出网站审核快照</a>
       <button id="refresh" type="button">刷新队列</button><span id="summary" role="status" aria-live="polite">正在读取…</span>
     </section>
     <p id="message" role="alert"></p>
     <section id="items" aria-label="线索列表"></section>
     <nav class="pagination" aria-label="队列分页"><button id="previous" type="button">上一页</button><span id="page"></span><button id="next" type="button">下一页</button></nav>
-    <section class="instructions"><h2>如何记录审核</h2><p>查看证据后选择接受或拒绝，导出决定 JSON。将文件放入私有 STATE 目录，再使用 review_cli decide 校验并以 --apply 应用。网页本身没有写入接口。刷新后可看到已记录状态。</p><p>若证据或队列已更新，旧请求会被拒绝，请重新同步和审核；不要修改指纹强行提交。</p></section>
+    <section class="instructions" id="main-instructions"><h2>如何记录审核</h2><p>查看证据后选择接受或拒绝，导出决定 JSON。将文件放入私有 STATE 目录，再使用 review_cli decide 校验并以 --apply 应用。网页本身没有写入接口。刷新后可看到已记录状态。</p><p>若证据或队列已更新，旧请求会被拒绝，请重新同步和审核；不要修改指纹强行提交。</p></section>
+    <section class="instructions" id="topic-instructions" hidden><h2>先核对主题，再确认主体</h2><p>这里保留首次分流时尚未进入公司审核队列的 RSS 材料；后续也进入公司审核的文章会单独提示。分流来自标题提示，公众号名称不代表文章主体已经确认。</p><p>按每条材料的“下一步核查”查看原文、论文、产品或官方发布资料。此入口只供浏览，材料仍处于事实和公司待确认状态。</p></section>
+    <section class="instructions" id="body-instructions" hidden><h2>集中阅读已取得的摘录</h2><p>这里只读取已保存的 RSS 短摘录，可以按来源筛选。刷新或切换来源不会再次采集文章。</p><p>融资次数、性能数字和企业关系属于来源表述，仍需核对原文语境、发生时间与一手证据。此入口不提供接受、拒绝或公司归属操作。</p></section>
   </main>
   <dialog id="decision-dialog" aria-labelledby="dialog-title">
     <h2 id="dialog-title">导出审核决定</h2><p id="decision-label"></p>

@@ -149,6 +149,8 @@ def cross_validate(manifest, jobs, receipts, observations):
             raise BatchError("batch_matched_terms")
         if job["provider"] == OPERATOR_HTML and observation["accessStatus"] != "unverified":
             raise BatchError("operator_html_access_status")
+        if job["provider"] == "wechat-rss" and observation["accessStatus"] != "unverified":
+            raise BatchError("wechat_rss_access_status")
         window = job["window"]
         day = observation["publishedAt"][:10] if observation["publishedAt"] else None
         if window["filterMode"] == "post_filter" and (not day or window["from"] and day < window["from"] or window["to"] and day > window["to"]):
