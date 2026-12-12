@@ -30,11 +30,15 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTICLES = ROOT / "public/data/articles.json"
 PUBLIC_SUMMARY = ROOT / "public/data/prelisting_collection_summary.json"
 MODE = "passive-full-refresh-v1"
+FREQUENT_MODE = "passive-frequent-news-v1"
+SCOPE_ENV = "VCIQ_PASSIVE_AUDIT_SCOPE"
+FREQUENT_SCOPE = "frequent-news"
 DIRECTORY_ENV = "VCIQ_FULL_AUDIT_DIR"
 PHASE_ENV = "VCIQ_FULL_AUDIT_PHASE"
 PHASES = ("core", "official")
 ERROR_CODES = frozenset({
-    "invalid-run-identity", "audit-directory-unavailable", "invalid-audit-directory",
+    "invalid-run-identity", "invalid-audit-scope", "unobserved-frequent-input-change",
+    "unobserved-frequent-final-identity", "audit-directory-unavailable", "invalid-audit-directory",
     "invalid-audit-document", "invalid-audit-snapshot-path", "invalid-audit-snapshot",
     "ambiguous-audit-snapshot", "audit-already-initialized", "audit-disabled",
     "invalid-full-baseline", "phase-already-recorded", "phase-not-successful",
@@ -62,11 +66,32 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def audit_scope():
+    scope = os.environ.get(SCOPE_ENV, "full")
+    if scope not in {"full", FREQUENT_SCOPE}:
+        raise ValueError("invalid-audit-scope")
+    return scope
+
+
+def audit_mode():
+    return FREQUENT_MODE if audit_scope() == FREQUENT_SCOPE else MODE
+
+
+def audit_phases():
+    return ("core",) if audit_scope() == FREQUENT_SCOPE else PHASES
+
+
+def diagnostic_key():
+    return ("frequentRefreshCandidateAudit" if os.environ.get(SCOPE_ENV) == FREQUENT_SCOPE
+            else "fullRefreshCandidateAudit")
+
+
 def run_key():
     run, attempt = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "")
     if not run.isdecimal() or not attempt.isdecimal() or int(run) < 1 or int(attempt) < 1:
         raise ValueError("invalid-run-identity")
-    return f"gha:{run}:{attempt}:full-refresh"
+    suffix = "frequent-news-refresh" if audit_scope() == FREQUENT_SCOPE else "full-refresh"
+    return f"gha:{run}:{attempt}:{suffix}"
 
 
 def directory():
@@ -128,7 +153,7 @@ def error_code(error):
 
 def diagnostic(code, *, reason=None):
     # Never print an exception, raw ledger, content, URL or private local path.
-    value = {"fullRefreshCandidateAudit": code}
+    value = {diagnostic_key(): code}
     if reason is not None:
         value["reason"] = reason
     print(json.dumps(value), file=sys.stderr)
@@ -202,7 +227,7 @@ def initialize(snapshot_path=ARTICLES):
     if any((target / name).exists() for name in ("baseline.json", "core.json", "official.json", "disabled.json")):
         raise ValueError("audit-already-initialized")
     snapshot, data, keys = read_snapshot(snapshot_path)
-    metadata = {"mode": MODE, "phase": "baseline", "runKey": run_key(),
+    metadata = {"mode": audit_mode(), "phase": "baseline", "runKey": run_key(),
                 "nonce": secrets.token_hex(16), "inputSnapshotSha256": digest(data),
                 "inputIdentities": keys, "storage": "runner-temporary-only"}
     ledger = ledger_api.CandidateLedger(utc_now())
@@ -218,7 +243,7 @@ def load_baseline():
     raw = _read_private_file(target / "baseline.json")
     baseline = json.loads(raw)
     metadata = baseline.get("passiveAudit", {})
-    if (metadata.get("mode") != MODE or metadata.get("phase") != "baseline"
+    if (metadata.get("mode") != audit_mode() or metadata.get("phase") != "baseline"
             or metadata.get("runKey") != run_key() or not metadata.get("nonce")
             or baseline.get("snapshotStatus") != "full-baseline-captured"):
         raise ValueError("invalid-full-baseline")
@@ -227,6 +252,8 @@ def load_baseline():
 
 class Phase:
     def __init__(self, name, snapshot_path):
+        if name not in audit_phases():
+            raise ValueError("invalid-phase-receipt")
         self.name, self.snapshot_path = name, snapshot_path
         self.target = directory() / f"{name}.json"
         if self.target.exists():
@@ -242,7 +269,10 @@ class Phase:
             expected = core["passiveAudit"]["outputIdentities"]
         if keys != [tuple(key) for key in expected]:
             raise ValueError("unobserved-between-phase-identity-change")
-        self.metadata = {"mode": MODE, "phase": name, "runKey": run_key(),
+        if (audit_scope() == FREQUENT_SCOPE
+                and digest(data) != metadata["inputSnapshotSha256"]):
+            raise ValueError("unobserved-frequent-input-change")
+        self.metadata = {"mode": audit_mode(), "phase": name, "runKey": run_key(),
             "nonce": metadata["nonce"], "baselineLedgerSha256": baseline_sha,
             "inputSnapshotSha256": digest(data), "inputIdentities": keys,
             "startedAt": utc_now(), "storage": "runner-temporary-only"}
@@ -295,11 +325,14 @@ def observe_phase(name, snapshot_path, *, enabled=True):
 def validate_phase(phase, name, baseline, baseline_sha):
     meta, initial = phase.get("passiveAudit", {}), baseline["passiveAudit"]
     if (phase.get("schemaVersion") != 2 or phase.get("snapshotStatus") != "crawler-snapshot-written"
-            or meta.get("mode") != MODE or meta.get("phase") != name
+            or name not in audit_phases()
+            or meta.get("mode") != audit_mode() or meta.get("phase") != name
             or meta.get("runKey") != run_key() or meta.get("nonce") != initial["nonce"]
             or meta.get("baselineLedgerSha256") != baseline_sha or meta.get("returnCode") != 0
             or phase.get("observedAt") != baseline.get("observedAt")
-            or not isinstance(meta.get("outputIdentities"), list)):
+            or not isinstance(meta.get("outputIdentities"), list)
+            or (audit_scope() == FREQUENT_SCOPE
+                and meta.get("inputSnapshotSha256") != initial.get("inputSnapshotSha256"))):
         raise ValueError("invalid-phase-receipt")
 
 
@@ -326,7 +359,7 @@ def combine(snapshot):
         raise ValueError("invalid-initial-baseline-origin")
     phase_mappings, phase_receipts = [], []
     expected_input = baseline["passiveAudit"]["inputIdentities"]
-    for phase_index, name in enumerate(PHASES):
+    for phase_index, name in enumerate(audit_phases()):
         phase = read_document(directory() / f"{name}.json")
         validate_phase(phase, name, baseline, baseline_sha)
         meta = phase["passiveAudit"]
@@ -362,6 +395,10 @@ def combine(snapshot):
         result["stages"].extend(phase.get("stages", []))
         phase_receipts.append({k: meta[k] for k in
             ("phase", "inputSnapshotSha256", "outputSnapshotSha256", "completedAt")})
+    if audit_scope() == FREQUENT_SCOPE:
+        final_keys = {ledger_api.identity(row) for row in snapshot["articles"]}
+        if not final_keys <= {tuple(key) for key in expected_input}:
+            raise ValueError("unobserved-frequent-final-identity")
     for ordinal, (row, first_phase) in enumerate(zip(candidates, introduced_in), 1):
         row["candidate"] = ordinal
         key = _ledger_key(row)
@@ -372,7 +409,7 @@ def combine(snapshot):
             row["representative"] = dict(zip(("articleId", "sourceId", "urlSha256"), target))
         else:
             row.pop("representative", None)
-    result["passiveAudit"] = {"mode": MODE, "phase": "combined", "runKey": run_key(),
+    result["passiveAudit"] = {"mode": audit_mode(), "phase": "combined", "runKey": run_key(),
         "nonce": baseline["passiveAudit"]["nonce"], "baselineLedgerSha256": baseline_sha,
         "producerPhases": phase_receipts, "storage": "runner-temporary-only",
         "rawScope": "observed-under-unchanged-production-parser-limits"}
@@ -402,7 +439,8 @@ def refresh_summary(snapshot_path=ARTICLES, output_path=PUBLIC_SUMMARY):
                                         ledger_sha256=digest(combined_bytes), **provenance)
         ledger_api.write_private_ledger(directory() / "combined.json", combined)
     except Exception as error:
-        reason = "full-candidate-audit-unavailable"
+        reason = ("frequent-candidate-audit-unavailable"
+                  if os.environ.get(SCOPE_ENV) == FREQUENT_SCOPE else "full-candidate-audit-unavailable")
         report = reporting.build_report(config, registry, data,
                                         direct_source_specs=direct_specs, **provenance)
         diagnostic(reason, reason=error_code(error))
@@ -433,7 +471,7 @@ def main(argv=None):
     else:
         summary = refresh_summary()
         bound = bool(summary.get("summary", {}).get("currentRunLedgerBound"))
-        print(json.dumps({"fullRefreshCandidateAudit": "available" if bound else "unavailable",
+        print(json.dumps({diagnostic_key(): "available" if bound else "unavailable",
             "companyCount": summary.get("summary", {}).get("companyCount"),
             "snapshotArticleCount": summary.get("summary", {}).get("snapshotArticleCount"),
             "privateLedgerStorage": "runner-temporary-only"}))

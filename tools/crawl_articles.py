@@ -2828,12 +2828,19 @@ def _full_refresh_audit_enabled(argv: list[str]) -> bool:
     return effective in ([], ["--source", "all"], ["--source=all"])
 
 
+def _frequent_refresh_audit_enabled(argv: list[str]) -> bool:
+    return argv in (["--source", "news", "--preserve-source-history"],
+                    ["--source=news", "--preserve-source-history"])
+
+
 def main() -> int:
     try:
-        from .full_refresh_candidate_audit import observe_phase
+        from .full_refresh_candidate_audit import observe_phase, SCOPE_ENV, FREQUENT_SCOPE
     except ImportError:
-        from full_refresh_candidate_audit import observe_phase
-    enabled = _full_refresh_audit_enabled(sys.argv[1:])
+        from full_refresh_candidate_audit import observe_phase, SCOPE_ENV, FREQUENT_SCOPE
+    scope = os.environ.get(SCOPE_ENV, "full")
+    enabled = (_frequent_refresh_audit_enabled(sys.argv[1:]) if scope == FREQUENT_SCOPE
+               else scope == "full" and _full_refresh_audit_enabled(sys.argv[1:]))
     with observe_phase("core", OUTPUT_PATH, enabled=enabled) as observer:
         result = _main()
         observer.complete(result)
