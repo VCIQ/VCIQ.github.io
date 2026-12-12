@@ -94,7 +94,7 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
     def test_full_refresh_covers_required_source_families(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         required_commands = (
-            "python tools/crawl_with_wechat_registry.py --source all",
+            "python tools/crawl_with_wechat_registry.py --source all --preserve-source-history",
             "python tools/validate_professional_media_snapshot.py --require-articles",
             "python tools/crawl_listed_company_disclosures.py",
             "python tools/cninfo_structured_disclosures.py --require-events",

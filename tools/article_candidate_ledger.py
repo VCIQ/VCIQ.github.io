@@ -316,6 +316,11 @@ class CandidateLedger:
 
 ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "article_candidate_ledger", default=None)
+# Selection policy is independent from private-ledger ownership.  Production
+# refreshes can preserve source history without creating an ACTIVE ledger,
+# while rolling/replay callers keep their existing ACTIVE semantics.
+SOURCE_WINDOW_PRESERVATION_ACTIVE: ContextVar[bool] = ContextVar(
+    "source_window_preservation_active", default=False)
 RAW_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "raw_article_candidate_ledger", default=None)
 # Observation only: unlike ACTIVE and RAW_ACTIVE this must never select a
@@ -324,6 +329,11 @@ PASSIVE_ACTIVE: ContextVar[CandidateLedger | None] = ContextVar(
     "passive_article_candidate_ledger", default=None)
 DISCOVERY_ACTIVE: ContextVar[tuple[str, str] | None] = ContextVar(
     "article_candidate_discovery_context", default=None)
+
+
+def source_window_preservation_active() -> bool:
+    """Return whether the staged preservation policy, not storage, is active."""
+    return SOURCE_WINDOW_PRESERVATION_ACTIVE.get() or ACTIVE.get() is not None
 
 
 def record_discovery(ordinal: int, url: str, decision: str) -> None:

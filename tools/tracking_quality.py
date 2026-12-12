@@ -10,10 +10,18 @@ from typing import Any, Iterable
 from urllib.parse import urlsplit
 
 try:
-    from .article_candidate_ledger import ACTIVE, record_duplicate, record_tracking_quality
+    from .article_candidate_ledger import (
+        record_duplicate,
+        record_tracking_quality,
+        source_window_preservation_active,
+    )
     from .source_evidence import publication_priority
 except ImportError:
-    from article_candidate_ledger import ACTIVE, record_duplicate, record_tracking_quality
+    from article_candidate_ledger import (
+        record_duplicate,
+        record_tracking_quality,
+        source_window_preservation_active,
+    )
     from source_evidence import publication_priority
 
 USER_SOURCE_PREFIXES = ("user-source-", "user-track-", "user-x-")
@@ -359,7 +367,7 @@ def cluster_tracking_articles(
     accepted: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], int]:
     rank = _article_rank
-    if ACTIVE.get() is not None:
+    if source_window_preservation_active():
         rank = lambda row: (*publication_priority(row), *_article_rank(row), row.get("id", ""))
     ranked = sorted(accepted, key=rank, reverse=True)
     representatives: list[dict[str, Any]] = []

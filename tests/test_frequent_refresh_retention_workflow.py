@@ -247,6 +247,7 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 args = self.trace()[-1]["args"]
                 self.assertEqual("--rolling-retention" in args, enabled == "true")
+                self.assertEqual("--preserve-source-history" in args, enabled == "false")
 
     def test_setup_requires_both_secrets_and_main_before_using_storage(self) -> None:
         for overrides in (

@@ -7,7 +7,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools import crawl_articles as crawler
-from tools import article_candidate_ledger, article_publication_gate, tracking_quality
+from tools import (
+    article_candidate_ledger,
+    article_publication_gate,
+    source_health_runtime,
+    tracking_quality,
+)
 from tests.test_crawler import article
 
 
@@ -33,6 +38,102 @@ class CandidateRetentionTests(unittest.TestCase):
         self.assertEqual(crawler.replace_source_batches([old], [new], [status()]), [new])
         retained, _ = self.process([old], [new], [status()])
         self.assertEqual([item["id"] for item in retained], ["new", "old"])
+
+    def test_preserve_only_keeps_bounded_history_without_private_ledger(self):
+        historical = [
+            row("old-ok", "feed-ok"),
+            row("old-partial", "feed-partial"),
+            row("old-empty", "feed-empty"),
+            row("old-error", "feed-error"),
+            row("old-direct", "prelisting-direct-example"),
+            row("old-disabled", "feed-disabled"),
+            row("curated-disabled", "feed-disabled"),
+        ]
+        historical[-1]["curated"] = True
+        incoming = [
+            row("new-ok", "feed-ok", day="2026-12-02"),
+            row("new-partial", "feed-partial", day="2026-12-02"),
+            row("new-direct", "prelisting-direct-example", day="2026-12-02"),
+            row("new-disabled", "feed-disabled", day="2026-12-02"),
+        ]
+        statuses = [
+            status("feed-ok"),
+            status("feed-partial", state="partial"),
+            status("feed-empty", state="empty", accepted=0),
+            status("feed-error", state="error", accepted=0),
+            status("prelisting-direct-example"),
+            status("feed-disabled", state="disabled", accepted=0),
+        ]
+        passive = article_candidate_ledger.CandidateLedger(NOW)
+        passive.add(historical, "baseline")
+        passive.add(incoming, "crawl-accepted")
+        with tempfile.TemporaryDirectory() as folder:
+            private_path = Path(folder) / "ambient-private-ledger.json"
+            passive_token = article_candidate_ledger.PASSIVE_ACTIVE.set(passive)
+            try:
+                with patch.dict("os.environ", {
+                    "VCIQ_CANDIDATE_LEDGER": str(private_path),
+                    "VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL": "",
+                }):
+                    retained = crawler.select_refresh_candidates(
+                        historical, incoming, statuses, NOW
+                    )
+            finally:
+                article_candidate_ledger.PASSIVE_ACTIVE.reset(passive_token)
+            self.assertFalse(private_path.exists())
+        self.assertEqual({item["id"] for item in retained}, {
+            "old-ok", "old-partial", "old-empty", "old-error", "old-direct",
+            "curated-disabled", "new-ok", "new-partial", "new-direct",
+        })
+        self.assertIsNone(article_candidate_ledger.ACTIVE.get())
+        self.assertFalse(article_candidate_ledger.source_window_preservation_active())
+        stages = [stage["stage"] for stage in passive.stages]
+        self.assertIn("source-window-preservation", stages)
+        self.assertLess(stages.index("classification-and-publication"),
+                        stages.index("capacity-retention"))
+
+    def test_active_private_ledger_takes_precedence_over_passive_audit(self):
+        old, new = row("old"), row("new", day="2026-12-02")
+        passive = article_candidate_ledger.CandidateLedger(NOW)
+        token = article_candidate_ledger.PASSIVE_ACTIVE.set(passive)
+        try:
+            retained, active = self.process([old], [new], [status()])
+        finally:
+            article_candidate_ledger.PASSIVE_ACTIVE.reset(token)
+        self.assertEqual([item["id"] for item in retained], ["new", "old"])
+        self.assertTrue(active.stages)
+        self.assertEqual(passive.stages, [])
+        self.assertIsNone(article_candidate_ledger.ACTIVE.get())
+
+    def test_preserve_only_filters_invalid_historical_rows_before_capacity(self):
+        valid = row("valid-history", day="2026-11-30")
+        invalid = row("invalid-history", day="2026-12-01")
+        with patch.object(crawler, "MAX_ARTICLES", 1), patch.object(
+            crawler,
+            "repair_media_company_attribution",
+            side_effect=lambda rows: [
+                item for item in rows if item["id"] != "invalid-history"
+            ],
+        ):
+            retained = crawler.select_refresh_candidates(
+                [valid, invalid], [], [], NOW
+            )
+        self.assertEqual(retained, [valid])
+
+    def test_quarantined_probe_is_withheld_while_verified_history_is_retained(self):
+        verified = row("verified-history", "media-c")
+        probe = row("quarantined-probe", "media-c", day="2026-12-02")
+        statuses = [status("media-c")]
+        publishable, replacement_statuses = (
+            source_health_runtime.withhold_quarantined_publication(
+                [probe], statuses, {"media-c"}
+            )
+        )
+        retained = crawler.select_refresh_candidates(
+            [verified], publishable, replacement_statuses, NOW
+        )
+        self.assertEqual(retained, [verified])
+        self.assertTrue(statuses[0]["publicationWithheld"])
 
     def test_passive_legacy_replacement_records_loss_without_changing_policy(self):
         success = row("old-success", "feed-ok")

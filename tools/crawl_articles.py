@@ -2235,7 +2235,7 @@ def replace_source_batches(
     incoming: list[dict[str, Any]],
     statuses: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    if article_candidate_ledger.ACTIVE.get() is not None:
+    if article_candidate_ledger.source_window_preservation_active():
         # A rolling source window is not an authoritative deletion manifest.
         # Keep previously published rows until the normal quality gate, unless
         # the source was explicitly disabled. Do not deduplicate or truncate
@@ -2377,21 +2377,21 @@ def apply_adaptive_source_limits(
     return retained
 
 
-def process_refresh_candidates(
+def select_refresh_candidates(
     existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
     statuses: list[dict[str, Any]], observation_at: str,
-    *, ledger: article_candidate_ledger.CandidateLedger | None = None,
-) -> tuple[list[dict[str, Any]], article_candidate_ledger.CandidateLedger]:
-    """Process rolling source windows before applying global retention."""
-    ledger = ledger or article_candidate_ledger.CandidateLedger(observation_at)
-    ledger.add(existing, "baseline")
-    ledger.add(incoming, "crawl-accepted")
-    token = article_candidate_ledger.ACTIVE.set(ledger)
+) -> list[dict[str, Any]]:
+    """Apply staged source-history preservation without owning a ledger."""
+    token = article_candidate_ledger.SOURCE_WINDOW_PRESERVATION_ACTIVE.set(True)
     try:
         staged = replace_source_batches(existing, incoming, statuses)
-        ledger.stage("source-policy", [*existing, *incoming], staged)
+        article_candidate_ledger.record_stage(
+            "source-policy", [*existing, *incoming], staged
+        )
         approved = repair_media_company_attribution(staged)
-        ledger.stage("classification-and-publication", staged, approved)
+        article_candidate_ledger.record_stage(
+            "classification-and-publication", staged, approved
+        )
         baseline_keys = {
             article_candidate_ledger.identity(row) for row in existing
         }
@@ -2403,7 +2403,7 @@ def process_refresh_candidates(
                or row.get("lastVerifiedAt") == observation_at]
         unique = merge_approved_articles(old, new)
         clustered = post_publication_dedup(unique)
-        ledger.stage("event-dedup", unique, clustered)
+        article_candidate_ledger.record_stage("event-dedup", unique, clustered)
         ranked = sorted(
             clustered,
             key=lambda row: (
@@ -2413,9 +2413,11 @@ def process_refresh_candidates(
             reverse=True,
         )
         bounded = apply_adaptive_source_limits(ranked, incoming, statuses)
-        ledger.stage("adaptive-source-retention", ranked, bounded)
+        article_candidate_ledger.record_stage(
+            "adaptive-source-retention", ranked, bounded
+        )
         retained = bounded[:MAX_ARTICLES]
-        ledger.stage("capacity-retention", bounded, retained)
+        article_candidate_ledger.record_stage("capacity-retention", bounded, retained)
         for status in statuses:
             if status.get("adapter") == "adaptive-public-v1" and not status.get("publisherHandoff"):
                 source_id = status.get("id")
@@ -2443,6 +2445,25 @@ def process_refresh_candidates(
                     row["id"] for row in statuses if row.get("publicationWithheld")
                 },
             )
+        return retained
+    finally:
+        article_candidate_ledger.SOURCE_WINDOW_PRESERVATION_ACTIVE.reset(token)
+
+
+def process_refresh_candidates(
+    existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
+    statuses: list[dict[str, Any]], observation_at: str,
+    *, ledger: article_candidate_ledger.CandidateLedger | None = None,
+) -> tuple[list[dict[str, Any]], article_candidate_ledger.CandidateLedger]:
+    """Attach the private rolling ledger to the storage-free selector."""
+    ledger = ledger or article_candidate_ledger.CandidateLedger(observation_at)
+    ledger.add(existing, "baseline")
+    ledger.add(incoming, "crawl-accepted")
+    token = article_candidate_ledger.ACTIVE.set(ledger)
+    try:
+        retained = select_refresh_candidates(
+            existing, incoming, statuses, observation_at
+        )
         return retained, ledger
     finally:
         article_candidate_ledger.ACTIVE.reset(token)
@@ -2667,6 +2688,11 @@ def _main() -> int:
         action="store_true",
         help="Use the staged rolling-window pipeline; initially for frequent news refresh.",
     )
+    parser.add_argument(
+        "--preserve-source-history",
+        action="store_true",
+        help="Use staged source-history preservation without a private candidate ledger.",
+    )
     args = parser.parse_args()
 
     config = load_config()
@@ -2735,6 +2761,7 @@ def _main() -> int:
     article_candidate_ledger.RAW_ACTIVE.reset(raw_token)
     article_candidate_ledger.observe_crawl_accepted(incoming)
     ledger = None
+    staged_selection = False
     if args.offline:
         merged = merge_articles([], existing_articles)
     else:
@@ -2745,11 +2772,17 @@ def _main() -> int:
             merged, ledger = process_refresh_candidates(
                 existing_articles, incoming, new_statuses, observation_at, ledger=raw_ledger
             )
+            staged_selection = True
+        elif args.preserve_source_history:
+            merged = select_refresh_candidates(
+                existing_articles, incoming, new_statuses, observation_at
+            )
+            staged_selection = True
         else:
             merged = replace_source_batches(
                 existing_articles, incoming, new_statuses
             )
-    if ledger is None:
+    if not staged_selection:
         merged = repair_media_company_attribution(merged)
     source_status = merge_source_status(
         payload.get("sourceStatus", []), new_statuses
@@ -2790,12 +2823,17 @@ def _main() -> int:
     return 0
 
 
+def _full_refresh_audit_enabled(argv: list[str]) -> bool:
+    effective = [arg for arg in argv if arg != "--preserve-source-history"]
+    return effective in ([], ["--source", "all"], ["--source=all"])
+
+
 def main() -> int:
     try:
         from .full_refresh_candidate_audit import observe_phase
     except ImportError:
         from full_refresh_candidate_audit import observe_phase
-    enabled = sys.argv[1:] in ([], ["--source", "all"], ["--source=all"])
+    enabled = _full_refresh_audit_enabled(sys.argv[1:])
     with observe_phase("core", OUTPUT_PATH, enabled=enabled) as observer:
         result = _main()
         observer.complete(result)

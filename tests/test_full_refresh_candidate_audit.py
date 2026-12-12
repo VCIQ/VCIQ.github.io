@@ -471,6 +471,21 @@ class PassiveAuditTests(unittest.TestCase):
         self.assertFalse((self.private / "official.json").exists())
         self.assertFalse((self.private / "disabled.json").exists())
 
+    def test_preserve_only_flag_keeps_full_audit_argv_semantics(self):
+        for argv in (
+            ["--preserve-source-history"],
+            ["--source", "all", "--preserve-source-history"],
+            ["--preserve-source-history", "--source=all"],
+        ):
+            with self.subTest(argv=argv):
+                self.assertTrue(crawler._full_refresh_audit_enabled(argv))
+        for argv in (
+            ["--source", "feeds", "--preserve-source-history"],
+            ["--rolling-retention"],
+        ):
+            with self.subTest(argv=argv):
+                self.assertFalse(crawler._full_refresh_audit_enabled(argv))
+
     def test_private_path_and_permissions_fail_closed_without_raw_publication(self):
         with patch.dict(os.environ, {audit.DIRECTORY_ENV: str(ledger.REPOSITORY_ROOT / "public/data/audit-test")}):
             with self.assertRaises(ValueError):
@@ -510,14 +525,23 @@ class FullAuditWorkflowTests(unittest.TestCase):
         self.assertIn("VCIQ_FULL_AUDIT_PHASE: official", text)
         self.assertLess(text.index("python -m tools.full_refresh_candidate_audit init"), text.index("python tools/prepare_full_refresh.py"))
         self.assertEqual(text.count("python -m tools.full_refresh_candidate_audit summary"), 2)
-        self.assertIn("python tools/crawl_with_wechat_registry.py --source all", text)
+        self.assertIn(
+            "python tools/crawl_with_wechat_registry.py --source all --preserve-source-history",
+            text,
+        )
         self.assertNotIn("--rolling-retention", text)
         self.assertNotIn("actions/upload-artifact", text)
         self.assertNotIn("CANDIDATE_ARCHIVE_DATABASE_URL", text)
 
     def test_existing_real_crawl_ci_requires_connected_audit_without_extra_network_runs(self):
         text = (Path(__file__).resolve().parents[1] / ".github/workflows/validate-full-source-refresh.yml").read_text()
-        self.assertEqual(text.count("run: python tools/crawl_with_wechat_registry.py --source all"), 1)
+        self.assertEqual(
+            text.count(
+                "run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history"
+            ),
+            1,
+        )
+        self.assertNotIn("--rolling-retention", text)
         self.assertEqual(text.count("run: python tools/eastmoney_transport.py"), 1)
         self.assertEqual(text.count("VCIQ_FULL_AUDIT_PHASE:"), 2)
         self.assertIn("python -m tools.full_refresh_candidate_audit summary --require-current", text)

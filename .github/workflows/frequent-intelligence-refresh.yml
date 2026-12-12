@@ -152,7 +152,7 @@ jobs:
           if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
             python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention
           else
-            python tools/crawl_with_innovation_listing_watchlist.py --source news
+            python tools/crawl_with_innovation_listing_watchlist.py --source news --preserve-source-history
           fi
       - name: Apply deterministic article enrichment and retention
         if: steps.due.outputs.due == 'true'

@@ -462,7 +462,7 @@ def _install_runtime_overrides(
         articles: list[dict[str, Any]],
     ) -> list[dict[str, Any]]:
         repaired = original_repair_attribution(articles)
-        active = crawler.article_candidate_ledger.ACTIVE.get() is not None
+        active = crawler.article_candidate_ledger.source_window_preservation_active()
         crawler.article_candidate_ledger.record_stage(
             "classification-repair", articles, repaired
         )
