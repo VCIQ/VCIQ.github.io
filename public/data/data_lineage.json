@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pipelineVersion": "automation-control-plane-v1",
-  "generatedAt": "2026-12-12T08:23:30Z",
+  "generatedAt": "2026-12-12T08:35:18Z",
   "repository": "VCIQ/VCIQ.github.io",
   "artifacts": {
     "public/data/articles.json": {
@@ -16,7 +16,7 @@
       "contentSha256": "c46f4ae96de0b89eb6b716789f644c02e424f28fac3ead117e062b624c80c505",
       "bytes": 2178125,
       "dataTimestamp": "2026-12-12T08:23:28Z",
-      "ageHours": 0.0,
+      "ageHours": 0.2,
       "freshnessSlaHours": 4.0,
       "producer": {
         "jobId": "public-intelligence-frequent-refresh",
@@ -36,22 +36,22 @@
       ],
       "required": true,
       "shared": false,
-      "status": "healthy",
-      "contentSha256": "757e0e818959f86d63751dae101447f8e76cb2369f6f64754bc8d57057abc32c",
+      "status": "degraded",
+      "contentSha256": "a278c676b95f8847d5f8f7f833e58d729cb738dc3c7e1015be228f2db63338a7",
       "bytes": 14530,
-      "dataTimestamp": "2026-12-12T06:41:10Z",
-      "ageHours": 1.71,
+      "dataTimestamp": "2026-12-12T08:35:14Z",
+      "ageHours": 0.0,
       "freshnessSlaHours": 168.0,
       "producer": {
         "jobId": "research-agent-daily",
-        "runId": "gha:48942770575:1:research-agent-daily",
-        "codeSha": "53ab8a2f491e8ff67d2fb1aa19b076754259ea00",
+        "runId": "gha:48952522501:1:research-agent-daily",
+        "codeSha": "bfcd4af9566ac751d8330b833a0f8592ab29a7ae",
         "sourceRef": "refs/heads/main",
-        "completedAt": "2026-12-12T06:41:11Z",
+        "completedAt": "2026-12-12T08:35:18Z",
         "qualityGate": "passed",
-        "status": "success"
+        "status": "degraded"
       },
-      "freshnessStatus": "healthy"
+      "freshnessStatus": "degraded"
     },
     "public/data/institution_entities.json": {
       "artifactId": "artifact:public/data/institution_entities.json",
@@ -64,7 +64,7 @@
       "contentSha256": "bf4eb0d79c0352900221e5889c13d07240d02dc12a24d1f19aef3da0e3097b5d",
       "bytes": 186871,
       "dataTimestamp": "2026-08-04T00:00:00Z",
-      "ageHours": 3128.39,
+      "ageHours": 3128.59,
       "freshnessSlaHours": 8760.0,
       "producer": {
         "jobId": "institution-data-layers",
@@ -88,7 +88,7 @@
       "contentSha256": "6bd28c84f80b07c54fd494cd443e31d4afc69f0adfe045b8b8d4343ef364b3cf",
       "bytes": 162221,
       "dataTimestamp": "2026-12-10T08:16:08Z",
-      "ageHours": 48.12,
+      "ageHours": 48.32,
       "freshnessSlaHours": 168.0,
       "producer": {
         "jobId": "institution-data-layers",
@@ -112,7 +112,7 @@
       "contentSha256": "ec32c6d99fa3a327dd49a4a9d4568e4c5add8b7bee62f40c4aea4b0a062a97dd",
       "bytes": 159896,
       "dataTimestamp": "2026-12-10T11:56:59Z",
-      "ageHours": 44.44,
+      "ageHours": 44.64,
       "freshnessSlaHours": 168.0,
       "producer": {
         "jobId": "institution-data-layers",
@@ -136,7 +136,7 @@
       "contentSha256": "b5d51ca19ad977c262ba98a1c11ca5e589b0455017e014c8b59d33de4f4c4479",
       "bytes": 195993,
       "dataTimestamp": "2026-12-12T05:02:07Z",
-      "ageHours": 3.36,
+      "ageHours": 3.55,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -160,7 +160,7 @@
       "contentSha256": "724f5ce245362028e0df02c9822ac6bbbbb3d11b85afc2d62f77870e0050c22b",
       "bytes": 461887,
       "dataTimestamp": "2026-12-12T05:11:56Z",
-      "ageHours": 3.19,
+      "ageHours": 3.39,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -184,7 +184,7 @@
       "contentSha256": "0b6557adac0f1b14c359d932dde18f42b77222923d6f7140454f8aac47013894",
       "bytes": 15468,
       "dataTimestamp": "2026-09-29T00:06:49Z",
-      "ageHours": 1784.28,
+      "ageHours": 1784.47,
       "freshnessSlaHours": 8760.0,
       "producer": {
         "jobId": "native-event-research",
@@ -204,22 +204,22 @@
       ],
       "required": false,
       "shared": false,
-      "status": "healthy",
+      "status": "degraded",
       "contentSha256": "e17a1195bbeabc0ed87c7dead76139d266cb65c7e523effc4b8b9a51ea0dfd79",
       "bytes": 63,
-      "dataTimestamp": "2026-12-12T06:41:11Z",
-      "ageHours": 1.71,
+      "dataTimestamp": "2026-12-12T08:35:18Z",
+      "ageHours": 0.0,
       "freshnessSlaHours": 720.0,
       "producer": {
         "jobId": "research-agent-daily",
-        "runId": "gha:48942770575:1:research-agent-daily",
-        "codeSha": "53ab8a2f491e8ff67d2fb1aa19b076754259ea00",
+        "runId": "gha:48952522501:1:research-agent-daily",
+        "codeSha": "bfcd4af9566ac751d8330b833a0f8592ab29a7ae",
         "sourceRef": "refs/heads/main",
-        "completedAt": "2026-12-12T06:41:11Z",
+        "completedAt": "2026-12-12T08:35:18Z",
         "qualityGate": "passed",
-        "status": "success"
+        "status": "degraded"
       },
-      "freshnessStatus": "healthy"
+      "freshnessStatus": "degraded"
     },
     "public/data/people.json": {
       "artifactId": "artifact:public/data/people.json",
@@ -232,7 +232,7 @@
       "contentSha256": "445e6b33221ac9cb92c1997bff4590d7de51ae88aaa8be882a69c7d3a7e75a5a",
       "bytes": 1604298,
       "dataTimestamp": "2026-12-12T05:13:53Z",
-      "ageHours": 3.16,
+      "ageHours": 3.36,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -256,7 +256,7 @@
       "contentSha256": "b18f65dd82e6d542e6b780b47a927e2b80512099fe35c41f288d31f9b860a12c",
       "bytes": 523858,
       "dataTimestamp": "2026-12-12T05:13:53Z",
-      "ageHours": 3.16,
+      "ageHours": 3.36,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -280,7 +280,7 @@
       "contentSha256": "cf5dab2c419334129e5dcc9c0381d2c4ddaa1f4631871f4da046fb47b4bc3070",
       "bytes": 256290,
       "dataTimestamp": "2026-12-12T05:13:53Z",
-      "ageHours": 3.16,
+      "ageHours": 3.36,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -304,7 +304,7 @@
       "contentSha256": "60028474416771a5ec94420d029299e141688bf05690308a676c66d2bd0486b8",
       "bytes": 33752,
       "dataTimestamp": "2026-12-12T05:13:53Z",
-      "ageHours": 3.16,
+      "ageHours": 3.36,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "public-intelligence-full-refresh",
@@ -324,22 +324,22 @@
       ],
       "required": true,
       "shared": false,
-      "status": "healthy",
-      "contentSha256": "58db6d09acaac103faac915ceb30a34f4144905f5427f2267bdfa5ff82464036",
-      "bytes": 2798940,
-      "dataTimestamp": "2026-12-12T05:25:50Z",
-      "ageHours": 2.96,
+      "status": "degraded",
+      "contentSha256": "f7055e868250ea803227da0b8e35f7ceb3a7ee52eb3286e8b03e9c861e167eb3",
+      "bytes": 2788277,
+      "dataTimestamp": "2026-12-12T08:35:15Z",
+      "ageHours": 0.0,
       "freshnessSlaHours": 36.0,
       "producer": {
         "jobId": "research-agent-daily",
-        "runId": "gha:48942770575:1:research-agent-daily",
-        "codeSha": "53ab8a2f491e8ff67d2fb1aa19b076754259ea00",
+        "runId": "gha:48952522501:1:research-agent-daily",
+        "codeSha": "bfcd4af9566ac751d8330b833a0f8592ab29a7ae",
         "sourceRef": "refs/heads/main",
-        "completedAt": "2026-12-12T06:41:11Z",
+        "completedAt": "2026-12-12T08:35:18Z",
         "qualityGate": "passed",
-        "status": "success"
+        "status": "degraded"
       },
-      "freshnessStatus": "healthy"
+      "freshnessStatus": "degraded"
     },
     "public/data/research_agent_snapshot.json": {
       "artifactId": "artifact:public/data/research_agent_snapshot.json",
@@ -348,22 +348,22 @@
       ],
       "required": true,
       "shared": false,
-      "status": "healthy",
-      "contentSha256": "84a31889b19c56f8274b343c54ee23ed1ae0943d0091948c452f719708c9b905",
-      "bytes": 2677945,
-      "dataTimestamp": "2026-12-12T05:25:50Z",
-      "ageHours": 2.96,
+      "status": "degraded",
+      "contentSha256": "c0841d1d7c598d32981ef428d0d6830e89448c2ea75b9c2d18210001f1149db3",
+      "bytes": 2676225,
+      "dataTimestamp": "2026-12-12T08:35:15Z",
+      "ageHours": 0.0,
       "freshnessSlaHours": 36.0,
       "producer": {
         "jobId": "research-agent-daily",
-        "runId": "gha:48942770575:1:research-agent-daily",
-        "codeSha": "53ab8a2f491e8ff67d2fb1aa19b076754259ea00",
+        "runId": "gha:48952522501:1:research-agent-daily",
+        "codeSha": "bfcd4af9566ac751d8330b833a0f8592ab29a7ae",
         "sourceRef": "refs/heads/main",
-        "completedAt": "2026-12-12T06:41:11Z",
+        "completedAt": "2026-12-12T08:35:18Z",
         "qualityGate": "passed",
-        "status": "success"
+        "status": "degraded"
       },
-      "freshnessStatus": "healthy"
+      "freshnessStatus": "degraded"
     },
     "public/data/source_health.json": {
       "artifactId": "artifact:public/data/source_health.json",
@@ -377,7 +377,7 @@
       "contentSha256": "3d584cdbc6a6b83189a633a2ee894cc93d436bf3020a555b3e5ce421a6007241",
       "bytes": 20025380,
       "dataTimestamp": "2026-12-12T08:23:29Z",
-      "ageHours": 0.0,
+      "ageHours": 0.2,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "shared-producer",
@@ -401,7 +401,7 @@
       "contentSha256": "ee714714b710138ccdd40aaa15776cd481264bf4b74b8a0e6c9c6adafaab6067",
       "bytes": 1068564,
       "dataTimestamp": "2026-12-01T15:39:59Z",
-      "ageHours": 256.73,
+      "ageHours": 256.92,
       "freshnessSlaHours": 840.0,
       "producer": {
         "jobId": "source-performance-review",
@@ -425,7 +425,7 @@
       "contentSha256": "4aa0c37dd4ebe0c5058c455db1ceb78aea04e245033d7994d17500b223ff9bf0",
       "bytes": 132093,
       "dataTimestamp": "2026-12-10T08:16:08Z",
-      "ageHours": 48.12,
+      "ageHours": 48.32,
       "freshnessSlaHours": 192.0,
       "producer": {
         "jobId": "star-market-investor-refresh",
@@ -449,7 +449,7 @@
       "contentSha256": "0e05d80a5d1851813d6d912c848e8d1b2a0904ff0710b0b7ff6e2e12f6fa36c7",
       "bytes": 832433,
       "dataTimestamp": "2026-12-11T22:19:04Z",
-      "ageHours": 10.07,
+      "ageHours": 10.27,
       "freshnessSlaHours": 30.0,
       "producer": {
         "jobId": "venture-profile-refresh",
