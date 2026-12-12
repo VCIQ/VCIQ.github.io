@@ -154,6 +154,30 @@ class PassiveLedger(ledger_api.CandidateLedger):
         except Exception:
             self.failed = True
 
+    def finish(self, articles, status, **kwargs):
+        # A producer can restore an earlier exact identity during a later
+        # merge in the same phase. Its observed output is an authoritative
+        # stopping point; a stale outgoing edge must not take us past it.
+        self._phase_output_identities = frozenset(
+            ledger_api.identity(article) for article in articles)
+        try:
+            return super().finish(articles, status, **kwargs)
+        finally:
+            self._phase_output_identities = frozenset()
+
+    def representative(self, key):
+        visited = set()
+        retained = getattr(self, "_phase_output_identities", frozenset())
+        while key in self.representatives and key not in retained:
+            if key in visited:
+                # Without an observed output anchor, a cycle is ambiguous.
+                # Phase.complete invalidates the private evidence; it never
+                # changes the producer output or pretends the audit is bound.
+                raise ValueError("cyclic-observed-representative")
+            visited.add(key)
+            key = self.representatives[key]
+        return key
+
     def raw(self, *args, **kwargs):
         self.record("raw", *args, **kwargs)
 
