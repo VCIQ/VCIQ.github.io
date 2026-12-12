@@ -238,6 +238,77 @@ class PassiveAuditTests(unittest.TestCase):
         self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
         self.assertNotIn("representative", combined["candidates"][-1])
 
+    def test_same_phase_real_merge_restores_identity(self):
+        url = "https://example.com/shared"
+        original = article("old", "original-source", url)
+        replacement = article("old", "temporary-source", url)
+        self.write([original])
+        self.init()
+        with patch.dict(os.environ, {audit.PHASE_ENV: "core"}), audit.observe_phase("core", self.path) as observer:
+            ledger.observe_crawl_accepted([replacement])
+            rows = crawler.merge_articles([original], [replacement], apply_capacity=False)
+            self.assertEqual(ledger.identity(rows[0]), ledger.identity(replacement))
+            ledger.observe_crawl_accepted([original])
+            rows = crawler.merge_articles(rows, [original], apply_capacity=False)
+            self.assertEqual(ledger.identity(rows[0]), ledger.identity(original))
+            self.write(rows)
+            observer.complete(0)
+        self.phase("official", [])
+        public = audit.refresh_summary(self.path, self.output)
+        self.assertTrue(public["summary"]["currentRunLedgerBound"])
+        combined = audit.read_document(self.private / "combined.json")
+        self.assertEqual(combined["snapshotReconciliation"]["unmatchedArticleCount"], 0)
+        expected = dict(zip(("articleId", "sourceId", "urlSha256"), ledger.identity(original)))
+        row = next(r for r in combined["candidates"] if r["sourceId"] == "temporary-source")
+        self.assertEqual(row["representative"], expected)
+        self.assertEqual(row["snapshotOutcome"], "deduplicated")
+        self.assertTrue(all("representative" not in row for row in combined["candidates"]
+                            if row["sourceId"] == "original-source"))
+        self.assertEqual(public["companies"][0]["currentRun"]["retainedNewIdentityCount"], 0)
+
+    def test_unanchored_cycle_invalidates_phase_without_altering_snapshot(self):
+        url = "https://example.com/shared"
+        original = article("old", "original-source", url)
+        replacement = article("old", "temporary-source", url)
+        self.write([original])
+        self.init()
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            with patch.dict(os.environ, {audit.PHASE_ENV: "core"}), audit.observe_phase("core", self.path) as observer:
+                ledger.observe_crawl_accepted([replacement])
+                rows = crawler.merge_articles([original], [replacement], apply_capacity=False)
+                ledger.observe_crawl_accepted([original])
+                crawler.merge_articles(rows, [original], apply_capacity=False)
+                self.write([])
+                written = self.path.read_bytes()
+                observer.complete(0)
+            self.assertEqual(self.path.read_bytes(), written)
+        codes = [json.loads(line) for line in errors.getvalue().splitlines()]
+        self.assertIn({"fullRefreshCandidateAudit": "phase-recording-unavailable",
+                       "reason": "cyclic-observed-representative"}, codes)
+        self.assertTrue((self.private / "disabled.json").exists())
+        self.assertFalse((self.private / "core.json").exists())
+        with contextlib.redirect_stderr(io.StringIO()):
+            public = audit.refresh_summary(self.path, self.output)
+        self.assertFalse(public["summary"]["currentRunLedgerBound"])
+        self.assertTrue(all(row["currentRun"] is None for row in public["companies"]))
+
+    def test_retained_intermediate_is_exact_anchor_not_stale_outgoing_target(self):
+        original = article("old", "source-a")
+        intermediate = article("middle", "source-b")
+        target = article("later", "source-c")
+        observer = audit.PassiveLedger(NOW)
+        observer.add([original, intermediate, target], "baseline")
+        observer.duplicate(original, intermediate)
+        observer.duplicate(intermediate, target)
+        observer.finish([intermediate], "crawler-snapshot-written",
+                        output_path=self.private / "anchor.json")
+        receipt = audit.read_document(self.private / "anchor.json")
+        old = receipt["candidates"][0]
+        expected = dict(zip(("articleId", "sourceId", "urlSha256"), ledger.identity(intermediate)))
+        self.assertEqual(old["representative"], expected)
+        self.assertEqual(old["finalStatus"], "deduplicated")
+        self.assertNotIn("representative", receipt["candidates"][1])
+
     def test_conflicting_or_cyclic_mappings_within_one_phase_stay_unavailable(self):
         self.init()
         self.phase("core", [article("a"), article("b")])
