@@ -64,6 +64,18 @@ class FrequentRefreshWorkflowTests(unittest.TestCase):
         self.assertIn("default: false", text)
         self.assertIn("FORCE_CRAWL: ${{ inputs.force_crawl || 'false' }}", text)
 
+    def test_tracking_recovery_rechecks_after_current_main_checkout_and_keeps_handoff(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("recheck_tracking_snapshot:", text)
+        self.assertLess(text.index("ref: main"), text.index("RECHECK_TRACKING_SNAPSHOT:"))
+        self.assertIn("inputs.require_candidate_ledger != true", text)
+        skip = text.split("name: Continue publication when tracking recovery is already current", 1)[1].split("      - name:", 1)[0]
+        self.assertIn("steps.due.outputs.reason == 'tracking-snapshot-already-current'", skip)
+        self.assertIn("gh workflow run company-candidate-discovery.yml --ref main", skip)
+        self.assertIn("-f publish_after_reconciliation=true", skip)
+        self.assertNotIn("finalize_frequent_refresh", skip)
+        self.assertNotIn("git push", skip)
+
     def test_lightweight_refresh_has_room_to_finish_a_real_crawl(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("timeout-minutes: 60", text)

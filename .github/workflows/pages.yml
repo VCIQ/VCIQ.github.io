@@ -152,7 +152,7 @@ jobs:
         run: |
           set -euo pipefail
           ledger_args=()
-          recrawl_args=()
+          recrawl_args=(-f recheck_tracking_snapshot=true)
           if [ -n "${CANDIDATE_LEDGER_SHA256:-}" ]; then
             ledger_args=(-f "candidate_ledger_sha256=$CANDIDATE_LEDGER_SHA256")
             recrawl_args=(-f require_candidate_ledger=true)
@@ -166,8 +166,9 @@ jobs:
               echo "::error::An audited tracking refresh requires rolling retention to remain enabled."
               exit 1
             fi
-            echo "Pages is deferred on tracking coverage; force a real lightweight crawl so freshness cannot skip publication recovery."
-            # A replacement crawl must publish its own new ledger digest.
+            echo "Pages is deferred on tracking coverage; request recovery with a writer-lock recheck for ordinary snapshots."
+            # Audited replacement crawls must produce their own new ledger digest.
+            # Ordinary requests may already be satisfied when the writer starts.
             gh workflow run frequent-intelligence-refresh.yml --ref main \
               -f force_crawl=true ${recrawl_args[@]+"${recrawl_args[@]}"}
           else
