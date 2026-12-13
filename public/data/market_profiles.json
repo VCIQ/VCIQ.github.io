@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:43:02+00:00",
+  "generatedAt": "2026-12-13T13:58:36+00:00",
   "profiles": {
     "cambricon": {
       "slug": "cambricon",
       "market": "A股",
       "ticker": "688256",
       "thsCode": "688256",
-      "updatedAt": "2026-12-13T12:42:41+00:00",
+      "updatedAt": "2026-12-13T13:57:48+00:00",
       "status": "ok",
       "company": {
         "name": "中科寒武纪科技股份有限公司",
@@ -1045,6 +1045,11 @@
           "id": "bookValuePerShare",
           "label": "每股净资产",
           "value": "24.05元"
+        },
+        {
+          "id": "roe",
+          "label": "净资产收益率",
+          "value": "24.56%"
         }
       ],
       "financialSeries": [],
@@ -1095,7 +1100,7 @@
       "market": "A股",
       "ticker": "300750",
       "thsCode": "300750",
-      "updatedAt": "2026-12-13T12:42:41+00:00",
+      "updatedAt": "2026-12-13T13:58:28+00:00",
       "status": "ok",
       "company": {
         "name": "宁德时代",
@@ -2144,6 +2149,10 @@
         "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=0.300750&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "sinaFinance": "https://finance.sina.com.cn/realstock/company/sz300750/nc.shtml"
       },
+      "warnings": [
+        "本轮核心指标为空，保留上一轮有效指标",
+        "新闻实体匹配：已过滤11条未直接提及该公司的标题"
+      ],
       "quote": {
         "price": 206.34,
         "currency": "CNY",
@@ -2163,9 +2172,6 @@
           "publishedAt": "2026-12-13T10:18:00+08:00",
           "source": "新浪财经"
         }
-      ],
-      "warnings": [
-        "新闻实体匹配：已过滤11条未直接提及该公司的标题"
       ]
     },
     "bgi-genomics": {
@@ -2173,7 +2179,7 @@
       "market": "A股",
       "ticker": "300676",
       "thsCode": "300676",
-      "updatedAt": "2026-12-13T12:42:41+00:00",
+      "updatedAt": "2026-12-13T13:58:08+00:00",
       "status": "ok",
       "company": {
         "name": "华大基因",
@@ -3208,11 +3214,6 @@
           "id": "bookValuePerShare",
           "label": "每股净资产",
           "value": "19.70元"
-        },
-        {
-          "id": "roe",
-          "label": "净资产收益率",
-          "value": "0.61%"
         }
       ],
       "financialSeries": [],
@@ -3269,7 +3270,7 @@
       "market": "港股",
       "ticker": "09660",
       "thsCode": "HK9660",
-      "updatedAt": "2026-12-13T12:42:40+00:00",
+      "updatedAt": "2026-12-13T13:58:07+00:00",
       "status": "ok",
       "company": {
         "name": "Horizon Robotics",
@@ -4359,10 +4360,10 @@
       "market": "港股",
       "ticker": "02228",
       "thsCode": "HK2228",
-      "updatedAt": "2026-12-13T12:42:40+00:00",
+      "updatedAt": "2026-12-13T13:57:46+00:00",
       "status": "ok",
       "company": {
-        "name": "晶泰控股(HK2228)",
+        "name": "晶泰控股有限公司",
         "industry": "医疗保健业",
         "listedAt": "2024-06-13",
         "website": "www.xtalpi.com",
@@ -5407,10 +5408,6 @@
         "yahooFinance": "https://sg.finance.yahoo.com/quote/2228.HK/",
         "sinaFinance": "https://stock.finance.sina.com.cn/hkstock/quotes/02228.html"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤16条未直接提及该公司的标题"
-      ],
       "quote": {
         "price": 4.73,
         "currency": "HKD",
@@ -5436,6 +5433,9 @@
           "publishedAt": "2026-12-09T11:34:00+08:00",
           "source": "新浪财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤16条未直接提及该公司的标题"
       ]
     },
     "pony-ai": {
@@ -5443,7 +5443,7 @@
       "market": "美股",
       "ticker": "PONY",
       "thsCode": "PONY",
-      "updatedAt": "2026-12-13T12:42:50+00:00",
+      "updatedAt": "2026-12-13T13:57:59+00:00",
       "status": "ok",
       "company": {
         "name": "小马智行",
@@ -6499,10 +6499,6 @@
         "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.PONY&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/PONY/"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
-      ],
       "quote": {
         "price": 3.06,
         "previousClose": 3.12,
@@ -6546,6 +6542,9 @@
           "publishedAt": "2026-11-18T09:00:00+00:00",
           "source": "Yahoo财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
       ]
     },
     "weride": {
@@ -6553,7 +6552,7 @@
       "market": "美股",
       "ticker": "WRD",
       "thsCode": "WRD",
-      "updatedAt": "2026-12-13T12:42:50+00:00",
+      "updatedAt": "2026-12-13T13:58:02+00:00",
       "status": "ok",
       "company": {
         "name": "文远知行",
@@ -7657,7 +7656,7 @@
       "market": "美股",
       "ticker": "RGTI",
       "thsCode": "RGTI",
-      "updatedAt": "2026-12-13T12:42:51+00:00",
+      "updatedAt": "2026-12-13T13:58:09+00:00",
       "status": "ok",
       "company": {
         "name": "Rigetti Computing, Inc.",
@@ -8713,10 +8712,6 @@
         "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=105.RGTI&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/RGTI/"
       },
-      "warnings": [
-        "本轮核心指标为空，保留上一轮有效指标",
-        "新闻实体匹配：已过滤3条未直接提及该公司的标题"
-      ],
       "quote": {
         "price": 10.27,
         "previousClose": 10.675,
@@ -8748,6 +8743,9 @@
           "publishedAt": "2026-12-07T13:30:02+00:00",
           "source": "Yahoo财经"
         }
+      ],
+      "warnings": [
+        "新闻实体匹配：已过滤3条未直接提及该公司的标题"
       ]
     },
     "ionq": {
@@ -8755,10 +8753,10 @@
       "market": "美股",
       "ticker": "IONQ",
       "thsCode": "IONQ",
-      "updatedAt": "2026-12-13T12:42:51+00:00",
+      "updatedAt": "2026-12-13T13:58:32+00:00",
       "status": "ok",
       "company": {
-        "name": "IonQ, Inc.",
+        "name": "IonQ",
         "exchange": "美国纽约证券交易所",
         "listedAt": "2021-01-04",
         "website": "www.ionq.com",
@@ -8767,7 +8765,7 @@
         "englishName": "Ionq, Inc.",
         "industry": "其他计算机设备",
         "chairman": "Niccolo de Masi",
-        "description": "IonQ, Inc.是一家于2020年9月14日作为特拉华州公司注册成立的公司。该公司正在开发量子计算机和网络，旨在解决世界上一些最复杂的问题，并使商业、社会和地球变得更好。该公司认为，专有技术、架构以及公司通过许可协议独家获得的技术将在研发方面提供优势，以及公司预期产品供应的商业价值。如今，该公司销售专门的量子计算和网络硬件，以及相关的维护和支持。该公司还出售对几种不同量子比特容量的量子计算机的访问权限，并且正在研究和开发计算能力不断提高的量子计算机的技术。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
@@ -9811,6 +9809,10 @@
         "quote": "https://push2.eastmoney.com/api/qt/stock/get?secid=106.IONQ&ut=fa5fd1943c7b386f172d6893dbfba10b&fields=f43,f44,f45,f46,f47,f48,f57,f58,f60,f84,f85,f100,f102,f116,f117,f162,f167,f168,f170",
         "yahooFinance": "https://sg.finance.yahoo.com/quote/IONQ/"
       },
+      "warnings": [
+        "本轮核心指标为空，保留上一轮有效指标",
+        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
+      ],
       "quote": {
         "price": 29.0,
         "previousClose": 30.99,
@@ -9854,9 +9856,6 @@
           "publishedAt": "2026-12-07T21:05:00+00:00",
           "source": "Yahoo财经"
         }
-      ],
-      "warnings": [
-        "新闻实体匹配：已过滤1条未直接提及该公司的标题"
       ]
     },
     "rocket-lab": {
@@ -9864,7 +9863,7 @@
       "market": "美股",
       "ticker": "RKLB",
       "thsCode": "RKLB",
-      "updatedAt": "2026-12-13T12:42:51+00:00",
+      "updatedAt": "2026-12-13T13:58:19+00:00",
       "status": "ok",
       "company": {
         "name": "Rocket Lab Corporation",
@@ -10976,7 +10975,7 @@
       "market": "美股",
       "ticker": "TEM",
       "thsCode": "TEM",
-      "updatedAt": "2026-12-13T12:42:57+00:00",
+      "updatedAt": "2026-12-13T13:58:20+00:00",
       "status": "ok",
       "company": {
         "name": "Tempus AI, Inc.",
@@ -10988,7 +10987,7 @@
         "englishName": "Tempus Ai, Inc.",
         "industry": "医疗保健技术Ⅳ",
         "chairman": "Eric Lefkofsky",
-        "description": "发行相关。",
+        "description": "Tempus AI, Inc.由Eric Lefkofsky创立，最初于。自。该公司致力于通过人工智能（AI）在医疗保健中的实际应用，创造智能诊断，从而解锁精准医疗的真正力量。他们通过将实验室结果与患者自己的临床数据相连接，使测试变得智能化，从而使结果个性化。",
         "region": "美国"
       },
       "priceHistory": [
@@ -12079,10 +12078,10 @@
       "market": "美股",
       "ticker": "RXRX",
       "thsCode": "RXRX",
-      "updatedAt": "2026-12-13T12:42:58+00:00",
+      "updatedAt": "2026-12-13T13:58:21+00:00",
       "status": "ok",
       "company": {
-        "name": "Recursion Pharmaceuticals, Inc.",
+        "name": "Recursion Pharmaceuticals",
         "exchange": "美国NASDAQ证券交易所",
         "listedAt": "2021-04-16",
         "website": "www.recursion.com;ir.recursion.com",
@@ -12091,7 +12090,7 @@
         "englishName": "Recursion Pharmaceuticals, Inc.",
         "industry": "医疗研发外包",
         "chairman": "Najat Khan",
-        "description": "Recursion Pharmaceuticals, Inc.最初成立于2013年11月4日，并在特拉华州注册成立 。 该公司是一家领先的临床阶段TechBio公司，将生物解码以将药物发现产业化。公司使命的核心是递归操作系统（OS），这是一个跨多种技术构建的平台，使公司能够在超过50 PB的专有数据中绘制和导航数万亿个以生物、化学和患者为中心的关系。该公司将物理和数字组件的这种集成框定为迭代循环，其中规模化的“湿实验室”生物学、化学和以患者为中心的实验数据由“干实验室”计算工具组织，以便识别、验证和翻译治疗见解。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
@@ -13189,7 +13188,7 @@
       "market": "美股",
       "ticker": "MBLY",
       "thsCode": "MBLY",
-      "updatedAt": "2026-12-13T12:42:58+00:00",
+      "updatedAt": "2026-12-13T13:58:29+00:00",
       "status": "ok",
       "company": {
         "name": "Mobileye Global Inc.",
@@ -13201,7 +13200,7 @@
         "englishName": "Mobileye Global Inc.",
         "industry": "汽车零部件Ⅳ",
         "chairman": "Amnon Shashua",
-        "description": "Mobileye Global Inc.是根据特拉华州法律注册成立的。Mobileye是ADAS和自动驾驶技术和解决方案开发和部署的领导者。该公司在20多年前开创了ADAS技术，并不断扩大ADAS产品的范围，同时引领自动驾驶解决方案的发展。该公司的解决方案组合建立在一整套专门构建的软件和硬件技术之上，旨在提供使ADAS和自动驾驶的未来成为现实所需的功能。使用者可以利用这些技术在边缘和云中提供关键任务功能，提高道路使用者的安全，并在全球范围内彻底改变驾驶体验以及人员和货物的流动。",
+        "description": "发行相关。",
         "region": "美国"
       },
       "priceHistory": [
@@ -14298,7 +14297,7 @@
       "market": "美股",
       "ticker": "AUR",
       "thsCode": "AUR",
-      "updatedAt": "2026-12-13T12:42:59+00:00",
+      "updatedAt": "2026-12-13T13:58:31+00:00",
       "status": "ok",
       "company": {
         "name": "Aurora Innovation, Inc.",
@@ -15388,7 +15387,7 @@
       "market": "美股",
       "ticker": "JOBY",
       "thsCode": "JOBY",
-      "updatedAt": "2026-12-13T12:43:00+00:00",
+      "updatedAt": "2026-12-13T13:58:33+00:00",
       "status": "ok",
       "company": {
         "name": "Joby Aviation, Inc.",
@@ -15399,7 +15398,7 @@
         "address": "333 Encinal Street Santa Cruz CA 95060",
         "englishName": "Joby Aviation, Inc.",
         "industry": "航空客运",
-        "description": "发行相关。",
+        "description": "Joby Aviation, Inc.于2020年7月3日在特拉华州注册成立。该公司正在开发一款零运行排放的全电动飞机，它将以最高200英里每小时的速度运送一名飞行员和四名乘客，同时还能垂直起降。该公司正与美国联邦航空管理局密切合作，对飞机进行商业运营认证。Joby是第一家获得签署的第4阶段G-1认证基础的电动垂直起降公司，他们现在已经有效地完成了5个阶段的型号认证中的两个阶段。",
         "region": "美国"
       },
       "priceHistory": [
@@ -16505,7 +16504,7 @@
     {
       "slug": "catl",
       "status": "ok",
-      "profileAccepted": true,
+      "profileAccepted": false,
       "pricePoints": 120,
       "marketCapAccepted": true,
       "quoteAccepted": true,
