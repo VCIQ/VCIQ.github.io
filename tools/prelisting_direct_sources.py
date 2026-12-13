@@ -51,7 +51,7 @@ REVIEWED_DOCUMENTS = {
         "trackSlug": "track-6l9y0y",
         "requiredBodyMarkers": ("柯力传感", "知行机器人", "800万元", "1.1976%"),
         "eventType": "产业投资",
-        "scopeNote": "报道涉及柯力传感自身投资金额及持股比例，非整轮融资总额，未确认具体交割日。",
+        "scopeNote": "报道涉及柯力传感自身投资金额及持股比例，具体交易日期尚未明确。该金额并非整轮融资总额。",
     },
     "novahuacontrol": {
         "company": "诺瓦聚变", "sector": "新能源",
