@@ -185,7 +185,7 @@ def verify_reviewed_document(spec, html, day):
             or reviewed[0].get("expectedDate") != policy["publishedAt"]):
         return {"status": "held", "reason": "reviewed_document_spec_drift"}
     entry = reviewed[0]
-    sanitized = re.sub(r"(?is)<(script|style|noscript)\\b[^>]*>.*?</\\1\\s*>", " ", html)
+    sanitized = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
     # Only this reviewed adviser needs inert JSON metadata for its date.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
