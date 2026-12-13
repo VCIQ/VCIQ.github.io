@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 24 reviewed
+`config/prelisting_direct_sources.json` enables 26 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Twenty-three routes can yield dated news articles; DeepSeek's
+profile registry. Twenty-five routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,8 +84,8 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Eight time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
-寒序科技、蓝点触控、天链测控、聚时科技 and 北辰航天 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Ten time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
+寒序科技、蓝点触控、天链测控、聚时科技、北辰航天、知行机器人 and 诺瓦聚变 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -110,6 +110,14 @@ angel++ round, not independently verified closing date). The adviser metadata
 is read as inert JSON; title and body evidence must agree with the script-stripped
 scoped fields. Both retain grade C/corroboration, with no exact event date.
 The former expires after 2026-12-20, the latter after 2027-01-05.
+The next two fixed documents are non-round news: 新浪财经 on 2026-11-24
+(知行机器人, one investor's contribution and stake, not a whole-round total,
+classified as 产业投资) and 华控基金 on 2026-11-04 (诺瓦聚变, a portfolio
+visit with historical cumulative context, classified as 公司动态).
+These preserve C/corroboration and explicit scope notes rather than
+claiming a new financing round. The exact visible body must also contain
+the entity and required source-specific facts; no expiry extension
+(知行 after 2027-01-08, 诺瓦 after 2026-12-19).
 No financing-ledger or Gold fields are
 created. Their document attempts and successes are reported separately from index
 fetches. No third-party body is stored or republished. Initial real acquisition,

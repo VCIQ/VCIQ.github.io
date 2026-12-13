@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 24)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 23)
-        self.assertEqual(len({s["company"] for s in self.specs}), 24)
+        self.assertEqual(len(self.specs), 26)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 25)
+        self.assertEqual(len({s["company"] for s in self.specs}), 26)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -254,6 +254,66 @@ class ProductionTests(unittest.TestCase):
                         beichen + '<script id="__NEXT_DATA__">{}</script>',
                         beichen.replace(beichen_body * 5, "<script>" + beichen_body * 5 + "</script>")):
             self.assertEqual(direct.verify_reviewed_document(adviser, invalid, self.day)["status"], "held")
+
+    def test_zhixing_and_nova_fixed_documents_keep_non_round_scope(self):
+        from tools import source_evidence, article_publication_gate
+        ztitle = "柯力传感：近期投资知行机器人金额仅800万元，取得其1.1976%的股权"
+        zbody = "柯力传感近期投资知行机器人金额仅800万元，取得其1.1976%的股权。"
+        zhixing = ('<meta property="article:published_time" content="2026-11-24T09:08:00+08:00">'
+                   f'<h1 class="art_tit_h1">{ztitle}</h1>'
+                   '<div class="art_content">' + zbody * 4 + '</div>')
+        ntitle = "科技生态建设｜聚变能源的中国速度，华控基金高层深度调研诺瓦聚变"
+        nbody = "诺瓦聚变累计融资24亿元，华控基金此后多轮投资。本次为深度调研。"
+        nova = (f'<h1 class="newsDetTit">{ntitle}</h1>'
+                '<div class="newsDeTime"><span>发布时间：2026-11-04</span><span>分享：</span></div>'
+                '<div class="newsDeBot">' + nbody * 4 + '</div>')
+        cases = (
+            ("zhixingsina", zhixing, "2026-11-24", "产业投资", "track-6l9y0y",
+             "非整轮融资总额", zhixing.replace(zbody * 4, zbody.replace("柯力传感", "其他投资方") * 4),
+             date(2027, 1, 8), date(2027, 1, 9)),
+            ("novahuacontrol", nova, "2026-11-04", "公司动态", "track-jq5v2n",
+             "不是新一轮融资公告", nova.replace(nbody * 4, nbody.replace("诺瓦聚变", "其他企业") * 4),
+             date(2026, 12, 19), date(2026, 12, 20)),
+        )
+        for kind, html, stamp, event_type, track, scope, bad_html, last_day, expired in cases:
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                calls, ledger = [], RawLedger()
+                def get(url):
+                    calls.append(url)
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-13T12:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 13), get=get,
+                                                     robots=lambda _: True, ledger=ledger)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(len(ledger.rows), 1)
+                row = rows[0]
+                self.assertEqual(row["publishedAt"], stamp)
+                self.assertEqual(row["type"], event_type)
+                self.assertIn(scope, row["summary"])
+                self.assertEqual(row["trackSlugs"], [track])
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertFalse(direct.verified_company_attribution({**row, "type": "融资"}))
+                self.assertFalse(direct.verified_company_attribution({**row, "summary": "融资金额待确认"}))
+                self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+                self.assertNotIn("eventDate", row)
+                self.assertNotIn("canonicalEventId", row)
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(enriched[0]["sourceRole"], "corroboration")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                published = article_publication_gate.filter_publishable_articles(enriched)[0]
+                self.assertEqual(len(published), 1)
+                self.assertEqual(published[0]["type"], event_type)
+                self.assertIn(scope, published[0]["summary"])
+                self.assertFalse(article_publication_gate.financing_event_supported(
+                    published[0]["title"], published[0]["summary"]))
+                self.assertEqual(direct.verify_reviewed_document(spec, html, last_day)["status"], "review_candidate")
+                self.assertEqual(direct.collect_one(spec, expired, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
+                self.assertEqual(calls, [spec["indexUrl"]])
+                self.assertEqual(direct.verify_reviewed_document(spec, bad_html, self.day)["status"], "held")
 
     def test_robots_receipt_retries_only_pre_response_transport_errors(self):
         from subprocess import CompletedProcess
