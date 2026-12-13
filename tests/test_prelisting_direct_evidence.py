@@ -11,8 +11,8 @@ from tools import audit_prelisting_direct_evidence as pilot
 class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
-        self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 29)
+        self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能", "墨芯人工智能"])
+        self.assertEqual(len(pilot.select_evidence([])), 30)
         self.assertEqual(len(pilot.select_evidence(["凌川科技", "趋境科技"])), 4)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
@@ -300,6 +300,29 @@ class DirectEvidencePilotTests(unittest.TestCase):
         row = pilot.observe(spec, lambda _: body.replace("2026-11-25", "2026-11-24"))
         self.assertEqual(row["status"], "source-evidence-observed")
         self.assertEqual(row["scope"], "single-investor-contribution-not-round-total")
+
+    def test_moxin_cls_confirms_cplus_not_c_round_or_cumulative(self):
+        rows = pilot.select_evidence(["墨芯人工智能"])
+        self.assertEqual({row["parser"] for row in rows}, {"pedaily", "cls"})
+        self.assertEqual(len(rows), 2)
+        spec = next(row for row in rows if row["parser"] == "cls")
+        body = ('<div class="article-title">AI推理芯片再获大额融资 墨芯C+轮融了近10亿元</div>'
+                '<div class="m-r-10">原创</div><div class="m-r-10">2026-11-03 23:59 星期二</div>'
+                '<div class="detail-content">墨芯人工智能科技（深圳）有限公司宣布完成近10亿元人民币C+轮融资，'
+                '投资方包括仁爱资本、海棠基金。两轮累计融资近20亿元。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2026-11-03")
+        self.assertEqual(row["dateKind"], "publisher-publication-date")
+        self.assertEqual(row["scope"], "reported-cplus-not-earlier-c-round-or-cumulative")
+        self.assertEqual(row["evidenceClass"], "original-media-report")
+        self.assertNotIn("eventDate", row)
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("近10亿元人民币C+轮融资", "近20亿元人民币C+轮融资"))["status"],
+                         "detail-body-unverified")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("近10亿元人民币C+轮融资", "近10亿元人民币C轮融资"))["status"],
+                         "detail-body-unverified")
+        self.assertEqual(pilot.extract_evidence(spec, body + '<div class="m-r-10">2026-11-04 10:00 星期三</div>')["status"],
+                         "date-unverified")
 
     def test_cls_requires_unique_explicit_publication_day(self):
         spec = next(row for row in pilot.EVIDENCE if row["company"] == "沐创集成电路")
