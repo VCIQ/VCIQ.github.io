@@ -42,6 +42,22 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "landianpedaily": {
+        "company": "蓝点触控", "sector": "机器人",
+        "url": "https://news.pedaily.cn/202611/571956.shtml",
+        "parser": "pedaily", "publishedAt": "2026-11-17",
+        "name": "投资界", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投资界",
+        "trackSlug": "track-jq5v2n",
+    },
+    "tianlianpedaily": {
+        "company": "天链测控", "sector": "商业航天",
+        "url": "https://news.pedaily.cn/202611/571210.shtml",
+        "parser": "pedaily", "publishedAt": "2026-11-02",
+        "name": "投资界", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投资界",
+        "trackSlug": "track-6l9y0y",
+    },
     "moxinpedaily": {
         "company": "墨芯人工智能", "sector": "半导体",
         "url": "https://news.pedaily.cn/202611/571246.shtml",

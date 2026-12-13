@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 20 reviewed
+`config/prelisting_direct_sources.json` enables 22 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Nineteen routes can yield dated news articles; DeepSeek's
+profile registry. Twenty-one routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,20 +84,26 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Four time-limited document routes for 凌川科技、芯联动力、墨芯人工智能 and
-寒序科技 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Six time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
+寒序科技、蓝点触控 and 天链测控 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
 report and university participant report are grade C corroboration, not issuer
-disclosure or independent confirmation of a new financing round. The two new
+disclosure or independent confirmation of a new financing round. The Moxin and Hanxu
 routes bind exactly the 投资界 article dated 2026-11-03 (墨芯人工智能, C+ round,
 not cumulative financing) and the university article dated 2026-11-13
 (寒序科技, exact closing date and investors unresolved). The historical March
 university article and the separate CLS article remain audit-only. No new domain
 or future document is implicitly authorized. On 2026-12-13 the two proposed
 routes passed the existing robots, HTML transport, publication-date and scoped
-body gates; CLS did not pass the existing production transport contract. No financing-ledger or Gold fields are
+body gates; CLS did not pass the existing production transport contract.
+The next two routes bind the 投资界 articles dated 2026-11-17 (蓝点触控,
+D3 round, not cumulative financing) and 2026-11-02 (天链测控,
+B+ round, amount undisclosed). Both passed existing production robots,
+HTML transport, date and scoped-body checks on 2026-12-13. The latter
+expires after 2026-12-17 under the inclusive 45-day rule. No later
+publication or expiry override is authorized. No financing-ledger or Gold fields are
 created. Their document attempts and successes are reported separately from index
 fetches. No third-party body is stored or republished. Initial real acquisition,
 source attribution and native article checks do not by themselves authorize live
