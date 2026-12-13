@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -146,14 +147,55 @@ def evaluate_due(
     }
 
 
+def tracking_recovery_state() -> str:
+    """Recognize only the Pages validator's stale-tracking recovery case."""
+    result = subprocess.run(
+        ["node", "scripts/validate-tracking-snapshot.mjs"],
+        cwd=ROOT, capture_output=True, text=True, timeout=60, check=False,
+    )
+    if result.returncode == 0 and result.stdout.startswith("Tracking snapshot valid:"):
+        return "current"
+    lines = [line for line in (result.stdout + "\n" + result.stderr).splitlines()
+             if line.strip()]
+    stale = "tracking configuration is newer than the article snapshot"
+    missing = "missing crawler coverage record"
+    if (result.returncode == 1 and any(stale in line for line in lines)
+            and all(line.startswith("TRACKING_SNAPSHOT_ERROR:")
+                    and (stale in line or missing in line) for line in lines)):
+        return "stale"
+    raise RuntimeError("Tracking recovery validator failed outside the recognized stale-input case")
+
+
+def evaluate_dispatch_due(payload: dict[str, Any], *, event_name: str, force: bool,
+                          recovery: bool, rolling: bool, require_ledger: bool,
+                          ref: str, now: datetime | None = None) -> dict[str, Any]:
+    result = evaluate_due(payload, event_name=event_name, force=force, now=now)
+    if not recovery:
+        return result
+    if event_name != "workflow_dispatch" or ref != "refs/heads/main" or not force:
+        raise ValueError("Tracking recovery requires an explicit forced dispatch on main")
+    # Audited/rolling recovery must still produce its own verified ledger.
+    if rolling or require_ledger:
+        return result
+    if tracking_recovery_state() == "current":
+        # The request is satisfied. Preserve the real clock and report a no-op.
+        ordinary = evaluate_due(payload, event_name=event_name, now=now)
+        return {**ordinary, "due": False, "reason": "tracking-snapshot-already-current"}
+    return result
+
+
 def main() -> int:
     payload = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise SystemExit("article snapshot must be an object")
-    result = evaluate_due(
+    result = evaluate_dispatch_due(
         payload,
         event_name=os.environ.get("EVENT_NAME", ""),
         force=_env_flag("FORCE_CRAWL"),
+        recovery=_env_flag("RECHECK_TRACKING_SNAPSHOT"),
+        rolling=_env_flag("VCIQ_ROLLING_RETENTION_ENABLED"),
+        require_ledger=_env_flag("REQUIRE_CANDIDATE_LEDGER"),
+        ref=os.environ.get("GITHUB_REF", ""),
     )
     print(json.dumps(result, ensure_ascii=False))
     output_path = os.environ.get("GITHUB_OUTPUT")

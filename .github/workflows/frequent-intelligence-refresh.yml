@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      recheck_tracking_snapshot:
+        description: Recheck an ordinary Pages recovery after acquiring the writer lock
+        required: false
+        type: boolean
+        default: false
       require_candidate_ledger:
         description: Fail closed if this audited recrawl cannot use rolling retention
         required: false
@@ -58,11 +63,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: inputs.recheck_tracking_snapshot == true && env.VCIQ_ROLLING_RETENTION_ENABLED != 'true' && inputs.require_candidate_ledger != true
+        with:
+          node-version: 22
       - name: Check whether a real news crawl is due
         id: due
         env:
           EVENT_NAME: ${{ github.event_name }}
           FORCE_CRAWL: ${{ inputs.force_crawl || 'false' }}
+          RECHECK_TRACKING_SNAPSHOT: ${{ inputs.recheck_tracking_snapshot || 'false' }}
+          REQUIRE_CANDIDATE_LEDGER: ${{ inputs.require_candidate_ledger || 'false' }}
         run: python tools/frequent_refresh_due.py
       - name: Explain lightweight refresh skip
         if: steps.due.outputs.due != 'true'
@@ -70,6 +81,16 @@ jobs:
           echo "Lightweight refresh skipped: ${{ steps.due.outputs.reason }}"
           echo "last news crawl: ${{ steps.due.outputs.last_news_crawl_at }}"
           echo "last full refresh: ${{ steps.due.outputs.last_full_refresh_at }}"
+      - name: Continue publication when tracking recovery is already current
+        if: steps.due.outputs.reason == 'tracking-snapshot-already-current'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Preserve terminal publication even if the previous handoff was missed.
+          gh workflow run company-candidate-discovery.yml --ref main \
+            -f publish_after_reconciliation=true
       - name: Validate lightweight crawler entry points
         if: steps.due.outputs.due == 'true'
         run: |

@@ -119,6 +119,8 @@ class PagesWorkflowTests(unittest.TestCase):
         recovery = self.workflow.split("- name: Recover deferred publication inputs", 1)[1]
         self.assertIn("NEEDS_ENTITY_RECONCILIATION", recovery)
         self.assertIn("NEEDS_TRACKING_REFRESH", recovery)
+        self.assertIn("recrawl_args=(-f recheck_tracking_snapshot=true)", recovery)
+        self.assertIn("recrawl_args=(-f require_candidate_ledger=true)", recovery)
         self.assertLess(
             recovery.index("company-candidate-discovery.yml"),
             recovery.index("frequent-intelligence-refresh.yml"),
