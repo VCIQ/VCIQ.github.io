@@ -302,13 +302,62 @@ def _prelisting_event_candidate(article: dict[str, Any]) -> bool:
     return bool(action) and _published_day(article) is not None and _title_mentions_entity(article)
 
 
+# Narrow, evidence-backed guard for the auto-generated corporate discovery
+# sources observed returning storefronts and navigation pages. Source identity
+# AND destination host must match; this is not a domain-wide news blacklist.
+_NAVIGATION_SOURCE_FAMILIES = {
+    "user-source-source-auto-lazada": "lazada.com",
+    "user-source-source-auto-aliexpress": "aliexpress.com",
+    "user-source-source-auto-alibaba-group": "alibaba.com",
+    "official-user-alibaba-group": "alibaba.com",
+    "user-source-source-auto-item-3458fa0c": "xinhuanet.com",
+}
+_NAVIGATION_PATHS = {
+    "lazada.com": {"", "index.html", "about-us", "en/careers", "careers"},
+    "aliexpress.com": {
+        "", "index.html", "p/order/index.html", "account.html",
+        "category/en/all/index_1.html", "s/aff-third-party-landing/aliexpress",
+    },
+    "alibaba.com": {"", "index.html", "catalogs"},
+    "xinhuanet.com": {"", "index.htm", "index.html", "xhsxw.htm"},
+}
+
+
+def is_known_source_navigation(source_id: Any, url: Any) -> bool:
+    """Identify observed static routes regardless of sector, date or authority.
+
+    Query strings and fragments do not turn these known index pages into news.
+    Unknown routes, including real dated articles, remain subject to existing
+    publication rules rather than being accepted or rejected by this guard.
+    """
+    family = _NAVIGATION_SOURCE_FAMILIES.get(str(source_id or ""))
+    if family is None:
+        return False
+    try:
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    return (
+        parsed.scheme in {"http", "https"}
+        and (host == family or host.endswith("." + family))
+        and parsed.path.strip("/").casefold() in _NAVIGATION_PATHS[family]
+    )
+
+
 def filter_publishable_articles(
     articles: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    eligible = [
+    wechat_eligible = [
         article for article in articles
         if not wechat_link_policy.is_non_durable_wechat_article_url(
             str(_source(article).get("url", ""))
+        )
+    ]
+    eligible = [
+        article for article in wechat_eligible
+        if not is_known_source_navigation(
+            article.get("sourceId"), _source(article).get("url")
         )
     ]
     stronger = [article for article in eligible if _role(article) != "discovery"]
@@ -320,7 +369,8 @@ def filter_publishable_articles(
         "discoverySeen": 0,
         "discoveryPublished": 0,
         "discoveryHeld": 0,
-        "temporaryWeChatHeld": len(articles) - len(eligible),
+        "temporaryWeChatHeld": len(articles) - len(wechat_eligible),
+        "knownSourceNavigationHeld": len(wechat_eligible) - len(eligible),
         "prelistingSearchSeen": 0,
         "prelistingSearchHeld": 0,
     }

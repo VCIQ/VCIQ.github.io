@@ -45,7 +45,7 @@ try:
         prepare_existing_articles,
         validate_observation_metadata,
     )
-    from .article_publication_gate import financing_event_supported
+    from .article_publication_gate import financing_event_supported, is_known_source_navigation
 except ImportError:
     import article_candidate_ledger
     from source_evidence import publication_priority
@@ -54,7 +54,7 @@ except ImportError:
         prepare_existing_articles,
         validate_observation_metadata,
     )
-    from article_publication_gate import financing_event_supported
+    from article_publication_gate import financing_event_supported, is_known_source_navigation
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote_plus, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -1460,6 +1460,9 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                   else "invalid-or-missing-date")
             continue
         normalized = normalize_url(url)
+        if is_known_source_navigation(spec.get("id"), normalized):
+            audit("known-source-navigation")
+            continue
         if normalized in seen:
             audit("duplicate-url")
             continue

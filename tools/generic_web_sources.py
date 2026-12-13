@@ -11,12 +11,14 @@ from urllib.parse import quote_plus, urljoin, urlsplit
 
 try:
     from .article_body_summary import article_body_summary
+    from .article_publication_gate import is_known_source_navigation
     from .article_candidate_ledger import (
         RAW_ACTIVE, DISCOVERY_ACTIVE, record_discovery, record_raw,
         record_html_attempt, record_url_selection,
     )
 except ImportError:
     from article_body_summary import article_body_summary
+    from article_publication_gate import is_known_source_navigation
     from article_candidate_ledger import (
         RAW_ACTIVE, DISCOVERY_ACTIVE, record_discovery, record_raw,
         record_html_attempt, record_url_selection,
@@ -466,6 +468,10 @@ def parse_article(
         or parser.text("h1")
         or parser.text("title")
     )
+    if is_known_source_navigation(spec.get("id"), url):
+        record_raw(str(spec.get("id") or ""), 0, title, url,
+                   "known-source-navigation", parser="generic-html-parser")
+        return None
     summary = article_body_summary(body, 700)
     published = crawler.normalize_date(crawler._published_value(parser, body))
     if not title or not published or not crawler._matches_keywords(
