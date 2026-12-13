@@ -1,0 +1,108 @@
+name: RSS review offline contracts
+
+on:
+  pull_request:
+    paths:
+      - 'tools/social/**'
+      - 'tools/wechat_rss_*.py'
+      - 'tools/wechat_tls_*.py'
+      - 'schemas/social/**'
+      - 'config/wechat_rss_*.json'
+      - 'tests/test_rss_*.py'
+      - 'tests/test_wechat_rss_*.py'
+      - 'tests/test_wechat_bing_candidate_filter.py'
+      - 'tests/test_wechat_tls_context.py'
+      - '.github/workflows/rss-review-offline-contracts.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rss-review-offline-contracts-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run explicit RSS regression modules with external I/O denied
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+          import tempfile
+          import unittest
+          from pathlib import Path
+
+          tempfile.tempdir = str(Path(tempfile.gettempdir()).resolve())
+
+          # Python network activity must stay inside synthetic loopback fixtures.
+          # Permit only the two curl shapes used by the real local HTTP/CONNECT
+          # regressions. The CONNECT fixture refuses the tunnel with HTTP 403.
+          loopback = {"127.0.0.1", "::1", "localhost"}
+          direct = re.compile(r"http://127\.0\.0\.1:[0-9]{1,5}/api/tracking-admin/v1/rss-review/sync")
+          proxy = re.compile(r"http://127\.0\.0\.1:[0-9]{1,5}")
+
+          def audit(event, args):
+              if event in {"socket.connect", "socket.bind"}:
+                  address = args[1]
+                  if not isinstance(address, tuple) or address[0] not in loopback:
+                      raise AssertionError("external socket forbidden")
+              if event in {"socket.getaddrinfo", "socket.gethostbyname", "socket.gethostbyaddr"}:
+                  if args[0] not in loopback:
+                      raise AssertionError("external DNS forbidden")
+              if event == "subprocess.Popen":
+                  executable, argv, cwd, env = args
+                  if (executable == "/usr/bin/curl" and isinstance(argv, (list, tuple))
+                          and argv[:2] == ["/usr/bin/curl", "-q"] and env == {}
+                          and "--config" in argv and argv[argv.index("--config") + 1] == "-"
+                          and "--proto" in argv and "--noproxy" in argv):
+                      protocol = argv[argv.index("--proto") + 1]
+                      no_proxy = argv[argv.index("--noproxy") + 1]
+                      if (direct.fullmatch(argv[-1]) and protocol == "=http"
+                              and no_proxy == "*" and "--proxy" not in argv):
+                          return
+                      if ("--proxy" in argv and proxy.fullmatch(argv[argv.index("--proxy") + 1])
+                              and "--proxytunnel" in argv and no_proxy == "" and protocol == "=https"
+                              and argv[-1] == "https://vciq-tracking-console.pages.dev/api/tracking-admin/v1/rss-review/sync"):
+                          return
+                  raise AssertionError("unexpected subprocess forbidden")
+
+          modules = [
+              "tests.test_rss_body_auxiliary",
+              "tests.test_rss_review_auth_preflight",
+              "tests.test_rss_review_curl_transport",
+              "tests.test_rss_review_proxy",
+              "tests.test_rss_review_snapshot",
+              "tests.test_rss_review_sync_preview",
+              "tests.test_rss_review_sync_repeat",
+              "tests.test_rss_review_sync_sender",
+              "tests.test_rss_topic_review",
+              "tests.test_wechat_bing_candidate_filter",
+              "tests.test_wechat_rss_candidate_audit",
+              "tests.test_wechat_rss_import",
+              "tests.test_wechat_rss_original_probe",
+              "tests.test_wechat_tls_context",
+          ]
+          sys.addaudithook(audit)
+          # A fixed module list makes missing or renamed suites fail, not vanish.
+          suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(0 if result.wasSuccessful() else 1)
+          PY
+      - name: Verify tracked files unchanged
+        run: git diff --exit-code

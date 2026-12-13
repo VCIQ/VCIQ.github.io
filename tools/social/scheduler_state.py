@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
-from .contracts import ContractError, assert_safe, canonical_bytes, digest, validate
+from .contracts import PLATFORMS, ContractError, assert_safe, canonical_bytes, digest, validate
 from .guard import GuardError, output_path, state_path
 from .scheduler import instant, utc
 
@@ -219,6 +219,27 @@ class SchedulerStore:
             if row and row["pause_reason"] == "rate_limit" and row["pause_until"] and instant(row["pause_until"]) > now:
                 raise ContractError("retry_after_not_elapsed")
             self.db.execute("UPDATE social_platform_state SET pause_reason=NULL,pause_until=NULL WHERE platform=?", (platform,))
+
+    def note_external_pause(self, platform: str, reason: str, now: datetime, *, retry_after: int = 0) -> None:
+        """Add a bounded probe's pause without clearing a lease or shortening a pause."""
+        if (platform not in PLATFORMS or reason not in {"auth", "verification", "rate_limit"}
+                or type(retry_after) is not int or retry_after < 0):
+            raise ContractError("invalid_external_pause")
+        now = instant(utc(now))
+        try:
+            until = utc(now + timedelta(seconds=max(300, retry_after))) if reason == "rate_limit" else None
+        except OverflowError:
+            raise ContractError("invalid_external_pause") from None
+        with self.transaction():
+            self.db.execute("INSERT OR IGNORE INTO social_platform_state(platform) VALUES(?)", (platform,))
+            row = self.db.execute("SELECT * FROM social_platform_state WHERE platform=?", (platform,)).fetchone()
+            if row["pause_reason"]:
+                if not row["pause_until"]:
+                    return  # An indefinite hold is never downgraded.
+                if until is not None and instant(row["pause_until"]) >= instant(until):
+                    return
+            self.db.execute("UPDATE social_platform_state SET pause_reason=?,pause_until=? WHERE platform=?",
+                            (reason, until, platform))
 
     def consume_request(self, grant: dict, attempt_id: str, now: datetime) -> None:
         expected = {"windowStart", "windowEnd", "combinedMaxRequests", "productionReservedRequests"}
