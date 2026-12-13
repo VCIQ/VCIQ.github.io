@@ -557,6 +557,98 @@ class PassiveAuditTests(unittest.TestCase):
             with self.subTest(argv=argv):
                 self.assertFalse(crawler._full_refresh_audit_enabled(argv))
 
+    def test_frequent_news_single_phase_real_entry_binds_without_archive(self):
+        old, incoming = article("old"), article("news")
+        self.write([old])
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            self.init()
+            def produce():
+                self.assertIsNotNone(ledger.PASSIVE_ACTIVE.get())
+                self.assertIsNone(ledger.ACTIVE.get())
+                self.assertIsNone(ledger.RAW_ACTIVE.get())
+                ledger.observe_crawl_accepted([incoming])
+                ledger.record_raw(incoming["sourceId"], 1, incoming["title"],
+                                  incoming["source"]["url"], "accepted", incoming,
+                                  company_matches=["DeepSeek"], detail_fetch_succeeded=True)
+                self.write([old, incoming])
+                return 0
+            with patch.dict(os.environ, {audit.PHASE_ENV: "core"}), \
+                 patch("sys.argv", ["crawler", "--source", "news", "--preserve-source-history"]), \
+                 patch.object(crawler, "OUTPUT_PATH", self.path), patch.object(crawler, "_main", side_effect=produce):
+                self.assertEqual(crawler.main(), 0)
+            self.assertFalse((self.private / "official.json").exists())
+            public = audit.refresh_summary(self.path, self.output)
+            self.assertTrue(public["summary"]["currentRunLedgerBound"])
+            self.assertFalse(public["evidence"]["publicationVerified"])
+            self.assertFalse(public["evidence"]["deploymentVerified"])
+            self.assertEqual(public["companies"][0]["currentRun"]["retainedNewIdentityCount"], 1)
+            combined = audit.read_document(self.private / "combined.json")
+            self.assertEqual(combined["passiveAudit"]["mode"], audit.FREQUENT_MODE)
+            self.assertTrue(combined["passiveAudit"]["runKey"].endswith(":frequent-news-refresh"))
+            self.assertEqual([p["phase"] for p in combined["passiveAudit"]["producerPhases"]], ["core"])
+
+    def test_frequent_scope_cannot_reuse_full_or_other_attempt_baseline(self):
+        self.init()
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            with self.assertRaisesRegex(ValueError, "invalid-full-baseline"):
+                audit.load_baseline()
+        with patch.dict(os.environ, {"GITHUB_RUN_ATTEMPT": "2"}):
+            with self.assertRaisesRegex(ValueError, "invalid-full-baseline"):
+                audit.load_baseline()
+
+    def test_frequent_input_requires_exact_initialized_bytes(self):
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            self.init()
+            self.write([article("old")], unexpectedMetadata=True)
+            before = self.path.read_bytes()
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                with patch.dict(os.environ, {audit.PHASE_ENV: "core"}), audit.observe_phase("core", self.path) as observer:
+                    self.assertIsInstance(observer, audit.DisabledPhase)
+                    observer.complete(0)
+                public = audit.refresh_summary(self.path, self.output)
+            self.assertIn("unobserved-frequent-input-change", errors.getvalue())
+            self.assertFalse(public["summary"]["currentRunLedgerBound"])
+            self.assertEqual(self.path.read_bytes(), before)
+
+    def test_frequent_final_cannot_resurrect_merely_observed_input(self):
+        old, discarded = article("old"), article("discarded")
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            self.init()
+            self.phase("core", [discarded], output=[old])
+            self.write([old, discarded])
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                public = audit.refresh_summary(self.path, self.output)
+            self.assertEqual(json.loads(errors.getvalue())["reason"],
+                             "unobserved-frequent-final-identity")
+            self.assertFalse(public["summary"]["currentRunLedgerBound"])
+            self.assertTrue(all(row["currentRun"] is None for row in public["companies"]))
+
+    def test_frequent_only_exact_news_invocation_can_record(self):
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            self.init()
+            for argv in ([], ["--source", "all"], ["--source", "news"],
+                         ["--source", "news", "--rolling-retention"],
+                         ["--source", "news", "--preserve-source-history", "--offline"],
+                         ["--validate-only"]):
+                with self.subTest(argv=argv), patch.dict(os.environ, {audit.PHASE_ENV: "core"}), \
+                     patch("sys.argv", ["crawler", *argv]), patch.object(crawler, "_main", return_value=0):
+                    self.assertEqual(crawler.main(), 0)
+            self.assertFalse((self.private / "core.json").exists())
+            self.assertFalse((self.private / "disabled.json").exists())
+            self.assertTrue(crawler._frequent_refresh_audit_enabled(
+                ["--source=news", "--preserve-source-history"]))
+
+    def test_frequent_official_phase_cannot_supply_or_replace_news_receipt(self):
+        with patch.dict(os.environ, {audit.SCOPE_ENV: audit.FREQUENT_SCOPE}):
+            self.init()
+            with contextlib.redirect_stderr(io.StringIO()) as errors:
+                with patch.dict(os.environ, {audit.PHASE_ENV: "official"}), audit.observe_phase("official", self.path) as observer:
+                    self.assertIsInstance(observer, audit.DisabledPhase)
+                    observer.complete(0)
+            self.assertIn("invalid-phase-receipt", errors.getvalue())
+            self.assertFalse((self.private / "official.json").exists())
+            self.assertTrue((self.private / "disabled.json").exists())
+
     def test_private_path_and_permissions_fail_closed_without_raw_publication(self):
         with patch.dict(os.environ, {audit.DIRECTORY_ENV: str(ledger.REPOSITORY_ROOT / "public/data/audit-test")}):
             with self.assertRaises(ValueError):

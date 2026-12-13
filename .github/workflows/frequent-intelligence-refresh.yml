@@ -85,6 +85,7 @@ jobs:
             tools/enrich_tracking_snapshot.py \
             tools/snapshot_retention.py \
             tools/prelisting_collection_report.py \
+            tools/full_refresh_candidate_audit.py \
             tools/update_source_health.py \
             tools/run_pipeline.py \
             tools/build_pipeline_health.py
@@ -95,6 +96,7 @@ jobs:
             tests.test_frequent_refresh_retention_workflow \
             tests.test_prelisting_collection_report \
             tests.test_prelisting_summary_refresh \
+            tests.test_full_refresh_candidate_audit \
             tests.test_prelisting_display_verification \
             tests.test_frequent_refresh_audit \
             tests.test_frequent_refresh_due \
@@ -142,6 +144,26 @@ jobs:
       - name: Record the pre-refresh article baseline
         if: steps.due.outputs.due == 'true'
         run: python tools/prepare_frequent_refresh.py
+      - name: Prepare the temporary frequent candidate audit
+        if: steps.due.outputs.due == 'true' && env.VCIQ_ROLLING_RETENTION_ENABLED != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! baseline=$(git rev-parse HEAD:public/data/articles.json) || [[ ! "$baseline" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::warning::Frequent candidate audit baseline unavailable; continuing without current-run evidence."
+            exit 0
+          fi
+          export VCIQ_FULL_AUDIT_DIR="$RUNNER_TEMP/vciq-frequent-audit-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export VCIQ_PASSIVE_AUDIT_SCOPE=frequent-news
+          if ! python -m tools.full_refresh_candidate_audit init; then
+            echo "::warning::Frequent candidate audit initialization unavailable."
+            exit 0
+          fi
+          printf '%s\n' \
+            "VCIQ_FULL_AUDIT_DIR=$VCIQ_FULL_AUDIT_DIR" \
+            "VCIQ_PASSIVE_AUDIT_SCOPE=$VCIQ_PASSIVE_AUDIT_SCOPE" \
+            "VCIQ_FREQUENT_AUDIT_BASELINE_BLOB=$baseline" >> "$GITHUB_ENV"
       - name: Crawl news, tracking, innovation listing watchlist, STAR VC watchlist, professional media, X and WeChat sources
         if: steps.due.outputs.due == 'true'
         env:
@@ -152,7 +174,7 @@ jobs:
           if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
             python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention
           else
-            python tools/crawl_with_innovation_listing_watchlist.py --source news --preserve-source-history
+            VCIQ_FULL_AUDIT_PHASE=core python tools/crawl_with_innovation_listing_watchlist.py --source news --preserve-source-history
           fi
       - name: Apply deterministic article enrichment and retention
         if: steps.due.outputs.due == 'true'
@@ -185,14 +207,17 @@ jobs:
           set -euo pipefail
           umask 077
           refresh_prelisting_collection_summary() {
-            local evidence_args=()
-            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ] && [ -n "${VCIQ_CANDIDATE_LEDGER:-}" ]; then
-              # Runtime reconciliation is not the private committed/archive
-              # finalizer or successful-push evidence below.
-              evidence_args=(--raw-ledger "$VCIQ_CANDIDATE_LEDGER")
+            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" != "true" ] && \
+               [ "${VCIQ_PASSIVE_AUDIT_SCOPE:-}" = "frequent-news" ] && \
+               [ -n "${VCIQ_FULL_AUDIT_DIR:-}" ] && [ -n "${VCIQ_FREQUENT_AUDIT_BASELINE_BLOB:-}" ] && \
+               [ "${FREQUENT_AUDIT_BASELINE_DRIFT:-false}" != "true" ]; then
+              python -m tools.full_refresh_candidate_audit summary
+            elif [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ] && [ -n "${VCIQ_CANDIDATE_LEDGER:-}" ]; then
+              python -m tools.prelisting_collection_report --raw-ledger "$VCIQ_CANDIDATE_LEDGER" \
+                --public-output public/data/prelisting_collection_summary.json
+            else
+              python -m tools.prelisting_collection_report --public-output public/data/prelisting_collection_summary.json
             fi
-            python -m tools.prelisting_collection_report "${evidence_args[@]}" \
-              --public-output public/data/prelisting_collection_summary.json
           }
           prepare_private_candidate_publication() {
             if [ "$VCIQ_ROLLING_RETENTION_ENABLED" != "true" ]; then
@@ -271,6 +296,13 @@ jobs:
               git rebase -X theirs origin/main
             else
               git pull --rebase -X theirs origin main
+              if [ -n "${VCIQ_FREQUENT_AUDIT_BASELINE_BLOB:-}" ]; then
+                if ! remote_articles=$(git rev-parse origin/main:public/data/articles.json) || \
+                   [ "$remote_articles" != "$VCIQ_FREQUENT_AUDIT_BASELINE_BLOB" ]; then
+                  FREQUENT_AUDIT_BASELINE_DRIFT=true
+                  echo "::warning::Concurrent article baseline changed; omit current-run frequent audit."
+                fi
+              fi
             fi
 
             # Source health is cross-run state. Always rebuild this crawl from the

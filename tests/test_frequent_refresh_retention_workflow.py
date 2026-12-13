@@ -16,6 +16,7 @@ from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/frequent-intelligence-refresh.yml"
 SETUP = "Prepare the private rolling-retention archive"
+PASSIVE_SETUP = "Prepare the temporary frequent candidate audit"
 REQUIRE = "Validate required candidate ledger mode"
 COMMIT = "Commit the checked intelligence snapshot"
 HANDOFF = "Reconcile derived entity state before publication"
@@ -84,6 +85,12 @@ if args[0] in {"-", "-c"}:
     os.execv(sys.executable, [sys.executable, *args])
 if args[0] == "tools/semantic_data_diff.py":
     print(json.dumps({"changed": True}))
+elif args[:2] == ["-m", "tools.full_refresh_candidate_audit"]:
+    assert os.environ.get("VCIQ_PASSIVE_AUDIT_SCOPE") == "frequent-news"
+    if args[2] == "summary":
+        Path("public/data/prelisting_collection_summary.json").write_text(json.dumps({"snapshot": state["sha"], "passive": True}) + "\n")
+    else:
+        assert args[2] == "init"
 elif args[:2] == ["-m", "tools.prelisting_collection_report"]:
     if os.environ.get("TEST_FAILURE") == "summary":
         sys.exit(1)
@@ -201,7 +208,7 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         return [item for item in self.trace() if item["program"] == program and item["args"][:len(prefix)] == prefix]
 
     def test_changed_step_scripts_have_valid_bash_syntax(self) -> None:
-        for name in (REQUIRE, SETUP, CRAWL, COMMIT, HANDOFF):
+        for name in (REQUIRE, SETUP, PASSIVE_SETUP, CRAWL, COMMIT, HANDOFF):
             with self.subTest(step=name):
                 result = subprocess.run(["bash", "-n"], input=step_script(name), text=True, capture_output=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -290,6 +297,42 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         self.assertEqual(len(self.calls("git", ["pull", "--rebase"])), 1)
         self.assertEqual(list((self.private / "commits").iterdir()), [])
         self.assertIn("changed=true", self.github_output.read_text())
+
+    def test_frequent_passive_setup_exports_only_temporary_scope(self) -> None:
+        result = self.run_step(PASSIVE_SETUP, VCIQ_ROLLING_RETENTION_ENABLED="false",
+                               VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL="")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        exported = dict(line.split("=", 1) for line in self.github_env.read_text().splitlines())
+        self.assertEqual(exported["VCIQ_PASSIVE_AUDIT_SCOPE"], "frequent-news")
+        self.assertEqual(exported["VCIQ_FREQUENT_AUDIT_BASELINE_BLOB"], BASELINE_BLOB)
+        self.assertTrue(Path(exported["VCIQ_FULL_AUDIT_DIR"]).is_relative_to(self.runner_temp))
+        self.assertEqual(set(exported), {"VCIQ_PASSIVE_AUDIT_SCOPE", "VCIQ_FREQUENT_AUDIT_BASELINE_BLOB",
+                                         "VCIQ_FULL_AUDIT_DIR"})
+        self.assertEqual(len(self.calls("python", ["-m", "tools.full_refresh_candidate_audit", "init"])), 1)
+        self.assertFalse(self.calls("python", ["-m", "tools.upload_private_candidate_ledger"]))
+
+    def test_frequent_passive_summary_does_not_grant_storage(self) -> None:
+        result = self.run_step(COMMIT, VCIQ_ROLLING_RETENTION_ENABLED="false",
+            VCIQ_PASSIVE_AUDIT_SCOPE="frequent-news", VCIQ_FULL_AUDIT_DIR=str(self.private),
+            VCIQ_FREQUENT_AUDIT_BASELINE_BLOB=BASELINE_BLOB, VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL="")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.full_refresh_candidate_audit", "summary"])), 2)
+        self.assertFalse(self.calls("python", ["-m", "tools.finalize_candidate_ledger"]))
+        self.assertFalse(self.calls("python", ["-m", "tools.upload_private_candidate_ledger"]))
+
+    def test_frequent_passive_drift_omits_old_evidence_but_preserves_legacy_push(self) -> None:
+        result = self.run_step(COMMIT, VCIQ_ROLLING_RETENTION_ENABLED="false",
+            VCIQ_PASSIVE_AUDIT_SCOPE="frequent-news", VCIQ_FULL_AUDIT_DIR=str(self.private),
+            VCIQ_FREQUENT_AUDIT_BASELINE_BLOB=BASELINE_BLOB, TEST_REMOTE_DRIFT_AT="1",
+            VCIQ_CANDIDATE_ARCHIVE_DATABASE_URL="")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(self.calls("python", ["-m", "tools.full_refresh_candidate_audit", "summary"])), 1)
+        reports = self.calls("python", ["-m", "tools.prelisting_collection_report"])
+        self.assertEqual(len(reports), 1)
+        self.assertNotIn("--raw-ledger", reports[0]["args"])
+        self.assertEqual(len(self.calls("git", ["push"])), 1)
+        self.assertIn("omit current-run frequent audit", result.stdout)
+        self.assertFalse(self.calls("python", ["-m", "tools.upload_private_candidate_ledger"]))
 
     def test_every_retry_binds_the_last_amend_and_restores_before_push(self) -> None:
         raw_before = self.raw.read_bytes()
