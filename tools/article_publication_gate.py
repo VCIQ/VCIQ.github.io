@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from datetime import date
 from typing import Any, Iterable
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 try:
     from .article_metadata_reviews import apply_article_metadata_review
@@ -302,15 +302,77 @@ def _prelisting_event_candidate(article: dict[str, Any]) -> bool:
     return bool(action) and _published_day(article) is not None and _title_mentions_entity(article)
 
 
+# These narrowly scoped automatic discovery sources produced concrete
+# storefront and service URLs instead of dated business news. Keep legitimate
+# deep article links, curated records and owner-entered sources outside this rule.
+_COMMERCE_DISCOVERY_IDS = frozenset({
+    "user-source-source-auto-aliexpress",
+    "user-source-source-auto-alibaba-group",
+    "user-source-source-auto-lazada",
+    "user-source-source-auto-item-3458fa0c",
+})
+_COMMERCE_DISCOVERY_PREFIXES = (
+    "user-source-source-auto-media-aliexpress-com-",
+    "user-source-source-auto-media-inbusiness-aliexpress-com-",
+    "user-source-source-auto-media-csp-aliexpress-com-",
+)
+_ALIEXPRESS_STOREFRONT_HOSTS = frozenset({
+    "aliexpress.com", "www.aliexpress.com", "de.aliexpress.com",
+    "mx.aliexpress.com", "nl.aliexpress.com", "it.aliexpress.com",
+    "ko.aliexpress.com", "world.aliexpress.com", "login.aliexpress.com",
+    "csp.aliexpress.com", "inbusiness.aliexpress.com", "m.aliexpress.com",
+})
+
+
+def known_non_news_navigation(article: dict[str, Any]) -> bool:
+    """Reject observed service/navigation URL shapes, not whole publishers."""
+    source_id = _clean(article.get("sourceId"))
+    if article.get("curated") or not (
+        source_id in _COMMERCE_DISCOVERY_IDS
+        or source_id.startswith(_COMMERCE_DISCOVERY_PREFIXES)
+    ):
+        return False
+    try:
+        url = urlsplit(_clean(_source(article).get("url")))
+        if url.scheme not in {"http", "https"} or url.username or url.password:
+            return False
+        host = (url.hostname or "").casefold()
+        path = url.path.casefold().rstrip("/") or "/"
+        # Do not discard a potentially distinct query-addressed article.
+        query = parse_qsl(url.query, keep_blank_values=True, max_num_fields=32)
+        if any(not (key.casefold().startswith("utm_") or
+                    (host in {"www.xinhuanet.com", "xinhuanet.com"} and
+                     key == "f" and value == "pad"))
+               for key, value in query):
+            return False
+    except (ValueError, TypeError):
+        return False
+    if host in _ALIEXPRESS_STOREFRONT_HOSTS:
+        return path in {
+            "/", "/index.html", "/p/order/index.html",
+            "/category/en/all/index_1.html", "/account.html",
+        }
+    if host == "open.lazada.com":
+        return path == "/"
+    if host in {"www.lazada.com", "lazada.com"}:
+        return path == "/en/careers"
+    if host in {"www.alibaba.com", "alibaba.com"}:
+        return path == "/catalogs"
+    if host in {"www.xinhuanet.com", "xinhuanet.com"}:
+        return path in {"/", "/xhsxw.htm"}
+    return False
+
+
 def filter_publishable_articles(
     articles: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    eligible = [
+    durable = [
         article for article in articles
         if not wechat_link_policy.is_non_durable_wechat_article_url(
             str(_source(article).get("url", ""))
         )
     ]
+    eligible = [article for article in durable if not known_non_news_navigation(article)]
     stronger = [article for article in eligible if _role(article) != "discovery"]
     published: list[dict[str, Any]] = []
     report = {
@@ -320,7 +382,8 @@ def filter_publishable_articles(
         "discoverySeen": 0,
         "discoveryPublished": 0,
         "discoveryHeld": 0,
-        "temporaryWeChatHeld": len(articles) - len(eligible),
+        "temporaryWeChatHeld": len(articles) - len(durable),
+        "knownNavigationHeld": len(durable) - len(eligible),
         "prelistingSearchSeen": 0,
         "prelistingSearchHeld": 0,
     }
