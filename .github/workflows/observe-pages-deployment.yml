@@ -200,6 +200,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
           OBSERVATION_ONLY: ${{ inputs.observation_only || false }}
+          VCIQ_ROLLING_RETENTION_ENABLED: ${{ vars.VCIQ_ROLLING_RETENTION_ENABLED }}
         shell: bash
         run: |
           set -euo pipefail
@@ -221,6 +222,33 @@ jobs:
           if [ "$deployment_status" != "deferred" ] || [ "$deferred_reason" != "tracking_snapshot_refresh" ]; then
             echo "No stale-tracking recovery is required."
             exit 0
+          fi
+
+          # The observer holds the writer lock and checked out main. Suppress
+          # automatic ordinary recovery only if current tracking is valid and
+          # a newer Pages run for exactly this checkout is active. Manual and
+          # rolling recovery retain their existing full-refresh path.
+          if [ "$EVENT_NAME" = "workflow_run" ] && [ "${VCIQ_ROLLING_RETENTION_ENABLED:-false}" != "true" ]; then
+            if tracking_output="$(timeout 30s node scripts/validate-tracking-snapshot.mjs 2>&1)"; then
+              if printf '%s\n' "$tracking_output" | grep -q '^Tracking snapshot valid:'; then
+                current_sha="$(git rev-parse HEAD)"
+                deferred_id="$(jq -r '.databaseId' diagnostics/pages-latest-status.json)"
+                deferred_created="$(jq -r '.createdAt // ""' diagnostics/pages-latest-status.json)"
+                if [[ "$current_sha" =~ ^[0-9a-f]{40}$ ]] && [[ "$deferred_id" =~ ^[1-9][0-9]*$ ]] && [ -n "$deferred_created" ]; then
+                  if active_pages="$(timeout 15s gh run list --workflow pages.yml --branch main --limit 30 --json databaseId,status,headSha,createdAt)"; then
+                    if printf '%s\n' "$active_pages" | jq -e --arg sha "$current_sha" --argjson older "$deferred_id" --arg created "$deferred_created" '
+                      type == "array" and any(.[]; (.databaseId | type) == "number" and
+                        [.createdAt, .databaseId] > [$created, $older] and
+                        (.createdAt | type) == "string" and .headSha == $sha and
+                        (.status == "queued" or .status == "in_progress" or .status == "pending" or
+                         .status == "requested" or .status == "waiting"))' > /dev/null; then
+                      echo "Current tracking snapshot is valid and its newer Pages run is active; no duplicate full refresh."
+                      exit 0
+                    fi
+                  fi
+                fi
+              fi
+            fi
           fi
 
           echo "Pages was deferred because tracking inputs are newer than the article snapshot."
