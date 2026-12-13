@@ -22,6 +22,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+if __package__:
+    from .frequent_refresh_due import last_news_crawl_at
+else:
+    from frequent_refresh_due import last_news_crawl_at
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REGISTRY = ROOT / "config" / "automation_jobs.json"
 DEFAULT_LINEAGE = ROOT / "public" / "data" / "data_lineage.json"
@@ -358,6 +363,27 @@ def extract_data_timestamp(path: Path) -> datetime | None:
     return None
 
 
+def extract_news_crawl_clock(
+    path: Path, expected_sha: str | None, observed_at: datetime,
+) -> str | None:
+    """Read the producer's crawl clock, bound to the exact lineage bytes."""
+    if not expected_sha:
+        return None
+    try:
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected_sha:
+            return None
+        payload = json.loads(raw)
+        if not isinstance(payload, dict):
+            return None
+        timestamp = parse_datetime(last_news_crawl_at(payload))
+    except (OSError, ValueError, UnicodeError):
+        return None
+    if timestamp is None or timestamp > observed_at:
+        return None
+    return isoformat(timestamp)
+
+
 def git_last_change(root: Path, path: str) -> dict[str, str] | None:
     result = subprocess.run(
         ["git", "log", "-1", "--format=%H%x00%cI", "--", path],
@@ -640,6 +666,15 @@ def build_snapshots(
         },
         "jobs": jobs,
     }
+    article_path = "public/data/articles.json"
+    if article_path in artifacts:
+        # A derived writer may update generatedAt or a shared job heartbeat
+        # without fetching news. Do not substitute either for this clock.
+        health["lastNewsCrawlAt"] = extract_news_crawl_clock(
+            root / article_path,
+            artifacts[article_path].get("contentSha256"),
+            observed_at,
+        )
     return lineage, health
 
 
