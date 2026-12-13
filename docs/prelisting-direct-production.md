@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 22 reviewed
+`config/prelisting_direct_sources.json` enables 24 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Twenty-one routes can yield dated news articles; DeepSeek's
+profile registry. Twenty-three routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,8 +84,8 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Six time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
-寒序科技、蓝点触控 and 天链测控 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Eight time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
+寒序科技、蓝点触控、天链测控、聚时科技 and 北辰航天 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -103,7 +103,14 @@ D3 round, not cumulative financing) and 2026-11-02 (天链测控,
 B+ round, amount undisclosed). Both passed existing production robots,
 HTML transport, date and scoped-body checks on 2026-12-13. The latter
 expires after 2026-12-17 under the inclusive 45-day rule. No later
-publication or expiry override is authorized. No financing-ledger or Gold fields are
+publication or expiry override is authorized. Two additional exact sources are the
+2026-11-05 投中网 article about 聚时科技 (C round, not the earlier B round)
+and 2026-11-21 德和衡 transaction-adviser report about 北辰航天 (reported
+angel++ round, not independently verified closing date). The adviser metadata
+is read as inert JSON; title and body evidence must agree with the script-stripped
+scoped fields. Both retain grade C/corroboration, with no exact event date.
+The former expires after 2026-12-20, the latter after 2027-01-05.
+No financing-ledger or Gold fields are
 created. Their document attempts and successes are reported separately from index
 fetches. No third-party body is stored or republished. Initial real acquisition,
 source attribution and native article checks do not by themselves authorize live

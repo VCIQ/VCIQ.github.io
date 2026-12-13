@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 22)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 21)
-        self.assertEqual(len({s["company"] for s in self.specs}), 22)
+        self.assertEqual(len(self.specs), 24)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 23)
+        self.assertEqual(len({s["company"] for s in self.specs}), 24)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -196,6 +196,64 @@ class ProductionTests(unittest.TestCase):
                 other = "track-6l9y0y" if track == "track-jq5v2n" else "track-jq5v2n"
                 with self.assertRaises(ValueError):
                     direct.collect_one({**spec, "trackSlug": other}, self.day, get=get)
+
+    def test_jushi_beichen_fixed_documents_preserve_source_role_and_scoped_evidence(self):
+        from tools import source_evidence, article_publication_gate
+        jushi_title = "聚时科技完成数亿元人民币股权融资"
+        jushi_body = "聚时科技完成数亿元C轮融资，财通资本、益华资本、日联科技、吉力创投。"
+        jushi = (f'<h1>{jushi_title}</h1><div class="article_resource">'
+                 '2026-11-05 14:02:46 分钟 2 阅读需 351 字数</div>'
+                 '<div class="article_container">' + jushi_body * 4 + '</div>')
+        beichen_title = "德和衡助力北辰航天完成数千万元天使++轮融资"
+        beichen_body = "北辰航天完成数千万元天使++轮融资，德和衡提供法律服务。"
+        data = json.dumps({"props": {"article": {"articleTitle": beichen_title,
+                           "sendTime": "2026-11-21 11:11:43", "articleBody": beichen_body}}})
+        beichen = (f'<div class="print-sub-title">{beichen_title}</div>'
+                   '<div class="print-body">' + beichen_body * 5 + '</div>'
+                   '<script id="__NEXT_DATA__" type="application/json">' + data + '</script>')
+        cases = (
+            ("jushichinaventure", jushi, "2026-11-05", "publisher_report",
+             jushi.replace("C轮", "B轮"), date(2026, 12, 21)),
+            ("beichendeheheng", beichen, "2026-11-21", "transaction_adviser_report",
+             beichen.replace(beichen_body * 5, "北辰航天" * 40), date(2027, 1, 6)),
+        )
+        for kind, html, stamp, relation, bad_html, expiry in cases:
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                calls, ledger = [], RawLedger()
+                def get(url):
+                    calls.append(url)
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-13T12:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 13), get=get,
+                                                     robots=lambda _: True, ledger=ledger)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(len(ledger.rows), 1)
+                row = rows[0]
+                self.assertEqual(row["publishedAt"], stamp)
+                self.assertEqual(row["trackSlugs"], ["track-6l9y0y"])
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertEqual(row["collectionEvidence"]["contentRelation"], relation)
+                self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+                self.assertNotIn("eventDate", row)
+                self.assertNotIn("canonicalEventId", row)
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(enriched[0]["sourceRole"], "corroboration")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+                self.assertEqual(direct.collect_one(spec, expiry, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
+                self.assertEqual(calls, [spec["indexUrl"]])
+                self.assertEqual(direct.verify_reviewed_document(spec, bad_html, self.day)["status"], "held")
+        adviser = next(s for s in self.specs if s["kind"] == "beichendeheheng")
+        for invalid in (beichen.replace("2026-11-21 11:11:43", "2026-11-22 11:11:43"),
+                        beichen.replace('id="__NEXT_DATA__"', 'id="other"'),
+                        beichen.replace("print-sub-title", "sidebar"),
+                        beichen + '<script id="__NEXT_DATA__">{}</script>',
+                        beichen.replace(beichen_body * 5, "<script>" + beichen_body * 5 + "</script>")):
+            self.assertEqual(direct.verify_reviewed_document(adviser, invalid, self.day)["status"], "held")
 
     def test_robots_receipt_retries_only_pre_response_transport_errors(self):
         from subprocess import CompletedProcess

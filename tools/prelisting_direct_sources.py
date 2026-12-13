@@ -42,6 +42,22 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "jushichinaventure": {
+        "company": "聚时科技", "sector": "半导体",
+        "url": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
+        "parser": "chinaventure", "publishedAt": "2026-11-05",
+        "name": "投中网", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投中网",
+        "trackSlug": "track-6l9y0y",
+    },
+    "beichendeheheng": {
+        "company": "北辰航天", "sector": "商业航天",
+        "url": "https://deheheng.com/zhCN/dynamic/news/2124702525044858881",
+        "parser": "deheheng", "publishedAt": "2026-11-21",
+        "name": "北京德和衡律师事务所", "platform": "交易顾问报道",
+        "relation": "transaction_adviser_report", "origin": "北京德和衡律师事务所",
+        "trackSlug": "track-6l9y0y",
+    },
     "landianpedaily": {
         "company": "蓝点触控", "sector": "机器人",
         "url": "https://news.pedaily.cn/202611/571956.shtml",
@@ -169,8 +185,11 @@ def verify_reviewed_document(spec, html, day):
             or reviewed[0].get("expectedDate") != policy["publishedAt"]):
         return {"status": "held", "reason": "reviewed_document_spec_drift"}
     entry = reviewed[0]
-    sanitized = re.sub(r"(?is)<(script|style|noscript)\\b[^>]*>.*?</\\1\\s*>", " ", html)
-    checked = evidence.extract_evidence(entry, sanitized)
+    sanitized = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
+    # Only this reviewed adviser needs inert JSON metadata for its date.
+    # The common hash checks below must still match script-stripped fields.
+    checked = evidence.extract_evidence(
+        entry, html if policy["parser"] == "deheheng" else sanitized)
     if checked.get("status") != "source-evidence-observed":
         return {"status": "held", "reason": "reviewed_document_evidence_unverified"}
     if policy["parser"] == "bda-reprint":
@@ -179,6 +198,15 @@ def verify_reviewed_document(spec, html, day):
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
     elif policy["parser"] == "pedaily":
         title, stamp, body = evidence.pedaily_fields(sanitized)
+    elif policy["parser"] == "deheheng":
+        raw_title, stamp, _ = evidence.adviser_fields(html)
+        title = evidence.scoped_text(sanitized, "print-sub-title")
+        body = evidence.scoped_text(sanitized, "print-body")
+        if (raw_title != title or not all(evidence.compact(marker) in evidence.compact(body)
+                                         for marker in entry["markers"])):
+            return {"status": "held", "reason": "reviewed_document_scope_unverified"}
+    elif policy["parser"] == "chinaventure":
+        title, stamp, body, _ = evidence.additional_publisher_fields("chinaventure", sanitized)
     elif policy["parser"] == "pku":
         title, stamp, body, metadata = evidence.additional_publisher_fields("pku", sanitized)
         if stamp != metadata:
@@ -211,6 +239,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "participant_report": "该页面为投资参与方报道，",
         "publisher_report": "该页面为专业媒体报道，",
         "university_participant_report": "该页面为高校参与方报道，",
+        "transaction_adviser_report": "该页面为交易法律顾问报道，",
     }[policy["relation"]]
     summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
                + relation_label
