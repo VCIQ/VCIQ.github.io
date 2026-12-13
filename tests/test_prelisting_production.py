@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 18)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 17)
-        self.assertEqual(len({s["company"] for s in self.specs}), 18)
+        self.assertEqual(len(self.specs), 20)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 19)
+        self.assertEqual(len({s["company"] for s in self.specs}), 20)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -96,6 +96,59 @@ class ProductionTests(unittest.TestCase):
         self.assertTrue(direct.verified_company_attribution(rows[0]))
         self.assertEqual(direct.collect_one(spec, self.day, get=lambda _: (
             html.replace("2026-11-04", "2026-12-05"), {"status": "ok", "http": "200", "curlExit": 0}), robots=lambda _: True)[0], [])
+
+    def test_moxin_and_hanxu_exact_documents_keep_date_scope_and_grade(self):
+        from tools import source_evidence, article_publication_gate
+        moxin_title = "墨芯人工智能完成近10亿C+轮融资"
+        moxin = ('<meta property="article:published_time" content="2026-11-03T09:08:00+08:00">'
+                 '<meta property="article:modified_time" content="2026-11-29T10:00:00+08:00">'
+                 f'<h1 id="newstitle">{moxin_title}</h1><div id="news-content">'
+                 + "墨芯完成近10亿元人民币C+轮融资，两轮累计融资近20亿元。" * 5 + '</div>')
+        hanxu_title = "寒序科技完成数亿元融资"
+        hanxu = (f'<meta name="ArticleTitle" content="{hanxu_title}">'
+                 '<meta name="PubDate" content="2026-11-13 11:02:00">'
+                 f'<h3 id="shareTitle">{hanxu_title}</h3><span class="date">| 日期：2026-11-13</span>'
+                 '<div id="articleDiv">'
+                 + "寒序科技完成数亿元融资，用于样片验证和量产准备。" * 5 + '</div>')
+        for kind, html, track, relation, bad_html, expire in (
+            ("moxinpedaily", moxin, "track-jq5v2n", "publisher_report",
+             moxin.replace("近10亿元人民币C+轮融资", "近20亿元人民币C+轮融资"), date(2026, 12, 19)),
+            ("hanxupku", hanxu, "track-6l9y0y", "university_participant_report",
+             hanxu.replace("2026-11-13 11:02:00", "2026-11-14 11:02:00"), date(2026, 12, 29)),
+        ):
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                calls, ledger = [], RawLedger()
+                def get(url):
+                    calls.append(url)
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-13T10:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 13), get=get,
+                                                     robots=lambda _: True, ledger=ledger)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(calls, [spec["indexUrl"]])
+                self.assertEqual(len(ledger.rows), 1)
+                row = rows[0]
+                self.assertEqual(row["trackSlugs"], [track])
+                self.assertEqual(row["collectionEvidence"]["contentRelation"], relation)
+                self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+                self.assertEqual(row["source"]["evidenceGrade"], "C")
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertNotIn("canonicalEventId", row)
+                self.assertNotIn("eventDate", row)
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(enriched[0]["sourceRole"], "corroboration")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+                self.assertEqual(direct.collect_one(spec, expire, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
+                self.assertEqual(calls, [spec["indexUrl"]])
+                self.assertEqual(direct.verify_reviewed_document(spec, bad_html, self.day)["status"], "held")
+                other = "track-6l9y0y" if track == "track-jq5v2n" else "track-jq5v2n"
+                with self.assertRaises(ValueError):
+                    direct.collect_one({**spec, "trackSlug": other}, self.day, get=get)
 
     def test_robots_receipt_retries_only_pre_response_transport_errors(self):
         from subprocess import CompletedProcess
