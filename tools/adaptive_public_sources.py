@@ -31,8 +31,10 @@ from urllib.request import Request, urlopen
 
 try:
     from .article_candidate_ledger import RAW_ACTIVE, record_adapter, record_url_selection
+    from .article_publication_gate import known_non_news_navigation
 except ImportError:
     from article_candidate_ledger import RAW_ACTIVE, record_adapter, record_url_selection
+    from article_publication_gate import known_non_news_navigation
 
 
 BROWSER_USER_AGENT = (
@@ -493,6 +495,7 @@ def crawl_adaptive_source(
         seed_limit,
     )
     attempted_seeds: list[str] = []
+    navigation_held = 0
 
     for seed in configured_seeds:
         if len(_dedupe_articles(all_items, crawler)) >= useful_yield:
@@ -511,7 +514,14 @@ def crawl_adaptive_source(
             proxy,
             generic,
         )
-        all_items.extend(items)
+        # Rejected navigation records must not satisfy the useful-news yield.
+        for ordinal, item in enumerate(items, 1):
+            if known_non_news_navigation(item):
+                navigation_held += 1
+                record_adapter("adaptive-navigation-filter", spec["id"], ordinal,
+                               item, "known-non-news-navigation")
+            else:
+                all_items.append(item)
         statuses.append(status)
         for strategy in status.get("strategies", []):
             if strategy not in strategies:
@@ -574,6 +584,9 @@ def crawl_adaptive_source(
             },
         }
     )
+
+    if navigation_held:
+        result["knownNavigationHeld"] = navigation_held
 
     if profile.publisher_handoff:
         if RAW_ACTIVE.get() is not None:
