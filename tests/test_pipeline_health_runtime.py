@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 import unittest
 from datetime import UTC, datetime
 from pathlib import Path
 
-from tools.build_pipeline_health import validate_health_snapshot
+from tools.build_pipeline_health import extract_news_crawl_clock, validate_health_snapshot
 from tools.pipeline_health_runtime import (
     _merge_previous_health,
     _merge_previous_lineage,
@@ -74,6 +75,39 @@ class PipelineRuntimeHealthTests(unittest.TestCase):
         producer = merged["artifacts"]["public/data/shared.json"]["producer"]
         self.assertEqual(producer["completedAt"], "2026-09-18T03:55:00Z")
 
+    def test_news_crawl_clock_is_bound_to_snapshot_and_not_derived_time(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "articles.json"
+            now = datetime(2026, 12, 13, 7, tzinfo=UTC)
+            crawl = "2026-12-13T05:44:46Z"
+
+            def write(payload):
+                raw = json.dumps(payload).encode()
+                path.write_bytes(raw)
+                return hashlib.sha256(raw).hexdigest()
+
+            payload = {
+                "generatedAt": "2026-12-13T06:55:00Z",
+                "refreshAudit": {"lastNewsCrawlAt": crawl, "completedAt": "2026-12-13T06:55:00Z"},
+            }
+            sha = write(payload)
+            self.assertEqual(extract_news_crawl_clock(path, sha, now), crawl)
+            self.assertIsNone(extract_news_crawl_clock(path, "0" * 64, now))
+            self.assertIsNone(extract_news_crawl_clock(path, None, now))
+            for invalid in ("not-a-date", "2026-12-13T08:00:00Z"):
+                sha = write({"generatedAt": payload["generatedAt"], "refreshAudit": {"lastNewsCrawlAt": invalid}})
+                self.assertIsNone(extract_news_crawl_clock(path, sha, now))
+            sha = write({"generatedAt": payload["generatedAt"]})
+            self.assertIsNone(extract_news_crawl_clock(path, sha, now))
+            sha = write({"refreshAudit": {"mode": "full", "pipelineCompleted": True, "completedAt": crawl,
+                                          "stages": ["core-and-tracking-sources"]}})
+            self.assertEqual(extract_news_crawl_clock(path, sha, now), crawl)
+            sha = write({"refreshAudit": {"mode": "frequent", "pipelineCompleted": True, "completedAt": crawl,
+                                          "stages": ["derived-data"]}})
+            self.assertIsNone(extract_news_crawl_clock(path, sha, now))
+            path.unlink()
+            self.assertIsNone(extract_news_crawl_clock(path, sha, now))
+
     def test_successful_heartbeat_keeps_runtime_healthy_when_data_is_stale(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -81,13 +115,14 @@ class PipelineRuntimeHealthTests(unittest.TestCase):
             (root / ".github/workflows/alpha.yml").write_text(
                 "name: alpha\n", encoding="utf-8"
             )
-            output = root / "public/data/out.json"
+            output = root / "public/data/articles.json"
             output.parent.mkdir(parents=True)
             output.write_text(
                 json.dumps(
                     {
                         "schemaVersion": 1,
                         "generatedAt": "2026-08-01T00:00:00Z",
+                        "refreshAudit": {"lastNewsCrawlAt": "2026-07-31T23:55:00Z"},
                         "value": 1,
                     }
                 ),
@@ -116,7 +151,7 @@ class PipelineRuntimeHealthTests(unittest.TestCase):
                         "inputs": [],
                         "outputs": [
                             {
-                                "path": "public/data/out.json",
+                                "path": "public/data/articles.json",
                                 "required": True,
                                 "shared": False,
                                 "public": True,
@@ -155,9 +190,10 @@ class PipelineRuntimeHealthTests(unittest.TestCase):
                 previous_health={},
             )
 
-            artifact = lineage["artifacts"]["public/data/out.json"]
+            artifact = lineage["artifacts"]["public/data/articles.json"]
             job = next(row for row in health["jobs"] if row["jobId"] == "alpha-job")
 
+            self.assertEqual(health["lastNewsCrawlAt"], "2026-07-31T23:55:00Z")
             self.assertEqual(artifact["status"], "stale")
             self.assertEqual(artifact["freshnessStatus"], "stale")
             self.assertEqual(job["status"], "healthy")
