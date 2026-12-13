@@ -132,7 +132,12 @@ class PagesObserverShellTests(unittest.TestCase):
                 payload["status"] = states[min(count, len(states) - 1)]
                 print(json.dumps(payload))
             elif args[:2] == ["run", "list"]:
-                print(os.environ["FAKE_LATEST_ID"])
+                if "databaseId,status,headSha,createdAt" in args:
+                    if os.environ.get("FAKE_ACTIVE_LIST_ERROR"):
+                        sys.exit(1)
+                    print(os.environ.get("FAKE_ACTIVE_PAGES", "[]"))
+                else:
+                    print(os.environ["FAKE_LATEST_ID"])
             elif args[:2] == ["run", "view"] and "--json" in args:
                 with open(os.environ["FAKE_FIXTURE"]) as stream:
                     print(stream.read())
@@ -146,6 +151,14 @@ class PagesObserverShellTests(unittest.TestCase):
                 sys.exit(92)
             '''))
         fake.chmod(0o755)
+        validator = self.root / "bin/node"
+        validator.write_text(textwrap.dedent('''\
+            #!/usr/bin/env python3
+            import os, sys
+            print(os.environ.get("FAKE_TRACKING_OUTPUT", ""))
+            sys.exit(int(os.environ.get("FAKE_TRACKING_EXIT", "1")))
+            '''))
+        validator.chmod(0o755)
         sleeper = self.root / "bin/sleep"
         sleeper.write_text(textwrap.dedent('''\
             #!/usr/bin/env python3
@@ -379,6 +392,61 @@ class PagesObserverShellTests(unittest.TestCase):
         for event, event_id in (("workflow_dispatch", ""), ("workflow_run", "3141")):
             with self.subTest(event=event):
                 self.env.update(EVENT_NAME=event, EVENT_RUN_ID=event_id)
+                self.run_step("Recover a deferred stale-tracking publication")
+                self.assertEqual(self.gh_calls()[-1][:3], ["workflow", "run", "scheduled-sync.yml"])
+
+    def prepare_current_recovery(self):
+        self.status_path.write_text(json.dumps({
+            "databaseId": 3141, "createdAt": "2026-09-10T05:15:04Z",
+            "deploymentStatus": "deferred", "deferredReason": "tracking_snapshot_refresh",
+        }))
+        for args in (["init", "-q"], ["config", "user.name", "Test"],
+                     ["config", "user.email", "test@example.invalid"],
+                     ["add", "diagnostics"], ["commit", "-qm", "baseline"]):
+            subprocess.run(["git", *args], cwd=self.root, env=self.env, check=True,
+                           capture_output=True, timeout=15)
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.root,
+                                      env=self.env, text=True).strip()
+        self.env.update(EVENT_NAME="workflow_run", EVENT_RUN_ID="3141",
+                        FAKE_TRACKING_EXIT="0", FAKE_TRACKING_OUTPUT="Tracking snapshot valid: 30 tracks")
+        return {"databaseId": 3142, "headSha": sha, "status": "in_progress",
+                "createdAt": "2026-09-10T05:20:00Z"}
+
+    def test_current_tracking_and_newer_exact_active_pages_suppress_full_refresh(self):
+        active = self.prepare_current_recovery()
+        for status in ("queued", "in_progress", "pending", "requested", "waiting"):
+            with self.subTest(status=status):
+                self.calls.unlink(missing_ok=True)
+                self.env["FAKE_ACTIVE_PAGES"] = json.dumps([{**active, "status": status}])
+                result = self.run_step("Recover a deferred stale-tracking publication")
+                self.assertIn("no duplicate full refresh", result.stdout)
+                self.assertEqual(len(self.gh_calls()), 1)
+                self.assertEqual(self.gh_calls()[0][:2], ["run", "list"])
+
+    def test_current_tracking_without_matching_newer_active_pages_keeps_fallback(self):
+        active = self.prepare_current_recovery()
+        for rows in ([], [{**active, "status": "completed"}],
+                     [{**active, "headSha": "b" * 40}],
+                     [{**active, "databaseId": 3140, "createdAt": "2026-09-10T05:00:00Z"}],
+                     [{"unexpected": True}]):
+            with self.subTest(rows=rows):
+                self.calls.unlink(missing_ok=True)
+                self.env["FAKE_ACTIVE_PAGES"] = json.dumps(rows)
+                self.run_step("Recover a deferred stale-tracking publication")
+                self.assertEqual(self.gh_calls()[-1][:3], ["workflow", "run", "scheduled-sync.yml"])
+
+    def test_manual_rolling_stale_and_unverified_active_list_keep_existing_fallback(self):
+        active = self.prepare_current_recovery()
+        baseline = dict(self.env, FAKE_ACTIVE_PAGES=json.dumps([active]))
+        for overrides in ({"EVENT_NAME": "workflow_dispatch"},
+                          {"VCIQ_ROLLING_RETENTION_ENABLED": "true"},
+                          {"FAKE_TRACKING_EXIT": "1"},
+                          {"FAKE_TRACKING_OUTPUT": "unrecognized success"},
+                          {"FAKE_ACTIVE_LIST_ERROR": "1"},
+                          {"FAKE_ACTIVE_PAGES": "not json"}):
+            with self.subTest(overrides=overrides):
+                self.calls.unlink(missing_ok=True)
+                self.env = {**baseline, **overrides}
                 self.run_step("Recover a deferred stale-tracking publication")
                 self.assertEqual(self.gh_calls()[-1][:3], ["workflow", "run", "scheduled-sync.yml"])
 
