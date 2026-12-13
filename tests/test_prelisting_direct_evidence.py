@@ -12,7 +12,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 28)
+        self.assertEqual(len(pilot.select_evidence([])), 29)
         self.assertEqual(len(pilot.select_evidence(["凌川科技", "趋境科技"])), 4)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
@@ -228,6 +228,27 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(row["scope"], "historical-retelling-possible-event-date-unresolved")
         self.assertEqual(pilot.extract_evidence(spec, body.replace("2026-03-17 15", "2026-03-18 15"))["status"],
                          "date-metadata-conflict-needs-review")
+
+    def test_hanxu_november_report_keeps_current_round_and_publication_date_separate(self):
+        rows = pilot.select_evidence(["寒序科技"])
+        self.assertEqual(len(rows), 2)
+        spec = next(row for row in rows if row["expectedDate"] == "2026-11-13")
+        title = "寒序科技完成数亿元融资"
+        body = (f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-11-13 11:02:00">'
+                f'<h3 id="shareTitle">{title}</h3><span class="date">| 日期：2026-11-13</span>'
+                '<div id="articleDiv">近日，寒序科技完成数亿元融资，用于样片验证和量产准备。</div>')
+        row = pilot.observe(spec, lambda _: body)
+        self.assertEqual(row["status"], "source-evidence-observed")
+        self.assertEqual(row["sourceDate"], "2026-11-13")
+        self.assertEqual(row["dateKind"], "publisher-publication-date")
+        self.assertEqual(row["scope"], "reported-current-round-exact-closing-date-and-investors-unresolved")
+        self.assertEqual(row["evidenceClass"], "university-participant-report")
+        self.assertNotIn("eventDate", row)
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("2026-11-13 11", "2026-11-14 11"))["status"],
+                         "date-metadata-conflict-needs-review")
+        self.assertEqual(pilot.extract_evidence(spec, body.replace("数亿元融资，用于", "千万级融资，用于"))["status"],
+                         "detail-body-unverified")
 
     def test_donews_scoped_timestamp_and_body(self):
         spec = next(row for row in pilot.EVIDENCE if row["company"] == "亿铸科技")
