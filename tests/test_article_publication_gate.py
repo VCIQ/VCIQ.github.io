@@ -191,5 +191,59 @@ class ArticlePublicationGateTests(unittest.TestCase):
         self.assertEqual(report["discoveryPublished"], 1)
 
 
+    def test_observed_commerce_navigation_held_before_authority(self) -> None:
+        examples = [
+            ("aliexpress", "https://www.aliexpress.com/"),
+            ("aliexpress", "https://de.aliexpress.com/"),
+            ("aliexpress", "https://mx.aliexpress.com/"),
+            ("aliexpress", "https://nl.aliexpress.com/"),
+            ("aliexpress", "https://it.aliexpress.com/"),
+            ("aliexpress", "https://ko.aliexpress.com/"),
+            ("aliexpress", "https://world.aliexpress.com/"),
+            ("aliexpress", "https://login.aliexpress.com/"),
+            ("aliexpress", "http://csp.aliexpress.com/"),
+            ("aliexpress", "https://inbusiness.aliexpress.com/"),
+            ("aliexpress", "https://inbusiness.aliexpress.com/category/en/all/index_1.html"),
+            ("aliexpress", "https://www.aliexpress.com/p/order/index.html"),
+            ("aliexpress", "https://m.aliexpress.com/account.html"),
+            ("lazada", "https://open.lazada.com/"),
+            ("lazada", "https://www.lazada.com/en/careers"),
+            ("alibaba-group", "https://www.alibaba.com/catalogs"),
+            ("item-3458fa0c", "https://www.xinhuanet.com/?f=pad"),
+            ("item-3458fa0c", "https://www.xinhuanet.com/xhsxw.htm"),
+        ]
+        rows = [
+            self.article(id=f"noise-{i}", sourceId=f"user-source-source-auto-{slug}",
+                         source={"url": url, "sourceRole": "primary", "evidenceGrade": "B"})
+            for i, (slug, url) in enumerate(examples)
+        ]
+        published, report = gate.filter_publishable_articles(rows)
+        self.assertEqual(published, [])
+        self.assertEqual(report["knownNavigationHeld"], 18)
+        self.assertEqual(report["temporaryWeChatHeld"], 0)
+        self.assertEqual(report["primary"], 0)
+
+    def test_navigation_rule_preserves_owner_sources_real_news_and_unknown_paths(self) -> None:
+        rows = [
+            self.article(id="deep-article", sourceId="user-source-source-auto-lazada",
+                         source={"url": "https://www.lazada.com/en/news/launch-20261213",
+                                 "sourceRole": "primary"}),
+            self.article(id="query-article", sourceId="user-source-source-auto-aliexpress",
+                         source={"url": "https://www.aliexpress.com/?article=123",
+                                 "sourceRole": "primary"}),
+            self.article(id="owner", sourceId="user-source-owner-custom",
+                         source={"url": "https://www.aliexpress.com/", "sourceRole": "primary"}),
+            self.article(id="curated", curated=True, sourceId="user-source-source-auto-aliexpress",
+                         source={"url": "https://www.aliexpress.com/", "sourceRole": "primary"}),
+            self.article(id="xinhua-news", sourceId="user-source-source-auto-item-3458fa0c",
+                         source={"url": "https://www.xinhuanet.com/20261213/story/c.html",
+                                 "sourceRole": "corroboration"}),
+            self.article(id="different-host", sourceId="user-source-source-auto-aliexpress",
+                         source={"url": "https://aliexpress.com.example.org/", "sourceRole": "primary"}),
+        ]
+        published, report = gate.filter_publishable_articles(rows)
+        self.assertEqual([row["id"] for row in published], [row["id"] for row in rows])
+        self.assertEqual(report["knownNavigationHeld"], 0)
+
 if __name__ == "__main__":
     unittest.main()
