@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 20)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 19)
-        self.assertEqual(len({s["company"] for s in self.specs}), 20)
+        self.assertEqual(len(self.specs), 22)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 21)
+        self.assertEqual(len({s["company"] for s in self.specs}), 22)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -146,6 +146,53 @@ class ProductionTests(unittest.TestCase):
                 self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
                 self.assertEqual(calls, [spec["indexUrl"]])
                 self.assertEqual(direct.verify_reviewed_document(spec, bad_html, self.day)["status"], "held")
+                other = "track-6l9y0y" if track == "track-jq5v2n" else "track-jq5v2n"
+                with self.assertRaises(ValueError):
+                    direct.collect_one({**spec, "trackSlug": other}, self.day, get=get)
+
+    def test_landian_tianlian_fixed_originals_respect_expiry_and_attribution(self):
+        from tools import source_evidence, article_publication_gate
+        cases = (
+            ("landianpedaily", "蓝点触控完成数亿元D3轮融资", "2026-11-17",
+             "蓝点触控完成数亿元D3轮融资，相关进展以企业披露为准。",
+             "D3轮", "D2轮", "track-jq5v2n", date(2027, 1, 2)),
+            ("tianlianpedaily", "天链测控完成B+轮融资", "2026-11-02",
+             "天链测控完成B+轮融资，火星人领投，财通创新、广科创投参与。",
+             "B+轮", "B轮", "track-6l9y0y", date(2026, 12, 18)),
+        )
+        for kind, title, stamp, body, marker, replacement, track, expiry in cases:
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                html = (f'<meta property="article:published_time" content="{stamp}T09:08:00+08:00">'
+                        f'<h1 id="newstitle">{title}</h1><div id="news-content">'
+                        + body * 5 + '</div>')
+                calls, ledger = [], RawLedger()
+                def get(url):
+                    calls.append(url)
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-13T10:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 13), get=get,
+                                                     robots=lambda _: True, ledger=ledger)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(len(ledger.rows), 1)
+                row = rows[0]
+                self.assertEqual(row["publishedAt"], stamp)
+                self.assertEqual(row["trackSlugs"], [track])
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertEqual(row["collectionEvidence"]["contentRelation"], "publisher_report")
+                self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+                self.assertNotIn("eventDate", row)
+                self.assertNotIn("canonicalEventId", row)
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(enriched[0]["sourceRole"], "corroboration")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+                self.assertEqual(direct.collect_one(spec, expiry, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
+                self.assertEqual(calls, [spec["indexUrl"]])
+                self.assertEqual(direct.verify_reviewed_document(spec, html.replace(marker, replacement), self.day)["status"], "held")
                 other = "track-6l9y0y" if track == "track-jq5v2n" else "track-jq5v2n"
                 with self.assertRaises(ValueError):
                     direct.collect_one({**spec, "trackSlug": other}, self.day, get=get)
