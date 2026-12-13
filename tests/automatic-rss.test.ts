@@ -168,11 +168,12 @@ test("commercial cross-channel pilot is derived from verified automatic corporat
   assert.equal(isBusinessRssCrossArticle(business[0]), true);
   assert.equal(business[0].source.level, "待交叉验证");
   assert.equal(business[0].curated, false);
-  assert.equal(baseHomepageRecommendationScore(business[0]),
-    baseHomepageRecommendationScore({...business[0], reviewedRss: { innovation: true }}));
+  const unchangedScore = {...business[0], reviewedRss: { innovation: true }};
+  assert.equal(baseHomepageRecommendationScore(business[0]), baseHomepageRecommendationScore(unchangedScore));
   assert.ok(innovationRssChannelArticles([], combined).some(row => row.id === strong.id && row.sector === strong.track));
   assert.equal(JSON.stringify(feed), before);
-  assert.equal(isBusinessRssArticle({...business[0], reviewedRss: undefined}), false);
+  const notSelected = {...business[0], reviewedRss: undefined};
+  assert.equal(isBusinessRssArticle(notSelected), false);
   const manuallySelected = combinedRssItems(manual([strong]), verified);
   assert.equal(isBusinessRssCrossArticle(rssChannelItemToArticle(manuallySelected.find(row=>row.id===strong.id)!)), false);
   const withdrawn = manual();
