@@ -42,6 +42,22 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "moxinpedaily": {
+        "company": "墨芯人工智能", "sector": "半导体",
+        "url": "https://news.pedaily.cn/202611/571246.shtml",
+        "parser": "pedaily", "publishedAt": "2026-11-03",
+        "name": "投资界", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投资界",
+        "trackSlug": "track-jq5v2n",
+    },
+    "hanxupku": {
+        "company": "寒序科技", "sector": "半导体",
+        "url": "https://sie.pku.edu.cn/xwgg/xwdt/7d17d691fcb44a4caf32edbe2b73c775.htm",
+        "parser": "pku", "publishedAt": "2026-11-13",
+        "name": "北京大学创新创业学院", "platform": "高校报道",
+        "relation": "university_participant_report", "origin": "北京大学创新创业学院",
+        "trackSlug": "track-6l9y0y",
+    },
     "lingchuanbda": {
         "company": "凌川科技", "sector": "半导体",
         "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261109_4938448.html",
@@ -65,7 +81,7 @@ def _document_policy(spec):
             or spec.get("id") != PREFIX + spec["kind"]
             or spec.get("indexUrl") != policy["url"]
             or any(spec.get(k) != policy[k] for k in ("company", "sector"))
-            or spec.get("trackSlug") != "track-jq5v2n"):
+            or spec.get("trackSlug") != policy.get("trackSlug", "track-jq5v2n")):
         raise ValueError("unreviewed-document-identity")
     return policy
 
@@ -145,6 +161,12 @@ def verify_reviewed_document(spec, html, day):
         title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
         if failure:
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
+    elif policy["parser"] == "pedaily":
+        title, stamp, body = evidence.pedaily_fields(sanitized)
+    elif policy["parser"] == "pku":
+        title, stamp, body, metadata = evidence.additional_publisher_fields("pku", sanitized)
+        if stamp != metadata:
+            return {"status": "held", "reason": "reviewed_document_scope_unverified"}
     else:
         title, stamp, body = evidence.participant_fields(policy["parser"], sanitized)
     if (stamp != policy["publishedAt"] or checked.get("sourceDate") != stamp
@@ -168,8 +190,14 @@ def _make_reviewed_document_article(spec, checked, observed_at):
             or checked.get("publishedAt") != policy["publishedAt"]):
         raise ValueError("unverified-reviewed-document")
     url = normalize_url(policy["url"])
+    relation_label = {
+        "repost": "该页面为转载，",
+        "participant_report": "该页面为投资参与方报道，",
+        "publisher_report": "该页面为专业媒体报道，",
+        "university_participant_report": "该页面为高校参与方报道，",
+    }[policy["relation"]]
     summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
-               + ("该页面为转载，" if policy["relation"] == "repost" else "该页面为投资参与方报道，")
+               + relation_label
                + "保留原刊发日期及来源，不构成独立融资事件确认，详情见原文。")
     event_type, importance = infer_event_type(checked["title"], summary)
     return {

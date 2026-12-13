@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 18 reviewed
+`config/prelisting_direct_sources.json` enables 20 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Seventeen routes can yield dated news articles; DeepSeek's
+profile registry. Nineteen routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,13 +84,20 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Two time-limited document routes for 凌川科技 and 芯联动力 reuse the same
-crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Four time-limited document routes for 凌川科技、芯联动力、墨芯人工智能 and
+寒序科技 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
-when the existing 45-day window ends. The government portal repost and investor
-participant report are grade C media evidence, not issuer disclosure or independent
-confirmation of a new financing round. No financing-ledger or Gold fields are
+when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
+report and university participant report are grade C corroboration, not issuer
+disclosure or independent confirmation of a new financing round. The two new
+routes bind exactly the 投资界 article dated 2026-11-03 (墨芯人工智能, C+ round,
+not cumulative financing) and the university article dated 2026-11-13
+(寒序科技, exact closing date and investors unresolved). The historical March
+university article and the separate CLS article remain audit-only. No new domain
+or future document is implicitly authorized. On 2026-12-13 the two proposed
+routes passed the existing robots, HTML transport, publication-date and scoped
+body gates; CLS did not pass the existing production transport contract. No financing-ledger or Gold fields are
 created. Their document attempts and successes are reported separately from index
 fetches. No third-party body is stored or republished. Initial real acquisition,
 source attribution and native article checks do not by themselves authorize live
