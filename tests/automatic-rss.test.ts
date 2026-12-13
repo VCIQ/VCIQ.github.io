@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, isBusinessRssArticle, mergeRssChannelArticles,
+import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, isBusinessRssArticle, isBusinessRssCrossArticle, mergeRssChannelArticles,
   parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle, rssSelectionLabel,
   verifyAutomaticRssFeed, type AutomaticRssFeed } from "../lib/automatic-rss";
 import { type ReviewedRssFeed, type ReviewedRssItem } from "../lib/reviewed-rss";
@@ -145,4 +145,41 @@ test("business channel uses only selected RSS metadata, shares original identity
   assert.match(component, /\{ id: "rss", label: "RSS" \},\s*\{ id: "business", label: "商业" \}/u);
   assert.match(component, /channelId === "business"\) return isBusinessRssArticle\(item\)/u);
   assert.match(component, /useRssChannel\(initialRssChannel, rssTracks, channel === "rss" \|\| channel === "innovation" \|\| channel === "business"\)/u);
+});
+
+
+test("commercial cross-channel pilot is derived from verified automatic corporate-capital evidence only", async () => {
+  const strong = item("capital", { source: "华尔街见闻", title: "算力企业的资本开支与债务危机如何影响经营", track: "AI / AGI" });
+  const feed = automatic([strong,
+    item("one-signal", { source: "华尔街见闻", title: "算力企业资本开支计划最新进展", track: "AI / AGI" }),
+    item("other-source", { ...strong, id: item("other-source").id, href: item("other-source").href, source: "其他公众号" }),
+    item("noise", { source: "华尔街见闻", title: "网传资本开支收缩与债务危机最新消息", track: "AI / AGI" }),
+    item("not-innovation", { source: "华尔街见闻", title: "企业资本开支与债务危机的经营分析", track: "AI / AGI", innovation: false }),
+  ]);
+  const before = JSON.stringify(feed);
+  const verified = await verifyAutomaticRssFeed(feed, tracks);
+  const combined = combinedRssItems(manual(), verified);
+  const events = combined.map(rssChannelItemToArticle);
+  const business = events.filter(isBusinessRssArticle);
+  assert.equal(business.length, 1);
+  assert.equal(business[0].id, strong.id);
+  assert.equal(business[0].source.url, strong.href);
+  assert.equal(business[0].sector, strong.track);
+  assert.equal(isBusinessRssCrossArticle(business[0]), true);
+  assert.equal(business[0].source.level, "待交叉验证");
+  assert.equal(business[0].curated, false);
+  const unchangedScore = {...business[0], reviewedRss: { innovation: true }};
+  assert.equal(baseHomepageRecommendationScore(business[0]), baseHomepageRecommendationScore(unchangedScore));
+  assert.ok(innovationRssChannelArticles([], combined).some(row => row.id === strong.id && row.sector === strong.track));
+  assert.equal(JSON.stringify(feed), before);
+  const notSelected = {...business[0], reviewedRss: undefined};
+  assert.equal(isBusinessRssArticle(notSelected), false);
+  const manuallySelected = combinedRssItems(manual([strong]), verified);
+  assert.equal(isBusinessRssCrossArticle(rssChannelItemToArticle(manuallySelected.find(row=>row.id===strong.id)!)), false);
+  const withdrawn = manual();
+  withdrawn.tombstones = [{id:strong.id,revision:2,withdrawn:true}];
+  assert.equal(combinedRssItems(withdrawn, verified).some(row=>row.id===strong.id), false);
+  const base = {...business[0], id:"official",sourceId:"official",title:"原始网站标题"};
+  assert.equal(isBusinessRssCrossArticle(mergeRssChannelArticles([base], combined)[0]), true);
+  assert.equal(isBusinessRssCrossArticle(mergeRssChannelArticles([base], [])[0]), false);
 });

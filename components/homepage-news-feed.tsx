@@ -22,7 +22,7 @@ import { useHotness } from "@/components/use-hotness";
 import { usePriorityIntelligence } from "@/components/use-priority-intelligence";
 import { useRssChannel } from "@/components/use-rss-channel";
 import { isInnovationReviewedRssArticle, isReviewedRssArticle } from "@/lib/reviewed-rss";
-import { innovationRssChannelArticles, isBusinessRssArticle, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
+import { innovationRssChannelArticles, isBusinessRssArticle, isBusinessRssCrossArticle, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
   type RssChannelBootstrap } from "@/lib/automatic-rss";
 
 import { buildHomepageFocusSelection, HOMEPAGE_FOCUS_POLICY } from "@/lib/homepage-focus";
@@ -622,7 +622,7 @@ export function HomepageNewsFeed({
     : channel === "rss"
       ? "微信及官网 RSS 独立筛选、统一展示，保留人工确认内容。可按偏好推荐或最新排序；事实与企业归属仍待核对。"
     : channel === "business"
-      ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯，按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
+      ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯；具有独立企业经营证据的已收录科创文章可跨频道展示，保留原赛道。按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
     : channel === "people"
       ? "人物频道合并已发布人物库材料与正式实体关联事件；仅正式 personSlug 或人物库别名精确匹配可入流，泛化人名识别不会直接触发。"
       : channel === "companies"
@@ -881,6 +881,7 @@ export function HomepageNewsFeed({
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
+                        {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
                         {isWebsiteRss ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
                         <time dateTime={displayTime}>{formatPublishedAt(displayTime, clockMs)}</time>
                         <strong>重要度 {item.importance}</strong>

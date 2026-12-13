@@ -23,7 +23,7 @@ export type ReviewedRssFeed = {
 export type ReviewedRssBootstrap = {
   items: ReviewedRssItem[]; totalCount: number; generatedAt: string; contentHash: string;
 };
-export type RssEvent = LiveIntelligenceEvent & { reviewedRss?: { innovation: boolean }; rssSelection?: "manual" | "automatic" };
+export type RssEvent = LiveIntelligenceEvent & { reviewedRss?: { innovation: boolean; businessCrossEvidence?: "corporate-capital" }; rssSelection?: "manual" | "automatic" };
 
 function exactRecord(value: unknown, keys: string[]): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)
