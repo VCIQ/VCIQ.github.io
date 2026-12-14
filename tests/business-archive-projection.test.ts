@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { projectBusinessArchive } from "../lib/business-archive-projection";
+import { businessArchiveLabel, projectBusinessArchive } from "../lib/business-archive-projection";
 import type { LiveIntelligenceEvent } from "../lib/use-articles";
 const now = Date.parse("2026-12-14T02:46:44Z");
 const fixture: LiveIntelligenceEvent = {
@@ -28,11 +28,39 @@ test("unknown clock, future and conservative seven-day boundary hold without cha
  for(const time of [NaN,Date.parse("2026-12-10T02:00:00Z"),Date.parse("2026-12-17T00:00:00Z")])
    assert.deepEqual(projectBusinessArchive([fixture],["商业模式创新"],time),[]);
 });
-test("actual pinned public archive snapshot contains one reviewed candidate; future snapshots are not forced to retain it",()=>{
+const nvidia: LiveIntelligenceEvent = {
+  id: "professional-media-wired-4466085ff41904d3", sourceId: "professional-media-wired",
+  title: "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
+  summary: "Nvidia would stop selling advanced AI systems outright to certain customers.",
+  type: "公司动态", region: "全球", sector: "半导体", company: "NVIDIA", publishedAt: "2026-12-10", importance: 76,
+  source: { name: "WIRED", level: "媒体报道", url: "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model" },
+};
+test("second reviewed article retains identity, sector and score, with its own planned-model label", () => {
+  const out = projectBusinessArchive([fixture, nvidia], ["商业模式创新"], now);
+  assert.equal(out.length, 2);
+  assert.equal(out[0], fixture); assert.equal(out[1], nvidia);
+  assert.equal(nvidia.sector, "半导体"); assert.equal(nvidia.importance, 76);
+  assert.equal(businessArchiveLabel(nvidia.id), "资产运营模式分析（计划）");
+  assert.equal(businessArchiveLabel(fixture.id), "计费模式分析（计划）");
+  assert.equal(businessArchiveLabel("unreviewed"), undefined);
+});
+test("second article cannot admit broader claims, missing evidence or duplicate identities", () => {
+  const invalid = [{...nvidia, summary:"Nvidia would stop selling advanced AI systems outright to all customers."},
+    {...nvidia, summary:"A plan to retain ownership to certain customers."},
+    {...nvidia, source:{...nvidia.source,url:"https://example.org/nvidia"}},
+    {...nvidia, qualityStatus:"低可信" as const}, {...nvidia, reviewedRss:{innovation:true}},
+    {...nvidia, publishedAt:"2026-12-11"}];
+  for (const item of invalid) assert.deepEqual(projectBusinessArchive([fixture,item],["商业模式创新"],now),[fixture]);
+  assert.deepEqual(projectBusinessArchive([fixture,nvidia,nvidia],["商业模式创新"],now),[fixture]);
+  assert.deepEqual(projectBusinessArchive([fixture,nvidia],["商业模式创新"],Date.parse("2026-12-17T00:00:00Z")),[]);
+});
+
+test("actual pinned public archive snapshot contains two reviewed candidates; future snapshots are not forced to retain it",()=>{
  const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
  if(raw.generatedAt!=="2026-12-14T01:50:16+00:00")return;
  assert.equal(raw.articles.length,862);assert.equal(raw.qualityGate.passed,true);
  const output=projectBusinessArchive(raw.articles,["商业模式创新"],now);
- assert.equal(output.length,1);assert.equal(output[0].id,fixture.id);
+ assert.equal(output.length,2);assert.deepEqual(output.map(item=>item.id),[fixture.id,nvidia.id]);
  assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===fixture.id).length,1);
+ assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===nvidia.id).length,1);
 });
