@@ -43,8 +43,8 @@ test("signature, key, generation and exact current receipt cannot be changed",as
  await assert.rejects(verifyWebsiteResearchAuthorityProof(f.signed,{...f.challenge,sequence:4},cfg,start,now,now+60000),/challenge/);
  await assert.rejects(verifyWebsiteResearchAuthorityProof(f.signed,f.challenge,{...cfg,rawPublicKeyHex:"f".repeat(64)},start,now,now+60000));
 });
-test("actual page reader needs both independent pins, keeps proof polling separate, and is disabled",()=>{
- assert.equal(currentWebsiteResearchAuthority(),null);assert.equal(currentWebsiteResearchDeploymentPin(),null);assert.equal(currentWebsiteResearchContextEndpoint(),null);
+test("actual page reader needs both independent pins and keeps proof polling separate; outside the release window is disabled",()=>{
+ assert.equal(currentWebsiteResearchAuthority(now),null);assert.equal(currentWebsiteResearchDeploymentPin(now),null);assert.equal(currentWebsiteResearchContextEndpoint(now),null);
  const hook=readFileSync(new URL("../components/use-website-research-links.ts",import.meta.url),"utf8");
  assert.ok(hook.includes("if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey||!contextEndpoint)return"));
  assert.ok(hook.includes("window.setInterval(()=>void run(true),60_000)"));
@@ -66,14 +66,22 @@ test("inline context has independent exact HTTPS pin; no cross-origin or legacy 
 });
 
 
-test("reviewed public transport pins exact accepted endpoint and key without activating a release",()=>{
+test("reviewed public transport pins exact accepted endpoint and key, with finite release window",()=>{
  const reviewed=reviewedWebsiteResearchTransport();
  assert.deepEqual(reviewed.authority,{endpoint:"https://vciq-website-authority.jack-linjie.workers.dev/v1/website-research-authority/proof",keyId:"website-edge-20261214",rawPublicKeyHex:"e0498cb826a0877e87b6e57c7724bcfa32e9b8181697da01ba3b7c0c21bb325f"});
  assert.equal(reviewed.contextEndpoint,"https://vciq-website-authority.jack-linjie.workers.dev/v1/website-research-authority/context");
  assert.doesNotThrow(()=>validateWebsiteResearchContextEndpoint(reviewed.contextEndpoint,reviewed.authority));
- assert.equal(currentWebsiteResearchDeploymentPin(),null);
- assert.equal(currentWebsiteResearchAuthority(),null);
- assert.equal(currentWebsiteResearchContextEndpoint(),null);
+ const from=Date.parse("2026-12-14T11:44:27.768Z"),until=Date.parse("2026-12-15T10:35:52.153Z");
+ assert.equal(currentWebsiteResearchDeploymentPin(from-1),null);
+ assert.equal(currentWebsiteResearchDeploymentPin(until),null);
+ assert.equal(currentWebsiteResearchAuthority(until),null);
+ assert.equal(currentWebsiteResearchContextEndpoint(until),null);
+ assert.equal(currentWebsiteResearchDeploymentPin(Number.NaN),null);
+ assert.deepEqual(currentWebsiteResearchDeploymentPin(from),{"releaseHash":"579b5bd69806603412e37eb3c79456156cd14c4d350fa5652bcb65875304630d","ledgerHead":"4aad00063bd071c204daeff10d39e7b49771e5387822863dae66681aa8a72909","renewalKey":{"id":"bcg-first-batch-renewal-20261214","rawPublicKeyHex":"ff787de7330c774517a1caa02653af24e9aa3336d6a639eb201736b7f50dd194"}});
+ assert.deepEqual(currentWebsiteResearchAuthority(from),reviewed.authority);
+ assert.equal(currentWebsiteResearchContextEndpoint(from),reviewed.contextEndpoint);
+ const copy=currentWebsiteResearchDeploymentPin(from)!;copy.renewalKey!.rawPublicKeyHex="f".repeat(64);
+ assert.deepEqual(currentWebsiteResearchDeploymentPin(from),{"releaseHash":"579b5bd69806603412e37eb3c79456156cd14c4d350fa5652bcb65875304630d","ledgerHead":"4aad00063bd071c204daeff10d39e7b49771e5387822863dae66681aa8a72909","renewalKey":{"id":"bcg-first-batch-renewal-20261214","rawPublicKeyHex":"ff787de7330c774517a1caa02653af24e9aa3336d6a639eb201736b7f50dd194"}});
  reviewed.authority.endpoint="https://other.example.org/proof";
  assert.equal(reviewedWebsiteResearchTransport().authority.endpoint,"https://vciq-website-authority.jack-linjie.workers.dev/v1/website-research-authority/proof");
  const hook=readFileSync(new URL("../components/use-website-research-links.ts",import.meta.url),"utf8");
