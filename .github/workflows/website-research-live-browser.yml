@@ -126,7 +126,8 @@ jobs:
             await navigate("business");
             const business=await until(async()=>{
             const v=await snapshot();
-            const context=responses.find(x=>x.path.endsWith("/context")&&[403,404,410].includes(x.status));
+            // Deployed authority contract returns 409 context_unavailable for a retired release.
+              const context=responses.find(x=>x.path.endsWith("/context")&&x.status===409);
             const base=responses.some(x=>x.path.endsWith("/data/website-research-links.json")&&x.status===200);
             return !v.loading&&!v.readError&&v.cards.length>0&&context&&base?{...v,context}:null;
           },"public Business hydrated, retired context refused",45000);
@@ -148,6 +149,9 @@ jobs:
             assert.ok(!rss.cards.some(x=>x.id.startsWith("website-research-")));
             assert.equal(new Set(business.cards.map(x=>x.id)).size,business.cards.length);
             console.log(JSON.stringify({browser:"anonymous hosted Chrome",retiredFirstBatchRows:0,businessCount:after.cards.length,rssVisibleCount:rss.cards.length,rssWebsiteRows:0,contextStatus:business.context.status,base200:true,proof200:false,authorityRequests:researchRequests.length,passed:true,mutation:false}));
+          } catch(error) {
+            console.error(JSON.stringify({failure:"withdrawal-acceptance",responses,researchRequestCount:researchRequests.length}));
+            throw error;
           } finally {
             if(socket)socket.close();
             child.kill();
