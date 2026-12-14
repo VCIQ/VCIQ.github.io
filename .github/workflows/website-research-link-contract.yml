@@ -7,6 +7,8 @@ on:
       - lib/website-research-release.ts
       - lib/website-research-deployment-stage.ts
       - lib/website-research-deployment.ts
+      - lib/website-research-authority.ts
+      - tests/website-research-authority.test.ts
       - components/use-website-research-links.ts
       - components/homepage-news-feed.tsx
       - tests/website-research-release.test.ts
@@ -33,6 +35,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify independent link contract and existing RSS/preference regression
-        run: node --import tsx --test tests/website-research-links.test.ts tests/website-research-writer.test.ts tests/website-research-release.test.ts tests/homepage-innovation-channel-ui.test.ts tests/automatic-rss.test.ts tests/reviewed-rss.test.ts tests/homepage-recommendation.test.ts
+        run: node --import tsx --test tests/website-research-links.test.ts tests/website-research-writer.test.ts tests/website-research-release.test.ts tests/website-research-authority.test.ts tests/homepage-innovation-channel-ui.test.ts tests/automatic-rss.test.ts tests/reviewed-rss.test.ts tests/homepage-recommendation.test.ts
       - name: Type-check project
         run: npx tsc --noEmit

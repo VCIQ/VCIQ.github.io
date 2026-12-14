@@ -1,63 +1,93 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {currentWebsiteResearchDeploymentPin} from "@/lib/website-research-deployment";
+import {currentWebsiteResearchDeploymentPin,currentWebsiteResearchAuthority} from "@/lib/website-research-deployment";
 import type {WebsiteResearchVisibleRow,WebsiteResearchRenewalFloor} from "@/lib/website-research-release";
+import type {WebsiteResearchAuthorityBinding} from "@/lib/website-research-authority";
 const EMPTY:WebsiteResearchVisibleRow[]=[];
-// Visibility can change while awaiting network/crypto work. Re-read it through
-// a function rather than relying on control-flow narrowing across the await.
 const pageVisible=()=>document.visibilityState!=="hidden";
-async function bounded(path:string,limit:number,signal:AbortSignal){
- const response=await fetch(path,{cache:"no-store",redirect:"error",signal});
+async function bounded(path:string,limit:number,signal:AbortSignal,body?:string){
+ const response=await fetch(path,{cache:"no-store",redirect:"error",credentials:"omit",signal,...(body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body})});
  if(!response.ok||!response.body||Number(response.headers.get("content-length")??0)>limit)throw Error("website_release_read");
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error("website_release_size");}chunks.push(value);}}finally{reader.releaseLock();}
  const out=new Uint8Array(size);let i=0;for(const chunk of chunks){out.set(chunk,i);i+=chunk.length;}return out;
 }
+const decode=(raw:Uint8Array)=>JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
 export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],nowMs:number|null){
  const [rows,setRows]=useState<WebsiteResearchVisibleRow[]>(EMPTY);
  const floor=useRef<{releaseHash:string;value:WebsiteResearchRenewalFloor}|null>(null);
- const pin=currentWebsiteResearchDeploymentPin();
+ const pin=currentWebsiteResearchDeploymentPin(),authority=currentWebsiteResearchAuthority();
  const releaseHash=pin?.releaseHash,ledgerHead=pin?.ledgerHead;
  const keyId=pin?.renewalKey?.id,rawPublicKeyHex=pin?.renewalKey?.rawPublicKeyHex;
+ const authorityEndpoint=authority?.endpoint,authorityKeyId=authority?.keyId,authorityKey=authority?.rawPublicKeyHex;
  useEffect(()=>{
    if(!active||!releaseHash||!ledgerHead)return;
-   const abort=new AbortController();let inFlight=false;
-   const clear=()=>setRows(EMPTY);
-   const refresh=async()=>{
-     if(inFlight||abort.signal.aborted||!pageVisible())return;
-     inFlight=true;clear();const request=new AbortController();
-     const cancel=()=>request.abort();abort.signal.addEventListener("abort",cancel,{once:true});
+   if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey)return;
+   const config={endpoint:authorityEndpoint,keyId:authorityKeyId,rawPublicKeyHex:authorityKey};
+   const currentPin={releaseHash,ledgerHead,renewalKey:{id:keyId,rawPublicKeyHex}};
+   const abort=new AbortController();
+   let inFlight=false,deadlineTimer:number|undefined,epoch=0;
+   let cached:{rows:WebsiteResearchVisibleRow[];binding:WebsiteResearchAuthorityBinding;receiptUntil:number}|null=null;
+   const clear=()=>{if(deadlineTimer!==undefined)window.clearTimeout(deadlineTimer);deadlineTimer=undefined;setRows(EMPTY);};
+   const invalidate=()=>{epoch+=1;cached=null;clear();};
+   const show=(next:WebsiteResearchVisibleRow[],until:number)=>{
+     if(deadlineTimer!==undefined)window.clearTimeout(deadlineTimer);
+     const at=Date.now();
+     const live=next.map(r=>({...r,expiresAt:Math.min(r.expiresAt,until)})).filter(r=>r.expiresAt>at);
+     setRows(live.length?live:EMPTY);
+     if(live.length)deadlineTimer=window.setTimeout(clear,Math.max(0,Math.min(...live.map(r=>r.expiresAt))-at));
+   };
+   const prove=async(binding:WebsiteResearchAuthorityBinding,receiptUntil:number,signal:AbortSignal)=>{
+     const lib=await import("@/lib/website-research-authority");
+     lib.validateWebsiteResearchAuthorityConfig(config);
+     const challenge=lib.newWebsiteResearchAuthorityChallenge(binding),started=Date.now();
+     const raw=await bounded(config.endpoint,16*1024,signal,JSON.stringify(challenge));
+     return lib.verifyWebsiteResearchAuthorityProof(decode(raw),challenge,config,started,Date.now(),receiptUntil);
+   };
+   const run=async(full:boolean)=>{
+     if(inFlight||abort.signal.aborted||!pageVisible()||(!full&&!cached))return;
+     inFlight=true;const startedEpoch=epoch;
+     const request=new AbortController(),cancel=()=>request.abort();
+     abort.signal.addEventListener("abort",cancel,{once:true});
      const timeout=window.setTimeout(cancel,15000);
      try{
-       const [lib,raw,archive,automatic,reviewed,renewalRaw]=await Promise.all([
-         import("@/lib/website-research-release"),
-         bounded("/data/website-research-links.json",2*1024*1024,request.signal),
-         bounded("/data/articles.json",8*1024*1024,request.signal),
-         bounded("/data/automatic-rss.json",2*1024*1024,request.signal),
-         bounded("/data/reviewed-rss.json",2*1024*1024,request.signal),
-         keyId&&rawPublicKeyHex?bounded("/data/website-research-context.json",64*1024,request.signal):Promise.resolve(null),
-       ]);
-       const release=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
-       const currentPin={releaseHash,ledgerHead,...(keyId&&rawPublicKeyHex?{renewalKey:{id:keyId,rawPublicKeyHex}}:{})};
-       const receipt=renewalRaw?JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(renewalRaw)):undefined;
-       const previous=floor.current?.releaseHash===releaseHash?floor.current.value:undefined;
-       const at=Date.now();
-       const next=await lib.verifyWebsiteResearchDeployment(release,currentPin,{archive,automatic,reviewed},tracks,at,receipt,previous);
-       const checked=receipt?await lib.verifyWebsiteResearchRenewal(receipt,currentPin,release,at,previous):null;
-       if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible()){
-         if(checked)floor.current={releaseHash,value:{sequence:checked.receipt.sequence,receiptHash:checked.receiptHash}};
-         setRows(next);
+       if(full){
+         // Heavy reads occur at the ordinary minute cadence, not every proof poll.
+         clear();cached=null;
+         const [lib,proofLib,raw,archive,automatic,reviewed,renewalRaw]=await Promise.all([
+           import("@/lib/website-research-release"),import("@/lib/website-research-authority"),
+           bounded("/data/website-research-links.json",2*1024*1024,request.signal),
+           bounded("/data/articles.json",8*1024*1024,request.signal),
+           bounded("/data/automatic-rss.json",2*1024*1024,request.signal),
+           bounded("/data/reviewed-rss.json",2*1024*1024,request.signal),
+           bounded("/data/website-research-context.json",64*1024,request.signal)
+         ]);
+         const release=decode(raw),receipt=decode(renewalRaw);
+         const previous=floor.current?.releaseHash===releaseHash?floor.current.value:undefined;
+         const at=Date.now(),next=await lib.verifyWebsiteResearchDeployment(release,currentPin,{archive,automatic,reviewed},tracks,at,receipt,previous);
+         const checked=await lib.verifyWebsiteResearchRenewal(receipt,currentPin,release,at,previous);
+         const binding=await proofLib.websiteResearchAuthorityBinding(currentPin,{sequence:checked.receipt.sequence,receiptHash:checked.receiptHash},renewalRaw);
+         const proof=await prove(binding,checked.expiresAt,request.signal);
+         if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible()&&startedEpoch===epoch){
+           floor.current={releaseHash,value:{sequence:checked.receipt.sequence,receiptHash:checked.receiptHash}};
+           cached={rows:next,binding,receiptUntil:checked.expiresAt};show(next,proof.expiresAt);
+         }
+       }else{
+         const prior=cached!;
+         const proof=await prove(prior.binding,prior.receiptUntil,request.signal);
+         if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible()&&startedEpoch===epoch&&cached===prior)show(prior.rows,proof.expiresAt);
        }
-     }catch{if(!abort.signal.aborted)clear();}
+     }catch{if(!abort.signal.aborted)invalidate();}
      finally{window.clearTimeout(timeout);abort.signal.removeEventListener("abort",cancel);inFlight=false;}
    };
-   const resume=()=>{clear();void refresh();};
-   const visibility=()=>{clear();if(pageVisible())void refresh();};
-   void refresh();const timer=window.setInterval(()=>void refresh(),60_000);
+   const resume=()=>{invalidate();void run(true);};
+   const visibility=()=>{invalidate();if(pageVisible())void run(true);};
+   void run(true);
+   const timer=window.setInterval(()=>void run(true),60_000);
+   const proofTimer=window.setInterval(()=>void run(false),20_000);
    window.addEventListener("focus",resume);document.addEventListener("visibilitychange",visibility);
-   return()=>{abort.abort();window.clearInterval(timer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
- },[active,tracks,releaseHash,ledgerHead,keyId,rawPublicKeyHex]);
- // Default-disabled route makes no network request and never displays a seed.
- if(!active||!pin||nowMs===null||rows.length===0)return EMPTY;
+   return()=>{abort.abort();if(deadlineTimer!==undefined)window.clearTimeout(deadlineTimer);window.clearInterval(timer);window.clearInterval(proofTimer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
+ },[active,tracks,releaseHash,ledgerHead,keyId,rawPublicKeyHex,authorityEndpoint,authorityKeyId,authorityKey]);
+ if(!active||!pin||!authority||nowMs===null||rows.length===0)return EMPTY;
  return rows.filter(x=>nowMs<x.expiresAt&&tracks.includes(x.event.sector));
 }
