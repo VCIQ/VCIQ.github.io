@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash,generateKeyPairSync,sign} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {newWebsiteResearchAuthorityChallenge,websiteResearchAuthorityBinding,verifyWebsiteResearchAuthorityProof,type WebsiteResearchAuthorityProof} from "../lib/website-research-authority";
-import {currentWebsiteResearchAuthority,currentWebsiteResearchDeploymentPin} from "../lib/website-research-deployment";
+import {newWebsiteResearchAuthorityChallenge,websiteResearchAuthorityBinding,verifyWebsiteResearchAuthorityProof,validateWebsiteResearchContextEndpoint,type WebsiteResearchAuthorityProof} from "../lib/website-research-authority";
+import {currentWebsiteResearchAuthority,currentWebsiteResearchDeploymentPin,currentWebsiteResearchContextEndpoint} from "../lib/website-research-deployment";
 const now=Date.parse("2026-12-14T02:30:00.000Z"),start=now-500;
 const {privateKey,publicKey}=generateKeyPairSync("ed25519");
 const cfg={endpoint:"https://authority.example.org/api/proof",keyId:"fixture",rawPublicKeyHex:Buffer.from(publicKey.export({format:"jwk"}).x!,"base64url").toString("hex")};
@@ -44,11 +44,23 @@ test("signature, key, generation and exact current receipt cannot be changed",as
  await assert.rejects(verifyWebsiteResearchAuthorityProof(f.signed,f.challenge,{...cfg,rawPublicKeyHex:"f".repeat(64)},start,now,now+60000));
 });
 test("actual page reader needs both independent pins, keeps proof polling separate, and is disabled",()=>{
- assert.equal(currentWebsiteResearchAuthority(),null);assert.equal(currentWebsiteResearchDeploymentPin(),null);
+ assert.equal(currentWebsiteResearchAuthority(),null);assert.equal(currentWebsiteResearchDeploymentPin(),null);assert.equal(currentWebsiteResearchContextEndpoint(),null);
  const hook=readFileSync(new URL("../components/use-website-research-links.ts",import.meta.url),"utf8");
- assert.ok(hook.includes("if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey)return"));
+ assert.ok(hook.includes("if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey||!contextEndpoint)return"));
  assert.ok(hook.includes("window.setInterval(()=>void run(true),60_000)"));
  assert.ok(hook.includes("window.setInterval(()=>void run(false),20_000)"));
  assert.ok(hook.includes("newWebsiteResearchAuthorityChallenge(binding)"));assert.ok(hook.includes("websiteResearchAuthorityBinding("));
  assert.ok(hook.includes('credentials:"omit"'));assert.ok(!hook.includes("localStorage"));
+});
+
+test("inline context has independent exact HTTPS pin; no cross-origin or legacy fallback",()=>{
+ const proof={...cfg,endpoint:"https://authority.example.org/v1/website-research-authority/proof"};
+ const endpoint="https://authority.example.org/v1/website-research-authority/context";
+ assert.doesNotThrow(()=>validateWebsiteResearchContextEndpoint(endpoint,proof));
+ for(const candidate of [endpoint+"?x=1",endpoint+"#",endpoint+"/",endpoint.replace("https:","http:"),endpoint.replace("authority.example.org","other.example.org"),endpoint.replace("authority.example.org","user@authority.example.org"),endpoint.replace("authority.example.org","authority.example.org:8443"),endpoint.replace("/context","/proof"),"/data/website-research-context.json",endpoint.replace("/context","/../website-research-authority/context")])assert.throws(()=>validateWebsiteResearchContextEndpoint(candidate,proof));
+ assert.throws(()=>validateWebsiteResearchContextEndpoint(endpoint,cfg));
+ const hook=readFileSync(new URL("../components/use-website-research-links.ts",import.meta.url),"utf8");
+ assert.ok(hook.indexOf("validateWebsiteResearchContextEndpoint(contextEndpoint,config)")<hook.indexOf("bounded(contextEndpoint,64*1024,request.signal)"));
+ assert.ok(!hook.includes("/data/website-research-context.json"));
+ for(const required of ['cache:"no-store"','redirect:"error"','credentials:"omit"','referrerPolicy:"no-referrer"','verifyWebsiteResearchDeployment(release,currentPin,{archive,automatic,reviewed}', 'verifyWebsiteResearchRenewal(receipt,currentPin','websiteResearchAuthorityBinding(currentPin','await prove(binding'])assert.ok(hook.includes(required),required);
 });
