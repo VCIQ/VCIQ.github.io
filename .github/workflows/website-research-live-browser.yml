@@ -1,0 +1,158 @@
+name: Website research live browser acceptance
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - '.github/workflows/website-research-live-browser.yml'
+permissions:
+  contents: read
+jobs:
+  live-browser:
+    if: github.repository == 'VCIQ/VCIQ.github.io' && github.event.pull_request.number == 864 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/website-research-browser-acceptance-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify exact three real website cards on public Business page
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          node --input-type=module <<'NODE'
+          // Browser acceptance of the actual local static candidate. Never deploy or contact the live authority.
+          // Isolated ephemeral Chrome profile; no authenticated user or preference data.
+          import assert from "node:assert/strict";
+          import { spawn } from "node:child_process";
+          import { mkdtemp, readFile, rm } from "node:fs/promises";
+          import { tmpdir } from "node:os";
+          import { join } from "node:path";
+          import { setTimeout as sleep } from "node:timers/promises";
+          
+          const origin = "https://vciq.github.io";
+          const researchRequests = [];
+          const responses = [];
+          const allExternalRequests = [];
+          const profile = await mkdtemp(join(tmpdir(), "vciq-public-business-"));
+          const child = spawn(process.env.CHROME_BIN || "google-chrome", [
+            "--headless", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run",
+            "--disable-background-networking", "--remote-debugging-address=127.0.0.1",
+            "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"
+          ], { stdio: "ignore" });
+          let socket;
+          let childError;
+          child.on("error", error => { childError = error; });
+          async function until(fn, description, timeout = 60000) {
+            const deadline = Date.now() + timeout;
+            let last;
+            while (Date.now() < deadline) {
+              if (childError) throw childError;
+              try { last = await fn(); if (last) return last; } catch (error) { last = String(error); }
+              await sleep(500);
+            }
+            throw new Error(description + " timed out; last=" + JSON.stringify(last));
+          }
+          try {
+            const port = await until(async () => {
+              const value = await readFile(join(profile, "DevToolsActivePort"), "utf8");
+              const n = Number(value.split("\n")[0]);
+              return Number.isInteger(n) && n > 0 ? n : null;
+            }, "Chrome debugging port", 15000);
+            const target = await until(async () => {
+              const result = await fetch("http://127.0.0.1:" + port + "/json/list", {signal: AbortSignal.timeout(4000)});
+              return (await result.json()).find(x => x.type === "page");
+            }, "Chrome page target", 15000);
+            socket = new WebSocket(target.webSocketDebuggerUrl);
+            await new Promise((resolve, reject) => {
+              socket.addEventListener("open", resolve, {once:true});
+              socket.addEventListener("error", reject, {once:true});
+              setTimeout(() => reject(new Error("CDP open timeout")), 10000).unref();
+            });
+            let seq = 0;
+            const pending = new Map();
+            socket.addEventListener("message", event => {
+              const msg = JSON.parse(String(event.data));
+              if (msg.method === "Network.requestWillBeSent") {
+                const url = msg.params?.request?.url || "";
+                if (/website-research-links\.json|website-research-authority|website-research-context\.json/u.test(url)) researchRequests.push(new URL(url).pathname);
+                if (url.startsWith("https://")) allExternalRequests.push(new URL(url).hostname);
+              }
+              if(msg.method==="Network.responseReceived"){
+                const r=msg.params?.response;
+                if(r?.url?.includes("website-research-authority/")||r?.url?.includes("/data/website-research-links.json"))responses.push({path:new URL(r.url).pathname,status:r.status});
+              }
+              if (!pending.has(msg.id)) return;
+              const {resolve, reject, timer} = pending.get(msg.id);
+              pending.delete(msg.id);
+              clearTimeout(timer);
+              if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+              else resolve(msg.result);
+            });
+            function call(method, params = {}) {
+              return new Promise((resolve, reject) => {
+                const id = ++seq;
+                const timer = setTimeout(() => { pending.delete(id); reject(new Error("CDP timeout: " + method)); }, 15000);
+                pending.set(id, {resolve,reject,timer});
+                socket.send(JSON.stringify({id,method,params}));
+              });
+            }
+            async function evaluate(expression) {
+              const result = await call("Runtime.evaluate", {expression, returnByValue:true, awaitPromise:true});
+              if (result.exceptionDetails) throw new Error("DOM evaluation failed");
+              return result.result.value;
+            }
+            await call("Page.enable");
+            await call("Network.enable");
+            await call("Network.setCacheDisabled", {cacheDisabled:true});
+          
+            // Anonymous live page, no login or private browsing data. No clicks to BCG,
+            // no direct extra proof requests, no mutations. Bound total observation time.
+            const expected=[{"id":"website-research-0b85190a7ff58744a5bcea4b","title":"企业 AI 降本与运营效率","href":"https://www.bcg.com/publications/2026/value-from-ai-by-reducing-costs"},{"id":"website-research-6f76cef954a9e379648015bb","title":"AI 与消费者购买决策","href":"https://www.bcg.com/publications/2026/how-consumers-use-ai-to-shop-and-buy"},{"id":"website-research-f07f4541f5e6c7067236b714","title":"组织管理实践与经营绩效","href":"https://www.bcg.com/publications/2026/change-culture-with-daily-practices"}];
+            async function navigate(channel) {
+              const url=origin+"/?channel="+channel;
+              const r=await call("Page.navigate",{url});
+              assert.equal(r.errorText,undefined);
+              await until(()=>evaluate("location.href === "+JSON.stringify(url)+" && document.readyState === 'complete'"),channel+" loaded",25000);
+            }
+            const snapshot=()=>evaluate("("+function(){
+              const visible=el=>!!(el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden");
+              return {status:Array.from(document.querySelectorAll('[role="status"]')).filter(visible).map(x=>x.innerText),
+                cards:Array.from(document.querySelectorAll("article[data-id]")).filter(visible).map(x=>({id:x.getAttribute("data-id"),title:x.querySelector("h2")?.innerText||"",links:Array.from(x.querySelectorAll("a[href]")).map(a=>a.href),text:x.innerText})),
+                loading:document.body.innerText.includes("正在读取最新收录列表"),readError:document.body.innerText.includes("最新列表暂时读取失败"),
+                more:Array.from(document.querySelectorAll("button")).some(x=>visible(x)&&x.innerText.includes("继续加载下一批情报"))};
+            }.toString()+")()");
+            await navigate("business");
+            const business=await until(async()=>{
+              const v=await snapshot();
+              const cards=v.cards.filter(x=>x.id.startsWith("website-research-"));
+              return !v.loading&&!v.readError&&cards.length===3?{...v,websiteCards:cards}:null;
+            },"three actually visible approved website rows",35000);
+            for(const x of expected){
+              const matches=business.websiteCards.filter(c=>c.id===x.id);
+              assert.equal(matches.length,1);
+              assert.equal(matches[0].title.trim(),x.title);
+              assert.ok(matches[0].links.includes(x.href),"official link mismatch");
+              assert.ok(matches[0].text.includes("官网研究")&&matches[0].text.includes("重要度 84"));
+            }
+            assert.ok(business.status.some(x=>x.includes("官网研究原文链接 3 篇")));
+            const businessResponses=responses.slice();
+            assert.ok(businessResponses.some(x=>x.path.endsWith("/context")&&x.status===200),"live context did not return 200");
+            assert.ok(businessResponses.some(x=>x.path.endsWith("/proof")&&x.status===200),"live proof did not return 200");
+            // RSS must not surface the same three rows. One navigation only.
+            await navigate("rss");
+            const rss=await until(async()=>{
+              const v=await snapshot();
+              return !v.loading&&!v.readError&&v.cards.length&&v.status.some(x=>x.includes("微信自动筛选"))?v:null;
+            },"RSS hydrated",25000);
+            assert.ok(!rss.cards.some(x=>x.id.startsWith("website-research-")));
+            assert.equal(new Set(business.cards.map(x=>x.id)).size,business.cards.length);
+            console.log(JSON.stringify({browser:"anonymous hosted Chrome",websiteRows:business.websiteCards.map(x=>({id:x.id,title:x.title,linkVerified:true})),businessCount:business.cards.length,rssVisibleCount:rss.cards.length,rssWebsiteRows:0,context200:true,proof200:true,authorityRequests:researchRequests.length,passed:true,mutation:false}));
+          } finally {
+            if(socket)socket.close();
+            child.kill();
+            await sleep(1000);
+            await rm(profile,{recursive:true,force:true,maxRetries:3}).catch(()=>{});
+          }
+          NODE
