@@ -39,7 +39,8 @@ import {
   globalInnovationInvestors,
   investorEvidenceRecords,
 } from "@/lib/innovation-investor-research";
-import { homepageMaterialUrl } from "@/lib/homepage-event-identity";
+import { excludeDisplayedHomepageEvents, homepageMaterialUrl } from "@/lib/homepage-event-identity";
+import { projectBusinessArchive } from "@/lib/business-archive-projection";
 import { mergePriorityCandidates } from "@/lib/priority-intelligence";
 import { isReviewedRssArticle, parseReviewedRssFeed } from "@/lib/reviewed-rss";
 import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle } from "@/lib/automatic-rss";
@@ -182,9 +183,16 @@ const investorFirstPaint = activeArticles.filter((item) =>
 const websiteRssFirstPaint = projectOfficialWebsiteRss(
   activeArticles, rssChannelItems.map(rssChannelItemToArticle), rssTracks, Date.parse(snapshot.generatedAt),
 );
+const businessArchiveFirstPaint = excludeDisplayedHomepageEvents(
+  projectBusinessArchive(activeArticles, rssTracks, Date.parse(snapshot.generatedAt)),
+  [...rssChannelItems.map(rssChannelItemToArticle), ...websiteRssFirstPaint],
+);
 const initialArticles: LiveIntelligenceEvent[] = mergePriorityCandidates(
-  mergePriorityCandidates(rankedFirstPaint, investorFirstPaint),
-  websiteRssFirstPaint,
+  mergePriorityCandidates(
+    mergePriorityCandidates(rankedFirstPaint, investorFirstPaint),
+    websiteRssFirstPaint,
+  ),
+  businessArchiveFirstPaint,
 ).map(compactHomepageArticle);
 
 function marketSourceCount(market: "中国" | "美国") {

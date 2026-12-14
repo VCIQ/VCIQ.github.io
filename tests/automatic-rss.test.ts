@@ -143,7 +143,7 @@ test("business channel uses only selected RSS metadata, shares original identity
   assert.throws(() => parseAutomaticRssFeed(automatic([item("bad", {track: "商业", innovation: true})]), tracks));
   const component = readFileSync(new URL("../components/homepage-news-feed.tsx", import.meta.url), "utf8");
   assert.match(component, /\{ id: "rss", label: "RSS" \},\s*\{ id: "business", label: "商业" \}/u);
-  assert.match(component, /channelId === "business"\) return isBusinessRssArticle\(item\)/u);
+  assert.match(component, /channelId === "business"\) return isBusinessRssArticle\(item\) \|\| businessArchiveIds\.has\(item\.id\)/u);
   assert.match(component, /useRssChannel\(initialRssChannel, rssTracks, channel === "rss" \|\| channel === "innovation" \|\| channel === "business"\)/u);
 });
 
