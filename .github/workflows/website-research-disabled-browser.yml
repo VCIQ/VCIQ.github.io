@@ -1,0 +1,49 @@
+name: Website research disabled browser acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-website-research-disabled-browser.mjs'
+      - '.github/workflows/website-research-disabled-browser.yml'
+permissions:
+  contents: read
+jobs:
+  candidate-browser:
+    if: github.repository == 'VCIQ/VCIQ.github.io' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/website-research-browser-acceptance-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Ensure the candidate is the reviewed frontend plus test-only files
+        run: |
+          git diff --quiet 73c5b4a77047d056761eedd1329c5b7c20c0ba93 HEAD -- . ':(exclude)scripts/verify-website-research-disabled-browser.mjs' ':(exclude).github/workflows/website-research-disabled-browser.yml'
+      - run: npm ci
+      - run: python tools/enrich_tracking_snapshot.py
+      - name: Build actual static candidate, never publish
+        run: npm run build:pages
+      - name: Check real local Business and RSS browser, no live authority requests
+        env:
+          REVIEWED_CANDIDATE_SHA: '73c5b4a77047d056761eedd1329c5b7c20c0ba93'
+        run: |
+          set -euo pipefail
+          test -f out/index.html
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          python -m http.server 18763 --bind 127.0.0.1 --directory out > /tmp/website-research-browser-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18763/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          CHROME_BIN="$CHROME_BIN" node scripts/verify-website-research-disabled-browser.mjs
