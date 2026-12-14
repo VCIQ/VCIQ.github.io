@@ -15,7 +15,7 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
  const pin=currentWebsiteResearchDeploymentPin();
  const releaseHash=pin?.releaseHash,ledgerHead=pin?.ledgerHead;
  useEffect(()=>{
-   if(!active||!releaseHash||!ledgerHead){setRows(EMPTY);return;}
+   if(!active||!releaseHash||!ledgerHead)return;
    const abort=new AbortController();let inFlight=false;
    const clear=()=>setRows(EMPTY);
    const refresh=async()=>{
@@ -44,6 +44,6 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
    return()=>{abort.abort();window.clearInterval(timer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
  },[active,tracks,releaseHash,ledgerHead]);
  // Default-disabled route makes no network request and never displays a seed.
- if(!active||!pin||nowMs===null)return EMPTY;
+ if(!active||!pin||nowMs===null||rows.length===0)return EMPTY;
  return rows.filter(x=>nowMs<x.expiresAt&&tracks.includes(x.event.sector));
 }
