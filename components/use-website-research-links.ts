@@ -1,12 +1,12 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {currentWebsiteResearchDeploymentPin,currentWebsiteResearchAuthority} from "@/lib/website-research-deployment";
+import {currentWebsiteResearchDeploymentPin,currentWebsiteResearchAuthority,currentWebsiteResearchContextEndpoint} from "@/lib/website-research-deployment";
 import type {WebsiteResearchVisibleRow,WebsiteResearchRenewalFloor} from "@/lib/website-research-release";
 import type {WebsiteResearchAuthorityBinding} from "@/lib/website-research-authority";
 const EMPTY:WebsiteResearchVisibleRow[]=[];
 const pageVisible=()=>document.visibilityState!=="hidden";
 async function bounded(path:string,limit:number,signal:AbortSignal,body?:string){
- const response=await fetch(path,{cache:"no-store",redirect:"error",credentials:"omit",signal,...(body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body})});
+ const response=await fetch(path,{cache:"no-store",redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",mode:"cors",signal,...(body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body})});
  if(!response.ok||!response.body||Number(response.headers.get("content-length")??0)>limit)throw Error("website_release_read");
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error("website_release_size");}chunks.push(value);}}finally{reader.releaseLock();}
@@ -17,12 +17,13 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
  const [rows,setRows]=useState<WebsiteResearchVisibleRow[]>(EMPTY);
  const floor=useRef<{releaseHash:string;value:WebsiteResearchRenewalFloor}|null>(null);
  const pin=currentWebsiteResearchDeploymentPin(),authority=currentWebsiteResearchAuthority();
+ const contextEndpoint=currentWebsiteResearchContextEndpoint();
  const releaseHash=pin?.releaseHash,ledgerHead=pin?.ledgerHead;
  const keyId=pin?.renewalKey?.id,rawPublicKeyHex=pin?.renewalKey?.rawPublicKeyHex;
  const authorityEndpoint=authority?.endpoint,authorityKeyId=authority?.keyId,authorityKey=authority?.rawPublicKeyHex;
  useEffect(()=>{
    if(!active||!releaseHash||!ledgerHead)return;
-   if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey)return;
+   if(!keyId||!rawPublicKeyHex||!authorityEndpoint||!authorityKeyId||!authorityKey||!contextEndpoint)return;
    const config={endpoint:authorityEndpoint,keyId:authorityKeyId,rawPublicKeyHex:authorityKey};
    const currentPin={releaseHash,ledgerHead,renewalKey:{id:keyId,rawPublicKeyHex}};
    const abort=new AbortController();
@@ -54,13 +55,15 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
        if(full){
          // Heavy reads occur at the ordinary minute cadence, not every proof poll.
          clear();cached=null;
-         const [lib,proofLib,raw,archive,automatic,reviewed,renewalRaw]=await Promise.all([
-           import("@/lib/website-research-release"),import("@/lib/website-research-authority"),
+         const proofLib=await import("@/lib/website-research-authority");
+         proofLib.validateWebsiteResearchContextEndpoint(contextEndpoint,config);
+         const [lib,raw,archive,automatic,reviewed,renewalRaw]=await Promise.all([
+           import("@/lib/website-research-release"),
            bounded("/data/website-research-links.json",2*1024*1024,request.signal),
            bounded("/data/articles.json",8*1024*1024,request.signal),
            bounded("/data/automatic-rss.json",2*1024*1024,request.signal),
            bounded("/data/reviewed-rss.json",2*1024*1024,request.signal),
-           bounded("/data/website-research-context.json",64*1024,request.signal)
+           bounded(contextEndpoint,64*1024,request.signal)
          ]);
          const release=decode(raw),receipt=decode(renewalRaw);
          const previous=floor.current?.releaseHash===releaseHash?floor.current.value:undefined;
@@ -87,7 +90,7 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
    const proofTimer=window.setInterval(()=>void run(false),20_000);
    window.addEventListener("focus",resume);document.addEventListener("visibilitychange",visibility);
    return()=>{abort.abort();if(deadlineTimer!==undefined)window.clearTimeout(deadlineTimer);window.clearInterval(timer);window.clearInterval(proofTimer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
- },[active,tracks,releaseHash,ledgerHead,keyId,rawPublicKeyHex,authorityEndpoint,authorityKeyId,authorityKey]);
- if(!active||!pin||!authority||nowMs===null||rows.length===0)return EMPTY;
+ },[active,tracks,releaseHash,ledgerHead,keyId,rawPublicKeyHex,authorityEndpoint,authorityKeyId,authorityKey,contextEndpoint]);
+ if(!active||!pin||!authority||!contextEndpoint||nowMs===null||rows.length===0)return EMPTY;
  return rows.filter(x=>nowMs<x.expiresAt&&tracks.includes(x.event.sector));
 }

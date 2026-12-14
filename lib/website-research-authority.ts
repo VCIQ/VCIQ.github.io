@@ -47,3 +47,10 @@ export async function verifyWebsiteResearchAuthorityProof(value:unknown,challeng
  if(!await crypto.subtle.verify({name:"Ed25519"},key,hex(envelope.signatureHex,64),await websiteResearchAuthoritySigningBytes(r as unknown as WebsiteResearchAuthorityProof)))throw Error("website_authority_signature");
  return {expiresAt:until,generation:r.generation as number};
 }
+
+/** Independently reviewed context pin, on the same origin as the fixed proof route. */
+export function validateWebsiteResearchContextEndpoint(endpoint:string,config:WebsiteResearchAuthorityConfig){
+ validateWebsiteResearchAuthorityConfig(config);
+ const u=new URL(endpoint),proof=new URL(config.endpoint);
+ if(u.protocol!=="https:"||u.href!==endpoint||u.username||u.password||u.port||u.search||u.hash||endpoint.includes("#")||endpoint.includes("?")||config.endpoint.includes("#")||config.endpoint.includes("?")||proof.pathname!=="/v1/website-research-authority/proof"||u.origin!==proof.origin||u.pathname!=="/v1/website-research-authority/context")throw Error("website_context_endpoint");
+}
