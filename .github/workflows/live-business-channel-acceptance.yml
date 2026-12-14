@@ -1,0 +1,25 @@
+name: Live commercial channel acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-live-business-channel.mjs'
+      - '.github/workflows/live-business-channel-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    if: github.repository == 'VCIQ/VCIQ.github.io' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/business-archive-nvidia-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify actual public Business and RSS channels
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/verify-live-business-channel.mjs
