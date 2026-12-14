@@ -70,7 +70,7 @@ test("homepage removes the legacy WeChat lead section while retaining RSS channe
   assert.match(component, /useRssChannel\(initialRssChannel, rssTracks,/u);
   assert.match(component, /innovationRssChannelArticles\(standardBase, reviewedRss\.snapshot\.items\)/u);
   assert.match(component, /channel === "rss" \? rssArticles : channel === "business" \? businessArticles/u);
-  assert.match(component, /\[\.\.\.rssArticles, \.\.\.websiteResearchArticles\]/u);
+  assert.match(component, /\[\s*\.\.\.rssArticles,\s*\.\.\.websiteResearchArticles\s*\]/u);
   assert.match(component, /useWebsiteResearchLinks\(channel === "business", rssTracks, clockMs\)/u);
   assert.match(page, /initialRssChannel=\{rssChannelBootstrap\(reviewedRssFeed, automaticRssFeed\)\}/u);
 });
