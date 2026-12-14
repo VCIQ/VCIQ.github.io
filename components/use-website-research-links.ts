@@ -1,7 +1,7 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {currentWebsiteResearchDeploymentPin} from "@/lib/website-research-deployment";
-import type {WebsiteResearchVisibleRow} from "@/lib/website-research-release";
+import type {WebsiteResearchVisibleRow,WebsiteResearchRenewalFloor} from "@/lib/website-research-release";
 const EMPTY:WebsiteResearchVisibleRow[]=[];
 // Visibility can change while awaiting network/crypto work. Re-read it through
 // a function rather than relying on control-flow narrowing across the await.
@@ -15,8 +15,10 @@ async function bounded(path:string,limit:number,signal:AbortSignal){
 }
 export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],nowMs:number|null){
  const [rows,setRows]=useState<WebsiteResearchVisibleRow[]>(EMPTY);
+ const floor=useRef<{releaseHash:string;value:WebsiteResearchRenewalFloor}|null>(null);
  const pin=currentWebsiteResearchDeploymentPin();
  const releaseHash=pin?.releaseHash,ledgerHead=pin?.ledgerHead;
+ const keyId=pin?.renewalKey?.id,rawPublicKeyHex=pin?.renewalKey?.rawPublicKeyHex;
  useEffect(()=>{
    if(!active||!releaseHash||!ledgerHead)return;
    const abort=new AbortController();let inFlight=false;
@@ -27,16 +29,25 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
      const cancel=()=>request.abort();abort.signal.addEventListener("abort",cancel,{once:true});
      const timeout=window.setTimeout(cancel,15000);
      try{
-       const [lib,raw,archive,automatic,reviewed]=await Promise.all([
+       const [lib,raw,archive,automatic,reviewed,renewalRaw]=await Promise.all([
          import("@/lib/website-research-release"),
          bounded("/data/website-research-links.json",2*1024*1024,request.signal),
          bounded("/data/articles.json",8*1024*1024,request.signal),
          bounded("/data/automatic-rss.json",2*1024*1024,request.signal),
          bounded("/data/reviewed-rss.json",2*1024*1024,request.signal),
+         keyId&&rawPublicKeyHex?bounded("/data/website-research-context.json",64*1024,request.signal):Promise.resolve(null),
        ]);
        const release=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
-       const next=await lib.verifyWebsiteResearchDeployment(release,{releaseHash,ledgerHead},{archive,automatic,reviewed},tracks,Date.now());
-       if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible())setRows(next);
+       const currentPin={releaseHash,ledgerHead,...(keyId&&rawPublicKeyHex?{renewalKey:{id:keyId,rawPublicKeyHex}}:{})};
+       const receipt=renewalRaw?JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(renewalRaw)):undefined;
+       const previous=floor.current?.releaseHash===releaseHash?floor.current.value:undefined;
+       const at=Date.now();
+       const next=await lib.verifyWebsiteResearchDeployment(release,currentPin,{archive,automatic,reviewed},tracks,at,receipt,previous);
+       const checked=receipt?await lib.verifyWebsiteResearchRenewal(receipt,currentPin,release,at,previous):null;
+       if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible()){
+         if(checked)floor.current={releaseHash,value:{sequence:checked.receipt.sequence,receiptHash:checked.receiptHash}};
+         setRows(next);
+       }
      }catch{if(!abort.signal.aborted)clear();}
      finally{window.clearTimeout(timeout);abort.signal.removeEventListener("abort",cancel);inFlight=false;}
    };
@@ -45,7 +56,7 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
    void refresh();const timer=window.setInterval(()=>void refresh(),60_000);
    window.addEventListener("focus",resume);document.addEventListener("visibilitychange",visibility);
    return()=>{abort.abort();window.clearInterval(timer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
- },[active,tracks,releaseHash,ledgerHead]);
+ },[active,tracks,releaseHash,ledgerHead,keyId,rawPublicKeyHex]);
  // Default-disabled route makes no network request and never displays a seed.
  if(!active||!pin||nowMs===null||rows.length===0)return EMPTY;
  return rows.filter(x=>nowMs<x.expiresAt&&tracks.includes(x.event.sector));

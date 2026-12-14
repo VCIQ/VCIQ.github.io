@@ -4,8 +4,8 @@ import {generateKeyPairSync,sign} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {appendWebsiteResearchCommand,emptyWebsiteResearchJournal,commandSigningBytes,GENESIS,type OperatorConfig,type ResearchCommand,type ApproveCommand} from "../lib/website-research-writer";
 import {websiteResearchId,websiteResearchHash,websiteResearchTitleHash,WEBSITE_RESEARCH_SOURCE} from "../lib/website-research-links";
-import {prepareWebsiteResearchDeployment} from "../lib/website-research-deployment-stage";
-import {verifyWebsiteResearchDeployment,verifyWebsiteResearchContext,websiteResearchVisibleNow} from "../lib/website-research-release";
+import {prepareWebsiteResearchDeployment,prepareWebsiteResearchContextRenewal} from "../lib/website-research-deployment-stage";
+import {verifyWebsiteResearchDeployment,verifyWebsiteResearchContext,websiteResearchVisibleNow,websiteResearchContextSigningBytes,verifyWebsiteResearchRenewal} from "../lib/website-research-release";
 import {currentWebsiteResearchDeploymentPin} from "../lib/website-research-deployment";
 import {parseReviewedRssFeed} from "../lib/reviewed-rss";
 
@@ -71,4 +71,46 @@ test("homepage routes only verified website rows to business and uses existing f
  assert.ok(page.includes("dismissHomepageEvent(eventKey, item.sector)"));
  assert.ok(hook.includes("if(!active||!releaseHash||!ledgerHead)"));
  assert.ok(!hook.includes("localStorage"));
+});
+
+const renewalKeys=generateKeyPairSync("ed25519");
+const renewalKey={id:"refresh-fixture",rawPublicKeyHex:Buffer.from(renewalKeys.publicKey.export({format:"jwk"}).x!,"base64url").toString("hex")};
+const refreshedAt=now+60000,refreshUntil=new Date(refreshedAt+10*60000).toISOString();
+async function renewalFixture(){
+ const f=await fixture(),pin={...f.proposedPin,renewalKey},bytes=await snapshots([{id:"new",title:"Unrelated report",source:{url:"https://else.example.org/article/new"}}]);
+ const result=await prepareWebsiteResearchContextRenewal(f.release,pin,f.j.journal,cfg,f.j.head,bytes,tracks,refreshedAt,refreshUntil,1,renewalKeys.privateKey);
+ return {...f,pin,updatedBytes:bytes,result};
+}
+test("signed short renewal handles a changed complete snapshot without changing authorization",async()=>{
+ const f=await renewalFixture();
+ assert.equal(f.result.publish,false);assert.equal(f.result.activationAllowed,false);
+ assert.equal(f.result.signed.receipt.allowedIds.length,1);
+ await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt),/fields/);
+ const rows=await verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt,f.result.signed);
+ assert.equal(rows.length,1);assert.equal(rows[0].event.id,f.release.items[0].id);assert.equal(rows[0].expiresAt,Date.parse(refreshUntil));
+});
+test("refresh re-runs private original-title dedup and suppresses new duplicate",async()=>{
+ const f=await renewalFixture(),dup=await snapshots([{id:"duplicate",title:"Synthetic original title",source:{url:"https://else.example.org/article/dup"}}]);
+ const result=await prepareWebsiteResearchContextRenewal(f.release,f.pin,f.j.journal,cfg,f.j.head,dup,tracks,refreshedAt,refreshUntil,2,renewalKeys.privateKey);
+ assert.deepEqual(result.signed.receipt.allowedIds,[]);
+ assert.deepEqual(await verifyWebsiteResearchDeployment(f.release,f.pin,dup,tracks,refreshedAt,result.signed),[]);
+});
+test("tampered, unbound, expired and rolled-back renewal cannot authorize display",async()=>{
+ const f=await renewalFixture(),bad=structuredClone(f.result.signed);
+ bad.receipt.allowedIds=[];
+ await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt,bad),/signature/);
+ await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,Date.parse(refreshUntil),f.result.signed),/expired/);
+ const receipt={...f.result.signed.receipt,allowedIds:["website-research-"+"f".repeat(24)]};
+ const signed={receipt,signatureHex:sign(null,await websiteResearchContextSigningBytes(receipt),renewalKeys.privateKey).toString("hex")};
+ await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt,signed),/scope/);
+ await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt,f.result.signed,{sequence:2,receiptHash:"f".repeat(64)}),/rollback/);
+ const checked=await verifyWebsiteResearchRenewal(f.result.signed,f.pin,f.release,refreshedAt);
+ assert.equal((await verifyWebsiteResearchDeployment(f.release,f.pin,f.updatedBytes,tracks,refreshedAt,f.result.signed,{sequence:checked.receipt.sequence,receiptHash:checked.receiptHash})).length,1);
+});
+test("new checkpoint, wrong key, excessive expiry or different base blocks renewal preparation",async()=>{
+ const f=await renewalFixture();
+ await assert.rejects(prepareWebsiteResearchContextRenewal(f.release,f.pin,f.j.journal,cfg,GENESIS,f.updatedBytes,tracks,refreshedAt,refreshUntil,2,renewalKeys.privateKey),/scope/);
+ await assert.rejects(prepareWebsiteResearchContextRenewal(f.release,f.pin,f.j.journal,cfg,f.j.head,f.updatedBytes,tracks,refreshedAt,refreshUntil,2,privateKey),/key/);
+ await assert.rejects(prepareWebsiteResearchContextRenewal(f.release,f.pin,f.j.journal,cfg,f.j.head,f.updatedBytes,tracks,refreshedAt,new Date(refreshedAt+16*60000).toISOString(),2,renewalKeys.privateKey),/scope/);
+ await assert.rejects(prepareWebsiteResearchContextRenewal({...f.release,validUntil:"2026-12-15T00:00:00.000Z"},f.pin,f.j.journal,cfg,f.j.head,f.updatedBytes,tracks,refreshedAt,refreshUntil,2,renewalKeys.privateKey),/scope/);
 });
