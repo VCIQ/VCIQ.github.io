@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
-import { projectBusinessArchive } from "@/lib/business-archive-projection";
+import { businessArchiveLabel, projectBusinessArchive } from "@/lib/business-archive-projection";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useFavorites } from "@/components/use-favorites";
@@ -905,7 +905,7 @@ export function HomepageNewsFeed({
                         <span>{item.source.name}</span>
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
-                        {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · 计费模式分析（计划）</span> : null}
+                        {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · {businessArchiveLabel(item.id)}</span> : null}
                         {isWebsiteRss ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
                         {isWebsiteResearch ? <span>官网研究 · 原文链接 · 待交叉验证</span> : null}
                         <time dateTime={displayTime}>{isWebsiteResearch ? item.publishedAt : formatPublishedAt(displayTime, clockMs)}</time>
