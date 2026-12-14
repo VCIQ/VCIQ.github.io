@@ -1,0 +1,28 @@
+name: Website research link contract
+on:
+  pull_request:
+    paths:
+      - lib/website-research-links.ts
+      - tests/website-research-links.test.ts
+      - docs/website-research-links.md
+      - .github/workflows/website-research-link-contract.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'VCIQ/VCIQ.github.io' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Verify independent link contract and existing RSS/preference regression
+        run: node --import tsx --test tests/website-research-links.test.ts tests/automatic-rss.test.ts tests/reviewed-rss.test.ts tests/homepage-recommendation.test.ts
+      - name: Type-check project
+        run: npx tsc --noEmit
