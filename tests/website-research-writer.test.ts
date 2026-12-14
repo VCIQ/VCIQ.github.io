@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generateKeyPairSync,sign} from "node:crypto";
+import {mkdtempSync,readFileSync,writeFileSync,statSync,rmSync,existsSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join,resolve} from "node:path";
+import {spawnSync} from "node:child_process";
 import {appendWebsiteResearchCommand,stageWebsiteResearchRelease,emptyWebsiteResearchJournal,commandSigningBytes,GENESIS,type OperatorConfig,type ResearchCommand,type ApproveCommand} from "../lib/website-research-writer";
 import {websiteResearchId,websiteResearchTitleHash,projectWebsiteResearchLinks} from "../lib/website-research-links";
 import {buildHomepageFavoriteAffinityProfile} from "../lib/homepage-recommendation";
@@ -62,4 +66,38 @@ test("approved metadata update requires new signature and increments revision",a
  c.item.label="企业经营效率研究";
  const next=await appendWebsiteResearchCommand(r.journal,await signed(c),cfg,r.head,now);
  assert.equal(next.release.feed.items[0].revision,2);assert.equal(next.release.trust.approvals[0].revision,2);assert.equal(next.release.feed.items[0].label,c.item.label);assert.notEqual(next.release.feed.contentHash,r.release.feed.contentHash);
+});
+
+test("staging drops a stale publication even when the permission receipt is still valid",async()=>{
+ const command=await approve();command.evidence.expiresAt="2026-12-24T00:00:00.000Z";
+ const r=await appendWebsiteResearchCommand(emptyWebsiteResearchJournal(cfg),await signed(command),cfg,GENESIS,now);
+ const later=Date.parse("2026-12-19T00:00:00.000Z");
+ const staged=await stageWebsiteResearchRelease(r.journal,cfg,r.head,later);
+ assert.equal(staged.feed.items.length,0);assert.equal(staged.feed.generatedAt,new Date(later).toISOString());
+ assert.equal(staged.ledgerHead,r.head);
+});
+test("actual CLI journal and private stage files are atomic, restricted and non-overwriting",async()=>{
+ const dir=mkdtempSync(join(tmpdir(),"vciq-research-writer-"));
+ try{
+  const config=join(dir,"config.json"),journal=join(dir,"journal.json"),commandPath=join(dir,"signed.json"),stage=join(dir,"stage.json");
+  const wall=Date.now(),iso=(ms:number)=>new Date(ms).toISOString();
+  const cmd=await approve({issuedAt:iso(wall-60000)});
+  cmd.item.publicationDate=iso(wall-3*86400000).slice(0,10);
+  cmd.evidence.checkedAt=iso(wall-120000);cmd.evidence.expiresAt=iso(wall+86400000);
+  writeFileSync(config,JSON.stringify(cfg),{mode:0o600});writeFileSync(commandPath,JSON.stringify(await signed(cmd)),{mode:0o600});
+  const invoke=(...args:string[])=>spawnSync(process.execPath,["--import","tsx",resolve("scripts/website-research-writer.ts"),...args],{encoding:"utf8",timeout:20000});
+  const first=invoke("apply",config,journal,GENESIS,commandPath);
+  assert.equal(first.status,0,first.stderr);const receipt=JSON.parse(first.stdout);
+  assert.equal(receipt.publicationAllowed,false);assert.equal(receipt.items,1);
+  const original=readFileSync(journal,"utf8");
+  assert.equal(statSync(journal).mode&0o777,0o600);
+  assert.notEqual(invoke("apply",config,journal,GENESIS,commandPath).status,0);
+  assert.equal(readFileSync(journal,"utf8"),original);
+  const second=invoke("stage",config,journal,receipt.head,stage);
+  assert.equal(second.status,0,second.stderr);assert.equal(statSync(stage).mode&0o777,0o600);
+  const staged=readFileSync(stage,"utf8");assert.equal(JSON.parse(staged).publicationAllowed,false);
+  assert.notEqual(invoke("stage",config,journal,receipt.head,stage).status,0);
+  assert.equal(readFileSync(stage,"utf8"),staged);
+  assert.equal(existsSync(journal+".lock"),false);
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

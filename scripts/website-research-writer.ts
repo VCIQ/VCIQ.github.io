@@ -1,5 +1,5 @@
 /** Operator-only local CLI. It intentionally has no network or production writer. */
-import {openSync,closeSync,readFileSync,writeFileSync,fsyncSync,renameSync,unlinkSync,lstatSync,existsSync} from "node:fs";
+import {openSync,closeSync,readFileSync,writeFileSync,fsyncSync,renameSync,linkSync,unlinkSync,lstatSync,existsSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {randomBytes} from "node:crypto";
 import {appendWebsiteResearchCommand,emptyWebsiteResearchJournal,stageWebsiteResearchRelease,type OperatorConfig,type SignedCommand} from "../lib/website-research-writer";
@@ -9,11 +9,11 @@ function load(path:string){
  const s=lstatSync(path);if(!s.isFile()||s.isSymbolicLink()||s.size>LIMIT)throw Error("research_writer_input_file");
  return JSON.parse(readFileSync(path,"utf8")) as unknown;
 }
-function atomicWrite(path:string,value:unknown){
+function atomicWrite(path:string,value:unknown,exclusive=false){
  const tmp=path+".tmp-"+randomBytes(8).toString("hex"),data=JSON.stringify(value,null,2)+"\n";
  if(Buffer.byteLength(data)>LIMIT)throw Error("research_writer_output_limit");
  let fd:number|undefined;
- try{fd=openSync(tmp,"wx",0o600);writeFileSync(fd,data,"utf8");fsyncSync(fd);closeSync(fd);fd=undefined;renameSync(tmp,path);const dir=openSync(dirname(path),"r");try{fsyncSync(dir);}finally{closeSync(dir);}}
+ try{fd=openSync(tmp,"wx",0o600);writeFileSync(fd,data,"utf8");fsyncSync(fd);closeSync(fd);fd=undefined;if(exclusive)linkSync(tmp,path);else renameSync(tmp,path);const dir=openSync(dirname(path),"r");try{fsyncSync(dir);}finally{closeSync(dir);}}
  finally{if(fd!==undefined)closeSync(fd);if(existsSync(tmp))unlinkSync(tmp);}
 }
 async function main(){
@@ -35,8 +35,7 @@ async function main(){
      if(existsSync(other))throw Error("research_writer_stage_exists");
      const release=await stageWebsiteResearchRelease(raw,config,checkpoint,now);
      // Stage and journal contain trusted/private material; neither is a public feed.
-     const out=openSync(other,"wx",0o600);
-     try{const data=JSON.stringify(release,null,2)+"\n";if(Buffer.byteLength(data)>LIMIT)throw Error("research_writer_output_limit");writeFileSync(out,data,"utf8");fsyncSync(out);}finally{closeSync(out);}
+     atomicWrite(other,release,true);
      console.log(JSON.stringify({mode:"private_release_staged",head:release.ledgerHead,items:release.feed.items.length,tombstones:release.feed.tombstones.length,publicationAllowed:false}));
    }
  }finally{closeSync(fd);unlinkSync(lock);}

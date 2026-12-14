@@ -61,14 +61,18 @@ async function authenticate(entry:SignedCommand,config:OperatorConfig,state:Repl
  const sig=Buffer.from(entry.signature,"base64url");
  if(sig.length!==64||sig.toString("base64url")!==entry.signature||!verifySignature(null,await commandSigningBytes(c),createPublicKey(config.keys[c.keyId]),sig))throw Error("research_writer_signature");
 }
+function freshPublicationDay(day:string,now:number){
+ const midnight=Date.parse(day+"T00:00:00Z");
+ return Number.isFinite(midnight)&&midnight-14*3600000>=now-7*86400000&&midnight+36*3600000<=now;
+}
 async function buildRelease(state:Replay,config:OperatorConfig,now:number){
  // Historical approvals remain auditable; only current, unexpired and
  // currently scoped approvals are included in the prepared release.
- const rows=[...state.active.values()].filter(r=>stamp(r.approval.expiresAt)>now&&r.approval.qualityPolicyVersion===config.qualityPolicyVersion&&config.allowedOrigins.includes(new URL(r.item.href).origin)).sort((a,b)=>a.item.id.localeCompare(b.item.id));
+ const rows=[...state.active.values()].filter(r=>stamp(r.approval.expiresAt)>now&&r.approval.qualityPolicyVersion===config.qualityPolicyVersion&&config.allowedOrigins.includes(new URL(r.item.href).origin)&&freshPublicationDay(r.item.publicationDate,now)).sort((a,b)=>a.item.id.localeCompare(b.item.id));
  const items=rows.map(r=>r.item);
  const tombstones=[...state.withdrawals.values()].map(({id,revision,withdrawn})=>({id,revision,withdrawn})).sort((a,b)=>a.id.localeCompare(b.id));
  const contentHash=await websiteResearchHash({items,tombstones});
- const feed:ResearchFeed={schemaVersion:1,source:WEBSITE_RESEARCH_SOURCE,generatedAt:state.lastIssuedAt||new Date(now).toISOString(),contentHash,items,tombstones};
+ const feed:ResearchFeed={schemaVersion:1,source:WEBSITE_RESEARCH_SOURCE,generatedAt:new Date(now).toISOString(),contentHash,items,tombstones};
  const trust:WebsiteResearchTrust={enabled:true,expectedContentHash:contentHash,qualityPolicyVersion:config.qualityPolicyVersion,allowedOrigins:[...config.allowedOrigins],approvals:rows.map(r=>r.approval),withdrawnIds:tombstones.map(t=>t.id),withdrawnUrls:[...state.withdrawals.values()].map(t=>t.href)};
  await verifyWebsiteResearchFeed(feed,trust,now);
  return {mode:"private-release-staging" as const,ledgerHead:state.head,feed,trust,publicationAllowed:false,automaticCollectionAuthorized:false};
@@ -121,8 +125,7 @@ export async function appendWebsiteResearchCommand(raw:unknown,entry:SignedComma
    const {item,evidence}=entry.command;
    if(!config.allowedOrigins.includes(new URL(item.href).origin)||evidence.qualityPolicyVersion!==config.qualityPolicyVersion||stamp(evidence.expiresAt)<=now)throw Error("research_writer_current_policy");
    // Same conservative date rule as reader: day-only future/boundary is held.
-   const midnight=Date.parse(item.publicationDate+"T00:00:00Z");
-   if(midnight-14*3600000<now-7*86400000||midnight+36*3600000>now)throw Error("research_writer_freshness");
+   if(!freshPublicationDay(item.publicationDate,now))throw Error("research_writer_freshness");
  }
  const release=await buildRelease(state,config,now);
  return {journal:state.journal,head:state.head,release};

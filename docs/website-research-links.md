@@ -30,3 +30,5 @@ node --import tsx scripts/website-research-writer.ts stage CONFIG JOURNAL EXPECT
 ````
 
 Both commands acquire a journal lock, use current system time and check the supplied external checkpoint. Apply replaces the journal atomically with restricted permissions. Stage creates a separate new local file and never publishes. Store configuration, journal, checkpoint, signing keys and private stage outside the public repository; a future authenticated production writer must persist the checkpoint transactionally and supply a verified reader to the business channel. No network writer or automatic collection is enabled.
+
+Private release staging also filters stale day-precision records even if their permission receipt has not expired. The stage timestamp is the actual staging time, not an article publication timestamp; the ledger head remains the signed journal checkpoint. Stage files are created atomically without overwrite. The external checkpoint is still an operator responsibility; production transactionality and a public monotonic writer are not implemented.
