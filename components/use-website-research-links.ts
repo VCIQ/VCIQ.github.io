@@ -1,0 +1,49 @@
+"use client";
+import {useEffect,useState} from "react";
+import {currentWebsiteResearchDeploymentPin} from "@/lib/website-research-deployment";
+import type {WebsiteResearchVisibleRow} from "@/lib/website-research-release";
+const EMPTY:WebsiteResearchVisibleRow[]=[];
+async function bounded(path:string,limit:number,signal:AbortSignal){
+ const response=await fetch(path,{cache:"no-store",redirect:"error",signal});
+ if(!response.ok||!response.body||Number(response.headers.get("content-length")??0)>limit)throw Error("website_release_read");
+ const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error("website_release_size");}chunks.push(value);}}finally{reader.releaseLock();}
+ const out=new Uint8Array(size);let i=0;for(const chunk of chunks){out.set(chunk,i);i+=chunk.length;}return out;
+}
+export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],nowMs:number|null){
+ const [rows,setRows]=useState<WebsiteResearchVisibleRow[]>(EMPTY);
+ const pin=currentWebsiteResearchDeploymentPin();
+ const releaseHash=pin?.releaseHash,ledgerHead=pin?.ledgerHead;
+ useEffect(()=>{
+   if(!active||!releaseHash||!ledgerHead){setRows(EMPTY);return;}
+   const abort=new AbortController();let inFlight=false;
+   const clear=()=>setRows(EMPTY);
+   const refresh=async()=>{
+     if(inFlight||abort.signal.aborted||document.visibilityState==="hidden")return;
+     inFlight=true;clear();const request=new AbortController();
+     const cancel=()=>request.abort();abort.signal.addEventListener("abort",cancel,{once:true});
+     const timeout=window.setTimeout(cancel,15000);
+     try{
+       const [lib,raw,archive,automatic,reviewed]=await Promise.all([
+         import("@/lib/website-research-release"),
+         bounded("/data/website-research-links.json",2*1024*1024,request.signal),
+         bounded("/data/articles.json",8*1024*1024,request.signal),
+         bounded("/data/automatic-rss.json",2*1024*1024,request.signal),
+         bounded("/data/reviewed-rss.json",2*1024*1024,request.signal),
+       ]);
+       const release=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
+       const next=await lib.verifyWebsiteResearchDeployment(release,{releaseHash,ledgerHead},{archive,automatic,reviewed},tracks,Date.now());
+       if(!abort.signal.aborted&&!request.signal.aborted&&document.visibilityState!=="hidden")setRows(next);
+     }catch{if(!abort.signal.aborted)clear();}
+     finally{window.clearTimeout(timeout);abort.signal.removeEventListener("abort",cancel);inFlight=false;}
+   };
+   const resume=()=>{clear();void refresh();};
+   const visibility=()=>{clear();if(document.visibilityState!=="hidden")void refresh();};
+   void refresh();const timer=window.setInterval(()=>void refresh(),60_000);
+   window.addEventListener("focus",resume);document.addEventListener("visibilitychange",visibility);
+   return()=>{abort.abort();window.clearInterval(timer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
+ },[active,tracks,releaseHash,ledgerHead]);
+ // Default-disabled route makes no network request and never displays a seed.
+ if(!active||!pin||nowMs===null)return EMPTY;
+ return rows.filter(x=>nowMs<x.expiresAt&&tracks.includes(x.event.sector));
+}
