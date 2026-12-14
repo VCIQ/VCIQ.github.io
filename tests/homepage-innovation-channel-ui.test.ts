@@ -69,8 +69,13 @@ test("homepage removes the legacy WeChat lead section while retaining RSS channe
   assert.doesNotMatch(page, /rawWechatMedia|reviewedWechatMedia|parseInnovationWechatMedia/u);
   assert.match(component, /useRssChannel\(initialRssChannel, rssTracks,/u);
   assert.match(component, /innovationRssChannelArticles\(standardBase, reviewedRss\.snapshot\.items\)/u);
+  assert.match(component, /channel === "rss" \? rssArticles/u);
   assert.match(component, /channel === "rss" \? rssArticles : channel === "business" \? businessArticles/u);
-  assert.match(component, /\[\s*\.\.\.rssArticles,\s*\.\.\.websiteResearchArticles\s*\]/u);
+  assert.match(component, /\[\s*\.\.\.rssArticles,\s*\.\.\.businessArchiveArticles,\s*\.\.\.websiteResearchArticles\s*\]/u);
   assert.match(component, /useWebsiteResearchLinks\(channel === "business", rssTracks, clockMs\)/u);
+  assert.match(component, /item.sourceId === WEBSITE_RESEARCH_SOURCE && websiteResearchIds.has\(item.id\)/u);
+  assert.match(component, /projectBusinessArchive\(trustedArticles, rssTracks, clockMs \?\? Date\.parse\(archiveGeneratedAt\)\)/u);
+  assert.match(component, /channelId === "business"\) return isBusinessRssArticle\(item\) \|\| businessArchiveIds\.has\(item\.id\)/u);
+  assert.match(page, /projectBusinessArchive\(activeArticles, rssTracks, Date\.parse\(snapshot\.generatedAt\)\)/u);
   assert.match(page, /initialRssChannel=\{rssChannelBootstrap\(reviewedRssFeed, automaticRssFeed\)\}/u);
 });

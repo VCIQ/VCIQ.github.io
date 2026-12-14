@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
+import { projectBusinessArchive } from "@/lib/business-archive-projection";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useFavorites } from "@/components/use-favorites";
@@ -232,6 +233,7 @@ function matchesChannel(
   entityChannels: HomepageEntityChannelSets,
   innovationCapital: HomepageInnovationCapitalIndex,
   websiteRssIds: ReadonlySet<string>,
+  businessArchiveIds: ReadonlySet<string>,
   websiteResearchIds: ReadonlySet<string>,
 ) {
   if (channelId === "recommend" || channelId === "latest") return true;
@@ -242,7 +244,7 @@ function matchesChannel(
     return matchesHomepageInnovationCapitalChannel(item, innovationCapital) || isInnovationReviewedRssArticle(item) || websiteRssIds.has(item.id);
   }
   if (channelId === "rss") return isReviewedRssArticle(item) || websiteRssIds.has(item.id);
-  if (channelId === "business") return isBusinessRssArticle(item) || (item.sourceId === WEBSITE_RESEARCH_SOURCE && websiteResearchIds.has(item.id));
+  if (channelId === "business") return isBusinessRssArticle(item) || businessArchiveIds.has(item.id) || (item.sourceId === WEBSITE_RESEARCH_SOURCE && websiteResearchIds.has(item.id));
 
   // Entity channels are gated by the published entity libraries. Raw NER-like
   // mentions remain searchable metadata but cannot place an event in these
@@ -390,10 +392,6 @@ export function HomepageNewsFeed({
   const websiteRssIds = useMemo(() => new Set(websiteRssArticles.map(item => item.id)), [websiteRssArticles]);
   const rssArticles = useMemo(() => [...wechatRssArticles, ...websiteRssArticles], [wechatRssArticles, websiteRssArticles]);
   const rssTotal = reviewedRss.snapshot.totalCount + websiteRssArticles.length;
-  const websiteResearch = useWebsiteResearchLinks(channel === "business", rssTracks, clockMs);
-  const websiteResearchArticles = useMemo(() => excludeDisplayedHomepageEvents(websiteResearch.map(x=>x.event), [...archiveArticles,...wechatRssArticles]), [websiteResearch,archiveArticles,wechatRssArticles]);
-  const websiteResearchIds = useMemo(() => new Set(websiteResearchArticles.map(x=>x.id)), [websiteResearchArticles]);
-  const businessArticles = useMemo(() => [...rssArticles,...websiteResearchArticles], [rssArticles,websiteResearchArticles]);
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
   const [dismissedNotice, setDismissedNotice] = useState<DismissedNotice | null>(null);
   const priorityFeed = usePriorityIntelligence(channel === "focus");
@@ -457,6 +455,16 @@ export function HomepageNewsFeed({
     () => activeArticles.filter((item) => item.qualityStatus !== "低可信"),
     [activeArticles],
   );
+  const businessArchiveArticles = useMemo(() => channel === "business"
+    ? excludeDisplayedHomepageEvents(
+      projectBusinessArchive(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
+      rssArticles,
+    ) : [], [channel, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
+  const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);
+  const websiteResearch = useWebsiteResearchLinks(channel === "business", rssTracks, clockMs);
+  const websiteResearchArticles = useMemo(() => excludeDisplayedHomepageEvents(websiteResearch.map(x=>x.event), [...archiveArticles,...rssArticles,...businessArchiveArticles]), [websiteResearch,archiveArticles,rssArticles,businessArchiveArticles]);
+  const websiteResearchIds = useMemo(() => new Set(websiteResearchArticles.map(x=>x.id)), [websiteResearchArticles]);
+  const businessArticles = useMemo(() => [...rssArticles,...businessArchiveArticles,...websiteResearchArticles], [rssArticles,businessArchiveArticles,websiteResearchArticles]);
   const liveLatestPublishedAt = useMemo(
     () =>
       activeArticles.reduce(
@@ -506,6 +514,7 @@ export function HomepageNewsFeed({
         entityChannels,
         innovationCapital,
         websiteRssIds,
+        businessArchiveIds,
         websiteResearchIds,
       ))
       .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery))
@@ -542,6 +551,8 @@ export function HomepageNewsFeed({
   }, [
     activeArticles,
     businessArticles,
+    businessArchiveIds,
+    websiteResearchIds,
     channel,
     companyChannelEvents,
     entityChannels,
@@ -558,7 +569,6 @@ export function HomepageNewsFeed({
     reviewedRss.snapshot.items,
     trustedArticles,
     websiteRssIds,
-    websiteResearchIds,
   ]);
 
   const displayedArticles = channel === "focus"
@@ -632,7 +642,7 @@ export function HomepageNewsFeed({
     : channel === "rss"
       ? "微信及官网 RSS 独立筛选、统一展示，保留人工确认内容。可按偏好推荐或最新排序；事实与企业归属仍待核对。"
     : channel === "business"
-      ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯；具有独立企业经营证据的已收录科创文章可跨频道展示，保留原赛道。按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
+      ? "商业频道汇集通过 RSS 筛选的企业经营、商业模式、管理战略及消费产业资讯；具有独立企业经营证据的已收录科创及正式档案分析可跨频道展示，保留原赛道；计划不等于已实现。按发布时间倒序，同等新鲜度使用现有阅读偏好排序；原文事实仍待核对。"
     : channel === "people"
       ? "人物频道合并已发布人物库材料与正式实体关联事件；仅正式 personSlug 或人物库别名精确匹配可入流，泛化人名识别不会直接触发。"
       : channel === "companies"
@@ -772,6 +782,7 @@ export function HomepageNewsFeed({
       {channel === "business" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
           <span>商业 RSS · 已加载 {rssArticles.filter(isBusinessRssArticle).length} 篇</span>
+          <span>正式档案经营分析 · {businessArchiveArticles.length} 篇</span>
           {websiteResearchArticles.length > 0 ? <span>官网研究原文链接 {websiteResearchArticles.length} 篇</span> : null}
           {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
           {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
@@ -894,6 +905,7 @@ export function HomepageNewsFeed({
                         <span>{item.source.name}</span>
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
+                        {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · 计费模式分析（计划）</span> : null}
                         {isWebsiteRss ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
                         {isWebsiteResearch ? <span>官网研究 · 原文链接 · 待交叉验证</span> : null}
                         <time dateTime={displayTime}>{isWebsiteResearch ? item.publishedAt : formatPublishedAt(displayTime, clockMs)}</time>
