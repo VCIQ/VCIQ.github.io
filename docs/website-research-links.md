@@ -17,3 +17,16 @@ Only already-authorized rows may be mapped into a business-only preview using th
 3. Wire the verified reader into the business channel only, with source labels, manual precedence, existing preference and feedback interfaces, source identity, region/query filters, and counts. Check failure/withdrawal and stale snapshots before allowing display.
 4. Perform full CI and actual authorized-source/Pages/browser acceptance. Do not alter automatic or reviewed WeChat URL schemas or add any unverified sample article.
 
+
+## Independent signed local writer (second stage)
+
+The Node-only private journal validates Ed25519-signed operator commands against independently provisioned public keys, ledger ID, sequence, prior command hash, expected item revision, exact evidence digests and signed timestamps. The local operator must maintain a current trusted checkpoint outside the journal; an old journal plus an old checkpoint cannot be distinguished from a legitimate historical state. No key or real permission is provisioned here. Signed evidence is an operator attestation, not proof of publisher consent. A withdrawn ID cannot be reactivated by this implementation. Current policy/origin restrictions and approval expiry suppress staged items. The staged bundle is private, not a public website payload.
+
+Local usage (only with independently authorized config and signed command files):
+
+```sh
+node --import tsx scripts/website-research-writer.ts apply CONFIG JOURNAL EXPECTED_HEAD SIGNED_COMMAND
+node --import tsx scripts/website-research-writer.ts stage CONFIG JOURNAL EXPECTED_HEAD NEW_PRIVATE_STAGE_FILE
+````
+
+Both commands acquire a journal lock, use current system time and check the supplied external checkpoint. Apply replaces the journal atomically with restricted permissions. Stage creates a separate new local file and never publishes. Store configuration, journal, checkpoint, signing keys and private stage outside the public repository; a future authenticated production writer must persist the checkpoint transactionally and supply a verified reader to the business channel. No network writer or automatic collection is enabled.

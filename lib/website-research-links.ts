@@ -16,9 +16,9 @@ const TRACKS=new Set(["商业模式创新","新消费"]);
 const ID=/^website-research-[a-f0-9]{24}$/u;
 const HASH=/^[a-f0-9]{64}$/u;
 const MAX_ITEMS=96;
-type ResearchItem={id:string; revision:number; href:string; label:string; publisher:string; publicationDate:string; track:string};
+export type ResearchItem={id:string; revision:number; href:string; label:string; publisher:string; publicationDate:string; track:string};
 type Tombstone={id:string; revision:number; withdrawn:true};
-type ResearchFeed={schemaVersion:1; source:typeof WEBSITE_RESEARCH_SOURCE; generatedAt:string; contentHash:string; items:ResearchItem[]; tombstones:Tombstone[]};
+export type ResearchFeed={schemaVersion:1; source:typeof WEBSITE_RESEARCH_SOURCE; generatedAt:string; contentHash:string; items:ResearchItem[]; tombstones:Tombstone[]};
 export type WebsiteResearchApproval={
  id:string; revision:number; itemHash:string;
  decision:"approved-link-only"|"held"|"revoked";
@@ -92,7 +92,7 @@ function freshDay(day:string,now:number):boolean{
  // must fall in the seven-day window; never synthesize a publication minute.
  return midnight-14*HOUR>=now-7*DAY&&midnight+36*HOUR<=now;
 }
-async function verify(value:unknown,trust:WebsiteResearchTrust,now:number):Promise<ResearchFeed>{
+export async function verifyWebsiteResearchFeed(value:unknown,trust:WebsiteResearchTrust,now:number):Promise<ResearchFeed>{
  const r=exact(value,["schemaVersion","source","generatedAt","contentHash","items","tombstones"]);
  if(r.schemaVersion!==1||r.source!==WEBSITE_RESEARCH_SOURCE||typeof r.contentHash!=="string"||!HASH.test(r.contentHash)||r.contentHash!==trust.expectedContentHash||!Array.isArray(r.items)||r.items.length>MAX_ITEMS||!Array.isArray(r.tombstones)||r.tombstones.length>5000)throw Error("website_research_contract");
  const generatedAt=timestamp(r.generatedAt);if(Date.parse(generatedAt)>now)throw Error("website_research_future_snapshot");
@@ -117,7 +117,7 @@ export async function projectWebsiteResearchLinks(value:unknown,trust:WebsiteRes
  // Missing or disabled independent policy fails closed. No default approval.
  if(!trust.enabled||!Number.isFinite(input.nowMs)||!trust.qualityPolicyVersion)return [];
  if(!Array.isArray(input.archive)||!Array.isArray(input.automatic)||!Array.isArray(input.reviewed)||!Array.isArray(trust.approvals)||!Array.isArray(trust.allowedOrigins)||!Array.isArray(trust.withdrawnIds)||!Array.isArray(trust.withdrawnUrls))throw Error("website_research_incomplete_context");
- const feed=await verify(value,trust,input.nowMs);
+ const feed=await verifyWebsiteResearchFeed(value,trust,input.nowMs);
  const approvals=new Map<string,WebsiteResearchApproval>();
  for(const approval of trust.approvals){if(approvals.has(approval.id))throw Error("website_research_ambiguous_approval");approvals.set(approval.id,approval);}
  const existing=[...input.archive,...input.automatic,...input.reviewed];

@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - lib/website-research-links.ts
+      - lib/website-research-writer.ts
+      - scripts/website-research-writer.ts
+      - tests/website-research-writer.test.ts
       - tests/website-research-links.test.ts
       - docs/website-research-links.md
       - .github/workflows/website-research-link-contract.yml
@@ -23,6 +26,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify independent link contract and existing RSS/preference regression
-        run: node --import tsx --test tests/website-research-links.test.ts tests/automatic-rss.test.ts tests/reviewed-rss.test.ts tests/homepage-recommendation.test.ts
+        run: node --import tsx --test tests/website-research-links.test.ts tests/website-research-writer.test.ts tests/automatic-rss.test.ts tests/reviewed-rss.test.ts tests/homepage-recommendation.test.ts
       - name: Type-check project
         run: npx tsc --noEmit
