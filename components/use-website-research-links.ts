@@ -3,6 +3,9 @@ import {useEffect,useState} from "react";
 import {currentWebsiteResearchDeploymentPin} from "@/lib/website-research-deployment";
 import type {WebsiteResearchVisibleRow} from "@/lib/website-research-release";
 const EMPTY:WebsiteResearchVisibleRow[]=[];
+// Visibility can change while awaiting network/crypto work. Re-read it through
+// a function rather than relying on control-flow narrowing across the await.
+const pageVisible=()=>document.visibilityState!=="hidden";
 async function bounded(path:string,limit:number,signal:AbortSignal){
  const response=await fetch(path,{cache:"no-store",redirect:"error",signal});
  if(!response.ok||!response.body||Number(response.headers.get("content-length")??0)>limit)throw Error("website_release_read");
@@ -19,7 +22,7 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
    const abort=new AbortController();let inFlight=false;
    const clear=()=>setRows(EMPTY);
    const refresh=async()=>{
-     if(inFlight||abort.signal.aborted||document.visibilityState==="hidden")return;
+     if(inFlight||abort.signal.aborted||!pageVisible())return;
      inFlight=true;clear();const request=new AbortController();
      const cancel=()=>request.abort();abort.signal.addEventListener("abort",cancel,{once:true});
      const timeout=window.setTimeout(cancel,15000);
@@ -33,12 +36,12 @@ export function useWebsiteResearchLinks(active:boolean,tracks:readonly string[],
        ]);
        const release=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(raw));
        const next=await lib.verifyWebsiteResearchDeployment(release,{releaseHash,ledgerHead},{archive,automatic,reviewed},tracks,Date.now());
-       if(!abort.signal.aborted&&!request.signal.aborted&&document.visibilityState!=="hidden")setRows(next);
+       if(!abort.signal.aborted&&!request.signal.aborted&&pageVisible())setRows(next);
      }catch{if(!abort.signal.aborted)clear();}
      finally{window.clearTimeout(timeout);abort.signal.removeEventListener("abort",cancel);inFlight=false;}
    };
    const resume=()=>{clear();void refresh();};
-   const visibility=()=>{clear();if(document.visibilityState!=="hidden")void refresh();};
+   const visibility=()=>{clear();if(pageVisible())void refresh();};
    void refresh();const timer=window.setInterval(()=>void refresh(),60_000);
    window.addEventListener("focus",resume);document.addEventListener("visibilitychange",visibility);
    return()=>{abort.abort();window.clearInterval(timer);window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",visibility);};
