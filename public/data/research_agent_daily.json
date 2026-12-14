@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T15:33:08+00:00",
+  "generatedAt": "2026-12-14T15:59:16+00:00",
   "asOfDate": "2026-12-14",
   "runStatus": "api-fallback",
   "reviewStatus": "automated_unreviewed",
@@ -14,22 +14,26 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 0,
-    "total": 4,
+    "totalDetected": 14,
+    "total": 3,
     "byDataset": {
-      "marketCompany": 4
+      "ventureCompany": 3
     },
-    "byChangeType": {},
-    "externalCandidates": 0,
-    "qualityRejected": 0,
-    "maintenanceExcluded": 0,
+    "byChangeType": {
+      "external_event": 10,
+      "source_refresh": 3,
+      "entity_reconciliation": 1
+    },
+    "externalCandidates": 10,
+    "qualityRejected": 7,
+    "maintenanceExcluded": 4,
     "aggregatedEvents": 0,
-    "highestImportance": 48,
-    "verifiedChangeTotal": 0,
-    "candidateTotal": 4,
+    "highestImportance": 88,
+    "verifiedChangeTotal": 3,
+    "candidateTotal": 0,
     "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 0,
-    "newEvents": 4,
+    "rejectedTotal": 7,
+    "newEvents": 3,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
@@ -39,32 +43,44 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本轮未检测到新的外部事实候选。",
+    "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。 质量门诊断：缺少发布时间 27、证据合格但未绑定变化字段 7。",
     "keyDevelopments": [
       {
-        "title": "待复核｜Rocket Lab Corporation 的 news、quote 发生变化。",
+        "title": "待复核｜精锋医疗 的 capitalMarkets 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 2,
+        "importance": 4,
         "confidence": "low",
         "entities": [
-          "Rocket Lab Corporation"
+          "精锋医疗"
         ],
         "evidenceIds": [
-          "RPE001",
-          "RPE002",
-          "RPE003"
+          "E001"
         ]
       },
       {
-        "title": "待复核｜IonQ, Inc. 的 news、quote 发生变化。",
+        "title": "待复核｜晶泰科技 的 capitalMarkets、products、technology 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 2,
+        "importance": 4,
         "confidence": "low",
         "entities": [
-          "IonQ, Inc."
+          "晶泰科技"
         ],
         "evidenceIds": [
-          "RPE004"
+          "E005",
+          "E006",
+          "E007"
+        ]
+      },
+      {
+        "title": "待复核｜Joby Aviation 的 financing 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "Joby Aviation"
+        ],
+        "evidenceIds": [
+          "E013"
         ]
       }
     ],
@@ -75,7 +91,7 @@
         "reason": "降级输出不包含研究判断，仍需人工核对证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "RPE001"
+          "E001"
         ]
       }
     ],
@@ -84,27 +100,29 @@
   },
   "changes": [
     {
-      "id": "pending-214ea245e30c992d4da0",
-      "dataset": "marketCompany",
-      "entityType": "上市公司",
-      "entityId": "rocket-lab",
-      "entityName": "Rocket Lab Corporation",
+      "id": "chg-093ad1d9ddef1d23c346",
+      "dataset": "ventureCompany",
+      "entityType": "创业公司",
+      "entityId": "edge-medical",
+      "entityName": "精锋医疗",
       "action": "updated",
       "changedFields": [
-        "news"
+        "capitalMarkets"
       ],
-      "summary": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "importance": 48,
+      "summary": "精锋医疗 的 capitalMarkets 发生变化。",
+      "importance": 88,
       "before": {
-        "news": []
+        "capitalMarkets": []
       },
       "after": {
-        "news": [
+        "capitalMarkets": [
           {
-            "publishedAt": "2026-12-14T13:30:00+00:00",
-            "source": "Yahoo财经",
-            "title": "Viasat Selects Rocket Lab to Provide Satellite Buses for Equatys Constellation",
-            "url": "https://finance.yahoo.com/technology/articles/viasat-selects-rocket-lab-satellite-133000351.html?.tsrc=rss"
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://www.edgemed.cn/",
+            "summary": "目录将精锋医疗标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "精锋医疗已进入公开市场",
+            "type": "上市"
           }
         ]
       },
@@ -112,149 +130,204 @@
       "classificationReason": "包含可形成外部事实主张的字段变化",
       "isResearchCandidate": true,
       "claimFields": [
-        "news"
+        "capitalMarkets"
       ],
       "claimBindings": [
         {
-          "field": "news",
+          "field": "capitalMarkets",
           "before": [],
           "after": [
             {
-              "publishedAt": "2026-12-14T13:30:00+00:00",
-              "source": "Yahoo财经",
-              "title": "Viasat Selects Rocket Lab to Provide Satellite Buses for Equatys Constellation",
-              "url": "https://finance.yahoo.com/technology/articles/viasat-selects-rocket-lab-satellite-133000351.html?.tsrc=rss"
+              "investors": [],
+              "round": "已上市",
+              "sourceUrl": "https://www.edgemed.cn/",
+              "summary": "目录将精锋医疗标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+              "title": "精锋医疗已进入公开市场",
+              "type": "上市"
             }
           ],
           "evidenceIds": [
-            "RPE001"
+            "E001"
           ]
         }
       ],
       "evidenceIds": [
-        "RPE001"
+        "E001"
       ],
       "supportingEvidenceIds": [
-        "RPE001"
+        "E001"
       ],
       "evidenceQuality": {
         "status": "passed",
         "supporting": 1,
         "total": 1
       },
-      "publicationTier": "candidate",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-c473c6419a1cf0d8ba0c"
+        "evt-fb2a94db7ae8258c1aae"
       ],
       "eventLifecycles": {
-        "evt-c473c6419a1cf0d8ba0c": "first_seen"
+        "evt-fb2a94db7ae8258c1aae": "first_seen"
       },
+      "eventId": "evt-fb2a94db7ae8258c1aae",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-14T15:22:08+00:00",
-      "lastSeenAt": "2026-12-14T15:33:08+00:00",
-      "eventId": "evt-c473c6419a1cf0d8ba0c",
-      "sourceChangeId": "chg-4b580dd43802b81e1037",
-      "replayedFromPending": true
+      "firstSeenAt": "2026-12-14T15:59:16+00:00",
+      "lastSeenAt": "2026-12-14T15:59:16+00:00"
     },
     {
-      "id": "pending-7beab60f934ea1637093",
-      "dataset": "marketCompany",
-      "entityType": "上市公司",
-      "entityId": "rocket-lab",
-      "entityName": "Rocket Lab Corporation",
+      "id": "chg-862905b9a44b73784ed9",
+      "dataset": "ventureCompany",
+      "entityType": "创业公司",
+      "entityId": "xtalpi",
+      "entityName": "晶泰科技",
       "action": "updated",
       "changedFields": [
-        "news"
+        "capitalMarkets",
+        "products",
+        "technology"
       ],
-      "summary": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "importance": 48,
+      "summary": "晶泰科技 的 capitalMarkets、products、technology 发生变化。",
+      "importance": 88,
       "before": {
-        "news": []
+        "capitalMarkets": [],
+        "products": [
+          "AI 自主实验平台",
+          "Ailux 抗体药物发现平台",
+          "PatSight 药物专利挖掘平台",
+          "XFEP 自由能微扰亲和力预测平台",
+          "XMolGen 自由能微扰亲和力预测平台",
+          "Xtalgazer® 药物固体形态研发平台",
+          "…另 4 项"
+        ],
+        "technology": "Kodexia™平台研发 已实现AI模型全覆盖 Kodexia™是晶泰科技自研的 siRNA 干湿一体化研发平台，已经实现让 AI 能力对siRNA 药物研发周期的全面覆盖。了解我们自主研发的 Xtalgazer® 新一代药物结晶研发平台，如何利用晶泰科技晶型预测技术、结晶策略推荐技术和自动化实验技术，提升固态研究的效率及质量，推动整个行业向新的高度迈进。项目团队在 Kodexia™ （晶泰科技siRNA 研发平台）上完成靶向位点选择、序列与化学修饰的联合设计，并在体外和体内体系中系统评估其活性、长效性与安全性，…"
       },
       "after": {
-        "news": [
+        "capitalMarkets": [
           {
-            "publishedAt": "2026-12-14T14:02:00+00:00",
-            "source": "Yahoo财经",
-            "title": "MISSION SUCCESS: Rocket Lab Launches 102nd Electron Mission and 23rd Launch in 2026",
-            "url": "https://finance.yahoo.com/technology/articles/mission-success-rocket-lab-launches-140200685.html?.tsrc=rss"
+            "investors": [],
+            "round": "已上市",
+            "sourceUrl": "https://www.xtalpi.com/",
+            "summary": "目录将晶泰科技标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+            "title": "晶泰科技已进入公开市场",
+            "type": "上市"
           }
-        ]
+        ],
+        "products": [
+          "智能药物研发平台",
+          "自动化实验室"
+        ],
+        "technology": "核心技术与产品包括智能药物研发平台与自动化实验室"
       },
       "changeType": "external_event",
       "classificationReason": "包含可形成外部事实主张的字段变化",
       "isResearchCandidate": true,
       "claimFields": [
-        "news"
+        "capitalMarkets",
+        "products",
+        "technology"
       ],
       "claimBindings": [
         {
-          "field": "news",
+          "field": "capitalMarkets",
           "before": [],
           "after": [
             {
-              "publishedAt": "2026-12-14T14:02:00+00:00",
-              "source": "Yahoo财经",
-              "title": "MISSION SUCCESS: Rocket Lab Launches 102nd Electron Mission and 23rd Launch in 2026",
-              "url": "https://finance.yahoo.com/technology/articles/mission-success-rocket-lab-launches-140200685.html?.tsrc=rss"
+              "investors": [],
+              "round": "已上市",
+              "sourceUrl": "https://www.xtalpi.com/",
+              "summary": "目录将晶泰科技标记为已上市公司；页面继续通过交易所、监管文件和公司公告跟踪上市后的经营与资本市场表现。",
+              "title": "晶泰科技已进入公开市场",
+              "type": "上市"
             }
           ],
           "evidenceIds": [
-            "RPE002"
+            "E005",
+            "E006"
+          ]
+        },
+        {
+          "field": "products",
+          "before": [
+            "AI 自主实验平台",
+            "Ailux 抗体药物发现平台",
+            "PatSight 药物专利挖掘平台",
+            "XFEP 自由能微扰亲和力预测平台",
+            "XMolGen 自由能微扰亲和力预测平台",
+            "Xtalgazer® 药物固体形态研发平台",
+            "…另 4 项"
+          ],
+          "after": [
+            "智能药物研发平台",
+            "自动化实验室"
+          ],
+          "evidenceIds": [
+            "E007"
+          ]
+        },
+        {
+          "field": "technology",
+          "before": "Kodexia™平台研发 已实现AI模型全覆盖 Kodexia™是晶泰科技自研的 siRNA 干湿一体化研发平台，已经实现让 AI 能力对siRNA 药物研发周期的全面覆盖。了解我们自主研发的 Xtalgazer® 新一代药物结晶研发平台，如何利用晶泰科技晶型预测技术、结晶策略推荐技术和自动化实验技术，提升固态研究的效率及质量，推动整个行业向新的高度迈进。项目团队在 Kodexia™ （晶泰科技siRNA 研发平台）上完成靶向位点选择、序列与化学修饰的联合设计，并在体外和体内体系中系统评估其活性、长效性与安全性，…",
+          "after": "核心技术与产品包括智能药物研发平台与自动化实验室",
+          "evidenceIds": [
+            "E005"
           ]
         }
       ],
       "evidenceIds": [
-        "RPE002"
+        "E005",
+        "E006",
+        "E007"
       ],
       "supportingEvidenceIds": [
-        "RPE002"
+        "E005",
+        "E006",
+        "E007"
       ],
       "evidenceQuality": {
         "status": "passed",
-        "supporting": 1,
-        "total": 1
+        "supporting": 3,
+        "total": 3
       },
-      "publicationTier": "candidate",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-ba9f9eb315041995cfb8"
+        "evt-200d793915eec4a281fe"
       ],
       "eventLifecycles": {
-        "evt-ba9f9eb315041995cfb8": "first_seen"
+        "evt-200d793915eec4a281fe": "first_seen"
       },
+      "eventId": "evt-200d793915eec4a281fe",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-14T15:22:08+00:00",
-      "lastSeenAt": "2026-12-14T15:33:08+00:00",
-      "eventId": "evt-ba9f9eb315041995cfb8",
-      "sourceChangeId": "chg-4b580dd43802b81e1037",
-      "replayedFromPending": true
+      "firstSeenAt": "2026-12-14T15:59:16+00:00",
+      "lastSeenAt": "2026-12-14T15:59:16+00:00"
     },
     {
-      "id": "pending-8c4821649833dd6b8060",
-      "dataset": "marketCompany",
-      "entityType": "上市公司",
-      "entityId": "rocket-lab",
-      "entityName": "Rocket Lab Corporation",
+      "id": "chg-f5b917897c69fc70ed02",
+      "dataset": "ventureCompany",
+      "entityType": "创业公司",
+      "entityId": "joby",
+      "entityName": "Joby Aviation",
       "action": "updated",
       "changedFields": [
-        "news"
+        "financing"
       ],
-      "summary": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "importance": 48,
+      "summary": "Joby Aviation 的 financing 发生变化。",
+      "importance": 88,
       "before": {
-        "news": []
+        "financing": []
       },
       "after": {
-        "news": [
+        "financing": [
           {
-            "publishedAt": "2026-12-14T13:30:00+00:00",
-            "source": "Yahoo财经",
-            "title": "Rocket Lab Selected by Viasat to Build 160 Satellite Buses for Equatys’ Global Direct-to-Device and Advanced MSS Connectivity Constellation",
-            "url": "https://finance.yahoo.com/technology/articles/rocket-lab-selected-viasat-build-133000213.html?.tsrc=rss"
+            "date": "2026-11-04",
+            "investors": [],
+            "sourceUrl": "https://www.jobyaviation.com/news/joby-reports-third-quarter-2026-financial-results",
+            "summary": "Company raised full-year 2026 revenue outlook +15%",
+            "title": "Joby Reports Third Quarter 2026 Financial Results",
+            "type": "融资"
           }
         ]
       },
@@ -262,231 +335,359 @@
       "classificationReason": "包含可形成外部事实主张的字段变化",
       "isResearchCandidate": true,
       "claimFields": [
-        "news"
+        "financing"
       ],
       "claimBindings": [
         {
-          "field": "news",
+          "field": "financing",
           "before": [],
           "after": [
             {
-              "publishedAt": "2026-12-14T13:30:00+00:00",
-              "source": "Yahoo财经",
-              "title": "Rocket Lab Selected by Viasat to Build 160 Satellite Buses for Equatys’ Global Direct-to-Device and Advanced MSS Connectivity Constellation",
-              "url": "https://finance.yahoo.com/technology/articles/rocket-lab-selected-viasat-build-133000213.html?.tsrc=rss"
+              "date": "2026-11-04",
+              "investors": [],
+              "sourceUrl": "https://www.jobyaviation.com/news/joby-reports-third-quarter-2026-financial-results",
+              "summary": "Company raised full-year 2026 revenue outlook +15%",
+              "title": "Joby Reports Third Quarter 2026 Financial Results",
+              "type": "融资"
             }
           ],
           "evidenceIds": [
-            "RPE003"
+            "E013"
           ]
         }
       ],
       "evidenceIds": [
-        "RPE003"
+        "E013"
       ],
       "supportingEvidenceIds": [
-        "RPE003"
+        "E013"
       ],
       "evidenceQuality": {
         "status": "passed",
         "supporting": 1,
         "total": 1
       },
-      "publicationTier": "candidate",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-da875536309a197447f5"
+        "evt-6d0d17f79898a08012a6"
       ],
       "eventLifecycles": {
-        "evt-da875536309a197447f5": "first_seen"
+        "evt-6d0d17f79898a08012a6": "first_seen"
       },
+      "eventId": "evt-6d0d17f79898a08012a6",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-14T15:22:08+00:00",
-      "lastSeenAt": "2026-12-14T15:33:08+00:00",
-      "eventId": "evt-da875536309a197447f5",
-      "sourceChangeId": "chg-4b580dd43802b81e1037",
-      "replayedFromPending": true
-    },
-    {
-      "id": "pending-a53413d57fd953e9b798",
-      "dataset": "marketCompany",
-      "entityType": "上市公司",
-      "entityId": "ionq",
-      "entityName": "IonQ, Inc.",
-      "action": "updated",
-      "changedFields": [
-        "news"
-      ],
-      "summary": "IonQ, Inc. 的 news、quote 发生变化。",
-      "importance": 48,
-      "before": {
-        "news": []
-      },
-      "after": {
-        "news": [
-          {
-            "publishedAt": "2026-12-14T12:05:00+00:00",
-            "source": "Yahoo财经",
-            "title": "IonQ Ranks No. 67 on 2026 Deloitte Technology Fast 500™, Growing Revenue More Than 1,000% in 3 Years",
-            "url": "https://finance.yahoo.com/technology/articles/ionq-ranks-no-67-2026-120500331.html?.tsrc=rss"
-          }
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "包含可形成外部事实主张的字段变化",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "news"
-      ],
-      "claimBindings": [
-        {
-          "field": "news",
-          "before": [],
-          "after": [
-            {
-              "publishedAt": "2026-12-14T12:05:00+00:00",
-              "source": "Yahoo财经",
-              "title": "IonQ Ranks No. 67 on 2026 Deloitte Technology Fast 500™, Growing Revenue More Than 1,000% in 3 Years",
-              "url": "https://finance.yahoo.com/technology/articles/ionq-ranks-no-67-2026-120500331.html?.tsrc=rss"
-            }
-          ],
-          "evidenceIds": [
-            "RPE004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "RPE004"
-      ],
-      "supportingEvidenceIds": [
-        "RPE004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-9557c86042bf7ff61d4a"
-      ],
-      "eventLifecycles": {
-        "evt-9557c86042bf7ff61d4a": "first_seen"
-      },
-      "eventId": "evt-9557c86042bf7ff61d4a",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-14T15:22:08+00:00",
-      "lastSeenAt": "2026-12-14T15:33:08+00:00",
-      "sourceChangeId": "chg-f949f6c477d8c1991691",
-      "replayedFromPending": true
+      "firstSeenAt": "2026-12-14T15:59:16+00:00",
+      "lastSeenAt": "2026-12-14T15:59:16+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "RPE001",
-      "changeId": "pending-214ea245e30c992d4da0",
-      "entityName": "Rocket Lab Corporation",
-      "claim": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "publicationTier": "candidate",
+      "id": "E001",
+      "changeId": "chg-093ad1d9ddef1d23c346",
+      "entityName": "精锋医疗",
+      "claim": "精锋医疗 的 capitalMarkets 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Yahoo财经",
-      "title": "Viasat Selects Rocket Lab to Provide Satellite Buses for Equatys Constellation",
-      "url": "https://finance.yahoo.com/technology/articles/viasat-selects-rocket-lab-satellite-133000351.html?.tsrc=rss",
-      "publishedAt": "2026-12-14T13:30:00+00:00",
-      "evidenceGrade": "媒体报道",
+      "sourceName": "精锋医疗",
+      "title": "精锋医疗 赋能医生 造福患者",
+      "url": "https://www.edgemed.cn/",
+      "publishedAt": "2026-06-01",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "news"
+        "capitalMarkets"
       ],
-      "entityMatchStatus": "matched",
+      "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-14T15:33:08+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-14T15:59:16+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
-      "id": "RPE002",
-      "changeId": "pending-7beab60f934ea1637093",
-      "entityName": "Rocket Lab Corporation",
-      "claim": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "publicationTier": "candidate",
+      "id": "E005",
+      "changeId": "chg-862905b9a44b73784ed9",
+      "entityName": "晶泰科技",
+      "claim": "晶泰科技 的 capitalMarkets、products、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Yahoo财经",
-      "title": "MISSION SUCCESS: Rocket Lab Launches 102nd Electron Mission and 23rd Launch in 2026",
-      "url": "https://finance.yahoo.com/technology/articles/mission-success-rocket-lab-launches-140200685.html?.tsrc=rss",
-      "publishedAt": "2026-12-14T14:02:00+00:00",
-      "evidenceGrade": "媒体报道",
+      "sourceName": "晶泰科技",
+      "title": "首页",
+      "url": "https://www.xtalpi.com/",
+      "publishedAt": "2024-08-29",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "news"
+        "capitalMarkets",
+        "technology"
       ],
-      "entityMatchStatus": "matched",
+      "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-14T15:33:08+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-14T15:59:16+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
-      "id": "RPE003",
-      "changeId": "pending-8c4821649833dd6b8060",
-      "entityName": "Rocket Lab Corporation",
-      "claim": "Rocket Lab Corporation 的 news、quote 发生变化。",
-      "publicationTier": "candidate",
+      "id": "E006",
+      "changeId": "chg-862905b9a44b73784ed9",
+      "entityName": "晶泰科技",
+      "claim": "晶泰科技 的 capitalMarkets、products、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Yahoo财经",
-      "title": "Rocket Lab Selected by Viasat to Build 160 Satellite Buses for Equatys’ Global Direct-to-Device and Advanced MSS Connectivity Constellation",
-      "url": "https://finance.yahoo.com/technology/articles/rocket-lab-selected-viasat-build-133000213.html?.tsrc=rss",
-      "publishedAt": "2026-12-14T13:30:00+00:00",
-      "evidenceGrade": "媒体报道",
+      "sourceName": "晶泰科技",
+      "title": "再次提速：7个月拿下 siRNA 候选 晶泰 Kodexia™打造可复制的新药研发能力",
+      "url": "https://www.xtalpi.com/7%e4%b8%aa%e6%9c%88%e6%8b%bf%e4%b8%8b-sirna-%e5%80%99%e9%80%89-%e6%99%b6%e6%b3%b0-kodexia%e6%89%93%e9%80%a0%e5%8f%af%e5%a4%8d%e5%88%b6%e7%9a%84%e6%96%b0%e8%8d%af%e7%a0%94%e5%8f%91%e8%83%bd/",
+      "publishedAt": "2026-12-02",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "news"
+        "capitalMarkets"
       ],
-      "entityMatchStatus": "matched",
+      "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-14T15:33:08+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-14T15:59:16+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
-      "id": "RPE004",
-      "changeId": "pending-a53413d57fd953e9b798",
-      "entityName": "IonQ, Inc.",
-      "claim": "IonQ, Inc. 的 news、quote 发生变化。",
-      "publicationTier": "candidate",
+      "id": "E007",
+      "changeId": "chg-862905b9a44b73784ed9",
+      "entityName": "晶泰科技",
+      "claim": "晶泰科技 的 capitalMarkets、products、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Yahoo财经",
-      "title": "IonQ Ranks No. 67 on 2026 Deloitte Technology Fast 500™, Growing Revenue More Than 1,000% in 3 Years",
-      "url": "https://finance.yahoo.com/technology/articles/ionq-ranks-no-67-2026-120500331.html?.tsrc=rss",
-      "publishedAt": "2026-12-14T12:05:00+00:00",
-      "evidenceGrade": "媒体报道",
+      "sourceName": "晶泰科技",
+      "title": "首页",
+      "url": "https://www.xtalpi.com/solid-state-chemistry-computation-services/",
+      "publishedAt": "2024-08-29",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "news"
+        "products"
       ],
-      "entityMatchStatus": "matched",
+      "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-14T15:33:08+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-14T15:59:16+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E013",
+      "changeId": "chg-f5b917897c69fc70ed02",
+      "entityName": "Joby Aviation",
+      "claim": "Joby Aviation 的 financing 发生变化。",
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Joby Aviation",
+      "title": "2025 Impact Report | Joby Aviation",
+      "url": "https://www.jobyaviation.com/news/2025-impact-report",
+      "publishedAt": "2026-07-16",
+      "evidenceGrade": "官方披露",
+      "claimFields": [
+        "financing"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-14T15:59:16+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-14T15:33:08+00:00",
+    "generatedAt": "2026-12-14T15:59:16+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-fb2a94db7ae8258c1aae": {
+        "eventId": "evt-fb2a94db7ae8258c1aae",
+        "dataset": "ventureCompany",
+        "entityId": "edge-medical",
+        "entityName": "精锋医疗",
+        "title": "精锋医疗 赋能医生 造福患者",
+        "titleAliases": [
+          "精锋医疗赋能医生造福患者"
+        ],
+        "publishedDate": "2026-06-01",
+        "publishedDates": [
+          "2026-06-01"
+        ],
+        "entityKeys": [
+          "name:精锋医疗",
+          "ventureCompany:edge-medical"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-59964dce0dd8104cc98b",
+          "src-50403103232270bb1452"
+        ],
+        "evidenceFingerprints": [
+          "59964dce0dd8104cc98b"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "精锋医疗",
+            "title": "精锋医疗 赋能医生 造福患者",
+            "url": "https://www.edgemed.cn/",
+            "publishedAt": "2026-06-01",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "f5644510d0a1abcacc2b",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastPublishedAt": "2026-12-14T15:59:16+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-6d0d17f79898a08012a6": {
+        "eventId": "evt-6d0d17f79898a08012a6",
+        "dataset": "ventureCompany",
+        "entityId": "joby",
+        "entityName": "Joby Aviation",
+        "title": "2025 Impact Report | Joby Aviation",
+        "titleAliases": [
+          "2025impactreport"
+        ],
+        "publishedDate": "2026-07-16",
+        "publishedDates": [
+          "2026-07-16"
+        ],
+        "entityKeys": [
+          "name:joby aviation",
+          "ventureCompany:joby"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-23994f7a5a56f142cced",
+          "src-669a587c662ca12eb4c8"
+        ],
+        "evidenceFingerprints": [
+          "23994f7a5a56f142cced"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Joby Aviation",
+            "title": "2025 Impact Report | Joby Aviation",
+            "url": "https://www.jobyaviation.com/news/2025-impact-report",
+            "publishedAt": "2026-07-16",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "0b0ccadef2c34b240e44",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastPublishedAt": "2026-12-14T15:59:16+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-200d793915eec4a281fe": {
+        "eventId": "evt-200d793915eec4a281fe",
+        "dataset": "ventureCompany",
+        "entityId": "xtalpi",
+        "entityName": "晶泰科技",
+        "title": "再次提速：7个月拿下 siRNA 候选 晶泰 Kodexia™打造可复制的新药研发能力",
+        "titleAliases": [
+          "再次提速7个月拿下sirna候选晶泰kodexiatm打造可复制的新药研发能力",
+          "首页"
+        ],
+        "publishedDate": "2024-08-29",
+        "publishedDates": [
+          "2024-08-29",
+          "2026-12-02"
+        ],
+        "entityKeys": [
+          "name:晶泰科技",
+          "ventureCompany:xtalpi"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [
+          "7"
+        ],
+        "sourceAliases": [
+          "evd-a7058ece2467ce73f8b7",
+          "evd-a875ac916ef5df0fb12b",
+          "src-5b850b0455c4267a2067",
+          "src-8058825cac6e5224481f",
+          "src-e48e4366b433bc8bc06f"
+        ],
+        "evidenceFingerprints": [
+          "a7058ece2467ce73f8b7",
+          "a875ac916ef5df0fb12b"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "晶泰科技",
+            "title": "首页",
+            "url": "https://www.xtalpi.com/",
+            "publishedAt": "2024-08-29",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "晶泰科技",
+            "title": "再次提速：7个月拿下 siRNA 候选 晶泰 Kodexia™打造可复制的新药研发能力",
+            "url": "https://www.xtalpi.com/7%e4%b8%aa%e6%9c%88%e6%8b%bf%e4%b8%8b-sirna-%e5%80%99%e9%80%89-%e6%99%b6%e6%b3%b0-kodexia%e6%89%93%e9%80%a0%e5%8f%af%e5%a4%8d%e5%88%b6%e7%9a%84%e6%96%b0%e8%8d%af%e7%a0%94%e5%8f%91%e8%83%bd/",
+            "publishedAt": "2026-12-02",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "晶泰科技",
+            "title": "首页",
+            "url": "https://www.xtalpi.com/solid-state-chemistry-computation-services/",
+            "publishedAt": "2024-08-29",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "1f7bfff41651a2e1af0e",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastSeenAt": "2026-12-14T15:59:16+00:00",
+        "lastPublishedAt": "2026-12-14T15:59:16+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-fb5189dbbe20d387b9a9": {
         "eventId": "evt-fb5189dbbe20d387b9a9",
         "dataset": "track",
@@ -41532,217 +41733,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-295364ee957039a6e760": {
-        "eventId": "evt-295364ee957039a6e760",
-        "dataset": "track",
-        "entityId": "track-1p8ob4k",
-        "entityName": "新消费",
-        "title": "About - Lazada",
-        "titleAliases": [
-          "aboutlazada",
-          "aliexpress",
-          "lazada"
-        ],
-        "publishedDate": "2026-12-10",
-        "publishedDates": [
-          "2026-12-10"
-        ],
-        "entityKeys": [
-          "name:新消费",
-          "track:track-1p8ob4k"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-155473cf3dcdf001e4fc",
-          "evd-dcbd458e930ef3af1c8b",
-          "evd-ebbb1408ea3feb4db4fe",
-          "src-053661ce6530ba6d67ba",
-          "src-bb79bbae866fbc7403ec",
-          "src-e79ba6ebe43fb01bbba5"
-        ],
-        "evidenceFingerprints": [
-          "dcbd458e930ef3af1c8b",
-          "ebbb1408ea3feb4db4fe",
-          "155473cf3dcdf001e4fc"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "AliExpress 官方网站",
-            "title": "AliExpress | Shop All Categories | Clothing, Electronics ...",
-            "url": "https://inbusiness.aliexpress.com/category/en/all/index_1.html",
-            "publishedAt": "2026-12-10",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          },
-          {
-            "sourceName": "Lazada 官方网站",
-            "title": "Lazada",
-            "url": "https://www.lazada.com/",
-            "publishedAt": "2026-12-10",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          },
-          {
-            "sourceName": "Lazada 官方网站",
-            "title": "About - Lazada",
-            "url": "https://www.lazada.com/about-us",
-            "publishedAt": "2026-12-10",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "9e8d2b1b55321a81eebb",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-11T04:57:51+00:00",
-        "lastSeenAt": "2026-12-11T04:57:51+00:00",
-        "lastPublishedAt": "",
-        "lastLifecycle": "first_seen",
-        "observationCount": 3,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "needs_review",
-        "conflictStatus": "possible",
-        "conflictReasons": [
-          "事件身份匹配到多个历史候选，未自动合并"
-        ],
-        "relatedEventIds": [
-          "evt-25a1c7a6b4e77e8abef9",
-          "evt-7a655afba952e4a7cc11",
-          "evt-defc9ab905604a4c655c",
-          "evt-759aee422efa7fcc402b",
-          "evt-5008d401af4c41d18419",
-          "evt-7632b42e5fda6bcd90fb",
-          "evt-ee79277281b9871dbed5",
-          "evt-644bf40af14c65f7d410",
-          "evt-4a4e9105af53335d1ca6",
-          "evt-13e1f1620a2c876838fc",
-          "evt-7d0211e7f3140bbe652d",
-          "evt-f18b77793001149fdb0d"
-        ]
-      },
-      "evt-fdfb3267822f04d79064": {
-        "eventId": "evt-fdfb3267822f04d79064",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-29e0c709867d5e62d4",
-        "entityName": "亚马逊高管勾勒AI硬件路线图：2027年起公司将陆续推出多款移动AI设备",
-        "title": "亚马逊高管勾勒AI硬件路线图：2027年起公司将陆续推出多款移动AI设备",
-        "titleAliases": [
-          "亚马逊高管勾勒ai硬件路线图2027年起公司将陆续推出多款移动ai设备"
-        ],
-        "publishedDate": "2026-12-11",
-        "publishedDates": [
-          "2026-12-11"
-        ],
-        "entityKeys": [],
-        "typeKeys": [
-          "产品发布",
-          "高价值情报事件"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-6224607a7ca3cc0ea843",
-          "record-8b11be4175bd43049694",
-          "src-8ce041db123900ee8399"
-        ],
-        "evidenceFingerprints": [
-          "6224607a7ca3cc0ea843"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "东方财富",
-            "title": "亚马逊高管勾勒AI硬件路线图：2027年起公司将陆续推出多款移动AI设备",
-            "url": "https://finance.eastmoney.com/a/202612103952676327.html",
-            "publishedAt": "2026-12-11",
-            "evidenceGrade": "媒体报道"
-          }
-        ],
-        "claimFingerprint": "a36386a005960162c7fe",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-11T01:46:35+00:00",
-        "lastSeenAt": "2026-12-11T01:46:35+00:00",
-        "lastPublishedAt": "2026-12-11T01:46:35+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-e9d05e3c80a6b02ec659": {
-        "eventId": "evt-e9d05e3c80a6b02ec659",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-3e8b70c5ec18a5c494",
-        "entityName": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
-        "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
-        "titleAliases": [
-          "amazonopensearchservicesupportsintelligentingestionofstructureddatafromamazons3"
-        ],
-        "publishedDate": "2026-12-10",
-        "publishedDates": [
-          "2026-12-10"
-        ],
-        "entityKeys": [
-          "company:amazon",
-          "company:亚马逊"
-        ],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "3"
-        ],
-        "sourceAliases": [
-          "evd-da5035053f12b88e397b",
-          "record-40d81be43a07beafd5f1",
-          "src-c78989aaab43ac396620"
-        ],
-        "evidenceFingerprints": [
-          "da5035053f12b88e397b"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "亚马逊",
-            "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
-            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
-            "publishedAt": "2026-12-10",
-            "evidenceGrade": "官方披露"
-          }
-        ],
-        "claimFingerprint": "7f5dbbc9505e1a266a7d",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-11T01:46:35+00:00",
-        "lastSeenAt": "2026-12-11T01:46:35+00:00",
-        "lastPublishedAt": "2026-12-11T01:46:35+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 4,
+    "newEvents": 3,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 4,
+    "observedEvents": 3,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -64557,10 +64559,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-14",
-      "generatedAt": "2026-12-14T15:33:08+00:00",
+      "generatedAt": "2026-12-14T15:59:16+00:00",
       "runStatus": "api-fallback",
-      "changeCount": 162,
-      "executiveSummary": "本轮未检测到新的外部事实候选。",
+      "changeCount": 165,
+      "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-2d4c8e5f76185b07bf6e",
         "evt-7afb832ef449a152b392",
@@ -64723,7 +64725,10 @@
         "evt-c473c6419a1cf0d8ba0c",
         "evt-ba9f9eb315041995cfb8",
         "evt-da875536309a197447f5",
-        "evt-9557c86042bf7ff61d4a"
+        "evt-9557c86042bf7ff61d4a",
+        "evt-fb2a94db7ae8258c1aae",
+        "evt-200d793915eec4a281fe",
+        "evt-6d0d17f79898a08012a6"
       ],
       "eventStates": [
         {
@@ -65373,14 +65378,26 @@
         {
           "eventId": "evt-9557c86042bf7ff61d4a",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-fb2a94db7ae8258c1aae",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-200d793915eec4a281fe",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-6d0d17f79898a08012a6",
+          "lifecycle": "first_seen"
         }
       ],
-      "verifiedChangeTotal": 8,
+      "verifiedChangeTotal": 11,
       "candidateTotal": 108,
       "auxiliaryLeadTotal": 37,
-      "rejectedTotal": 15,
+      "rejectedTotal": 22,
       "eventSummary": {
-        "newEvents": 159,
+        "newEvents": 162,
         "reconfirmations": 23,
         "updates": 5,
         "corrections": 0,
@@ -65390,15 +65407,19 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 0,
-    "eligibleCandidateCount": 0,
-    "rejectedCandidateCount": 0,
-    "rejectedByDataset": {},
-    "evidenceCount": 0,
-    "supportingEvidenceCount": 0,
-    "rejectedEvidenceCount": 0,
-    "passedButUnboundEvidenceCount": 0,
-    "rejectionReasons": {},
+    "candidateCount": 10,
+    "eligibleCandidateCount": 3,
+    "rejectedCandidateCount": 7,
+    "rejectedByDataset": {
+      "ventureCompany": 7
+    },
+    "evidenceCount": 39,
+    "supportingEvidenceCount": 5,
+    "rejectedEvidenceCount": 27,
+    "passedButUnboundEvidenceCount": 7,
+    "rejectionReasons": {
+      "missing_published_at": 27
+    },
     "sourceClassificationWarnings": []
   },
   "sourceClassificationWarnings": [],
@@ -65443,14 +65464,14 @@
         "jobId": "research-agent-daily",
         "name": "每日证据约束研究摘要",
         "status": "degraded",
-        "lastCompletedAt": "2026-12-14T15:22:11Z"
+        "lastCompletedAt": "2026-12-14T15:33:10Z"
       }
     ]
   },
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-14T15:33:08+00:00",
+    "generatedAt": "2026-12-14T15:59:16+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
