@@ -42,6 +42,28 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "zhixingsina": {
+        "company": "知行机器人", "sector": "机器人",
+        "url": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
+        "parser": "sina-mobile", "publishedAt": "2026-11-24",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "新浪财经",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("柯力传感", "知行机器人", "800万元", "1.1976%"),
+        "eventType": "产业投资",
+        "scopeNote": "报道涉及柯力传感自身投资金额及持股比例，具体交易日期尚未明确。该金额并非整轮融资总额。",
+    },
+    "novahuacontrol": {
+        "company": "诺瓦聚变", "sector": "新能源",
+        "url": "https://www.thcapital.com.cn/article/371.html",
+        "parser": "huacontrol", "publishedAt": "2026-11-04",
+        "name": "华控基金", "platform": "投资机构报道",
+        "relation": "investor_visit_report", "origin": "华控基金",
+        "trackSlug": "track-jq5v2n",
+        "requiredBodyMarkers": ("诺瓦聚变", "累计融资24亿元", "此后多轮投资"),
+        "eventType": "公司动态",
+        "scopeNote": "该报道记录投资方调研及历史累计融资背景，不是新一轮融资公告。",
+    },
     "jushichinaventure": {
         "company": "聚时科技", "sector": "半导体",
         "url": "https://m.chinaventure.com.cn/news/114-20261105-393927.html",
@@ -205,6 +227,8 @@ def verify_reviewed_document(spec, html, day):
         if (raw_title != title or not all(evidence.compact(marker) in evidence.compact(body)
                                          for marker in entry["markers"])):
             return {"status": "held", "reason": "reviewed_document_scope_unverified"}
+    elif policy["parser"] == "sina-mobile":
+        title, stamp, body = evidence.final_cohort_fields("sina-mobile", sanitized)
     elif policy["parser"] == "chinaventure":
         title, stamp, body, _ = evidence.additional_publisher_fields("chinaventure", sanitized)
     elif policy["parser"] == "pku":
@@ -217,7 +241,9 @@ def verify_reviewed_document(spec, html, day):
             or not isinstance(title, str) or not 1 <= len(title) <= 220
             or not isinstance(body, str) or len(body) < 80
             or hashlib.sha256(title.encode()).hexdigest() != checked.get("titleSha256")
-            or hashlib.sha256(body.encode()).hexdigest() != checked.get("scopedBodySha256")):
+            or hashlib.sha256(body.encode()).hexdigest() != checked.get("scopedBodySha256")
+            or not all(evidence.compact(marker) in evidence.compact(body)
+                       for marker in policy.get("requiredBodyMarkers", ()))):
         return {"status": "held", "reason": "reviewed_document_scope_unverified"}
     if not 0 <= (day - date.fromisoformat(stamp)).days <= 45:
         return {"status": "outside_window", "reason": "detail_date_outside_window"}
@@ -240,11 +266,15 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "publisher_report": "该页面为专业媒体报道，",
         "university_participant_report": "该页面为高校参与方报道，",
         "transaction_adviser_report": "该页面为交易法律顾问报道，",
+        "investor_visit_report": "该页面为投资方调研报道，",
     }[policy["relation"]]
     summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
                + relation_label
                + "保留原刊发日期及来源，不构成独立融资事件确认，详情见原文。")
-    event_type, importance = infer_event_type(checked["title"], summary)
+    if policy.get("scopeNote"):
+        summary += policy["scopeNote"]
+    event_type, importance = infer_event_type(checked["title"], summary,
+                                            forced_type=policy.get("eventType"))
     return {
         "id": article_id(spec["id"], url), "sourceId": spec["id"],
         "title": checked["title"], "summary": summary, "type": event_type,
@@ -485,7 +515,11 @@ This is a source/identity invariant; it does not confirm financing assertions.
                     and source.get("sourceRole") == "corroboration"
                     and evidence.get("contentRelation") == policy["relation"]
                     and evidence.get("originHint") == policy["origin"]
-                    and evidence.get("originIndependence") == "unverified")
+                    and evidence.get("originIndependence") == "unverified"
+                    and (not policy.get("eventType")
+                         or article.get("type") == policy["eventType"])
+                    and (not policy.get("scopeNote")
+                         or policy["scopeNote"] in article.get("summary", "")))
         if family == "legacy":
             scoped = legacy.detail_url(kind, spec["indexUrl"], url)
         elif family == "expanded":
