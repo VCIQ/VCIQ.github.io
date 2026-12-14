@@ -11,15 +11,24 @@ const VERIFIED_CONTEXT_ENDPOINT="https://vciq-website-authority.jack-linjie.work
 export function reviewedWebsiteResearchTransport(){
  return {authority:{...VERIFIED_AUTHORITY},contextEndpoint:VERIFIED_CONTEXT_ENDPOINT};
 }
-/** No authorized base release, renewal key or journal checkpoint yet.
- * Never derive activation from downloaded data or browser state. */
-export function currentWebsiteResearchDeploymentPin():WebsiteResearchDeploymentPin|null {
- return null;
+/** First independently signed and owner-approved BCG link-only batch.
+ * The exact release is pinned, not trusted from remote data. A current signed
+ * renewal AND a fresh live nonce proof are still mandatory for display.
+ * The authority remains inert until the separate production transaction. */
+const FIRST_BATCH=Object.freeze({
+ releaseHash:"579b5bd69806603412e37eb3c79456156cd14c4d350fa5652bcb65875304630d",
+ ledgerHead:"4aad00063bd071c204daeff10d39e7b49771e5387822863dae66681aa8a72909",
+ renewalKey:Object.freeze({id:"bcg-first-batch-renewal-20261214",rawPublicKeyHex:"ff787de7330c774517a1caa02653af24e9aa3336d6a639eb201736b7f50dd194"})
+});
+const FIRST_BATCH_FROM=Date.parse("2026-12-14T11:44:27.768Z");
+const FIRST_BATCH_UNTIL=Date.parse("2026-12-15T10:35:52.153Z");
+export function currentWebsiteResearchDeploymentPin(now=Date.now()):WebsiteResearchDeploymentPin|null {
+ if(!Number.isFinite(now)||now<FIRST_BATCH_FROM||now>=FIRST_BATCH_UNTIL)return null;
+ return {...FIRST_BATCH,renewalKey:{...FIRST_BATCH.renewalKey}};
 }
-// No requests until a separately approved release is pinned.
-export function currentWebsiteResearchAuthority():WebsiteResearchAuthorityConfig|null {
- return currentWebsiteResearchDeploymentPin()?reviewedWebsiteResearchTransport().authority:null;
+export function currentWebsiteResearchAuthority(now=Date.now()):WebsiteResearchAuthorityConfig|null {
+ return currentWebsiteResearchDeploymentPin(now)?reviewedWebsiteResearchTransport().authority:null;
 }
-export function currentWebsiteResearchContextEndpoint():string|null {
- return currentWebsiteResearchDeploymentPin()?VERIFIED_CONTEXT_ENDPOINT:null;
+export function currentWebsiteResearchContextEndpoint(now=Date.now()):string|null {
+ return currentWebsiteResearchDeploymentPin(now)?VERIFIED_CONTEXT_ENDPOINT:null;
 }
