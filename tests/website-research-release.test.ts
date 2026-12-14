@@ -116,3 +116,26 @@ test("new checkpoint, wrong key, excessive expiry or different base blocks renew
  await assert.rejects(prepareWebsiteResearchContextRenewal(f.release,f.pin,f.j.journal,cfg,f.j.head,f.updatedBytes,tracks,refreshedAt,new Date(refreshedAt+16*60000).toISOString(),2,renewalKeys.privateKey),/scope/);
  await assert.rejects(prepareWebsiteResearchContextRenewal({...f.release,validUntil:"2026-12-15T00:00:00.000Z"},f.pin,f.j.journal,cfg,f.j.head,f.updatedBytes,tracks,refreshedAt,refreshUntil,2,renewalKeys.privateKey),/scope/);
 });
+
+test("committed real public archive and both RSS feeds satisfy the independent context contract",async()=>{
+ // No network or live source permission. Read the exact checked-out data,
+ // not synthetic substitutes; a data schema/quality mismatch must block CI.
+ const bytes={
+  archive:readFileSync(new URL("../public/data/articles.json",import.meta.url)),
+  automatic:readFileSync(new URL("../public/data/automatic-rss.json",import.meta.url)),
+  reviewed:readFileSync(new URL("../public/data/reviewed-rss.json",import.meta.url)),
+ };
+ const archive=JSON.parse(bytes.archive.toString("utf8")),automatic=JSON.parse(bytes.automatic.toString("utf8")),reviewed=JSON.parse(bytes.reviewed.toString("utf8"));
+ const result=await verifyWebsiteResearchContext(bytes,tracks);
+ assert.equal(archive.schemaVersion,3);
+ assert.equal(archive.qualityGate.passed,true);
+ assert.ok(result.archive.length>0);
+ assert.equal(result.archive.length,archive.articleCount);
+ assert.equal(result.automatic.length,automatic.items.length);
+ assert.equal(result.reviewed.length,reviewed.items.length);
+ for(const [name,digest] of Object.entries(result.hashes)){
+  const expected=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",Uint8Array.from(bytes[name as keyof typeof bytes]))),x=>x.toString(16).padStart(2,"0")).join("");
+  assert.equal(digest,expected);
+ }
+ console.log("website-research real archive context verified",JSON.stringify({archive:result.archive.length,automatic:result.automatic.length,reviewed:result.reviewed.length,hashes:result.hashes}));
+});
