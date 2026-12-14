@@ -1,4 +1,4 @@
-name: Website research live browser acceptance
+name: Website research live withdrawal acceptance
 on:
   pull_request:
     types: [opened, synchronize]
@@ -15,14 +15,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Verify exact three real website cards on public Business page
+      - name: Verify retired first batch is absent from public Business page
         shell: bash
         run: |
           set -euo pipefail
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
           test -n "$CHROME_BIN"
           node --input-type=module <<'NODE'
-          // Browser acceptance of the actual local static candidate. Never deploy or contact the live authority.
+          // Withdrawal acceptance of the actual public site after confirmed DB retirement. Never deploy.
           // Isolated ephemeral Chrome profile; no authenticated user or preference data.
           import assert from "node:assert/strict";
           import { spawn } from "node:child_process";
@@ -125,22 +125,21 @@ jobs:
             }.toString()+")()");
             await navigate("business");
             const business=await until(async()=>{
-              const v=await snapshot();
-              const cards=v.cards.filter(x=>x.id.startsWith("website-research-"));
-              return !v.loading&&!v.readError&&cards.length===3?{...v,websiteCards:cards}:null;
-            },"three actually visible approved website rows",35000);
-            for(const x of expected){
-              const matches=business.websiteCards.filter(c=>c.id===x.id);
-              assert.equal(matches.length,1);
-              assert.equal(matches[0].title.trim(),x.title);
-              assert.ok(matches[0].links.includes(x.href),"official link mismatch");
-              assert.ok(matches[0].text.includes("官网研究")&&matches[0].text.includes("重要度 84"));
-            }
-            assert.ok(business.status.some(x=>x.includes("官网研究原文链接 3 篇")));
-            const businessResponses=responses.slice();
-            assert.ok(businessResponses.some(x=>x.path.endsWith("/context")&&x.status===200),"live context did not return 200");
-            assert.ok(businessResponses.some(x=>x.path.endsWith("/proof")&&x.status===200),"live proof did not return 200");
-            // RSS must not surface the same three rows. One navigation only.
+            const v=await snapshot();
+            const context=responses.find(x=>x.path.endsWith("/context")&&[403,404,410].includes(x.status));
+            const base=responses.some(x=>x.path.endsWith("/data/website-research-links.json")&&x.status===200);
+            return !v.loading&&!v.readError&&v.cards.length>0&&context&&base?{...v,context}:null;
+          },"public Business hydrated, retired context refused",45000);
+          await sleep(2000);
+          const after=await snapshot();
+          assert.ok(!after.loading&&!after.readError&&after.cards.length>0,"ordinary Business failed to hydrate");
+          for(const x of expected) {
+            assert.ok(!after.cards.some(c=>c.id===x.id||c.links.includes(x.href)),"retired first-batch row visible");
+          }
+          assert.ok(!responses.some(x=>x.path.endsWith("/context")&&x.status===200),"unexpected live context");
+          assert.ok(!responses.some(x=>x.path.endsWith("/proof")&&x.status===200),"unexpected live proof");
+          const businessResponses=responses.slice();
+          // RSS must not surface the same three rows. One navigation only.
             await navigate("rss");
             const rss=await until(async()=>{
               const v=await snapshot();
@@ -148,7 +147,7 @@ jobs:
             },"RSS hydrated",25000);
             assert.ok(!rss.cards.some(x=>x.id.startsWith("website-research-")));
             assert.equal(new Set(business.cards.map(x=>x.id)).size,business.cards.length);
-            console.log(JSON.stringify({browser:"anonymous hosted Chrome",websiteRows:business.websiteCards.map(x=>({id:x.id,title:x.title,linkVerified:true})),businessCount:business.cards.length,rssVisibleCount:rss.cards.length,rssWebsiteRows:0,context200:true,proof200:true,authorityRequests:researchRequests.length,passed:true,mutation:false}));
+            console.log(JSON.stringify({browser:"anonymous hosted Chrome",retiredFirstBatchRows:0,businessCount:after.cards.length,rssVisibleCount:rss.cards.length,rssWebsiteRows:0,contextStatus:business.context.status,base200:true,proof200:false,authorityRequests:researchRequests.length,passed:true,mutation:false}));
           } finally {
             if(socket)socket.close();
             child.kill();
