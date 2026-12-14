@@ -39,7 +39,7 @@ function decode(bytes:Uint8Array,limit:number):unknown{
 function archiveRows(v:unknown):LiveIntelligenceEvent[]{
  if(!v||typeof v!=="object"||Array.isArray(v))throw Error("website_release_archive");
  const a=v as {schemaVersion?:unknown;articleCount?:unknown;articles?:unknown;qualityGate?:{passed?:unknown}};
- if(a.schemaVersion!==1||a.qualityGate?.passed!==true||!Array.isArray(a.articles)||a.articleCount!==a.articles.length||a.articles.length>20000)throw Error("website_release_archive");
+ if(a.schemaVersion!==3||a.qualityGate?.passed!==true||!Array.isArray(a.articles)||a.articleCount!==a.articles.length||a.articles.length>20000)throw Error("website_release_archive");
  for(const row of a.articles){if(!row||typeof row.id!=="string"||typeof row.title!=="string"||typeof row.source?.url!=="string"||!homepageMaterialUrl(row.source.url))throw Error("website_release_archive_row");}
  return a.articles as LiveIntelligenceEvent[];
 }

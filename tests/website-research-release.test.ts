@@ -18,7 +18,7 @@ const signed=async(command:ResearchCommand)=>({command,signature:sign(null,await
 const enc=(x:unknown)=>new TextEncoder().encode(JSON.stringify(x));
 async function snapshots(articles:unknown[]=[],passed=true){
  const contentHash=await websiteResearchHash({items:[],tombstones:[]}),rss={schemaVersion:1,generatedAt:"",contentHash,items:[],tombstones:[]};
- return {archive:enc({schemaVersion:1,articleCount:articles.length,articles,qualityGate:{passed}}),automatic:enc({...rss,source:"wechat-rss-automatic"}),reviewed:enc({...rss,source:"wechat-rss-editorial"})};
+ return {archive:enc({schemaVersion:3,articleCount:articles.length,articles,qualityGate:{passed}}),automatic:enc({...rss,source:"wechat-rss-automatic"}),reviewed:enc({...rss,source:"wechat-rss-editorial"})};
 }
 async function journal(){
  const command:ApproveCommand={schemaVersion:1,ledgerId:cfg.ledgerId,keyId:"operator",sequence:1,previousHash:GENESIS,issuedAt:"2026-12-14T02:00:00.000Z",expectedRevision:0,id:await websiteResearchId(href),action:"approve",item:{href,label:"企业成本研究",publisher:"Example Research",publicationDate:"2026-12-10",track:tracks[0]},evidence:{permissionEvidenceHash:"a".repeat(64),qualityEvidenceHash:"b".repeat(64),dedupEvidenceHash:"c".repeat(64),sourceTitleHash:await websiteResearchTitleHash("Synthetic original title"),checkedAt:"2026-12-13T12:00:00.000Z",expiresAt:"2026-12-15T00:00:00.000Z",qualityPolicyVersion:cfg.qualityPolicyVersion,importance:70,qualityScore:80,useScope:"public-link-only",automaticCollectionAuthorized:false}};
@@ -48,6 +48,8 @@ test("tampered release, wrong checkpoint, expired and changed source snapshot fa
  const bytes=await snapshots([{id:"other",title:"Other",source:{url:"https://else.example.org/article/x"}}]);
  await assert.rejects(verifyWebsiteResearchDeployment(f.release,f.proposedPin,bytes,tracks,now),/context_changed/);
  await assert.rejects(verifyWebsiteResearchContext(await snapshots([],false),tracks),/archive/);
+ const legacy=await snapshots();legacy.archive=enc({schemaVersion:1,articleCount:0,articles:[],qualityGate:{passed:true}});
+ await assert.rejects(verifyWebsiteResearchContext(legacy,tracks),/archive/);
 });
 test("publisher original-title overlap is screened privately before sealing",async()=>{
  const j=await journal(),bytes=await snapshots([{id:"dup",title:"Synthetic original title",source:{url:"https://else.example.org/article/y"}}]);
