@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
-import { businessArchiveLabel, projectBusinessArchive } from "@/lib/business-archive-projection";
+import { businessArchiveLabel, businessArchivePresentation, projectBusinessArchive } from "@/lib/business-archive-projection";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useFavorites } from "@/components/use-favorites";
@@ -821,7 +821,9 @@ export function HomepageNewsFeed({
                     ? styles.majorCard
                     : styles.standardCard;
                 const eventKey = channel === "focus" ? focusPreferenceIdentity(item) : homepageEventKey(item);
-                const favorite = homepageFeedFavoriteInput(item);
+                const presentation = businessArchivePresentation(item, businessArchiveIds);
+                const displayItem = presentation.item;
+                const favorite = homepageFeedFavoriteInput(displayItem);
                 const saved = favoriteProfile.favoriteIds.has(homepageFavoriteId(item));
                 const followed = isHomepageSectorFollowed(item, preferences);
                 const reasonOpen = expandedReasonKey === eventKey;
@@ -866,7 +868,7 @@ export function HomepageNewsFeed({
                       </h2>
 
                       <p className={styles.cardSummary}>
-                        {compactSummary(homepageEventSummary(item), hero ? 230 : major ? 170 : 125)}
+                        {compactSummary(homepageEventSummary(displayItem), hero ? 230 : major ? 170 : 125)}
                       </p>
 
                       <EventQualityIndicator item={item} />
@@ -903,6 +905,7 @@ export function HomepageNewsFeed({
 
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
+                        {presentation.author ? <span>原文作者 · {presentation.author}</span> : null}
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
                         {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · {businessArchiveLabel(item.id)}</span> : null}
@@ -976,14 +979,14 @@ export function HomepageNewsFeed({
                           ) : null}
                         {isWebsiteResearch ? null : sourceLinkUnavailable
                           ? <span title="原文链接待核验，暂不能作为可用来源提交追踪。">来源待核验</span>
-                          : <a href={trackingHref(item)} target="_blank" rel="noreferrer">
+                          : <a href={trackingHref(displayItem)} target="_blank" rel="noreferrer">
                               <BookmarkPlus size={13} aria-hidden="true" />
                               追踪
                             </a>}
                         <button
                           type="button"
                           className={actionStyles.shareButton}
-                          onClick={() => shareHomepageItem(item)}
+                          onClick={() => shareHomepageItem(displayItem)}
                           aria-label={`分享：${item.title}`}
                           title={sourceLinkUnavailable ? "原文链接待更新，暂不能分享该失效来源" : "分享这条情报"}
                           disabled={sourceLinkUnavailable}
