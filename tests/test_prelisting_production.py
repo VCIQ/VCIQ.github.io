@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 37)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 36)
-        self.assertEqual(len({s["company"] for s in self.specs}), 34)
+        self.assertEqual(len(self.specs), 44)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 43)
+        self.assertEqual(len({s["company"] for s in self.specs}), 38)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -601,6 +601,103 @@ class ProductionTests(unittest.TestCase):
                 for bad in (html.replace(printed, "2025-01-01", 1),
                             html.replace(identity, "其他", 1),
                             html.replace(marker, "其他") + f'<aside>{marker}</aside><script>{marker}</script>'):
+                    self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
+
+    def test_reviewed_reports_keep_scoped_dates_entities_and_original_roles(self):
+        from datetime import timedelta
+        from tools import source_evidence, article_publication_gate
+
+        # Synthetic article fragments reproduce the relevant publisher layouts.
+        cases = (
+            ("qujingncsti", "2026-11-24", "北京日报", "C", "词元数量", "郑环环", "PublishDate",
+             '<meta name="ArticleTitle" content="{title}"><meta name="PubDate" content="2026-11-24 08:20">'
+             '<meta name="PublishDate" content="2026-11-24"><meta name="ContentSource" content="北京日报">'
+             '<h1>{title}</h1><div class="NewsArticlePubDay">2026-11-24</div>'
+             '<div class="dydetail1 mobileNone">发布时间：2026-11-24 信息来源：北京日报</div>'
+             '<div class="trs_editor_view">趋境科技副总裁郑环环说，团队根据输入、输出词元的数量计费。'
+             '该公司的词元工厂平台连接着北京多区，服务覆盖河北、内蒙古等地的数十个算力中心。本文讨论服务定价和计算资源的分配。</div>'),
+            ("qzbsinareg", "2026-11-11", "雷达财经", "C", "注册资本", "智元创新", "雷达财经",
+             '<title>{title}_新浪财经</title><meta property="og:title" content="{title}">'
+             '<meta property="article:published_time" content="2026-11-11T15:46:44+08:00">'
+             '<h1>{title}</h1><span class="source">雷达财经</span><span class="date">2026年11月11日 15:46</span>'
+             '<div id="artibody">雷达财经讯，天眼查App显示，无锡泉智博科技有限公司发生工商变更。'
+             '登记了智元创新（上海）科技股份有限公司、广东东方精工科技股份有限公司等为股东，'
+             '注册资本由约1107.92万人民币增至约1250.35万人民币。</div>'),
+            ("bangxinsh", "2026-12-11", "上海市经济和信息化委员会", "B", "公示期", "宽禁带", "ArticleTitle",
+             '<title>{title}</title><meta name="ArticleTitle" content="{title}">'
+             '<meta name="PubDate" content="2026-12-11 15∶12"><div class="text-tit">{title}'
+             '<span id="ivs_date">发布日期：2026-12-11</span></div>'
+             '<div id="ivs_content">现将2026年上海市制造业单项冠军企业名单予以公示。'
+             '公示时间: 2026年12月11日至12月17日。公示意见可在规定期限内提交。'
+             '<table><tr><td>74</td><td>上海邦芯半导体科技有限公司</td><td>宽禁带半导体刻蚀设备</td></tr>'
+             '<tr><td>75</td><td>其他企业</td></tr></table></div>'),
+            ("mucseit", "2026-12-14", "IT时代网", "C", "援引沐创消息", "无锡沐创", "post-info-warp",
+             '<title>{title} - IT时代网</title><h1 class="post-title">{title}</h1>'
+             '<meta property="article:published_time" content="2026-12-14T17:20:44+08:00">'
+             '<div class="post-info-warp">IT时代网 2026-12-14 17:20:44 321 次</div>'
+             '<div class="post-copy-content">IT时代网12月14日消息，沐创方面消息，'
+             '2026年国家级专精特新小巨人企业认定结果显示，无锡沐创集成电路设计有限公司入选。'
+             '企业介绍了密码安全芯片和智能网络控制器芯片两条产品线。</div>'),
+            ("ruiqisuzhou", "2026-11-29", "苏州日报", "C", "人工复核", "瑞启深空科技", "苏州日报",
+             '<title>{title}_苏州新闻网</title><div class="title-text">{title}</div>'
+             '<div class="arc-info-text">2026-11-29 08:40 来源：苏州日报</div>'
+             '<div id="arcBodyText">首席记者刘晓平报道，中国国际高新技术成果交易会在深圳举行。'
+             '瑞启深空科技（苏州）有限公司在会上首发“瑞启全时空大图模型”。该模型采用时空GraphRAG，'
+             '以便查询遥感结果，并保留人工复核入口。</div>'),
+            ("zhuoerjrtzb", "2026-11-07", "金融投资报", "C", "六家企业", "杨贵挺", "1093849.html",
+             '<title>{title}---金融投资报电子版</title><h1>{title}</h1>'
+             '<p>数字版&emsp;&emsp;<script>showdate("2026年11月07日")</script></p>'
+             '<a href="/shtml/jrtzb/20261107/1093849.html">{title}</a>'
+             '<p id="page_a">金融投资报记者苏竹青在“芯屏共振”显示驱动芯片产业生态活动采访。'
+             '成都中科卓尔智能科技集团有限公司、成都太科光电技术有限责任公司等6家川内重点产业链企业现场集中签约。'
+             '中科卓尔品牌公关副总监杨贵挺介绍当地情况。</p>'),
+            ("renshinetw", "2026-12-14", "通威集团", "B", "技术标准", "罗昕", "倪玉玲",
+             '<title>{title} - 通威集团有限公司</title><section class="article-detail"><div>{title}</div>'
+             '<pre class="info">2026-12-14</pre><pre class="info">作者：倪玉玲 安振旺</pre>'
+             '<div class="rich-text detail-video-center">第二届光伏CTO峰会暨技术创新大会在成都举办。'
+             '仁烁光能CTO罗昕在《钙钛矿单结及叠层技术产业化进展》中介绍了标准化现状。'
+             '他认为钙钛矿专属IEC 61215-1-6可靠性标准、BIPV建筑光伏标准与太空光伏标准三大方向亟待建立。'
+             '</div></section>'),
+        )
+        from tools import audit_prelisting_direct_evidence as pilot
+        for kind, stamp, origin, grade, scope, marker, identity, fragment in cases:
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                entry = next(x for x in pilot.EVIDENCE if x["url"] == spec["indexUrl"])
+                title = entry["markers"][0]
+                html = fragment.format(title=title)
+                day = date(2026, 12, 15)
+                def get(url):
+                    self.assertEqual(url, spec["indexUrl"])
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-15T10:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, day, get=get, robots=lambda _: True)
+                self.assertEqual(status["accepted"], 1)
+                items = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                published = article_publication_gate.filter_publishable_articles(items)[0]
+                self.assertEqual(len(published), 1)
+                row = published[0]
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertEqual(crawler.validate_article(row), [])
+                self.assertEqual((row["company"], row["title"], row["publishedAt"]), (spec["company"], title, stamp))
+                self.assertEqual(row["trackSlugs"], ["track-jq5v2n" if kind == "qujingncsti" else "track-6l9y0y"])
+                self.assertEqual((row["source"]["evidenceGrade"], row["sourceRole"]), (grade, "corroboration"))
+                self.assertEqual(row["collectionEvidence"]["originHint"], origin)
+                self.assertIn(scope, row["summary"])
+                self.assertNotIn("eventDate", row)
+                self.assertNotIn("canonicalEventId", row)
+                self.assertFalse(article_publication_gate.financing_event_supported(row["title"], row["summary"]))
+                self.assertFalse(direct.verified_company_attribution({**row, "company": "其他企业"}))
+                last = date.fromisoformat(stamp) + timedelta(days=45)
+                self.assertEqual(direct.verify_reviewed_document(spec, html, last)["status"], "review_candidate")
+                self.assertEqual(direct.collect_one(spec, last + timedelta(days=1), get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, day, get=get, robots=lambda _: False)[0], [])
+                printed = "2026年11月07日" if kind == "zhuoerjrtzb" else stamp
+                for bad in (html.replace(printed, "2024-01-01", 1),
+                            html.replace(identity, "其他", 1),
+                            html.replace(title, "其他标题", 1),
+                            html.replace(marker, "其他") + f"<aside>{marker}</aside><script>{marker}</script>"):
+                    self.assertNotEqual(bad, html)
                     self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
 
     def test_robots_receipt_retries_only_pre_response_transport_errors(self):
