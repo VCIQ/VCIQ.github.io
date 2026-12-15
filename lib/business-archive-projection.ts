@@ -197,6 +197,34 @@ const REVIEWS = Object.freeze([{
   label: "办公软件收入与续费",
   editorialNote: "研究切入点：把收入最高的七天折算成全年，能和办公套件联合销售的收入直接比较吗？可以分开看单独购买 AI 的客户数、优惠到期后的续费率和每户服务成本。年化估算不能代表全年实收。",
   evidence: ["企业转向B端付费", "争夺真实工作流"],
+},
+{
+  // CMSWire byline and day on the original page. No exact time verified.
+  // Apply the existing conservative all-timezones window for a date-only item.
+  id: "professional-media-cmswire-97c67b33b1f6eb12",
+  sourceId: "professional-media-cmswire",
+  sourceName: "CMSWire",
+  title: "2027 Customer Experience Predictions: Your Next Caller May Be an AI Agent",
+  url: "https://www.cmswire.com/customer-experience/2027-customer-experience-predictions-your-next-caller-may-be-an-ai-agent",
+  day: "2026-12-14",
+  author: "Adrian Swinscoe",
+  label: "客户授权与客服分工",
+  editorialNote: "研究切入点：顾客让 AI 代办退货或申诉扣费时，客服团队怎样确认授权？哪些情况要转交人工复核？可按申请类型比较误退率和每件申诉的处理成本。文中讨论的是行业预测。",
+  evidence: ["Personal AI agents will dispute charges", "book returns and test your verification"],
+},
+{
+  // TMTPost time_published 1797228260. Pricing analysis, no revenue estimates.
+  id: "tmtpost-a64ce7ce62731bbd",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  title: "智驾收费困局：AI犯错，谁来买单？",
+  url: "https://www.tmtpost.com/8239379.html",
+  day: "2026-12-14",
+  publisherTime: "2026-12-14T06:04:20Z",
+  author: "智械岛 · 曾弋",
+  label: "智驾订阅与服务成本",
+  editorialNote: "研究切入点：智驾功能按月订阅和一次买断，哪种方式更能覆盖后续服务成本？可对同一车型、同月购车的两组车主，比较首年实收、退款和售后支出。",
+  evidence: ["智驾收费", "给AI犯错定价"],
 }]);
 const DAY = 86400000, HOUR = 3600000;
 

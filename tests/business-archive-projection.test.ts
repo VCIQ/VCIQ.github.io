@@ -292,3 +292,52 @@ test("procurement selections require the original article and expire seven days 
     assert.equal(row.summary, entry.summary);
   }
 });
+
+test("agent authorizations and driving subscriptions use distinct time precision and business-only notes", () => {
+  const cases = [
+    {
+      id: "professional-media-cmswire-97c67b33b1f6eb12", sourceId: "professional-media-cmswire", name: "CMSWire",
+      url: "https://www.cmswire.com/customer-experience/2027-customer-experience-predictions-your-next-caller-may-be-an-ai-agent",
+      title: "2027 Customer Experience Predictions: Your Next Caller May Be an AI Agent",
+      parts: ["Personal AI agents will dispute charges", "book returns and test your verification"],
+      author: "Adrian Swinscoe", label: "客户授权与客服分工", caveat: /行业预测/,
+      start: "2026-12-15T12:00:00Z", end: "2026-12-20T10:00:00Z",
+    },
+    {
+      id: "tmtpost-a64ce7ce62731bbd", sourceId: "tmtpost", name: "钛媒体",
+      url: "https://www.tmtpost.com/8239379.html",
+      title: "智驾收费困局：AI犯错，谁来买单？",
+      parts: ["智驾收费", "给AI犯错定价"],
+      author: "智械岛 · 曾弋", label: "智驾订阅与服务成本", caveat: /售后支出/,
+      start: "2026-12-14T06:04:20Z", end: "2026-12-21T06:04:20Z",
+    },
+  ];
+  for (const entry of cases) {
+    const row: LiveIntelligenceEvent = {
+      ...fixture, id: entry.id, sourceId: entry.sourceId, title: entry.title,
+      source: { name: entry.name, level: "媒体报道", url: entry.url },
+      publishedAt: "2026-12-14", summary: entry.parts.join(" … "),
+    };
+    const project = (time: number, rows = [row]) => projectBusinessArchive(rows, ["商业模式创新"], time);
+    const start = Date.parse(entry.start), end = Date.parse(entry.end);
+    assert.deepEqual(project(start - 1), []);
+    assert.equal(project(start)[0], row);
+    assert.equal(project(end)[0], row);
+    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(start, [row, row]), []);
+    assert.deepEqual(projectBusinessArchive([row], [], start), []);
+    for (const summary of entry.parts) assert.deepEqual(project(start, [{...row, summary}]), []);
+    for (const changed of [
+      {...row, source: {...row.source, url: "https://example.org/"}},
+      {...row, title: "Other"}, {...row, publishedAt: "2026-12-13"},
+      {...row, qualityStatus: "低可信" as const}, {...row, reviewedRss: {innovation:true}},
+    ]) assert.deepEqual(project(start, [changed]), []);
+    const displayed = businessArchivePresentation(row, new Set([row.id]));
+    assert.equal(businessArchiveLabel(row.id), entry.label);
+    assert.equal(displayed.author, entry.author);
+    assert.match(displayed.item.summary, entry.caveat);
+    assert.deepEqual({...displayed.item, summary: row.summary}, row);
+    assert.equal(businessArchivePresentation(row, new Set()).item, row);
+    assert.equal(row.summary, entry.parts.join(" … "));
+  }
+});
