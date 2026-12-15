@@ -205,6 +205,49 @@ REVIEWED_DOCUMENTS = {
         "relation": "university_participant_report", "origin": "北京大学创新创业学院",
         "trackSlug": "track-6l9y0y",
     },
+    "yizhucjrb": {
+        "company": "亿铸科技", "sector": "半导体",
+        "url": "https://cjrb.cjn.cn/html/2026-11/21/content_151731_4034988.htm",
+        "parser": "cjrb", "publishedAt": "2026-11-21",
+        "name": "长江日报", "platform": "新闻媒体",
+        "relation": "publisher_report", "origin": "长江日报",
+        "trackSlug": "track-jq5v2n",
+        "requiredBodyMarkers": ("长江日报记者陈智王双双",
+                                "11月20日下午，2026存算一体产业创新发展大会上",
+                                "光谷与大普微、君正股份、华大九天、亿铸科技、微珩启元、梦忆科技、澜昆微、轲越智能8家企业集中签约",
+                                "苏州亿铸智能科技有限公司董事长熊大鹏"),
+        "eventType": "商业进展",
+        "scopeNote": "据长江日报陈智、王双双报道，亿铸科技是11月20日与武汉光谷集中签约的八家企业之一。报道未披露亿铸科技的合同金额或投产时间。",
+    },
+    "jiutianeda": {
+        "company": "九天睿芯", "sector": "半导体",
+        "url": "https://p.eda.cn/a-1442030304792412160",
+        "parser": "eda-community", "publishedAt": "2026-11-23",
+        "name": "华秋开源硬件社区", "platform": "行业社区",
+        "relation": "community_report", "origin": "晶芯观察",
+        "trackSlug": "track-jq5v2n",
+        "requiredBodyMarkers": ("11月12日，由华秋智联",
+                                "《芯灵硬见》",
+                                "九天睿芯黄楚彬",
+                                "SRAM存算+HBF异构分层新路线",
+                                "HBF承载FFN与MoE专家池"),
+        "eventType": "公司动态",
+        "scopeNote": "据晶芯观察报道，九天睿芯的黄楚彬在11月12日的技术交流中介绍了混合专家模型推理的分层存储方案。此次分享涉及架构设计，未披露量产或交付情况。",
+    },
+    "yi01sina": {
+        "company": "零一万物", "sector": "人工智能",
+        "url": "https://finance.sina.cn/2026-11-29/detail-inkakyke8564870.d.html?vt=4",
+        "parser": "sina-mobile", "publishedAt": "2026-11-29",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "repost", "origin": "21世纪经济报道",
+        "trackSlug": "track-jq5v2n",
+        "requiredBodyMarkers": ("21世纪经济报道",
+                                "11月25日，大模型公司零一万物与四川内江高新区共建的数智产业基地正式启用",
+                                "双方合作项目整体规模超过1.5亿元",
+                                "内江基地由零一万物在当地的子公司运营"),
+        "eventType": "公司动态",
+        "scopeNote": "据21世纪经济报道，零一万物与内江高新区共建的数智产业基地于11月25日启用，由当地子公司运营。报道所引金额为合作项目整体规模，不能据此推算到账资金或营收。",
+    },
     "lingchuanbda": {
         "company": "凌川科技", "sector": "半导体",
         "url": "https://kfqgw.beijing.gov.cn/cxyzkfq/yzal/202611/t20261109_4938448.html",
@@ -326,6 +369,8 @@ def verify_reviewed_document(spec, html, day):
             return {"status": "held", "reason": "reviewed_document_scope_unverified"}
     elif policy["parser"] == "sina-mobile":
         title, stamp, body = evidence.final_cohort_fields("sina-mobile", sanitized)
+    elif policy["parser"] in evidence.SEMICONDUCTOR_REPORTS:
+        title, stamp, body = evidence.semiconductor_report_fields(policy["parser"], sanitized)
     elif policy["parser"] == "chinaventure":
         title, stamp, body, _ = evidence.additional_publisher_fields("chinaventure", sanitized)
     elif policy["parser"] == "pku-physics":
@@ -371,6 +416,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "release_note": "该页面为项目版本说明，",
         "repost": "该页面为转载，",
         "participant_report": "该页面为投资参与方报道，",
+        "community_report": "该页面为行业社区活动报道，",
         "publisher_report": "该页面为专业媒体报道，",
         "university_participant_report": "该页面为高校参与方报道，",
         "transaction_adviser_report": "该页面为交易法律顾问报道，",
