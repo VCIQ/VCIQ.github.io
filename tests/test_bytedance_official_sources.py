@@ -3,10 +3,11 @@ from __future__ import annotations
 import json
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from tools import bytedance_official_sources as target
 from tools import crawl_official_companies as official
+from tools import validate_bytedance_official_live as live
 
 
 def spec(slug: str, name: str) -> official.CompanySpec:
@@ -43,6 +44,69 @@ def router_page(loader_data: dict) -> str:
 
 
 class ByteDanceOfficialSourcesTests(unittest.TestCase):
+    def test_newsroom_requires_same_card_headline_and_publication_date(self) -> None:
+        card = (
+            '<article><h2><a href="/newsroom/doubao-work">字节跳动发布豆包工作</a></h2>'
+            '<p class="meta-p0hvPO"><span>2026年8月25日</span>'
+            '<a href="https://other.example/">外部链接</a></p>'
+            '<p class="articleSummary-rD5uSn">项目于2026年1月1日启动。</p></article>'
+        )
+        body = (
+            card + card
+            + card.replace("/newsroom/doubao-work", "https://other.example/newsroom/x")
+            + card.replace("/newsroom/doubao-work", "/newsroom/../other")
+            + card.replace("2026年8月25日", "2099年1月1日")
+            + card.replace("2026年8月25日", "2026年2月31日")
+            + card.replace("2026年8月25日", "更新时间")
+            + card.replace("</h2>", "</h2></article><article>")
+        )
+        with patch.object(official, "fetch_text", return_value=body) as fetch:
+            articles, status = target.crawl_structured_company(
+                spec("bytedance", "字节跳动"), "ua", official
+            )
+        fetch.assert_called_once_with(
+            "https://www.bytedance.com/newsroom?locale=zh", "ua", timeout=10, attempts=2
+        )
+        self.assertEqual((status["accepted"], status["transportRequests"]), (1, 1))
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(articles[0]["publishedAt"], "2026-08-25")
+        url = articles[0]["source"]["url"]
+        self.assertEqual(url, "https://www.bytedance.com/newsroom/doubao-work?locale=zh")
+        self.assertTrue(live._matches_original(url, *live.EXPECTED["bytedance"]))
+        for invalid in (
+            url.replace("www.", "other."),
+            url.replace("doubao-work", ""),
+            url.replace("doubao-work", "nested/path"),
+            url + "&next=other",
+        ):
+            self.assertFalse(live._matches_original(invalid, *live.EXPECTED["bytedance"]))
+
+    def test_seed_grouped_blogs_only_use_model_and_research_publications(self) -> None:
+        def item(slug, kind=2, published=1785859200000):
+            return {
+                "ArticleMeta": {"ArticleType": kind, "PublishDate": published,
+                                "UpdateTime": 1785859200000},
+                "ArticleSubContentZh": {"Title": "豆包 Seed 团队发布技术博客"},
+                "ArticleSubContentEn": {"TitleKey": slug},
+            }
+
+        body = router_page({"(locale$)/research/page": {
+            "article_list": [item("paper")],
+            "blogFeeds": {
+                "models": [item("model"), item("not-blog", kind=1), None],
+                "research": [item("study"), item("model"), item("undated", published=None)],
+                "other": [item("other")],
+            },
+        }})
+        rows = target.parse_doubao_seed_page(body, spec("doubao", "豆包"), official)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({row["publishedAt"] for row in rows}, {"2026-08-05"})
+        self.assertEqual(
+            {row["source"]["url"] for row in rows},
+            {"https://seed.bytedance.com/zh/blog/model", "https://seed.bytedance.com/zh/blog/study"},
+        )
+        self.assertEqual(target._structured_record_count("doubao", body), 4)
+
     def test_replacement_research_page_uses_blogs_not_papers(self) -> None:
         blog = {
             "ArticleMeta": {"ArticleType": 2, "PublishDate": 1785859200000},
