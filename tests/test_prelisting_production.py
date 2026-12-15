@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 33)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 32)
-        self.assertEqual(len({s["company"] for s in self.specs}), 31)
+        self.assertEqual(len(self.specs), 36)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 35)
+        self.assertEqual(len({s["company"] for s in self.specs}), 34)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -498,6 +498,81 @@ class ProductionTests(unittest.TestCase):
                 self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
                 self.assertEqual(calls, [spec["indexUrl"]])
                 self.assertEqual(direct.verify_reviewed_document(spec, bad_html, self.day)["status"], "held")
+
+    def test_signing_technical_session_and_operating_site_reports(self):
+        from datetime import timedelta
+        from tools import source_evidence, article_publication_gate
+
+        paper = ('<title>长江日报-他们为何择“谷”而栖</title>'
+                 '<div style="float:right; line-height: 70px;">长江日报 2026年11月21日 星期六</div>'
+                 '<div id="paperSearch">2026年11月21日 星期六</div>'
+                 '<h3 id="articlePretitle">8家集成电路企业签约落地武汉</h3>'
+                 '<h1 id="articleTitle">他们为何择“谷”而栖</h1>'
+                 '<div id="ozoom"><div id="articleContent">长江日报记者陈智 王双双。'
+                 '11月20日下午，2026存算一体产业创新发展大会上，'
+                 '光谷与大普微、君正股份、华大九天、亿铸科技、微珩启元、梦忆科技、澜昆微、轲越智能8家企业集中签约。'
+                 '苏州亿铸智能科技有限公司董事长熊大鹏出席。</div></div>')
+        etitle = "SRAM存算一体+HBF+3D DRAM，开辟存储算力新范式"
+        eda = (f'<title>{etitle} - 华秋开源硬件社区</title><h1>{etitle}</h1>'
+               '<span class="article-author">晶芯观察</span><span class="article-time">2026-11-23 13:54:07</span>'
+               '<div class="article-detail">11月12日，由华秋智联举办的《芯灵硬见》技术交流活动中，'
+               '九天睿芯黄楚彬介绍了推理架构和SRAM存算+ HBF异构分层新路线。'
+               '其中HBF承载 FFN与MoE专家池，讨论负载差异及内存安排。</div>')
+        sina = ('<meta name="author" content="21世纪经济报道">'
+                '<meta property="og:author" content="21世纪经济报道">'
+                '<meta property="article:published_time" content="2026-11-29T10:00:00+08:00">'
+                '<h1 class="art_tit_h1">零一万物内江基地投运，李开复介绍业务进展</h1>'
+                '<div class="art_content">21世纪经济报道。'
+                '11月25日，大模型公司零一万物与四川内江高新区共建的数智产业基地正式启用。'
+                '双方合作项目整体规模超过1.5亿元。内江基地由零一万物在当地的子公司运营。'
+                '本次发布的是项目启用消息。</div>')
+        cases = (
+            ("yizhucjrb", paper, "2026-11-21", "商业进展", "C", "长江日报", "集中签约",
+             "华大九天、亿铸科技", "8家集成电路企业签约落地武汉", "2026年11月21日"),
+            ("jiutianeda", eda, "2026-11-23", "公司动态", "C", "晶芯观察", "分层存储",
+             "九天睿芯黄楚彬", "晶芯观察", "2026-11-23"),
+            ("yi01sina", sina, "2026-11-29", "公司动态", "C", "21世纪经济报道", "整体规模",
+             "共建的数智产业基地正式启用", "21世纪经济报道", "2026-11-29"),
+        )
+        for kind, html, stamp, event, grade, origin, scope, marker, identity, printed in cases:
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                calls = []
+                def get(url):
+                    calls.append(url)
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                day = date(2026, 12, 15)
+                with patch.object(direct, "utc_now", return_value="2026-12-15T08:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, day, get=get, robots=lambda _: True)
+                self.assertEqual(status["accepted"], 1)
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                published = article_publication_gate.filter_publishable_articles(enriched)[0]
+                self.assertEqual(len(published), 1)
+                row = published[0]
+                self.assertEqual(crawler.validate_article(row), [])
+                self.assertTrue(direct.verified_company_attribution(row))
+                self.assertEqual(row["company"], spec["company"])
+                self.assertEqual(row["trackSlugs"], ["track-jq5v2n"])
+                self.assertEqual((row["publishedAt"], row["type"]), (stamp, event))
+                self.assertIn(scope, row["summary"])
+                self.assertEqual(row["collectionEvidence"]["originHint"], origin)
+                self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+                self.assertEqual((row["source"]["evidenceGrade"], row["sourceRole"]), (grade, "corroboration"))
+                self.assertNotIn("eventDate", row)
+                self.assertNotIn("canonicalEventId", row)
+                self.assertFalse(article_publication_gate.financing_event_supported(row["title"], row["summary"]))
+                for altered in ({"type": "融资"}, {"company": "其他企业"}, {"summary": "未核实"},
+                                {"source": {**row["source"], "evidenceGrade": "A"}}):
+                    self.assertFalse(direct.verified_company_attribution({**row, **altered}))
+                last = date.fromisoformat(stamp) + timedelta(days=45)
+                self.assertEqual(direct.verify_reviewed_document(spec, html, last)["status"], "review_candidate")
+                self.assertEqual(direct.collect_one(spec, last + timedelta(days=1), get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, day, get=get, robots=lambda _: False)[0], [])
+                self.assertEqual(calls, [spec["indexUrl"]])
+                for bad in (html.replace(printed, "2025-01-01", 1),
+                            html.replace(identity, "其他", 1),
+                            html.replace(marker, "其他") + f'<aside>{marker}</aside><script>{marker}</script>'):
+                    self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
 
     def test_robots_receipt_retries_only_pre_response_transport_errors(self):
         from subprocess import CompletedProcess
