@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compare bilingual queries with three public publisher indexes
-        run: python -m tools.business_google_rss_shadow --compare
+        run: python -m tools.business_google_rss_shadow --focused

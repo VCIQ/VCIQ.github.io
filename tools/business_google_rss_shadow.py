@@ -33,6 +33,16 @@ COMPARISON = [
     ("en-scb-interviews", 'site:supplychainbrain.com ("Watch" OR "Podcast") ("planning" OR "inventory" OR "procurement" OR "warehouse") when:7d', False),
     ("en-warehouse", '("warehouse" OR "fulfillment") ("inventory" OR "orders" OR "productivity") (site:logisticsviewpoints.com OR site:supplychainbrain.com) -webinar when:7d', False),
 ]
+# Shorter site filters for investigating zero-result and noisy combinations.
+FOCUSED = [
+    ("cn-workflow", '"AI" ("排产" OR "智能补货" OR "精益配送" OR "产销协同") ("订单" OR "库存" OR "工时" OR "交付") -股价 -评级 -涨停 -证券 -site:csdn.net when:7d', True),
+    ("cn-plant-sources", '"排产" ("智能" OR "AI") (site:cctv.com OR site:news.cn OR site:people.com.cn OR site:gov.cn) when:7d', True),
+    ("cn-org-staff", '"AI" ("团队" OR "组织") ("决策权" OR "人效" OR "流程再造" OR "分工") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) -涨停 -股价 -大会 when:7d', True),
+    ("cn-org-decisions", '"AI" ("绩效" OR "决策权" OR "资源配置") (site:36kr.com OR site:infoq.cn OR site:nbd.com.cn) when:7d', True),
+    ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
+    ("en-scb-watch", 'site:supplychainbrain.com intitle:Watch when:7d', False),
+    ("en-lv-warehouse", 'site:logisticsviewpoints.com warehouse when:7d', False),
+]
 FEEDS = {
     "cmswire": "https://feeds.feedburner.com/CMSWire",
     "supplychainbrain": "https://www.supplychainbrain.com/rss/articles",
@@ -129,7 +139,9 @@ def normalized(title: str, source: str = "") -> str:
 def main() -> None:
     now = datetime.now(UTC)
     comparing = "--compare" in sys.argv
-    selected = COMPARISON if comparing else QUERIES
+    focused = "--focused" in sys.argv
+    selected = FOCUSED if focused else COMPARISON if comparing else QUERIES
+    comparing = comparing or focused
     publishers = {k: v for k, v in FEEDS.items() if not comparing or k != "supplychaindive"}
     urls = controls() + [(name, news_url(q, chinese)) for name, q, chinese in selected]
     print("SHADOW_STARTED", now.isoformat(), "queries", len(urls), flush=True)
@@ -141,8 +153,8 @@ def main() -> None:
     if comparing:
         # No article content or extra publisher requests. Use the same index snapshot for each comparison.
         publishers_seen = set().union(*(available.get(k, set()) for k in publishers)) - {""}
-        for left, right in (("cn-supply-ops", "cn-workflow"), ("cn-org-targeted", "cn-org-staff"),
-                            ("en-supply-targeted", "en-scb-interviews"), ("en-supply-targeted", "en-warehouse")):
+        for lidx, ridx in ((0, 1), (2, 3), (4, 5), (4, 6)):
+            left, right = selected[lidx][0], selected[ridx][0]
             if left not in available or right not in available:
                 continue
             a, b = available[left] - {""}, available[right] - {""}
