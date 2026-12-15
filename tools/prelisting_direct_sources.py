@@ -42,6 +42,35 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "sunwodahevsina": {
+        "company": "欣旺达动力", "sector": "新能源",
+        "url": "https://finance.sina.cn/2026-12-14/detail-inkczzwq4095238.d.html?vt=4",
+        "parser": "sina-mobile", "publishedAt": "2026-12-14",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "repost", "origin": "南京日报",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("南报网讯",
+                                "12月11日，欣旺达动力第三亿颗HEV（油电混合动力）电芯在南京下线",
+                                "南京市欣旺达新能源有限公司（欣旺达动力南京基地）",
+                                "欣旺达动力副总裁王华文"),
+        "eventType": "公司动态",
+        "scopeNote": "据南京日报，欣旺达动力于12月11日在南京迎来第3亿颗混动电芯下线。该数字为累计下线数量，不能据此推算当年销量。",
+    },
+    "lindingjiangsu": {
+        "company": "霖鼎光学", "sector": "智能制造",
+        "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013002/20261210/689458ddaf744e52869240c77aa8f729.html",
+        "parser": "jiangsu-land", "publishedAt": "2026-12-10",
+        "name": "江苏省公共资源交易网", "platform": "政务公示",
+        "relation": "repost", "origin": "江苏省国土",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("地块编号：R2026058",
+                                "竞得单位：霖鼎光学（江苏）有限公司",
+                                "成交时间：2026/12/9",
+                                "规划用途：工业",
+                                "出让面积(平方米)：13303"),
+        "eventType": "公司动态",
+        "scopeNote": "据如皋市自然资源和规划局公示，霖鼎光学（江苏）有限公司于12月9日竞得如皋市R2026058工业用地，出让面积13303平方米。公示未确认交地或开工。",
+    },
     "houmopedaily": {
         "company": "后摩智能", "sector": "半导体",
         "url": "https://news.pedaily.cn/202611/571313.shtml",
@@ -59,6 +88,30 @@ REVIEWED_DOCUMENTS = {
         "relation": "publisher_report", "origin": "投中网",
         "trackSlug": "track-6l9y0y",
         "requiredBodyMarkers": ("开源中国", "D轮融资", "学大教育", "广投资本"),
+    },
+    "xinfengsina": {
+        "company": "芯峰光电", "sector": "半导体",
+        "url": "https://finance.sina.cn/2026-11-10/detail-iniyfzhy9287908.d.html",
+        "parser": "sina-mobile", "publishedAt": "2026-11-10",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "repost", "origin": "证券时报e公司",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("芯峰光电技术（深圳）有限公司", "ST三木", "芯峰光电”）作为牵头投资人",
+                                "芯峰光电指定主体福州芯峰光泓投资合伙企业（有限合伙）",
+                                "芯峰光泓”）签署《福建三木集团股份有限公司重整投资协议》"),
+        "eventType": "产业投资",
+        "scopeNote": "据证券时报e公司，芯峰光电牵头的联合体参与ST三木重整，签约主体为芯峰光泓。签约不代表重整或股权交割完成。",
+    },
+    "sunwodasina": {
+        "company": "欣旺达动力", "sector": "新能源",
+        "url": "https://finance.sina.cn/7x24/2026-11-30/detail-inkapirf3211787.d.html",
+        "parser": "sina-mobile", "publishedAt": "2026-11-30",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "新浪财经",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("企查查APP显示", "欣旺达动力科技股份有限公司", "注册资本由159.15亿元增至168.13亿元"),
+        "eventType": "公司动态",
+        "scopeNote": "报道援引企查查工商信息，欣旺达动力注册资本由159.15亿元变更为168.13亿元。注册资本变动不等于新增融资额。",
     },
     "zhixingsina": {
         "company": "知行机器人", "sector": "机器人",
@@ -236,6 +289,8 @@ def verify_reviewed_document(spec, html, day):
         title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
         if failure:
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
+    elif policy["parser"] == "jiangsu-land":
+        title, stamp, body = evidence.jiangsu_land_fields(sanitized)
     elif policy["parser"] == "pedaily":
         title, stamp, body = evidence.pedaily_fields(sanitized)
     elif policy["parser"] == "deheheng":
