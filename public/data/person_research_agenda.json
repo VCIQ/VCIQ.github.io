@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T11:20:47+00:00",
+  "generatedAt": "2026-12-15T13:48:27+00:00",
   "personCount": 200,
-  "taskCount": 472,
+  "taskCount": 473,
   "openTaskCount": 471,
   "people": {
     "ali-ghodsi": {
@@ -689,6 +689,61 @@
           ],
           "candidateEvidence": [],
           "status": "open"
+        },
+        {
+          "id": "person-research-665a6c0048b2",
+          "taskType": "execution_verification",
+          "priority": "P1",
+          "target": "Google DeepMind · Gemini",
+          "question": "Demis Hassabis 的最新公开事件涉及“Gemini”后，Google DeepMind 是否出现独立的产品、技术、组织或商业执行证据？",
+          "objective": "把“人物表达”与“组织执行”分开验证；人物观点本身不自动等同于公司战略或产品落地。",
+          "preferredEvidence": [
+            "公司官方公告/博客",
+            "产品或技术官方发布",
+            "监管文件",
+            "公司官方开发者/研究页面"
+          ],
+          "searchQueries": [],
+          "successCriteria": "至少存在 1 条独立于人物表述、且 URL 不与人物证据重合的一手/官方组织来源，同时直接命中组织与目标技术/产品；第三方报道或同一来源复用只能形成 candidate_found。",
+          "evidenceBasis": [
+            {
+              "title": "Demis Hassabis：Big step towards the vision of a universal assistant! The new @GeminiApp agent handles errands in the background across your apps & web in one ongoing",
+              "url": "https://x.com/demishassabis/status/2132537798754267231",
+              "source": "Demis Hassabis on X",
+              "date": "2026-12-14"
+            }
+          ],
+          "candidateEvidence": [
+            {
+              "title": "Google DeepMind：We’re releasing two new speech-to-text models, Gemini Transcribe 1 and Transcribe Live 1. Built for voice agents and long-form recordings, they help d",
+              "url": "https://x.com/GoogleDeepMind/status/2131074195765227562",
+              "source": "Google DeepMind on X",
+              "sourceLevel": "原始材料",
+              "date": "2026-12-10"
+            },
+            {
+              "title": "Google DeepMind：🔵 Transcribe Live 1: Follows real-time conversations over noisy phone lines and background chatter – outperforming Gemini 3.5 Transcribe Live and rank",
+              "url": "https://x.com/GoogleDeepMind/status/2131074198902648924",
+              "source": "Google DeepMind on X",
+              "sourceLevel": "原始材料",
+              "date": "2026-12-10"
+            },
+            {
+              "title": "Introducing Gemini 4 Neon",
+              "url": "https://deepmind.google/blog/introducing-gemini-4-neon",
+              "source": "Google DeepMind",
+              "sourceLevel": "媒体报道",
+              "date": "2026-11-18"
+            },
+            {
+              "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+              "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
+              "source": "Google DeepMind",
+              "sourceLevel": "媒体报道",
+              "date": "2026-11-18"
+            }
+          ],
+          "status": "supported"
         }
       ],
       "openCount": 1
