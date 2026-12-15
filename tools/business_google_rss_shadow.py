@@ -13,12 +13,11 @@ from urllib.request import Request, urlopen
 from tools import crawl_with_tracking as tracking, tracking_taxonomy as taxonomy
 
 QUERIES = [
-    ("cn-model", '"人工智能" "商业模式" when:7d', True),
-    ("cn-org", '"AI" "组织变革" when:7d', True),
-    ("cn-supply", '"AI" "供应链" "管理" when:7d', True),
-    ("en-model", '"AI agents" "business model" when:7d', False),
-    ("en-org", '"AI" "organizational transformation" when:7d', False),
-    ("en-supply", '"AI" "supply chain" "operating model" when:7d', False),
+    ("cn-model-refined", '"AI" ("按需付费" OR "结果付费" OR "AI商业化") when:7d', True),
+    ("cn-org-targeted", '"AI" ("组织重构" OR "组织变革") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) when:7d', True),
+    ("en-org-targeted", '"AI" ("operating model" OR "decision rights" OR "team structure") (site:cmswire.com OR site:infoworld.com OR site:computerworld.com) when:7d', False),
+    ("cn-supply-refined", '"AI" ("供应链协同" OR "采购流程" OR "精益配送") when:7d', True),
+    ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
 ]
 WINDOW = timedelta(days=7)
 MAX_BYTES = 2_000_000
