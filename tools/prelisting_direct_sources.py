@@ -42,6 +42,17 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "huixirhinoforge": {
+        "company": "辉羲智能", "sector": "半导体",
+        "url": "https://github.com/HUIXI-AI/RhinoForge/releases/tag/v1.3.0",
+        "parser": "rhinoforge-release", "publishedAt": "2026-12-13",
+        "name": "HUIXI-AI / RhinoForge", "platform": "GitHub Releases",
+        "relation": "release_note", "origin": "HUIXI-AI",
+        "requiredBodyMarkers": ("本版本只提供源码", "RhinoForge-runtime-v1.2.0", "business@rhino.auto",
+                     "6b2400b733a230d16361395707357ea78b4952f2", "增加完整 Conda 环境包的制作、校验与部署工具"),
+        "eventType": "公司动态", "level": "项目发布说明",
+        "scopeNote": "辉羲智能 RhinoForge 1.3.0 新增 Conda 环境打包、校验和部署工具。本版仅提供源码，运行时资产沿用 1.2.0，需另行获取。",
+    },
     "sunwodahevsina": {
         "company": "欣旺达动力", "sector": "新能源",
         "url": "https://finance.sina.cn/2026-12-14/detail-inkczzwq4095238.d.html?vt=4",
@@ -289,6 +300,8 @@ def verify_reviewed_document(spec, html, day):
         title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
         if failure:
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
+    elif policy["parser"] == "rhinoforge-release":
+        title, stamp, body = evidence.rhinoforge_fields(sanitized)
     elif policy["parser"] == "jiangsu-land":
         title, stamp, body = evidence.jiangsu_land_fields(sanitized)
     elif policy["parser"] == "pedaily":
@@ -334,6 +347,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         raise ValueError("unverified-reviewed-document")
     url = normalize_url(policy["url"])
     relation_label = {
+        "release_note": "该页面为项目版本说明，",
         "repost": "该页面为转载，",
         "participant_report": "该页面为投资参与方报道，",
         "publisher_report": "该页面为专业媒体报道，",
@@ -353,7 +367,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "title": checked["title"], "summary": summary, "type": event_type,
         "region": "中国", "sector": spec["sector"], "company": spec["company"],
         "publishedAt": policy["publishedAt"], "importance": max(75, importance),
-        "source": {"name": policy["name"], "url": url, "level": "媒体报道",
+        "source": {"name": policy["name"], "url": url, "level": policy.get("level", "媒体报道"),
                    "platform": policy["platform"], "sourceRole": "corroboration",
                    "evidenceGrade": "C"},
         "sourceRole": "corroboration", "trackSlugs": [spec["trackSlug"]],
@@ -583,7 +597,7 @@ This is a source/identity invariant; it does not confirm financing assertions.
                     and article.get("sector") == policy["sector"]
                     and source.get("name") == policy["name"]
                     and source.get("platform") == policy["platform"]
-                    and source.get("level") == "媒体报道"
+                    and source.get("level") == policy.get("level", "媒体报道")
                     and source.get("evidenceGrade") == "C"
                     and source.get("sourceRole") == "corroboration"
                     and evidence.get("contentRelation") == policy["relation"]

@@ -35,11 +35,42 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 32)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 31)
-        self.assertEqual(len({s["company"] for s in self.specs}), 30)
+        self.assertEqual(len(self.specs), 33)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 32)
+        self.assertEqual(len({s["company"] for s in self.specs}), 31)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
+
+    def test_rhinoforge_exact_release(self):
+        from tools import source_evidence, article_publication_gate
+        spec = next(s for s in self.specs if s["kind"] == "huixirhinoforge")
+        html = ('<meta name="octolytics-dimension-repository_nwo" content="HUIXI-AI/RhinoForge">'
+                '<a aria-current="page" href="/HUIXI-AI/RhinoForge/releases/tag/v1.3.0">tag</a>'
+                '<h1 class="title">RhinoForge 1.3.0</h1>'
+                '<relative-time datetime="2026-12-13T05:30:36Z"></relative-time>'
+                '<div data-test-selector="body-content"><p>发布日期：2026-12-13。本版本只提供源码。</p>'
+                '<code>RhinoForge-runtime-v1.2.0</code> business@rhino.auto '
+                '6b2400b733a230d16361395707357ea78b4952f2 增加完整 Conda 环境包的制作、校验与部署工具</div>')
+        day = date(2026, 12, 15)
+        def get(url):
+            self.assertEqual(url, spec["indexUrl"])
+            return html, {"status": "ok", "http": "200", "curlExit": 0}
+        with patch.object(direct, "utc_now", return_value="2026-12-15T05:00:00+00:00"):
+            rows, status = direct.collect_one(spec, day, get=get, robots=lambda _: True)
+        self.assertEqual(status["accepted"], 1)
+        row = rows[0]
+        self.assertEqual((row["company"], row["publishedAt"], row["type"]),
+                         ("辉羲智能", "2026-12-13", "公司动态"))
+        self.assertTrue(direct.verified_company_attribution(row))
+        self.assertNotIn("canonicalEventId", row)
+        enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+        self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+        self.assertEqual(crawler.validate_article(enriched[0]), [])
+        self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+        for changed in ("HUIXI-AI", "v1.3.0", "05:30:36", "发布日期", "只提供源码", "6b2400", "business@rhino.auto"):
+            self.assertEqual(direct.verify_reviewed_document(spec, html.replace(changed, "other"), day)["status"], "held")
+        self.assertEqual(direct.collect_one(spec, day, get=get, robots=lambda _: False)[0], [])
+        self.assertEqual(direct.collect_one(spec, date(2027, 1, 28), get=get, robots=lambda _: True)[0], [])
 
     def test_restructuring_and_capital_change_are_not_financing_rounds(self):
         from tools import source_evidence, article_publication_gate

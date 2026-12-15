@@ -12,7 +12,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 36)
+        self.assertEqual(len(pilot.select_evidence([])), 37)
         self.assertEqual(len(pilot.select_evidence(["凌川科技", "趋境科技"])), 4)
         with self.assertRaises(ValueError):
             pilot.select_evidence(["not-reviewed"])
