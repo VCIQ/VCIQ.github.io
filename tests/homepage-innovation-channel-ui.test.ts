@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { matchesBusinessArchiveText } from "../lib/business-archive-projection";
 
 const component = fs.readFileSync(
   new URL("../components/homepage-news-feed.tsx", import.meta.url),
@@ -100,4 +101,27 @@ test("Business defers the review module without dropping the server archive or r
   assert.ok(component.includes('正在加载经营分析'));
   assert.ok(component.includes('经营分析加载失败'));
   assert.ok(page.includes("businessArchiveFirstPaint,"));
+});
+
+test("Business searches visible labels, credits and Chinese notes only on projected cards", () => {
+  const scott = "professional-media-cmswire-6780dcf34fb42412";
+  const wps = "leiphone-7aee1044440c7dc8";
+  const billing = "professional-media-computerworld-6a1f5c3a804c7a85";
+  const ids = new Set([scott, wps, billing]);
+  for (const query of ["跨部门决策权", "scott clark", "一次解决率"]) {
+    assert.equal(matchesBusinessArchiveText(scott, ids, query), true);
+    assert.equal(matchesBusinessArchiveText(wps, ids, query), false);
+    assert.equal(matchesBusinessArchiveText(scott, new Set(), query), false);
+  }
+  assert.equal(matchesBusinessArchiveText(wps, ids, "张嘉敏"), true);
+  assert.equal(matchesBusinessArchiveText(billing, ids, "计费模式"), true);
+  assert.equal(matchesBusinessArchiveText("other", new Set(["other"]), "跨部门"), false);
+  assert.equal(matchesBusinessArchiveText(scott, ids, ""), false);
+  const start = component.indexOf("const ranked = base");
+  const end = component.indexOf(".sort((left, right)", start);
+  assert.ok(start > 0 && end > start);
+  const filters = component.slice(start, end);
+  assert.ok(filters.indexOf("matchesChannel(") >= 0);
+  assert.ok(filters.indexOf("itemSearchText(item).includes(normalizedQuery)") > filters.indexOf("matchesChannel("));
+  assert.ok(filters.includes('channel === "business" && businessArchive?.matchesBusinessArchiveText(item.id, businessArchiveIds, normalizedQuery)'));
 });
