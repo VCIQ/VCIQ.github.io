@@ -77,7 +77,7 @@ const REVIEWS = Object.freeze([{
   publisherTime: "2026-12-14T15:46:52Z",
   author: "Scott Clark",
   label: "跨部门决策权",
-  editorialNote: "研究切入点：营销智能体承诺了折扣，客服智能体却拒绝兑现。谁有权纠正冲突？考核各部门时，怎样把客户最终解决问题的比例算进去？",
+  editorialNote: "研究切入点：如果挽留助手为了收集退订原因，让客户反复回答问题，谁有权简化流程？怎样把一次解决率和重复求助次数纳入跨部门考核？",
   evidence: ["Marketing, service and retention agents", "frustrate customers together"],
 },
 {
