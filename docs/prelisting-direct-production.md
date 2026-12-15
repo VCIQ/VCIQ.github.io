@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 44 reviewed
+`config/prelisting_direct_sources.json` enables 45 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Forty-three routes can yield dated news articles; DeepSeek's
+profile registry. Forty-four routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,7 +84,7 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Twenty-eight time-limited document routes for twenty-seven companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Twenty-nine time-limited document routes for twenty-eight companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -192,3 +192,18 @@ that date without executing JavaScript, require the same issue in the article
 link, and remove scripts from all article text. The NCSTI article reuses the
 existing three-date check. Other layouts match the visible publication fields
 and constrain the evidence to the corresponding article or announcement.
+
+### Shanghai superconductivity project notification and schedule
+
+For 量晶科技 the commission published the [notice](https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html)
+on November 12, 2026. Its signature date is November 9. The last eligible
+publication day is December 27. Only the [attached project list](https://stcsm.sh.gov.cn/cmsres/08/08a7845e20ed4040be04b50266249ddf/cff3616623816a430202aee4af36f47d.pdf)
+identifies the contractor. Row 2 binds project 26DZ3008200 to 上海量晶万维科技有限公司.
+The listed amount covers ten projects. No individual amount or production
+milestone can be inferred.
+
+Each attempt checks both exact URLs under the same HTTPS and robots rules.
+The attachment must match the reviewed 120,070-byte PDF (SHA-256
+`2c823a3ce3d9185337bd2939e8e32b150cfacea4e6de0b2619092efce23ca658`).
+A changed file, missing link or failed request holds the item for review.
+Store the digest as evidence and link to the notice. Never serve the PDF.

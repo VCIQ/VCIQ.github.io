@@ -35,9 +35,9 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 44)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 43)
-        self.assertEqual(len({s["company"] for s in self.specs}), 38)
+        self.assertEqual(len(self.specs), 45)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 44)
+        self.assertEqual(len({s["company"] for s in self.specs}), 39)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
 
@@ -602,6 +602,81 @@ class ProductionTests(unittest.TestCase):
                             html.replace(identity, "其他", 1),
                             html.replace(marker, "其他") + f'<aside>{marker}</aside><script>{marker}</script>'):
                     self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
+
+    def test_project_notice_requires_fresh_matching_attachment_and_authority(self):
+        from tools import audit_prelisting_direct_evidence as pilot
+        from tools import article_publication_gate, source_evidence
+        from urllib.parse import urlsplit
+        spec = next(s for s in self.specs if s["kind"] == "liangjingstcsm")
+        entry = next(x for x in pilot.EVIDENCE if x["url"] == spec["indexUrl"])
+        title = entry["markers"][0]
+        path = urlsplit(pilot.STCSM_LIST).path
+        html = (f'<title>{title}_科技计划项目结果公布_上海市科学技术委员会</title>'
+                f'<meta name="ArticleTitle" content="{title}">'
+                '<meta name="PubDate" content="2026-11-12 19∶11">'
+                f'<div id="ivs_title">{title}</div><div class="xxgk_content_time">'
+                '<span id="ivs_date">发布日期：2026-11-12</span><span>文号：沪科〔2026〕324号</span></div>'
+                '<div id="ivs_content">各有关单位：经项目申报、形式审查、专家评审、立项公示等程序，'
+                '现对有关技术研究等10个项目予以立项，请各项目承担单位做好项目组织实施和管理工作。'
+                '上海市科学技术委员会 2026年11月9日'
+                f'<a href="{path}">{pilot.STCSM_LABEL}</a></div>')
+        day = date(2026, 12, 15)
+
+        def collect(raw=html, when=day, allow=lambda _: True):
+            def get(url):
+                self.assertEqual(url, spec["indexUrl"])
+                return raw, {"status": "ok", "http": "200", "curlExit": 0}
+            with patch.object(direct, "utc_now", return_value="2026-12-15T12:00:00+00:00"):
+                return direct.collect_one(spec, when, get=get, robots=allow)[0]
+
+        self.assertEqual(pilot.extract_evidence(entry, html)["status"], "attachment-unverified")
+        with patch.object(direct, "_stcsm_schedule_digest", return_value=None) as fetch:
+            for invalid in (html.replace(path, "/different.pdf"), html.replace("324号", "325号"),
+                            html.replace("11-12 19", "11-13 19"), html.replace("10个项目", "1个项目"),
+                            html.replace("ivs_content", "sidebar"), html.replace("ivs_title", "other")):
+                self.assertEqual(collect(invalid), [])
+            self.assertEqual(collect(when=date(2026, 12, 28)), [])
+            fetch.assert_not_called()
+            self.assertEqual(collect(), [])
+            fetch.return_value = "f" * 64
+            self.assertEqual(collect(), [])
+            fetch.return_value = pilot.STCSM_DIGEST
+            rows = collect()
+        items = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+        published, *_ = article_publication_gate.filter_publishable_articles(items)
+        self.assertEqual(len(published), 1)
+        row = published[0]
+        self.assertEqual(crawler.validate_article(row), [])
+        self.assertTrue(direct.verified_company_attribution(row))
+        self.assertEqual(row["source"]["url"], spec["indexUrl"])
+        self.assertEqual(row["sourceRole"], "corroboration")
+        self.assertEqual(row["company"], "量晶科技")
+        self.assertIn("26DZ3008200", row["summary"])
+        self.assertNotIn("4591", row["summary"])
+        self.assertEqual(row["collectionEvidence"].pop("attachmentSha256"), pilot.STCSM_DIGEST)
+        self.assertFalse(direct.verified_company_attribution(row))
+
+    def test_municipal_schedule_transport_is_pinned_and_fails_closed(self):
+        import hashlib
+        import subprocess
+        from tools import audit_prelisting_direct_evidence as pilot
+        pdf = b"%PDF-" + b"x" * 120065
+        digest = hashlib.sha256(pdf).hexdigest()
+        with patch.object(direct.subprocess, "run") as run, patch.object(pilot, "STCSM_DIGEST", digest):
+            check = direct._stcsm_schedule_digest
+            self.assertIsNone(check(lambda url: {"allowed": False}))
+            run.assert_not_called()
+            for code, data, trailer in (
+                (28, pdf, b"200\tapplication/pdf"), (0, pdf, b"302\tapplication/pdf"),
+                (0, pdf, b"200\ttext/html"), (0, pdf[:-1], b"200\tapplication/pdf"),
+                (0, pdf[:-1] + b"y", b"200\tapplication/pdf"),
+            ):
+                run.return_value = subprocess.CompletedProcess([], code, stdout=data + b"\n" + trailer)
+                self.assertIsNone(check(lambda _: True))
+            run.return_value = subprocess.CompletedProcess([], 0, stdout=pdf + b"\n200\tapplication/pdf")
+            self.assertEqual(check(lambda url: {"allowed": url == pilot.STCSM_LIST}), digest)
+            self.assertEqual(run.call_args.args[0][-1], pilot.STCSM_LIST)
+            self.assertNotIn("--location", run.call_args.args[0])
 
     def test_reviewed_reports_keep_scoped_dates_entities_and_original_roles(self):
         from datetime import timedelta

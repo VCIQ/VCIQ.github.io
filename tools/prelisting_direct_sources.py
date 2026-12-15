@@ -42,6 +42,15 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "liangjingstcsm": {
+        "company": "量晶科技", "sector": "新材料",
+        "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html",
+        "parser": "stcsm-project", "publishedAt": "2026-11-12",
+        "name": "上海市科学技术委员会", "platform": "政务公告",
+        "relation": "project_notice", "origin": "上海市科学技术委员会",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态", "level": "原始材料",
+        "scopeNote": "上海市科委公布的超导项目立项清单第2项列明，量晶科技（上海量晶万维科技有限公司）承担高性能铁基超导带材制备关键技术及产业化研究，编号26DZ3008200。通知仅披露十个项目的资助总额，未说明该项目的资助金额。",
+    },
     "huixirhinoforge": {
         "company": "辉羲智能", "sector": "半导体",
         "url": "https://github.com/HUIXI-AI/RhinoForge/releases/tag/v1.3.0",
@@ -409,7 +418,8 @@ def _reviewed_document_robots_attempt(url):
 
 def reviewed_document_robots_check(url, *, sleep=time.sleep):
     """Exact reviewed URLs only; one bounded retry of pre-response network errors."""
-    if url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
+    from tools.audit_prelisting_direct_evidence import STCSM_LIST
+    if url != STCSM_LIST and url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
         return {"allowed": False, "reason": "unreviewed-url", "attempts": []}
     first = _reviewed_document_robots_attempt(url)
     attempts = [first]
@@ -427,7 +437,31 @@ def reviewed_document_robots_allowed(url):
     return reviewed_document_robots_check(url)["allowed"] is True
 
 
-def verify_reviewed_document(spec, html, day):
+def _stcsm_schedule_digest(robots):
+    """Only read the fixed municipal schedule. Do not follow redirects or parse PDFs."""
+    from tools.audit_prelisting_direct_evidence import STCSM_LIST, STCSM_DIGEST
+    permission = robots(STCSM_LIST)
+    if isinstance(permission, dict):
+        permission = permission.get("allowed")
+    if permission is not True:
+        return None
+    try:
+        proc = subprocess.run(
+            ["curl", "--silent", "--show-error", "--proto", "=https",
+             "--connect-timeout", "5", "--max-time", "18", "--max-filesize", "120070",
+             "--write-out", "\n%{http_code}\t%{content_type}", STCSM_LIST],
+            capture_output=True, check=False, timeout=20)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    payload, separator, trailer = proc.stdout.rpartition(b"\n")
+    if (proc.returncode or not separator or trailer.split(b";")[0].lower() != b"200\tapplication/pdf"
+            or len(payload) != 120070 or not payload.startswith(b"%PDF-")):
+        return None
+    digest = hashlib.sha256(payload).hexdigest()
+    return digest if digest == STCSM_DIGEST else None
+
+
+def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
     """Reuse the reviewed source parser and check the exact scoped body."""
     from tools import audit_prelisting_direct_evidence as evidence
     policy = _document_policy(spec)
@@ -441,7 +475,10 @@ def verify_reviewed_document(spec, html, day):
     # The adviser and newspaper need inert literals for their publication dates.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
-        entry, html if policy["parser"] in {"deheheng", "jrtzb"} else sanitized)
+        entry, html if policy["parser"] in {"deheheng", "jrtzb"} else sanitized,
+        attachment_sha256=attachment_sha256)
+    if checked.get("status") == "attachment-unverified":
+        return {"status": "held", "reason": "reviewed_document_attachment_unverified"}
     if checked.get("status") != "source-evidence-observed":
         return {"status": "held", "reason": "reviewed_document_evidence_unverified"}
     if policy["parser"] in evidence.REPORT_LAYOUTS:
@@ -494,7 +531,7 @@ def verify_reviewed_document(spec, html, day):
 
 
 def _reviewed_grade(policy):
-    if policy["parser"] not in {"rhinoforge-release", "sh-manufacturing", "tongwei-conference"}:
+    if policy["parser"] not in {"stcsm-project", "rhinoforge-release", "sh-manufacturing", "tongwei-conference"}:
         return "C"
     from tools.source_evidence import classify_source_evidence
     return classify_source_evidence(level=policy["level"], platform=policy["platform"],
@@ -508,7 +545,12 @@ def _make_reviewed_document_article(spec, checked, observed_at):
             or checked.get("publishedAt") != policy["publishedAt"]):
         raise ValueError("unverified-reviewed-document")
     url = normalize_url(policy["url"])
+    if policy["parser"] == "stcsm-project":
+        from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
+        if checked.get("attachmentSha256") != STCSM_DIGEST:
+            raise ValueError("unverified-project-attachment")
     relation_label = {
+        "project_notice": "该页面为立项通知，",
         "public_notice": "该页面为主管部门公示，",
         "organizer_report": "该页面为峰会回顾，",
         "release_note": "该页面为项目版本说明，",
@@ -541,6 +583,8 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "collectionEvidence": {"adapter": "prelisting-direct-v1", "observedAt": observed_at,
                                "bodySha256": checked["bodySha256"], "bodyLength": checked["bodyLength"],
                                "htmlSha256": checked["htmlSha256"],
+                               **({"attachmentSha256": checked["attachmentSha256"]}
+                                  if policy["parser"] == "stcsm-project" else {}),
                                "originIndependence": "unverified", "contentRelation": policy["relation"],
                                "originHint": policy["origin"]},
     }
@@ -575,6 +619,11 @@ def collect_reviewed_document(spec, day, *, ledger, get, robots):
         return finish([], status="error", failed=1, error="reviewed-document-fetch-error")
     status["detailFetchSucceeded"] = 1
     checked = verify_reviewed_document(spec, html, day)
+    if checked.get("reason") == "reviewed_document_attachment_unverified":
+        digest = _stcsm_schedule_digest(robots)
+        if digest:
+            checked = verify_reviewed_document(spec, html, day, attachment_sha256=digest)
+            checked["attachmentSha256"] = digest
     if checked["status"] != "review_candidate":
         reason = checked["reason"]
         _raw(ledger, spec, 1, {"url": policy["url"]}, reason, fetched=True)
@@ -756,6 +805,10 @@ This is a source/identity invariant; it does not confirm financing assertions.
         kind, family = spec["kind"], spec["family"]
         if family == "reviewed-document":
             policy = _document_policy(spec)
+            if policy["parser"] == "stcsm-project":
+                from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
+                if evidence.get("attachmentSha256") != STCSM_DIGEST:
+                    return False
             return (url == normalize_url(policy["url"])
                     and article.get("id") == article_id(spec["id"], url)
                     and article.get("publishedAt") == policy["publishedAt"]

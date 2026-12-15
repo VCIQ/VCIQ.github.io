@@ -35,6 +35,12 @@ except ImportError:
     from validate_prelisting_track_routes import TARGETS, validate
 
 
+# The entity appears only in row 2 of the reviewed file (26DZ3008200).
+STCSM_LIST = "https://stcsm.sh.gov.cn/cmsres/08/08a7845e20ed4040be04b50266249ddf/cff3616623816a430202aee4af36f47d.pdf"
+STCSM_DIGEST = "2c823a3ce3d9185337bd2939e8e32b150cfacea4e6de0b2619092efce23ca658"
+STCSM_LABEL = "上海市2026年度关键技术研发计划“超导”项目清单.pdf"
+
+
 EVIDENCE = (
     {"company": "凌川科技", "kind": "publisher-article", "parser": "qiming",
      "url": "https://www.qimingvc.com/en/node/7704",
@@ -357,6 +363,12 @@ EVIDENCE = (
                      "钙钛矿专属IEC61215-1-6可靠性标准",
                      "BIPV建筑光伏标准与太空光伏标准三大方向亟待建立"),
      "expectedDate": "2026-12-14"},
+    {"company": "量晶科技", "kind": "government-notice", "parser": "stcsm-project",
+     "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html",
+     "markers": ("关于上海市2026年度关键技术研发计划“超导”项目立项的通知",),
+     "bodyMarkers": ("经项目申报、形式审查、专家评审、立项公示等程序", "等10个项目予以立项",
+                     "上海市科学技术委员会2026年11月9日", STCSM_LABEL),
+     "expectedDate": "2026-11-12", "scope": "project-26DZ3008200-in-reviewed-attachment"},
 )
 MAX_BYTES = 2_000_000
 
@@ -671,7 +683,7 @@ def government_reprint_fields(spec, body):
     return title, metadata_date, detail, None
 
 
-REPORT_LAYOUTS = {"sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
+REPORT_LAYOUTS = {"stcsm-project", "sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
                   "jrtzb", "tongwei-conference"}
 
 
@@ -692,6 +704,22 @@ def report_fields(parser, html):
     if len(titles) != 1:
         return empty
     title = titles[0]
+
+    if parser == "stcsm-project":
+        heading = scoped_text(body, "ivs_title")
+        stamp = explicit_timestamp_date(page.unique_meta("pubdate").replace("∶", ":"))
+        detail = scoped_text(body, "ivs_content")
+        # Bind the displayed link to the approved schedule, never the notice PDF.
+        anchors = re.findall(r'<a\s+href="([^"]+)">\s*' + re.escape(STCSM_LABEL) + r'\s*</a>', body)
+        if (not heading or title != heading + "_科技计划项目结果公布_上海市科学技术委员会"
+                or page.unique_meta("articletitle") != heading or not stamp
+                or scoped_text(body, "ivs_date") != "发布日期：" + stamp
+                or compact(scoped_text(body, "xxgk_content_time"))
+                != "发布日期：" + stamp + "文号：沪科〔2026〕324号"
+                or body.count(STCSM_LABEL) != 1 or detail.count(STCSM_LABEL) != 1
+                or anchors != [urlsplit(STCSM_LIST).path]):
+            return empty
+        return heading, stamp, detail
 
     if parser == "sh-manufacturing":
         # A table entry is a proposal, even when the notice period has ended.
@@ -806,7 +834,7 @@ def jiangsu_land_fields(body):
     return title, stamp, detail
 
 
-def extract_evidence(spec, body):
+def extract_evidence(spec, body, *, attachment_sha256=None):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
     date_value = None
@@ -931,6 +959,8 @@ def extract_evidence(spec, body):
     if not all(marker.casefold() in text.casefold() for marker in spec["markers"]):
         return {"status": "entity-or-event-marker-missing", "sourceDate": date_value,
                 "dateKind": date_kind}
+    if parser == "stcsm-project" and attachment_sha256 != STCSM_DIGEST:
+        return {"status": "attachment-unverified", "sourceDate": date_value}
     result = {"status": "source-evidence-observed", "sourceDate": date_value, "dateKind": date_kind,
               "titleSha256": hashlib.sha256(title.encode()).hexdigest() if title else None,
               "matchedMarkers": len(spec["markers"])}
