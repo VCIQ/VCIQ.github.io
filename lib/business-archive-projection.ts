@@ -1,6 +1,6 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
 
-// Bounded cross-channel pilot on two explicitly reviewed published archive rows. The
+// Bounded cross-channel pilot on explicitly reviewed published archive rows. The
 // independent publisher's announcement verifies the planned billing change:
 // https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits
 // Announcement 2026-12-03, reporting 2026-12-10, future rollout 2027-01/02.
@@ -29,6 +29,21 @@ const REVIEWS = Object.freeze([{
   url: "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model",
   title: "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
   day: "2026-12-10",
+},
+{
+  // December 12 publisher analysis; conference December 9, independently
+  // reported by Red Star News and 21st Century Business Herald.
+  // https://static.cdsb.com/micropub/Articles/202612/8774ceb9d8eb1a7ed313c8a38c4fd455.html
+  // https://m.21jingji.com/article/20261211/herald/f81e403492e194e32c20d81ec379d897.html
+  // Reports describe procurement and adoption practices, not audited ROI.
+  label: "企业AI采购与运营研究",
+  evidence: ["面向组织级场景的AI办公智能体WPS Comate", "采购方式、付费逻辑和服务模式也在发生变化"],
+  id: "leiphone-7aee1044440c7dc8",
+  sourceId: "leiphone",
+  sourceName: "雷峰网",
+  url: "https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html",
+  title: "AI办公进企业，WPS Comate的To B生意怎么做？",
+  day: "2026-12-12",
 }]);
 const DAY = 86400000, HOUR = 3600000;
 
