@@ -530,7 +530,11 @@ export function HomepageNewsFeed({
         businessArchiveIds,
         websiteResearchIds,
       ))
-      .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery))
+      .filter((item) =>
+        !normalizedQuery ||
+        itemSearchText(item).includes(normalizedQuery) ||
+        (channel === "business" && businessArchive?.matchesBusinessArchiveText(item.id, businessArchiveIds, normalizedQuery))
+      )
       .sort((left, right) => {
         if (channel === "recommend" || (channel === "rss" && rssSort === "recommend")) {
           return (
@@ -564,6 +568,7 @@ export function HomepageNewsFeed({
   }, [
     activeArticles,
     businessArticles,
+    businessArchive,
     businessArchiveIds,
     websiteResearchIds,
     channel,

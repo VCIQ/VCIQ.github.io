@@ -174,3 +174,19 @@ export function projectBusinessArchive(
     return matches.length === 1 ? matches : [];
   });
 }
+
+// The same article can appear elsewhere without its Business byline and note.
+// Only supplement ordinary search for IDs in the current, deduplicated projection.
+export function matchesBusinessArchiveText(
+  id: string,
+  businessArchiveIds: ReadonlySet<string>,
+  normalizedQuery: string,
+): boolean {
+  if (!normalizedQuery || !businessArchiveIds.has(id)) return false;
+  const review = REVIEWS.find(entry => entry.id === id);
+  if (!review) return false;
+  const fields = "editorialNote" in review
+    ? [review.label, review.author, review.editorialNote]
+    : [review.label];
+  return fields.some(field => field?.toLowerCase().includes(normalizedQuery));
+}
