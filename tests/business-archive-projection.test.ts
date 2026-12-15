@@ -142,14 +142,75 @@ test("new business-only research descriptions are independently written with byl
   assert.equal(businessArchivePresentation(fixture,ids).item,fixture);
   assert.equal(businessArchivePresentation(nvidia,ids).item,nvidia);
 });
-test("actual 1050-row audit snapshot contains the four exact reviewed identities when available",()=>{
+test("actual 1050-row audit snapshot contains the eight exact reviewed identities when available",()=>{
  const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
  if(raw.generatedAt!=="2026-12-15T02:04:30+00:00")return;
  assert.equal(raw.articles.length,1050);assert.equal(raw.qualityGate.passed,true);
  const out=projectBusinessArchive(raw.articles,["商业模式创新"],Date.parse(raw.generatedAt));
- assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id]);
+ assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id,...cmsCases.map(c => c.id)]);
  for(const item of out) {
   assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===item.id).length,1);
   assert.equal(raw.articles.find((x:LiveIntelligenceEvent)=>x.id===item.id),item);
  }
+});
+
+const cmsCases = [
+  {
+    id: "professional-media-cmswire-6780dcf34fb42412", title: "Can CX Leaders Stop Departmental Bots From Breaking Customer Journeys?",
+    url: "https://www.cmswire.com/customer-experience/can-cx-leaders-stop-departmental-bots-from-breaking-customer-journeys",
+    date: "2026-12-14", time: "2026-12-14T15:46:52Z", author: "Scott Clark",
+    summary: "Marketing, service and retention agents … frustrate customers together",
+  },
+  {
+    id: "professional-media-cmswire-20dba5bc7c8d4da6", title: "How ChatGPT Turned Marketing Teams From Producers Into Reviewers",
+    url: "https://www.cmswire.com/digital-marketing/how-chatgpt-turned-marketing-teams-from-producers-into-reviewers",
+    date: "2026-12-14", time: "2026-12-14T16:43:18Z", author: "Pierre DeBois",
+    summary: "Marketing budgets are flat … processes aren",
+  },
+  {
+    id: "professional-media-cmswire-54c9c6968502a59b", title: "Why Your Contact Center Taxonomy Is Lying to You",
+    url: "https://www.cmswire.com/customer-experience/why-your-contact-center-taxonomy-is-lying-to-you",
+    date: "2026-12-14", time: "2026-12-14T23:31:49Z", author: "Behnam Behzadyfar",
+    summary: "Agents under handle-time pressure … field audit",
+  },
+  {
+    id: "professional-media-cmswire-7741220bd9dfae5a", title: "Why Does Customer Context Disappear in the Last Mile of CX?",
+    url: "https://www.cmswire.com/customer-experience/why-does-customer-context-disappear-in-the-last-mile-of-cx",
+    date: "2026-12-10", time: "2026-12-10T21:27:55Z", author: "Marcy Riordan",
+    summary: "Your chatbot collected … Your agent asked",
+  },
+];
+
+test("CMSWire management articles use the publisher's precise seven-day window and direct credit", () => {
+  for (const entry of cmsCases) {
+    const row: LiveIntelligenceEvent = {
+      ...fixture, id: entry.id, sourceId: "professional-media-cmswire",
+      source: {name: "CMSWire", level: "媒体报道", url: entry.url},
+      title: entry.title, summary: entry.summary, publishedAt: entry.date,
+    };
+    const start = Date.parse(entry.time);
+    const end = start + 7 * 86400000;
+    const project = (time: number, rows = [row]) => projectBusinessArchive(rows, ["商业模式创新"], time);
+    assert.deepEqual(project(start - 1), []);
+    assert.equal(project(start)[0], row);
+    assert.equal(project(end)[0], row);
+    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(start, [row, row]), []);
+    assert.deepEqual(projectBusinessArchive([row], [], start), []);
+    for (const changed of [
+      {...row, id: "professional-media-cmswire-b1761aea0df35c5c"},
+      {...row, title: "Different article"}, {...row, summary: "Generic AI news"},
+      {...row, sourceId: "other"}, {...row, publishedAt: "2026-12-13"},
+      {...row, source: {...row.source, url: "https://example.org/"}},
+      {...row, qualityStatus: "低可信" as const}, {...row, reviewedRss: {innovation:true}},
+    ]) assert.deepEqual(project(start, [changed]), []);
+    const shown = businessArchivePresentation(row, new Set([row.id]));
+    assert.equal(shown.author, entry.author);
+    assert.equal(shown.item.source.url, entry.url);
+    assert.equal(shown.item.title, row.title);
+    assert.match(shown.item.summary, /^研究切入点：/);
+    assert.ok(!shown.item.summary.includes(entry.summary));
+    assert.equal(businessArchivePresentation(row, new Set()).item, row);
+    assert.equal(row.summary, entry.summary);
+  }
 });
