@@ -742,6 +742,77 @@ def infer_sector(title: str, summary: str, fallback: str = "AI / AGI") -> str:
     return fallback
 
 
+class _CerebrasArticleParser(ArticleHTMLParser):
+    """Only a plain date paragraph directly before the first main heading."""
+
+    _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    _VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+    _NON_ARTICLE = re.compile(
+        r"nav(?:igation)?|menu|footer|sidebar|related|recommend|suggested|teaser",
+        re.IGNORECASE,
+    )
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.published_at: str | None = None
+        self.headline: str | None = None
+        self._parents: list[tuple[str, bool]] = []
+        self._paragraph: str | None = None
+        self._adjacent_dates: list[str] = []
+        self._seen_heading = False
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self._seen_heading:
+            return
+        values = dict(attrs)
+        marker = " ".join(values.get(k) or "" for k in ("id", "class", "role", "aria-label"))
+        excluded = (tag in {"a", "nav", "aside", "footer", "template", "noscript"}
+                    or "hidden" in values or values.get("aria-hidden") == "true"
+                    or bool(self._NON_ARTICLE.search(marker)))
+        if tag == "h1":
+            self._seen_heading = True
+            self._paragraph = None
+            if (not excluded and len(self._adjacent_dates) == 1
+                    and any(t == "main" for t, _ in self._parents)
+                    and not any(blocked for _, blocked in self._parents)):
+                self.published_at = normalize_date(self._adjacent_dates[0])
+            return
+        if tag not in self._VOID:
+            self._parents.append((tag, excluded))
+        self._paragraph = "" if tag == "p" and not excluded else None
+        if self._paragraph is None:
+            self._adjacent_dates.clear()
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self._seen_heading:
+            return
+        if self._paragraph is not None:
+            self._paragraph += data
+        elif data.strip():
+            self._adjacent_dates.clear()
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if self._seen_heading:
+            if tag == "h1" and self.headline is None:
+                self.headline = self.text("h1")
+            return
+        if self._parents and self._parents[-1][0] == tag:
+            self._parents.pop()
+        match = re.fullmatch(
+            r"([A-Z][a-z]{2}) ([0-9]{2}) ([0-9]{4})", clean_text(self._paragraph or "")
+        )
+        self._paragraph = None
+        if tag == "p" and match and match[1] in self._MONTHS:
+            self._adjacent_dates.append(
+                f"{match[3]}-{self._MONTHS.index(match[1]) + 1:02d}-{match[2]}"
+            )
+        else:
+            self._adjacent_dates.clear()
+
+
 def _published_value(parser: ArticleHTMLParser, body: str) -> str | None:
     candidates = (
         parser.meta.get("article:published_time"),
@@ -819,7 +890,7 @@ def _source(
 def parse_news_article(
     source: NewsSource, url: str, body: str
 ) -> dict[str, Any] | None:
-    parser = ArticleHTMLParser()
+    parser = _CerebrasArticleParser() if source.id == "cerebras" else ArticleHTMLParser()
     parser.feed(body)
     canonical_url = normalize_url(parser.meta.get("og:url", "") or url)
     if canonical_url == normalize_url(source.index_url):
@@ -829,6 +900,13 @@ def parse_news_article(
         parser.text("h1"),
         parser.text("title"),
     )
+    if isinstance(parser, _CerebrasArticleParser):
+        # The site's og:title may be just "Cerebras". Never take a date
+        # from related posts, navigation, an unrelated title or the page body.
+        if (not re.fullmatch(r"https://www\.cerebras\.ai/blog/[a-z0-9-]+", canonical_url)
+                or canonical_url != normalize_url(url) or not parser.published_at):
+            return None
+        candidates = (parser.headline or "",)
     raw_title = next((value for value in candidates if clean_title(value)), "")
     title_suffix_date = re.search(r"\|\s*(\d{4}-\d{2}-\d{2})\s*$", raw_title)
     title = clean_title(raw_title)
@@ -861,9 +939,12 @@ def parse_news_article(
         or "newsroom | product" in title.casefold()
     ):
         return None
-    published_at = normalize_date(
-        title_suffix_date.group(1) if title_suffix_date else None
-    ) or normalize_date(_published_value(parser, body))
+    if isinstance(parser, _CerebrasArticleParser):
+        published_at = parser.published_at
+    else:
+        published_at = normalize_date(
+            title_suffix_date.group(1) if title_suffix_date else None
+        ) or normalize_date(_published_value(parser, body))
     if not published_at:
         return None
     summary = strip_html(
