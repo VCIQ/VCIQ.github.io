@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Structured official-source adapters for ByteDance, Doubao Seed and Volcengine.
 
-The three official indexes are JavaScript applications. Their public payloads are
-still available without authentication: ByteDance exposes ``/api/articles`` and
-the Doubao Seed / Volcengine pages embed ``window._ROUTER_DATA``. Parsing those
-first-party payloads avoids search-engine wrappers and preserves original links.
+ByteDance publishes server-rendered Chinese newsroom cards. Doubao Seed and
+Volcengine embed ``window._ROUTER_DATA``. All three are public first-party sources.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from datetime import UTC, date, datetime, timedelta, timezone
 from typing import Any, Callable, Sequence
 from urllib.parse import quote
@@ -20,9 +19,7 @@ DOUBAO_SLUG = "doubao"
 VOLCENGINE_SLUG = "volcengine"
 SUPPORTED_SLUGS = {BYTEDANCE_SLUG, DOUBAO_SLUG, VOLCENGINE_SLUG}
 
-BYTEDANCE_ARTICLES_URL = (
-    "https://www.bytedance.com/api/articles?language=1&limit=18&offset=0"
-)
+BYTEDANCE_NEWSROOM_URL = "https://www.bytedance.com/newsroom?locale=zh"
 DOUBAO_SEED_BLOG_URL = "https://seed.bytedance.com/zh/research"
 VOLCENGINE_NEWS_URL = "https://www.volcengine.com/news"
 
@@ -127,9 +124,43 @@ def _deduplicate_and_limit(
     )[: max(1, limit)]
 
 
+def _newsroom_records(body: str) -> list[dict[str, str]]:
+    """Bind each headline to its own adjacent publication metadata and summary."""
+    records = []
+    for card in re.findall(r"<article\b[^>]*>(.*?)</article>", body, re.S):
+        headline = re.search(
+            r'<h2>\s*<a href="(/newsroom/[a-z0-9]+(?:-[a-z0-9]+)*)">([^<]+)</a>\s*</h2>'
+            r'\s*<p class="meta-[\w-]+">\s*<span>(\d{4}年\d{1,2}月\d{1,2}日)</span>',
+            card,
+        )
+        if not headline:
+            continue
+        path, title, published = headline.groups()
+        summary = re.search(r'<p class="articleSummary-[\w-]+">([^<]+)</p>', card)
+        records.append({
+            "url": f"https://www.bytedance.com{path}?locale=zh",
+            "title": title,
+            "summary": summary.group(1) if summary else "",
+            "published": published,
+        })
+    return records
+
+
+def parse_bytedance_newsroom(
+    body: str, spec: Any, official: Any
+) -> list[dict[str, Any]]:
+    articles = []
+    for record in _newsroom_records(body):
+        article = _build_article(official, spec, **record, platform="字节跳动官网")
+        if article:
+            articles.append(article)
+    return _deduplicate_and_limit(articles, spec.max_items)
+
+
 def parse_bytedance_payload(
     body: str, spec: Any, official: Any
 ) -> list[dict[str, Any]]:
+    """Read archived article API fixtures. Live collection uses the newsroom."""
     payload = json.loads(body)
     container = payload.get("data") if isinstance(payload, dict) else None
     records = container.get("data", []) if isinstance(container, dict) else []
@@ -174,15 +205,23 @@ def _seed_forced_type(record: dict[str, Any]) -> str | None:
 def _seed_blog_records(body: str) -> tuple[list[dict[str, Any]], bool]:
     """Read the legacy blog or the verified replacement research-page blog feed.
 
-    The new article_list contains papers, not blogs. Never synthesize blog URLs
-    from that list; only feedList is the observed blog collection on this page.
+    The research page's article_list contains papers. Only the dedicated
+    blogFeeds categories and the previous feedList contain blog posts.
     """
     router_data = extract_router_data(body)
     loader_data = router_data.get("loaderData")
     loader_data = loader_data if isinstance(loader_data, dict) else {}
     research = loader_data.get("(locale$)/research/page")
-    if isinstance(research, dict) and isinstance(research.get("feedList"), list):
-        return [row for row in research["feedList"] if isinstance(row, dict)
+    if isinstance(research, dict):
+        groups = research.get("blogFeeds")
+        if isinstance(groups, dict):
+            blogs = [row for key in ("models", "research")
+                     if isinstance(groups.get(key), list) for row in groups[key]]
+        else:
+            blogs = research.get("feedList")
+        if not isinstance(blogs, list):
+            return [], True
+        return [row for row in blogs if isinstance(row, dict)
                 and isinstance(row.get("ArticleMeta"), dict)
                 and row["ArticleMeta"].get("ArticleType") == 2], True
     page = loader_data.get("(locale$)/blog/page")
@@ -202,6 +241,45 @@ def _seed_publication_date(value: Any) -> Any:
         except (OverflowError, OSError, ValueError):
             return None
     return value
+
+
+def seed_blog_aliases(body: str) -> dict[str, str]:
+    """Resolve visible research-page links to the same first-party blog slugs."""
+    records, use_english = _seed_blog_records(body)
+    aliases: dict[str, set[str]] = {}
+    if not use_english:
+        return {}
+    for record in records:
+        zh, en = record.get("ArticleSubContentZh"), record.get("ArticleSubContentEn")
+        if not isinstance(zh, dict) or not isinstance(en, dict):
+            continue
+        key = str(en.get("TitleKey") or "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            continue
+        for slug in (zh.get("TitleKey"), key):
+            if isinstance(slug, str) and re.fullmatch(r"[\w-]+", slug):
+                aliases.setdefault(slug, set()).add(key)
+    return {slug: next(iter(keys)) for slug, keys in aliases.items() if len(keys) == 1}
+
+
+def seed_blog_detail_date(body: str, url: str) -> Any:
+    """Use the fetched blog's own CMS publication date only for its exact slug."""
+    try:
+        node = extract_router_data(body)
+    except ValueError:
+        return None
+    for name in ("loaderData", "(locale$)/blog/(id)/page", "data", "article", "SubArticle"):
+        node = node.get(name)
+        if not isinstance(node, dict):
+            return None
+    meta, english = node.get("ArticleMeta"), node.get("ArticleSubContentEn")
+    if not isinstance(meta, dict) or meta.get("ArticleType") != 2 or not isinstance(english, dict):
+        return None
+    key = str(english.get("TitleKey") or "")
+    if (re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
+            and url == f"https://seed.bytedance.com/zh/blog/{key}"):
+        return _seed_publication_date(meta.get("PublishDate"))
+    return None
 
 
 def parse_doubao_seed_page(
@@ -324,10 +402,7 @@ def _structured_record_count(slug: str, body: str) -> int:
     """Count article records evaluated inside one structured transport payload."""
 
     if slug == BYTEDANCE_SLUG:
-        payload = json.loads(body)
-        container = payload.get("data") if isinstance(payload, dict) else None
-        records = container.get("data", []) if isinstance(container, dict) else []
-        return sum(1 for record in records if isinstance(record, dict))
+        return len(_newsroom_records(body))
     if slug == DOUBAO_SLUG:
         return len(_seed_blog_records(body)[0])
     if slug == VOLCENGINE_SLUG:
@@ -382,7 +457,7 @@ def crawl_structured_company(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     route: tuple[str, Callable[[str, Any, Any], list[dict[str, Any]]], str]
     if spec.slug == BYTEDANCE_SLUG:
-        route = (BYTEDANCE_ARTICLES_URL, parse_bytedance_payload, "字节跳动官网")
+        route = (BYTEDANCE_NEWSROOM_URL, parse_bytedance_newsroom, "字节跳动官网")
     elif spec.slug == DOUBAO_SLUG:
         route = (DOUBAO_SEED_BLOG_URL, parse_doubao_seed_page, "豆包 Seed")
     elif spec.slug == VOLCENGINE_SLUG:

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -18,13 +19,18 @@ except ImportError:
 
 
 EXPECTED = {
-    "bytedance": ("bytedance.com", "/zh/news/"),
+    "bytedance": ("www.bytedance.com", "/newsroom/"),
     "doubao": ("seed.bytedance.com", "/zh/blog/"),
     "volcengine": ("volcengine.com", "/news/detail/"),
 }
 
 
 def _matches_original(url: str, host_suffix: str, path_prefix: str) -> bool:
+    if host_suffix == "www.bytedance.com":
+        return bool(re.fullmatch(
+            r"https://www\.bytedance\.com/newsroom/[a-z0-9]+(?:-[a-z0-9]+)*\?locale=zh",
+            url,
+        ))
     parts = urlsplit(url)
     host = (parts.hostname or "").casefold()
     return (
