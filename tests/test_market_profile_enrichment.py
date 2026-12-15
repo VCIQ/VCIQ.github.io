@@ -1,5 +1,9 @@
 import json
 import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from tools import crawl_market_profiles as market
 from tools import market_profile_enrichment as enrichment
@@ -186,6 +190,60 @@ class MarketProfileEnrichmentTests(unittest.TestCase):
         metrics = {item["id"]: item["value"] for item in enriched["metrics"]}
         self.assertEqual(metrics["marketCap"], "US$3.20万亿")
         self.assertEqual(enriched["company"]["region"], "美国")
+
+
+class MarketReplayTest(unittest.TestCase):
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.config = Path(scratch.name) / "config.json"
+        self.output = Path(scratch.name) / "market.json"
+        paths = patch.multiple(market, CONFIG_PATH=self.config, OUTPUT_PATH=self.output)
+        paths.start()
+        self.addCleanup(paths.stop)
+        self.config.write_text(json.dumps({"listedCompanies": [
+            {"market": "A股", "name": "示例", "ticker": "600000", "catalogSlug": "a"}
+        ]}), encoding="utf-8")
+        self.data = {"generatedAt": "2026-12-15T13:37:50Z", "profiles": {"a": {"status": "ok"}},
+                     "sourceStatus": [{"slug": "a", "status": "ok", "profileAccepted": True}]}
+        self.output.write_text(json.dumps(self.data), encoding="utf-8")
+        self.now = datetime(2026, 12, 15, 13, 44, 31, tzinfo=timezone.utc)
+
+    def test_fingerprint_binds_both_files_and_does_not_write(self):
+        before = self.output.read_bytes()
+        original = enriched_runner.snapshot_fingerprint(self.now)
+        self.assertRegex(original, r"^[0-9a-f]{64}$")
+        self.assertEqual(original, enriched_runner.snapshot_fingerprint(self.now))
+        self.assertEqual(self.output.read_bytes(), before)
+        self.output.write_bytes(before + b"\n")
+        self.assertNotEqual(enriched_runner.snapshot_fingerprint(self.now), original)
+        self.output.write_bytes(before)
+        self.config.write_bytes(self.config.read_bytes() + b"\n")
+        self.assertNotEqual(enriched_runner.snapshot_fingerprint(self.now), original)
+
+    def test_incomplete_or_damaged_snapshots_require_live_refresh(self):
+        row = self.data["sourceStatus"][0]
+        for change in ({"profiles": {}}, {"profiles": {"a": {"status": "partial"}}},
+                       {"sourceStatus": []}, {"sourceStatus": [row, row]},
+                       {"sourceStatus": [dict(row, slug="unrelated")]},
+                       {"sourceStatus": [dict(row, status="partial")]},
+                       {"sourceStatus": [dict(row, profileAccepted=False)]},
+                       {"sourceStatus": [dict(row, error="timeout")]},
+                       {"generatedAt": "2026-12-15T13:47:00Z"}, {"generatedAt": "invalid"}):
+            with self.subTest(change=change):
+                self.output.write_text(json.dumps({**self.data, **change}), encoding="utf-8")
+                self.assertEqual(enriched_runner.snapshot_fingerprint(self.now), "")
+        self.output.write_text("null", encoding="utf-8")
+        self.assertEqual(enriched_runner.snapshot_fingerprint(self.now), "")
+        self.output.unlink()
+        self.assertEqual(enriched_runner.snapshot_fingerprint(self.now), "")
+
+    def test_calendar_rollover_requires_live_refresh(self):
+        for hour in (0, 5, 16):
+            now = self.now.replace(hour=hour, minute=0, second=0)
+            self.data["generatedAt"] = datetime.fromtimestamp(now.timestamp()-1, timezone.utc).isoformat()
+            self.output.write_text(json.dumps(self.data), encoding="utf-8")
+            self.assertEqual(enriched_runner.snapshot_fingerprint(now), "")
 
 
 if __name__ == "__main__":

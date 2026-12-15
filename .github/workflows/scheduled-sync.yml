@@ -316,7 +316,11 @@ jobs:
         run: python tools/eastmoney_transport.py
       - name: Crawl listed market profiles trends and quote metrics
         if: steps.locked-base.outputs.current == 'true'
-        run: python tools/refresh_market_profiles_enriched.py
+        id: market-crawl
+        run: |
+          python tools/refresh_market_profiles_enriched.py
+          fingerprint=$(python tools/refresh_market_profiles_enriched.py --snapshot-fingerprint)
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
       - name: Migrate legacy entity attribution
         if: steps.locked-base.outputs.current == 'true'
         run: python tools/migrate_article_entities.py
@@ -375,6 +379,8 @@ jobs:
         if: steps.locked-base.outputs.current == 'true'
         id: data-update
         shell: bash
+        env:
+          MARKET_FINGERPRINT: ${{ steps.market-crawl.outputs.fingerprint }}
         run: |
           set -euo pipefail
           DATA_PATHS=(
@@ -480,9 +486,14 @@ jobs:
             # against the final governed config before publication.
             python tools/tracking_source_governance.py
 
-            # Re-run deterministic enrichment at the rebased, governed HEAD. Network
-            # source statuses and source-health streaks remain those produced by this run.
-            python tools/refresh_market_profiles_enriched.py
+            # The first pass already validated these bytes. Never carry a receipt
+            # across jobs. Changes during governance or rebase require a live crawl.
+            if [[ -n "$MARKET_FINGERPRINT" ]] && \
+               [[ "$MARKET_FINGERPRINT" == "$(python tools/refresh_market_profiles_enriched.py --snapshot-fingerprint)" ]]; then
+              echo "Reusing this job's validated market profiles after rebase."
+            else
+              python tools/refresh_market_profiles_enriched.py
+            fi
             python tools/migrate_article_entities.py
             python tools/refine_eastmoney_snapshot.py
             python tools/enrich_tracking_snapshot.py

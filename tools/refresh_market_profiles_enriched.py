@@ -3,9 +3,14 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
+import sys
+from datetime import datetime, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 try:
     from . import market_profile_enrichment as enrichment
@@ -153,6 +158,33 @@ def crawl_item(item, previous):
     return profile, status
 
 
+def snapshot_fingerprint(now: datetime) -> str:
+    """Only a complete, same-day market snapshot may survive this job's rebase."""
+    try:
+        config = runner.market.CONFIG_PATH.read_bytes()
+        raw = runner.market.OUTPUT_PATH.read_bytes()
+        data = json.loads(raw)
+        generated = datetime.fromisoformat(data["generatedAt"])
+        if generated.tzinfo is None or generated > now:
+            return ""
+        for zone in ("Asia/Shanghai", "America/New_York", "UTC"):
+            tz = ZoneInfo(zone)
+            if generated.astimezone(tz).date() != now.astimezone(tz).date():
+                return ""
+        expected = {item["identity"].slug for item in runner.market.configured_companies(json.loads(config))}
+        profiles, rows = data["profiles"], data["sourceStatus"]
+        if not expected or set(profiles) != expected or len(rows) != len(expected):
+            return ""
+        if {row["slug"] for row in rows} != expected:
+            return ""
+        if any(row["status"] != "ok" or row["profileAccepted"] is not True or row.get("error")
+               or profiles[row["slug"]]["status"] != "ok" for row in rows):
+            return ""
+        return hashlib.sha256(hashlib.sha256(config).digest() + raw).hexdigest()
+    except (OSError, KeyError, AttributeError, ValueError, TypeError):
+        return ""
+
+
 def main() -> int:
     runner.market.parse_tonghuashun_html = parse_tonghuashun_html
     runner.crawl_item = crawl_item
@@ -160,4 +192,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--snapshot-fingerprint"]:
+        print(snapshot_fingerprint(datetime.now(timezone.utc)))
+        raise SystemExit(0)
     raise SystemExit(main())

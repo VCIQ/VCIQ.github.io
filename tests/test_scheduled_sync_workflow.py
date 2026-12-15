@@ -12,6 +12,25 @@ WORKFLOW = ROOT / ".github" / "workflows" / "scheduled-sync.yml"
 
 
 class ScheduledSyncWorkflowTest(unittest.TestCase):
+    def test_market_reuse_is_local_to_one_validated_crawl_and_preserves_gates(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        initial, retry = text.split('git rebase "$target_ref"', 1)
+        crawl = "python tools/refresh_market_profiles_enriched.py"
+        check = "python tools/validate_market_profiles.py"
+        self.assertLess(initial.index(crawl + "\n"), initial.index(crawl + " --snapshot-fingerprint"))
+        self.assertLess(initial.index(crawl + " --snapshot-fingerprint"), initial.index(check))
+        self.assertIn("MARKET_FINGERPRINT: ${{ steps.market-crawl.outputs.fingerprint }}", initial)
+        self.assertLess(retry.index("python tools/tracking_source_governance.py\n"),
+                        retry.index(crawl + " --snapshot-fingerprint"))
+        self.assertIn('[[ -n "$MARKET_FINGERPRINT" ]]', retry)
+        self.assertIn('[[ "$MARKET_FINGERPRINT" == "$(' + crawl + ' --snapshot-fingerprint)" ]]', retry)
+        self.assertRegex(retry, r"else\s+" + re.escape(crawl) + r"\s+fi")
+        self.assertLess(retry.index(crawl + "\n"), retry.index(check))
+        for block in (initial, retry):
+            self.assertIn("python tools/finalize_full_refresh.py", block)
+            self.assertIn("python tools/validate_full_refresh.py", block)
+            self.assertIn("python -m unittest discover", block)
+
     def test_complete_refresh_coalesces_equivalent_requests_but_serializes_crawl_writer(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         top = text.split("\njobs:\n", 1)[0]
