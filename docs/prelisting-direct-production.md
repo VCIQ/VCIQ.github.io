@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 28 reviewed
+`config/prelisting_direct_sources.json` enables 30 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Twenty-seven routes can yield dated news articles; DeepSeek's
+profile registry. Twenty-nine routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,8 +84,8 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Twelve time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
-寒序科技、蓝点触控、天链测控、聚时科技、北辰航天、知行机器人、诺瓦聚变、后摩智能 and 开源中国 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Fourteen time-limited document routes for 凌川科技、芯联动力、墨芯人工智能、
+寒序科技、蓝点触控、天链测控、聚时科技、北辰航天、知行机器人、诺瓦聚变、后摩智能、开源中国、芯峰光电 and 欣旺达动力 reuse the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -125,3 +125,5 @@ source attribution and native article checks do not by themselves authorize live
 publication; full refresh and public display checks remain necessary.
 
 The next batched exact routes cover 后摩智能 (投资界, 2026-11-04, reported B round; not a cumulative total or closing date) and 开源中国 (投中网, 2026-12-07, reported D round; round amount undisclosed). Both reuse the existing publisher parsers and grade C corroboration gates. The additional 后摩智能 document complements its existing official index. No new company, source-policy bypass, publication-date override, financing-ledger or Gold data is created.
+
+The November 10 report concerns the ST 三木 restructuring agreement through a designated vehicle of the 芯峰光电 consortium. The November 30 report concerns 欣旺达动力 registered capital. Neither establishes a new financing round or a closing date.
