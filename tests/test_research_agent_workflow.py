@@ -10,6 +10,18 @@ PAGES_WORKFLOW = ROOT / ".github" / "workflows" / "pages.yml"
 
 
 class ResearchAgentWorkflowTest(unittest.TestCase):
+    def test_model_recovery_requires_actual_inference_and_healthy_output(self) -> None:
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('model.get("used") is True', workflow)
+        block = workflow.split("Sync persistent Research Agent degradation issue", 1)[1]
+        self.assertIn("RUN_STATUS: ${{ steps.research-status.outputs.run_status }}", block)
+        self.assertIn("MODEL_USED: ${{ steps.research-status.outputs.model_used }}", block)
+        self.assertIn(
+            'elif [ "$HEALTH_STATUS" = "success" ] && [ "$RUN_STATUS" = "model" ] '
+            '&& [ "$MODEL_USED" = "true" ] && [ -n "$ISSUE_NUMBER" ]; then',
+            block,
+        )
+
     def test_research_runs_share_the_repository_writer_lock(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("group: vciq-repository-writer-${{ github.ref }}", text)
