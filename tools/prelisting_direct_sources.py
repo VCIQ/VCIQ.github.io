@@ -42,6 +42,15 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "liangjingstcsm": {
+        "company": "量晶科技", "sector": "新材料",
+        "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html",
+        "parser": "stcsm-project", "publishedAt": "2026-11-12",
+        "name": "上海市科学技术委员会", "platform": "政务公告",
+        "relation": "project_notice", "origin": "上海市科学技术委员会",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态", "level": "原始材料",
+        "scopeNote": "上海市科委公布的超导项目立项清单第2项列明，量晶科技（上海量晶万维科技有限公司）承担高性能铁基超导带材制备关键技术及产业化研究，编号26DZ3008200。通知仅披露十个项目的资助总额，未说明该项目的资助金额。",
+    },
     "huixirhinoforge": {
         "company": "辉羲智能", "sector": "半导体",
         "url": "https://github.com/HUIXI-AI/RhinoForge/releases/tag/v1.3.0",
@@ -66,6 +75,100 @@ REVIEWED_DOCUMENTS = {
                                 "欣旺达动力副总裁王华文"),
         "eventType": "公司动态",
         "scopeNote": "据南京日报，欣旺达动力于12月11日在南京迎来第3亿颗混动电芯下线。该数字为累计下线数量，不能据此推算当年销量。",
+    },
+    "qujingncsti": {
+        "company": "趋境科技", "sector": "人工智能",
+        "url": "https://www.ncsti.gov.cn/kjdt/xwjj/202611/t20261124_265297.html",
+        "parser": "ncsti-reprint", "publishedAt": "2026-11-24",
+        "name": "北京国际科技创新中心", "platform": "政务转载",
+        "relation": "repost", "origin": "北京日报",
+        "trackSlug": "track-jq5v2n", "eventType": "公司动态",
+        "requiredBodyMarkers": ("趋境科技副总裁郑环环说",
+                                "根据输入、输出词元的数量计费",
+                                "该公司的词元工厂平台连接着北京多区",
+                                "河北、内蒙古等地的数十个算力中心"),
+        "scopeNote": "《北京日报》采访了趋境科技副总裁郑环环。报道介绍了公司如何调度多地算力中心，并按模型输入和输出的词元数量向客户计费。",
+    },
+    "qzbsinareg": {
+        "company": "泉智博", "sector": "机器人",
+        "url": "https://cj.sina.com.cn/articles/view/7317133861/1b4229a2502001j4jk",
+        "parser": "sina-finance-registry", "publishedAt": "2026-11-11",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "repost", "origin": "雷达财经",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态",
+        "requiredBodyMarkers": ("雷达财经讯，天眼查App显示",
+                                "无锡泉智博科技有限公司发生工商变更",
+                                "智元创新（上海）科技股份有限公司",
+                                "广东东方精工科技股份有限公司等为股东",
+                                "注册资本由约1107.92万人民币增至约1250.35万人民币"),
+        "scopeNote": "雷达财经援引天眼查数据称，无锡泉智博新增智元创新等股东，注册资本增至约1250.35万元。登记金额不能用来判断实际到账资金。",
+    },
+    "bangxinsh": {
+        "company": "邦芯半导体", "sector": "半导体",
+        "url": "https://www.sheitc.sh.gov.cn/gg/20261211/f1889f69ec7c4a5d894d83079ebabc6f.html",
+        "parser": "sh-manufacturing", "publishedAt": "2026-12-11",
+        "name": "上海市经济和信息化委员会", "platform": "政务公示",
+        "relation": "public_notice", "origin": "上海市经济和信息化委员会",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态", "level": "原始材料",
+        "requiredBodyMarkers": ("现将2026年上海市制造业单项冠军企业名单予以公示",
+                                "公示时间:2026年12月11日至12月17日",
+                                "74上海邦芯半导体科技有限公司宽禁带半导体刻蚀设备75"),
+        "scopeNote": "上海市经信委公布的名单第74项列出上海邦芯半导体及其宽禁带半导体刻蚀设备。公示期为12月11日至17日，最终认定结果待查。",
+    },
+    "mucseit": {
+        "company": "沐创集成电路", "sector": "半导体",
+        "url": "https://www.itsdw.cn/news/61152.html",
+        "parser": "itsdw", "publishedAt": "2026-12-14",
+        "name": "IT时代网", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "IT时代网",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态",
+        "requiredBodyMarkers": ("IT时代网12月14日消息",
+                                "沐创方面消息",
+                                "2026年国家级专精特新小巨人企业认定结果",
+                                "无锡沐创集成电路设计有限公司入选",
+                                "密码安全芯片和智能网络控制器芯片"),
+        "scopeNote": "IT时代网援引沐创消息称，公司入选2026年国家级专精特新“小巨人”企业。公司主要研发密码安全芯片和智能网络控制器芯片。",
+    },
+    "ruiqisuzhou": {
+        "company": "瑞启深空", "sector": "商业航天",
+        "url": "https://www.subaonet.com/2026/szsh/1129/ZE8ok8VsK6r.html",
+        "parser": "subaonet", "publishedAt": "2026-11-29",
+        "name": "苏州新闻网", "platform": "新闻媒体",
+        "relation": "repost", "origin": "苏州日报",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态",
+        "requiredBodyMarkers": ("首席记者刘晓平",
+                                "中国国际高新技术成果交易会",
+                                "瑞启深空科技（苏州）有限公司",
+                                "首发“瑞启全时空大图模型”",
+                                "时空GraphRAG",
+                                "并保留人工复核入口"),
+        "scopeNote": "据《苏州日报》报道，瑞启深空在深圳高交会发布全时空大图模型。该模型把遥感影像和业务规则联系起来，支持用户回查判断依据并进行人工复核。",
+    },
+    "zhuoerjrtzb": {
+        "company": "中科卓尔", "sector": "半导体",
+        "url": "https://stocknews.scol.com.cn/shtml/jrtzb/20261107/1093849.html",
+        "parser": "jrtzb", "publishedAt": "2026-11-07",
+        "name": "金融投资报", "platform": "新闻媒体",
+        "relation": "publisher_report", "origin": "金融投资报",
+        "trackSlug": "track-6l9y0y", "eventType": "商业进展",
+        "requiredBodyMarkers": ("金融投资报记者苏竹青",
+                                "“芯屏共振”显示驱动芯片产业生态活动",
+                                "成都中科卓尔智能科技集团有限公司、成都太科光电技术有限责任公司等6家川内重点产业链企业现场集中签约",
+                                "中科卓尔品牌公关副总监杨贵挺"),
+        "scopeNote": "《金融投资报》报道，成都中科卓尔参加了成都世界显示产业大会配套活动的集中签约。报道披露的是六家企业的合计金额，未单列中科卓尔的合同额。",
+    },
+    "renshinetw": {
+        "company": "仁烁光能", "sector": "新能源",
+        "url": "https://www.tongwei.com/news/detail/172018.html",
+        "parser": "tongwei-conference", "publishedAt": "2026-12-14",
+        "name": "通威集团", "platform": "峰会主办方报道",
+        "relation": "organizer_report", "origin": "通威集团",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态", "level": "原始材料",
+        "requiredBodyMarkers": ("第二届光伏CTO峰会暨技术创新大会",
+                                "仁烁光能CTO罗昕在《钙钛矿单结及叠层技术产业化进展》中介绍",
+                                "钙钛矿专属IEC61215-1-6可靠性标准",
+                                "BIPV建筑光伏标准与太空光伏标准三大方向亟待建立"),
+        "scopeNote": "通威集团回顾了11月17日在成都举行的光伏CTO峰会。仁烁光能首席技术官罗昕提出，钙钛矿可靠性、建筑光伏与太空光伏需要相应的技术标准。",
     },
     "lindingjiangsu": {
         "company": "霖鼎光学", "sector": "智能制造",
@@ -315,7 +418,8 @@ def _reviewed_document_robots_attempt(url):
 
 def reviewed_document_robots_check(url, *, sleep=time.sleep):
     """Exact reviewed URLs only; one bounded retry of pre-response network errors."""
-    if url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
+    from tools.audit_prelisting_direct_evidence import STCSM_LIST
+    if url != STCSM_LIST and url not in {p["url"] for p in REVIEWED_DOCUMENTS.values()}:
         return {"allowed": False, "reason": "unreviewed-url", "attempts": []}
     first = _reviewed_document_robots_attempt(url)
     attempts = [first]
@@ -333,7 +437,31 @@ def reviewed_document_robots_allowed(url):
     return reviewed_document_robots_check(url)["allowed"] is True
 
 
-def verify_reviewed_document(spec, html, day):
+def _stcsm_schedule_digest(robots):
+    """Only read the fixed municipal schedule. Do not follow redirects or parse PDFs."""
+    from tools.audit_prelisting_direct_evidence import STCSM_LIST, STCSM_DIGEST
+    permission = robots(STCSM_LIST)
+    if isinstance(permission, dict):
+        permission = permission.get("allowed")
+    if permission is not True:
+        return None
+    try:
+        proc = subprocess.run(
+            ["curl", "--silent", "--show-error", "--proto", "=https",
+             "--connect-timeout", "5", "--max-time", "18", "--max-filesize", "120070",
+             "--write-out", "\n%{http_code}\t%{content_type}", STCSM_LIST],
+            capture_output=True, check=False, timeout=20)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    payload, separator, trailer = proc.stdout.rpartition(b"\n")
+    if (proc.returncode or not separator or trailer.split(b";")[0].lower() != b"200\tapplication/pdf"
+            or len(payload) != 120070 or not payload.startswith(b"%PDF-")):
+        return None
+    digest = hashlib.sha256(payload).hexdigest()
+    return digest if digest == STCSM_DIGEST else None
+
+
+def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
     """Reuse the reviewed source parser and check the exact scoped body."""
     from tools import audit_prelisting_direct_evidence as evidence
     policy = _document_policy(spec)
@@ -344,13 +472,18 @@ def verify_reviewed_document(spec, html, day):
         return {"status": "held", "reason": "reviewed_document_spec_drift"}
     entry = reviewed[0]
     sanitized = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
-    # Only this reviewed adviser needs inert JSON metadata for its date.
+    # The adviser and newspaper need inert literals for their publication dates.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
-        entry, html if policy["parser"] == "deheheng" else sanitized)
+        entry, html if policy["parser"] in {"deheheng", "jrtzb"} else sanitized,
+        attachment_sha256=attachment_sha256)
+    if checked.get("status") == "attachment-unverified":
+        return {"status": "held", "reason": "reviewed_document_attachment_unverified"}
     if checked.get("status") != "source-evidence-observed":
         return {"status": "held", "reason": "reviewed_document_evidence_unverified"}
-    if policy["parser"] == "bda-reprint":
+    if policy["parser"] in evidence.REPORT_LAYOUTS:
+        title, stamp, body = evidence.report_fields(policy["parser"], html)
+    elif policy["parser"] in {"bda-reprint", "ncsti-reprint"}:
         title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
         if failure:
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
@@ -398,7 +531,7 @@ def verify_reviewed_document(spec, html, day):
 
 
 def _reviewed_grade(policy):
-    if policy["parser"] != "rhinoforge-release":
+    if policy["parser"] not in {"stcsm-project", "rhinoforge-release", "sh-manufacturing", "tongwei-conference"}:
         return "C"
     from tools.source_evidence import classify_source_evidence
     return classify_source_evidence(level=policy["level"], platform=policy["platform"],
@@ -412,7 +545,14 @@ def _make_reviewed_document_article(spec, checked, observed_at):
             or checked.get("publishedAt") != policy["publishedAt"]):
         raise ValueError("unverified-reviewed-document")
     url = normalize_url(policy["url"])
+    if policy["parser"] == "stcsm-project":
+        from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
+        if checked.get("attachmentSha256") != STCSM_DIGEST:
+            raise ValueError("unverified-project-attachment")
     relation_label = {
+        "project_notice": "该页面为立项通知，",
+        "public_notice": "该页面为主管部门公示，",
+        "organizer_report": "该页面为峰会回顾，",
         "release_note": "该页面为项目版本说明，",
         "repost": "该页面为转载，",
         "participant_report": "该页面为投资参与方报道，",
@@ -443,6 +583,8 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "collectionEvidence": {"adapter": "prelisting-direct-v1", "observedAt": observed_at,
                                "bodySha256": checked["bodySha256"], "bodyLength": checked["bodyLength"],
                                "htmlSha256": checked["htmlSha256"],
+                               **({"attachmentSha256": checked["attachmentSha256"]}
+                                  if policy["parser"] == "stcsm-project" else {}),
                                "originIndependence": "unverified", "contentRelation": policy["relation"],
                                "originHint": policy["origin"]},
     }
@@ -477,6 +619,11 @@ def collect_reviewed_document(spec, day, *, ledger, get, robots):
         return finish([], status="error", failed=1, error="reviewed-document-fetch-error")
     status["detailFetchSucceeded"] = 1
     checked = verify_reviewed_document(spec, html, day)
+    if checked.get("reason") == "reviewed_document_attachment_unverified":
+        digest = _stcsm_schedule_digest(robots)
+        if digest:
+            checked = verify_reviewed_document(spec, html, day, attachment_sha256=digest)
+            checked["attachmentSha256"] = digest
     if checked["status"] != "review_candidate":
         reason = checked["reason"]
         _raw(ledger, spec, 1, {"url": policy["url"]}, reason, fetched=True)
@@ -658,6 +805,10 @@ This is a source/identity invariant; it does not confirm financing assertions.
         kind, family = spec["kind"], spec["family"]
         if family == "reviewed-document":
             policy = _document_policy(spec)
+            if policy["parser"] == "stcsm-project":
+                from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
+                if evidence.get("attachmentSha256") != STCSM_DIGEST:
+                    return False
             return (url == normalize_url(policy["url"])
                     and article.get("id") == article_id(spec["id"], url)
                     and article.get("publishedAt") == policy["publishedAt"]

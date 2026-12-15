@@ -35,6 +35,12 @@ except ImportError:
     from validate_prelisting_track_routes import TARGETS, validate
 
 
+# The entity appears only in row 2 of the reviewed file (26DZ3008200).
+STCSM_LIST = "https://stcsm.sh.gov.cn/cmsres/08/08a7845e20ed4040be04b50266249ddf/cff3616623816a430202aee4af36f47d.pdf"
+STCSM_DIGEST = "2c823a3ce3d9185337bd2939e8e32b150cfacea4e6de0b2619092efce23ca658"
+STCSM_LABEL = "上海市2026年度关键技术研发计划“超导”项目清单.pdf"
+
+
 EVIDENCE = (
     {"company": "凌川科技", "kind": "publisher-article", "parser": "qiming",
      "url": "https://www.qimingvc.com/en/node/7704",
@@ -297,6 +303,72 @@ EVIDENCE = (
                      "内江基地由零一万物在当地的子公司运营"),
      "expectedDate": "2026-11-29", "expectedAuthor": "21世纪经济报道",
      "scope": "operating-site-opening-project-scale"},
+    {"company": "趋境科技", "kind": "government-portal-republication", "parser": "ncsti-reprint",
+     "url": "https://www.ncsti.gov.cn/kjdt/xwjj/202611/t20261124_265297.html",
+     "markers": ("词元高地 “高”在何处",),
+     "bodyMarkers": ("趋境科技副总裁郑环环说",
+                     "根据输入、输出词元的数量计费",
+                     "该公司的词元工厂平台连接着北京多区",
+                     "河北、内蒙古等地的数十个算力中心"),
+     "expectedDate": "2026-11-24", "expectedPublisher": "北京日报",
+     "evidenceClass": "republication-context"},
+    {"company": "泉智博", "kind": "registry-republication", "parser": "sina-finance-registry",
+     "url": "https://cj.sina.com.cn/articles/view/7317133861/1b4229a2502001j4jk",
+     "markers": ("智元机器人等入股泉智博科技",),
+     "bodyMarkers": ("雷达财经讯，天眼查App显示",
+                     "无锡泉智博科技有限公司发生工商变更",
+                     "智元创新（上海）科技股份有限公司",
+                     "广东东方精工科技股份有限公司等为股东",
+                     "注册资本由约1107.92万人民币增至约1250.35万人民币"),
+     "expectedDate": "2026-11-11"},
+    {"company": "邦芯半导体", "kind": "government-notice", "parser": "sh-manufacturing",
+     "url": "https://www.sheitc.sh.gov.cn/gg/20261211/f1889f69ec7c4a5d894d83079ebabc6f.html",
+     "markers": ("2026年上海市制造业单项冠军企业名单公示",),
+     "bodyMarkers": ("现将2026年上海市制造业单项冠军企业名单予以公示",
+                     "公示时间:2026年12月11日至12月17日",
+                     "74上海邦芯半导体科技有限公司宽禁带半导体刻蚀设备75"),
+     "expectedDate": "2026-12-11"},
+    {"company": "沐创集成电路", "kind": "company-attributed-report", "parser": "itsdw",
+     "url": "https://www.itsdw.cn/news/61152.html",
+     "markers": ("沐创入选国家级小巨人 抗量子芯片与网卡芯片双线布局",),
+     "bodyMarkers": ("IT时代网12月14日消息",
+                     "沐创方面消息",
+                     "2026年国家级专精特新小巨人企业认定结果",
+                     "无锡沐创集成电路设计有限公司入选",
+                     "密码安全芯片和智能网络控制器芯片"),
+     "expectedDate": "2026-12-14"},
+    {"company": "瑞启深空", "kind": "local-press-report", "parser": "subaonet",
+     "url": "https://www.subaonet.com/2026/szsh/1129/ZE8ok8VsK6r.html",
+     "markers": ("苏企发布“全时空大图模型”",),
+     "bodyMarkers": ("首席记者刘晓平",
+                     "中国国际高新技术成果交易会",
+                     "瑞启深空科技（苏州）有限公司",
+                     "首发“瑞启全时空大图模型”",
+                     "时空GraphRAG",
+                     "并保留人工复核入口"),
+     "expectedDate": "2026-11-29"},
+    {"company": "中科卓尔", "kind": "newspaper-report", "parser": "jrtzb",
+     "url": "https://stocknews.scol.com.cn/shtml/jrtzb/20261107/1093849.html",
+     "markers": ("四川新型显示产业将迎来哪些机遇？",),
+     "bodyMarkers": ("金融投资报记者苏竹青",
+                     "“芯屏共振”显示驱动芯片产业生态活动",
+                     "成都中科卓尔智能科技集团有限公司、成都太科光电技术有限责任公司等6家川内重点产业链企业现场集中签约",
+                     "中科卓尔品牌公关副总监杨贵挺"),
+     "expectedDate": "2026-11-07"},
+    {"company": "仁烁光能", "kind": "conference-report", "parser": "tongwei-conference",
+     "url": "https://www.tongwei.com/news/detail/172018.html",
+     "markers": ("第二届光伏CTO峰会回顾丨主题演讲聚焦全链条创新，多方专家共绘光伏产业新图景",),
+     "bodyMarkers": ("第二届光伏CTO峰会暨技术创新大会",
+                     "仁烁光能CTO罗昕在《钙钛矿单结及叠层技术产业化进展》中介绍",
+                     "钙钛矿专属IEC61215-1-6可靠性标准",
+                     "BIPV建筑光伏标准与太空光伏标准三大方向亟待建立"),
+     "expectedDate": "2026-12-14"},
+    {"company": "量晶科技", "kind": "government-notice", "parser": "stcsm-project",
+     "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html",
+     "markers": ("关于上海市2026年度关键技术研发计划“超导”项目立项的通知",),
+     "bodyMarkers": ("经项目申报、形式审查、专家评审、立项公示等程序", "等10个项目予以立项",
+                     "上海市科学技术委员会2026年11月9日", STCSM_LABEL),
+     "expectedDate": "2026-11-12", "scope": "project-26DZ3008200-in-reviewed-attachment"},
 )
 MAX_BYTES = 2_000_000
 
@@ -611,6 +683,105 @@ def government_reprint_fields(spec, body):
     return title, metadata_date, detail, None
 
 
+REPORT_LAYOUTS = {"stcsm-project", "sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
+                  "jrtzb", "tongwei-conference"}
+
+
+def report_fields(parser, html):
+    """Return one bound headline, publisher date and article body, or fail closed."""
+    empty = ("", None, "")
+    html = re.sub(r"(?s)<!--.*?-->", " ", html)
+    # This newspaper prints the issue day through one literal in its masthead.
+    # Read the literal only. Never evaluate code or accept script content as text.
+    if parser == "jrtzb":
+        dates = re.findall(r'<p>数字版&emsp;&emsp;<script>showdate\("(\d{4})年(\d{2})月(\d{2})日"\)</script></p>', html)
+        if len(dates) != 1:
+            return empty
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
+    page = GovernmentMetadata()
+    page.feed(body)
+    titles = page.texts("title")
+    if len(titles) != 1:
+        return empty
+    title = titles[0]
+
+    if parser == "stcsm-project":
+        heading = scoped_text(body, "ivs_title")
+        stamp = explicit_timestamp_date(page.unique_meta("pubdate").replace("∶", ":"))
+        detail = scoped_text(body, "ivs_content")
+        # Bind the displayed link to the approved schedule, never the notice PDF.
+        anchors = re.findall(r'<a\s+href="([^"]+)">\s*' + re.escape(STCSM_LABEL) + r'\s*</a>', body)
+        if (not heading or title != heading + "_科技计划项目结果公布_上海市科学技术委员会"
+                or page.unique_meta("articletitle") != heading or not stamp
+                or scoped_text(body, "ivs_date") != "发布日期：" + stamp
+                or compact(scoped_text(body, "xxgk_content_time"))
+                != "发布日期：" + stamp + "文号：沪科〔2026〕324号"
+                or body.count(STCSM_LABEL) != 1 or detail.count(STCSM_LABEL) != 1
+                or anchors != [urlsplit(STCSM_LIST).path]):
+            return empty
+        return heading, stamp, detail
+
+    if parser == "sh-manufacturing":
+        # A table entry is a proposal, even when the notice period has ended.
+        header = scoped_text(body, "text-tit")
+        shown = scoped_text(body, "ivs_date")
+        date_text = page.unique_meta("pubdate").replace("∶", ":")
+        stamp = explicit_timestamp_date(date_text)
+        if (not stamp or shown != "发布日期：" + stamp or shown not in header
+                or not header.startswith(title + " ") or page.unique_meta("articletitle") != title):
+            return empty
+        return title, stamp, scoped_text(body, "ivs_content")
+
+    if parser == "tongwei-conference":
+        suffix = " - 通威集团有限公司"
+        name = title.removesuffix(suffix)
+        header = scoped_text(body, "article-detail")
+        info = re.findall(r'<pre class="info"[^>]*>([^<]+)</pre>', body)
+        if (not title.endswith(suffix) or len(info) != 2
+                or compact(info[1]) != "作者：倪玉玲安振旺"
+                or not compact(header).startswith(compact(name + info[0] + info[1]))):
+            return empty
+        return name, valid_date(info[0]), scoped_text(body, "rich-text", required_classes=("detail-video-center",))
+
+    if parser == "subaonet":
+        name = scoped_text(body, "title-text")
+        info = scoped_text(body, "arc-info-text")
+        shown = re.fullmatch(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}) 来源：苏州日报(?: 责任编辑：.*)?", info)
+        if not name or title != name + "_苏州新闻网" or not shown:
+            return empty
+        return name, explicit_timestamp_date(shown[1]), scoped_text(body, "arcBodyText")
+
+    headings = page.texts("h1")
+    if len(headings) != 1:
+        return empty
+    name = headings[0]
+    if parser == "jrtzb":
+        stamp = valid_date("-".join(dates[0]))
+        issue = "".join(dates[0])
+        if (title != name + "---金融投资报电子版"
+                or f'href="/shtml/jrtzb/{issue}/1093849.html"' not in body):
+            return empty
+        return name, stamp, scoped_text(body, "page_a")
+
+    timestamp = page.unique_meta("article:published_time")
+    stamp = explicit_timestamp_date(timestamp)
+    if not stamp or not timestamp.endswith("+08:00"):
+        return empty
+    if parser == "itsdw":
+        info = scoped_text(body, "post-info-warp")
+        if (title != name + " - IT时代网" or scoped_text(body, "post-title") != name
+                or not info.startswith("IT时代网 " + timestamp[:19].replace("T", " ") + " ")):
+            return empty
+        return name, stamp, scoped_text(body, "post-copy-content")
+    if parser == "sina-finance-registry":
+        shown = datetime.fromisoformat(timestamp).strftime("%Y年%m月%d日 %H:%M")
+        if (title != name + "_新浪财经" or page.unique_meta("og:title") != name
+                or scoped_text(body, "source") != "雷达财经" or scoped_text(body, "date") != shown):
+            return empty
+        return name, stamp, scoped_text(body, "artibody")
+    raise ValueError("unreviewed report layout")
+
+
 def rhinoforge_fields(body):
     """Only the reviewed repository, tag, release timestamp and source revision."""
     from html import unescape
@@ -663,7 +834,7 @@ def jiangsu_land_fields(body):
     return title, stamp, detail
 
 
-def extract_evidence(spec, body):
+def extract_evidence(spec, body, *, attachment_sha256=None):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
     date_value = None
@@ -705,6 +876,14 @@ def extract_evidence(spec, body):
         date_kind = "publisher-publication-date"
         if not detail or not all(marker.casefold() in detail.casefold()
                                  for marker in spec.get("bodyMarkers", (spec["company"],))):
+            return {"status": "detail-body-unverified"}
+    elif parser in REPORT_LAYOUTS:
+        title, date_value, detail = report_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        folded = compact(detail)
+        if not detail or (title,) != spec["markers"] or not all(
+                compact(marker) in folded for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
     elif parser in SEMICONDUCTOR_REPORTS:
         title, date_value, detail = semiconductor_report_fields(parser, body)
@@ -780,6 +959,8 @@ def extract_evidence(spec, body):
     if not all(marker.casefold() in text.casefold() for marker in spec["markers"]):
         return {"status": "entity-or-event-marker-missing", "sourceDate": date_value,
                 "dateKind": date_kind}
+    if parser == "stcsm-project" and attachment_sha256 != STCSM_DIGEST:
+        return {"status": "attachment-unverified", "sourceDate": date_value}
     result = {"status": "source-evidence-observed", "sourceDate": date_value, "dateKind": date_kind,
               "titleSha256": hashlib.sha256(title.encode()).hexdigest() if title else None,
               "matchedMarkers": len(spec["markers"])}
