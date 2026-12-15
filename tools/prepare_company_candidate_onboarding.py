@@ -38,10 +38,10 @@ from urllib.request import Request, urlopen
 
 try:
     from . import onboard_company_candidates as onboarding
-    from .research_agent import call_siliconflow
+    from .research_agent import EXTERNAL_MODELS_ENABLED, call_siliconflow
 except ImportError:  # pragma: no cover - direct execution
     import onboard_company_candidates as onboarding  # type: ignore
-    from research_agent import call_siliconflow  # type: ignore
+    from research_agent import EXTERNAL_MODELS_ENABLED, call_siliconflow  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES_PATH = ROOT / "config" / "company_candidate_review_queue.json"
@@ -650,6 +650,8 @@ def synthesize_official_profile(
     page: Mapping[str, Any],
     capture_context: list[dict[str, str]],
 ) -> tuple[dict[str, Any] | None, str]:
+    if not EXTERNAL_MODELS_ENABLED:
+        return None, "个人版已停用外部模型，企业资料待核"
     api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
     if not api_key:
         return None, "SiliconFlow API key unavailable"

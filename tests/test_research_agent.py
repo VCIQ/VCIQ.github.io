@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 from pathlib import Path
 
 from tools import research_agent as agent
@@ -609,6 +610,37 @@ class ResearchAgentTest(unittest.TestCase):
             self.assertEqual(report["changeSummary"]["total"], 0)
             self.assertGreaterEqual(report["changeSummary"]["maintenanceExcluded"], 1)
             self.assertFalse(report["analysis"]["keyDevelopments"])
+
+    @patch.dict("os.environ", {"SILICONFLOW_API_KEY": "test-only-unused"})
+    def test_personal_mode_ignores_credentials_and_keeps_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as temp, patch.object(agent, "urlopen") as http:
+            root = Path(temp)
+            seed_data(root, product="A", disclosure=False)
+            path = root / "public/data/research_agent_snapshot.json"
+            write_json(path, agent.build_snapshot(
+                agent.load_input_payloads(root), "2026-01-02T00:00:00+00:00"
+            ))
+            seed_data(root, product="B", disclosure=True)
+            with patch.object(agent, "call_siliconflow") as model:
+                report, _ = agent.generate_report(
+                    root=root, output_path=root / "public/data/research_agent_daily.json",
+                    snapshot_path=path, now=datetime(2026, 1, 3, tzinfo=timezone.utc),
+                    bootstrap_git_ref="HEAD^", offline=False, max_changes=36,
+                )
+                model.assert_not_called()
+            self.assertEqual(report["runStatus"], "rules-only")
+            self.assertFalse(report["model"]["used"])
+            self.assertFalse(report["model"]["provider"])
+            self.assertFalse(report["methodology"]["fallbackReason"])
+            self.assertFalse(report["analysis"]["isResearchJudgment"])
+            self.assertNotIn("降级", json.dumps(report["analysis"], ensure_ascii=False))
+            self.assertNotIn("test-only-unused", json.dumps(report))
+            self.assertTrue(report["changes"][0]["evidenceIds"])
+            self.assertFalse(agent.validate_report(report))
+            with self.assertRaisesRegex(RuntimeError, "已关闭外部模型"):
+                agent.call_siliconflow(api_key="fixture", base_url="https://example.invalid",
+                                       model="test", reasoning_effort="high", prompt="test")
+            http.assert_not_called()
 
     def test_offline_generation_writes_valid_fallback(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

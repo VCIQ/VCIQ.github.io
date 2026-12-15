@@ -68,7 +68,7 @@ export default function NativeResearchResultClient() {
   const valid = validResearchEventId(eventId) && (!requestId || validResearchRequestId(requestId));
   return <main className={styles.page}>
     <header className={styles.topbar}><Link href={valid ? `/research-agent/investigate/?event=${encodeURIComponent(eventId)}` : "/research-agent/"}>← 返回研究上下文</Link><Link href="/research-agent/#native-reports">专题深研报告</Link></header>
-    <section className={styles.hero}><small>EVENT-SPECIFIC · REQUEST-CORRELATED</small><h1>专题深研报告</h1><p>每份结果与事件 ID、请求 ID 和运行回执关联。报告是自动草稿，来源陈述、推断与待验证项分开展示。</p></section>
+    <section className={styles.hero}><small>EVENT-SPECIFIC · REQUEST-CORRELATED</small><h1>专题深研报告</h1><p>每份结果与事件 ID、请求 ID 和运行回执关联。个人版整理事件来源和证据，历史分析草稿仍可查阅。</p></section>
     {!valid ? <section className={styles.state}>研究链接参数无效；未加载任意任务或替换事件。</section> : null}
     {error ? <section className={styles.state} role="alert">{error} {reports ? "保留最近可用索引。" : "读取失败不能视为没有报告。"}</section> : null}
     {valid && !result ? <section className={styles.state} role="status" aria-live="polite"><div>
@@ -79,7 +79,7 @@ export default function NativeResearchResultClient() {
     </div></section> : null}
     {valid && result ? <>
       <section className={styles.resultCard}>
-        <div className={styles.statusRow}><span>{result.status === "completed-draft" ? "自动草稿已生成 · 未人工复核" : "NO EVENT-SPECIFIC EVIDENCE / 尚未形成可读报告"}</span></div>
+        <div className={styles.statusRow}><span>{result.status === "completed-draft" ? "自动草稿已生成 · 未人工复核" : result.evidence.length ? "已整理关联材料 · 未生成研判" : "尚无可用的关联材料"}</span></div>
         <h2>{result.title}</h2><p>{result.note}</p><p>{result.methodology}</p>
         <dl><div><dt>Event ID</dt><dd>{result.eventId}</dd></div><div><dt>Request ID</dt><dd>{result.requestId}</dd></div><div><dt>生成时间</dt><dd>{result.completedAt}</dd></div></dl>
         <button type="button" onClick={() => exportReport(result)}>导出当前报告 Markdown</button>
@@ -88,7 +88,7 @@ export default function NativeResearchResultClient() {
       {result.analysis ? <>
         <section className={styles.section}><h2>事件研究摘要</h2><EvidenceRefs claim={result.analysis.executiveSummary} /></section>
         {(Object.keys(RESEARCH_SECTIONS) as Array<keyof typeof RESEARCH_SECTIONS>).map((section) => <section className={styles.section} key={section}><h2>{RESEARCH_SECTIONS[section]}</h2><div className={styles.grid}>{result.analysis?.sections[section].map((row, index) => <article key={index}><EvidenceRefs claim={row} /></article>)}</div></section>)}
-      </> : <section className={styles.section}>本次没有形成有效的事件级分析；不会用通用日报替代，也不会把失败当作完成。</section>}
+      </> : <section className={styles.section}>本次未生成事件分析，页面只展示关联材料，不会用通用日报替代。</section>}
       <section className={styles.section}><h2>直接关联材料</h2><p>引用关系经过结构校验；不代表已打开全文或完成独立交叉核验。</p><div className={styles.grid}>{result.evidence.map((row) => <article id={`evidence-${row.id}`} key={row.id}><b>[{row.id}] {row.title}</b><p>{row.excerpt}</p><span>{row.sourceName} · {row.publishedAt}</span><a href={row.url} target="_blank" rel="noreferrer">查看来源材料</a></article>)}</div></section>
     </> : null}
   </main>;

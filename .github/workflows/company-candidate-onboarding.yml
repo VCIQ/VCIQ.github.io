@@ -128,13 +128,6 @@ jobs:
 
       - name: Prepare verified automatic company profiles
         id: preparation
-        env:
-          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
-          SILICONFLOW_BASE_URL: https://api.siliconflow.cn/v1
-          SILICONFLOW_MODEL: deepseek-ai/DeepSeek-V4-Flash
-          AUTO_COMPANY_PROFILE_REASONING_EFFORT: medium
-          AUTO_COMPANY_PROFILE_API_TIMEOUT: "120"
-          AUTO_COMPANY_PROFILE_API_RETRIES: "1"
         shell: bash
         run: |
           set -euo pipefail

@@ -96,6 +96,19 @@ class NativeResearchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             research.generate(self.root, EVENT, "not-a-request-id", model_result)
 
+    def test_personal_request_retains_evidence_without_external_calls(self):
+        with patch.dict("os.environ", {"SILICONFLOW_API_KEY": "test-only-unused"}), patch(
+            "tools.research_agent_runtime.call_siliconflow"
+        ) as call:
+            result = research.generate(self.root, EVENT, REQUEST)
+            call.assert_not_called()
+        self.assertEqual(result["status"], "model-unavailable")
+        self.assertEqual(result["analysisMode"], "evidence-only")
+        self.assertTrue(result["evidenceIds"])
+        self.assertFalse(result["modelUsed"])
+        self.assertIsNone(result["analysis"])
+        validate(research.merge_result({}, result))
+
     def test_missing_credentials_are_reported_without_fabrication(self):
         with patch.dict("os.environ", {"SILICONFLOW_API_KEY": ""}):
             result = research.generate(self.root, EVENT, REQUEST)

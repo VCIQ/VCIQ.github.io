@@ -110,14 +110,7 @@ jobs:
 
       - name: Generate evidence-linked daily research
         env:
-          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
-          SILICONFLOW_BASE_URL: https://api.siliconflow.cn/v1
-          SILICONFLOW_MODEL: deepseek-ai/DeepSeek-V4-Flash
-          RESEARCH_AGENT_REASONING_EFFORT: high
           RESEARCH_AGENT_TIMEZONE: Asia/Taipei
-          RESEARCH_AGENT_API_TIMEOUT: "180"
-          RESEARCH_AGENT_API_RETRIES: "1"
-          RESEARCH_AGENT_MODEL_CHANGE_LIMIT: "16"
           RESEARCH_AGENT_NATIVE_REQUEST_PATH: ${{ inputs.event_id != '' && 'work/research-agent/native_request.json' || '' }}
         run: python tools/research_agent_enhanced_runtime.py --bootstrap-git-ref HEAD^
 
