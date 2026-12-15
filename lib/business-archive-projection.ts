@@ -225,6 +225,47 @@ const REVIEWS = Object.freeze([{
   label: "智驾订阅与服务成本",
   editorialNote: "研究切入点：智驾功能按月订阅和一次买断，哪种方式更能覆盖后续服务成本？可对同一车型、同月购车的两组车主，比较首年实收、退款和售后支出。",
   evidence: ["智驾收费", "给AI犯错定价"],
+},
+{
+  // Leiphone original byline and matching feed pubDate, 18:45 +0800. No profitability claim.
+  id: "leiphone-a50774b8c9b695eb",
+  sourceId: "leiphone",
+  sourceName: "雷峰网",
+  title: "智驾重卡盈利模式尚未跑通，为何新一轮入局潮又开始？",
+  url: "https://www.leiphone.com/category/transportation/aRNv1d2S97IV0C9N.html",
+  day: "2026-12-15",
+  author: "田哲",
+  label: "重卡智驾的运营成本",
+  publisherTime: "2026-12-15T10:45:00Z",
+  evidence: ["干线运营", "乘用车智驾企业"],
+  editorialNote: "研究切入点｜车队每跑一公里，节省的油费能覆盖智驾系统的成本吗？把同一路线、相同载重的车辆配成对，连同设备折旧、保险和停运损失一起算。",
+},
+{
+  // TMTPost time_published 1797298383, original byline. Compare production approaches, no savings assumed.
+  id: "tmtpost-2276b7f0f760a00d",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  title: "影视行业的AI新战事：谁在重仓，谁在借力，谁在观望？",
+  url: "https://www.tmtpost.com/8240014.html",
+  day: "2026-12-15",
+  author: "深响 · 吕玥",
+  label: "影视制作的团队分工",
+  publisherTime: "2026-12-15T01:33:03Z",
+  evidence: ["影视公司", "AI路线分化"],
+  editorialNote: "研究切入点｜一家影视公司一年要拍多少部戏，才值得自建 AI 制作团队？选取难度相近的镜头，比较自建与外部合作的交付成本，把返工和项目间的空闲时间也算进去。",
+},
+{
+  // Publisher byline and date only. Use the conservative window. This concerns market research, not clinical advice.
+  id: "professional-media-mit-technology-review-295fb28d665ddc08",
+  sourceId: "professional-media-mit-technology-review",
+  sourceName: "MIT Technology Review",
+  title: "Doctors are getting paid $500 an hour to create AI clones of themselves",
+  url: "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+  day: "2026-12-14",
+  author: "James O'Donnell",
+  label: "AI 市场调研的样本偏差",
+  evidence: ["digital replicas", "market research"],
+  editorialNote: "研究切入点｜药企用医生的数字分身做市场调研，能省下哪些访谈费用？让真人和数字分身回答同一组新问题，按专科比较答案偏差，再估算需要多少次真人复核。",
 }]);
 const DAY = 86400000, HOUR = 3600000;
 

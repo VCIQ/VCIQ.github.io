@@ -293,7 +293,7 @@ test("procurement selections require the original article and expire seven days 
   }
 });
 
-test("agent authorizations and driving subscriptions use distinct time precision and business-only notes", () => {
+test("reviewed operating cases enforce attribution, evidence and precise or date-only expiry", () => {
   const cases = [
     {
       id: "professional-media-cmswire-97c67b33b1f6eb12", sourceId: "professional-media-cmswire", name: "CMSWire",
@@ -301,7 +301,7 @@ test("agent authorizations and driving subscriptions use distinct time precision
       title: "2027 Customer Experience Predictions: Your Next Caller May Be an AI Agent",
       parts: ["Personal AI agents will dispute charges", "book returns and test your verification"],
       author: "Adrian Swinscoe", label: "客户授权与客服分工", caveat: /行业预测/,
-      start: "2026-12-15T12:00:00Z", end: "2026-12-20T10:00:00Z",
+      day: "2026-12-14", start: "2026-12-15T12:00:00Z", end: "2026-12-20T10:00:00Z",
     },
     {
       id: "tmtpost-a64ce7ce62731bbd", sourceId: "tmtpost", name: "钛媒体",
@@ -309,14 +309,38 @@ test("agent authorizations and driving subscriptions use distinct time precision
       title: "智驾收费困局：AI犯错，谁来买单？",
       parts: ["智驾收费", "给AI犯错定价"],
       author: "智械岛 · 曾弋", label: "智驾订阅与服务成本", caveat: /售后支出/,
-      start: "2026-12-14T06:04:20Z", end: "2026-12-21T06:04:20Z",
+      day: "2026-12-14", start: "2026-12-14T06:04:20Z", end: "2026-12-21T06:04:20Z",
+    },
+    {
+      id: "leiphone-a50774b8c9b695eb", sourceId: "leiphone", name: "雷峰网",
+      url: "https://www.leiphone.com/category/transportation/aRNv1d2S97IV0C9N.html",
+      title: "智驾重卡盈利模式尚未跑通，为何新一轮入局潮又开始？",
+      parts: ["干线运营", "乘用车智驾企业"],
+      author: "田哲", label: "重卡智驾的运营成本", caveat: /停运损失/,
+      day: "2026-12-15", start: "2026-12-15T10:45:00Z", end: "2026-12-22T10:45:00Z",
+    },
+    {
+      id: "tmtpost-2276b7f0f760a00d", sourceId: "tmtpost", name: "钛媒体",
+      url: "https://www.tmtpost.com/8240014.html",
+      title: "影视行业的AI新战事：谁在重仓，谁在借力，谁在观望？",
+      parts: ["影视公司", "AI路线分化"],
+      author: "深响 · 吕玥", label: "影视制作的团队分工", caveat: /返工/,
+      day: "2026-12-15", start: "2026-12-15T01:33:03Z", end: "2026-12-22T01:33:03Z",
+    },
+    {
+      id: "professional-media-mit-technology-review-295fb28d665ddc08", sourceId: "professional-media-mit-technology-review", name: "MIT Technology Review",
+      url: "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves",
+      title: "Doctors are getting paid $500 an hour to create AI clones of themselves",
+      parts: ["digital replicas", "market research"],
+      author: "James O'Donnell", label: "AI 市场调研的样本偏差", caveat: /真人复核/,
+      day: "2026-12-14", start: "2026-12-15T12:00:00Z", end: "2026-12-20T10:00:00Z",
     },
   ];
   for (const entry of cases) {
     const row: LiveIntelligenceEvent = {
       ...fixture, id: entry.id, sourceId: entry.sourceId, title: entry.title,
       source: { name: entry.name, level: "媒体报道", url: entry.url },
-      publishedAt: "2026-12-14", summary: entry.parts.join(" … "),
+      publishedAt: entry.day, summary: entry.parts.join(" … "),
     };
     const project = (time: number, rows = [row]) => projectBusinessArchive(rows, ["商业模式创新"], time);
     const start = Date.parse(entry.start), end = Date.parse(entry.end);
@@ -329,13 +353,14 @@ test("agent authorizations and driving subscriptions use distinct time precision
     for (const summary of entry.parts) assert.deepEqual(project(start, [{...row, summary}]), []);
     for (const changed of [
       {...row, source: {...row.source, url: "https://example.org/"}},
-      {...row, title: "Other"}, {...row, publishedAt: "2026-12-13"},
+      {...row, sourceId: "unreviewed"}, {...row, title: "Other"}, {...row, publishedAt: "2026-12-13"},
       {...row, qualityStatus: "低可信" as const}, {...row, reviewedRss: {innovation:true}},
     ]) assert.deepEqual(project(start, [changed]), []);
     const displayed = businessArchivePresentation(row, new Set([row.id]));
     assert.equal(businessArchiveLabel(row.id), entry.label);
     assert.equal(displayed.author, entry.author);
     assert.match(displayed.item.summary, entry.caveat);
+    assert.match(displayed.item.summary, /^研究切入点/);
     assert.deepEqual({...displayed.item, summary: row.summary}, row);
     assert.equal(businessArchivePresentation(row, new Set()).item, row);
     assert.equal(row.summary, entry.parts.join(" … "));
