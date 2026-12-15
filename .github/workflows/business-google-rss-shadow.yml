@@ -1,0 +1,20 @@
+name: Business Google RSS shadow (one-off)
+on:
+  push:
+    branches:
+      - research/business-google-rss-shadow-20261215
+permissions:
+  contents: read
+jobs:
+  read-only-public-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Eight public feed queries (two controls, six research topics)
+        run: python -m tools.business_google_rss_shadow
