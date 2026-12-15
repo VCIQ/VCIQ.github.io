@@ -14,7 +14,6 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
-import { businessArchiveLabel, businessArchivePresentation, projectBusinessArchive } from "@/lib/business-archive-projection";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useFavorites } from "@/components/use-favorites";
@@ -455,11 +454,25 @@ export function HomepageNewsFeed({
     () => activeArticles.filter((item) => item.qualityStatus !== "低可信"),
     [activeArticles],
   );
-  const businessArchiveArticles = useMemo(() => channel === "business"
+  // The server already includes eligible rows in the initial archive. Load
+  // the review text and checks only when someone opens the Business tab.
+  const [businessArchive, setBusinessArchive] = useState<typeof import("@/lib/business-archive-projection") | null>(null);
+  const [businessLoadFailed, setBusinessLoadFailed] = useState(false);
+  useEffect(() => {
+    if (channel !== "business" || businessArchive) return;
+    let active = true;
+    void import("@/lib/business-archive-projection").then(module => {
+      if (active) setBusinessArchive(module);
+    }).catch(() => {
+      if (active) setBusinessLoadFailed(true);
+    });
+    return () => { active = false; };
+  }, [channel, businessArchive]);
+  const businessArchiveArticles = useMemo(() => channel === "business" && businessArchive
     ? excludeDisplayedHomepageEvents(
-      projectBusinessArchive(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
+      businessArchive.projectBusinessArchive(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
       rssArticles,
-    ) : [], [channel, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
+    ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
   const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);
   const websiteResearch = useWebsiteResearchLinks(channel === "business", rssTracks, clockMs);
   const websiteResearchArticles = useMemo(() => excludeDisplayedHomepageEvents(websiteResearch.map(x=>x.event), [...archiveArticles,...rssArticles,...businessArchiveArticles]), [websiteResearch,archiveArticles,rssArticles,businessArchiveArticles]);
@@ -782,7 +795,8 @@ export function HomepageNewsFeed({
       {channel === "business" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
           <span>商业 RSS · 已加载 {rssArticles.filter(isBusinessRssArticle).length} 篇</span>
-          <span>正式档案经营分析 · {businessArchiveArticles.length} 篇</span>
+          {businessArchive ? <span>正式档案经营分析 · {businessArchiveArticles.length} 篇</span>
+            : <span>{businessLoadFailed ? "经营分析加载失败，请刷新重试" : "正在加载经营分析…"}</span>}
           {websiteResearchArticles.length > 0 ? <span>官网研究原文链接 {websiteResearchArticles.length} 篇</span> : null}
           {reviewedRss.snapshot.generatedAt ? <span>最近更新 {formatPublishedAt(reviewedRss.snapshot.generatedAt, clockMs)}</span> : null}
           {reviewedRss.loading ? <span>正在读取最新收录列表…</span> : null}
@@ -821,7 +835,7 @@ export function HomepageNewsFeed({
                     ? styles.majorCard
                     : styles.standardCard;
                 const eventKey = channel === "focus" ? focusPreferenceIdentity(item) : homepageEventKey(item);
-                const presentation = businessArchivePresentation(item, businessArchiveIds);
+                const presentation = businessArchive?.businessArchivePresentation(item, businessArchiveIds) ?? { item, author: undefined };
                 const displayItem = presentation.item;
                 const favorite = homepageFeedFavoriteInput(displayItem);
                 const saved = favoriteProfile.favoriteIds.has(homepageFavoriteId(item));
@@ -908,7 +922,7 @@ export function HomepageNewsFeed({
                         {presentation.author ? <span>原文作者 · {presentation.author}</span> : null}
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
-                        {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · {businessArchiveLabel(item.id)}</span> : null}
+                        {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · {businessArchive?.businessArchiveLabel(item.id)}</span> : null}
                         {isWebsiteRss ? <span>官网 RSS · 自动筛选 · 媒体报道</span> : null}
                         {isWebsiteResearch ? <span>官网研究 · 原文链接 · 待交叉验证</span> : null}
                         <time dateTime={displayTime}>{isWebsiteResearch ? item.publishedAt : formatPublishedAt(displayTime, clockMs)}</time>

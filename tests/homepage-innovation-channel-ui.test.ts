@@ -90,3 +90,14 @@ test("business archive editorial notes feed card, tracking, favorite and share w
   assert.match(component,/personalizedHomepageRecommendationScore\(item, preferences, favoriteProfile\)/u);
   assert.match(component,/presentation\.author/u);
 });
+
+test("Business defers the review module without dropping the server archive or rendering an empty count during load", () => {
+  assert.ok(!component.includes('from "@/lib/business-archive-projection"'));
+  assert.ok(component.includes('if (channel !== "business" || businessArchive) return;'));
+  assert.ok(component.includes('void import("@/lib/business-archive-projection")'));
+  assert.ok(component.includes('if (active) setBusinessArchive(module)'));
+  assert.ok(component.includes('[channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]'));
+  assert.ok(component.includes('正在加载经营分析'));
+  assert.ok(component.includes('经营分析加载失败'));
+  assert.ok(page.includes("businessArchiveFirstPaint,"));
+});
