@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "reviewBatchDate": "2026-11-09",
+  "reviewBatchDate": "2026-12-15",
   "baselineAsOf": "2026-09-24",
-  "scopeNote": "核查日期与事件日期分开记录。累计仅核对有可回读公告支持的具体上市或注册节点；历史上市公告回读不等于核验当前交易状态。搜索索引、媒体状态和失效链接单列待复核，不计入已核对数。储备目录仍保留原资料时点。",
+  "scopeNote": "核查日期与事件日期分开记录。历史节点回读仅确认所列披露，未逐项核验当前交易状态。",
   "checks": [
     {
       "projectId": "citic-enflame-lifecycle",
@@ -80,36 +80,117 @@
       "result": "historical-milestone-confirmed",
       "sourceUrl": "https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20251216_10801769.shtml",
       "note": "回读上交所上市交易公告，确认已记录的上市日期和证券代码。事件日期不改写为核查日期；未全面复核后续交易、经营或股权状态。"
-    }
-  ],
-  "pendingChecks": [
+    },
+    {
+      "projectId": "huatai-qinheng-lifecycle",
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
+      "sourceUrl": "https://www.szse.cn/listing/projectdynamic/ipo/detail/index.html?id=1004709",
+      "previous": {
+        "id": "huatai-qinheng",
+        "stage": "辅导验收",
+        "route": "ChiNext",
+        "latestEventDate": "2026-09-19",
+        "latestEvent": "当前辅导验收、尚未受理；已由科创板改为创业板路径",
+        "sourceUrl": "https://www.bbtnews.com.cn/2026/0609/595764.shtml"
+      },
+      "note": "已核对交易所披露，保留原辅导记录，移出未受理储备。"
+    },
+    {
+      "projectId": "citic-yunbao-lifecycle",
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
+      "sourceUrl": "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202609/RAS_202609_301500D2D0B9A91F80476DA8547D5933151A18.pdf",
+      "previous": {
+        "id": "citic-yunbao",
+        "stage": "辅导中",
+        "route": "A-share-TBD",
+        "latestEventDate": "2026-04-16",
+        "latestEvent": "第一期A股IPO辅导进展；板块尚未公开锁定",
+        "sourceUrl": "https://www.cs.ecitic.com/newsite/tzgg/ipoqyfdgg/202604/t20260416_1210806.html"
+      },
+      "note": "已核对交易所披露，保留原辅导记录，移出未受理储备。"
+    },
+    {
+      "projectId": "citic-neuracle-lifecycle",
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
+      "sourceUrl": "https://static.sse.com.cn/stock/disclosure/announcement/c/202609/002198_20260929_9IJE.pdf",
+      "previous": {
+        "id": "citic-neuracle",
+        "stage": "辅导中",
+        "route": "A-share-TBD",
+        "latestEventDate": "2026-04-08",
+        "latestEvent": "第一期IPO辅导进展；板块尚未公开锁定",
+        "sourceUrl": "https://www.cs.ecitic.com/newsite/tzgg/ipoqyfdgg/202604/t20260408_1210373.html"
+      },
+      "note": "已核对交易所披露，保留原辅导记录，移出未受理储备。"
+    },
+    {
+      "projectId": "citic-newmed-lifecycle",
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
+      "sourceUrl": "https://static.sse.com.cn/stock/disclosure/announcement/c/202611/002243_20261127_Q3C9.pdf",
+      "previous": {
+        "id": "citic-newmed",
+        "stage": "辅导中",
+        "route": "A-share-TBD",
+        "latestEventDate": "2026-06-01",
+        "latestEvent": "第一期A股IPO辅导进展；板块尚未公开锁定",
+        "sourceUrl": "https://www.cs.ecitic.com/newsite/tzgg/ipoqyfdgg/202606/t20260601_1212645.html"
+      },
+      "note": "已核对交易所披露，保留原辅导记录，移出未受理储备。"
+    },
     {
       "projectId": "cicc-landspace-lifecycle",
-      "attemptedAt": "2026-11-09",
-      "result": "index-only",
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
       "sourceUrl": "https://www.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2174",
-      "note": "官方页面搜索索引显示2026-09-30因财报更新中止；本次直接回读仅返回动态页面框架，尚未取得实时审核字段。保留原已核节点，待回读后更新当前状态。"
+      "previous": {
+        "lifecycleStatus": "exchange-review",
+        "stage": "交易所审核中",
+        "latestEventDate": "2026-04-30",
+        "latestEvent": "上交所公开信息确认科创板上市申请已获正式受理并处于审核生命周期"
+      },
+      "note": "上交所披露的中止原因为财务资料更新。后续关注恢复审核公告。"
     },
     {
       "projectId": "gtht-cas-space-lifecycle",
-      "attemptedAt": "2026-11-09",
-      "result": "secondary-source-only",
-      "sourceUrl": "https://www.stcn.com/ipo/detail/3638.html",
-      "note": "证券时报项目页显示2026-09-30中止（财报更新），官方审核详情页未返回可核字段；媒体进展不覆盖原监管事实，待官方复核。"
+      "checkedAt": "2026-12-15",
+      "result": "updated-from-disclosure",
+      "sourceUrl": "https://www.sse.com.cn/listing/renewal/ipo/index_listing_detail.shtml?auditId=2180",
+      "previous": {
+        "lifecycleStatus": "exchange-review",
+        "stage": "交易所审核中",
+        "latestEventDate": "2026-06-29",
+        "latestEvent": "科创板IPO已受理并进入问询阶段，保荐机构为国泰海通"
+      },
+      "note": "上交所披露的中止原因为财务资料更新。后续关注恢复审核公告。"
     },
     {
       "projectId": "cicc-chaoying-h-lifecycle",
-      "attemptedAt": "2026-11-09",
-      "result": "index-only",
-      "sourceUrl": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603175",
-      "note": "检索结果仍显示2026-09-22递交H股申请公告，尚未回读该公告全文及最新港交所申请档案。未找到新公告不代表状态未变；不刷新已核查日期。"
+      "checkedAt": "2026-12-15",
+      "result": "historical-milestone-confirmed",
+      "sourceUrl": "https://www1.hkexnews.hk/app/sehk/2026/108887/2026092101142_c.htm",
+      "previous": {
+        "stage": "H股递表",
+        "latestEventDate": "2026-09-22",
+        "latestEvent": "已向香港联交所递交H股发行并上市申请，中金公司参与联席保荐。"
+      },
+      "note": "9月21日首次递交，9月22日境内披露。核查时仍列于港交所活跃申请名单。"
     },
     {
       "projectId": "citic-ligent-h-lifecycle",
-      "attemptedAt": "2026-11-09",
-      "result": "source-unavailable",
-      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400017_c.htm",
-      "note": "原全球发售链接本次返回404，尚未获得替代原件及实际挂牌公告。保留已有记录并标记待复核，不把预计上市日升级为已实时核验。"
+      "checkedAt": "2026-12-15",
+      "result": "historical-milestone-confirmed",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1104/2026110400619_c.pdf",
+      "previous": {
+        "stage": "港股上市",
+        "latestEventDate": "2026-09-22",
+        "latestEvent": "已在香港联交所主板挂牌，股份代号09856；中信证券相关香港平台参与联席保荐。"
+      },
+      "note": "9月22日交易生效，11月4日披露的证券变动月报确认港股代码09856。"
     }
-  ]
+  ],
+  "pendingChecks": []
 }

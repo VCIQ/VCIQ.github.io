@@ -16,11 +16,13 @@ const statusLabels: Record<string, string> = {
   registered: "注册",
   issuing: "发行",
   listed: "已上市",
+  withdrawn: "撤回申请",
 };
 
 export function InnovationListingLifecycle() {
   const reviews = new Map(checks.checks.map(row => [row.projectId, row]));
-  const pending = new Map(checks.pendingChecks.map(row => [row.projectId, row]));
+  const pendingRows: { projectId: string; note: string }[] = checks.pendingChecks;
+  const pending = new Map(pendingRows.map(row => [row.projectId, row]));
   return (
     <section className={styles.lifecycleSection} id="listing-lifecycle">
       <div className={styles.sectionHeader}>
@@ -43,7 +45,7 @@ export function InnovationListingLifecycle() {
                 <h3>{project.company}</h3>
               </div>
               <span className={styles.lifecycleStatus}>
-                {statusLabels[project.lifecycleStatus] ?? project.stage}
+                {project.stage.startsWith("中止") ? "中止审核" : statusLabels[project.lifecycleStatus] ?? project.stage}
               </span>
             </header>
 
