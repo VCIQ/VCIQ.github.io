@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Seven public feed queries (two controls, five refined topics)
+      - name: Check two controls, five bilingual topics and four public feed endpoints
         run: python -m tools.business_google_rss_shadow

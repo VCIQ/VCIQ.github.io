@@ -13,12 +13,18 @@ from urllib.request import Request, urlopen
 from tools import crawl_with_tracking as tracking, tracking_taxonomy as taxonomy
 
 QUERIES = [
-    ("cn-model-refined", '"AI" ("按需付费" OR "结果付费" OR "AI商业化") when:7d', True),
-    ("cn-org-targeted", '"AI" ("组织重构" OR "组织变革") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) when:7d', True),
-    ("en-org-targeted", '"AI" ("operating model" OR "decision rights" OR "team structure") (site:cmswire.com OR site:infoworld.com OR site:computerworld.com) when:7d', False),
-    ("cn-supply-refined", '"AI" ("供应链协同" OR "采购流程" OR "精益配送") when:7d', True),
-    ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
+    ("cn-model-case", '"AI" ("按量计费" OR "按效果付费" OR "按需付费") (site:36kr.com OR site:leiphone.com OR site:tmtpost.com OR site:nbd.com.cn) when:7d', True),
+    ("en-model-case", '"AI" ("usage-based pricing" OR "outcome-based pricing" OR "per seat") (site:computerworld.com OR site:techcrunch.com OR site:cio.com OR site:venturebeat.com) when:7d', False),
+    ("cn-team-case", '"AI" ("组织架构" OR "绩效考核" OR "人效" OR "团队分工") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn OR site:leiphone.com) when:7d', True),
+    ("en-supply-case", '"AI" ("demand planning" OR "inventory planning" OR "replenishment") (site:supplychainbrain.com OR site:supplychaindive.com OR site:logisticsviewpoints.com) -webinar when:7d', False),
+    ("cn-supply-case", '"AI" ("智能补货" OR "库存周转" OR "需求预测") (site:36kr.com OR site:nbd.com.cn OR site:logclub.com OR site:linkshop.com) when:7d', True),
 ]
+FEEDS = {
+    "cmswire": "https://feeds.feedburner.com/CMSWire",
+    "supplychainbrain": "https://www.supplychainbrain.com/rss/articles",
+    "logisticsviewpoints": "https://logisticsviewpoints.com/feed/",
+    "supplychaindive": "https://www.supplychaindive.com/feeds/news/",
+}
 WINDOW = timedelta(days=7)
 MAX_BYTES = 2_000_000
 TITLE_SIGNAL = re.compile(
@@ -44,22 +50,29 @@ def controls() -> list[tuple[str, str]]:
 
 
 def probe(name: str, url: str, now: datetime) -> dict:
-    # Google index discovery only. No destination crawling, no credentials,
+    # Public Google News and publisher RSS metadata only. No destination crawling, no credentials,
     # no publisher-body copying, no retries, no production file writes.
     query = parse_qs(urlsplit(url).query).get("q", [""])[0]
     result = {"name": name, "query": query, "status": "error", "raw": None, "recent": None}
     try:
-        if urlsplit(url).hostname != "news.google.com":
+        if urlsplit(url).hostname != "news.google.com" and FEEDS.get(name) != url:
             raise ValueError("unexpected host")
         request = Request(url, headers={"User-Agent": "VCIQ RSS research probe/1.0", "Accept": "application/rss+xml, application/xml, text/xml"})
         with urlopen(request, timeout=17) as response:
             result["http"] = response.status
-            if urlsplit(response.geturl()).hostname != "news.google.com":
-                raise ValueError("non-Google-News redirect")
+            if urlsplit(response.geturl()).hostname != urlsplit(url).hostname or urlsplit(response.geturl()).scheme != "https":
+                raise ValueError("redirect outside expected feed")
+            result["mime"] = response.headers.get_content_type()
             body = response.read(MAX_BYTES + 1)
         if len(body) > MAX_BYTES:
             raise ValueError("response exceeded bound")
+        if b"<!ENTITY" in body.upper():
+            raise ValueError("Unexpected entities")
         root = ET.fromstring(body)
+        if root.tag == "{http://www.w3.org/2005/Atom}feed":
+            entries = root.findall("{http://www.w3.org/2005/Atom}entry")
+            result.update(status="atom", raw=len(entries))
+            return result
         if root.tag != "rss" or root.find("channel") is None:
             raise ValueError("not an RSS channel")
         rows = root.findall("./channel/item")
@@ -80,7 +93,7 @@ def probe(name: str, url: str, now: datetime) -> dict:
                 continue
             seen.add(key)
             recent.append({"title": title, "source": source, "published": date.isoformat(), "titleSignal": bool(TITLE_SIGNAL.search(title))})
-        result.update(status="ok", raw=len(rows), recent=len(recent), titleSignal=sum(row["titleSignal"] for row in recent), sample=recent[:8])
+        result.update(status="ok", raw=len(rows), recent=len(recent), titleSignal=sum(row["titleSignal"] for row in recent), sample=recent[:8] if name not in FEEDS else [], matches=[r["published"] for r in recent if any(s in r["title"] for s in ("Customer Context Disappear", "Departmental Bots", "Producers Into Reviewers", "Contact Center Taxonomy"))] if name == "cmswire" else [])
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
     return result
@@ -92,6 +105,10 @@ def main() -> None:
     print("SHADOW_STARTED", now.isoformat(), "queries", len(urls), flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda item: probe(*item, now), urls))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        feeds = list(pool.map(lambda item: probe(*item, now), FEEDS.items()))
+    for feed in feeds:
+        print("FEED_RESULT", json.dumps(feed, ensure_ascii=False), flush=True)
     for result in results:
         print("SHADOW_RESULT", json.dumps(result, ensure_ascii=False), flush=True)
     print("SHADOW_SUMMARY", json.dumps({"ok": sum(r["status"] == "ok" for r in results), "errors": sum(r["status"] != "ok" for r in results), "publication": 0, "note": "title signal is not editorial acceptance"}, ensure_ascii=False), flush=True)
