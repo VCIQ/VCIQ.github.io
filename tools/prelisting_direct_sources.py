@@ -42,6 +42,35 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "sunwodahevsina": {
+        "company": "欣旺达动力", "sector": "新能源",
+        "url": "https://finance.sina.cn/2026-12-14/detail-inkczzwq4095238.d.html?vt=4",
+        "parser": "sina-mobile", "publishedAt": "2026-12-14",
+        "name": "新浪财经", "platform": "专业媒体",
+        "relation": "repost", "origin": "南京日报",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("南报网讯",
+                                "12月11日，欣旺达动力第三亿颗HEV（油电混合动力）电芯在南京下线",
+                                "南京市欣旺达新能源有限公司（欣旺达动力南京基地）",
+                                "欣旺达动力副总裁王华文"),
+        "eventType": "公司动态",
+        "scopeNote": "据南京日报，欣旺达动力于12月11日在南京迎来第3亿颗混动电芯下线。该数字为累计下线数量，不能据此推算当年销量。",
+    },
+    "lindingjiangsu": {
+        "company": "霖鼎光学", "sector": "智能制造",
+        "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013002/20261210/689458ddaf744e52869240c77aa8f729.html",
+        "parser": "jiangsu-land", "publishedAt": "2026-12-10",
+        "name": "江苏省公共资源交易网", "platform": "政务公示",
+        "relation": "repost", "origin": "江苏省国土",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("地块编号：R2026058",
+                                "竞得单位：霖鼎光学（江苏）有限公司",
+                                "成交时间：2026/12/9",
+                                "规划用途：工业",
+                                "出让面积(平方米)：13303"),
+        "eventType": "公司动态",
+        "scopeNote": "据如皋市自然资源和规划局公示，霖鼎光学（江苏）有限公司于12月9日竞得如皋市R2026058工业用地，出让面积13303平方米。公示未确认交地或开工。",
+    },
     "houmopedaily": {
         "company": "后摩智能", "sector": "半导体",
         "url": "https://news.pedaily.cn/202611/571313.shtml",
@@ -236,6 +265,8 @@ def verify_reviewed_document(spec, html, day):
         title, stamp, body, failure = evidence.government_reprint_fields(entry, sanitized)
         if failure:
             return {"status": "held", "reason": "reviewed_document_repost_unverified"}
+    elif policy["parser"] == "jiangsu-land":
+        title, stamp, body = evidence.jiangsu_land_fields(sanitized)
     elif policy["parser"] == "pedaily":
         title, stamp, body = evidence.pedaily_fields(sanitized)
     elif policy["parser"] == "deheheng":

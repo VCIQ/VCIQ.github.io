@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 28 reviewed
+`config/prelisting_direct_sources.json` enables 30 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Twenty-seven routes can yield dated news articles; DeepSeek's
+profile registry. Twenty-nine routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -125,3 +125,14 @@ source attribution and native article checks do not by themselves authorize live
 publication; full refresh and public display checks remain necessary.
 
 The next batched exact routes cover 后摩智能 (投资界, 2026-11-04, reported B round; not a cumulative total or closing date) and 开源中国 (投中网, 2026-12-07, reported D round; round amount undisclosed). Both reuse the existing publisher parsers and grade C corroboration gates. The additional 后摩智能 document complements its existing official index. No new company, source-policy bypass, publication-date override, financing-ledger or Gold data is created.
+
+Two additional fixed URLs use the original headline and publication day, a
+short editorial scope note, C/corroboration and the existing 45-day check.
+They do not generate financing or Gold events.
+
+- 欣旺达动力 (南京日报 via 新浪财经, Dec 14). The Dec 11 milestone
+  counts cumulative HEV cells produced. The last eligible day is Jan 28, 2027.
+- 霖鼎光学 (江苏省公共资源交易网, Dec 10). The R2026058 result records a
+  Dec 9 land award only. The parser checks the heading, stated origin, calendar
+  day in both date fields, and adjacent keys and values in the single results
+  table. Last eligible day is Jan 24, 2027. Do not count a city mirror twice.

@@ -223,6 +223,23 @@ EVIDENCE = (
      "markers": ("开源中国", "D轮融资"),
      "bodyMarkers": ("开源中国", "D轮融资", "学大教育", "广投资本"),
      "expectedDate": "2026-12-07", "scope": "reported-round-not-cumulative-or-closing-date"},
+    {"company": "欣旺达动力", "kind": "professional-media-republication", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/2026-12-14/detail-inkczzwq4095238.d.html?vt=4",
+     "markers": ("欣旺达动力", "第三亿颗HEV电芯", "在宁下线"),
+     "bodyMarkers": ("南报网讯",
+                     "12月11日，欣旺达动力第三亿颗HEV（油电混合动力）电芯在南京下线",
+                     "南京市欣旺达新能源有限公司（欣旺达动力南京基地）",
+                     "欣旺达动力副总裁王华文"),
+     "expectedDate": "2026-12-14", "scope": "cumulative-hev-cell-production-milestone"},
+    {"company": "霖鼎光学", "kind": "government-portal-republication", "parser": "jiangsu-land",
+     "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013002/20261210/689458ddaf744e52869240c77aa8f729.html",
+     "markers": ("如皋市自然资源和规划局成交公示(R2026058)",),
+     "bodyMarkers": ("地块编号：R2026058",
+                     "竞得单位：霖鼎光学（江苏）有限公司",
+                     "成交时间：2026/12/9",
+                     "规划用途：工业",
+                     "出让面积(平方米)：13303"),
+     "expectedDate": "2026-12-10", "scope": "industrial-land-award-only"},
 )
 MAX_BYTES = 2_000_000
 
@@ -485,6 +502,37 @@ def government_reprint_fields(spec, body):
     return title, metadata_date, detail, None
 
 
+def jiangsu_land_fields(body):
+    """One reviewed transaction table. The two clocks can differ within the same day."""
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", body)
+    page = GovernmentMetadata()
+    page.feed(body)
+    title = scoped_text(body, "ewb-trade-h")
+    info = scoped_text(body, "ewb-trade-info")
+    stamp = explicit_timestamp_date(page.unique_meta("pubdate"))
+    visible = re.match(r"信息发布时间：(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}\s*来源：江苏省国土(?:\s|$)", info)
+    if (not title or page.texts("h2") != (title,) or not stamp or not visible
+            or visible[1] != stamp or info.count("信息发布时间") != 1):
+        return "", None, ""
+    # Compare adjacent labels and values from one table, never page-wide keywords.
+    tables = re.findall(r"(?is)<table\b[^>]*>(.*?)</table\s*>", body)
+    if len(tables) != 1:
+        return "", None, ""
+    pairs = {}
+    for row in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr\s*>", tables[0]):
+        cells = [crawler.clean_text(c) for c in re.findall(r"(?is)<td\b[^>]*>([^<>]*)</td\s*>", row)]
+        if not cells or len(cells) % 2:
+            return "", None, ""
+        for key, value in zip(cells[::2], cells[1::2]):
+            if not key.endswith("：") or key in pairs:
+                return "", None, ""
+            pairs[key] = value
+    detail = " ".join(key + value for key, value in pairs.items())
+    if compact(detail) != compact(scoped_text(body, "ewb-trade-right")):
+        return "", None, ""
+    return title, stamp, detail
+
+
 def extract_evidence(spec, body):
     """Require explicit source-specific date and marker evidence; fail closed."""
     parser = spec["parser"]
@@ -540,6 +588,13 @@ def extract_evidence(spec, body):
         text = title
         date_kind = "publisher-publication-date"
         if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+    elif parser == "jiangsu-land":
+        title, date_value, detail = jiangsu_land_fields(body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if (not detail or title != spec["markers"][0]
+                or not set(spec["bodyMarkers"]).issubset(detail.split())):
             return {"status": "detail-body-unverified"}
     elif parser in {"bda-reprint", "ncsti-reprint"}:
         title, date_value, detail, failure = government_reprint_fields(spec, body)
