@@ -140,23 +140,43 @@ test("committed real public archive and both RSS feeds satisfy the independent c
  console.log("website-research real archive context verified",JSON.stringify({archive:result.archive.length,automatic:result.automatic.length,reviewed:result.reviewed.length,hashes:result.hashes}));
 });
 
-test("actual first BCG base release is exactly pinned, link-only and time bounded",async()=>{
+test("second approved base retires all first-batch links and pins only the OECD and BCG originals",async()=>{
  const r=JSON.parse(readFileSync(new URL("../public/data/website-research-links.json",import.meta.url),"utf8"));
  const issued=Date.parse(r.generatedAt),expires=Date.parse(r.validUntil),pin=currentWebsiteResearchDeploymentPin(issued);
  assert.ok(pin?.renewalKey);
  assert.equal(pin.releaseHash,await websiteResearchHash(r));
  assert.equal(pin.ledgerHead,r.ledgerHead);
- assert.equal(pin.renewalKey.id,"bcg-first-batch-renewal-20261214");
+ assert.equal(pin.renewalKey.id,"website-second-renewal-6fc5b9828a1fb61d");
  assert.equal(r.source,"website-research-public-links");
- assert.equal(r.items.length,3);assert.deepEqual(r.tombstones,[]);
- assert.deepEqual(r.items.map((x:{id:string;importance:number;qualityScore:number;href:string;label:string;publisher:string;publicationDate:string;track:string;revision:number;expiresAt:string})=>[x.id,x.importance,x.qualityScore]),[["website-research-0b85190a7ff58744a5bcea4b",84,81],["website-research-6f76cef954a9e379648015bb",84,88],["website-research-f07f4541f5e6c7067236b714",84,83]]);
+ assert.equal(r.items.length,3);assert.deepEqual(r.tombstones,[
+  {
+    "id": "website-research-0b85190a7ff58744a5bcea4b",
+    "revision": 2,
+    "withdrawn": true
+  },
+  {
+    "id": "website-research-6f76cef954a9e379648015bb",
+    "revision": 2,
+    "withdrawn": true
+  },
+  {
+    "id": "website-research-f07f4541f5e6c7067236b714",
+    "revision": 2,
+    "withdrawn": true
+  }
+]);
+ assert.deepEqual(r.items.map((x:{id:string;importance:number;qualityScore:number;href:string;label:string;publisher:string;publicationDate:string;track:string;revision:number;expiresAt:string})=>[x.id,x.importance,x.qualityScore]),[["website-research-ab2a21062e3defee005bdd99",84,89],["website-research-ab8947a204a63129932b0539",84,85],["website-research-e37f15fdf775926143801d63",84,84]]);
  for(const item of r.items){
   assert.deepEqual(Object.keys(item).sort(),["expiresAt","href","id","importance","label","publicationDate","publisher","qualityScore","revision","track"]);
-  assert.equal(item.publisher,"BCG");assert.equal(new URL(item.href).origin,"https://www.bcg.com");assert.equal(item.publicationDate,"2026-12-10");
+  const oecd=item.id==="website-research-ab2a21062e3defee005bdd99";
+  assert.equal(item.publisher,oecd?"OECD":"BCG");
+  assert.equal(new URL(item.href).origin,oecd?"https://www.oecd.org":"https://www.bcg.com");
+  assert.equal(item.publicationDate,oecd?"2026-12-11":"2026-12-14");
   assert.equal(item.id,await websiteResearchId(item.href));assert.equal(item.revision,1);
-  assert.equal(item.expiresAt,"2026-12-16T10:00:00.000Z");
+  assert.equal(item.expiresAt,oecd?"2026-12-17T10:00:00.000Z":"2026-12-20T10:00:00.000Z");
+  assert.ok(expires<=Date.parse(item.expiresAt));
  }
- assert.ok(expires-issued<=86400000&&expires<=Date.parse("2026-12-16T10:00:00.000Z"));
+ assert.ok(expires>issued&&expires-issued<=86400000&&expires<=Date.parse("2026-12-17T10:00:00.000Z"));
  assert.equal(currentWebsiteResearchDeploymentPin(expires),null);
  await assert.rejects(verifyWebsiteResearchDeployment(r,pin,await snapshots(),["商业模式创新","新消费"],issued),/receipt|fields|key|context/);
  assert.deepEqual(await verifyWebsiteResearchDeployment(r,currentWebsiteResearchDeploymentPin(expires),await snapshots(),["商业模式创新","新消费"],expires),[]);
