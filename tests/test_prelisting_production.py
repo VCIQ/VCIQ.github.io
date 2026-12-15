@@ -35,15 +35,62 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 30)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 29)
-        self.assertEqual(len({s["company"] for s in self.specs}), 29)
+        self.assertEqual(len(self.specs), 32)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 31)
+        self.assertEqual(len({s["company"] for s in self.specs}), 30)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
+
+    def test_restructuring_and_capital_change_are_not_financing_rounds(self):
+        from tools import source_evidence, article_publication_gate
+        from datetime import timedelta
+        for kind, stamp, title, expected_type, body, entity, author in (
+            ("xinfengsina", "2026-11-10", "000632，重整投资人敲定！", "产业投资",
+             "芯峰光电技术（深圳）有限公司（以下简称“芯峰光电”）作为牵头投资人。ST三木与"
+             "芯峰光电指定主体福州芯峰光泓投资合伙企业（有限合伙）（以下简称“芯峰光泓”）"
+             "签署《福建三木集团股份有限公司重整投资协议》。", "芯峰光电技术（深圳）有限公司", "证券时报e公司"),
+            ("sunwodasina", "2026-11-30", "欣旺达动力注册资本增至约168亿元", "公司动态",
+             "企查查APP显示，欣旺达动力科技股份有限公司注册资本由159.15亿元增至168.13亿元。",
+             "欣旺达动力科技股份有限公司", "滚动播报"),
+        ):
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                html = (f'<meta property="article:published_time" content="{stamp} 19:04:57">'
+                        f'<meta name="author" content="{author}"><meta property="og:author" content="{author}">'
+                        f'<h1 class="art_tit_h1">{title}</h1>'
+                        '<section class="art_pic_card art_content">' + body * 4 + '</section>')
+                invalid = html.replace(entity, "其他企业")
+                def get(url):
+                    self.assertEqual(url, spec["indexUrl"])
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-14T23:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 14), get=get, robots=lambda _: True)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(len(rows), 1)
+                article = rows[0]
+                self.assertEqual(article["publishedAt"], stamp)
+                self.assertEqual(article["company"], spec["company"])
+                self.assertEqual(article["type"], expected_type)
+                self.assertFalse(article_publication_gate.financing_event_supported(article["title"], article["summary"]))
+                wrong = html.replace(author, "其他来源", 1)
+                self.assertEqual(direct.verify_reviewed_document(spec, wrong, date(2026, 12, 14))["status"], "held")
+                self.assertNotIn("eventDate", article)
+                self.assertNotIn("canonicalEventId", article)
+                self.assertTrue(direct.verified_company_attribution(article))
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+                self.assertEqual(direct.verify_reviewed_document(spec, invalid, date(2026, 12, 14))["status"], "held")
+                expiry = date.fromisoformat(stamp) + timedelta(days=46)
+                self.assertEqual(direct.collect_one(spec, expiry, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, self.day, get=get, robots=lambda _: False)[0], [])
 
     def test_reposted_milestones_require_exact_roles_dates_and_source_scope(self):
         from tools import source_evidence, article_publication_gate
         sunwoda = ('<meta property="article:published_time" content="2026-12-14T07:26:00+08:00">'
+                   '<meta name="author" content="南京日报"><meta property="og:author" content="南京日报">'
                    '<h1 class="art_tit_h1">欣旺达动力第三亿颗HEV电芯在宁下线</h1>'
                    '<div class="art_content">南报网讯 12月11日，欣旺达动力第三亿颗HEV（油电混合动力）电芯在南京下线。'
                    '报道涉及南京市欣旺达新能源有限公司（欣旺达动力南京基地）及欣旺达动力副总裁王华文。</div>')

@@ -160,6 +160,22 @@ EVIDENCE = (
      "bodyMarkers": ("沐创集成电路", "数亿元B轮融资", "联想创投", "清控银杏"),
      "expectedDate": "2026-08-26", "scope": "reported-b-round-not-bplus-lead",
      "priorSourceId": "mucse_b_report", "evidenceClass": "media-report"},
+    {"company": "芯峰光电", "kind": "media-report-of-disclosure", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/2026-11-10/detail-iniyfzhy9287908.d.html",
+     "markers": ("000632，重整投资人敲定！",),
+     "bodyMarkers": ("芯峰光电技术（深圳）有限公司", "ST三木", "芯峰光电”）作为牵头投资人",
+                                "芯峰光电指定主体福州芯峰光泓投资合伙企业（有限合伙）",
+                                "芯峰光泓”）签署《福建三木集团股份有限公司重整投资协议》"),
+     "expectedDate": "2026-11-10", "scope": "outbound-restructuring-agreement",
+     "expectedAuthor": "证券时报e公司",
+     "evidenceClass": "media-report"},
+    {"company": "欣旺达动力", "kind": "media-report-of-disclosure", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/7x24/2026-11-30/detail-inkapirf3211787.d.html",
+     "markers": ("欣旺达动力注册资本增至约168亿元",),
+     "bodyMarkers": ("企查查APP显示", "欣旺达动力科技股份有限公司", "注册资本由159.15亿元增至168.13亿元"),
+     "expectedDate": "2026-11-30", "scope": "registered-capital-change",
+     "expectedAuthor": "滚动播报",
+     "evidenceClass": "media-report"},
     {"company": "知行机器人", "kind": "media-report-of-disclosure", "parser": "sina-mobile",
      "url": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",
      "markers": ("知行机器人", "800万元", "1.1976%"),
@@ -230,7 +246,8 @@ EVIDENCE = (
                      "12月11日，欣旺达动力第三亿颗HEV（油电混合动力）电芯在南京下线",
                      "南京市欣旺达新能源有限公司（欣旺达动力南京基地）",
                      "欣旺达动力副总裁王华文"),
-     "expectedDate": "2026-12-14", "scope": "cumulative-hev-cell-production-milestone"},
+     "expectedDate": "2026-12-14", "scope": "cumulative-hev-cell-production-milestone",
+     "expectedAuthor": "南京日报"},
     {"company": "霖鼎光学", "kind": "government-portal-republication", "parser": "jiangsu-land",
      "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013002/20261210/689458ddaf744e52869240c77aa8f729.html",
      "markers": ("如皋市自然资源和规划局成交公示(R2026058)",),
@@ -584,6 +601,11 @@ def extract_evidence(spec, body):
                                  for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
     elif parser in {"cyol", "qq", "cls", "sina-mobile", "sina-desktop", "sohu", "top-leading"}:
+        if spec.get("expectedAuthor"):
+            page = GovernmentMetadata()
+            page.feed(body)
+            if any(page.unique_meta(key) != spec["expectedAuthor"] for key in ("author", "og:author")):
+                return {"status": "author-unverified"}
         title, date_value, detail = final_cohort_fields(parser, body)
         text = title
         date_kind = "publisher-publication-date"
