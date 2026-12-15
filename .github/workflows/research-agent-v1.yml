@@ -138,6 +138,8 @@ jobs:
               Path("public/data/research_agent_daily.json").read_text(encoding="utf-8")
           )
           status = str(report.get("runStatus") or "unknown")
+          model = report.get("model")
+          model_used = isinstance(model, dict) and model.get("used") is True
           methodology = report.get("methodology")
           reason = ""
           if isinstance(methodology, dict):
@@ -177,6 +179,7 @@ jobs:
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
               output.write(f"run_status={status}\n")
               output.write(f"health_status={health_status}\n")
+              output.write(f"model_used={str(model_used).lower()}\n")
               output.write(f"fallback_streak={fallback_streak}\n")
               output.write(f"fallback_reason={reason or 'unknown reason'}\n")
               output.write(f"health_reason={health_reason or 'healthy'}\n")
@@ -456,6 +459,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           HEALTH_STATUS: ${{ steps.research-status.outputs.health_status }}
+          RUN_STATUS: ${{ steps.research-status.outputs.run_status }}
+          MODEL_USED: ${{ steps.research-status.outputs.model_used }}
           FALLBACK_STREAK: ${{ steps.research-status.outputs.fallback_streak }}
           FALLBACK_REASON: ${{ steps.research-status.outputs.fallback_reason }}
         shell: bash
@@ -470,13 +475,13 @@ jobs:
             | head -n 1)
 
           if [ "${FALLBACK_STREAK:-0}" -ge 3 ]; then
-            BODY="Research Agent 已连续 ${FALLBACK_STREAK} 轮退化为规则摘要。最近原因：${FALLBACK_REASON:-unknown reason}。运行：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            BODY="Research Agent 最近连续 ${FALLBACK_STREAK} 条日报历史记录均为规则摘要。最近原因：${FALLBACK_REASON:-unknown reason}。运行：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             if [ -n "$ISSUE_NUMBER" ]; then
               gh issue edit "$ISSUE_NUMBER" --body "$BODY"
             else
               gh issue create --title "$TITLE" --body "$BODY"
             fi
-          elif [ "$HEALTH_STATUS" = "success" ] && [ -n "$ISSUE_NUMBER" ]; then
+          elif [ "$HEALTH_STATUS" = "success" ] && [ "$RUN_STATUS" = "model" ] && [ "$MODEL_USED" = "true" ] && [ -n "$ISSUE_NUMBER" ]; then
             gh issue comment "$ISSUE_NUMBER" --body '模型研判已恢复，自动关闭连续降级告警。'
             gh issue close "$ISSUE_NUMBER" --reason completed
           fi
