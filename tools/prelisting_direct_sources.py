@@ -186,6 +186,17 @@ REVIEWED_DOCUMENTS = {
         "relation": "publisher_report", "origin": "投资界",
         "trackSlug": "track-jq5v2n",
     },
+    "qinghepku": {
+        "company": "青禾晶元", "sector": "半导体",
+        "url": "https://www.phy.pku.edu.cn/info/1031/18292.htm",
+        "parser": "pku-physics", "publishedAt": "2026-11-27",
+        "name": "北京大学物理学院", "platform": "高校报道",
+        "relation": "university_participant_report", "origin": "北京大学物理学院",
+        "trackSlug": "track-jq5v2n", "requiredBodyMarkers": ("青禾晶元半导体科技（集团）股份有限公司母凤文团队", "应变倒置",
+                     "53 μm", "2026年11月20日", "10.1002/adma.75772"),
+        "eventType": "公司动态",
+        "scopeNote": "北京大学物理学院报道了53 μm无应力GaN异质外延厚膜研究，并致谢青禾晶元母凤文团队的支持。论文于11月20日发表。",
+    },
     "hanxupku": {
         "company": "寒序科技", "sector": "半导体",
         "url": "https://sie.pku.edu.cn/xwgg/xwdt/7d17d691fcb44a4caf32edbe2b73c775.htm",
@@ -362,6 +373,8 @@ def verify_reviewed_document(spec, html, day):
         title, stamp, body = evidence.semiconductor_report_fields(policy["parser"], sanitized)
     elif policy["parser"] == "chinaventure":
         title, stamp, body, _ = evidence.additional_publisher_fields("chinaventure", sanitized)
+    elif policy["parser"] == "pku-physics":
+        title, stamp, body = evidence.pku_physics_fields(sanitized)
     elif policy["parser"] == "pku":
         title, stamp, body, metadata = evidence.additional_publisher_fields("pku", sanitized)
         if stamp != metadata:
