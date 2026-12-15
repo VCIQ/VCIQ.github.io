@@ -121,6 +121,53 @@ const REVIEWS = Object.freeze([{
   label: "人机交接与管理责任",
   editorialNote: "研究切入点：客服转人工后，客户为什么还得再报一次订单号？谁负责交接，怎样用重复询问率验证改进？作者任职于文中调查机构 TTEC Digital。",
   evidence: ["Your chatbot collected", "Your agent asked"],
+},
+// TMTPost time_published on each public article, not its edit time or crawl time.
+// Existing archive headline and direct link only, with independent questions.
+{
+  // 1797238733. FF's shared-platform savings were projections in the 2021 filing.
+  // https://www.sec.gov/Archives/edgar/data/1805521/000121390021033654/fs42021a3_property.htm
+  id: "tmtpost-11d861f611eb4e5f",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  title: "造车12年，贾跃亭错过了中国汽车工业的黄金十年",
+  url: "https://www.tmtpost.com/8239646.html",
+  day: "2026-12-14",
+  publisherTime: "2026-12-14T08:58:53Z",
+  author: "汽车财报",
+  label: "汽车供应链与采购成本",
+  editorialNote: "研究切入点：车企让多款车型共用零部件，供应商为多家车企供货。哪种办法更能在销量不及预期时控制单件成本？关键要看谁承担模具费和闲置产能成本。FF 的降本测算是当时的预期。",
+  evidence: ["中国汽车供应链", "量产方案打包出口"],
+},
+{
+  // 1797069309. A five-person interview feature, not a representative spend survey.
+  id: "tmtpost-5b03f36bcf4ac626",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  title: "2026年，打工人给AI烧了多少钱？",
+  url: "https://www.tmtpost.com/8238085.html",
+  day: "2026-12-12",
+  publisherTime: "2026-12-12T09:55:09Z",
+  author: "定焦One · 金玙璠、王汉星、雷晶、王璐、陈丹",
+  label: "AI 工具采购与成本",
+  editorialNote: "研究切入点：员工自费订阅的 AI 工具，什么时候值得由团队统一采购？以一条验收合格的视频为例，节省的工时能否抵消订阅费和返工成本？五位受访者的账单不能代表行业平均水平。",
+  evidence: ["AI付费正在从个人消费变成生产成本"],
+},
+{
+  // TechNode datePublished. October registration, new December reporting on the
+  // local supply-chain role. Count the Reuters syndication as one corroboration:
+  // https://www.supplychainbrain.com/technology/artificial-intelligence/article/16581178/openai-sets-up-first-mainland-china-subsidiary
+  id: "professional-media-technode-2fbf7c462b207f8d",
+  sourceId: "professional-media-technode",
+  sourceName: "TechNode",
+  title: "OpenAI establishes first China subsidiary in Shanghai for supply chain and hardware business",
+  url: "https://technode.com/2026/12/11/openai-establishes-first-china-subsidiary-in-shanghai-for-supply-chain-and-hardware-business",
+  day: "2026-12-11",
+  publisherTime: "2026-12-11T08:58:44Z",
+  author: "TechNode Feed",
+  label: "供应链本地分工",
+  editorialNote: "研究切入点：上海公司于 10 月登记，12 月媒体披露其供应链职能。如果让本地团队直接协调供应商，哪些样品变更可以就地决定？可以对比确认样品所需的天数和返工率。登记信息不能证明已签采购合同。",
+  evidence: ["supply chain management", "was incorporated on October 12"],
 }]);
 const DAY = 86400000, HOUR = 3600000;
 
@@ -153,7 +200,7 @@ export function projectBusinessArchive(
   if (!enabledTracks.includes("商业模式创新") || !Number.isFinite(now)) return [];
   return REVIEWS.flatMap(review => {
     if ("publisherTime" in review) {
-      // Only reviewed exact times from the publisher feed. The archive date stays unchanged.
+      // Only reviewed exact times from the publisher. The archive date stays unchanged.
       const stamp = review.publisherTime;
       if (!stamp || !stamp.startsWith(review.day + "T") || !stamp.endsWith("Z")) return [];
       const published = Date.parse(stamp);

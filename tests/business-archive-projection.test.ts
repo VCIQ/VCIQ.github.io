@@ -142,12 +142,12 @@ test("new business-only research descriptions are independently written with byl
   assert.equal(businessArchivePresentation(fixture,ids).item,fixture);
   assert.equal(businessArchivePresentation(nvidia,ids).item,nvidia);
 });
-test("actual 1050-row audit snapshot contains the eight exact reviewed identities when available",()=>{
+test("actual 1050-row audit snapshot contains the eleven exact reviewed identities when available",()=>{
  const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
  if(raw.generatedAt!=="2026-12-15T02:04:30+00:00")return;
  assert.equal(raw.articles.length,1050);assert.equal(raw.qualityGate.passed,true);
  const out=projectBusinessArchive(raw.articles,["商业模式创新"],Date.parse(raw.generatedAt));
- assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id,...cmsCases.map(c => c.id)]);
+ assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id,...cmsCases.map(c => c.id),...procurementCases.map(c => c.id)]);
  for(const item of out) {
   assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===item.id).length,1);
   assert.equal(raw.articles.find((x:LiveIntelligenceEvent)=>x.id===item.id),item);
@@ -210,6 +210,65 @@ test("CMSWire management articles use the publisher's precise seven-day window a
     assert.equal(shown.item.title, row.title);
     assert.match(shown.item.summary, /^研究切入点：/);
     assert.ok(!shown.item.summary.includes(entry.summary));
+    assert.equal(businessArchivePresentation(row, new Set()).item, row);
+    assert.equal(row.summary, entry.summary);
+  }
+});
+
+const procurementCases = [
+  {
+    sourceId: "tmtpost", name: "钛媒体",
+    id: "tmtpost-11d861f611eb4e5f", title: "造车12年，贾跃亭错过了中国汽车工业的黄金十年",
+    url: "https://www.tmtpost.com/8239646.html", epoch: 1797238733, author: "汽车财报",
+    summary: "中国汽车供应链 … 量产方案打包出口", incomplete: "中国汽车供应链",
+    label: "汽车供应链与采购成本", caveat: /降本测算是当时的预期/,
+  },
+  {
+    sourceId: "tmtpost", name: "钛媒体",
+    id: "tmtpost-5b03f36bcf4ac626", title: "2026年，打工人给AI烧了多少钱？",
+    url: "https://www.tmtpost.com/8238085.html", epoch: 1797069309,
+    author: "定焦One · 金玙璠、王汉星、雷晶、王璐、陈丹",
+    summary: "AI付费正在从个人消费变成生产成本。", incomplete: "AI付费",
+    label: "AI 工具采购与成本", caveat: /五位受访者的账单不能代表行业平均水平/,
+  },
+  {
+    sourceId: "professional-media-technode", name: "TechNode",
+    id: "professional-media-technode-2fbf7c462b207f8d", title: "OpenAI establishes first China subsidiary in Shanghai for supply chain and hardware business",
+    url: "https://technode.com/2026/12/11/openai-establishes-first-china-subsidiary-in-shanghai-for-supply-chain-and-hardware-business",
+    epoch: 1796979524, author: "TechNode Feed",
+    summary: "supply chain management … was incorporated on October 12", incomplete: "supply chain management",
+    label: "供应链本地分工", caveat: /10 月登记，12 月媒体披露/,
+  },
+];
+
+test("procurement selections require the original article and expire seven days after publisher time", () => {
+  for (const entry of procurementCases) {
+    const start = entry.epoch * 1000;
+    const end = start + 7 * 86400000;
+    const row: LiveIntelligenceEvent = {
+      ...fixture, id: entry.id, sourceId: entry.sourceId, title: entry.title, summary: entry.summary,
+      source: { name: entry.name, level: "媒体报道", url: entry.url },
+      publishedAt: new Date(start).toISOString().slice(0, 10),
+    };
+    const project = (time: number, rows = [row]) => projectBusinessArchive(rows, ["商业模式创新"], time);
+    assert.deepEqual(project(start - 1), []);
+    assert.equal(project(start)[0], row);
+    assert.equal(project(end)[0], row);
+    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(start, [row, row]), []);
+    assert.deepEqual(projectBusinessArchive([row], [], start), []);
+    for (const changed of [
+      {...row, title: "Different article"}, {...row, summary: entry.incomplete},
+      {...row, sourceId: "other"}, {...row, publishedAt: new Date(start - 86400000).toISOString().slice(0, 10)},
+      {...row, source: {...row.source, url: "https://example.org/"}},
+      {...row, qualityStatus: "低可信" as const}, {...row, reviewedRss: {innovation:true}},
+    ]) assert.deepEqual(project(start, [changed]), []);
+    const displayed = businessArchivePresentation(row, new Set([row.id]));
+    assert.equal(businessArchiveLabel(row.id), entry.label);
+    assert.equal(displayed.author, entry.author);
+    assert.match(displayed.item.summary, entry.caveat);
+    assert.ok(!displayed.item.summary.includes(entry.summary));
+    assert.deepEqual({...displayed.item, summary: row.summary}, row);
     assert.equal(businessArchivePresentation(row, new Set()).item, row);
     assert.equal(row.summary, entry.summary);
   }
