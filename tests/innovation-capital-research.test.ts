@@ -58,11 +58,12 @@ test("quantitative thesis metrics use explicit support and contrast definitions"
   const model = buildInnovationCapitalResearchModel();
   const byId = new Map(model.hypotheses.map((item) => [item.id, item]));
   assert.equal(byId.get("broker-sector-specialization")?.metrics.supportCount, 5);
-  assert.equal(byId.get("broker-sector-specialization")?.metrics.universeCount, 23);
+  assert.match(byId.get("broker-sector-specialization")?.evidence ?? "", /中信建投 × 集成电路/u);
+  assert.equal(byId.get("broker-sector-specialization")?.metrics.universeCount, 8);
   assert.equal(byId.get("state-jump-over-duration")?.metrics.supportCount, 13);
-  assert.equal(byId.get("state-jump-over-duration")?.metrics.contrastCount, 1);
+  assert.equal(byId.get("state-jump-over-duration")?.metrics.contrastCount, 2);
   assert.equal(byId.get("route-migration")?.metrics.supportCount, 1);
-  assert.equal(byId.get("hard-tech-lifecycle")?.metrics.supportCount, 6);
+  assert.equal(byId.get("hard-tech-lifecycle")?.metrics.supportCount, 8);
   assert.equal(byId.get("capital-repeat")?.metrics.supportCount, 16);
   assert.equal(byId.get("late-stage-to-guidance")?.metrics.supportCount, 0);
   assert.equal(byId.get("late-stage-to-guidance")?.status, "watch");

@@ -9,6 +9,7 @@ type Project = (typeof watchlist.projects)[number];
 
 const routeLabels: Record<string, string> = {
   STAR: "科创板",
+  BSE: "北交所",
   ChiNext: "创业板",
   "A-share-TBD": "A股待定",
 };
@@ -93,6 +94,7 @@ export function InnovationDirectory() {
         </select>
         <select value={route} onChange={(event) => setRoute(event.target.value)} aria-label="筛选上市路线">
           <option value="all">全部A股路线</option>
+          <option value="BSE">北交所</option>
           <option value="STAR">科创板</option>
           <option value="ChiNext">创业板</option>
           <option value="A-share-TBD">A股待定</option>
@@ -133,6 +135,7 @@ export function InnovationDirectory() {
 
             <dl className={styles.metaGrid}>
               <div><dt>首次辅导</dt><dd>{project.firstGuidanceDate}</dd></div>
+              <div><dt>最近节点核查</dt><dd>{project.checkedAt ?? "待复核"}</dd></div>
               <div><dt>已记录事件日期</dt><dd>{project.latestEventDate}</dd></div>
               <div><dt>资本路径</dt><dd>{project.capitalMarketPath}</dd></div>
               <div><dt>港股状态</dt><dd>{project.hkStatus === "none" ? "—" : project.hkStatus}</dd></div>
@@ -150,6 +153,16 @@ export function InnovationDirectory() {
               {project.source.title}
               <ExternalLink size={13} aria-hidden="true" />
             </a>
+            {project.supportingSources?.length ? (
+              <details>
+                <summary>补充证据与历史资料</summary>
+                {project.supportingSources.map(source => (
+                  <a key={source.url} className={styles.evidence} href={source.url} target="_blank" rel="noreferrer">
+                    {source.title}
+                  </a>
+                ))}
+              </details>
+            ) : null}
           </article>
         ))}
       </div>

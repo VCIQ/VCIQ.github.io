@@ -200,6 +200,7 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
     : [];
 
   const longGuidanceProjects = projects.filter((item) => {
+    if (text(item.stage) === "待复核") return false;
     const duration = daysBetween(item.firstGuidanceDate, item.latestEventDate);
     return duration !== null && duration >= 365;
   });
@@ -207,10 +208,11 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
     (item) => text(item.stage) === "辅导中",
   );
   const longGuidanceReachedAcceptance = longGuidanceProjects.filter(
-    (item) => text(item.stage) === "辅导验收",
+    (item) => ["辅导验收", "辅导工作完成"].includes(text(item.stage)),
   );
 
-  const routeMigrationSupport = refiles.filter((item) => {
+  const refileHistory = [...refiles, ...lifecycleProjects.filter((item) => item.everFiledBefore === true)];
+  const routeMigrationSupport = refileHistory.filter((item) => {
     const prior = text(item.priorFilingSummary);
     const route = text(item.route);
     return (
@@ -218,7 +220,7 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
       || (prior.includes("创业板") && route === "STAR")
     );
   });
-  const routeMigrationContrast = refiles.filter(
+  const routeMigrationContrast = refileHistory.filter(
     (item) => !routeMigrationSupport.includes(item),
   );
 
@@ -381,7 +383,7 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
       id: "state-jump-over-duration",
       title: "长期辅导并不等于已进入下游监管阶段，状态跳变需要单独跟踪",
       status: longGuidanceStillInProgress.length > 0 ? "observed" : "watch",
-      evidence: `当前有 ${longGuidanceProjects.length} 个项目的已记录辅导跨度达到 365 天，其中 ${longGuidanceStillInProgress.length} 个仍为“辅导中”，${longGuidanceReachedAcceptance.length} 个已到“辅导验收”。`,
+      evidence: `当前有 ${longGuidanceProjects.length} 个项目的已记录辅导跨度达到 365 天，其中 ${longGuidanceStillInProgress.length} 个仍为“辅导中”，${longGuidanceReachedAcceptance.length} 个处于辅导验收或已完成辅导。`,
       nextCheck: "继续记录长期辅导项目何时出现辅导验收、交易所受理等状态跃迁，不把时间本身当成成熟度结论。",
       metrics: metrics(
         "project",
@@ -390,7 +392,7 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
         longGuidanceReachedAcceptance.length,
         longGuidanceProjects.filter(projectHasEvidence).length,
         "已记录辅导跨度≥365天但当前仍处于“辅导中”的项目",
-        "已记录辅导跨度≥365天且当前已到“辅导验收”的项目",
+        "已记录辅导跨度≥365天且当前已进入验收或完成辅导的项目",
       ),
     },
     {
@@ -413,14 +415,14 @@ export function buildInnovationCapitalResearchModel(): InnovationCapitalResearch
       id: "route-migration",
       title: "撤回后的二次申报与板块迁移值得单独建模",
       status: routeMigrationSupport.length > 0 ? "observed" : "watch",
-      evidence: `当前二次申报/历史递表样本 ${refiles.length} 个，其中 ${routeMigrationSupport.length} 个已能从公开历史识别出科创板↔创业板的跨板迁移。`,
+      evidence: `储备和生命周期表共有二次申报或历史递表样本 ${refileHistory.length} 个，其中 ${routeMigrationSupport.length} 个已能从公开历史识别出科创板↔创业板的跨板迁移。`,
       nextCheck: "维护 route_history，并识别撤回前后券商、板块和审核节点变化。",
       metrics: metrics(
         "project",
-        refiles.length,
+        refileHistory.length,
         routeMigrationSupport.length,
         routeMigrationContrast.length,
-        refiles.filter(projectHasEvidence).length,
+        refileHistory.filter((p) => projectHasEvidence(p) || lifecycleHasEvidence(p)).length,
         "历史公开申报板块与当前公开确认板块不同的二次申报项目",
         "存在历史申报/重启，但当前未形成可确认跨板迁移的项目",
       ),

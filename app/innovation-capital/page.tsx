@@ -29,6 +29,7 @@ const wechatMedia = parseInnovationWechatMedia(wechatMediaSnapshot);
 export default function InnovationCapitalPage() {
   const projects = watchlist.projects;
   const reviewedCount = new Set(checks.checks.map(row => row.projectId)).size;
+  const reserveChecks = projects.filter(row => row.checkedAt === checks.reviewBatchDate).length;
   const batchCount = checks.checks.filter(row => row.checkedAt === checks.reviewBatchDate).length;
   const opportunities = buildInnovationOpportunityPool();
   const research = buildInnovationCapitalResearchModel();
@@ -73,7 +74,7 @@ export default function InnovationCapitalPage() {
           <div><Building2 size={18} /><strong>{refileCount}</strong><span>二次申报项目</span></div>
         </div>
         <div className={styles.asOf}>
-          储备目录资料时点 {watchlist.asOf} · 生命周期基线 {lifecycle.asOf}。最近核查批次 {checks.reviewBatchDate} 回读 {batchCount} 个节点；累计 {reviewedCount}/{lifecycle.projects.length} 个项目有具体节点核查记录。另 {lifecycle.projects.length - reviewedCount} 个待复核，{watchlist.projects.length} 条储备记录未完成本轮复核。历史节点确认不等于当前状态全面核验。
+          目录更新于 {watchlist.asOf}。本轮核对 {reserveChecks}/{projects.length} 条储备记录和 {batchCount} 个上市进展节点。生命周期表累计核过 {reviewedCount}/{lifecycle.projects.length} 个项目，披露日期与核查日期分开记录。
           这是资料版本，不是今天的采集成功时间；页面重新部署不会自动刷新底层项目事实。
         </div>
       </header>
@@ -127,6 +128,15 @@ export default function InnovationCapitalPage() {
       <PrelistingReviewedEvents />
 
       <div id="project-reserves"><InnovationDirectory /></div>
+      <details className={styles.scopeNote}>
+        <summary>已撤回辅导备案（{watchlist.withdrawnGuidance.length} 家，不计入储备）</summary>
+        {watchlist.withdrawnGuidance.map(item => (
+          <p key={item.id}>
+            <a href={item.source.url} target="_blank" rel="noreferrer">{item.company} ↗</a>
+            {" · "}{item.broker} · {item.checkedAt} 核查，撤回日期待确认
+          </p>
+        ))}
+      </details>
       <div id="listing-lifecycle-view"><InnovationListingLifecycle /></div>
       <InnovationGlobalInvestors />
       <InnovationOpportunityPool opportunities={opportunities} />
@@ -172,7 +182,7 @@ export default function InnovationCapitalPage() {
         <div className={styles.methodGrid}>
           <article><strong>核心池</strong><p>公开辅导或可靠监管引用明确指向科创板 / 创业板，且当前尚未进入交易所受理。</p></article>
           <article><strong>二次申报池</strong><p>历史曾递表后撤回、终止，当前重新辅导。历史申请不能抹掉，必须保留完整上市路径。</p></article>
-          <article><strong>观察池</strong><p>已经启动A股辅导，属于重点硬科技方向，但公开材料尚未锁定科创板或创业板。</p></article>
+          <article><strong>观察池</strong><p>跟踪板块尚未确认或已变更至其他板块的硬科技项目，按各自公开路线标注。</p></article>
           <article><strong>A+H</strong><p>港股与A股状态分开存储，不用单一“上市状态”覆盖。未公开确定的板块保持未知。</p></article>
           <article><strong>受理后迁移</strong><p>交易所受理后，从“辅导储备”转为“审核进展”，继续追踪问询、上会、注册、发行与上市。</p></article>
           <article><strong>证据等级</strong><p>优先监管/交易所与券商原文；机构观点、媒体转述与出资事实分开。板块未明示时禁止凭行业属性强行归类。</p></article>

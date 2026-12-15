@@ -177,3 +177,42 @@ test("listing lifecycle migrates accepted or listed hard-tech projects without l
     assert.ok(project.sources.every((source) => /^https:\/\//u.test(source.url)));
   }
 });
+
+test("each tracked listing is represented once and archived guidance is separate", () => {
+  const byName = (value: string) => value.normalize("NFKC").replace(/\s+/gu, "");
+  const monitored = [...watchlist.projects, ...lifecycle.projects];
+  const names = monitored.map((p) => byName(p.company));
+  assert.equal(new Set(names).size, names.length);
+  assert.deepEqual(trackingSeeds.projects.map((p) => byName(p.name)).sort(), [...names].sort());
+  assert.deepEqual(trackingSeeds.brokers.map((b) => b.name), watchlist.brokers);
+  const archive = JSON.parse(read("config/innovation_listing_watchlist.json")).withdrawnGuidance;
+  for (const item of archive) {
+    assert.ok(!names.includes(byName(item.company)), item.company);
+    assert.equal(item.stage, "撤回辅导备案");
+    assert.equal(new URL(item.source.url).hostname, "eid.csrc.gov.cn");
+  }
+});
+
+test("review dates, primary evidence and snapshot dates agree across the three views", () => {
+  const seeds = JSON.parse(read("config/innovation_capital_tracking_seeds.json"));
+  const followups = JSON.parse(read("config/innovation_listing_lifecycle.json"));
+  const checks = JSON.parse(read("config/innovation_project_checks.json"));
+  const reserve = JSON.parse(read("config/innovation_listing_watchlist.json"));
+  assert.equal(seeds.asOf, reserve.asOf);
+  assert.equal(followups.asOf, reserve.asOf);
+  const auditIds = new Set(checks.checks.map((r: { projectId: string }) => r.projectId));
+  const pending = new Set(checks.pendingChecks.map((r: { projectId: string }) => r.projectId));
+  for (const project of followups.projects) {
+    assert.notEqual(auditIds.has(project.id), pending.has(project.id), project.company);
+    if (project.stage.startsWith("中止")) assert.equal(project.lifecycleStatus, "exchange-review");
+    if (project.stage === "终止审核") assert.notEqual(project.lifecycleStatus, "exchange-review");
+  }
+  for (const project of [...reserve.projects, ...followups.projects]) {
+    const seed = seeds.projects.find((item: { name: string }) => item.name === project.company);
+    assert.equal(seed.broker, project.broker);
+    assert.equal(seed.stage, project.stage);
+    assert.equal(seed.route, project.route);
+    assert.equal(seed.sourceUrl, project.source?.url ?? project.sources[0].url);
+    assert.ok(project.latestEventDate <= (project.checkedAt ?? reserve.asOf), project.company);
+  }
+});
