@@ -39,6 +39,7 @@ from typing import Any, Iterable, Sequence
 
 try:
     from . import article_candidate_ledger
+    from . import bytedance_official_sources
     from .source_evidence import publication_priority
     from .article_observation import (
         apply_incoming_observations,
@@ -48,6 +49,7 @@ try:
     from .article_publication_gate import financing_event_supported, is_known_source_navigation
 except ImportError:
     import article_candidate_ledger
+    import bytedance_official_sources
     from source_evidence import publication_priority
     from article_observation import (
         apply_incoming_observations,
@@ -56,7 +58,7 @@ except ImportError:
     )
     from article_publication_gate import financing_event_supported, is_known_source_navigation
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, quote_plus, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote_plus, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -907,6 +909,22 @@ def parse_news_article(
                 or canonical_url != normalize_url(url) or not parser.published_at):
             return None
         candidates = (parser.headline or "",)
+    if source.id == "bytedance":
+        if (canonical_url != normalize_url(url) or not re.fullmatch(
+                r"https://www\.bytedance\.com/newsroom/[a-z0-9]+(?:-[a-z0-9]+)*\?locale=zh", url)):
+            return None
+        # The text may mention several historical dates. Use only this H1's byline.
+        bylines = re.findall(
+            r'<h1>([^<]+)</h1>\s*<p class="articleMeta-[\w-]+">'
+            r'(\d{4}年\d{1,2}月\d{1,2}日)(?=<!--|</p>)', body,
+        )
+        if len(bylines) != 1 or clean_text(bylines[0][0]) != parser.text("h1"):
+            return None
+        candidates = (parser.text("h1"),)
+    if source.id == "doubao":
+        if canonical_url != normalize_url(url):
+            return None
+        candidates = (parser.text("h1"),)
     raw_title = next((value for value in candidates if clean_title(value)), "")
     title_suffix_date = re.search(r"\|\s*(\d{4}-\d{2}-\d{2})\s*$", raw_title)
     title = clean_title(raw_title)
@@ -941,6 +959,10 @@ def parse_news_article(
         return None
     if isinstance(parser, _CerebrasArticleParser):
         published_at = parser.published_at
+    elif source.id == "bytedance":
+        published_at = normalize_date(bylines[0][1])
+    elif source.id == "doubao":
+        published_at = normalize_date(bytedance_official_sources.seed_blog_detail_date(body, url))
     else:
         published_at = normalize_date(
             title_suffix_date.group(1) if title_suffix_date else None
@@ -977,6 +999,7 @@ def discover_news_urls(source: NewsSource, body: str) -> list[str]:
     parser.feed(body)
     index_url = normalize_url(source.index_url)
     index_host = urlsplit(index_url).netloc
+    aliases = bytedance_official_sources.seed_blog_aliases(body) if source.id == "doubao" else {}
     discovered: list[str] = []
     for href in parser.links:
         absolute = normalize_url(urljoin(source.index_url, href))
@@ -985,6 +1008,20 @@ def discover_news_urls(source: NewsSource, body: str) -> list[str]:
             continue
         if not any(parts.path.startswith(prefix) for prefix in source.path_prefixes):
             continue
+        if source.id == "bytedance":
+            if not re.fullmatch(
+                r"https://www\.bytedance\.com/newsroom/[a-z0-9]+(?:-[a-z0-9]+)*(?:\?locale=zh)?",
+                absolute,
+            ):
+                continue
+            absolute = f"https://www.bytedance.com{parts.path}?locale=zh"
+        elif source.id == "doubao":
+            if parts.scheme != "https" or parts.netloc != "seed.bytedance.com":
+                continue
+            key = aliases.get(unquote(parts.path.removeprefix("/zh/blog/")))
+            if not key:
+                continue
+            absolute = f"https://seed.bytedance.com/zh/blog/{key}"
         if absolute not in discovered:
             discovered.append(absolute)
     return discovered[:MAX_NEWS_PER_SOURCE]

@@ -243,6 +243,45 @@ def _seed_publication_date(value: Any) -> Any:
     return value
 
 
+def seed_blog_aliases(body: str) -> dict[str, str]:
+    """Resolve visible research-page links to the same first-party blog slugs."""
+    records, use_english = _seed_blog_records(body)
+    aliases: dict[str, set[str]] = {}
+    if not use_english:
+        return {}
+    for record in records:
+        zh, en = record.get("ArticleSubContentZh"), record.get("ArticleSubContentEn")
+        if not isinstance(zh, dict) or not isinstance(en, dict):
+            continue
+        key = str(en.get("TitleKey") or "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            continue
+        for slug in (zh.get("TitleKey"), key):
+            if isinstance(slug, str) and re.fullmatch(r"[\w-]+", slug):
+                aliases.setdefault(slug, set()).add(key)
+    return {slug: next(iter(keys)) for slug, keys in aliases.items() if len(keys) == 1}
+
+
+def seed_blog_detail_date(body: str, url: str) -> Any:
+    """Use the fetched blog's own CMS publication date only for its exact slug."""
+    try:
+        node = extract_router_data(body)
+    except ValueError:
+        return None
+    for name in ("loaderData", "(locale$)/blog/(id)/page", "data", "article", "SubArticle"):
+        node = node.get(name)
+        if not isinstance(node, dict):
+            return None
+    meta, english = node.get("ArticleMeta"), node.get("ArticleSubContentEn")
+    if not isinstance(meta, dict) or meta.get("ArticleType") != 2 or not isinstance(english, dict):
+        return None
+    key = str(english.get("TitleKey") or "")
+    if (re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)
+            and url == f"https://seed.bytedance.com/zh/blog/{key}"):
+        return _seed_publication_date(meta.get("PublishDate"))
+    return None
+
+
 def parse_doubao_seed_page(
     body: str, spec: Any, official: Any
 ) -> list[dict[str, Any]]:
