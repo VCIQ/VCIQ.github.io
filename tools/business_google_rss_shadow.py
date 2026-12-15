@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import hashlib
 import json
 import re
 import sys
@@ -42,6 +43,10 @@ FOCUSED = [
     ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
     ("en-scb-watch", 'site:supplychainbrain.com intitle:Watch when:7d', False),
     ("en-lv-warehouse", 'site:logisticsviewpoints.com warehouse when:7d', False),
+]
+# The personal OPML contains six baseline topics and two supply-chain refinements.
+SHORTLIST = [row for row in QUERIES if row[0] != "cn-supply-scenario"] + [
+    row for row in FOCUSED if row[0] in {"cn-plant-sources", "en-scb-watch"}
 ]
 FEEDS = {
     "cmswire": "https://feeds.feedburner.com/CMSWire",
@@ -136,13 +141,34 @@ def normalized(title: str, source: str = "") -> str:
     return re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", title).casefold())
 
 
+def coverage(available: dict[str, set[str]], publishers: set[str]) -> dict:
+    """Index matches only. Never interpret a new string as a new event or a grant to publish."""
+    wanted = {name for name, _, _ in SHORTLIST}
+    groups = {name: available[name] - {""} for name in sorted(wanted & available.keys())}
+    candidates = set().union(*groups.values())
+    direct = set().union(*(available.get(k, set()) for k in publishers)) - {""}
+    positions = sum(len(titles) for titles in groups.values())
+    return {
+        "availableTopics": len(groups), "missingTopics": sorted(wanted - groups.keys()),
+        "missingPublishers": sorted(publishers - available.keys()),
+        "distinctPerTopic": {k: len(v) for k, v in groups.items()},
+        "distinctOverall": len(candidates), "repeatPositions": positions - len(candidates),
+        "matchingPublisherHeadlines": len(direct & candidates),
+        # Short hashes let later runs compare complete sets without logging all headlines.
+        "headlineKeys": sorted(hashlib.sha256(t.encode("utf-8")).hexdigest()[:20] for t in candidates),
+    }
+
+
 def main() -> None:
     now = datetime.now(UTC)
     comparing = "--compare" in sys.argv
     focused = "--focused" in sys.argv
     selected = FOCUSED if focused else COMPARISON if comparing else QUERIES
     comparing = comparing or focused
-    publishers = {k: v for k, v in FEEDS.items() if not comparing or k != "supplychaindive"}
+    shortlist = "--shortlist" in sys.argv
+    if shortlist:
+        selected = SHORTLIST
+    publishers = {k: v for k, v in FEEDS.items() if k != "supplychaindive"}
     urls = controls() + [(name, news_url(q, chinese)) for name, q, chinese in selected]
     print("SHADOW_STARTED", now.isoformat(), "queries", len(urls), flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -150,7 +176,9 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         feeds = list(pool.map(lambda item: probe(*item, now), publishers.items()))
     available = {r["name"]: set(r.pop("keys")) for r in feeds + results if "keys" in r}
-    if comparing:
+    if shortlist:
+        print("TOPIC_COVERAGE", json.dumps(coverage(available, set(publishers))), flush=True)
+    elif comparing:
         # No article content or extra publisher requests. Use the same index snapshot for each comparison.
         publishers_seen = set().union(*(available.get(k, set()) for k in publishers)) - {""}
         for lidx, ridx in ((0, 1), (2, 3), (4, 5), (4, 6)):

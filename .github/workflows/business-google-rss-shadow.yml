@@ -16,5 +16,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Compare bilingual queries with three public publisher indexes
-        run: python -m tools.business_google_rss_shadow --focused
+      - name: Check eight selected topics, two controls and three publisher indexes
+        run: python -m tools.business_google_rss_shadow --shortlist
