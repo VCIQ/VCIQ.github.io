@@ -35,11 +35,40 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 33)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 32)
+        self.assertEqual(len(self.specs), 34)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 33)
         self.assertEqual(len({s["company"] for s in self.specs}), 31)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
+
+    def test_qinghe_role_and_scoped_university_date(self):
+        from tools import source_evidence, article_publication_gate
+        spec = next(s for s in self.specs if s["kind"] == "qinghepku")
+        day = date(2026, 12, 15)
+        title = "成果|应变倒置策略实现53 μm无应力GaN异质外延厚膜"
+        entity = "青禾晶元半导体科技（集团）股份有限公司母凤文团队"
+        html = (f'<meta name="pageTitle" content="{title}"><div class="article-tt text-center">{title}</div>'
+                '<div class="article-left">发布日期：2026-11-27 <span>浏览次数</span></div>'
+                '<div id="vsb_content"><div class="v_news_content"><p>2026年11月20日发表。'
+                f'应变倒置策略实现53 μm无应力GaN异质外延厚膜。该工作得到了{entity}的大力支持。'
+                '论文链接：https://doi.org/10.1002/adma.75772</p></div></div>')
+        def get(url):
+            self.assertEqual(url, spec["indexUrl"])
+            return html, {"status": "ok", "http": "200", "curlExit": 0}
+        with patch.object(direct, "utc_now", return_value="2026-12-15T05:00:00+00:00"):
+            rows, status = direct.collect_one(spec, day, get=get, robots=lambda _: True)
+        self.assertEqual(status["accepted"], 1)
+        row = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))[0]
+        self.assertTrue(direct.verified_company_attribution(row))
+        self.assertEqual((row["company"], row["publishedAt"], row["type"]), ("青禾晶元", "2026-11-27", "公司动态"))
+        self.assertIn("致谢", row["summary"])
+        self.assertNotIn("eventDate", row)
+        self.assertEqual(len(article_publication_gate.filter_publishable_articles([row])[0]), 1)
+        for bad in (html.replace(entity, "") + entity, html.replace("11-27", "11-20"),
+                    html.replace("75772", "75773"), html.replace(title, "其他成果", 1), html + html):
+            self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
+        self.assertEqual(direct.collect_one(spec, date(2027, 1, 12), get=get, robots=lambda _: True)[0], [])
+        self.assertEqual(direct.collect_one(spec, day, get=get, robots=lambda _: False)[0], [])
 
     def test_rhinoforge_exact_release(self):
         from tools import source_evidence, article_publication_gate

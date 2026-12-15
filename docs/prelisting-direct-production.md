@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 33 reviewed
+`config/prelisting_direct_sources.json` enables 34 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Thirty-two routes can yield dated news articles; DeepSeek's
+profile registry. Thirty-three routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,7 +84,7 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Seventeen time-limited document routes for sixteen companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Eighteen time-limited document routes for seventeen companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -144,3 +144,5 @@ They do not generate financing or Gold events.
   table. Last eligible day is Jan 24, 2027. Do not count a city mirror twice.
 
 辉羲智能: only the HUIXI-AI/RhinoForge v1.3.0 release page is eligible. Check the exact repository, tag, publication time, visible date and source revision. This covers a source update only, independent of any controller shipments. No asset downloads or runtime distribution.
+
+青禾晶元: retain only the PKU Physics report dated November 27. The November 20 paper and December 10 company update refer to the same research result. The university acknowledges team support. No separate order, production milestone or sole authorship is inferred.

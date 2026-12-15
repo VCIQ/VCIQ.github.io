@@ -111,6 +111,13 @@ EVIDENCE = (
      "bodyMarkers": ("泉智博", "数亿元B轮融资", "毅达资本", "国泰海通开元", "西证股权"),
      "expectedDate": "2026-09-05", "scope": "reported-round-not-prior-round-investors",
      "priorSourceId": "fixed-28"},
+    {"company": "青禾晶元", "kind": "university-article", "parser": "pku-physics",
+     "url": "https://www.phy.pku.edu.cn/info/1031/18292.htm",
+     "markers": ("应变倒置策略", "53 μm", "无应力GaN"),
+     "bodyMarkers": ("青禾晶元半导体科技（集团）股份有限公司母凤文团队", "应变倒置",
+                     "53 μm", "2026年11月20日", "10.1002/adma.75772"),
+     "expectedDate": "2026-11-27", "scope": "research-support-not-commercialization",
+     "evidenceClass": "university-report"},
     {"company": "寒序科技", "kind": "university-article", "parser": "pku",
      "url": "https://sie.pku.edu.cn/xwgg/xwdt/09fd2cf34e034555949484ebe6a15177.htm",
      "markers": ("寒序科技", "千万级融资"),
@@ -297,6 +304,20 @@ class NjuDateParser(crawler.ArticleHTMLParser):
 
 def valid_date(value):
     return value if crawler.normalize_date(value) == value else None
+
+
+def pku_physics_fields(body):
+    """Bind this school's headline, visible posting date and article body."""
+    from html import unescape
+    clean = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", body)
+    titles = re.findall(r'<div class="article-tt [^"]*">\s*([^<]+?)\s*</div>', clean)
+    meta = re.findall(r'<meta name="pageTitle" content="([^"]+)"', clean)
+    dates = re.findall(r'<div class="article-left"[^>]*>\s*发布日期：(\d{4}-\d{2}-\d{2})\s*<span', clean)
+    blocks = re.findall(r'(?s)<div id="vsb_content"[^>]*>\s*<div class="v_news_content">(.*?)</div>', clean)
+    if len(titles) != 1 or titles != meta or len(dates) != 1 or len(blocks) != 1:
+        return "", None, ""
+    detail = " ".join(unescape(re.sub(r"<[^>]+>", "", blocks[0])).split())
+    return unescape(titles[0]), dates[0], detail
 
 
 def scoped_text(body, marker, *, required_classes=()):
@@ -641,6 +662,12 @@ def extract_evidence(spec, body):
             return {"status": "detail-body-unverified"}
     elif parser == "rhinoforge-release":
         title, date_value, detail = rhinoforge_fields(body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(m) in compact(detail) for m in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+    elif parser == "pku-physics":
+        title, date_value, detail = pku_physics_fields(body)
         text = title
         date_kind = "publisher-publication-date"
         if not detail or not all(compact(m) in compact(detail) for m in spec["bodyMarkers"]):
