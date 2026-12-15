@@ -213,6 +213,16 @@ EVIDENCE = (
      "scope": "same-reported-b-round-not-independent-financing-event",
      "evidenceClass": "republication-context",
      "priorUrl": "https://news.pedaily.cn/202610/570810.shtml"},
+    {"company": "后摩智能", "kind": "professional-media-article", "parser": "pedaily",
+     "url": "https://news.pedaily.cn/202611/571313.shtml",
+     "markers": ("后摩智能", "数十亿元B轮融资"),
+     "bodyMarkers": ("后摩智能", "数十亿元人民币", "B轮融资", "M50"),
+     "expectedDate": "2026-11-04", "scope": "reported-round-not-cumulative-or-closing-date"},
+    {"company": "开源中国", "kind": "professional-media-article", "parser": "chinaventure",
+     "url": "https://m.chinaventure.com.cn/news/113-20261207-394355.html",
+     "markers": ("开源中国", "D轮融资"),
+     "bodyMarkers": ("开源中国", "D轮融资", "学大教育", "广投资本"),
+     "expectedDate": "2026-12-07", "scope": "reported-round-not-cumulative-or-closing-date"},
 )
 MAX_BYTES = 2_000_000
 

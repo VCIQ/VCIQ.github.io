@@ -42,6 +42,24 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "houmopedaily": {
+        "company": "后摩智能", "sector": "半导体",
+        "url": "https://news.pedaily.cn/202611/571313.shtml",
+        "parser": "pedaily", "publishedAt": "2026-11-04",
+        "name": "投资界", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投资界",
+        "trackSlug": "track-jq5v2n",
+        "requiredBodyMarkers": ("后摩智能", "数十亿元人民币", "B轮融资", "M50"),
+    },
+    "oschinachinaventure": {
+        "company": "开源中国", "sector": "人工智能",
+        "url": "https://m.chinaventure.com.cn/news/113-20261207-394355.html",
+        "parser": "chinaventure", "publishedAt": "2026-12-07",
+        "name": "投中网", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投中网",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("开源中国", "D轮融资", "学大教育", "广投资本"),
+    },
     "zhixingsina": {
         "company": "知行机器人", "sector": "机器人",
         "url": "https://finance.sina.cn/2026-11-24/detail-inizvuzc2173423.d.html?vt=4",

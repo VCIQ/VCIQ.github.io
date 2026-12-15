@@ -35,11 +35,50 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 26)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 25)
-        self.assertEqual(len({s["company"] for s in self.specs}), 26)
+        self.assertEqual(len(self.specs), 28)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 27)
+        self.assertEqual(len({s["company"] for s in self.specs}), 27)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
+
+    def test_houmo_oschina_batch_reuses_reviewed_document_gates(self):
+        from tools import source_evidence, article_publication_gate
+        houmo_body = "后摩智能完成B轮融资，单笔融资金额高达数十亿元人民币，M50规模化交付。"
+        houmo = ('<meta property="article:published_time" content="2026-11-04T10:30:00+08:00">'
+                 '<h1 class="newstitle">后摩智能完成数十亿元B轮融资</h1>'
+                 '<div class="news-content">' + houmo_body * 4 + '</div>')
+        oschina_body = "开源中国完成D轮融资，学大教育、广投资本等多家机构联合投资。"
+        oschina = ('<h1>开源中国完成D轮融资</h1><div class="article_resource">'
+                   '2026-12-07 14:38:15 分钟 2 阅读需 353 字数</div>'
+                   '<div class="article_container">' + oschina_body * 4 + '</div>')
+        for kind, html, stamp, invalid, expiry in (
+            ("houmopedaily", houmo, "2026-11-04", houmo.replace("B轮融资", "C轮融资"), date(2026, 12, 20)),
+            ("oschinachinaventure", oschina, "2026-12-07", oschina.replace("学大教育", "其他机构"), date(2027, 1, 22)),
+        ):
+            with self.subTest(kind=kind):
+                spec = next(s for s in self.specs if s["kind"] == kind)
+                def get(url):
+                    self.assertEqual(url, spec["indexUrl"])
+                    return html, {"status": "ok", "http": "200", "curlExit": 0}
+                with patch.object(direct, "utc_now", return_value="2026-12-14T23:00:00+00:00"):
+                    rows, status = direct.collect_one(spec, date(2026, 12, 14), get=get, robots=lambda _: True)
+                self.assertEqual(status["accepted"], 1)
+                self.assertEqual(len(rows), 1)
+                article = rows[0]
+                self.assertEqual(article["publishedAt"], stamp)
+                self.assertEqual(article["company"], spec["company"])
+                self.assertEqual(article["type"], "融资")
+                self.assertNotIn("eventDate", article)
+                self.assertNotIn("canonicalEventId", article)
+                self.assertTrue(direct.verified_company_attribution(article))
+                enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+                self.assertEqual(enriched[0]["company"], spec["company"])
+                self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+                self.assertEqual(crawler.validate_article(enriched[0]), [])
+                self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+                self.assertEqual(direct.verify_reviewed_document(spec, invalid, date(2026, 12, 14))["status"], "held")
+                self.assertEqual(direct.collect_one(spec, expiry, get=get, robots=lambda _: True)[0], [])
+                self.assertEqual(direct.collect_one(spec, date(2026, 12, 14), get=get, robots=lambda _: False)[0], [])
 
     def test_reviewed_documents_use_exact_scoped_evidence_without_official_promotion(self):
         from tools import source_evidence, article_publication_gate
