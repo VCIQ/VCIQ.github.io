@@ -182,3 +182,18 @@ test("company library and homepage company channel share one disclosure bridge",
   assert.match(companiesPage, /CNINFO/u);
   assert.match(companiesPage, /projectHomepageCompanyDisclosureEvents\(6\)/u);
 });
+
+test("the homepage client merges projected rows without loading the disclosure snapshot", async () => {
+  const helpers = await readFile(
+    new URL("../lib/homepage-company-disclosure-merge.ts", import.meta.url),
+    "utf8",
+  );
+  assert.ok(feed.includes('from "@/lib/homepage-company-disclosure-merge"'));
+  assert.ok(homepage.includes('from "@/lib/homepage-company-disclosure-events"'));
+  for (const source of [feed, helpers]) {
+    for (const path of [
+      "homepage-company-disclosure-events", "listed-company-disclosure-data",
+      "listed_company_disclosures.json", "lib/catalog-data", "lib/company-registry",
+    ]) assert.ok(!source.includes(path), `Unexpected client dependency on ${path}`);
+  }
+});

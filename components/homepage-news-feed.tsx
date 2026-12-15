@@ -35,7 +35,7 @@ import { toggleFavorite } from "@/lib/favorites";
 import {
   interleaveHomepageCompanyDisclosureEvents,
   mergeHomepageCompanyChannelEvents,
-} from "@/lib/homepage-company-disclosure-events";
+} from "@/lib/homepage-company-disclosure-merge";
 import {
   buildHomepageEntityChannelSets,
   matchesHomepageCompanyEntityChannel,
