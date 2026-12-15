@@ -29,6 +29,7 @@ const statusLabels: Record<string, string> = {
   "no-material-change": "无新增重大变化",
   "offline-fallback": "离线规则摘要",
   "missing-key-fallback": "等待 API 密钥",
+  "rules-only": "本地规则摘要",
   "api-fallback": "API 降级摘要",
   "awaiting-first-run": "等待首次运行",
 };

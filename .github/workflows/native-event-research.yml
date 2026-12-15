@@ -45,11 +45,6 @@ jobs:
         env:
           NATIVE_RESEARCH_EVENT_ID: ${{ inputs.event_id }}
           NATIVE_RESEARCH_REQUEST_ID: ${{ inputs.request_id }}
-          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
-          SILICONFLOW_BASE_URL: https://api.siliconflow.cn/v1
-          SILICONFLOW_MODEL: deepseek-ai/DeepSeek-V4-Flash
-          RESEARCH_AGENT_API_TIMEOUT: "180"
-          RESEARCH_AGENT_API_RETRIES: "1"
         run: python tools/native_event_research_workflow.py
       - name: Validate all report evidence bindings
         run: python tools/validate_native_research_reports.py
@@ -70,7 +65,12 @@ jobs:
           from pathlib import Path
           records = json.loads(Path('public/data/native_research_reports.json').read_text())['results']
           row = next(r for r in records if r['requestId'] == os.environ['NATIVE_RESEARCH_REQUEST_ID'])
-          print('degraded' if row['status'] == 'model-unavailable' else 'success')
+          evidence_only = (
+              row.get('analysisMode') == 'evidence-only'
+              and row.get('modelUsed') is False and row.get('analysis') is None
+              and bool(row.get('evidenceIds'))
+          )
+          print('degraded' if row['status'] == 'model-unavailable' and not evidence_only else 'success')
           PY
           )
           python tools/run_pipeline.py finalize native-event-research --quality-gate passed --status "$HEALTH_STATUS"

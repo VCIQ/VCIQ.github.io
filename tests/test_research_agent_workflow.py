@@ -10,6 +10,14 @@ PAGES_WORKFLOW = ROOT / ".github" / "workflows" / "pages.yml"
 
 
 class ResearchAgentWorkflowTest(unittest.TestCase):
+    def test_personal_jobs_never_receive_model_secrets(self) -> None:
+        for name in ("research-agent-v1", "research-agent-api-smoke",
+                     "native-event-research", "company-candidate-onboarding"):
+            with self.subTest(workflow=name):
+                workflow = (WORKFLOW.parent / f"{name}.yml").read_text(encoding="utf-8")
+                self.assertNotIn("SILICONFLOW_", workflow)
+                self.assertNotIn("api.siliconflow", workflow)
+
     def test_model_recovery_requires_actual_inference_and_healthy_output(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('model.get("used") is True', workflow)

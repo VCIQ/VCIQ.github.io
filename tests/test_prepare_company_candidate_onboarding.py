@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from datetime import UTC, datetime
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from tools import onboard_company_candidates as onboarding
@@ -9,6 +10,17 @@ from tools import prepare_company_candidate_onboarding as auto
 
 
 class AutomaticCompanyOnboardingTests(unittest.TestCase):
+    def test_personal_mode_holds_missing_profiles_even_with_legacy_credentials(self):
+        with patch.dict("os.environ", {"SILICONFLOW_API_KEY": "test-only-unused"}), patch.object(
+            auto, "call_siliconflow"
+        ) as call:
+            profile, reason = auto.synthesize_official_profile(
+                candidate=self.candidate(), metadata={}, page={}, capture_context=[]
+            )
+            call.assert_not_called()
+        self.assertIsNone(profile)
+        self.assertIn("待核", reason)
+
     def candidate(
         self,
         name: str = "Sample AI",

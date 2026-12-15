@@ -27,7 +27,7 @@ export default function NativeResearchSubmission({ eventId }: { eventId: string 
     } catch {}
     if (pending?.runId && Number.isSafeInteger(pending.runId) && pending.runId > 0) {
       setResultHref(researchResultHref(eventId, pending.requestId, pending.runId));
-      setStatus("这条事件已有已受理任务；查看当前任务，不重复调用模型。");
+      setStatus("这条事件已有任务，请查看进度，无需重复提交。");
       return;
     }
     const requestId = pending?.requestId ?? crypto.randomUUID();
@@ -75,6 +75,7 @@ export default function NativeResearchSubmission({ eventId }: { eventId: string 
   }
 
   return <div>
+    <p>个人版仅整理这条事件的来源和证据，不调用外部模型。</p>
     <button type="button" onClick={launch} disabled={busy}>{busy ? "正在确认提交…" : "提交深研"}</button>
     {resultHref ? <Link href={resultHref}>查看当前任务与报告</Link> : null}
     {fallback ? <a href={fallback} target="_blank" rel="noreferrer">打开受保护提交入口</a> : null}

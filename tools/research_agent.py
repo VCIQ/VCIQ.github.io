@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
 """Generate a daily, evidence-linked investment research brief from VCIQ snapshots.
 
-The agent is deliberately split into deterministic and model-assisted stages:
-
-1. Build a compact, stable entity snapshot from the repository's public JSON.
-2. Compare it with the previous agent snapshot (or bootstrap from a Git ref).
-3. Rank material changes and construct an evidence package.
-4. Ask an OpenAI-compatible SiliconFlow model for structured analysis.
-5. Validate every model assertion against evidence IDs and publish static JSON.
-
-The API key is read only from ``SILICONFLOW_API_KEY``. It is never serialized.
-When the key is unavailable or the API fails, the command publishes a
-transparent deterministic fallback instead of blocking the public data refresh.
+Personal deployment uses local evidence rules for all new briefs. Past reports
+retain their original model and fallback metadata. A legacy environment variable
+cannot turn on external inference.
 """
 
 from __future__ import annotations
@@ -39,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "public" / "data" / "research_agent_daily.json"
 DEFAULT_SNAPSHOT = ROOT / "public" / "data" / "research_agent_snapshot.json"
 DEFAULT_BASE_URL = "https://api.siliconflow.cn/v1"
+EXTERNAL_MODELS_ENABLED = False
 DEFAULT_MODEL = "deepseek-ai/DeepSeek-V4-Flash"
 DEFAULT_TIMEZONE = "Asia/Taipei"
 SCHEMA_VERSION = 1
@@ -1768,6 +1761,8 @@ def call_siliconflow(
     timeout: float = 95.0,
     retries: int = 2,
 ) -> dict[str, Any]:
+    if not EXTERNAL_MODELS_ENABLED:
+        raise RuntimeError("个人版已关闭外部模型请求")
     endpoint = f"{base_url.rstrip('/')}/chat/completions"
     body = {
         "model": model,
@@ -1994,20 +1989,20 @@ def fallback_analysis(changes: list[dict[str, Any]], reason: str) -> dict[str, A
         "isResearchJudgment": False,
         "executiveSummary": (
             f"本期有 {len(changes)} 条外部事实候选通过基础证据质量门。"
-            "当前为降级展示，仅列出字段变化，不提供模型研判或影响结论。"
+            "本摘要仅列出字段变化，不提供模型研判或影响结论。"
         ),
         "keyDevelopments": developments,
         "thesisUpdates": [],
         "watchlist": [
             {
                 "item": "复核高优先级变化的原始信源",
-                "reason": "降级输出不包含研究判断，仍需人工核对证据是否完整支持对应字段。",
+                "reason": "请核对原始证据是否完整支持对应字段。",
                 "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
                 "evidenceIds": changes[0].get("evidenceIds", [])[:4],
             }
         ],
         "risks": [],
-        "methodologyNote": f"结构化变化降级展示；{reason}。未执行生成式研判。",
+        "methodologyNote": f"{reason}。仅整理有来源的变化。",
     }
 
 
@@ -4921,12 +4916,14 @@ def generate_report(
         and item.get("supportStatus") == "supports"
     ]
 
-    api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
-    base_url = os.environ.get("SILICONFLOW_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL
-    model = os.environ.get("SILICONFLOW_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
-    reasoning_effort = os.environ.get("RESEARCH_AGENT_REASONING_EFFORT", "high").strip() or "high"
-    if reasoning_effort not in {"high", "max"}:
-        reasoning_effort = "high"
+    api_key = base_url = model = reasoning_effort = ""
+    if EXTERNAL_MODELS_ENABLED:
+        api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
+        base_url = os.environ.get("SILICONFLOW_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL
+        model = os.environ.get("SILICONFLOW_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
+        reasoning_effort = os.environ.get("RESEARCH_AGENT_REASONING_EFFORT", "high").strip()
+        if reasoning_effort not in {"high", "max"}:
+            reasoning_effort = "high"
 
     run_status = "model"
     fallback_reason = ""
@@ -4938,6 +4935,9 @@ def generate_report(
         run_status = "offline-fallback"
         fallback_reason = "离线模式"
         analysis = fallback_analysis(changes, fallback_reason)
+    elif not EXTERNAL_MODELS_ENABLED:
+        run_status = "rules-only"
+        analysis = fallback_analysis(changes, "依照本地规则整理")
     elif not api_key:
         run_status = "missing-key-fallback"
         fallback_reason = "未配置 SILICONFLOW_API_KEY"
@@ -4989,7 +4989,7 @@ def generate_report(
         "reviewStatus": AUTOMATED_REVIEW_STATUS,
         "baselineSource": baseline_source,
         "model": {
-            "provider": "SiliconFlow",
+            "provider": "SiliconFlow" if EXTERNAL_MODELS_ENABLED else "",
             "name": model,
             "baseUrl": base_url,
             "reasoningEffort": reasoning_effort,
@@ -5068,7 +5068,7 @@ def generate_report(
                 "same-entity event aggregation",
                 "stable cross-run event identity and lifecycle reconciliation",
                 "conservative conflict review gate",
-                "LLM structured analysis",
+                "LLM structured analysis" if run_status == "model" else "deterministic evidence summary",
                 "evidence-ID validation",
             ],
             "fallbackReason": fallback_reason,

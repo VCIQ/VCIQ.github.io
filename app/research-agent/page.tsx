@@ -35,6 +35,7 @@ const statusLabels: Record<string, string> = {
   "no-material-change": "本轮无新增重大变化",
   "offline-fallback": "离线规则摘要",
   "missing-key-fallback": "等待 API 密钥",
+  "rules-only": "本地规则摘要",
   "api-fallback": "API 降级摘要",
   "awaiting-first-run": "等待首次运行",
 };
@@ -195,7 +196,7 @@ export default function ResearchAgentPage() {
         <h1>每日研究变化</h1>
         <div className={styles.heroLead}>
           <p>
-            首屏数字使用整轮发布流水线口径；下方变化卡片只展示可公开子集。自动核验表示达到公开展示门，不等于事实已经人工确认。
+            个人版使用站内规则整理日报，不调用外部 AI 服务。下方仅展示符合公开条件的变化，重要事实请核对原始来源。
           </p>
           <div className={styles.reportMeta} aria-label="报告状态">
             <span>{status}</span>

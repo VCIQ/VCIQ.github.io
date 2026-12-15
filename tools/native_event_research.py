@@ -249,22 +249,11 @@ def generate(root: Path, event_id: str, request_id: str, model_call=None) -> dic
     base.update({"evidence": evidence, "evidenceIds": [row["id"] for row in evidence], "contextHash": hashlib.sha256(json.dumps(evidence, sort_keys=True).encode()).hexdigest()})
     if not evidence:
         return {**base, "note": "没有可分析的事件陈述；不能仅凭标题生成深研报告。"}
-    api_key = os.environ.get("SILICONFLOW_API_KEY", "").strip()
-    if not model_call and not api_key:
-        return {**base, "status": "model-unavailable", "note": "未配置模型凭据；保留证据包，不伪装成已完成报告。"}
+    # Only a local, explicitly injected test callable can exercise draft validation.
+    if model_call is None:
+        return {**base, "status": "model-unavailable", "analysisMode": "evidence-only", "note": "个人版仅整理事件来源和证据，未调用外部模型。"}
     try:
-        if model_call:
-            raw = model_call(build_prompt(event, evidence))
-        else:
-            try:
-                from .research_agent_runtime import call_siliconflow
-            except ImportError:
-                from research_agent_runtime import call_siliconflow
-            raw = call_siliconflow(
-                api_key=api_key, base_url=os.environ.get("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1"),
-                model=os.environ.get("SILICONFLOW_MODEL", "deepseek-ai/DeepSeek-V4-Flash"),
-                reasoning_effort="high", prompt=build_prompt(event, evidence),
-            )
+        raw = model_call(build_prompt(event, evidence))
         analysis = validate_analysis(raw, evidence)
     except Exception:
         # No raw provider response, credentials or exception data in public output.
