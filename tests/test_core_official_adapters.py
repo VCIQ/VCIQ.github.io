@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import unittest
+from pathlib import Path
 
-from tools import core_official_adapters
+from tools import core_official_adapters, crawl_articles
 
 
 class CoreOfficialAdaptersTests(unittest.TestCase):
@@ -106,6 +108,37 @@ class CoreOfficialAdaptersTests(unittest.TestCase):
                 for url in core_official_adapters._SPACEX_BOOTSTRAP_RELEASE_URLS
             )
         )
+
+    def test_deepseek_newsroom_routes_and_article_dates(self) -> None:
+        row = next(
+            item for item in core_official_adapters.CORE_OFFICIAL_SOURCES
+            if item["id"] == "deepseek"
+        )
+        index = "https://www.deepseek.com/news/"
+        self.assertEqual(row["index_url"], index)
+        self.assertEqual(row["path_prefixes"], ("/news/",))
+        path = Path(__file__).resolve().parents[1] / "config" / "official_company_sources.json"
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        company = next(c for c in registry["companies"] if c["slug"] == "deepseek")
+        self.assertIn(index, company["newsUrls"])
+        self.assertNotIn("https://api-docs.deepseek.com/news/", company["newsUrls"])
+
+        source = crawl_articles.NewsSource(**row)
+        listing = """
+          <a href="/news/">更多</a>
+          <a href="/news/deepseek-v4-1-flash/">发布</a>
+          <a href="/news/deepseek-v4-1-flash/#more">更多</a>
+          <a href="https://other.example/news/copy/">转载</a>
+          <a href="/pricing/">价格</a>
+        """
+        urls = crawl_articles.discover_news_urls(source, listing)
+        self.assertEqual(urls, [crawl_articles.normalize_url(index + "deepseek-v4-1-flash/")])
+        title = "<h1>DeepSeek V4.1 Flash 发布说明</h1>"
+        meta = '<meta property="article:published_time" content="2026-09-10">'
+        article = crawl_articles.parse_news_article(source, urls[0], meta + title)
+        self.assertIsNotNone(article)
+        self.assertEqual(article["publishedAt"], "2026-09-10")
+        self.assertIsNone(crawl_articles.parse_news_article(source, urls[0], title))
 
     def test_unitree_listing_parser_uses_first_party_index_metadata(self) -> None:
         body = """

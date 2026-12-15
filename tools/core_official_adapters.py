@@ -80,7 +80,7 @@ CORE_OFFICIAL_SOURCES = (
     {
         "id": "deepseek",
         "name": "DeepSeek",
-        "index_url": "https://api-docs.deepseek.com/news/",
+        "index_url": "https://www.deepseek.com/news/",
         "company": "DeepSeek",
         "company_slug": "deepseek",
         "region": "中国",
