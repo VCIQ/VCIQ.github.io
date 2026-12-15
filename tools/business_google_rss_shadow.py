@@ -4,6 +4,8 @@ from __future__ import annotations
 import concurrent.futures
 import json
 import re
+import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -20,6 +22,16 @@ QUERIES = [
     ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
     ("cn-supply-ops", '"AI" "供应链" ("采购" OR "排产" OR "补货") ("协同" OR "订单") -股价 -评级 -涨停 when:7d', True),
     ("cn-supply-scenario", '"AI" ("生产排程" OR "精益配送" OR "供应链计划" OR "智能补货" OR "产销协同") -股价 -中标 when:7d', True),
+]
+# Alternative weekly searches, paired with the exact previous controls.
+COMPARISON = [
+    ("cn-supply-ops", '"AI" "供应链" ("采购" OR "排产" OR "补货") ("协同" OR "订单") -股价 -评级 -涨停 when:7d', True),
+    ("cn-workflow", '"AI" ("排产" OR "智能补货" OR "精益配送" OR "产销协同") ("订单" OR "库存" OR "工时" OR "交付") -股价 -评级 -涨停 -证券 -site:csdn.net when:7d', True),
+    ("cn-org-targeted", '"AI" ("组织重构" OR "组织变革") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) when:7d', True),
+    ("cn-org-staff", '"AI" ("团队" OR "组织") ("决策权" OR "人效" OR "流程再造" OR "分工") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) -涨停 -股价 -大会 when:7d', True),
+    ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
+    ("en-scb-interviews", 'site:supplychainbrain.com ("Watch" OR "Podcast") ("planning" OR "inventory" OR "procurement" OR "warehouse") when:7d', False),
+    ("en-warehouse", '("warehouse" OR "fulfillment") ("inventory" OR "orders" OR "productivity") (site:logisticsviewpoints.com OR site:supplychainbrain.com) -webinar when:7d', False),
 ]
 FEEDS = {
     "cmswire": "https://feeds.feedburner.com/CMSWire",
@@ -100,20 +112,43 @@ def probe(name: str, url: str, now: datetime) -> dict:
                 if original.scheme == "https" and original.hostname == urlsplit(url).hostname:
                     urls.append([original.path[:250],date.isoformat()])
             recent.append({"title": title, "source": source, "published": date.isoformat(), "titleSignal": bool(TITLE_SIGNAL.search(title))})
+        result["keys"] = [normalized(r["title"], r["source"]) for r in recent]
         result.update(paths=urls, status="ok", raw=len(rows), recent=len(recent), titleSignal=sum(row["titleSignal"] for row in recent), sample=recent[:8] if name not in FEEDS else [], matches=[r["published"] for r in recent if any(s in r["title"] for s in ("Customer Context Disappear", "Departmental Bots", "Producers Into Reviewers", "Contact Center Taxonomy"))] if name == "cmswire" else [])
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
     return result
 
 
+def normalized(title: str, source: str = "") -> str:
+    # Remove the exact Google attribution only. A headline match is a review signal.
+    if source:
+        title = title.removesuffix(" - " + source)
+    return re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", title).casefold())
+
+
 def main() -> None:
     now = datetime.now(UTC)
-    urls = controls() + [(name, news_url(q, chinese)) for name, q, chinese in QUERIES]
+    comparing = "--compare" in sys.argv
+    selected = COMPARISON if comparing else QUERIES
+    publishers = {k: v for k, v in FEEDS.items() if not comparing or k != "supplychaindive"}
+    urls = controls() + [(name, news_url(q, chinese)) for name, q, chinese in selected]
     print("SHADOW_STARTED", now.isoformat(), "queries", len(urls), flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda item: probe(*item, now), urls))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        feeds = list(pool.map(lambda item: probe(*item, now), FEEDS.items()))
+        feeds = list(pool.map(lambda item: probe(*item, now), publishers.items()))
+    available = {r["name"]: set(r.pop("keys")) for r in feeds + results if "keys" in r}
+    if comparing:
+        # No article content or extra publisher requests. Use the same index snapshot for each comparison.
+        publishers_seen = set().union(*(available.get(k, set()) for k in publishers)) - {""}
+        for left, right in (("cn-supply-ops", "cn-workflow"), ("cn-org-targeted", "cn-org-staff"),
+                            ("en-supply-targeted", "en-scb-interviews"), ("en-supply-targeted", "en-warehouse")):
+            if left not in available or right not in available:
+                continue
+            a, b = available[left] - {""}, available[right] - {""}
+            print("PAIR_RESULT", json.dumps(dict(left=left, right=right, leftUnique=len(a), rightUnique=len(b),
+                overlap=len(a & b), onlyRight=len(b - a), publisherMatches=len(b & publishers_seen),
+                publisherFeedsChecked=sorted(set(publishers) & set(available)))), flush=True)
     for feed in feeds:
         print("FEED_RESULT", json.dumps(feed, ensure_ascii=False), flush=True)
     for result in results:
