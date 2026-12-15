@@ -168,6 +168,35 @@ const REVIEWS = Object.freeze([{
   label: "供应链本地分工",
   editorialNote: "研究切入点：上海公司于 10 月登记，12 月媒体披露其供应链职能。如果让本地团队直接协调供应商，哪些样品变更可以就地决定？可以对比确认样品所需的天数和返工率。登记信息不能证明已签采购合同。",
   evidence: ["supply chain management", "was incorporated on October 12"],
+},
+{
+  // See also the Foundation's own cost estimate and purchasing options.
+  // https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/
+  id: "professional-media-tom-s-hardware-e22ab36691e1f55c",
+  sourceId: "professional-media-tom-s-hardware",
+  sourceName: "Tom's Hardware",
+  title: "Wikipedia owner says hardware costs have tripled in one year, pushing $13 million",
+  url: "https://www.tomshardware.com/pc-components/wikipedia-owner-says-hardware-costs-have-tripled-in-one-year-pushing-usd13-million-ai-bots-and-scrapers-are-putting-a-big-strain-on-its-servers",
+  day: "2026-12-14",
+  publisherTime: "2026-12-14T14:47:31Z",
+  author: "Mark Tyson",
+  label: "硬件采购与断供风险",
+  editorialNote: "研究切入点：内存涨价时，提前锁价还是改用替代零件更划算？把资金占用、兼容性测试和交货延误的成本一起算。维基媒体基金会预计本财年硬件支出为 1,300 万美元。",
+  evidence: ["Wikimedia", "estimates it will need to spend $13M on hardware this fiscal year"],
+},
+{
+  // Keep the author's comparison of revenue measures separate from actual receipts.
+  id: "tmtpost-8f1c4bb152b01d50",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  title: "AI办公的全面竞争已经开启",
+  url: "https://www.tmtpost.com/8240290.html",
+  day: "2026-12-15",
+  publisherTime: "2026-12-15T02:27:07Z",
+  author: "巨潮WAVE · 谢泽锋",
+  label: "办公软件收入与续费",
+  editorialNote: "研究切入点：把收入最高的七天折算成全年，能和办公套件联合销售的收入直接比较吗？可以分开看单独购买 AI 的客户数、优惠到期后的续费率和每户服务成本。年化估算不能代表全年实收。",
+  evidence: ["企业转向B端付费", "争夺真实工作流"],
 }]);
 const DAY = 86400000, HOUR = 3600000;
 

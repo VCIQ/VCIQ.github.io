@@ -142,12 +142,15 @@ test("new business-only research descriptions are independently written with byl
   assert.equal(businessArchivePresentation(fixture,ids).item,fixture);
   assert.equal(businessArchivePresentation(nvidia,ids).item,nvidia);
 });
-test("actual 1050-row audit snapshot contains the eleven exact reviewed identities when available",()=>{
+test("pinned archive snapshots retain the exact business identities available at collection",()=>{
  const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
- if(raw.generatedAt!=="2026-12-15T02:04:30+00:00")return;
- assert.equal(raw.articles.length,1050);assert.equal(raw.qualityGate.passed,true);
+ const prior = raw.generatedAt === "2026-12-15T02:04:30+00:00";
+ if(!prior && raw.generatedAt !== "2026-12-15T04:19:27+00:00")return;
+ assert.equal(raw.articles.length,prior ? 1050 : 1073);assert.equal(raw.qualityGate.passed,true);
+ // The office-software story was published at 02:27 UTC, after the first snapshot.
+ const available = procurementCases.filter(c => !prior || c.id !== "tmtpost-8f1c4bb152b01d50");
  const out=projectBusinessArchive(raw.articles,["商业模式创新"],Date.parse(raw.generatedAt));
- assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id,...cmsCases.map(c => c.id),...procurementCases.map(c => c.id)]);
+ assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id,...cmsCases.map(c => c.id),...available.map(c => c.id)]);
  for(const item of out) {
   assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===item.id).length,1);
   assert.equal(raw.articles.find((x:LiveIntelligenceEvent)=>x.id===item.id),item);
@@ -238,6 +241,22 @@ const procurementCases = [
     epoch: 1796979524, author: "TechNode Feed",
     summary: "supply chain management … was incorporated on October 12", incomplete: "supply chain management",
     label: "供应链本地分工", caveat: /10 月登记，12 月媒体披露/,
+  },
+  {
+    sourceId: "professional-media-tom-s-hardware", name: "Tom's Hardware",
+    id: "professional-media-tom-s-hardware-e22ab36691e1f55c", title: "Wikipedia owner says hardware costs have tripled in one year, pushing $13 million",
+    url: "https://www.tomshardware.com/pc-components/wikipedia-owner-says-hardware-costs-have-tripled-in-one-year-pushing-usd13-million-ai-bots-and-scrapers-are-putting-a-big-strain-on-its-servers",
+    epoch: 1797259651, author: "Mark Tyson",
+    summary: "Wikimedia … estimates it will need to spend $13M on hardware this fiscal year", incomplete: "Wikimedia",
+    label: "硬件采购与断供风险", caveat: /基金会预计本财年硬件支出/,
+  },
+  {
+    sourceId: "tmtpost", name: "钛媒体",
+    id: "tmtpost-8f1c4bb152b01d50", title: "AI办公的全面竞争已经开启",
+    url: "https://www.tmtpost.com/8240290.html",
+    epoch: 1797301627, author: "巨潮WAVE · 谢泽锋",
+    summary: "企业转向B端付费 … 争夺真实工作流", incomplete: "企业转向B端付费",
+    label: "办公软件收入与续费", caveat: /年化估算不能代表全年实收/,
   },
 ];
 
