@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { businessArchiveLabel, projectBusinessArchive } from "../lib/business-archive-projection";
+import { businessArchiveLabel, businessArchivePresentation, projectBusinessArchive } from "../lib/business-archive-projection";
 import type { LiveIntelligenceEvent } from "../lib/use-articles";
 const now = Date.parse("2026-12-14T02:46:44Z");
 const fixture: LiveIntelligenceEvent = {
@@ -55,12 +55,101 @@ test("second article cannot admit broader claims, missing evidence or duplicate 
   assert.deepEqual(projectBusinessArchive([fixture,nvidia],["商业模式创新"],Date.parse("2026-12-17T00:00:00Z")),[]);
 });
 
-test("actual pinned public archive snapshot contains two reviewed candidates; future snapshots are not forced to retain it",()=>{
+test("actual prior pinned public archive snapshot preserves two originally reviewed candidates",()=>{
  const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
  if(raw.generatedAt!=="2026-12-14T01:50:16+00:00")return;
  assert.equal(raw.articles.length,862);assert.equal(raw.qualityGate.passed,true);
- const output=projectBusinessArchive(raw.articles,["商业模式创新"],now);
+ const output=projectBusinessArchive(raw.articles,["商业模式创新"],now).filter(item => item.id===fixture.id||item.id===nvidia.id);
  assert.equal(output.length,2);assert.deepEqual(output.map(item=>item.id),[fixture.id,nvidia.id]);
  assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===fixture.id).length,1);
  assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===nvidia.id).length,1);
+});
+
+const wps: LiveIntelligenceEvent = {
+  "id": "leiphone-7aee1044440c7dc8",
+  "sourceId": "leiphone",
+  "title": "AI办公进企业，WPS Comate的To B生意怎么做？",
+  "summary": "面向组织级场景的AI办公智能体WPS Comate。采购方式、付费逻辑和服务模式也在发生变化。",
+  "type": "公司动态",
+  "region": "中国",
+  "sector": "半导体",
+  "company": "科技产业",
+  "publishedAt": "2026-12-12",
+  "importance": 76,
+  "source": {
+    "name": "雷峰网",
+    "level": "媒体报道",
+    "url": "https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html"
+  }
+};
+test("reviewed WPS operating-model report keeps original metadata and existing conservative time window",()=>{
+  const later = Date.parse("2026-12-15T02:04:30Z");
+  const out = projectBusinessArchive([fixture,nvidia,wps],["商业模式创新"],later);
+  assert.deepEqual(out,[fixture,nvidia,wps]);
+  assert.equal(out[2],wps);
+  assert.equal(wps.sector,"半导体");assert.equal(wps.importance,76);
+  assert.equal(businessArchiveLabel(wps.id),"企业AI采购与运营研究");
+  assert.deepEqual(projectBusinessArchive([wps],["商业模式创新"],Date.parse("2026-12-13T11:59:59Z")),[]);
+  assert.deepEqual(projectBusinessArchive([wps],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[]);
+  assert.deepEqual(projectBusinessArchive([wps],["新消费"],later),[]);
+});
+test("WPS case fails closed on changes to either evidence fragment, identity, credibility or RSS origin",()=>{
+  const later=Date.parse("2026-12-15T02:04:30Z");
+  for(const item of [{...wps,summary:"采购方式、付费逻辑和服务模式也在发生变化"},{...wps,summary:"面向组织级场景的AI办公智能体WPS Comate"},
+    {...wps,title:"其他标题"},{...wps,sourceId:"other"},{...wps,source:{...wps.source,url:"https://example.org"}},{...wps,publishedAt:"2026-12-13"},
+    {...wps,qualityStatus:"低可信" as const},{...wps,reviewedRss:{innovation:true}}])
+    assert.deepEqual(projectBusinessArchive([item],["商业模式创新"],later),[]);
+  assert.deepEqual(projectBusinessArchive([wps,wps],["商业模式创新"],later),[]);
+});
+
+const hospital: LiveIntelligenceEvent = {
+  id: "tmtpost-1283d2a061daeef6", sourceId: "tmtpost",
+  title: "从卖系统到按需付费，AI大厂能跑通医院生意吗？",
+  summary: "医疗场景用户可直接调用云知声模型，按需付费。",
+  type: "公司动态", region: "中国", sector: "AI / AGI", company: "科技产业",
+  publishedAt: "2026-12-12", importance: 76,
+  source: { name: "钛媒体", level: "媒体报道", url: "https://www.tmtpost.com/8237743.html" },
+};
+test("hospital AI business-model candidate keeps original admitted row and rejects wrong source, time, evidence, credibility or duplicate",()=>{
+  const later=Date.parse("2026-12-15T02:04:30Z");
+  assert.equal(projectBusinessArchive([hospital],["商业模式创新"],later)[0],hospital);
+  assert.equal(businessArchiveLabel(hospital.id),"医疗AI商业化研究");
+  for(const item of [{...hospital,summary:"医疗AI技术介绍"},{...hospital,sourceId:"other"},
+    {...hospital,title:"其他标题"},{...hospital,source:{...hospital.source,name:"其他来源"}},
+    {...hospital,source:{...hospital.source,url:"https://example.org"}},{...hospital,publishedAt:"2026-12-13"},
+    {...hospital,qualityStatus:"低可信" as const},{...hospital,reviewedRss:{innovation:true}}])
+    assert.deepEqual(projectBusinessArchive([item],["商业模式创新"],later),[]);
+  assert.deepEqual(projectBusinessArchive([hospital,hospital],["商业模式创新"],later),[]);
+  assert.deepEqual(projectBusinessArchive([hospital],["商业模式创新"],Date.parse("2026-12-13T11:59:59Z")),[]);
+  assert.deepEqual(projectBusinessArchive([hospital],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[]);
+  assert.deepEqual(projectBusinessArchive([hospital],["新消费"],later),[]);
+});
+test("new business-only research descriptions are independently written with bylines; canonical rows stay intact",()=>{
+  const later=Date.parse("2026-12-15T02:04:30Z");
+  const admitted=projectBusinessArchive([fixture,nvidia,wps,hospital],["商业模式创新"],later);
+  const ids=new Set(admitted.map(item=>item.id));
+  for(const [item,author] of [[wps,"张嘉敏"],[hospital,"第四波 · 白岩"]] as const) {
+    const before={...item};
+    const display=businessArchivePresentation(item,ids);
+    assert.equal(display.author,author);
+    assert.notEqual(display.item,item);
+    assert.notEqual(display.item.summary,item.summary);
+    assert.match(display.item.summary,/研究切入点/);
+    assert.deepEqual({...display.item,summary:item.summary},item);
+    assert.deepEqual(item,before);
+    assert.equal(businessArchivePresentation(item,new Set()).item,item);
+  }
+  assert.equal(businessArchivePresentation(fixture,ids).item,fixture);
+  assert.equal(businessArchivePresentation(nvidia,ids).item,nvidia);
+});
+test("actual 1050-row audit snapshot contains the four exact reviewed identities when available",()=>{
+ const raw=JSON.parse(readFileSync(new URL("../public/data/articles.json",import.meta.url),"utf8"));
+ if(raw.generatedAt!=="2026-12-15T02:04:30+00:00")return;
+ assert.equal(raw.articles.length,1050);assert.equal(raw.qualityGate.passed,true);
+ const out=projectBusinessArchive(raw.articles,["商业模式创新"],Date.parse(raw.generatedAt));
+ assert.deepEqual(out.map(item=>item.id),[fixture.id,nvidia.id,wps.id,hospital.id]);
+ for(const item of out) {
+  assert.equal(raw.articles.filter((x:LiveIntelligenceEvent)=>x.id===item.id).length,1);
+  assert.equal(raw.articles.find((x:LiveIntelligenceEvent)=>x.id===item.id),item);
+ }
 });

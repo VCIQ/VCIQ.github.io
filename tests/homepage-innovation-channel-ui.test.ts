@@ -79,3 +79,14 @@ test("homepage removes the legacy WeChat lead section while retaining RSS channe
   assert.match(page, /projectBusinessArchive\(activeArticles, rssTracks, Date\.parse\(snapshot\.generatedAt\)\)/u);
   assert.match(page, /initialRssChannel=\{rssChannelBootstrap\(reviewedRssFeed, automaticRssFeed\)\}/u);
 });
+
+
+test("business archive editorial notes feed card, tracking, favorite and share without changing scoring input",()=>{
+  assert.match(component,/businessArchivePresentation\(item, businessArchiveIds\)/u);
+  assert.match(component,/homepageEventSummary\(displayItem\)/u);
+  assert.match(component,/homepageFeedFavoriteInput\(displayItem\)/u);
+  assert.match(component,/trackingHref\(displayItem\)/u);
+  assert.match(component,/shareHomepageItem\(displayItem\)/u);
+  assert.match(component,/personalizedHomepageRecommendationScore\(item, preferences, favoriteProfile\)/u);
+  assert.match(component,/presentation\.author/u);
+});

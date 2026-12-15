@@ -1,6 +1,6 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
 
-// Bounded cross-channel pilot on two explicitly reviewed published archive rows. The
+// Bounded cross-channel pilot on explicitly reviewed published archive rows. The
 // independent publisher's announcement verifies the planned billing change:
 // https://www.microsoft.com/en-us/licensing/news/d365agents-copilot-credits
 // Announcement 2026-12-03, reporting 2026-12-10, future rollout 2027-01/02.
@@ -29,12 +29,58 @@ const REVIEWS = Object.freeze([{
   url: "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model",
   title: "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
   day: "2026-12-10",
+},
+{
+  // December 12 publisher analysis; conference December 9, independently
+  // reported by Red Star News and 21st Century Business Herald.
+  // https://static.cdsb.com/micropub/Articles/202612/8774ceb9d8eb1a7ed313c8a38c4fd455.html
+  // https://m.21jingji.com/article/20261211/herald/f81e403492e194e32c20d81ec379d897.html
+  // Reports describe procurement and adoption practices, not audited ROI.
+  label: "企业AI采购与运营研究",
+  author: "张嘉敏",
+  editorialNote: "研究切入点：企业办公智能体如何改变软件采购、交付与收费方式；关注知识沉淀、流程整合和真实经营成效，尚不能据此断定投资回报。",
+  evidence: ["面向组织级场景的AI办公智能体WPS Comate", "采购方式、付费逻辑和服务模式也在发生变化"],
+  id: "leiphone-7aee1044440c7dc8",
+  sourceId: "leiphone",
+  sourceName: "雷峰网",
+  url: "https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html",
+  title: "AI办公进企业，WPS Comate的To B生意怎么做？",
+  day: "2026-12-12",
+},
+{
+  // Publisher original, Dec 12; company Dec 10 announcement corroborates
+  // the integration, not realized profitability, hospital demand or clinical benefit.
+  // https://www.unisound.com/en/news/193
+  // https://ir.unisound.com/
+  label: "医疗AI商业化研究",
+  author: "第四波 · 白岩",
+  editorialNote: "研究切入点：医疗AI供应方尝试按使用量收费，医院能否从低成本试点走向持续采购；关注交付成本、预算与续费，不将尝试视为已验证的盈利模式。",
+  evidence: ["医疗场景用户可直接调用云知声模型，按需付费"],
+  id: "tmtpost-1283d2a061daeef6",
+  sourceId: "tmtpost",
+  sourceName: "钛媒体",
+  url: "https://www.tmtpost.com/8237743.html",
+  title: "从卖系统到按需付费，AI大厂能跑通医院生意吗？",
+  day: "2026-12-12",
 }]);
 const DAY = 86400000, HOUR = 3600000;
 
 // A label is display-only; it neither admits an article nor changes its score.
 export function businessArchiveLabel(id: string): string | undefined {
   return REVIEWS.find(review => review.id === id)?.label;
+}
+
+// Editorial notes are separately written research questions, not publisher
+// excerpts. Apply only to the exact projected business-channel rows; do not
+// change the archive object or ranking inputs. Existing earlier rows unchanged.
+export function businessArchivePresentation(
+  item: LiveIntelligenceEvent,
+  businessArchiveIds: ReadonlySet<string>,
+): { item: LiveIntelligenceEvent; author?: string } {
+  if (!businessArchiveIds.has(item.id)) return { item };
+  const review = REVIEWS.find(candidate => candidate.id === item.id);
+  if (!review || !("editorialNote" in review) || !review.editorialNote) return { item };
+  return { item: { ...item, summary: review.editorialNote }, author: review.author };
 }
 
 // Input must be the existing admitted, active archive projection; never a
