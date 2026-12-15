@@ -248,6 +248,13 @@ EVIDENCE = (
                      "欣旺达动力副总裁王华文"),
      "expectedDate": "2026-12-14", "scope": "cumulative-hev-cell-production-milestone",
      "expectedAuthor": "南京日报"},
+    {"company": "辉羲智能", "kind": "project-release", "parser": "rhinoforge-release",
+     "url": "https://github.com/HUIXI-AI/RhinoForge/releases/tag/v1.3.0",
+     "markers": ("RhinoForge 1.3.0",),
+     "bodyMarkers": ("本版本只提供源码", "RhinoForge-runtime-v1.2.0", "business@rhino.auto",
+                     "6b2400b733a230d16361395707357ea78b4952f2", "增加完整 Conda 环境包的制作、校验与部署工具"),
+     "expectedDate": "2026-12-13", "scope": "source-update-not-runtime-distribution",
+     "evidenceClass": "release-note"},
     {"company": "霖鼎光学", "kind": "government-portal-republication", "parser": "jiangsu-land",
      "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013002/20261210/689458ddaf744e52869240c77aa8f729.html",
      "markers": ("如皋市自然资源和规划局成交公示(R2026058)",),
@@ -519,6 +526,27 @@ def government_reprint_fields(spec, body):
     return title, metadata_date, detail, None
 
 
+def rhinoforge_fields(body):
+    """Only the reviewed repository, tag, release timestamp and source revision."""
+    from html import unescape
+    clean = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", body)
+    fields = (
+        (r'<meta\b[^>]*name="octolytics-dimension-repository_nwo"[^>]*content="([^"]+)"', "HUIXI-AI/RhinoForge"),
+        (r'<a\b[^>]*aria-current="page"[^>]*href="(/HUIXI-AI/RhinoForge/releases/tag/[^"]+)"', "/HUIXI-AI/RhinoForge/releases/tag/v1.3.0"),
+        (r'<relative-time\b[^>]*datetime="([^"]+)"', "2026-12-13T05:30:36Z"),
+        (r'<h1\b[^>]*>\s*(RhinoForge [^<]+)</h1>', "RhinoForge 1.3.0"),
+    )
+    if any(re.findall(pattern, clean) != [value] for pattern, value in fields):
+        return "", None, ""
+    blocks = re.findall(r'(?s)<div\b[^>]*data-test-selector="body-content"[^>]*>(.*?)</div>', clean)
+    if len(blocks) != 1:
+        return "", None, ""
+    detail = " ".join(unescape(re.sub(r"<[^>]+>", " ", blocks[0])).split())
+    if re.findall(r"发布日期：(\d{4}-\d{2}-\d{2})", detail) != ["2026-12-13"]:
+        return "", None, ""
+    return "RhinoForge 1.3.0", "2026-12-13", detail
+
+
 def jiangsu_land_fields(body):
     """One reviewed transaction table. The two clocks can differ within the same day."""
     body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", body)
@@ -610,6 +638,12 @@ def extract_evidence(spec, body):
         text = title
         date_kind = "publisher-publication-date"
         if not detail or not all(compact(marker) in compact(detail) for marker in spec["bodyMarkers"]):
+            return {"status": "detail-body-unverified"}
+    elif parser == "rhinoforge-release":
+        title, date_value, detail = rhinoforge_fields(body)
+        text = title
+        date_kind = "publisher-publication-date"
+        if not detail or not all(compact(m) in compact(detail) for m in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
     elif parser == "jiangsu-land":
         title, date_value, detail = jiangsu_land_fields(body)
