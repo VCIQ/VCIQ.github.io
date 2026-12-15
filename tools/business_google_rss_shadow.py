@@ -15,9 +15,11 @@ from tools import crawl_with_tracking as tracking, tracking_taxonomy as taxonomy
 QUERIES = [
     ("cn-model-case", '"AI" ("按量计费" OR "按效果付费" OR "按需付费") (site:36kr.com OR site:leiphone.com OR site:tmtpost.com OR site:nbd.com.cn) when:7d', True),
     ("en-model-case", '"AI" ("usage-based pricing" OR "outcome-based pricing" OR "per seat") (site:computerworld.com OR site:techcrunch.com OR site:cio.com OR site:venturebeat.com) when:7d', False),
-    ("cn-team-case", '"AI" ("组织架构" OR "绩效考核" OR "人效" OR "团队分工") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn OR site:leiphone.com) when:7d', True),
-    ("en-supply-case", '"AI" ("demand planning" OR "inventory planning" OR "replenishment") (site:supplychainbrain.com OR site:supplychaindive.com OR site:logisticsviewpoints.com) -webinar when:7d', False),
-    ("cn-supply-case", '"AI" ("智能补货" OR "库存周转" OR "需求预测") (site:36kr.com OR site:nbd.com.cn OR site:logclub.com OR site:linkshop.com) when:7d', True),
+    ("cn-org-targeted", '"AI" ("组织重构" OR "组织变革") (site:infoq.cn OR site:36kr.com OR site:nbd.com.cn) when:7d', True),
+    ("en-org-targeted", '"AI" ("operating model" OR "decision rights" OR "team structure") (site:cmswire.com OR site:infoworld.com OR site:computerworld.com) when:7d', False),
+    ("en-supply-targeted", '"AI" "supply chain" ("planning" OR "procurement") (site:supplychainbrain.com OR site:arcweb.com OR site:logisticsviewpoints.com) when:7d', False),
+    ("cn-supply-ops", '"AI" "供应链" ("采购" OR "排产" OR "补货") ("协同" OR "订单") -股价 -评级 -涨停 when:7d', True),
+    ("cn-supply-scenario", '"AI" ("生产排程" OR "精益配送" OR "供应链计划" OR "智能补货" OR "产销协同") -股价 -中标 when:7d', True),
 ]
 FEEDS = {
     "cmswire": "https://feeds.feedburner.com/CMSWire",
@@ -78,6 +80,7 @@ def probe(name: str, url: str, now: datetime) -> dict:
         rows = root.findall("./channel/item")
         recent = []
         seen = set()
+        urls = []
         for row in rows:
             title = " ".join((row.findtext("title") or "").split())[:300]
             source = " ".join((row.findtext("source") or "").split())[:120]
@@ -92,8 +95,12 @@ def probe(name: str, url: str, now: datetime) -> dict:
             if not title or key in seen or not now - WINDOW <= date <= now:
                 continue
             seen.add(key)
+            if name in FEEDS and name != "cmswire":
+                original = urlsplit(row.findtext("link") or "")
+                if original.scheme == "https" and original.hostname == urlsplit(url).hostname:
+                    urls.append([original.path[:250],date.isoformat()])
             recent.append({"title": title, "source": source, "published": date.isoformat(), "titleSignal": bool(TITLE_SIGNAL.search(title))})
-        result.update(status="ok", raw=len(rows), recent=len(recent), titleSignal=sum(row["titleSignal"] for row in recent), sample=recent[:8] if name not in FEEDS else [], matches=[r["published"] for r in recent if any(s in r["title"] for s in ("Customer Context Disappear", "Departmental Bots", "Producers Into Reviewers", "Contact Center Taxonomy"))] if name == "cmswire" else [])
+        result.update(paths=urls, status="ok", raw=len(rows), recent=len(recent), titleSignal=sum(row["titleSignal"] for row in recent), sample=recent[:8] if name not in FEEDS else [], matches=[r["published"] for r in recent if any(s in r["title"] for s in ("Customer Context Disappear", "Departmental Bots", "Producers Into Reviewers", "Contact Center Taxonomy"))] if name == "cmswire" else [])
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {str(exc)[:240]}"
     return result
