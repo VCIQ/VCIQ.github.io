@@ -50,7 +50,7 @@ REVIEWED_DOCUMENTS = {
         "relation": "release_note", "origin": "HUIXI-AI",
         "requiredBodyMarkers": ("本版本只提供源码", "RhinoForge-runtime-v1.2.0", "business@rhino.auto",
                      "6b2400b733a230d16361395707357ea78b4952f2", "增加完整 Conda 环境包的制作、校验与部署工具"),
-        "eventType": "公司动态", "level": "项目发布说明",
+        "eventType": "公司动态", "level": "原始材料",
         "scopeNote": "辉羲智能 RhinoForge 1.3.0 新增 Conda 环境打包、校验和部署工具。本版仅提供源码，运行时资产沿用 1.2.0，需另行获取。",
     },
     "sunwodahevsina": {
@@ -339,6 +339,14 @@ def verify_reviewed_document(spec, html, day):
             "htmlSha256": hashlib.sha256(html.encode()).hexdigest()}
 
 
+def _reviewed_grade(policy):
+    if policy["parser"] != "rhinoforge-release":
+        return "C"
+    from tools.source_evidence import classify_source_evidence
+    return classify_source_evidence(level=policy["level"], platform=policy["platform"],
+                                    url=policy["url"], source_name=policy["name"])
+
+
 def _make_reviewed_document_article(spec, checked, observed_at):
     policy = _document_policy(spec)
     if (checked.get("status") != "review_candidate"
@@ -369,7 +377,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "publishedAt": policy["publishedAt"], "importance": max(75, importance),
         "source": {"name": policy["name"], "url": url, "level": policy.get("level", "媒体报道"),
                    "platform": policy["platform"], "sourceRole": "corroboration",
-                   "evidenceGrade": "C"},
+                   "evidenceGrade": _reviewed_grade(policy)},
         "sourceRole": "corroboration", "trackSlugs": [spec["trackSlug"]],
         "publicationDateEvidence": {"method": "detail_only", "publishedAt": policy["publishedAt"],
                                     "sourceUrl": url},
@@ -598,7 +606,7 @@ This is a source/identity invariant; it does not confirm financing assertions.
                     and source.get("name") == policy["name"]
                     and source.get("platform") == policy["platform"]
                     and source.get("level") == policy.get("level", "媒体报道")
-                    and source.get("evidenceGrade") == "C"
+                    and source.get("evidenceGrade") == _reviewed_grade(policy)
                     and source.get("sourceRole") == "corroboration"
                     and evidence.get("contentRelation") == policy["relation"]
                     and evidence.get("originHint") == policy["origin"]

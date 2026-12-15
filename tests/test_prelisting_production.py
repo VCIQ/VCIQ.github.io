@@ -64,7 +64,10 @@ class ProductionTests(unittest.TestCase):
         self.assertTrue(direct.verified_company_attribution(row))
         self.assertNotIn("canonicalEventId", row)
         enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
-        self.assertEqual(enriched[0]["source"]["evidenceGrade"], "C")
+        self.assertEqual(enriched[0]["source"]["level"], "原始材料")
+        self.assertEqual(enriched[0]["source"]["evidenceGrade"], "B")
+        self.assertEqual(enriched[0]["source"]["sourceRole"], "corroboration")
+        self.assertTrue(direct.verified_company_attribution(enriched[0]))
         self.assertEqual(crawler.validate_article(enriched[0]), [])
         self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
         for changed in ("HUIXI-AI", "v1.3.0", "05:30:36", "发布日期", "只提供源码", "6b2400", "business@rhino.auto"):
