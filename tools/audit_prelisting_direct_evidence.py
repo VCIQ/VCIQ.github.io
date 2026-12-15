@@ -264,6 +264,32 @@ EVIDENCE = (
                      "规划用途：工业",
                      "出让面积(平方米)：13303"),
      "expectedDate": "2026-12-10", "scope": "industrial-land-award-only"},
+    {"company": "亿铸科技", "kind": "newspaper-report", "parser": "cjrb",
+     "url": "https://cjrb.cjn.cn/html/2026-11/21/content_151731_4034988.htm",
+     "markers": ("他们为何择“谷”而栖",),
+     "bodyMarkers": ("长江日报记者陈智王双双",
+                     "11月20日下午，2026存算一体产业创新发展大会上",
+                     "光谷与大普微、君正股份、华大九天、亿铸科技、微珩启元、梦忆科技、澜昆微、轲越智能8家企业集中签约",
+                     "苏州亿铸智能科技有限公司董事长熊大鹏"),
+     "expectedDate": "2026-11-21", "scope": "group-signing-in-wuhan"},
+    {"company": "九天睿芯", "kind": "community-technical-report", "parser": "eda-community",
+     "url": "https://p.eda.cn/a-1442030304792412160",
+     "markers": ("SRAM存算一体+HBF+3D DRAM，开辟存储算力新范式",),
+     "bodyMarkers": ("11月12日，由华秋智联",
+                     "《芯灵硬见》",
+                     "九天睿芯黄楚彬",
+                     "SRAM存算+HBF异构分层新路线",
+                     "HBF承载FFN与MoE专家池"),
+     "expectedDate": "2026-11-23", "scope": "technical-presentation-on-inference-memory"},
+    {"company": "零一万物", "kind": "professional-media-republication", "parser": "sina-mobile",
+     "url": "https://finance.sina.cn/2026-11-29/detail-inkakyke8564870.d.html?vt=4",
+     "markers": ("零一万物", "内江基地投运", "李开复"),
+     "bodyMarkers": ("21世纪经济报道",
+                     "11月25日，大模型公司零一万物与四川内江高新区共建的数智产业基地正式启用",
+                     "双方合作项目整体规模超过1.5亿元",
+                     "内江基地由零一万物在当地的子公司运营"),
+     "expectedDate": "2026-11-29", "expectedAuthor": "21世纪经济报道",
+     "scope": "operating-site-opening-project-scale"},
 )
 MAX_BYTES = 2_000_000
 
@@ -392,6 +418,44 @@ def explicit_timestamp_date(value):
         return valid_date(datetime.fromisoformat(value).date().isoformat())
     except ValueError:
         return None
+
+
+SEMICONDUCTOR_REPORTS = {"cjrb", "eda-community"}
+
+
+def semiconductor_report_fields(parser, body):
+    """Read a single dated report, excluding related stories and page chrome."""
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", body)
+    page = crawler.ArticleHTMLParser()
+    page.feed(body)
+    headings = page.texts("h1")
+    if len(headings) != 1:
+        return "", None, ""
+    title = headings[0]
+    if parser == "cjrb":
+        # Match the printed masthead and its index date. Do not use asset timestamps.
+        dates = re.findall(r'(?is)<div\s+style=["\x27]float:\s*right;\s*line-height:\s*70px;["\x27]>'
+                           r'\s*长江日报\s+(\d{4}年\d{1,2}月\d{1,2}日\s+星期[一二三四五六日])\s*</div>', body)
+        detail = scoped_text(body, "articleContent")
+        if (len(dates) != 1 or compact(dates[0]) != compact(scoped_text(body, "paperSearch"))
+                or title != scoped_text(body, "articleTitle") or page.texts("title") != ("长江日报-" + title,)
+                or scoped_text(body, "articlePretitle") != "8家集成电路企业签约落地武汉"
+                or not detail or detail != scoped_text(body, "ozoom")):
+            return "", None, ""
+        try:
+            day = datetime.strptime(dates[0].split()[0], "%Y年%m月%d日").date()
+        except ValueError:
+            return "", None, ""
+        if dates[0][-1] != "一二三四五六日"[day.weekday()]:
+            return "", None, ""
+        return title, day.isoformat(), detail
+
+    if parser == "eda-community":
+        if (page.texts("title") != (title + " - 华秋开源硬件社区",)
+                or scoped_text(body, "article-author") != "晶芯观察"):
+            return "", None, ""
+        return title, explicit_timestamp_date(scoped_text(body, "article-time")), scoped_text(body, "article-detail")
+    raise ValueError("unreviewed semiconductor report parser")
 
 
 def final_cohort_fields(parser, body):
@@ -620,6 +684,14 @@ def extract_evidence(spec, body):
         date_kind = "publisher-publication-date"
         if not detail or not all(marker.casefold() in detail.casefold()
                                  for marker in spec.get("bodyMarkers", (spec["company"],))):
+            return {"status": "detail-body-unverified"}
+    elif parser in SEMICONDUCTOR_REPORTS:
+        title, date_value, detail = semiconductor_report_fields(parser, body)
+        text = title
+        date_kind = "publisher-publication-date"
+        folded = compact(detail)
+        if not detail or (title,) != spec["markers"] or not all(
+                compact(marker) in folded for marker in spec["bodyMarkers"]):
             return {"status": "detail-body-unverified"}
     elif parser == "pedaily":
         title, date_value, detail = pedaily_fields(body)

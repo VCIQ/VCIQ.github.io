@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 33 reviewed
+`config/prelisting_direct_sources.json` enables 36 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Thirty-two routes can yield dated news articles; DeepSeek's
+profile registry. Thirty-five routes can yield dated news articles; DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,7 +84,7 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Seventeen time-limited document routes for sixteen companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Twenty time-limited document routes for nineteen companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -144,3 +144,23 @@ They do not generate financing or Gold events.
   table. Last eligible day is Jan 24, 2027. Do not count a city mirror twice.
 
 辉羲智能: only the HUIXI-AI/RhinoForge v1.3.0 release page is eligible. Check the exact repository, tag, publication time, visible date and source revision. This covers a source update only, independent of any controller shipments. No asset downloads or runtime distribution.
+
+### Signing, technical exchange and operating-site reports
+
+Each URL is bound to a single article. Preserve the original headline and the
+publisher's date. Related sources below support editorial review only. These
+three articles retain the 45-day window and grade C corroboration role. They
+do not establish financing or Gold events.
+
+- 亿铸科技, November 21. The printed masthead and issue index must agree.
+  Require the signing list and full corporate identity inside the same story.
+  The [Wuhan weekly report](https://tc.wuhan.gov.cn/sy/gzdt/202611/t20261123_2883268.shtml)
+  corroborates the November 20 signing. No order value or plant opening is
+  inferred. Grade C, through January 5, 2027.
+- 九天睿芯, November 23. Require the author, time and speaker in the article
+  about the [November 12 session](https://p.eda.cn/e-1435880667798831105).
+  Describe a proposed architecture only. Grade C, through January 7, 2027.
+- 零一万物, November 29. The existing mobile parser checks both author fields.
+  The [original report](https://m.21jingji.com/article/20261129/herald/8a7696c6fa09a51df27999c75c3a0139.html)
+  describes the November 25 opening in Neijiang. The figure refers to overall
+  project scale. Grade C, through January 13, 2027.
