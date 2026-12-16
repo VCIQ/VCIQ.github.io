@@ -7,6 +7,9 @@ API = "repos/VCIQ/VCIQ.github.io"
 LIGHT = "frequent-intelligence-refresh.yml"
 FULL = "scheduled-sync.yml"
 UTC = timezone.utc
+# The first automatic recovery took 11m24s. With checks ten minutes apart,
+# reserve at least 15 minutes for queueing and the crawl on an on-time tick.
+RECOVERY_AGE = timedelta(hours=2) - timedelta(minutes=10 + 15)
 
 
 def github(path, *, payload=None):
@@ -33,7 +36,7 @@ def check(now, api=github):
         raise ValueError("invalid lastNewsCrawlAt on main")
     age = now - last
     receipt = {"lastNewsCrawlAt": stamp, "ageSeconds": int(age.total_seconds())}
-    if age < timedelta(minutes=100):
+    if age < RECOVERY_AGE:
         return dict(receipt, status="fresh")
     for workflow in (LIGHT, FULL):
         runs = api(f"actions/workflows/{workflow}/runs?branch=main&per_page=20")["workflow_runs"]

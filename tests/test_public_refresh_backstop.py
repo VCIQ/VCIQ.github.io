@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import runpy
 import unittest
@@ -23,9 +23,24 @@ class PublicRefreshBackstopTests(unittest.TestCase):
 
     def test_exact_age(self):
         for seconds, status in (("01", "fresh"), ("00", "dispatched")):
-            api = Mock(side_effect=[{"lastNewsCrawlAt": f"2026-12-16T10:55:{seconds}Z"}, IDLE, IDLE, None])
+            api = Mock(side_effect=[{"lastNewsCrawlAt": f"2026-12-16T11:00:{seconds}Z"}, IDLE, IDLE, None])
             self.assertEqual(check(TICK, api)["status"], status)
             self.assertEqual(api.call_count, 1 if status == "fresh" else 4)
+
+    def test_real_duration_fits_every_offset_of_an_on_time_ten_minute_tick(self):
+        # 49801653985 dispatched at 12:55:50, lastNewsCrawlAt 13:07:14 UTC.
+        runtime = timedelta(minutes=11, seconds=24)
+        for seconds in range(600):
+            last = TICK - timedelta(minutes=95) + timedelta(seconds=seconds)
+            stamp = last.strftime("%Y-%m-%dT%H:%M:%SZ")
+            for tick in (TICK, TICK + timedelta(minutes=10)):
+                api = Mock(side_effect=[{"lastNewsCrawlAt": stamp}, IDLE, IDLE, None])
+                if check(tick, api)["status"] == "dispatched":
+                    self.assertGreaterEqual(tick - last, timedelta(minutes=95))
+                    self.assertLessEqual(tick + runtime - last, timedelta(hours=2))
+                    break
+            else:
+                self.fail(f"no recovery for offset {seconds}")
 
     def test_reservation_precedes_io(self):
         api = Mock()
