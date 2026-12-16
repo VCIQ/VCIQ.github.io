@@ -508,6 +508,113 @@ def _candidate_score(
     return score
 
 
+_SIERRA_BLOG = "https://sierra.ai/blog"
+_SIERRA_LINK = re.compile(r"/blog/[a-z0-9]+(?:-[a-z0-9]+)*")
+_SIERRA_DAY = re.compile(r"[A-Z][a-z]+ \d{1,2}, 20\d{2}")
+
+
+class _SierraDetail(ArticleHTMLParser):
+    """Only ignore linked recommendation times after the verified main article."""
+
+    def __init__(self, url: str) -> None:
+        super().__init__()
+        self.url = url
+        self.canonicals: list[str] = []
+        self.stamps: list[str] = []
+        self.schema_articles: list[dict] = []
+        self.path: list[str] = []
+        self.href = ""
+        self.main_articles = 0
+        self.in_schema = self.main_ended = self.invalid = False
+        self.byline: str | None = None
+        self.reading_byline = False
+
+    def handle_starttag(self, tag, attrs):
+        values = {k: v or "" for k, v in attrs}
+        if self.reading_byline:
+            self.invalid = True  # The observed byline is a single plain date.
+        if tag == "link" and "canonical" in values.get("rel", "").lower().split():
+            self.canonicals.append(values.get("href", ""))
+        if tag == "meta" and (values.get("property") or values.get("name", "")).lower() == "article:published_time":
+            self.stamps.append(values.get("content", ""))
+        if tag == "script":
+            self.in_schema = values.get("type") == "application/ld+json"
+        if tag == "article" and self.path == ["main"]:
+            self.main_articles += 1
+        if tag == "h1" and self.path != ["main", "article"]:
+            self.invalid = True
+        if tag in ("main", "article", "aside", "a"):
+            if tag == "main" and (self.path or self.main_ended):
+                self.invalid = True
+            if tag == "a":
+                self.href = values.get("href", "")
+            self.path.append(tag)
+        if tag == "time":
+            if self.path == ["main", "article", "aside"]:
+                if (self.byline is not None or "hidden" in values
+                        or values.get("aria-hidden") == "true" or not self.text("h1")):
+                    self.invalid = True
+                self.reading_byline = True
+                self.byline = ""
+            elif (self.main_ended and self.path == ["article", "a"]
+                    and _SIERRA_LINK.fullmatch(self.href)
+                    and urljoin(self.url, self.href) != self.url):
+                # Only this other article's datetime is out of scope. Leave
+                # every other explicit date to the normal conflict checks.
+                attrs = [(k, v) for k, v in attrs if k != "datetime"]
+            else:
+                self.invalid = True
+        super().handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if self.reading_byline:
+            self.invalid |= tag != "time"
+            self.reading_byline = False
+        if tag == "script":
+            self.in_schema = False
+        if tag in ("main", "article", "aside", "a"):
+            if not self.path or self.path.pop() != tag:
+                self.invalid = True
+            if tag == "main":
+                self.main_ended = True
+            if tag == "a":
+                self.href = ""
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.reading_byline:
+            self.byline = (self.byline or "") + data
+        if self.in_schema:
+            try:
+                item = json.loads(data)
+            except (ValueError, RecursionError):
+                self.invalid = True
+                return
+            if isinstance(item, dict) and item.get("@type") == "Article":
+                self.schema_articles.append(item)
+
+    def verified(self) -> bool:
+        if (self.invalid or self.path or not self.main_ended or not self.byline or self.main_articles != 1
+                or self.canonicals != [self.url] or self.meta.get("og:url", self.url) != self.url
+                or len(self.stamps) != 1 or len(self.schema_articles) != 1):
+            return False
+        item, stamp = self.schema_articles[0], self.stamps[0]
+        try:
+            published = datetime.fromisoformat(stamp)
+        except ValueError:
+            return False
+        byline = clean_text(self.byline)
+        return (
+            stamp.endswith("Z") and published.tzinfo is not None and published <= datetime.now(UTC)
+            and item.get("mainEntityOfPage") == self.url
+            and item.get("datePublished") == stamp
+            and self.texts("h1") == (item.get("headline"),)
+            and bool(_SIERRA_DAY.fullmatch(byline))
+            and normalize_date(byline) == published.date().isoformat()
+        )
+
+
 def discover_candidate_urls(
     index_url: str,
     body: str,
@@ -518,6 +625,7 @@ def discover_candidate_urls(
     parser = OfficialIndexParser()
     parser.feed(body)
     scored: dict[str, int] = {}
+    latest: dict[str, str] = {}
     for href, text in parser.anchors:
         absolute = normalize_url(urljoin(index_url, href))
         if absolute == normalize_url(index_url) or not _host_allowed(
@@ -527,12 +635,18 @@ def discover_candidate_urls(
         score = _candidate_score(absolute, text, article_url_patterns)
         if score >= 4:
             scored[absolute] = max(score, scored.get(absolute, -100))
+            # Sierra pins older features above its dated links. The trailing
+            # label orders discovery only, never supplying a publication date.
+            if index_url == _SIERRA_BLOG and _SIERRA_LINK.fullmatch(href):
+                label = _SIERRA_DAY.search(text)
+                if label and label.end() == len(text):
+                    latest[absolute] = normalize_date(label.group()) or ""
     # Python's sort is stable, so equal-score links retain the newsroom's own
     # order. Most official indexes place their newest articles first; sorting
     # equal scores by URL previously selected arbitrary slugs instead.
     candidates = sorted(
         scored,
-        key=lambda candidate: scored[candidate],
+        key=lambda candidate: (latest.get(candidate, ""), scored[candidate]),
         reverse=True,
     )[:limit]
     feeds = []
@@ -747,9 +861,17 @@ def _article_from_page(
             rejection_counts[reason] = rejection_counts.get(reason, 0) + 1
         return None
 
-    parser = ArticleHTMLParser()
-    parser.feed(body)
     requested_url = normalize_url(url)
+    if spec.slug == "sierra" and url.startswith(_SIERRA_BLOG + "/"):
+        if url != requested_url or not _SIERRA_LINK.fullmatch(urlsplit(url).path):
+            return reject("canonical-detail-mismatch")
+        parser = _SierraDetail(requested_url)
+        parser.feed(body)
+        if not parser.verified():
+            return reject("conflicting-or-invalid-detail-publication-date")
+    else:
+        parser = ArticleHTMLParser()
+        parser.feed(body)
     canonical_url = normalize_url(parser.meta.get("og:url", "") or requested_url)
     configured_indexes = {
         normalize_url(index_url)
@@ -792,6 +914,8 @@ def _article_from_page(
             break
     if not title:
         return reject("index-or-missing-title")
+    if isinstance(parser, _SierraDetail) and title != clean_title(parser.text("h1")):
+        return reject("canonical-detail-mismatch")
     summary = strip_html(
         parser.meta.get("description", "")
         or parser.meta.get("og:description", "")
