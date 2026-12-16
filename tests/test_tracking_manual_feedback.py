@@ -14,6 +14,28 @@ from tools.tracking_manual_feedback import (
 
 
 class TrackingManualFeedbackTests(unittest.TestCase):
+    def test_machine_activation_is_not_an_owner_vote(self) -> None:
+        edge = {"id": "m", "entityId": "e", "trackId": "track:ai", "role": "actor",
+                "state": "review", "origins": [{"origin": "manual"}]}
+        graph = {"entities": [{"id": "e", "kind": "company", "name": "Example",
+                               "keywords": ["test keyword"]}], "memberships": [edge]}
+        original = build_manual_feedback({}, graph)
+        edge["state"] = "active"
+        voted = build_manual_feedback({}, graph)
+        self.assertNotEqual(original, voted)
+        edge["machineVerification"] = {
+            "method": "public-evidence-v1", "previousState": "review",
+            "membershipId": "m", "entityId": "e", "trackId": "track:ai", "evidenceSha256": "a" * 64,
+        }
+        self.assertEqual(build_manual_feedback({}, graph), original)
+        edge["manualDecision"] = {"status": "approved"}
+        self.assertEqual(build_manual_feedback({}, graph), voted)
+        del edge["manualDecision"]
+        edge["machineVerification"]["trackId"] = "track:wrong"
+        self.assertEqual(build_manual_feedback({}, graph), voted)
+        edge["state"] = "rejected"
+        self.assertEqual(build_manual_feedback({}, graph), original)
+
     def test_single_entity_guard_preserves_legal_names_and_rejects_bundles(self) -> None:
         self.assertTrue(is_single_manual_value("Pony.ai, Inc."))
         self.assertTrue(is_single_manual_value("Procter & Gamble"))

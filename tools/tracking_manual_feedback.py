@@ -124,6 +124,22 @@ def _empty_track() -> dict[str, Any]:
     }
 
 
+def _is_evidence_activation(membership: dict[str, Any]) -> bool:
+    """Keep machine-verified edges at their original manual preference level."""
+    mark = membership.get("machineVerification")
+    return (
+        isinstance(mark, dict)
+        and membership.get("state") == "active"
+        and not membership.get("manualDecision")
+        and mark.get("method") == "public-evidence-v1"
+        and mark.get("previousState") == "review"
+        and all(membership.get(k) and mark.get(mk) == membership[k] for k, mk in (
+            ("id", "membershipId"), ("entityId", "entityId"), ("trackId", "trackId")
+        ))
+        and re.fullmatch(r"[a-f0-9]{64}", str(mark.get("evidenceSha256", ""))) is not None
+    )
+
+
 def build_manual_feedback(
     capture_payload: Any,
     intents_payload: Any,
@@ -331,6 +347,8 @@ def build_manual_feedback(
                     if reason:
                         reasons[reason] += 1
         state = "active" if _clean(membership.get("state"), 30) == "active" else "held"
+        if _is_evidence_activation(membership):
+            state = "held"  # Same feedback as review. The actual tracking edge stays active.
         authoritative[(slug, field, signal_identity(value, field))] = state
         remember(
             slug=slug,
