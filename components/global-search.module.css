@@ -1,0 +1,52 @@
+.filters {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.filters button {
+  min-height: 38px;
+  font-size: 13px;
+}
+
+.summary {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.section {
+  margin-top: 22px;
+  overflow-wrap: anywhere;
+}
+
+.section > h2 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+.section p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.date {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.more {
+  display: block;
+  margin: 12px auto;
+  padding: 11px 18px;
+  border: 1px solid var(--green);
+  background: var(--surface);
+  color: var(--green);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .filters button { min-height: 44px; padding-inline: 10px; }
+  .section p { font-size: 14px; }
+}

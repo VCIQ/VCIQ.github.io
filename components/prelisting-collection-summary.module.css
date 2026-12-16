@@ -1,4 +1,4 @@
-.section { min-width: 0; margin-top: 48px; }
+.section { min-width: 0; margin-top: 48px; scroll-margin-top: 96px; }
 .heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 20px; }
 .heading > div > span { display: block; margin-bottom: 7px; color: var(--muted-foreground, #667085); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
 .heading h2 { margin: 0; font-size: clamp(1.45rem, 2vw, 2rem); }
@@ -8,7 +8,11 @@
 .metrics dt { color: var(--muted-foreground, #667085); font-size: .8rem; }
 .metrics dd { margin: 8px 0 0; font-size: 1.6rem; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
 .metrics small { font-size: .8rem; color: var(--muted-foreground, #667085); font-weight: 400; }
-.timestamps { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted-foreground, #667085); font-size: .78rem; line-height: 1.7; }
+.timestamps { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: .8rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.timestamps > span { display: flex; flex-direction: column; font-weight: 600; }
+.timestamps time { font-weight: 400; }
+.timestamps small, .number small { display: block; color: var(--muted-foreground, #667085); font-weight: 400; font-size: .74rem; }
+.number small { margin-top: 5px; }
 .notice { margin: 12px 0 16px; padding: 12px 14px; border-left: 3px solid var(--accent, #2c7365); background: var(--surface-2, #f6f8fa); font-size: .84rem; line-height: 1.8; }
 .tableScroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
 .tableScroll:focus-visible { outline: 2px solid var(--accent, #2c7365); outline-offset: 3px; }
@@ -19,9 +23,14 @@
 .table thead th:first-child, .table thead th:last-child { text-align: left; }
 .table th:first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--border, #e5e7eb); }
 .table tbody tr:last-child > * { border-bottom: 0; }
-.company { min-width: 150px; text-align: left; background: var(--card, #fff); font-weight: 650; }
-.company a { color: inherit; text-underline-offset: 3px; }
+.company { min-width: 175px; text-align: left; background: var(--card, #fff); font-weight: 650; }
+.company a { color: inherit; text-underline-offset: 3px; text-decoration: underline; }
 .company a:hover { color: var(--accent, #2c7365); }
+.history { font-weight: 400; font-size: .8rem; line-height: 1.6; }
+.history summary { padding: 7px 0 3px; cursor: pointer; color: var(--accent, #2c7365); }
+.history ol { width: min(18rem, 50vw); margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.history li { border-top: 1px solid var(--border, #e5e7eb); padding-bottom: 8px; }
+.history a:focus-visible, .history summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .company small, .status small { display: block; margin-top: 6px; color: var(--muted-foreground, #667085); font-size: .7rem; font-weight: 400; line-height: 1.6; }
 .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
 .unknown { color: var(--muted-foreground, #667085); font-size: .76rem; font-weight: 400; }
@@ -38,5 +47,7 @@
   .metrics > div { padding: 13px; }
   .metrics dd { font-size: 1.35rem; }
   .table th, .table td { padding: 12px; }
-  .company { min-width: 130px; }
+  .company { min-width: 146px; }
+  .history summary { padding: 10px 0; }
+  .timestamps > span { flex-direction: row; gap: 12px; }
 }

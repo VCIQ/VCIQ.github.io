@@ -86,11 +86,18 @@ export type PrelistingCompany = {
   company: string; companySlug: string | null; trackSlug: string; trackName: string; aliases: string[];
 };
 export type CollectionCount = { value: number | null; kind: "exact" | "lower-bound" | "unknown"; explanation: string };
+export type CompanyHistoryItem = {
+  date: string | null;
+  title: string;
+  source: string;
+  href: string | null;
+};
 export type PrelistingCollectionRow = PrelistingCompany & {
   href: string;
+  history: CompanyHistoryItem[];
   discovered: CollectionCount; fetched: CollectionCount; parsed: CollectionCount;
   qualityReasons: QualityReasonCounts | null;
-  retained: CollectionCount; snapshotRetained: CollectionCount; displayed: CollectionCount;
+  retained: CollectionCount; retainedNew: CollectionCount; snapshotRetained: CollectionCount; displayed: CollectionCount;
   officialStatus: string; officialDetail: string; officialConnected: boolean | null;
   status: "observed" | "partial" | "pending" | "not-connected";
 };
@@ -128,7 +135,7 @@ export function configuredPrelistingCompanies(tracking: unknown, registry: unkno
 }
 
 /** Match the report's exact structured-identity contract, never title mentions or candidate entities. */
-function articleCompany(article: RecordValue, companies: PrelistingCompany[]): string | null {
+export function articleCompany(article: RecordValue, companies: PrelistingCompany[]): string | null {
   const slug = typeof article.companySlug === "string" ? article.companySlug : "";
   const name = normalize(article.company);
   const names = companies.filter((company) => name && company.aliases.some((alias) => normalize(alias) === name));
@@ -137,6 +144,35 @@ function articleCompany(article: RecordValue, companies: PrelistingCompany[]): s
   if (slugs.length && names.length && (slugs.length !== names.length || slugs.some((company) => !names.includes(company)))) return null;
   const matches = slugs.length ? slugs : names;
   return matches.length === 1 ? matches[0].company : null;
+}
+
+export function prelistingCompanyHref(company: PrelistingCompany): string {
+  return company.companySlug ? `/companies/${company.companySlug}/` : `/search/?q=${encodeURIComponent(company.company)}`;
+}
+
+// Only show public archive fields. The private crawl ledger is never a source of publication history.
+function historyItem(article: RecordValue): CompanyHistoryItem | null {
+  const title = typeof article.title === "string" ? article.title.trim() : "";
+  if (!title) return null;
+  const published = typeof article.publishedAt === "string" ? article.publishedAt : "";
+  const day = published.slice(0, 10);
+  const validDay = /^\d{4}-\d{2}-\d{2}$/u.test(day) && Number.isFinite(Date.parse(day))
+    && new Date(day).toISOString().slice(0, 10) === day;
+  // A date-only disclosure must not acquire a guessed time or move across a time-zone boundary.
+  const date = validDay && (published === day || timestamp(published)) ? day : null;
+  const source = record(article.source);
+  let href: string | null = null;
+  if (typeof source.url === "string" && /^https?:\/\//iu.test(source.url)) {
+    try {
+      const url = new URL(source.url);
+      if (!url.username && !url.password) href = url.href;
+    } catch { /* Keep the title visible even when the public source URL is malformed. */ }
+  }
+  return {
+    date, title: title.length > 100 ? `${title.slice(0, 99)}…` : title,
+    source: typeof source.name === "string" ? source.name.trim().slice(0, 60) : "",
+    href,
+  };
 }
 
 const unknownCount = (explanation = "缺少与当前快照绑定的本轮证据"): CollectionCount => ({ value: null, kind: "unknown", explanation });
@@ -203,10 +239,10 @@ export function buildPrelistingCollectionSummary(input: {
     && integer(snapshot.articleCount) === snapshot.articles.length
     && snapshot.articles.every((row) => typeof row.id === "string" && row.id.length > 0)
     && new Set(snapshot.articles.map((row) => row.id)).size === snapshot.articles.length;
-  const retained = new Map(companies.map((company) => [company.company, 0]));
+  const retained = new Map(companies.map((company) => [company.company, [] as RecordValue[]]));
   if (articlesValid) for (const article of records(snapshot.articles)) {
     const company = articleCompany(article, companies);
-    if (company) retained.set(company, (retained.get(company) ?? 0) + 1);
+    if (company) retained.get(company)?.push(article);
   }
   const report = record(input.publicSummary);
   const summary = record(report.summary);
@@ -243,7 +279,10 @@ export function buildPrelistingCollectionSummary(input: {
   const rows: PrelistingCollectionRow[] = companies.map((company) => {
     const row = rowsByCompany.get(company.company) ?? {};
     const verification = record(row.verification);
-    const snapshotCount = retained.get(company.company) ?? 0;
+    const articles = retained.get(company.company) ?? [];
+    const snapshotCount = articles.length;
+    const history = articles.map(historyItem).filter((item): item is CompanyHistoryItem => item !== null)
+      .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, 3);
     const rowSnapshotMatches = integer(row.snapshotRetainedCount) === snapshotCount;
     const current = runBound && rowSnapshotMatches && verification.currentRunBound === true ? record(row.currentRun) : {};
     const counters = Object.keys(current).length && batchAt && snapshotEnd ? sourceCounters(current, batchAt, snapshotEnd) : null;
@@ -257,6 +296,8 @@ export function buildPrelistingCollectionSummary(input: {
       || ["observedDiscoveryCountLowerBound", "observedParsedAcceptedCountLowerBound", "crawlAcceptedCount"]
         .some((field) => (integer(current[field]) ?? 0) > 0);
     const retainedCount = integer(current.retainedCount);
+    const newCount = integer(current.retainedNewIdentityCount);
+    const validRetention = hasArticleEvidence && retainedCount !== null && retainedCount <= snapshotCount;
     const displayedCount = integer(row.displayedCount);
     const companyRoutes = routes?.get(company.company) ?? [];
     const connected = routes ? companyRoutes.length > 0 : null;
@@ -273,13 +314,15 @@ export function buildPrelistingCollectionSummary(input: {
       ? changelog ? `本轮核验 ${datedSections} 个带日期条目，单独统计` : "本轮已执行"
       : observations.length ? "本轮部分完成，仍待核验" : "本轮证据待核验";
     return {
-      ...company, href: company.companySlug ? `/companies/${company.companySlug}/` : `/technology/${company.trackSlug}/`,
+      ...company, href: prelistingCompanyHref(company), history,
       discovered: stageCount("discovered", "observedDiscoveryCountLowerBound"),
       fetched: stageCount("detailFetchSucceeded", "observedSuccessfulFetchCountLowerBound"),
       parsed: stageCount("detailParsedAccepted", "observedParsedAcceptedCountLowerBound"),
       qualityReasons: qualityReasonCounts(current, snapshotCount),
-      retained: hasArticleEvidence && retainedCount !== null && retainedCount <= snapshotCount
+      retained: validRetention
         ? exactCount(retainedCount, "本轮采集候选与最终快照的精确交集") : unknownCount(),
+      retainedNew: validRetention && newCount !== null && newCount <= retainedCount
+        ? exactCount(newCount, "本轮保留中未出现在采集基线的文章标识数") : unknownCount("缺少可对账的本轮新增记录"),
       snapshotRetained: articlesValid ? exactCount(snapshotCount, "当前完整快照中按明确企业身份归属的全部文章，包含历史留存")
         : unknownCount("当前文章快照尚未通过结构校验"),
       displayed: displayBound && rowSnapshotMatches && verification.companyPageObserved === true && displayedCount !== null && displayedCount <= snapshotCount

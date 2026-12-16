@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { selectedOption, useDirectoryQuery } from "./directory-query";
+import { ProjectConnections } from "./project-links";
+import type { ProjectLinks } from "./project-evidence";
 import { ExternalLink, Search } from "lucide-react";
 import watchlist from "@/config/innovation_listing_watchlist.json";
 import styles from "./page.module.css";
@@ -30,6 +33,7 @@ function confidenceLabel(value: string) {
 function projectSearchText(project: Project) {
   return [
     project.company,
+    ...(project.aliases ?? []),
     project.broker,
     project.sector,
     project.subsector,
@@ -42,19 +46,19 @@ function projectSearchText(project: Project) {
     .toLowerCase();
 }
 
-export function InnovationDirectory() {
-  const [query, setQuery] = useState("");
-  const [broker, setBroker] = useState("all");
-  const [route, setRoute] = useState("all");
-  const [pool, setPool] = useState("all");
-  const [theme, setTheme] = useState("all");
-
+export function InnovationDirectory({ links = {} }: { links?: ProjectLinks }) {
+  const { params, change } = useDirectoryQuery("projects");
+  const query = params.get("q") ?? "";
+  const broker = selectedOption(params.get("broker"), watchlist.brokers);
+  const route = selectedOption(params.get("route"), Object.keys(routeLabels));
+  const pool = selectedOption(params.get("pool"), Object.keys(poolLabels));
   const projects = watchlist.projects as Project[];
   const themes = useMemo(
     () => Array.from(new Set(projects.flatMap((item) => item.fifteenthTags))).sort(),
     [projects],
   );
 
+  const theme = selectedOption(params.get("theme"), themes);
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return projects
@@ -73,7 +77,7 @@ export function InnovationDirectory() {
           <span>PROJECT PIPELINE</span>
           <h2>重点券商科创项目储备</h2>
         </div>
-        <p>
+        <p role="status">
           当前显示 {filtered.length} / {projects.length} 个项目。路线、辅导阶段、历史递表与港股状态分别记录，避免把“科技属性”误当成“已确定科创板”。
         </p>
       </div>
@@ -83,32 +87,40 @@ export function InnovationDirectory() {
           <Search size={15} aria-hidden="true" />
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => change({ q: event.target.value })}
             placeholder="搜索公司、赛道、券商、十五五主题"
             aria-label="搜索项目"
           />
         </label>
-        <select value={broker} onChange={(event) => setBroker(event.target.value)} aria-label="筛选券商">
+        <select value={broker} onChange={(event) => change({ broker: event.target.value === "all" ? null : event.target.value })} aria-label="筛选券商">
           <option value="all">全部券商</option>
           {watchlist.brokers.map((item) => <option value={item} key={item}>{item}</option>)}
         </select>
-        <select value={route} onChange={(event) => setRoute(event.target.value)} aria-label="筛选上市路线">
+        <select value={route} onChange={(event) => change({ route: event.target.value === "all" ? null : event.target.value })} aria-label="筛选上市路线">
           <option value="all">全部A股路线</option>
           <option value="BSE">北交所</option>
           <option value="STAR">科创板</option>
           <option value="ChiNext">创业板</option>
           <option value="A-share-TBD">A股待定</option>
         </select>
-        <select value={pool} onChange={(event) => setPool(event.target.value)} aria-label="筛选项目池">
+        <select value={pool} onChange={(event) => change({ pool: event.target.value === "all" ? null : event.target.value })} aria-label="筛选项目池">
           <option value="all">全部项目池</option>
           <option value="core">核心池</option>
           <option value="refile">二次申报</option>
           <option value="observation">观察池</option>
         </select>
-        <select value={theme} onChange={(event) => setTheme(event.target.value)} aria-label="筛选十五五主题">
+        <select value={theme} onChange={(event) => change({ theme: event.target.value === "all" ? null : event.target.value })} aria-label="筛选十五五主题">
           <option value="all">全部硬科技主题</option>
           {themes.map((item) => <option value={item} key={item}>{item}</option>)}
         </select>
+      </div>
+
+      <div className={styles.connections}>
+        <a href="#listing-lifecycle">另查上市生命周期 · 沿用关键词和券商</a>
+        {query.trim() && <a href={`/search/?q=${encodeURIComponent(query.trim())}`}>全站搜索“{query.trim()}”</a>}
+        {(query || broker !== "all" || route !== "all" || pool !== "all" || theme !== "all") && (
+          <button type="button" onClick={() => change({ q: null, broker: null, route: null, pool: null, theme: null })}>清除筛选</button>
+        )}
       </div>
 
       <div className={styles.projectGrid}>
@@ -149,6 +161,7 @@ export function InnovationDirectory() {
               {project.fifteenthTags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
 
+            <ProjectConnections project={project} links={links} />
             <a className={styles.evidence} href={project.source.url} target="_blank" rel="noreferrer">
               {project.source.title}
               <ExternalLink size={13} aria-hidden="true" />

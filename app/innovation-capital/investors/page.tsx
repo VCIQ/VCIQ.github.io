@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import seeds from "@/config/innovation_capital_tracking_seeds.json";
 import {
   globalInnovationInvestors, investorEvidenceRecords, investorEvidenceScope,
   investorEvidenceSummary, investorMonitoringPolicy, investorResearchReviewedAt,
@@ -21,6 +22,17 @@ export default function InnovationInvestorsPage() {
   const errors = [...validateInvestorResearch(), ...validateInvestorProjectIdentities()];
   if (errors.length) throw new Error(`Investor evidence contract: ${errors.join("; ")}`);
   const summary = investorEvidenceSummary();
+  // Pass only already-public references. Tracking leads are kept outside
+  // the reviewed institution, evidence and count denominators.
+  const tracking = seeds.institutions.map(({name, aliases, evidenceUrls}) => ({
+    name, aliases,
+    sources: [...new Set(evidenceUrls)].filter((raw) => {
+      try {
+        const url = new URL(raw);
+        return url.protocol === "https:" && !url.username && !url.password;
+      } catch { return false; }
+    }),
+  }));
   return <main className="page-shell subpage">
     <header className="page-header">
       <p className="eyebrow">INNOVATION CAPITAL / GLOBAL INVESTOR RESEARCH</p>
@@ -38,7 +50,7 @@ export default function InnovationInvestorsPage() {
       <article><strong>未知</strong><span>基金实际回报，不推算</span></article>
     </section>
     <aside className={styles.boundary}><strong>覆盖范围 ≠ 投资业绩</strong><p>{investorMonitoringPolicy}</p><p>{investorEvidenceScope}</p></aside>
-    <InvestorResearchDirectory people={peopleNetworkSeed.map(({id, name, institutionId}) => ({id, name, institutionId}))} institutions={globalInnovationInvestors} records={investorEvidenceRecords.filter(row => globalInnovationInvestors.some(firm => firm.id === row.institutionId))} />
+    <InvestorResearchDirectory tracking={tracking} people={peopleNetworkSeed.map(({id, name, institutionId}) => ({id, name, institutionId}))} institutions={globalInnovationInvestors} records={investorEvidenceRecords.filter(row => globalInnovationInvestors.some(firm => firm.id === row.institutionId))} />
     <InvestorProjectEvidenceNetwork />
     <ProjectEvidenceTimelines />
     <section className={styles.method} id="methodology">
@@ -53,4 +65,3 @@ export default function InnovationInvestorsPage() {
     </section>
   </main>;
 }
-

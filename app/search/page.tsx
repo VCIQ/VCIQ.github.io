@@ -73,7 +73,7 @@ export default function SearchPage() {
       <header className="page-header">
         <p className="eyebrow">GLOBAL SEARCH</p>
         <h1>全局搜索</h1>
-        <p>优先检索四类核心研究对象；事件索引在输入后按需加载，不再启动完整情报档案。</p>
+        <p>输入公司、人物或赛道名称，查找研究档案和按来源发布日期排列的相关报道。</p>
       </header>
       <GlobalSearch staticRecords={staticRecords} />
     </main>

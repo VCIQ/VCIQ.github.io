@@ -45,6 +45,9 @@ import { mergePriorityCandidates } from "@/lib/priority-intelligence";
 import { isReviewedRssArticle, parseReviewedRssFeed } from "@/lib/reviewed-rss";
 import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle } from "@/lib/automatic-rss";
 import { projectOfficialWebsiteRss } from "@/lib/official-website-rss";
+import companyRegistry from "@/config/company_registry.json";
+import { configuredPrelistingCompanies } from "@/lib/prelisting-collection-summary";
+import { recentInnovationNodes } from "@/lib/innovation-recent-nodes";
 import rawUserTracking from "@/config/user_tracking.json";
 import { trackedSectors } from "@/lib/tracked-sectors";
 import type { ArticlePayload, LiveIntelligenceEvent } from "@/lib/use-articles";
@@ -224,6 +227,8 @@ const initialPayload: ArticlePayload = {
 const taipeiToday = formatTaipeiDate(new Date());
 const bootstrap: HomepageFeedBootstrap = {
   trackedSectorAliases,
+  prelistingCompanies: configuredPrelistingCompanies(rawUserTracking, companyRegistry),
+  recentNodes: recentInnovationNodes(),
   todayArticleCount: activeArticles.filter((item) => item.publishedAt.slice(0, 10) === taipeiToday).length,
   sectorCount: trackedSectors.length,
   activeArticleCount: activeArticles.length,

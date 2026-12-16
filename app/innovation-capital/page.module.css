@@ -637,3 +637,53 @@
     grid-template-columns: 1fr;
   }
 }
+
+.directorySection, .lifecycleSection, .opportunitySection {
+  scroll-margin-top: 92px;
+}
+
+.connections {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: .83rem;
+  overflow-wrap: anywhere;
+}
+
+.connections a, .connections button {
+  color: var(--green, #215840);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.connections button {
+  font: inherit;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  background: transparent;
+}
+
+.connections details {
+  flex-basis: 100%;
+  line-height: 1.7;
+}
+
+.connections summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.connections + .projectGrid, .connections + .lifecycleGrid, .connections + .opportunityGrid {
+  margin-top: 15px;
+}
+
+.searchBox:focus-within {
+  outline: 2px solid var(--green, #215840);
+  outline-offset: 2px;
+}
+
+.searchBox input, .filters select, .opportunityFilters select {
+  min-width: 0;
+}
