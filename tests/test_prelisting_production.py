@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import unittest
 from datetime import date
@@ -35,11 +36,122 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 45)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 44)
-        self.assertEqual(len({s["company"] for s in self.specs}), 39)
+        self.assertEqual(len(self.specs), 47)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 46)
+        self.assertEqual(len({s["company"] for s in self.specs}), 41)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
+    def test_plx_supplier_exact_scope_and_freshness(self):
+        from tools import article_publication_gate as gate, audit_prelisting_direct_evidence as audit
+        from tools import source_evidence
+
+        spec = next(s for s in self.specs if s["kind"] == "plxweaver")
+        url = "https://www.weaver.com.cn/subpage/aboutus/news/32594.html"
+        title = "泛微携手东莞普莱信智能技术有限公司"
+        org = {"@id": "https://www.weaver.com.cn/#organization"}
+        graph = [{"@type": "NewsArticle", "headline": title, "datePublished": "2026-12-14",
+                  "url": url, "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                  "author": org, "publisher": org},
+                 {"@type": "Organization", **org, "name": "泛微网络科技股份有限公司"}]
+        schema = json.dumps({"@graph": graph}, ensure_ascii=False)
+        # No publisher body in the fixture. Only this synthetic text has a test digest.
+        text = "数智化运营平台与东莞普莱信智能技术有限公司成功合作。客户涉及半导体设备业务。" + "测试内容。" * 13
+        fixture = (f'<title>{title}</title><link rel="canonical" href="{url}" />'
+                   f'<meta property="og:url" content="{url}"><meta property="og:title" content="{title}">'
+                   f'<script id="news-schema" type="application/ld+json">{schema}</script>'
+                   '<h1>导航</h1><div id="newsDetail"><div class="newsDetail_content">'
+                   f'<div class="titleBox"><h1 class="title">{title}</h1>'
+                   '<div class="date">发布时间：2026-12-14</div><div class="hitNumbs">303</div></div>'
+                   f'<div class="content_text"><p>{text}</p></div><div class="plist">'
+                   '<div class="date">发布时间：2026-12-20</div></div></div></div>')
+        day = date(2026, 12, 16)
+        self.assertEqual(spec["indexUrl"], url)
+        self.assertEqual(direct.verify_reviewed_document(spec, fixture, day)["status"], "held")
+        self.assertFalse(direct.reviewed_document_robots_allowed(url.replace("32594", "32595")))
+        with self.assertRaises(ValueError):
+            direct.verify_reviewed_document(dict(spec, indexUrl=url + "?other"), fixture, day)
+
+        def get(link):
+            self.assertEqual(link, url)
+            return fixture, {"status": "ok", "http": "200", "curlExit": 0}
+
+        with patch.object(audit, "WEAVER_BODY_SHA256", hashlib.sha256(text.encode()).hexdigest()), \
+                patch.object(direct, "utc_now", return_value="2026-12-16T12:00:00+00:00"):
+            rows, status = direct.collect_one(spec, day, get=get, robots=lambda link: link == url)
+            self.assertEqual(status["accepted"], 1)
+            row, = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+            self.assertEqual((row["company"], row["type"], row["publishedAt"], row["title"]),
+                             ("普莱信智能", "公司动态", "2026-12-14", title))
+            self.assertEqual((row["source"]["evidenceGrade"], row["sourceRole"]), ("C", "corroboration"))
+            self.assertEqual(row["collectionEvidence"]["contentRelation"], "supplier_report")
+            self.assertEqual(row["collectionEvidence"]["originIndependence"], "unverified")
+            self.assertIn("未披露合同金额", row["summary"])
+            self.assertNotIn(text, json.dumps(row, ensure_ascii=False))
+            self.assertNotIn("eventDate", row)
+            self.assertNotIn("canonicalEventId", row)
+            self.assertFalse(gate.financing_event_supported(row["title"], row["summary"]))
+            self.assertTrue(direct.verified_company_attribution(row))
+            self.assertFalse(direct.verified_company_attribution(dict(row, title="其他企业")))
+            self.assertEqual(crawler.validate_article(row), [])
+            self.assertEqual(gate.filter_publishable_articles([row])[1]["corroboration"], 1)
+            self.assertEqual(direct.verify_reviewed_document(spec, fixture.replace("303", "304"),
+                                                             date(2027, 1, 28))["status"], "review_candidate")
+            for change in (
+                fixture.replace("发布时间：2026-12-14", "发布时间：2026-12-15"),
+                fixture.replace('"2026-12-14"', '"2026-12-15"'),
+                fixture.replace('"2026-12-14"', '"2026-12-15", "datePublished": "2026-12-14"'),
+                fixture.replace("泛微网络科技股份有限公司", "其他出版社"),
+                fixture.replace(f'href="{url}"', f'href="{url}?unverified"'),
+                fixture.replace(f">{title}</h1>", ">其他企业</h1>"),
+                fixture.replace("成功合作", "拟合作"),
+                fixture.replace(text, "正文缺失") + text,
+                fixture.replace("测试内容", "已完成验收"),
+                fixture + fixture,
+            ):
+                self.assertEqual(direct.verify_reviewed_document(spec, change, day)["status"], "held")
+
+        def unexpected(*args):
+            self.fail("out-of-window or blocked article requested")
+        for expired in (date(2026, 12, 13), date(2027, 1, 29)):
+            self.assertEqual(direct.collect_one(spec, expired, get=unexpected, robots=unexpected)[0], [])
+        self.assertEqual(direct.collect_one(spec, day, get=unexpected, robots=lambda _: False)[0], [])
+
+    def test_nuoding_technical_context_requires_the_issuer_inside_the_article(self):
+        from tools import source_evidence, article_publication_gate
+        spec = next(s for s in self.specs if s["kind"] == "nuodingmcu")
+        day = date(2026, 12, 16)
+        title = "MCU分选设备厂家在多应用场景芯片生产中的优势！"
+        issuer = "广州诺顶智能科技有限公司"
+        html = (f'<div class="newsTit">{title}</div><div class="newsDate">2026-12-11</div>'
+                f'<div class="newsTextBox">{issuer}专注于半导体高精度设备。'
+                '在评估 MCU芯片自动化测试分选需求 时，需要结合上料、定位、传输等应用场景。'
+                '具体测试项目与测量能力由配套测试系统及测试方案决定。</div>')
+        calls = []
+        def get(url):
+            calls.append(url)
+            return html, {"status": "ok", "http": "200", "curlExit": 0}
+        with patch.object(direct, "utc_now", return_value="2026-12-16T12:17:00+00:00"):
+            rows, status = direct.collect_one(spec, day, get=get, robots=lambda _: True)
+        self.assertEqual(status["accepted"], 1)
+        enriched = source_evidence.enrich_article_sources(crawler.repair_media_company_attribution(rows))
+        row = enriched[0]
+        self.assertTrue(direct.verified_company_attribution(row))
+        self.assertEqual((row["company"], row["publishedAt"], row["type"]),
+                         ("诺顶智能", "2026-12-11", "公司动态"))
+        self.assertEqual(row["collectionEvidence"]["contentRelation"], "issuer_technical_article")
+        self.assertEqual(row["source"]["sourceRole"], "corroboration")
+        self.assertEqual(row["source"]["evidenceGrade"], "B")
+        self.assertNotIn("canonicalEventId", row)
+        self.assertNotIn("融资", row["summary"])
+        self.assertEqual(crawler.validate_article(row), [])
+        self.assertEqual(len(article_publication_gate.filter_publishable_articles(enriched)[0]), 1)
+        for bad in (html.replace(issuer, "") + issuer, html.replace(issuer, f"<script>{issuer}</script>"),
+                    html.replace(title, "新产品" + title), html.replace("12-11", "12-12"),
+                    html.replace("配套测试系统", "系统"), html + '<div class="newsDate">2026-11-20</div>'):
+            self.assertEqual(direct.verify_reviewed_document(spec, bad, day)["status"], "held")
+        self.assertEqual(direct.collect_one(spec, date(2027, 1, 26), get=get, robots=lambda _: True)[0], [])
+        self.assertEqual(direct.collect_one(spec, day, get=get, robots=lambda _: False)[0], [])
+        self.assertEqual(calls, ["https://www.top-leading.com/newsinfo-296.html"])
 
     def test_qinghe_role_and_scoped_university_date(self):
         from tools import source_evidence, article_publication_gate
