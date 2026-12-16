@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from html import unescape
 import json
 import re
 import ssl
@@ -39,6 +40,8 @@ except ImportError:
 STCSM_LIST = "https://stcsm.sh.gov.cn/cmsres/08/08a7845e20ed4040be04b50266249ddf/cff3616623816a430202aee4af36f47d.pdf"
 STCSM_DIGEST = "2c823a3ce3d9185337bd2939e8e32b150cfacea4e6de0b2619092efce23ca658"
 STCSM_LABEL = "上海市2026年度关键技术研发计划“超导”项目清单.pdf"
+WEAVER_URL = "https://www.weaver.com.cn/subpage/aboutus/news/32594.html"
+WEAVER_BODY_SHA256 = "aa3babea5795ee55d288290387f2b6e0c016f9b36e88709629f4840b393158cb"
 
 
 EVIDENCE = (
@@ -369,6 +372,18 @@ EVIDENCE = (
      "bodyMarkers": ("经项目申报、形式审查、专家评审、立项公示等程序", "等10个项目予以立项",
                      "上海市科学技术委员会2026年11月9日", STCSM_LABEL),
      "expectedDate": "2026-11-12", "scope": "project-26DZ3008200-in-reviewed-attachment"},
+    {"company": "诺顶智能", "kind": "issuer-technical-article", "parser": "top-leading",
+     "url": "https://www.top-leading.com/newsinfo-296.html",
+     "markers": ("MCU分选设备厂家在多应用场景芯片生产中的优势！",),
+     "bodyMarkers": ("广州诺顶智能科技有限公司专注于半导体高精度设备",
+                     "MCU芯片自动化测试分选需求", "具体测试项目与测量能力由配套测试系统及测试方案决定"),
+     "expectedDate": "2026-12-11", "scope": "technical-background-not-financing",
+     "evidenceClass": "issuer-technical-context", "priorUrl": "https://www.top-leading.com/news.html"},
+    {"company": "普莱信智能", "kind": "supplier-report", "parser": "weaver-plx",
+     "url": WEAVER_URL, "expectedDate": "2026-12-14",
+     "markers": ("泛微携手东莞普莱信智能技术有限公司",),
+     "bodyMarkers": ("数智化运营平台与东莞普莱信智能技术有限公司成功合作", "半导体设备"),
+     "scope": "supplier-reported-management-software-cooperation"},
 )
 MAX_BYTES = 2_000_000
 
@@ -684,13 +699,64 @@ def government_reprint_fields(spec, body):
 
 
 REPORT_LAYOUTS = {"stcsm-project", "sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
-                  "jrtzb", "tongwei-conference"}
+                  "jrtzb", "tongwei-conference", "weaver-plx"}
+
+
+def weaver_plx_fields(html):
+    """Bind the single supplier story. Exclude the dynamic hit count and related links."""
+    empty = ("", None, "")
+    schema = re.findall(r'<script id="news-schema" type="application/ld\+json">(.*?)</script>', html, re.S)
+    if len(schema) != 1 or html.count('id="news-schema"') != 1:
+        return empty
+
+    def unique(items):
+        if len(dict(items)) != len(items):
+            raise ValueError("duplicate-key")
+        return dict(items)
+
+    try:
+        graph = json.loads(schema[0], object_pairs_hook=unique)["@graph"]
+        article, = [node for node in graph if node["@type"] == "NewsArticle"]
+        publisher, = [node for node in graph if node["@type"] == "Organization"]
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return empty
+    organization = "https://www.weaver.com.cn/#organization"
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
+    page = GovernmentMetadata()
+    page.feed(body)
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)"\s*/?>', body)
+    if (canonical != [WEAVER_URL] or page.unique_meta("og:url") != WEAVER_URL
+            or article.get("url") != WEAVER_URL
+            or article.get("mainEntityOfPage") != {"@type": "WebPage", "@id": WEAVER_URL}
+            or article.get("publisher") != {"@id": organization}
+            or article.get("author") != {"@id": organization}
+            or publisher.get("@id") != organization or publisher.get("name") != "泛微网络科技股份有限公司"
+            or body.count('id="newsDetail"') != 1 or body.count('class="content_text"') != 1):
+        return empty
+    # The site header also has an h1, and the sidebar has unrelated dates.
+    region = body.partition('<div id="newsDetail">')[2]
+    region, end, _ = region.partition('<div class="plist">')
+    match = re.fullmatch(
+        r'.*?<div class="titleBox"><h1 class="title">([^<]+)</h1>'
+        r'<div class="date">发布时间：(\d{4}-\d{2}-\d{2})</div>.*?'
+        r'<div class="content_text">(.*?)</div>\s*', region, re.S)
+    if not end or not match or region.count('<h1') != 1 or region.count('class="date"') != 1:
+        return empty
+    title, stamp, raw = match.groups()
+    detail = re.sub(r"\s+", "", unescape(re.sub(r"<[^>]+>", "", raw)))
+    if (page.texts("title") != (title,) or page.unique_meta("og:title") != title
+            or article.get("headline") != title or article.get("datePublished") != stamp
+            or hashlib.sha256(detail.encode()).hexdigest() != WEAVER_BODY_SHA256):
+        return empty
+    return title, valid_date(stamp), detail
 
 
 def report_fields(parser, html):
     """Return one bound headline, publisher date and article body, or fail closed."""
     empty = ("", None, "")
     html = re.sub(r"(?s)<!--.*?-->", " ", html)
+    if parser == "weaver-plx":
+        return weaver_plx_fields(html)
     # This newspaper prints the issue day through one literal in its masthead.
     # Read the literal only. Never evaluate code or accept script content as text.
     if parser == "jrtzb":

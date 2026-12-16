@@ -42,6 +42,15 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "nuodingmcu": {
+        "company": "诺顶智能", "sector": "半导体",
+        "url": "https://www.top-leading.com/newsinfo-296.html",
+        "parser": "top-leading", "publishedAt": "2026-12-11",
+        "name": "诺顶智能官网", "platform": "企业官网", "level": "原始材料",
+        "relation": "issuer_technical_article", "origin": "广州诺顶智能科技有限公司",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态",
+        "scopeNote": "文中介绍了 MCU 分选设备的定位、上下料和测试协同，并指出具体测试项目和测量能力取决于配套测试系统与测试方案。",
+    },
     "liangjingstcsm": {
         "company": "量晶科技", "sector": "新材料",
         "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/gsgg/bsgsgg/kjjhxmjggb/20261112/c1436dbbce1e44bca38402d8a88de4d7.html",
@@ -169,6 +178,16 @@ REVIEWED_DOCUMENTS = {
                                 "钙钛矿专属IEC61215-1-6可靠性标准",
                                 "BIPV建筑光伏标准与太空光伏标准三大方向亟待建立"),
         "scopeNote": "通威集团回顾了11月17日在成都举行的光伏CTO峰会。仁烁光能首席技术官罗昕提出，钙钛矿可靠性、建筑光伏与太空光伏需要相应的技术标准。",
+    },
+    "plxweaver": {
+        "company": "普莱信智能", "sector": "半导体",
+        "url": "https://www.weaver.com.cn/subpage/aboutus/news/32594.html",
+        "parser": "weaver-plx", "publishedAt": "2026-12-14",
+        "name": "泛微", "platform": "供应商报道",
+        "relation": "supplier_report", "origin": "泛微",
+        "trackSlug": "track-6l9y0y", "eventType": "公司动态",
+        "requiredBodyMarkers": ("数智化运营平台与东莞普莱信智能技术有限公司成功合作", "半导体设备"),
+        "scopeNote": "泛微称，东莞普莱信智能技术有限公司将使用其平台开展内部管理协作。原文未披露合同金额、实施进度或验收结果。",
     },
     "lindingjiangsu": {
         "company": "霖鼎光学", "sector": "智能制造",
@@ -472,10 +491,10 @@ def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
         return {"status": "held", "reason": "reviewed_document_spec_drift"}
     entry = reviewed[0]
     sanitized = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", html)
-    # The adviser and newspaper need inert literals for their publication dates.
+    # Selected documents require inert metadata to verify their publication dates.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
-        entry, html if policy["parser"] in {"deheheng", "jrtzb"} else sanitized,
+        entry, html if policy["parser"] in {"deheheng", "jrtzb", "weaver-plx"} else sanitized,
         attachment_sha256=attachment_sha256)
     if checked.get("status") == "attachment-unverified":
         return {"status": "held", "reason": "reviewed_document_attachment_unverified"}
@@ -500,8 +519,11 @@ def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
         if (raw_title != title or not all(evidence.compact(marker) in evidence.compact(body)
                                          for marker in entry["markers"])):
             return {"status": "held", "reason": "reviewed_document_scope_unverified"}
-    elif policy["parser"] == "sina-mobile":
-        title, stamp, body = evidence.final_cohort_fields("sina-mobile", sanitized)
+    elif policy["parser"] in {"sina-mobile", "top-leading"}:
+        title, stamp, body = evidence.final_cohort_fields(policy["parser"], sanitized)
+        if policy["parser"] == "top-leading" and (
+                (title,) != entry["markers"] or policy["origin"] not in body):
+            return {"status": "held", "reason": "reviewed_document_scope_unverified"}
     elif policy["parser"] in evidence.SEMICONDUCTOR_REPORTS:
         title, stamp, body = evidence.semiconductor_report_fields(policy["parser"], sanitized)
     elif policy["parser"] == "chinaventure":
@@ -531,7 +553,8 @@ def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
 
 
 def _reviewed_grade(policy):
-    if policy["parser"] not in {"stcsm-project", "rhinoforge-release", "sh-manufacturing", "tongwei-conference"}:
+    if policy["parser"] not in {"stcsm-project", "rhinoforge-release", "sh-manufacturing",
+                                "tongwei-conference", "top-leading"}:
         return "C"
     from tools.source_evidence import classify_source_evidence
     return classify_source_evidence(level=policy["level"], platform=policy["platform"],
@@ -550,6 +573,7 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         if checked.get("attachmentSha256") != STCSM_DIGEST:
             raise ValueError("unverified-project-attachment")
     relation_label = {
+        "supplier_report": "该页面为管理软件供应商的合作报道，",
         "project_notice": "该页面为立项通知，",
         "public_notice": "该页面为主管部门公示，",
         "organizer_report": "该页面为峰会回顾，",
@@ -561,10 +585,14 @@ def _make_reviewed_document_article(spec, checked, observed_at):
         "university_participant_report": "该页面为高校参与方报道，",
         "transaction_adviser_report": "该页面为交易法律顾问报道，",
         "investor_visit_report": "该页面为投资方调研报道，",
+        "issuer_technical_article": "刊发技术文章。",
     }[policy["relation"]]
-    summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
-               + relation_label
-               + "保留原刊发日期及来源，不构成独立融资事件确认，详情见原文。")
+    if policy["relation"] == "issuer_technical_article":
+        summary = policy["name"] + relation_label
+    else:
+        summary = (f"{policy['name']}发布与{spec['company']}有关的公开报道。"
+                   + relation_label
+                   + "保留原刊发日期及来源，不构成独立融资事件确认，详情见原文。")
     if policy.get("scopeNote"):
         summary += policy["scopeNote"]
     event_type, importance = infer_event_type(checked["title"], summary,
@@ -805,6 +833,14 @@ This is a source/identity invariant; it does not confirm financing assertions.
         kind, family = spec["kind"], spec["family"]
         if family == "reviewed-document":
             policy = _document_policy(spec)
+            if (policy["parser"] == "top-leading"
+                    and article.get("title") != "MCU分选设备厂家在多应用场景芯片生产中的优势！"):
+                return False
+            if policy["parser"] == "weaver-plx":
+                from tools.audit_prelisting_direct_evidence import WEAVER_BODY_SHA256
+                if (article.get("title") != "泛微携手东莞普莱信智能技术有限公司"
+                        or evidence.get("bodySha256") != WEAVER_BODY_SHA256):
+                    return False
             if policy["parser"] == "stcsm-project":
                 from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
                 if evidence.get("attachmentSha256") != STCSM_DIGEST:

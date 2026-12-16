@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 45 reviewed
+`config/prelisting_direct_sources.json` enables 47 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Forty-four routes can yield dated news articles; DeepSeek's
+profile registry. Forty-six routes can yield dated news articles. DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,7 +84,7 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Twenty-nine time-limited document routes for twenty-eight companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Thirty-one time-limited document routes for thirty companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -168,6 +168,25 @@ do not establish financing or Gold events.
   The [original report](https://m.21jingji.com/article/20261129/herald/8a7696c6fa09a51df27999c75c3a0139.html)
   describes the November 25 opening in Neijiang. The figure refers to overall
   project scale. Grade C, through January 13, 2027.
+
+### December 16 review of two fixed publications
+
+[诺顶智能](https://www.top-leading.com/newsinfo-296.html) published a technical
+explanation of MCU handling and sorting on December 11. The headline does
+not name the issuer. Require the full company name within the article body
+and the passage explaining which functions depend on the test system.
+Grade B, corroboration, 公司动态. This provides technical context only.
+The last eligible day is January 25, 2027.
+
+The candidate binds only the [December 14 supplier report](https://www.weaver.com.cn/subpage/aboutus/news/32594.html).
+泛微 reports a management software collaboration with 东莞普莱信智能技术有限公司.
+The evidence covers the supplier's statement only. It establishes no equipment
+order, financing, contract amount or completed implementation. Grade C,
+corroboration, 公司动态. The last eligible date is January 28, 2027.
+The visible date and headline must match the publisher's structured metadata.
+The exact URL, publisher, customer and scoped body digest must also match.
+Page views and neighboring articles are excluded. Any change to the reviewed
+body requires fresh review. Both documents require a separate editorial decision.
 
 ### December 15 review of seven individual documents
 
