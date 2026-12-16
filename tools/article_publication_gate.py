@@ -321,6 +321,13 @@ _NAVIGATION_PATHS = {
     "alibaba.com": {"", "index.html", "catalogs"},
     "xinhuanet.com": {"", "index.htm", "index.html", "xhsxw.htm"},
 }
+# Broker numbers are positional in the watchlist. Bind only the observed
+# landing pages to their actual hosts, even if the broker order changes.
+_BROKER_LANDING_PAGES = {
+    "www.cs.ecitic.com": {"newsite", "newsite/index.html"},
+    "www.htsc.com.cn": {"", "index.html"},
+    "www.htsc.com": {"site-services"},
+}
 
 
 def is_known_source_navigation(source_id: Any, url: Any) -> bool:
@@ -330,14 +337,21 @@ def is_known_source_navigation(source_id: Any, url: Any) -> bool:
     Unknown routes, including real dated articles, remain subject to existing
     publication rules rather than being accepted or rejected by this guard.
     """
-    family = _NAVIGATION_SOURCE_FAMILIES.get(str(source_id or ""))
-    if family is None:
+    source_id = str(source_id or "")
+    family = _NAVIGATION_SOURCE_FAMILIES.get(source_id)
+    broker = source_id.startswith("innovation-listing-primary-broker-")
+    if family is None and not broker:
         return False
     try:
         parsed = urlsplit(str(url or ""))
         host = (parsed.hostname or "").lower().rstrip(".")
     except ValueError:
         return False
+    if broker:
+        return (
+            parsed.scheme in {"http", "https"}
+            and parsed.path.strip("/").casefold() in _BROKER_LANDING_PAGES.get(host, ())
+        )
     return (
         parsed.scheme in {"http", "https"}
         and (host == family or host.endswith("." + family))

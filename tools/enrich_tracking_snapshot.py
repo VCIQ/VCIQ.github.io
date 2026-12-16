@@ -17,14 +17,17 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 
 try:
     from . import crawl_with_tracking as tracking
+    from .generic_web_sources import registrable_domain
     from . import prelisting_direct_sources as prelisting
     from . import social_reviewed_publications as social_publications
     from . import tracking_taxonomy as taxonomy
 except ImportError:
     import crawl_with_tracking as tracking
+    from generic_web_sources import registrable_domain
     import prelisting_direct_sources as prelisting
     import social_reviewed_publications as social_publications
     import tracking_taxonomy as taxonomy
@@ -237,6 +240,53 @@ def assign_track_slugs(
     }
 
 
+# Shared hosts do not identify the publisher of a particular post or release.
+_SHARED_HOSTS = {
+    "news.google.com", "mp.weixin.qq.com", "x.com", "twitter.com", "toutiao.com",
+    "github.com", "arxiv.org", "huggingface.co", "prnewswire.com", "businesswire.com",
+}
+_PUBLISHER_ALIASES = {
+    "blog.google": "google.com", "deepmind.google": "google.com",
+    "sina.cn": "sina.com.cn", "htsc.com.cn": "htsc.com", "ecitic.com": "citics.com",
+}
+
+
+def _publisher_group(url: str) -> str:
+    """Estimate a publishing domain, without asserting independent corroboration."""
+    try:
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").casefold().strip(".")
+    except ValueError:
+        return ""
+    if parsed.scheme not in {"http", "https"} or "." not in host:
+        return ""
+    if any(host == item or host.endswith("." + item) for item in _SHARED_HOSTS):
+        return ""
+    domain = registrable_domain(host)
+    if domain in {"gov.cn", "edu.cn", "org.cn", "co.za"}:
+        domain = ".".join(host.split(".")[-3:])
+    return _PUBLISHER_ALIASES.get(domain, domain)
+
+
+def _discovery_metrics(statuses: list[dict[str, Any]], expected_ids: set[str]) -> dict[str, Any]:
+    """Only combine complete, same-run receipts. Missing counts are not zero."""
+    fields = ("candidateCount", "publishedCount", "duplicateCount", "droppedCount", "withheldCount")
+    attempts = {clean(row.get("lastAttemptAt"), 60) for row in statuses}
+    complete = (
+        len(statuses) == len(expected_ids)
+        and {row.get("id") for row in statuses} == expected_ids
+        and len(attempts) == 1 and "" not in attempts
+        and all(type(row.get(key)) is int and row[key] >= 0
+                for row in statuses for key in fields)
+    )
+    return {
+        "discoveryMetricsComplete": complete,
+        "discoveryAttemptAt": next(iter(attempts)) if complete else None,
+        "candidateMetricEstimated": any(row.get("candidateMetricEstimated") for row in statuses),
+        **{key: sum(row[key] for row in statuses) if complete else None for key in fields},
+    }
+
+
 def build_coverage(
     payload: dict[str, Any], tracks: list[dict[str, Any]], counts: dict[str, int]
 ) -> dict[str, dict[str, Any]]:
@@ -271,14 +321,13 @@ def build_coverage(
             for article in articles
             if slug in article.get("trackSlugs", [])
         ]
-        source_count = len(
-            {
-                clean(article.get("source", {}).get("url"), 500)
-                for article in track_articles
-                if isinstance(article.get("source"), dict)
-                and clean(article.get("source", {}).get("url"), 500)
-            }
-        )
+        urls = [
+            str(article["source"].get("url") or "").strip()
+            for article in track_articles if isinstance(article.get("source"), dict)
+        ]
+        groups = [group for url in urls if (group := _publisher_group(url))]
+        publisher_groups = len(set(groups))
+        metrics = _discovery_metrics(relevant_statuses, expected_ids)
 
         route_count = len(expected_ids)
         if completed == 0:
@@ -292,11 +341,11 @@ def build_coverage(
         elif matched > 0 and failed == 0:
             status = "ready"
             label = "已完成"
-            message = f"{route_count} 路发现均已尝试，当前匹配 {matched} 条公开事件。"
+            message = f"{route_count} 路发现均已尝试，当前快照跨来源匹配 {matched} 条资料。"
         elif matched > 0:
             status = "partial"
             label = "部分可用"
-            message = f"已匹配 {matched} 条事件，但有 {failed} 路来源失败。"
+            message = f"当前快照匹配 {matched} 条资料，但有 {failed} 路来源失败。"
         elif failed == completed:
             status = "error"
             label = "爬取失败"
@@ -306,6 +355,10 @@ def build_coverage(
             label = "已运行但无命中"
             message = f"{route_count} 路发现均已尝试，但当前快照没有满足匹配条件的文章。"
 
+        if metrics["discoveryMetricsComplete"]:
+            message += (f"本轮赛道发现候选 {metrics['candidateCount']} 条，"
+                        f"发布 {metrics['publishedCount']} 条，重复 {metrics['duplicateCount']} 条，"
+                        f"淘汰 {metrics['droppedCount']} 条，暂缓 {metrics['withheldCount']} 条。")
         coverage[slug] = {
             "slug": slug,
             "name": track["name"],
@@ -317,9 +370,15 @@ def build_coverage(
             "failedSources": failed,
             "scanned": scanned,
             "accepted": accepted,
+            **metrics,
             "matchedArticles": matched,
             "backfilledArticles": backfilled,
-            "independentSources": source_count,
+            "distinctSourceUrls": len(set(urls) - {""}),
+            "publisherDomainGroups": publisher_groups,
+            "publisherUnresolvedArticles": len(track_articles) - len(groups),
+            # Numeric compatibility for readers of the legacy estimate.
+            "independentSources": publisher_groups,
+            "sourceCountBasis": "publisher-domain-estimate",
             "lastRun": generated_at,
             "message": message,
         }

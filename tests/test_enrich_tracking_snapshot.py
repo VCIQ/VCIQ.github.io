@@ -121,7 +121,12 @@ class TrackingSnapshotEnrichmentTests(unittest.TestCase):
         self.assertEqual(fusion["completedSources"], 4)
         self.assertEqual(fusion["matchedArticles"], 2)
         self.assertEqual(fusion["backfilledArticles"], 2)
-        self.assertEqual(fusion["independentSources"], 2)
+        self.assertEqual(fusion["distinctSourceUrls"], 2)
+        self.assertEqual(fusion["publisherDomainGroups"], 1)
+        self.assertEqual(fusion["independentSources"], 1)
+        self.assertEqual(fusion["sourceCountBasis"], "publisher-domain-estimate")
+        self.assertFalse(fusion["discoveryMetricsComplete"])
+        self.assertIsNone(fusion["publishedCount"])
         self.assertEqual(fusion["status"], "ready")
         self.assertEqual(
             enriched["trackingConfigHash"],
@@ -129,6 +134,43 @@ class TrackingSnapshotEnrichmentTests(unittest.TestCase):
                 enrichment.enabled_tracks(self.config)
             ),
         )
+
+    def test_publisher_groups_do_not_count_platforms_or_subdomains_as_independent(self):
+        urls = [
+            "https://newsroom.amd.com/announcement", "https://ir.amd.com/announcement",
+            "https://finance.sina.com.cn/1", "https://finance.sina.cn/2",
+            "https://www.other.com.cn/1", "https://www.other.com.cn/1",
+            "https://news.google.com/rss/articles/1", "https://x.com/a/status/123",
+            "https://[invalid", "",
+        ]
+        payload = {"articles": [{"sector": "新能源", "source": {"url": url}} for url in urls]}
+        row = enrichment.enrich(payload, self.config)["trackCoverage"]["energy"]
+        self.assertEqual(row["publisherDomainGroups"], 3)
+        self.assertEqual(row["publisherUnresolvedArticles"], 4)
+
+    def test_discovery_outcomes_are_separate_from_cross_source_matches(self):
+        statuses = [
+            dict(id=f"user-track-energy-{suffix}", status="ok", scanned=scanned,
+                 accepted=count, candidateCount=count, publishedCount=0, droppedCount=count,
+                 duplicateCount=0, withheldCount=0, lastAttemptAt="2026-12-16T03:17:41+00:00")
+            for suffix, scanned, count in (
+                ("bing", 0, 0), ("google-cn", 7, 7), ("google-us", 1, 1), ("toutiao", 18, 0)
+            )
+        ]
+        payload = {"sourceStatus": statuses, "articles": [{"sector": "新能源"}]}
+        def receipt():
+            return enrichment.enrich(payload, self.config)["trackCoverage"]["energy"]
+        row = receipt()
+        self.assertEqual((row["scanned"], row["accepted"], row["matchedArticles"]), (26, 8, 1))
+        self.assertTrue(row["discoveryMetricsComplete"])
+        self.assertEqual((row["candidateCount"], row["publishedCount"], row["droppedCount"]), (8, 0, 8))
+        statuses[1].update(droppedCount=1, publishedCount=3, duplicateCount=2, withheldCount=1)
+        row = receipt()
+        self.assertEqual((row["publishedCount"], row["duplicateCount"], row["withheldCount"]), (3, 2, 1))
+        statuses[0]["lastAttemptAt"] = "2026-12-15T03:17:41+00:00"
+        self.assertIsNone(receipt()["publishedCount"])
+        statuses.pop(0)
+        self.assertIsNone(receipt()["publishedCount"])
 
     def test_missing_source_status_is_reported_as_pending(self) -> None:
         payload = {
