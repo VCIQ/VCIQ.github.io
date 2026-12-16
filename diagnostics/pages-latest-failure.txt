@@ -1,0 +1,838 @@
+build	Build deployable Pages snapshot	﻿2026-12-16T22:23:41.3729320Z ##[group]Run npm run build:pages
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3729549Z ^[[36;1mnpm run build:pages^[[0m
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3759676Z shell: /usr/bin/bash -e {0}
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3759825Z env:
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3759986Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3760221Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3760459Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3760668Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3760885Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3761098Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3761288Z   NEXT_PUBLIC_QM_WORKSPACE_URL: 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.3761428Z ##[endgroup]
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.4423206Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.4423826Z > lize-road-one@0.1.0 prebuild:pages
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.4424173Z > npm run check:storage
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.4424311Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5066916Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5067515Z > lize-road-one@0.1.0 check:storage
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5067989Z > node scripts/check-storage-budget.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5068184Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400050Z {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400319Z   "passed": true,
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400494Z   "publicBytes": 47198644,
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400656Z   "maxPublicBytes": 80000000,
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400805Z   "fileCount": 236,
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5400935Z   "uniqueUploadedFiles": 3,
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401085Z   "duplicateUploads": [],
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401220Z   "largestFiles": [
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401348Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401499Z       "path": "data/source_health.json",
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401659Z       "bytes": 20547423
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401792Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5401904Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5402519Z       "path": "data/uploads/reports/doc-20260726-154653-2ohq-众信优游深度商业分析.docx",
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5402770Z       "bytes": 3375738
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5402892Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5403052Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5403196Z       "path": "data/research_event_ledger.json",
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5403836Z       "bytes": 3218650
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5403971Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404078Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404227Z       "path": "data/articles.json",
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404377Z       "bytes": 3043719
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404511Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404615Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404771Z       "path": "data/research_agent_snapshot.json",
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5404946Z       "bytes": 2861466
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5405096Z     }
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5405214Z   ],
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5405326Z   "errors": []
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5405466Z }
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5492224Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5492738Z > lize-road-one@0.1.0 build:pages
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5494982Z > npm run validate:pipeline && npm run validate:tracking && npm run validate:taxonomy && npm run validate:tracking-snapshot && npm run audit:technology-taxonomy && npm run audit:sector-quality && npm run audit:sector-normalization && npm run audit:canonical-sector-assignments && npm run audit:analysis-eligibility && npm run audit:track-semantic-rescue && npm run audit:source-track-relevance && npm run build:innovation-capital-feed && npm run build:search-index && npm run build:channel-update-archives && npm run check:person-research-agenda && npm run check:person-research-queue && node scripts/build-pages.mjs && npm run verify:tracking-pages && npm run audit:public-artifact && node scripts/validate-static-links.mjs && npm run check:homepage-performance && npm run check:route-performance
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.5496543Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.6129844Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.6130522Z > lize-road-one@0.1.0 validate:pipeline
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.6130827Z > python3 tools/run_pipeline.py check
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.6130945Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.6620560Z {"valid":true,"pipelineVersion":"automation-control-plane-v1","jobCount":10,"objectTypes":["technology","track","person","company"]}
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7428651Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7429630Z > lize-road-one@0.1.0 validate:tracking
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7430009Z > node scripts/validate-tracking-pages.mjs && npm run validate:tracking-entities
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7430218Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7694564Z Tracking configuration valid: 30 unique tracks, 30 enabled.
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7695292Z   /technology/ai/  <- AI / AGI
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7695800Z   /technology/robotics/  <- 机器人
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7696006Z   /technology/semiconductor/  <- 半导体
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7696318Z   /technology/energy/  <- 新能源
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7696639Z   /technology/biotech/  <- 生物科技
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7696905Z   /technology/quantum/  <- 量子计算
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7697082Z   /technology/space/  <- 商业航天
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7697237Z   /technology/web3/  <- Web3
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7698296Z   /technology/materials/  <- 新材料
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7698581Z   /technology/manufacturing/  <- 智能制造
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7698864Z   /technology/fusion/  <- 可控核聚变
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7699176Z   /technology/track-1ccjq49/  <- 风险投资
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7699509Z   /technology/track-1p8ob4k/  <- 新消费
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7699726Z   /technology/track-15shkgi/  <- 智能交通
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7699932Z   /technology/track-1hsv4v2/  <- 商业模式创新
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7700251Z   /technology/ai-2/  <- AI安全
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7700556Z   /technology/track-13l0ia6/  <- 心理学
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7700835Z   /technology/track-1wmwa8m/  <- 医疗科技
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7701171Z   /technology/ai-3/  <- AI智能终端
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7701511Z   /technology/ai-4/  <- AI网络通信
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7701745Z   /technology/ai-5/  <- AI语音
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7701912Z   /technology/ai-6/  <- AI影视
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7702208Z   /technology/geo/  <- GEO
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7702530Z   /technology/ai-7/  <- AI音乐创作与产业发展
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7702879Z   /technology/track-mcbl4/  <- 空天信息
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7703114Z   /technology/6g/  <- 6G
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7703510Z   /technology/track-23sb7b/  <- 人形机器人
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7703827Z   /technology/innovation-capital/  <- 科创资本
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7704172Z   /technology/track-jq5v2n/  <- 拟上市重点企业
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.7704483Z   /technology/track-6l9y0y/  <- 拟上市观察企业
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.8339384Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.8339966Z > lize-road-one@0.1.0 validate:tracking-entities
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.8340323Z > node --import tsx scripts/validate-zero-tracking-compounds.ts
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.8340491Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.8990644Z Tracking entity clean state valid: raw user_tracking.json contains zero compound people/companies.
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.9804591Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.9804924Z > lize-road-one@0.1.0 validate:taxonomy
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.9805389Z > node --import tsx scripts/validate-tracking-taxonomy.ts
+build	Build deployable Pages snapshot	2026-12-16T22:23:41.9805635Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1208100Z TRACKING_TAXONOMY_WARNING: company “3Chat.ai” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1209041Z TRACKING_TAXONOMY_WARNING: keyword “3D堆叠” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1209795Z TRACKING_TAXONOMY_WARNING: keyword “4D LiDAR” 同时属于 机器人、人形机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1210559Z TRACKING_TAXONOMY_WARNING: company “阿里云” 同时属于 半导体、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1211285Z TRACKING_TAXONOMY_WARNING: person “埃隆·马斯克” 同时属于 新能源、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1212018Z TRACKING_TAXONOMY_WARNING: person “埃隆·马斯克 @elonmusk” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1212746Z TRACKING_TAXONOMY_WARNING: company “艾利特机器人” 同时属于 科创资本、拟上市重点企业；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1213595Z TRACKING_TAXONOMY_WARNING: company “艾为电子” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1214310Z TRACKING_TAXONOMY_WARNING: keyword “安全AI 联盟” 同时属于 AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1215000Z TRACKING_TAXONOMY_WARNING: company “傲意科技” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1215731Z TRACKING_TAXONOMY_WARNING: keyword “北京太空算力创新中心” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1216429Z TRACKING_TAXONOMY_WARNING: company “博华资本” 同时属于 风险投资、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1217670Z TRACKING_TAXONOMY_WARNING: keyword “超大尺寸展开式辐冷翼” 同时属于 空天信息、商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1218391Z TRACKING_TAXONOMY_WARNING: keyword “超导量子” 同时属于 量子计算、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1219055Z TRACKING_TAXONOMY_WARNING: person “陈辰” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1219715Z TRACKING_TAXONOMY_WARNING: person “陈天桥” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1220401Z TRACKING_TAXONOMY_WARNING: company “澄凯基金” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1221094Z TRACKING_TAXONOMY_WARNING: company “初心资本” 同时属于 风险投资、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1221780Z TRACKING_TAXONOMY_WARNING: keyword “创业板” 同时属于 半导体、机器人、科创资本、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1222454Z TRACKING_TAXONOMY_WARNING: person “戴照恩” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1223134Z TRACKING_TAXONOMY_WARNING: keyword “蛋白质” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1223965Z TRACKING_TAXONOMY_WARNING: keyword “蛋白质设计” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1224870Z TRACKING_TAXONOMY_WARNING: company “德国电信” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1225545Z TRACKING_TAXONOMY_WARNING: company “德迅资本” 同时属于 风险投资、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1226207Z TRACKING_TAXONOMY_WARNING: keyword “低轨卫星” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1226901Z TRACKING_TAXONOMY_WARNING: keyword “低空经济” 同时属于 科创资本、空天信息、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1227616Z TRACKING_TAXONOMY_WARNING: keyword “电池材料” 同时属于 新材料、新能源、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1228304Z TRACKING_TAXONOMY_WARNING: company “电科星拓” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1228963Z TRACKING_TAXONOMY_WARNING: keyword “电子材料” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1229627Z TRACKING_TAXONOMY_WARNING: keyword “叠片技术” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1230517Z TRACKING_TAXONOMY_WARNING: company “鼎晖” 同时属于 半导体、风险投资、机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1231211Z TRACKING_TAXONOMY_WARNING: keyword “动力电池” 同时属于 新材料、新能源、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1231828Z TRACKING_TAXONOMY_WARNING: person “都大龙” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1232518Z TRACKING_TAXONOMY_WARNING: keyword “端侧 AI” 同时属于 半导体、机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1233193Z TRACKING_TAXONOMY_WARNING: keyword “多模态” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1233996Z TRACKING_TAXONOMY_WARNING: keyword “多芯光纤” 同时属于 风险投资、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1234610Z TRACKING_TAXONOMY_WARNING: company “法国电信” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1235240Z TRACKING_TAXONOMY_WARNING: keyword “仿星器” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1235871Z TRACKING_TAXONOMY_WARNING: company “蜂巢能源” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1236530Z TRACKING_TAXONOMY_WARNING: company “福晶科技” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1237420Z TRACKING_TAXONOMY_WARNING: keyword “辅导备案” 同时属于 半导体、机器人、科创资本、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1238074Z TRACKING_TAXONOMY_WARNING: person “甘戈” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1238694Z TRACKING_TAXONOMY_WARNING: company “高鹄资本” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1239331Z TRACKING_TAXONOMY_WARNING: keyword “高亮度LED” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1239978Z TRACKING_TAXONOMY_WARNING: company “高瓴” 同时属于 风险投资、科创资本；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1240600Z TRACKING_TAXONOMY_WARNING: keyword “高性能复材” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1241249Z TRACKING_TAXONOMY_WARNING: company “戈壁创投” 同时属于 风险投资、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1241871Z TRACKING_TAXONOMY_WARNING: keyword “工业自动化” 同时属于 智能制造、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1242698Z TRACKING_TAXONOMY_WARNING: keyword “光互连” 同时属于 半导体、机器人、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1243530Z TRACKING_TAXONOMY_WARNING: keyword “硅基负极” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1244165Z TRACKING_TAXONOMY_WARNING: company “轨道辰光” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1244803Z TRACKING_TAXONOMY_WARNING: company “国汽投资” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1245449Z TRACKING_TAXONOMY_WARNING: keyword “国星宇航” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1246114Z TRACKING_TAXONOMY_WARNING: company “海光信息” 同时属于 半导体、机器人、空天信息、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1246786Z TRACKING_TAXONOMY_WARNING: company “海天瑞声” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1247420Z TRACKING_TAXONOMY_WARNING: person “韩仲” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1248062Z TRACKING_TAXONOMY_WARNING: keyword “毫米波网络” 同时属于 6G、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1248716Z TRACKING_TAXONOMY_WARNING: keyword “合成生物” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1249524Z TRACKING_TAXONOMY_WARNING: keyword “合金” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1250131Z TRACKING_TAXONOMY_WARNING: company “合作法本信息” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1250800Z TRACKING_TAXONOMY_WARNING: company “河南鑫宇光科技股份有限公司” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1251451Z TRACKING_TAXONOMY_WARNING: company “胡瀚” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1252076Z TRACKING_TAXONOMY_WARNING: keyword “华龙一号” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1252755Z TRACKING_TAXONOMY_WARNING: company “华泰联合证券” 同时属于 半导体、机器人、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1253897Z TRACKING_TAXONOMY_WARNING: company “华芯半导体” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1254584Z TRACKING_TAXONOMY_WARNING: person “黄仁勋” 同时属于 风险投资、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1255250Z TRACKING_TAXONOMY_WARNING: keyword “混合固液电池” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1255919Z TRACKING_TAXONOMY_WARNING: keyword “肌体智能” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1256579Z TRACKING_TAXONOMY_WARNING: keyword “基因组” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1257215Z TRACKING_TAXONOMY_WARNING: keyword “激光数传” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1257863Z TRACKING_TAXONOMY_WARNING: keyword “集成电路” 同时属于 科创资本、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1258494Z TRACKING_TAXONOMY_WARNING: person “兼后市场业” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1258921Z TRACKING_TAXONOMY_WARNING: person “姜杰” 同时属于 商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1259292Z TRACKING_TAXONOMY_WARNING: company “今控科技” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1259666Z TRACKING_TAXONOMY_WARNING: company “晶泰科技” 同时属于 生物科技、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1260060Z TRACKING_TAXONOMY_WARNING: keyword “具身智能” 同时属于 科创资本、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1260663Z TRACKING_TAXONOMY_WARNING: company “开源中国” 同时属于 拟上市观察企业、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1261075Z TRACKING_TAXONOMY_WARNING: person “凯瑟琳·柯利” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1261477Z TRACKING_TAXONOMY_WARNING: keyword “科创板” 同时属于 风险投资、科创资本、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1261867Z TRACKING_TAXONOMY_WARNING: keyword “可复用火箭” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1262245Z TRACKING_TAXONOMY_WARNING: keyword “可回收火箭” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1262628Z TRACKING_TAXONOMY_WARNING: keyword “空芯光纤” 同时属于 风险投资、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1263011Z TRACKING_TAXONOMY_WARNING: company “蓝点触控” 同时属于 机器人、拟上市重点企业；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1263611Z TRACKING_TAXONOMY_WARNING: company “蓝箭航天” 同时属于 商业航天、新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1264253Z TRACKING_TAXONOMY_WARNING: keyword “蓝绿光半导体激光管” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1264945Z TRACKING_TAXONOMY_WARNING: company “冷辰科技” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1265652Z TRACKING_TAXONOMY_WARNING: person “李飞飞” 同时属于 半导体、机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1266434Z TRACKING_TAXONOMY_WARNING: person “李书海” 同时属于 风险投资、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1267216Z TRACKING_TAXONOMY_WARNING: person “李泽湘” 同时属于 机器人、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1268022Z TRACKING_TAXONOMY_WARNING: company “利普思” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1268837Z TRACKING_TAXONOMY_WARNING: person “梁文锋” 同时属于 半导体、机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1269616Z TRACKING_TAXONOMY_WARNING: company “灵睿智芯” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1270330Z TRACKING_TAXONOMY_WARNING: person “刘燮” 同时属于 商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1270921Z TRACKING_TAXONOMY_WARNING: person “刘洋” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1271705Z TRACKING_TAXONOMY_WARNING: keyword “硫化物电解质” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1272415Z TRACKING_TAXONOMY_WARNING: person “楼天城” 同时属于 半导体、机器人、智能交通、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1273083Z TRACKING_TAXONOMY_WARNING: keyword “轮融资” 同时属于 风险投资、商业航天、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1273897Z TRACKING_TAXONOMY_WARNING: person “马克·扎克伯格” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1274652Z TRACKING_TAXONOMY_WARNING: person “马斯克” 同时属于 6G、半导体、风险投资、机器人、商业航天、商业模式创新、新能源、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1275347Z TRACKING_TAXONOMY_WARNING: company “蚂蚁集团” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1276015Z TRACKING_TAXONOMY_WARNING: company “曼孚科技” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1276682Z TRACKING_TAXONOMY_WARNING: company “美国高意集团” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1277408Z TRACKING_TAXONOMY_WARNING: company “美团” 同时属于 风险投资、机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1278313Z TRACKING_TAXONOMY_WARNING: person “牟宇” 同时属于 商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1279012Z TRACKING_TAXONOMY_WARNING: keyword “脑机接口” 同时属于 半导体、机器人、科创资本、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1279666Z TRACKING_TAXONOMY_WARNING: company “宁德时代” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1280055Z TRACKING_TAXONOMY_WARNING: company “朋熙半导体” 同时属于 半导体、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1280751Z TRACKING_TAXONOMY_WARNING: person “彭军” 同时属于 半导体、机器人、智能交通、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1281347Z TRACKING_TAXONOMY_WARNING: person “彭宗阳” 同时属于 商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1282029Z TRACKING_TAXONOMY_WARNING: keyword “麒麟2026” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1282763Z TRACKING_TAXONOMY_WARNING: keyword “千帆极轨19组卫星” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1289868Z TRACKING_TAXONOMY_WARNING: keyword “强化学习” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1290798Z TRACKING_TAXONOMY_WARNING: keyword “青稞” 同时属于 半导体、科创资本、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1291204Z TRACKING_TAXONOMY_WARNING: company “泉镓半导体” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1291582Z TRACKING_TAXONOMY_WARNING: company “泉镓科技” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1291985Z TRACKING_TAXONOMY_WARNING: keyword “人工智能驱动的科学研究” 同时属于 机器人、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1292381Z TRACKING_TAXONOMY_WARNING: keyword “人类基因组” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1292789Z TRACKING_TAXONOMY_WARNING: keyword “人形机器人” 同时属于 人形机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1293214Z TRACKING_TAXONOMY_WARNING: company “日本GRANOPT” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1294051Z TRACKING_TAXONOMY_WARNING: company “瑞财经” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1294669Z TRACKING_TAXONOMY_WARNING: company “睿普康” 同时属于 半导体、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1298182Z TRACKING_TAXONOMY_WARNING: company “森一量子” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1298568Z TRACKING_TAXONOMY_WARNING: company “上海超导” 同时属于 半导体、风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1298959Z TRACKING_TAXONOMY_WARNING: company “上海纽酷三言科技有限公司” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1299385Z TRACKING_TAXONOMY_WARNING: company “上海生研生命科学有限公司” 同时属于 机器人、生物科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1299788Z TRACKING_TAXONOMY_WARNING: company “上海新微资本” 同时属于 半导体、风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1300163Z TRACKING_TAXONOMY_WARNING: person “邵栎瑾” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1300543Z TRACKING_TAXONOMY_WARNING: person “邵宗有” 同时属于 机器人、空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1300913Z TRACKING_TAXONOMY_WARNING: company “深创投” 同时属于 风险投资、科创资本；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1301314Z TRACKING_TAXONOMY_WARNING: company “深信服” 同时属于 AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1301812Z TRACKING_TAXONOMY_WARNING: keyword “神经算子” 同时属于 生物科技、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1302191Z TRACKING_TAXONOMY_WARNING: keyword “生物基材料” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1302587Z TRACKING_TAXONOMY_WARNING: keyword “绳驱柔性机器人” 同时属于 风险投资、机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1302979Z TRACKING_TAXONOMY_WARNING: company “世纪金源” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1303503Z TRACKING_TAXONOMY_WARNING: keyword “世界模型” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1304101Z TRACKING_TAXONOMY_WARNING: company “视启未来” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1304781Z TRACKING_TAXONOMY_WARNING: keyword “数据中心” 同时属于 风险投资、新材料、AI安全、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1305431Z TRACKING_TAXONOMY_WARNING: keyword “数控系统” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1306082Z TRACKING_TAXONOMY_WARNING: company “数字光芯” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1306892Z TRACKING_TAXONOMY_WARNING: keyword “水导激光” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1307350Z TRACKING_TAXONOMY_WARNING: company “水木清华校友种子基金” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1307750Z TRACKING_TAXONOMY_WARNING: company “思灵机器人” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1308121Z TRACKING_TAXONOMY_WARNING: person “孙洪军” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1308487Z TRACKING_TAXONOMY_WARNING: company “台积电” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1308868Z TRACKING_TAXONOMY_WARNING: keyword “太空触觉感知” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1309255Z TRACKING_TAXONOMY_WARNING: keyword “太空光伏” 同时属于 半导体、机器人、商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1309665Z TRACKING_TAXONOMY_WARNING: keyword “太空算力” 同时属于 半导体、机器人、空天信息、商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1310066Z TRACKING_TAXONOMY_WARNING: keyword “太空算力 NQI” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1310503Z TRACKING_TAXONOMY_WARNING: keyword “太空云” 同时属于 机器人、空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1311034Z TRACKING_TAXONOMY_WARNING: keyword “太空智能自主决策” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1311450Z TRACKING_TAXONOMY_WARNING: keyword “钛媒体官方网站” 同时属于 风险投资、生物科技、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1311845Z TRACKING_TAXONOMY_WARNING: person “谭平” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1312241Z TRACKING_TAXONOMY_WARNING: person “陶滨江” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1312626Z TRACKING_TAXONOMY_WARNING: person “陶彦博” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1313054Z TRACKING_TAXONOMY_WARNING: person “陶哲轩” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1313645Z TRACKING_TAXONOMY_WARNING: company “特斯拉” 同时属于 机器人、智能制造、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1314055Z TRACKING_TAXONOMY_WARNING: company “腾景科技” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1314640Z TRACKING_TAXONOMY_WARNING: company “腾讯控股” 同时属于 机器人、生物科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1315089Z TRACKING_TAXONOMY_WARNING: company “天府爱瑞无线科技(成都)有限公司” 同时属于 商业航天、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1315515Z TRACKING_TAXONOMY_WARNING: keyword “天基世界模型” 同时属于 风险投资、科创资本、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1315935Z TRACKING_TAXONOMY_WARNING: company “天衢星通” 同时属于 半导体、空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1316328Z TRACKING_TAXONOMY_WARNING: person “土耳其” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1316747Z TRACKING_TAXONOMY_WARNING: keyword “万瓦级液冷流体回路” 同时属于 空天信息、商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1317164Z TRACKING_TAXONOMY_WARNING: person “王慧文” 同时属于 风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1317567Z TRACKING_TAXONOMY_WARNING: person “王兴兴” 同时属于 人形机器人、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1318072Z TRACKING_TAXONOMY_WARNING: company “微步” 同时属于 机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1318666Z TRACKING_TAXONOMY_WARNING: company “微光科技” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1319068Z TRACKING_TAXONOMY_WARNING: company “微软” 同时属于 半导体、AI智能终端、GEO；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1319558Z TRACKING_TAXONOMY_WARNING: keyword “卫星互联网” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1319959Z TRACKING_TAXONOMY_WARNING: company “蔚蓝支点” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1320440Z TRACKING_TAXONOMY_WARNING: company “无聊公司” 同时属于 商业模式创新、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1320892Z TRACKING_TAXONOMY_WARNING: keyword “无人配送车” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1321337Z TRACKING_TAXONOMY_WARNING: company “无涯智远” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1321828Z TRACKING_TAXONOMY_WARNING: keyword “物联网” 同时属于 半导体、科创资本；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1322220Z TRACKING_TAXONOMY_WARNING: keyword “先进封装” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1322830Z TRACKING_TAXONOMY_WARNING: company “祥峰投资” 同时属于 半导体、风险投资、机器人、智能制造、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1323321Z TRACKING_TAXONOMY_WARNING: company “小米集团” 同时属于 半导体、机器人、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1323895Z TRACKING_TAXONOMY_WARNING: company “肖裕炜” 同时属于 AI / AGI、AI语音、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1324388Z TRACKING_TAXONOMY_WARNING: company “新石器” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1324816Z TRACKING_TAXONOMY_WARNING: keyword “新型储能” 同时属于 科创资本、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1325321Z TRACKING_TAXONOMY_WARNING: company “星河动力” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1325843Z TRACKING_TAXONOMY_WARNING: keyword “星间激光通信” 同时属于 半导体、机器人、空天信息、商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1326257Z TRACKING_TAXONOMY_WARNING: keyword “星链” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1326743Z TRACKING_TAXONOMY_WARNING: company “星拓微” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1327415Z TRACKING_TAXONOMY_WARNING: company “岩超聚能” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1327809Z TRACKING_TAXONOMY_WARNING: company “炎和科技” 同时属于 商业航天、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1328302Z TRACKING_TAXONOMY_WARNING: person “杨传辉” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1328696Z TRACKING_TAXONOMY_WARNING: person “杨红新” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1329182Z TRACKING_TAXONOMY_WARNING: person “杨红新判断” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1329648Z TRACKING_TAXONOMY_WARNING: person “杨红新应邀” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1330039Z TRACKING_TAXONOMY_WARNING: person “杨彦伟” 同时属于 AI网络通信、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1330524Z TRACKING_TAXONOMY_WARNING: keyword “氧化镓衬底” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1330913Z TRACKING_TAXONOMY_WARNING: keyword “氧化镓外延” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1331521Z TRACKING_TAXONOMY_WARNING: keyword “液冷服务器” 同时属于 半导体、科创资本、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1332024Z TRACKING_TAXONOMY_WARNING: keyword “一苇宇航” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1332430Z TRACKING_TAXONOMY_WARNING: company “一苇宇航” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1332912Z TRACKING_TAXONOMY_WARNING: company “亿优威光” 同时属于 半导体、机器人、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1333477Z TRACKING_TAXONOMY_WARNING: company “毅达资本” 同时属于 半导体、风险投资、机器人、商业航天、智能制造、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1334187Z TRACKING_TAXONOMY_WARNING: company “英汉思动力” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1334644Z TRACKING_TAXONOMY_WARNING: company “英伟达” 同时属于 生物科技、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1335141Z TRACKING_TAXONOMY_WARNING: keyword “有机高温超导” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1335586Z TRACKING_TAXONOMY_WARNING: company “宇树” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1336050Z TRACKING_TAXONOMY_WARNING: company “宇树科技” 同时属于 人形机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1336660Z TRACKING_TAXONOMY_WARNING: company “宇算星河” 同时属于 机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1337055Z TRACKING_TAXONOMY_WARNING: company “钰泰半导体” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1337547Z TRACKING_TAXONOMY_WARNING: company “原壤智能” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1338058Z TRACKING_TAXONOMY_WARNING: company “原子芯光” 同时属于 半导体、机器人、量子计算、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1338526Z TRACKING_TAXONOMY_WARNING: company “粤科金融集团” 同时属于 半导体、风险投资、机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1339022Z TRACKING_TAXONOMY_WARNING: company “云岫资本” 同时属于 风险投资、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1339415Z TRACKING_TAXONOMY_WARNING: person “战略采购副” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1339904Z TRACKING_TAXONOMY_WARNING: company “章鱼动力” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1340533Z TRACKING_TAXONOMY_WARNING: keyword “之江实验室” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1340934Z TRACKING_TAXONOMY_WARNING: company “致卓光电” 同时属于 新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1341423Z TRACKING_TAXONOMY_WARNING: company “智能知识” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1341801Z TRACKING_TAXONOMY_WARNING: company “智元” 同时属于 机器人、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1342334Z TRACKING_TAXONOMY_WARNING: company “中关村科学城基金” 同时属于 风险投资、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1342866Z TRACKING_TAXONOMY_WARNING: company “中国信息通信研究院” 同时属于 风险投资、机器人、生物科技、新能源、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1343302Z TRACKING_TAXONOMY_WARNING: company “中科密位” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1343850Z TRACKING_TAXONOMY_WARNING: keyword “中科卫星” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1344314Z TRACKING_TAXONOMY_WARNING: keyword “中科西光卫星” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1345521Z TRACKING_TAXONOMY_WARNING: company “中科星云” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1345896Z TRACKING_TAXONOMY_WARNING: company “中信建投证券” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1346427Z TRACKING_TAXONOMY_WARNING: company “中信建投证券股份有限公司” 同时属于 半导体、机器人、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1346835Z TRACKING_TAXONOMY_WARNING: keyword “中性原子量子计算” 同时属于 半导体、机器人、量子计算；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1347295Z TRACKING_TAXONOMY_WARNING: company “中移” 同时属于 风险投资、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1347674Z TRACKING_TAXONOMY_WARNING: company “重眸科技” 同时属于 商业航天、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1348124Z TRACKING_TAXONOMY_WARNING: person “周鸿祎” 同时属于 风险投资、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1348498Z TRACKING_TAXONOMY_WARNING: person “朱瀚琦” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1348990Z TRACKING_TAXONOMY_WARNING: keyword “朱雀二号改进型遥七运载火箭” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1349490Z TRACKING_TAXONOMY_WARNING: keyword “朱雀三号” 同时属于 商业航天、新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1349866Z TRACKING_TAXONOMY_WARNING: company “紫微科技” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1350317Z TRACKING_TAXONOMY_WARNING: keyword “自动驾驶” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1350695Z TRACKING_TAXONOMY_WARNING: keyword “自主湿实验室” 同时属于 机器人、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1351184Z TRACKING_TAXONOMY_WARNING: person “Adam White” 同时属于 半导体、新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1351583Z TRACKING_TAXONOMY_WARNING: keyword “AI 黑灯实验室” 同时属于 机器人、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1352052Z TRACKING_TAXONOMY_WARNING: keyword “AI 交互吊坠” 同时属于 AI语音、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1352510Z TRACKING_TAXONOMY_WARNING: keyword “AI 生物公司” 同时属于 生物科技、新材料、医疗科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1353071Z TRACKING_TAXONOMY_WARNING: keyword “AI 随访” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1353768Z TRACKING_TAXONOMY_WARNING: keyword “AI 智能体” 同时属于 半导体、机器人、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1354359Z TRACKING_TAXONOMY_WARNING: keyword “AI agent” 同时属于 半导体、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1354904Z TRACKING_TAXONOMY_WARNING: keyword “AI Data” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1355689Z TRACKING_TAXONOMY_WARNING: keyword “AI for Science” 同时属于 生物科技、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1356372Z TRACKING_TAXONOMY_WARNING: keyword “AI4M” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1357033Z TRACKING_TAXONOMY_WARNING: keyword “AI4S” 同时属于 风险投资、生物科技、新材料、新能源、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1357695Z TRACKING_TAXONOMY_WARNING: keyword “AI评测与合成数据” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1358332Z TRACKING_TAXONOMY_WARNING: keyword “AI数据” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1358989Z TRACKING_TAXONOMY_WARNING: keyword “AIFW” 同时属于 半导体、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1359844Z TRACKING_TAXONOMY_WARNING: keyword “AIRSAT05/08” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1360584Z TRACKING_TAXONOMY_WARNING: company “Aliya Capital Partners” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1361326Z TRACKING_TAXONOMY_WARNING: keyword “AlphaFold 数据库” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1362021Z TRACKING_TAXONOMY_WARNING: keyword “AlphaGenome” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1362772Z TRACKING_TAXONOMY_WARNING: keyword “AlphaGenome Atlas” 同时属于 生物科技、新材料、医疗科技、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1363648Z TRACKING_TAXONOMY_WARNING: keyword “AlphaMissense” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1364344Z TRACKING_TAXONOMY_WARNING: company “Amazon” 同时属于 半导体、机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1365145Z TRACKING_TAXONOMY_WARNING: person “Anne O'Donnell-Luria” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1365723Z TRACKING_TAXONOMY_WARNING: company “Anthropic” 同时属于 半导体、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1366179Z TRACKING_TAXONOMY_WARNING: person “Anthropic @AnthropicAI” 同时属于 AI / AGI、Web3；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1366607Z TRACKING_TAXONOMY_WARNING: keyword “ARTEX” 同时属于 半导体、机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1367020Z TRACKING_TAXONOMY_WARNING: company “Artisan Partners” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1367419Z TRACKING_TAXONOMY_WARNING: company “ASML” 同时属于 新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1367804Z TRACKING_TAXONOMY_WARNING: keyword “Astra SR200” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1368197Z TRACKING_TAXONOMY_WARNING: keyword “Atlas” 同时属于 生物科技、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1368623Z TRACKING_TAXONOMY_WARNING: company “Atreides Management” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1369041Z TRACKING_TAXONOMY_WARNING: keyword “B5G” 同时属于 6G、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1369533Z TRACKING_TAXONOMY_WARNING: keyword “BasePortTM” 同时属于 商业航天、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1369967Z TRACKING_TAXONOMY_WARNING: company “Battery Ventures” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1370390Z TRACKING_TAXONOMY_WARNING: person “Ben Lehner” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1370799Z TRACKING_TAXONOMY_WARNING: person “Bill Ford” 同时属于 可控核聚变、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1371197Z TRACKING_TAXONOMY_WARNING: keyword “Blue AI” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1371595Z TRACKING_TAXONOMY_WARNING: company “Broad 研究所” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1372080Z TRACKING_TAXONOMY_WARNING: person “Catalog Founders Jensen Huang” 同时属于 半导体、生物科技、AI / AGI、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1372544Z TRACKING_TAXONOMY_WARNING: keyword “Cerebras” 同时属于 半导体、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1373058Z TRACKING_TAXONOMY_WARNING: person “Chris A. Malachowsky” 同时属于 生物科技、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1374452Z TRACKING_TAXONOMY_WARNING: company “Circle” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1375103Z TRACKING_TAXONOMY_WARNING: company “Coinbase” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1375833Z TRACKING_TAXONOMY_WARNING: company “Commonwealth Fusion Systems” 同时属于 可控核聚变、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1376536Z TRACKING_TAXONOMY_WARNING: company “Copula Lab” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1377174Z TRACKING_TAXONOMY_WARNING: keyword “Coral NPU” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1377816Z TRACKING_TAXONOMY_WARNING: keyword “CXL Switch” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1378439Z TRACKING_TAXONOMY_WARNING: keyword “CXL.mem” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1379095Z TRACKING_TAXONOMY_WARNING: company “cyber • Fund” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1379867Z TRACKING_TAXONOMY_WARNING: keyword “D-PathAI” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1380615Z TRACKING_TAXONOMY_WARNING: person “Dario Amodei @AnthropicAI” 同时属于 半导体、生物科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1381340Z TRACKING_TAXONOMY_WARNING: person “Dawn Song” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1381984Z TRACKING_TAXONOMY_WARNING: keyword “DDR5” 同时属于 新材料、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1382650Z TRACKING_TAXONOMY_WARNING: company “DeepSeek” 同时属于 量子计算、拟上市重点企业、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1383561Z TRACKING_TAXONOMY_WARNING: keyword “DeepSeek-V4-Flash-Vision-Exp” 同时属于 生物科技、AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1384318Z TRACKING_TAXONOMY_WARNING: person “Demis Hassabis” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1384973Z TRACKING_TAXONOMY_WARNING: keyword “DFB” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1385632Z TRACKING_TAXONOMY_WARNING: company “Diagonal Capital” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1386272Z TRACKING_TAXONOMY_WARNING: keyword “DRAM” 同时属于 半导体、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1386928Z TRACKING_TAXONOMY_WARNING: keyword “Dubai Loop” 同时属于 商业模式创新、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1387576Z TRACKING_TAXONOMY_WARNING: keyword “Electron” 同时属于 商业航天、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1388206Z TRACKING_TAXONOMY_WARNING: company “EMAG” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1388838Z TRACKING_TAXONOMY_WARNING: keyword “ESG” 同时属于 半导体、机器人、科创资本、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1389461Z TRACKING_TAXONOMY_WARNING: keyword “EUV光源” 同时属于 半导体、机器人、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1390139Z TRACKING_TAXONOMY_WARNING: keyword “Falcon 9” 同时属于 商业航天、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1390915Z TRACKING_TAXONOMY_WARNING: keyword “FCC” 同时属于 风险投资、商业航天、Web3；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1391548Z TRACKING_TAXONOMY_WARNING: keyword “Flocks” 同时属于 机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1392163Z TRACKING_TAXONOMY_WARNING: keyword “Ga2O3” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1392783Z TRACKING_TAXONOMY_WARNING: company “Google” 同时属于 AI智能终端、GEO；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1393647Z TRACKING_TAXONOMY_WARNING: person “Google DeepMind @GoogleDeepMind” 同时属于 机器人、新能源、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1394421Z TRACKING_TAXONOMY_WARNING: keyword “GoogleDeepMind” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1395111Z TRACKING_TAXONOMY_WARNING: keyword “GP-XPU 架构” 同时属于 半导体、机器人、科创资本；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1395743Z TRACKING_TAXONOMY_WARNING: keyword “GPU” 同时属于 新材料、医疗科技、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1396378Z TRACKING_TAXONOMY_WARNING: keyword “GPU机密计算” 同时属于 半导体、机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1397172Z TRACKING_TAXONOMY_WARNING: keyword “GREGoR” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1397834Z TRACKING_TAXONOMY_WARNING: company “Helion Energy” 同时属于 可控核聚变、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1398520Z TRACKING_TAXONOMY_WARNING: keyword “Huberman Lab” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1399177Z TRACKING_TAXONOMY_WARNING: person “Hwalsuk Lee” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1399927Z TRACKING_TAXONOMY_WARNING: person “Inc Mustafa Furniturewala SVP” 同时属于 半导体、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1400680Z TRACKING_TAXONOMY_WARNING: company “Innodisk” 同时属于 半导体、机器人、新材料、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1401464Z TRACKING_TAXONOMY_WARNING: company “Intel Capital” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1402242Z TRACKING_TAXONOMY_WARNING: keyword “Inverted Metamorphic (IMM) Apex” 同时属于 风险投资、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1403106Z TRACKING_TAXONOMY_WARNING: company “IonQ” 同时属于 可控核聚变、量子计算、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1403874Z TRACKING_TAXONOMY_WARNING: keyword “IPO” 同时属于 风险投资、商业航天、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1404526Z TRACKING_TAXONOMY_WARNING: keyword “IPO辅导” 同时属于 科创资本、拟上市观察企业；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1405268Z TRACKING_TAXONOMY_WARNING: person “Jay Chaudhry” 同时属于 半导体、机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1405944Z TRACKING_TAXONOMY_WARNING: company “JB 金融集团” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1406662Z TRACKING_TAXONOMY_WARNING: person “Jean-Christophe Eloy” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1407305Z TRACKING_TAXONOMY_WARNING: person “Jeff Dean” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1407716Z TRACKING_TAXONOMY_WARNING: keyword “Kalshi” 同时属于 半导体、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1408283Z TRACKING_TAXONOMY_WARNING: company “Key1 Capital” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1408853Z TRACKING_TAXONOMY_WARNING: company “KnowVoice” 同时属于 AI / AGI、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1409285Z TRACKING_TAXONOMY_WARNING: person “Laura Covill” 同时属于 生物科技、新材料、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1409716Z TRACKING_TAXONOMY_WARNING: person “Lux Capital” 同时属于 商业航天、新能源、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1410140Z TRACKING_TAXONOMY_WARNING: person “Marco Pistoia” 同时属于 半导体、量子计算；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1410556Z TRACKING_TAXONOMY_WARNING: keyword “Meta AI 眼镜” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1411014Z TRACKING_TAXONOMY_WARNING: keyword “Micro-LED” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1411704Z TRACKING_TAXONOMY_WARNING: company “Microsoft” 同时属于 半导体、机器人、AI / AGI、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1412473Z TRACKING_TAXONOMY_WARNING: keyword “Nature Machine Intelligence” 同时属于 量子计算、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1413313Z TRACKING_TAXONOMY_WARNING: company “Nethermind” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1414242Z TRACKING_TAXONOMY_WARNING: person “New Zealand Operations Lachlan” 同时属于 风险投资、商业航天、新能源、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1414990Z TRACKING_TAXONOMY_WARNING: person “Niccolo de Masi” 同时属于 风险投资、量子计算；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1415776Z TRACKING_TAXONOMY_WARNING: keyword “NS-3模拟器” 同时属于 6G、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1416421Z TRACKING_TAXONOMY_WARNING: company “Null” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1417105Z TRACKING_TAXONOMY_WARNING: company “NVIDIA” 同时属于 半导体、机器人、AI / AGI、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1417822Z TRACKING_TAXONOMY_WARNING: keyword “NVL72” 同时属于 半导体、机器人、空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1418488Z TRACKING_TAXONOMY_WARNING: company “OceanBase” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1419304Z TRACKING_TAXONOMY_WARNING: keyword “Open Secure AI Alliance” 同时属于 AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1420051Z TRACKING_TAXONOMY_WARNING: company “OpenAI” 同时属于 生物科技、GEO；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1420761Z TRACKING_TAXONOMY_WARNING: keyword “ORBIT 自动化实验平台” 同时属于 机器人、生物科技、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1421518Z TRACKING_TAXONOMY_WARNING: person “Oriol Vinyals” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1422194Z TRACKING_TAXONOMY_WARNING: keyword “P100” 同时属于 风险投资、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1422893Z TRACKING_TAXONOMY_WARNING: person “Patrick Gentzce” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1423757Z TRACKING_TAXONOMY_WARNING: keyword “PCIe 6.0” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1424494Z TRACKING_TAXONOMY_WARNING: keyword “PCIe Retimer” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1425174Z TRACKING_TAXONOMY_WARNING: company “Perplexity” 同时属于 AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1425878Z TRACKING_TAXONOMY_WARNING: company “Phylo” 同时属于 生物科技、医疗科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1426865Z TRACKING_TAXONOMY_WARNING: keyword “Pliabot” 同时属于 AI安全、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1427648Z TRACKING_TAXONOMY_WARNING: keyword “Pre-A” 同时属于 半导体、风险投资、机器人、智能制造、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1428441Z TRACKING_TAXONOMY_WARNING: keyword “Pre-IPO” 同时属于 风险投资、科创资本、拟上市重点企业、商业航天、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1429172Z TRACKING_TAXONOMY_WARNING: keyword “QCCD architecture” 同时属于 风险投资、可控核聚变；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1429874Z TRACKING_TAXONOMY_WARNING: keyword “QuantaMind” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1430546Z TRACKING_TAXONOMY_WARNING: person “Quoc Le” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1431190Z TRACKING_TAXONOMY_WARNING: keyword “RAG” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1431771Z TRACKING_TAXONOMY_WARNING: person “Rahul Patil” 同时属于 半导体、生物科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1432482Z TRACKING_TAXONOMY_WARNING: keyword “RAM” 同时属于 半导体、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1433176Z TRACKING_TAXONOMY_WARNING: person “Ram Anant” 同时属于 半导体、新材料、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1434236Z TRACKING_TAXONOMY_WARNING: company “Redotpay” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1434945Z TRACKING_TAXONOMY_WARNING: keyword “Rocket Lab” 同时属于 商业航天、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1435644Z TRACKING_TAXONOMY_WARNING: company “Rocket Lab” 同时属于 商业航天、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1436426Z TRACKING_TAXONOMY_WARNING: company “Rocket Lab Corporation” 同时属于 商业航天、智能制造；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1437101Z TRACKING_TAXONOMY_WARNING: company “RPCOM” 同时属于 半导体、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1437754Z TRACKING_TAXONOMY_WARNING: person “Ruth Porat” 同时属于 半导体、机器人、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1438470Z TRACKING_TAXONOMY_WARNING: person “Sam Altman” 同时属于 半导体、风险投资、科创资本；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1439291Z TRACKING_TAXONOMY_WARNING: company “Sanger 研究所” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1440017Z TRACKING_TAXONOMY_WARNING: person “Sanjay Ghemawat” 同时属于 机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1440915Z TRACKING_TAXONOMY_WARNING: person “Secretary Founders Jensen Huang” 同时属于 半导体、生物科技、AI / AGI、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1441712Z TRACKING_TAXONOMY_WARNING: company “SEE FUND” 同时属于 风险投资、生物科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1442423Z TRACKING_TAXONOMY_WARNING: keyword “SemiAnalysis” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1443142Z TRACKING_TAXONOMY_WARNING: keyword “SerDes PHY” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1443930Z TRACKING_TAXONOMY_WARNING: keyword “SiC模块” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1457401Z TRACKING_TAXONOMY_WARNING: keyword “Solidity” 同时属于 半导体、风险投资；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1458089Z TRACKING_TAXONOMY_WARNING: company “SpaceX” 同时属于 商业航天、AI智能终端；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1458705Z TRACKING_TAXONOMY_WARNING: keyword “SSD” 同时属于 半导体、机器人、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1459330Z TRACKING_TAXONOMY_WARNING: keyword “StanfordHAI” 同时属于 生物科技、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1459993Z TRACKING_TAXONOMY_WARNING: keyword “Starcloud” 同时属于 空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1460660Z TRACKING_TAXONOMY_WARNING: keyword “Starlink V3” 同时属于 半导体、机器人、空天信息、商业航天；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1461310Z TRACKING_TAXONOMY_WARNING: company “StarLogic” 同时属于 半导体、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1461956Z TRACKING_TAXONOMY_WARNING: company “Stowers 研究所” 同时属于 生物科技、医疗科技；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1462623Z TRACKING_TAXONOMY_WARNING: person “Sunghun Kim” 同时属于 半导体、风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1463322Z TRACKING_TAXONOMY_WARNING: company “Synaptics” 同时属于 半导体、机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1464446Z TRACKING_TAXONOMY_WARNING: company “Tesla” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1465196Z TRACKING_TAXONOMY_WARNING: person “Thomas Sonderman” 同时属于 风险投资、量子计算；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1465822Z TRACKING_TAXONOMY_WARNING: keyword “Token” 同时属于 生物科技、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1466443Z TRACKING_TAXONOMY_WARNING: person “Tolga Polat” 同时属于 新材料、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1467049Z TRACKING_TAXONOMY_WARNING: keyword “TPU” 同时属于 机器人、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1467772Z TRACKING_TAXONOMY_WARNING: keyword “trapped ion technology” 同时属于 风险投资、可控核聚变、量子计算；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1468464Z TRACKING_TAXONOMY_WARNING: keyword “UCIe” 同时属于 新材料、AI网络通信；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1469092Z TRACKING_TAXONOMY_WARNING: keyword “UniFolm OS” 同时属于 机器人、人形机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1469791Z TRACKING_TAXONOMY_WARNING: company “UniPat AI” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1470479Z TRACKING_TAXONOMY_WARNING: keyword “UPLI” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1471142Z TRACKING_TAXONOMY_WARNING: company “Upstage” 同时属于 半导体、风险投资、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1471837Z TRACKING_TAXONOMY_WARNING: company “Varda Space Industries” 同时属于 商业航天、新能源；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1472464Z TRACKING_TAXONOMY_WARNING: keyword “VCSEL” 同时属于 半导体、新材料；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1473075Z TRACKING_TAXONOMY_WARNING: keyword “Vegas Loop” 同时属于 商业模式创新、智能交通；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1474231Z TRACKING_TAXONOMY_WARNING: keyword “WAIC” 同时属于 半导体、机器人；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1474929Z TRACKING_TAXONOMY_WARNING: company “Winverse AI” 同时属于 机器人、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1475768Z TRACKING_TAXONOMY_WARNING: person “Xinming Tu” 同时属于 生物科技、医疗科技、AI / AGI；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1476494Z TRACKING_TAXONOMY_WARNING: company “Zscaler” 同时属于 半导体、机器人、AI / AGI、AI安全；爬虫不会把共享公司或人物作为无约束的独立搜索词。
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.1477183Z Tracking taxonomy valid: 30 tracks, 401 non-blocking overlaps.
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.2140417Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.2141231Z > lize-road-one@0.1.0 validate:tracking-snapshot
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.2141921Z > node scripts/validate-tracking-snapshot.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.2142189Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.2593763Z Tracking snapshot valid: 30 tracks match 3913d949db65; generic routes and dedicated discovery contracts are complete.
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.3303255Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.3304076Z > lize-road-one@0.1.0 audit:technology-taxonomy
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.3304436Z > node --import tsx scripts/audit-technology-taxonomy.ts
+build	Build deployable Pages snapshot	2026-12-16T22:23:42.3304584Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2000126Z TECHNOLOGY_TAXONOMY_AUDIT={"generatedAt":"2026-12-16T20:54:14+00:00","eventCount":309,"taggedEventCount":248,"untaggedEventCount":61,"untaggedRate":0.1974,"heavilyMultiTaggedCount":2,"trackTopicMismatchCount":81,"unresolvedTopicParentTrackCount":0,"unknownTopicAssignmentCount":0,"groupedEventCount":2,"sourceRowsBeforeAggregation":311,"collapsedSourceRows":2,"duplicateClusterIdCount":0,"invalidSourceCountCount":0,"primarySourceViolationCount":0,"topics":[{"slug":"ai-agent","name":"AI 智能体","count":58,"incompatibleTrackCount":17},{"slug":"large-models","name":"大模型","count":133,"incompatibleTrackCount":43},{"slug":"reasoning-models","name":"推理模型","count":0,"incompatibleTrackCount":0},{"slug":"multimodal-models","name":"多模态模型","count":13,"incompatibleTrackCount":9},{"slug":"world-models","name":"世界模型","count":10,"incompatibleTrackCount":0},{"slug":"embodied-ai","name":"具身智能","count":16,"incompatibleTrackCount":0},{"slug":"humanoid-robots","name":"人形机器人","count":12,"incompatibleTrackCount":0},{"slug":"autonomous-driving","name":"自动驾驶","count":19,"incompatibleTrackCount":6},{"slug":"ai-chips","name":"AI 芯片","count":8,"incompatibleTrackCount":1},{"slug":"advanced-packaging","name":"先进封装","count":1,"incompatibleTrackCount":0},{"slug":"silicon-photonics","name":"硅光与光计算","count":2,"incompatibleTrackCount":1},{"slug":"wide-bandgap-semiconductors","name":"宽禁带半导体","count":3,"incompatibleTrackCount":1},{"slug":"6g","name":"6G","count":0,"incompatibleTrackCount":0},{"slug":"ai-ran","name":"AI-RAN","count":0,"incompatibleTrackCount":0},{"slug":"satellite-internet","name":"卫星互联网","count":0,"incompatibleTrackCount":0},{"slug":"solid-state-batteries","name":"固态电池","count":1,"incompatibleTrackCount":0},{"slug":"fusion-energy","name":"可控核聚变","count":2,"incompatibleTrackCount":2},{"slug":"quantum-computing","name":"量子计算","count":9,"incompatibleTrackCount":0},{"slug":"ai-drug-discovery","name":"AI 制药","count":7,"incompatibleTrackCount":1},{"slug":"stablecoins","name":"稳定币","count":0,"incompatibleTrackCount":0}]}
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2007570Z TECHNOLOGY_TAXONOMY_AUDIT_WARNING: 81 cross-track topic assignments require sector/taxonomy review
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2008987Z TECHNOLOGY_TAXONOMY_AUDIT_WARNING: 61 technology-channel events do not map to the 20 priority topics; this is advisory because the topic layer is intentionally selective
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2009789Z TECHNOLOGY_TAXONOMY_AUDIT_WARNING: 2 events map to four or more priority topics
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2027417Z TECHNOLOGY_TAXONOMY_MISMATCH_SAMPLES=[{"id":"professional-media-cnet-4c6b823f80e557bf","title":"This AI Agent Can Build and Run Your Business in Under an Hour. It’s Strangely Addictive","track":"商业航天","topic":"AI 智能体"},{"id":"professional-media-tom-s-hardware-eb0fe75baae9c0c8","title":"Tech engineer used an AI agent to complete an entire associate's degree 'without learning a single thing'","track":"机器人","topic":"AI 智能体"},{"id":"prnewswire-tech-0b017530f4ff7c78","title":"Blue Delta Capital Partners backs the former 1901 Group team to recapitalize Premier Cloud and build an AI Factory for the Middle Market","track":"商业航天","topic":"大模型"},{"id":"prnewswire-tech-983ee5c98ff223b7","title":"Automation Anywhere Expands Agentic AI Momentum in Q3 FY27 and Adds Conversational and Voice AI with Boost.ai","track":"智能制造","topic":"AI 智能体"},{"id":"leiphone-6edf2484c3f59c30","title":"AI正在重塑软件行业，深圳这场论坛讨论了什么？","track":"半导体","topic":"AI 智能体"},{"id":"leiphone-bb321441a19d515b","title":"支付宝就业服务覆盖1.8亿用户，AI助力就业近1500万人次","track":"智能制造","topic":"AI 智能体"},{"id":"leiphone-b0ae2742ef1502dd","title":"太激进了！深圳某公司宣布全面转型AI：全员协商解除劳动关系；国行Apple智能正式上线；充电宝登机新规征求意见：仅有3C认证或不能登机","track":"半导体","topic":"大模型"},{"id":"leiphone-452b668c56081d8b","title":"碎纸机不再安全？20 分钟还原私密文件残渣，GPT-6.3 Astra 突破了什么？","track":"机器人","topic":"大模型"},{"id":"leiphone-452b668c56081d8b","title":"碎纸机不再安全？20 分钟还原私密文件残渣，GPT-6.3 Astra 突破了什么？","track":"机器人","topic":"多模态模型"},{"id":"leiphone-3cce7ff4d5a8bc2c","title":"某头部模型厂遭算力供应商拉黑；国产AI芯片先进产能缺口或超百万颗；沐曦首笔CVC投资曝光；AI Infra软件估值上涨遇阻丨算力情报局Vol.14","track":"机器人","topic":"AI 芯片"},{"id":"leiphone-86e7180174ce0269","title":"瞄准韩国市场，晶泰科技与韩国头部制药企业JW达成五年战略合作","track":"机器人","topic":"AI 制药"},{"id":"leiphone-d435b88048ddf585","title":"递刀给幼儿、撒谎隐瞒！Anthropic 实测大模型控制机器人有安全风险","track":"机器人","topic":"大模型"}]
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2039929Z TECHNOLOGY_TAXONOMY_UNTAGGED_SAMPLES=[{"id":"user-source-source-the-washington-post-9187a0b3a275e690","title":"The Washington Post：The Trump administration is asking Congress to provide about $50 billion in additional AI-related funding to the Defense Department. The eye-popping f","track":"AI / AGI"},{"id":"user-source-source-the-washington-post-8b9bfc7f5999ce19","title":"The Washington Post：President Trump showed little interest in erecting guardrails around frontier AI models at the G-20 summit, David J. Lynch writes. Instead, he used th","track":"AI / AGI"},{"id":"user-track-ai-3-google-cn-44aee19cb0db29a8","title":"OpenAI 推出 AI 驱动的性能工厂，保障 ChatGPT 高速稳定运行 - InfoQ.cn","track":"AI / AGI"},{"id":"user-track-ai-3-toutiao-0348e206f612b913","title":"12年烧光40亿美元，贾跃亭宣布放弃造车：交付不足20台车；苹果国行AI上线，iPhone15Pro及以上可用；OpenAI发布新功能Skydive | 极客头条","track":"AI / AGI"},{"id":"user-source-source-the-washington-post-3271d57c9b1eb2b3","title":"The Washington Post：Cities from Oshkosh, Wisconsin, to Tempe, Arizona, are blocking AI-powered license plate readers. More than 300 communities have canceled or not renew","track":"AI / AGI"},{"id":"anthropic-18c4d44b746c5f8c","title":"Policy principles for embedding independent evaluators in frontier AI companies","track":"AI / AGI"},{"id":"user-track-ai-3-google-cn-7bac4ebbd815091c","title":"OpenAI凌晨炸场推出Skydive：AI以26倍人类手速接管电脑！键鼠时代要终结了？ - Sohu","track":"AI / AGI"},{"id":"x-openai-318d7b105dd31ffd","title":"OpenAI：What sets frontier firms apart from others? Their teams were 7× as likely as those at typical firms to regularly use AI agents for browser or computer","track":"AI / AGI"},{"id":"user-track-ai-3-google-us-8a20ba6909894eeb","title":"OpenAI launches AI tool allowing users to control their computer by voice - Al Jazeera","track":"AI / AGI"},{"id":"google-ai-blog-8ab900543df3dcc0","title":"How scientists really use AI, according to new data","track":"AI / AGI"},{"id":"rocket-lab-eb1b5c7818a3fa97","title":"FCC Approves Rocket Lab’s Acquisition of Iridium Communications","track":"商业航天"},{"id":"x-anthropic-7a53ab89ec13e60a","title":"Anthropic：These results suggest that the economic effects of AI are now being felt—though they remain largely beneath the surface. For more, read our full repor","track":"AI / AGI"}]
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2045694Z TECHNOLOGY_TAXONOMY_MULTI_TAG_SAMPLES=[{"id":"leiphone-b4b5e2956aa76fe2","title":"碳硅道统｜2026具身智能的现实考题：为什么堆再多算力，机器人仍难以适应开放世界？","track":"机器人","topics":["大模型","世界模型","具身智能","人形机器人"]},{"id":"leiphone-47c30d0be7a2053c","title":"对话大晓机器人王晓刚：Kairos 3.2 是物理智能跨越的又一步，机器人要在真实岗位中长出智慧","track":"机器人","topics":["AI 智能体","大模型","世界模型","具身智能"]}]
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2959205Z 
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2959935Z > lize-road-one@0.1.0 audit:sector-quality
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2960302Z > node --import tsx scripts/audit-sector-quality.ts
+build	Build deployable Pages snapshot	2026-12-16T22:23:51.2960441Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1842277Z SECTOR_QUALITY_AUDIT={"eventCount":309,"topicTaggedEventCount":248,"reviewCandidateCount":71,"highConfidenceMisclassificationCount":19,"reasonableCrossSectorCount":20,"needsReviewCount":32,"suggestedTrendExclusionCount":19,"structurallyValidRecommendationCount":71,"byCurrentTrack":[{"name":"机器人","count":24},{"name":"半导体","count":23},{"name":"拟上市重点企业","count":6},{"name":"商业航天","count":6},{"name":"智能制造","count":4},{"name":"AI / AGI","count":4},{"name":"生物科技","count":2},{"name":"量子计算","count":1},{"name":"新材料","count":1}],"byRecommendedTrack":[{"name":"AI / AGI","count":62},{"name":"机器人","count":6},{"name":"智能交通","count":6},{"name":"半导体","count":3},{"name":"可控核聚变","count":2},{"name":"新能源","count":2},{"name":"生物科技","count":1},{"name":"新材料","count":1},{"name":"医疗科技","count":1}]}
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1845858Z SECTOR_QUALITY_AUDIT_WARNING: 19 events are high-confidence sector-misclassification candidates; do not use them for future sector Momentum until reviewed or excluded
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1846851Z SECTOR_QUALITY_AUDIT_WARNING: 20 events appear legitimately cross-sector and should not be force-moved to a single track
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1847603Z SECTOR_QUALITY_AUDIT_WARNING: 32 events have weak cross-track evidence and require manual review
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1861990Z SECTOR_QUALITY_HIGH_CONFIDENCE_QUEUE=[{"id":"amd-newsroom-24843a77ebdbc474","title":"Creative Strategies’ Research Supports AMD Full-Stack Strategy for Agentic AI","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"],"sourceGrade":"B"},{"id":"tmtpost-f16d5e3c445ecb9a","title":"DeepSeek Trains Models on Huawei Chips, Steps Up AI Agent","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"},{"id":"leiphone-44a8639c18b4bcee","title":"「彻底解决JEPA」刷屏 24 小时后：流量引爆还是中国 AI 的 GPT 时刻？","currentTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["大模型","多模态模型"],"sourceGrade":"C"},{"id":"leiphone-8e108df43ed19a43","title":"贾跃亭放弃造车！12年烧掉近40亿美元：交付不足20辆；豆包手机官宣下线智能体服务，官方回应补偿方案；大众汽车在印度败诉面临80亿追税","currentTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"},{"id":"leiphone-3cce7ff4d5a8bc2c","title":"某头部模型厂遭算力供应商拉黑；国产AI芯片先进产能缺口或超百万颗；沐曦首笔CVC投资曝光；AI Infra软件估值上涨遇阻丨算力情报局Vol.14","currentTrack":"机器人","recommendedTracks":["半导体","AI / AGI"],"topics":["AI 芯片"],"sourceGrade":"C"},{"id":"arxiv-ai-7c536c41a86dadf5","title":"How Do Large Language and Vision-Language Models Pack a Box? Evaluating AI Models for Grocery Packing Sequences","currentTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["大模型","多模态模型"],"sourceGrade":"B"},{"id":"professional-media-tom-s-hardware-eb0fe75baae9c0c8","title":"Tech engineer used an AI agent to complete an entire associate's degree 'without learning a single thing'","currentTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"],"sourceGrade":"C"},{"id":"user-track-track-jq5v2n-google-cn-454fec9ae339ee72","title":"“生怕别人不知道是哪天发布的”，DeepSeek新模型命名再引调侃 - 紫牛新闻","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-02b594020e5e5cfa","title":"电脑操作更强！DeepSeek V4.1 Flash 1214发布：英伟达、昇腾950DT联合训练 - 驱动之家","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-b17c6985a90314d1","title":"DeepSeek V4.1 Flash 新版本发布，跑分不输M4、K3.1 Pro；贾跃亭宣布放弃造车；Apple 智能正式登陆中国 - 极客公园","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-1ab3a88294d65b12","title":"MiniMax M Plan上线DeepSeek Flash，自部署开放全档位调用 - 凤凰网科技","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-2afdf80e0f8c4d70","title":"MiniMax订阅官宣上线DeepSeek Flash - 凤凰网科技","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-9bca3d352632de6a","title":"MiniMax订阅上线DeepSeek Flash模型_7x24快讯_新浪财经 - 手机新浪网","currentTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"professional-media-computerworld-488057f148e43bd8","title":"Google unveils Gemini ‘mini’ agents for personal and team tasks","currentTrack":"商业航天","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"C"},{"id":"professional-media-techradar-cbc3453dbf50c196","title":"Google unveils its new Gemini Agent","currentTrack":"商业航天","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"}]
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1886259Z SECTOR_QUALITY_CROSS_SECTOR_QUEUE=[{"id":"official-horizon-robotics-69990a10ff720fb3","title":"地平线发布LoFT原生视频几何基础模型，探索面向物理AI的通用视觉表征","currentTrack":"半导体","compatibleTopics":[],"adjacentTopics":["大模型"]},{"id":"leiphone-b0ae2742ef1502dd","title":"太激进了！深圳某公司宣布全面转型AI：全员协商解除劳动关系；国行Apple智能正式上线；充电宝登机新规征求意见：仅有3C认证或不能登机","currentTrack":"半导体","compatibleTopics":["AI 芯片"],"adjacentTopics":["大模型"]},{"id":"user-track-track-jq5v2n-google-cn-b51acb8a9f210191","title":"DeepSeek V4.1 Flash新版本发布，通过英伟达GPU和昇腾950DT联合训练 - 新浪财经","currentTrack":"半导体","compatibleTopics":[],"adjacentTopics":["大模型"]},{"id":"professional-media-techspot-ba55bdacf682cb1c","title":"Rivian vehicles will get Claude for tasks and GPT-Live for conversation, plus a custom AI chip","currentTrack":"半导体","compatibleTopics":[],"adjacentTopics":["大模型"]},{"id":"leiphone-3e7c1bce8422fb52","title":"从本体数据需求出发，光鉴科技发布 Nova 第一人称具身数据系统","currentTrack":"机器人","compatibleTopics":["具身智能"],"adjacentTopics":["大模型","多模态模型"]},{"id":"leiphone-d435b88048ddf585","title":"递刀给幼儿、撒谎隐瞒！Anthropic 实测大模型控制机器人有安全风险","currentTrack":"机器人","compatibleTopics":["世界模型","具身智能"],"adjacentTopics":["大模型"]},{"id":"leiphone-1388ab69e260a516","title":"独家对话破晓智能杨朔：国内最年轻的 AI 教授，如何让机器人触摸物理世界？","currentTrack":"机器人","compatibleTopics":[],"adjacentTopics":["大模型"]},{"id":"leiphone-47c30d0be7a2053c","title":"对话大晓机器人王晓刚：Kairos 3.2 是物理智能跨越的又一步，机器人要在真实岗位中长出智慧","currentTrack":"机器人","compatibleTopics":["世界模型","具身智能"],"adjacentTopics":["AI 智能体","大模型"]},{"id":"leiphone-029eeb36ba59d235","title":"港中文MMLab群英传之李怡康：技术人做投资，懂技术既是优势，也是盲区","currentTrack":"机器人","compatibleTopics":["自动驾驶"],"adjacentTopics":["多模态模型"]},{"id":"leiphone-a0f395ffe8182b2a","title":"扩散智能创始人孔令鹏：扩散模型的价值不止于提速，更在于贯通语言、视觉与动作","currentTrack":"机器人","compatibleTopics":["具身智能"],"adjacentTopics":["多模态模型"]},{"id":"leiphone-b4b5e2956aa76fe2","title":"碳硅道统｜2026具身智能的现实考题：为什么堆再多算力，机器人仍难以适应开放世界？","currentTrack":"机器人","compatibleTopics":["世界模型","具身智能","人形机器人"],"adjacentTopics":["大模型"]},{"id":"leiphone-856171e94ab193d2","title":"为什么这家新成立具身智能公司能连获产业方投资？","currentTrack":"机器人","compatibleTopics":["具身智能"],"adjacentTopics":["AI 智能体"]},{"id":"user-track-ai-3-google-cn-350faefbc9a4b109","title":"物理AI&机器人行业跟踪点评：OpenAI发布GPT 6.3 Astra，机器人能力再提升_行业研究_研报 - 证券之星","currentTrack":"机器人","compatibleTopics":[],"adjacentTopics":["大模型"]},{"id":"leiphone-a50774b8c9b695eb","title":"智驾重卡盈利模式尚未跑通，为何新一轮入局潮又开始？","currentTrack":"机器人","compatibleTopics":["自动驾驶"],"adjacentTopics":["大模型"]},{"id":"leiphone-4609a682af81cf00","title":"AI跑了200亿英里「假路」，为什么「真路」反而更值钱？","currentTrack":"机器人","compatibleTopics":["世界模型","自动驾驶"],"adjacentTopics":["大模型"]}]
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.1906676Z SECTOR_QUALITY_NEEDS_REVIEW_QUEUE=[{"id":"leiphone-331870b2efaf9d54","title":"24小时抢建东南亚智算中心的人，开始盘算如何停工止损","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"official-user-东方财富-半导体信源-a19e6155c3e8ed7e","title":"4600亿市值巨头海光信息：DCU产品上新","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"]},{"id":"leiphone-86079bd581470be5","title":"奥迪A6L价格低至26万！较42万指导价降价近16万；苹果首款产品Apple-1电脑将被拍卖，由乔布斯亲笔编号；三星电子会长李在镕长女入职谷歌","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"official-metax-29e0b620719f6b2c","title":"标准共建｜沐曦股份深度参编国产算力基础设施团体标准","currentTrack":"半导体","recommendedTracks":["机器人","智能交通"],"topics":["自动驾驶"]},{"id":"leiphone-5c97281e064dcc69","title":"独家 | 成立两个月连融两轮，元材新界累计融资超亿元，打造材料物理智能引擎","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"official-metax-93a906b690d381fe","title":"六节课、3.3 万+ 次调用背后的 AI4S 实践","currentTrack":"半导体","recommendedTracks":["机器人","智能交通"],"topics":["自动驾驶"]},{"id":"official-metax-17d7dbc27621a0ff","title":"沐曦股份 MACA 2026开源年会邀请 | 开源有曦，与曦同行","currentTrack":"半导体","recommendedTracks":["机器人","智能交通"],"topics":["自动驾驶"]},{"id":"leiphone-75119573431db4d9","title":"碳硅道统｜全维推演（17）·文明认知升维总篇","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"leiphone-a7e5fffe75759396","title":"中国全彩 AR 突破微型化与量产瓶颈，雷鸟创新发布第四代彩色光学系统","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"tmtpost-3a45bdaac256db49","title":"中美大模型差距又拉开了，国产算力要过预训练这一关","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"leiphone-7aee1044440c7dc8","title":"AI办公进企业，WPS Comate的To B生意怎么做？","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"]},{"id":"leiphone-6edf2484c3f59c30","title":"AI正在重塑软件行业，深圳这场论坛讨论了什么？","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"]},{"id":"professional-media-tom-s-hardware-5fcf4468336bbf65","title":"China's DeepSeek trained its newest AI on Huawei’s Ascend 950DT alongside Nvidia GPUs","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]},{"id":"professional-media-techradar-7c89de3eb141ee1b","title":"Codex just found a crypto miner hidden on a PC without being asked","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"]},{"id":"official-user-东方财富-半导体信源-b209323325eeb0b0","title":"DeepSeek V4.1更新 通过英伟达和昇腾950DT联合训练","currentTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["大模型"]}]
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.2788339Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.2789104Z > lize-road-one@0.1.0 audit:sector-normalization
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.2789505Z > node --import tsx scripts/audit-sector-normalization.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:00.2789651Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:09.2330181Z SECTOR_NORMALIZATION_AUDIT={"rawArticleCount":1200,"technologyChannelEventCount":309,"activeTrackCount":30,"rawCanonicalTrackCount":1192,"canonicalNameOverrideViolationCount":0,"canonicalRegistryNormalizationCompensationCount":0}
+build	Build deployable Pages snapshot	2026-12-16T22:24:09.3354052Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:09.3354877Z > lize-road-one@0.1.0 audit:canonical-sector-assignments
+build	Build deployable Pages snapshot	2026-12-16T22:24:09.3355518Z > node --import tsx scripts/audit-canonical-sector-assignments.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:09.3355827Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.1657176Z CANONICAL_SECTOR_ASSIGNMENT_AUDIT={"version":1,"updatedAt":"2026-08-23","eventCount":309,"assignmentCount":25,"appliedAssignmentCount":0,"missingEventCount":25,"highConfidenceBeforeCanonicalReview":19,"correctedHighConfidenceCount":0,"remainingHighConfidenceCount":19,"recommendationDivergenceCount":0}
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.1658822Z CANONICAL_SECTOR_ASSIGNMENT_WARNING: 25 reviewed assignments are not present in the current public event window; provenance is retained in the registry
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.1670418Z CANONICAL_SECTOR_ASSIGNMENT_REVIEW_QUEUE=[{"id":"amd-newsroom-24843a77ebdbc474","title":"Creative Strategies’ Research Supports AMD Full-Stack Strategy for Agentic AI","observedTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"],"sourceGrade":"B"},{"id":"tmtpost-f16d5e3c445ecb9a","title":"DeepSeek Trains Models on Huawei Chips, Steps Up AI Agent","observedTrack":"半导体","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"},{"id":"leiphone-44a8639c18b4bcee","title":"「彻底解决JEPA」刷屏 24 小时后：流量引爆还是中国 AI 的 GPT 时刻？","observedTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["大模型","多模态模型"],"sourceGrade":"C"},{"id":"leiphone-8e108df43ed19a43","title":"贾跃亭放弃造车！12年烧掉近40亿美元：交付不足20辆；豆包手机官宣下线智能体服务，官方回应补偿方案；大众汽车在印度败诉面临80亿追税","observedTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"},{"id":"leiphone-3cce7ff4d5a8bc2c","title":"某头部模型厂遭算力供应商拉黑；国产AI芯片先进产能缺口或超百万颗；沐曦首笔CVC投资曝光；AI Infra软件估值上涨遇阻丨算力情报局Vol.14","observedTrack":"机器人","recommendedTracks":["半导体","AI / AGI"],"topics":["AI 芯片"],"sourceGrade":"C"},{"id":"arxiv-ai-7c536c41a86dadf5","title":"How Do Large Language and Vision-Language Models Pack a Box? Evaluating AI Models for Grocery Packing Sequences","observedTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["大模型","多模态模型"],"sourceGrade":"B"},{"id":"professional-media-tom-s-hardware-eb0fe75baae9c0c8","title":"Tech engineer used an AI agent to complete an entire associate's degree 'without learning a single thing'","observedTrack":"机器人","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"],"sourceGrade":"C"},{"id":"user-track-track-jq5v2n-google-cn-454fec9ae339ee72","title":"“生怕别人不知道是哪天发布的”，DeepSeek新模型命名再引调侃 - 紫牛新闻","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-02b594020e5e5cfa","title":"电脑操作更强！DeepSeek V4.1 Flash 1214发布：英伟达、昇腾950DT联合训练 - 驱动之家","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-b17c6985a90314d1","title":"DeepSeek V4.1 Flash 新版本发布，跑分不输M4、K3.1 Pro；贾跃亭宣布放弃造车；Apple 智能正式登陆中国 - 极客公园","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-1ab3a88294d65b12","title":"MiniMax M Plan上线DeepSeek Flash，自部署开放全档位调用 - 凤凰网科技","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-2afdf80e0f8c4d70","title":"MiniMax订阅官宣上线DeepSeek Flash - 凤凰网科技","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"user-track-track-jq5v2n-google-cn-9bca3d352632de6a","title":"MiniMax订阅上线DeepSeek Flash模型_7x24快讯_新浪财经 - 手机新浪网","observedTrack":"拟上市重点企业","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"D"},{"id":"professional-media-computerworld-488057f148e43bd8","title":"Google unveils Gemini ‘mini’ agents for personal and team tasks","observedTrack":"商业航天","recommendedTracks":["AI / AGI"],"topics":["大模型"],"sourceGrade":"C"},{"id":"professional-media-techradar-cbc3453dbf50c196","title":"Google unveils its new Gemini Agent","observedTrack":"商业航天","recommendedTracks":["AI / AGI"],"topics":["AI 智能体","大模型"],"sourceGrade":"C"},{"id":"official-zte-110214ab1a0581b7","title":"中兴通讯牵头OpenAN知识图谱组，以多智能体协同推进高阶自智网络建设","observedTrack":"智能制造","recommendedTracks":["AI / AGI"],"topics":["AI 智能体"],"sourceGrade":"B"},{"id":"tmtpost-e4ad85bb0492a301","title":"杨明：AI赋能可控核聚变——从第一性原理计算到聚变路线寻优 | 钛资本前沿科技组","observedTrack":"AI / AGI","recommendedTracks":["可控核聚变","新能源"],"topics":["可控核聚变"],"sourceGrade":"C"},{"id":"professional-media-techspot-0a133fd5c1c145f4","title":"Kodiak's self-driving trucks are now hauling Ikea freight with no one behind the wheel","observedTrack":"AI / AGI","recommendedTracks":["机器人","智能交通"],"topics":["自动驾驶"],"sourceGrade":"C"},{"id":"professional-media-itpro-f8947788b83b096c","title":"Self-driving, self-healing, self-protecting: This is HPE’s vision for the future of networks","observedTrack":"AI / AGI","recommendedTracks":["机器人","智能交通"],"topics":["自动驾驶"],"sourceGrade":"C"}]
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.2586820Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.2587549Z > lize-road-one@0.1.0 audit:analysis-eligibility
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.2588027Z > node --import tsx scripts/audit-analysis-eligibility.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:18.2588265Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.3074268Z ANALYSIS_ELIGIBILITY_AUDIT={"asOf":"2026-12-16T20:54:14.000Z","coverage":{"firstReliableSeenAt":"2026-11-23T18:38:13.000Z","observedDays":23,"sevenDayComparisonReady":true,"thirtyDayComparisonReady":false},"totalEvents":309,"included":238,"canonicalCorrected":0,"crossSector":20,"downweighted":32,"sectorExcluded":19,"unscoped":0,"contentPartialEvidence":9,"contentWeakEvidence":0,"semanticTitleRescued":0,"semanticSummaryRescued":0,"sourceTrackSevereDownweighted":0,"sourceTrackModerateDownweighted":0,"sourceTrackProvisional":0,"datedForTrend":309,"highConfidenceSectorFindings":19,"correctedHighConfidence":0,"remainingHighConfidence":19,"activeTracks":30,"technologyTopics":20,"risingTracks":[],"risingTopics":[],"currentThirtyDayTrackActivity":[{"name":"AI / AGI","current":187.5},{"name":"机器人","current":48},{"name":"半导体","current":23.5},{"name":"新能源","current":9},{"name":"量子计算","current":9},{"name":"商业航天","current":8},{"name":"生物科技","current":3.5},{"name":"智能制造","current":1.5}],"currentThirtyDayTopicActivity":[{"name":"大模型","current":129},{"name":"AI 智能体","current":55.8},{"name":"自动驾驶","current":18},{"name":"具身智能","current":16},{"name":"多模态模型","current":12.3},{"name":"人形机器人","current":12},{"name":"世界模型","current":10},{"name":"量子计算","current":9}]}
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.3077704Z ANALYSIS_ELIGIBILITY_WARNING: 19 unreviewed high-confidence sector candidates remain excluded from sector Momentum
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.3078229Z ANALYSIS_ELIGIBILITY_WARNING: 32 uncertain sector assignments retain the base 0.5 sector / 0.75 topic policy before orthogonal relevance weights
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.3078832Z ANALYSIS_ELIGIBILITY_NOTICE: content relevance weighting applies to 9 partial-evidence events at 0.5 and 0 weak-evidence events at 0.25; no raw events are deleted
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.3079422Z ANALYSIS_ELIGIBILITY_WARNING: observation history is 23 days; 7D/30D growth remains suppressed until 14/60 reliable first-seen days are available
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.4009041Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.4009783Z > lize-road-one@0.1.0 audit:track-semantic-rescue
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.4010237Z > node --import tsx scripts/audit-track-semantic-rescue.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:27.4010457Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.2178785Z TRACK_SEMANTIC_RESCUE_AUDIT={"eventCount":309,"rescuedCount":0,"titleRescuedCount":0,"summaryRescuedCount":0,"invalidRescueCount":0,"byTrack":[]}
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.2179975Z TRACK_SEMANTIC_RESCUE_SAMPLES=[]
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.3098374Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.3099226Z > lize-road-one@0.1.0 audit:source-track-relevance
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.3099760Z > node --import tsx scripts/audit-source-track-relevance.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:36.3099997Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.2290785Z SOURCE_TRACK_RELEVANCE_AUDIT={"eventCount":309,"sourceCount":77,"sourceTrackPairCount":110,"broadSourceCount":6,"severeStablePairCount":0,"moderateStablePairCount":0,"provisionalPairCount":0,"severeStableEventCount":0,"moderateStableEventCount":0,"provisionalEventCount":0,"unstablePenaltyCount":0}
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.2294173Z SOURCE_TRACK_RELEVANCE_BROAD_SOURCES=[{"source":"雷峰网","eventCount":40,"trackCount":5},{"source":"钛媒体","eventCount":17,"trackCount":3},{"source":"PR Newswire Consumer Technology","eventCount":15,"trackCount":4},{"source":"新浪财经","eventCount":12,"trackCount":3},{"source":"拟上市重点企业 · Google News 中文","eventCount":9,"trackCount":3},{"source":"东方财富","eventCount":8,"trackCount":4}]
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.2296013Z SOURCE_TRACK_RELEVANCE_SEVERE=[]
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.2296326Z SOURCE_TRACK_RELEVANCE_MODERATE=[]
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.2296629Z SOURCE_TRACK_RELEVANCE_PROVISIONAL=[]
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.3279050Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.3279824Z > lize-road-one@0.1.0 build:innovation-capital-feed
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.3280387Z > node --import tsx scripts/build-innovation-capital-feed.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:45.3280637Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.5055309Z {"output":"public/data/innovation-capital-feed.json","generatedAt":"2026-12-16T20:54:14+00:00","universeAsOf":"2026-12-15","eventCount":92}
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.5962604Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.5963295Z > lize-road-one@0.1.0 build:search-index
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.5963766Z > node scripts/build-article-search-index.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.5963939Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.6656736Z Built article search index: 1236 records (1200 articles + 36 ranked) -> public/data/article_search_index.json
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.7367929Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.7368680Z > lize-road-one@0.1.0 build:channel-update-archives
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.7369061Z > node --import tsx scripts/build-channel-update-archives.ts
+build	Build deployable Pages snapshot	2026-12-16T22:24:49.7369211Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:58.8012383Z Built channel update archives: technology=309, companies=320, institutions=120, reports=42, people=293 -> public/data/channel_update_directories.json
+build	Build deployable Pages snapshot	2026-12-16T22:24:58.8914325Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:58.8915131Z > lize-road-one@0.1.0 check:person-research-agenda
+build	Build deployable Pages snapshot	2026-12-16T22:24:58.8915606Z > python3 tools/person_research_agent.py --check
+build	Build deployable Pages snapshot	2026-12-16T22:24:58.8915820Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:59.0504592Z Validated 471 active person research tasks.
+build	Build deployable Pages snapshot	2026-12-16T22:24:59.1266901Z 
+build	Build deployable Pages snapshot	2026-12-16T22:24:59.1267810Z > lize-road-one@0.1.0 check:person-research-queue
+build	Build deployable Pages snapshot	2026-12-16T22:24:59.1268341Z > python3 tools/person_research_scheduler.py --check
+build	Build deployable Pages snapshot	2026-12-16T22:24:59.1268621Z 
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.3104892Z Validated person research queue: 10 people, 10 research + 6 maintenance tasks, 3 active queries.
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5696261Z ▲ Next.js 16.4.5 (Turbopack)
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5873813Z ✓ Running next.config.ts took 17ms
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5875092Z ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5907581Z Attention: Next.js now collects completely anonymous telemetry regarding usage.
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5908349Z This information is used to shape Next.js' roadmap and prioritize features.
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5909337Z You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5910022Z https://nextjs.org/telemetry
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.5910184Z 
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.6239435Z 
+build	Build deployable Pages snapshot	2026-12-16T22:25:01.6546639Z   Creating an optimized production build ...
+build	Build deployable Pages snapshot	2026-12-16T22:25:06.2035680Z ✓ Compiled successfully in 4.5s
+build	Build deployable Pages snapshot	2026-12-16T22:25:06.2114422Z   Running TypeScript ...
+build	Build deployable Pages snapshot	2026-12-16T22:25:19.0801804Z   Finished TypeScript in 12.9s ...
+build	Build deployable Pages snapshot	2026-12-16T22:25:19.0835362Z   Collecting page data using 3 workers ...
+build	Build deployable Pages snapshot	2026-12-16T22:26:07.1974948Z   Generating static pages using 3 workers (0/1582) ...
+build	Build deployable Pages snapshot	2026-12-16T22:26:11.7885493Z   Generating static pages using 3 workers (395/1582) 
+build	Build deployable Pages snapshot	2026-12-16T22:26:15.3030194Z   Generating static pages using 3 workers (790/1582) 
+build	Build deployable Pages snapshot	2026-12-16T22:26:18.8420256Z   Generating static pages using 3 workers (1186/1582) 
+build	Build deployable Pages snapshot	2026-12-16T22:26:56.6869492Z ✓ Generating static pages using 3 workers (1582/1582) in 49s
+build	Build deployable Pages snapshot	2026-12-16T22:26:56.7228992Z   Finalizing page optimization ...
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9138169Z 
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9158861Z Route (app)
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9160705Z ┌ ○ /
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9160956Z ├ ○ /_not-found
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9161196Z ├ ○ /companies
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9161376Z ├   /companies/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9161905Z │ ├ ● /companies/agibot
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9162161Z │ ├ ● /companies/alibaba
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9162488Z │ ├ ● /companies/allen-institute
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9162767Z │ └ ● [+101 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9163002Z ├   /documents/[id]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9163300Z │ ├ ● /documents/doc-20260726-154653-2ohq
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9163757Z │ ├ ● /documents/doc-20260726-145150-ihp4
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9164094Z │ ├ ● /documents/doc-20260726-144347-rzpw
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9164423Z │ └ ● /documents/doc-20260726-144246-7god
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9164679Z ├ ○ /favorites
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9164875Z ├ ○ /hot
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9165097Z ├ ○ /innovation-capital
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9165381Z ├ ○ /innovation-capital/coverage
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9165610Z ├ ○ /innovation-capital/investors
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9165836Z ├ ○ /innovation-capital/investors/intelligence
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9166070Z ├ ○ /innovation-capital/new-managers
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9166276Z ├ ○ /innovation-capital/people
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9166457Z ├ ○ /institutions
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9166615Z ├   /institutions/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9166958Z │ ├ ● /institutions/sequoia-capital
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167136Z │ ├ ● /institutions/a16z
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167309Z │ ├ ● /institutions/benchmark
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167473Z │ └ ● [+17 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167633Z ├ ○ /institutions/star-market
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167783Z ├ ○ /people
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9167923Z ├   /people/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168076Z │ ├ ● /people/adam-white
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168237Z │ ├ ● /people/adam-winter
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168408Z │ ├ ● /people/hwalsuk-lee
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168566Z │ └ ● [+209 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168705Z ├ ○ /reports
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9168849Z ├   /reports/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169019Z │ ├ ● /reports/ai-capital-2026
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169206Z │ ├ ● /reports/humanoid-robotics
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169378Z │ ├ ● /reports/ai-chips
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169538Z │ └ ● [+2 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169688Z ├   /reports/pdf/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9169901Z │ ├ ● /reports/pdf/public-f1adccbe632461e39d66
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9170153Z │ ├ ● /reports/pdf/eastmoney-ap202612141832705997
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9170388Z │ ├ ● /reports/pdf/public-735fa7685e0259b40067
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9170573Z │ └ ● [+41 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9170724Z ├ ○ /research-agent
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9170891Z ├ ○ /research-agent/investigate
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171089Z ├ ○ /research-agent/investigate/result
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171279Z ├ ○ /research-agent/reports
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171450Z ├ ○ /research-agent/strategy
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171613Z ├ ○ /robots.txt
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171743Z ├ ○ /search
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9171873Z ├ ○ /sitemap.xml
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172003Z ├ ○ /sources
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172134Z ├ ○ /technologies
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172301Z ├   /technologies/tracks/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172476Z │ ├ ● /technologies/tracks/ai
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172662Z │ ├ ● /technologies/tracks/robotics
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9172977Z │ ├ ● /technologies/tracks/semiconductor
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9173157Z │ └ ● [+27 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9173303Z ├ ○ /technology
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9173589Z ├   /technology/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9173745Z │ ├ ● /technology/ai
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9173902Z │ ├ ● /technology/robotics
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174076Z │ ├ ● /technology/semiconductor
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174244Z │ └ ● [+27 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174382Z ├ ○ /tracking
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174519Z ├ ○ /tracking/entities
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174697Z └   /tracking/entities/[type]/[slug]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9174902Z   ├ ● /tracking/entities/company/nvidia
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175104Z   ├ ● /tracking/entities/company/deepseek
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175314Z   ├ ● /tracking/entities/topic/meta-1jxv7h
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175493Z   └ ● [+1101 more paths]
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175581Z 
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175590Z 
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175701Z ○  (Static)  prerendered as static content
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9175987Z ●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+build	Build deployable Pages snapshot	2026-12-16T22:26:59.9176151Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0380273Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0380705Z > lize-road-one@0.1.0 verify:tracking-pages
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0381158Z > node scripts/validate-tracking-pages.mjs --check-output
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0381349Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0717432Z Verified 30 generated technology detail pages with complete structured content.
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.0718285Z Route manifest written to out/technology/route-manifest.json.
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.1382185Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.1382897Z > lize-road-one@0.1.0 audit:public-artifact
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.1383485Z > node scripts/audit-public-artifact.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:27:00.1383685Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:01.2549321Z Public artifact audit passed: 8412 files, 415.46 MiB, no admin, private company-review, or retired listed-market routes.
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.0080850Z Static link validation passed: 1581 HTML pages, 52909 internal links.
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.0773703Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.0774430Z > lize-road-one@0.1.0 check:homepage-performance
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.0774821Z > node scripts/check-homepage-performance-budget.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.0775177Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1032904Z {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1033183Z   "scriptCount": 12,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1033493Z   "totalBytes": 805786,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1033658Z   "maxSingleBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1033866Z   "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1034065Z   "budgets": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1034201Z     "maxSingleBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1034347Z     "maxTotalBytes": 1020000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1034501Z   }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1034607Z }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1671387Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1672176Z > lize-road-one@0.1.0 check:route-performance
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1672634Z > node scripts/check-route-performance-budget.mjs
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1672853Z 
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1983579Z ROUTE_PERFORMANCE_BUDGET_ERROR: article_search_index.json is 600695 bytes; budget is 600000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1984066Z {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1984293Z   "routes": [
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1984507Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1984698Z       "route": "/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1984901Z       "htmlBytes": 1128640,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1985114Z       "scriptCount": 12,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1985348Z       "totalScriptBytes": 805786,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1985610Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1985934Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1986209Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1986423Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1986691Z         "maxTotalScriptBytes": 1020000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1986997Z         "maxHtmlBytes": 1200000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987229Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987393Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987579Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987694Z       "route": "/search/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987857Z       "htmlBytes": 75852,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1987997Z       "scriptCount": 10,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1988159Z       "totalScriptBytes": 640962,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1988700Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1988923Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989109Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989261Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989432Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989616Z         "maxHtmlBytes": 100000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989749Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989866Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1989974Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990082Z       "route": "/hot/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990232Z       "htmlBytes": 672261,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990379Z       "scriptCount": 12,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990540Z       "totalScriptBytes": 773948,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990723Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1990935Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991154Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991307Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991482Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991663Z         "maxHtmlBytes": 750000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991816Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1991941Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992060Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992174Z       "route": "/favorites/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992322Z       "htmlBytes": 19701,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992477Z       "scriptCount": 11,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992624Z       "totalScriptBytes": 676161,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1992808Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1993025Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1993204Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1993506Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1993718Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1993870Z         "maxHtmlBytes": 80000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1994021Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1994130Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1994259Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1994387Z       "route": "/technologies/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1994539Z       "htmlBytes": 164114,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995004Z       "scriptCount": 10,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995149Z       "totalScriptBytes": 649131,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995325Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995529Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995710Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1995864Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996037Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996219Z         "maxHtmlBytes": 650000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996374Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996475Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996590Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996727Z       "route": "/technology/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1996893Z       "htmlBytes": 164251,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1997061Z       "scriptCount": 10,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1997226Z       "totalScriptBytes": 649131,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1997407Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1997628Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1997869Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998032Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998211Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998388Z         "maxHtmlBytes": 650000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998523Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998625Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998730Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1998865Z       "route": "/people/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1999005Z       "htmlBytes": 437076,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1999140Z       "scriptCount": 10,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1999283Z       "totalScriptBytes": 654221,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1999529Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.1999880Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000114Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000256Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000422Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000715Z         "maxHtmlBytes": 450000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000852Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2000957Z     },
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001059Z     {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001177Z       "route": "/companies/",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001316Z       "htmlBytes": 179081,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001448Z       "scriptCount": 10,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001590Z       "totalScriptBytes": 655546,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001752Z       "maxSingleScriptBytes": 228093,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2001951Z       "largestScript": "/_next/static/chunks/0tl0hpr3jkkso.js",
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002124Z       "budget": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002265Z         "maxSingleScriptBytes": 260000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002429Z         "maxTotalScriptBytes": 1000000,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002588Z         "maxHtmlBytes": 600000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002725Z       }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002824Z     }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2002922Z   ],
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2003033Z   "searchIndex": {
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2003153Z     "bytes": 600695,
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2003277Z     "budget": 600000
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2004458Z   }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2004589Z }
+build	Build deployable Pages snapshot	2026-12-16T22:27:02.2151379Z ##[error]Process completed with exit code 1.
