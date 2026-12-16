@@ -13,7 +13,12 @@ LAZADA = "user-source-source-auto-lazada"
 ALIEXPRESS = "user-source-source-auto-aliexpress"
 ALIBABA = "user-source-source-auto-alibaba-group"
 XINHUA = "user-source-source-auto-item-3458fa0c"
+CITIC = "innovation-listing-primary-broker-01-02"
+HUATAI = "innovation-listing-primary-broker-05-01"
 BAD = (
+    (CITIC, "https://www.cs.ecitic.com/newsite"),
+    ("innovation-listing-primary-broker-05-02", "https://www.htsc.com.cn/"),
+    (HUATAI, "https://www.htsc.com/site-services/?utm_source=bing#top"),
     (LAZADA, "https://open.lazada.com/"),
     (LAZADA, "https://www.lazada.com/"),
     (LAZADA, "https://www.lazada.com/about-us"),
@@ -39,6 +44,11 @@ CONTROLS = (
     (XINHUA, "http://www.xinhuanet.com/20261212/72c5a456ad344808a440ab224f9c342d/c.html"),
     ("unrelated-source", "https://www.aliexpress.com/"),
     (ALIEXPRESS, "https://aliexpress.com.example.org/"),
+    (CITIC, "https://www.cs.ecitic.com/newsite/notice/20261216/ipo.pdf"),
+    (HUATAI, "https://www.htsc.com/site-services/news/20261216.html"),
+    (HUATAI, "https://www.htsc.com.cn/notice/detail?id=13"),
+    (HUATAI, "https://www.htsc.com.example.org/site-services"),
+    ("unrelated-source", "https://www.htsc.com.cn/"),
 )
 
 
@@ -58,20 +68,22 @@ class KnownSourceNavigationTests(unittest.TestCase):
                 self.assertFalse(gate.is_known_source_navigation(source_id, url))
 
     def test_search_feed_rejects_before_source_capacity(self) -> None:
-        source_id = ALIEXPRESS
         def item(url: str) -> str:
             return ("<item><title>Example announces results</title><link>"
                     + escape(url)
                     + "</link><pubDate>Fri, 11 Dec 2026 08:00:00 GMT</pubDate></item>")
-        control = CONTROLS[1][1]
-        feed = "<rss><channel>" + item(BAD[4][1]) + item(control) + "</channel></rss>"
-        rows = crawler.parse_feed_items(feed, {**spec(source_id), "maxItems": 1})
-        self.assertEqual([row["source"]["url"] for row in rows], [control])
+        for source_id in (ALIEXPRESS, CITIC, HUATAI):
+            with self.subTest(source_id=source_id):
+                landing = next(url for key, url in BAD if key == source_id)
+                control = next(url for key, url in CONTROLS if key == source_id)
+                feed = "<rss><channel>" + item(landing) + item(control) + "</channel></rss>"
+                rows = crawler.parse_feed_items(feed, {**spec(source_id), "maxItems": 1})
+                self.assertEqual([row["source"]["url"] for row in rows], [control])
 
     def test_html_parser_rejects_even_with_publication_metadata(self) -> None:
         body = ('<meta property="article:published_time" content="2026-12-11">'
                 '<h1>Example announces results</h1>')
-        self.assertIsNone(generic.parse_article(spec(LAZADA), BAD[3][1], body,
+        self.assertIsNone(generic.parse_article(spec(LAZADA), "https://www.lazada.com/en/careers", body,
                                                crawler, ["Example"]))
         self.assertIsNotNone(generic.parse_article(spec(LAZADA), CONTROLS[0][1], body,
                                                   crawler, ["Example"]))
