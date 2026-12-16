@@ -14,7 +14,8 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { groupInnovationEvents } from "@/lib/innovation-event-groups";
-import { EVIDENCE, VIEWS, evidenceLabel, matchesInnovationView, objectHref, searchHref,
+import { recordReadingPosition, restoreReadingPosition } from "@/lib/innovation-reading-position";
+import { EVIDENCE, VIEWS, evidenceLabel, linkedEvidence, matchesInnovationView, objectHref, searchHref,
   selection, trackedArticleCompanies } from "@/lib/innovation-reader";
 import type { recentInnovationNodes } from "@/lib/innovation-recent-nodes";
 import type { PrelistingCompany } from "@/lib/prelisting-collection-summary";
@@ -386,6 +387,10 @@ export function HomepageNewsFeed({
   const { articles: archiveArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
     = useArticles(initialPayload, { enabled: innovation ? true : undefined });
   const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
+  const readyToRestore = (isLive || isError) && !reviewedRss.loading;
+  useEffect(() => {
+    if (innovation) return restoreReadingPosition(readyToRestore);
+  }, [innovation, search, readyToRestore]);
   const wechatRssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(rssChannelItemToArticle)),
     [reviewedRss.snapshot.items]);
   // Preserve the same committed official-source evidence when /data/articles.json
@@ -759,7 +764,8 @@ export function HomepageNewsFeed({
   return (
     <section
       className={`${styles.shell} ${polishStyles.mobileSafeArea}`}
-      aria-label="VCIQ 今日推荐情报流"
+      aria-label={innovation ? "VCIQ 科创动态" : "VCIQ 今日推荐情报流"}
+      onClickCapture={innovation ? recordReadingPosition : undefined}
     >
       <header className={styles.feedHeader}>
         <div className={styles.feedIdentity}>
@@ -786,6 +792,9 @@ export function HomepageNewsFeed({
       {innovation ? <div className={`${styles.statusStrip} ${styles.innovationStatus}`} role="status" aria-live="polite">
         <span>{isError ? "暂时无法更新，保留已有内容" : isLive ? "完整快照" : "正在加载完整快照"}</span>
         <span>当前筛选 {visibleArticles.length} 条</span>
+        {(region !== "全部" || qualityScope === "all" || evidence !== "全部证据") && (
+          <span>{region === "全部" ? "全部地区" : region} · {qualityScope === "all" ? "全部质量" : "排除低可信"} · {evidence}</span>
+        )}
         {visibleArticles[0] && <span>最新事件 {formatPublishedAt(visibleArticles[0].publishedAt, clockMs)}</span>}
         {archiveGeneratedAt && <span>资料快照 {formatPublishedAt(archiveGeneratedAt, null)}（北京时间）</span>}
         {reviewedRss.error && <span>RSS 更新失败，暂用已载入条目</span>}
@@ -963,9 +972,10 @@ export function HomepageNewsFeed({
                 const sourceLinkUnavailable = isNonDurableWeChatArticleUrl(item.source.url);
                 const isWebsiteRss = websiteRssIds.has(item.id);
                 const displayTime = isWebsiteRss ? (item.source as { publisherRssPublishedAt?: string }).publisherRssPublishedAt ?? item.publishedAt : item.publishedAt;
-                const innovationAnnotation = channel === "innovation"
+                const relatedEvent = channel === "innovation"
                   ? homepageInnovationCapitalAnnotation(item, innovationCapital)
                   : null;
+                const innovationAnnotation = relatedEvent && linkedEvidence(item, isReviewedRssArticle(item), relatedEvent);
 
                 return (
                   <article
@@ -1028,13 +1038,13 @@ export function HomepageNewsFeed({
                                   </span>
                                 )) : "科创发现候选"}
                             </strong>
-                            <small>
+                            <small title="依据当前原文标注。可信来源的报道仍需与原始披露区分，同一事件下的多条链接也可能来自同一机构。">
                               {innovationAnnotation.evidenceTier === "primary"
                                 ? "一级证据"
                                 : innovationAnnotation.evidenceTier === "trusted"
-                                  ? "可信来源"
-                                  : "发现证据"}
-                              {" · "}
+                                  ? "媒体及其他来源"
+                                  : "发现证据 · 待核验"}
+                              {innovationAnnotation.reasonCodes.length > 0 && " · "}
                               {homepageInnovationReasonLabels(innovationAnnotation).join(" · ")}
                               {" · "}科创优先度 {innovationAnnotation.innovationPriority}
                             </small>
@@ -1113,7 +1123,7 @@ export function HomepageNewsFeed({
                           <ul>
                             {(innovation ? [
                               ...(trackedCompany ? ["重点企业身份匹配 · " + trackedCompany] : []),
-                              ...(innovationAnnotation ? homepageInnovationReasonLabels(innovationAnnotation) : []),
+                              ...(innovationAnnotation ? [evidenceLabel(item, isReviewedRssArticle(item)), ...homepageInnovationReasonLabels(innovationAnnotation)] : []),
                               ...(isReviewedRssArticle(item) ? ["科创 RSS 线索，待交叉验证"] : []),
                               ...(isWebsiteRss ? ["官网 RSS 收录"] : []),
                             ] : channel === "focus" ? focusSelection?.decisions.get(item.id)?.reasons ?? [] : homepageRecommendationReasons(item, preferences, favoriteProfile)).map((reason) => (

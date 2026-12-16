@@ -6,8 +6,19 @@ import { configuredPrelistingCompanies } from "../lib/prelisting-collection-summ
 import { recentInnovationNodes } from "../lib/innovation-recent-nodes";
 import tracking from "../config/user_tracking.json";
 import registry from "../config/company_registry.json";
+import { readingAnchor } from "../lib/innovation-reading-position";
+import { linkedEvidence } from "../lib/innovation-reader";
 
 const companies = configuredPrelistingCompanies(tracking, registry);
+test("reading anchors belong to one exact history entry, with finite offsets", () => {
+  const url = "/?channel=innovation&shown=48";
+  const position = { url, id: "stable-article", top: -31.5 };
+  assert.deepEqual(readingAnchor(position, url), { id: position.id, top: position.top });
+  assert.equal(readingAnchor(position, url + "&q=other"), null);
+  assert.equal(readingAnchor({ ...position, top: Infinity }, url), null);
+  assert.equal(readingAnchor({ ...position, id: "" }, url), null);
+  assert.equal(readingAnchor(null, url), null);
+});
 const row: LiveIntelligenceEvent = {
   id: "a", title: "后摩智能、青禾晶元与开源中国", summary: "", company: "科技产业",
   type: "公司动态", sector: "半导体", region: "中国", importance: 80, publishedAt: "2026-11-11",
@@ -36,6 +47,18 @@ test("quality is separate from source evidence and article selection", () => {
   assert.equal(selection(VIEWS, null), "全部动态");
   assert.ok(matchesInnovationView("融资与并购", {...row, type: "融资"}, null, false, false));
   assert.ok(!matchesInnovationView("机构投资", row, null, false, false));
+});
+
+test("a media or RSS link never borrows primary evidence from a related release", () => {
+  const source = { eventId: "official", sourceUrl: "https://example.org/original", publishedAt: row.publishedAt,
+    eventClusterId: "cluster", evidenceTier: "primary" as const, innovationPriority: 90,
+    reasonCodes: ["LISTING_EVENT", "PRIMARY_EVIDENCE", "INVESTOR_SOURCE_RESEARCH"], matchedObjects: [] };
+  const related = linkedEvidence(row, false, source);
+  assert.deepEqual(related.reasonCodes, ["LISTING_EVENT"]);
+  assert.equal(related.evidenceTier, "trusted");
+  assert.equal(linkedEvidence(row, true, source).evidenceTier, "discovery");
+  assert.equal(linkedEvidence({ ...row, qualityStatus: "低可信" }, false, source).evidenceTier, "discovery");
+  assert.equal(source.reasonCodes.length, 3);
 });
 
 test("company, project, institution, broker and lifecycle links retain their own target", () => {
