@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 const navItems = [
   ["研究首页", "/"],
   ["科技研究", "/technologies"],
-  ["科创频道", "/innovation-capital"],
+  ["项目档案", "/innovation-capital"],
   ["研究简报", "/reports"],
   ["人物库", "/people"],
   ["公司库", "/companies"],
@@ -30,7 +30,7 @@ export function SiteHeader({ status }: { status: ReactNode }) {
           </span>
         </Link>
 
-        <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="主导航">
+        <nav id="site-main-nav" className={open ? "main-nav is-open" : "main-nav"} aria-label="主导航">
           {navItems.map(([label, href], index) => (
             <Link href={href} key={href} onClick={() => setOpen(false)}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -75,7 +75,8 @@ export function SiteHeader({ status }: { status: ReactNode }) {
           >
             <Search size={18} />
           </Link>
-          <button className="icon-button mobile-menu" onClick={() => setOpen(!open)} aria-label="展开导航">
+          <button type="button" className="icon-button mobile-menu" onClick={() => setOpen(!open)}
+            aria-controls="site-main-nav" aria-expanded={open} aria-label={open ? "收起导航" : "展开导航"}>
             {open ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>

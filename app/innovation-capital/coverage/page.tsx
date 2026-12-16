@@ -4,6 +4,7 @@ import { investorResearchReviewedAt } from "@/lib/innovation-investor-research";
 import { investorRegistryV2Errors } from "@/lib/innovation-investor-registry-v2";
 import { buildInvestorCoverageDirectory } from "@/lib/innovation-investor-coverage";
 import { InvestorCoverageDirectory } from "./coverage-directory";
+import { DiscoverySummary } from "./discovery";
 import styles from "./coverage.module.css";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function InvestorCoveragePage() {
         分开记录官网已登记、投资披露已核实、持续监测尚待完善三个不同层次。</p>
       <div className={styles.quickLinks}>
         <Link href="/innovation-capital/">← 返回科创研究</Link>
+        <a href="#innovation-discovery">科创资本四路发现与发布</a>
         <Link href="/innovation-capital/investors/">全球30家机构深度研究 →</Link>
       </div>
     </header>
@@ -45,6 +47,8 @@ export default function InvestorCoveragePage() {
     </aside>
 
     <InvestorCoverageDirectory rows={rows} />
+
+    <DiscoverySummary />
 
     <section className={styles.methodology} id="coverage-methodology">
       <h2>Coverage Score 为什么暂不显示分数？</h2>
