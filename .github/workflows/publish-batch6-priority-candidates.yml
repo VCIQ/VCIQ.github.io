@@ -20,6 +20,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-refresh:
+    # Offset from the Worker checks. No feed payload or publication permission
+    # enters this job. A delayed invocation always reads the current main clock.
+    if: >-
+      github.repository == 'VCIQ/VCIQ.github.io' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      (contains(inputs.scheduled_at, ':05:') || contains(inputs.scheduled_at, ':15:') ||
+       contains(inputs.scheduled_at, ':25:') || contains(inputs.scheduled_at, ':35:') ||
+       contains(inputs.scheduled_at, ':45:') || contains(inputs.scheduled_at, ':55:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/public_refresh_backstop.py
+            /tests/test_public_refresh_backstop.py
+      - name: Verify recovery boundaries without credentials
+        run: python3 -I -m unittest discover -s tests -p test_public_refresh_backstop.py
+      - name: Check real crawl age and recover a missed dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/public_refresh_backstop.py
+
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 5
