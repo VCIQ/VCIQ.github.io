@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { collectionCountLabel, type CollectionCount, type PrelistingCollectionView, type QualityReasonCounts } from "@/lib/prelisting-collection-summary";
+import { SourceArticleLink } from "@/components/source-article-link";
+import { collectionCountLabel, type CollectionCount, type PrelistingCollectionRow, type PrelistingCollectionView, type QualityReasonCounts } from "@/lib/prelisting-collection-summary";
 import { loadPrelistingCollectionSummary } from "@/lib/prelisting-collection-summary-loader";
 import styles from "./prelisting-collection-summary.module.css";
 
 function SnapshotTime({ value }: { value: string | null }) {
   if (!value) return <>待核验</>;
-  const formatted = new Intl.DateTimeFormat("zh-CN", {
-    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  const format = (timeZone: string) => new Intl.DateTimeFormat("zh-CN", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   }).format(new Date(value));
-  return <time dateTime={value}>{formatted}</time>;
+  return <time dateTime={value}>
+    北京时间 {format("Asia/Shanghai")}
+    <small>太平洋时间 {format("America/Los_Angeles")}</small>
+  </time>;
 }
 
 function Count({ count }: { count: CollectionCount }) {
@@ -27,11 +31,31 @@ function QualityReasons({ reasons }: { reasons: QualityReasonCounts | null }) {
   </td>;
 }
 
+function CompanyHistory({ row }: { row: PrelistingCollectionRow }) {
+  if (row.snapshotRetained.value === null) return <small>收录情况待核验</small>;
+  if (row.snapshotRetained.value === 0) return <small>当前快照暂无文章</small>;
+  if (!row.history.length) return <small>已收录，标题待核验</small>;
+  return <details className={styles.history}>
+    <summary aria-label={`查看${row.company}的近期原文`}>
+      近期原文 · {row.history.length} 篇
+    </summary>
+    <ol>
+      {row.history.map((item, index) => <li key={index}>
+        <small>
+          {item.date ? <time dateTime={item.date}>{item.date}</time> : "日期待核验"}
+          {item.source && ` · ${item.source}`}
+        </small>
+        {item.href ? <SourceArticleLink href={item.href}>{item.title}</SourceArticleLink> : item.title}
+      </li>)}
+    </ol>
+  </details>;
+}
+
 export function PrelistingCollectionSummary({ summary = loadPrelistingCollectionSummary() }: { summary?: PrelistingCollectionView } = {}) {
   return <section className={styles.section} id="prelisting-collection-summary" aria-labelledby="prelisting-collection-heading">
     <div className={styles.heading}>
       <div><span>COLLECTION &amp; PUBLICATION</span><h2 id="prelisting-collection-heading">42家逐企业采集进度</h2></div>
-      <p>沿发现、正文抓取、解析、最终保留与网页展示逐项核对，分别呈现本轮结果和当前快照的历史留存。</p>
+      <p>点企业名进入公司档案或按名称搜索，点赛道名查看同组企业。展开「近期原文」可按发布日期查看当前快照中最近的三篇文章。</p>
     </div>
     <dl className={styles.metrics}>
       <div><dt>跟踪企业</dt><dd>{summary.rows.length}<small> 家</small></dd></div>
@@ -40,10 +64,9 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
       <div><dt>网页已逐企业核验</dt><dd>{summary.verifiedCompanyPages || "待核验"}{summary.verifiedCompanyPages > 0 && <small> / 42</small>}</dd></div>
     </dl>
     <div className={styles.timestamps}>
-      <span>当前快照：<SnapshotTime value={summary.snapshotGeneratedAt} /></span>
-      <span>本轮开始：<SnapshotTime value={summary.batchObservedAt} /></span>
-      <span>网页核验：<SnapshotTime value={summary.displayObservedAt} /></span>
-      <span>太平洋时间</span>
+      <span>当前快照<SnapshotTime value={summary.snapshotGeneratedAt} /></span>
+      <span>本轮开始<SnapshotTime value={summary.batchObservedAt} /></span>
+      <span>网页核验<SnapshotTime value={summary.displayObservedAt} /></span>
     </div>
     <p className={styles.notice}>
       {summary.snapshotState !== "matched"
@@ -61,10 +84,18 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
           <th scope="col">已验证网页显示</th><th scope="col">状态 / 官网接入</th>
         </tr></thead>
         <tbody>{summary.rows.map((row) => <tr key={row.company} data-collection-company={row.company}>
-          <th scope="row" className={styles.company}><Link href={row.href}>{row.company}</Link><small>{row.trackName}</small></th>
+          <th scope="row" className={styles.company} aria-label={row.company}>
+            <Link href={row.href} prefetch={false}>{row.company}</Link>
+            <small><Link href={`/technology/${row.trackSlug}/`} prefetch={false}>{row.trackName}</Link></small>
+            <CompanyHistory row={row} />
+          </th>
           <Count count={row.discovered} /><Count count={row.fetched} /><Count count={row.parsed} />
           <QualityReasons reasons={row.qualityReasons} />
-          <Count count={row.retained} /><Count count={row.snapshotRetained} /><Count count={row.displayed} />
+          <td className={`${styles.number} ${row.retained.kind === "unknown" ? styles.unknown : ""}`} title={row.retained.explanation}>
+            <span>{collectionCountLabel(row.retained)}</span>
+            <small title={row.retainedNew.explanation}>较上版新增 {collectionCountLabel(row.retainedNew)}</small>
+          </td>
+          <Count count={row.snapshotRetained} /><Count count={row.displayed} />
           <td className={styles.status}>
             <span className={`${styles.badge} ${row.status === "observed" ? styles.observed : ""}`}>{row.officialStatus}</span>
             {row.officialDetail && <small>{row.officialDetail}</small>}
@@ -73,6 +104,8 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
       </table>
     </div>
     <div className={styles.notes}>
+      <p>「较上版新增」统计本轮保留中未出现在采集前基线的文章，旧闻首次收录也会计入。当前快照暂无文章只表示本库暂缺对应资料。</p>
+      <p>网页核验以公司档案或对应赛道页的实际展示为准。按名称搜索还会找到仅提及该企业的线索，统计留存时只计算归属明确的文章。</p>
       <p>质量筛选移除仅统计本轮首次在质量筛选阶段移除的候选身份；原因四类互斥，对账失败或缺少同一批次证据时显示待核验，而不是零。原因未知表示已确认移除但具体原因未核实。这些计数不代表误杀、最终发布结论或融资确证；同一候选可能归属于多家企业。</p>
       <p>本轮发现、抓取和解析按已接入来源的本轮尝试计数，同一事件可能被多个来源计入；发现范围限于本次扫描。证据不完整时显示下界，空白或失败索引显示待核验。</p>
       <p>本轮最终保留按候选与最终快照对账；当前快照全部保留包含历史文章，仅按明确企业身份归属。网页显示须有对应企业页面的独立核验。官网更新日志的带日期条目单列说明。</p>

@@ -1,3 +1,8 @@
+"use client";
+
+import { selectedOption, useDirectoryQuery } from "./directory-query";
+import { ProjectConnections } from "./project-links";
+import type { ProjectLinks } from "./project-evidence";
 import { ExternalLink } from "lucide-react";
 import checks from "@/config/innovation_project_checks.json";
 import lifecycle from "@/config/innovation_listing_lifecycle.json";
@@ -19,7 +24,15 @@ const statusLabels: Record<string, string> = {
   withdrawn: "撤回申请",
 };
 
-export function InnovationListingLifecycle() {
+export function InnovationListingLifecycle({ links = {}, brokers }: { links?: ProjectLinks; brokers: string[] }) {
+  const { params } = useDirectoryQuery("listing-lifecycle");
+  const query = (params.get("q") ?? "").trim();
+  const broker = selectedOption(params.get("broker"), brokers);
+  const visible = lifecycle.projects.filter((item) =>
+    (broker === "all" || broker === item.broker) &&
+    [item.company, ...(item.aliases ?? []), item.broker, item.stage, item.stockCode, item.sector,
+      item.subsector, item.latestEvent, ...item.fifteenthTags].join(" ").toLowerCase().includes(query.toLowerCase()),
+  );
   const reviews = new Map(checks.checks.map(row => [row.projectId, row]));
   const pendingRows: { projectId: string; note: string }[] = checks.pendingChecks;
   const pending = new Map(pendingRows.map(row => [row.projectId, row]));
@@ -36,8 +49,16 @@ export function InnovationListingLifecycle() {
         </p>
       </div>
 
+      {(query || broker !== "all") && (
+        <div className={styles.connections}>
+          <span role="status">{[query, broker === "all" ? "" : broker].filter(Boolean).join(" · ")} · 匹配 {visible.length} / {lifecycle.projects.length} 家</span>
+          <a href="#projects">调整项目筛选</a>
+          <a href="/innovation-capital/#listing-lifecycle">查看全部上市进展</a>
+          {query && <a href={`/search/?q=${encodeURIComponent(query)}`}>全站检索</a>}
+        </div>
+      )}
       <div className={styles.lifecycleGrid}>
-        {lifecycle.projects.map((project) => (
+        {visible.map((project) => (
           <article className={styles.lifecycleCard} key={project.id}>
             <header>
               <div>
@@ -74,6 +95,7 @@ export function InnovationListingLifecycle() {
               {project.fifteenthTags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
 
+            <ProjectConnections project={project} links={links} />
             <div className={styles.lifecycleSources}>
               {project.sources.map((source) => (
                 <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>

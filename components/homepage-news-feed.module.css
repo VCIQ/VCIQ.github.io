@@ -862,3 +862,86 @@
   font-size: 11px;
   line-height: 1.6;
 }
+
+.showFilters { display: none; }
+.innovationTabs, .searchHandoff, .milestones header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.innovationTabs button, .searchHandoff button, .showFilters {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.innovationTabs { gap: 7px; }
+.innovationTabs button[aria-pressed="true"] { background: #25533f; border-color: #25533f; color: #fff; }
+.innovationTabs a, .milestones header a { margin-left: auto; }
+.innovationTabs a, .searchHandoff a, .researchLinks a, .companyTrail, .moreSources a, .milestones a, .emptyState a {
+  color: var(--green-bright);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.innovationTabs a:hover, .innovationContext a:hover, .milestones a:hover, .researchLinks a:hover,
+.searchHandoff a:hover, .companyTrail:hover, .moreSources a:hover { text-decoration: underline; }
+.milestones {
+  border-block: 1px solid var(--border);
+  padding: 14px 0 16px;
+  margin-bottom: 23px;
+}
+.milestones header { margin-bottom: 12px; }
+.milestones > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.milestones > div > div {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 0 16px;
+  border-left: 2px solid var(--border);
+  font-size: 14px;
+}
+.milestones small, .milestones a:last-child { font-size: 12px; color: var(--muted); }
+.milestones a:last-child { justify-self: start; }
+.innovationContext strong, .innovationContext strong span {
+  white-space: normal;
+  font-size: 13px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.innovationContext small, .innovationContext > a, .innovationContext > div > span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.researchLinks { display: grid; gap: 10px; padding: 15px; font-size: 13px; }
+.searchHandoff { background: var(--surface); padding: 12px 14px; border-left: 3px solid var(--green-bright); }
+.companyTrail, .moreSources { margin: 8px 0; font-size: 13px; }
+.moreSources summary { cursor: pointer; color: var(--muted); }
+.moreSources a, .moreSources p { display: block; margin-top: 8px; }
+@media (max-width: 760px) {
+  .showFilters { display: block; flex: none; font-size: 13px; min-height: 42px; }
+  .filters[data-open="true"] {
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: var(--surface);
+    padding: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 20px #142c2112;
+  }
+  .filters label, .filters select, .filters > button { font-size: 14px; color: var(--text); }
+  .filters select, .filters > button, .innovationTabs button { min-height: 44px; }
+  .innovationTabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
+  .innovationTabs > * { flex-shrink: 0; }
+  .milestones > div { grid-template-columns: 1fr; gap: 8px; }
+  .milestones > div > div { grid-template-columns: 1fr auto; align-items: center; padding: 0 8px; gap: 2px 8px; }
+  .milestones small { grid-column: 1 / -1; }
+  .milestones a:last-child { font-size: 12px; }
+  .milestones > div > div:not(:first-child) { display: none; }
+}

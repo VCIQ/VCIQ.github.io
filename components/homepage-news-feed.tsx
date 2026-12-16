@@ -13,6 +13,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { groupInnovationEvents } from "@/lib/innovation-event-groups";
+import { EVIDENCE, VIEWS, evidenceLabel, matchesInnovationView, objectHref, searchHref,
+  selection, trackedArticleCompanies } from "@/lib/innovation-reader";
+import type { recentInnovationNodes } from "@/lib/innovation-recent-nodes";
+import type { PrelistingCompany } from "@/lib/prelisting-collection-summary";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
@@ -46,6 +51,7 @@ import {
 import {
   excludeDisplayedHomepageEvents,
   homepageEventSummary,
+  homepageSourceEvidence,
   homepageMaterialUrl,
 } from "@/lib/homepage-event-identity";
 import {
@@ -155,6 +161,21 @@ function subscribeChannelLocation(listener: () => void) {
   };
 }
 
+const readerLocation = () => window.location.search;
+const emptyLocation = () => "";
+const READER_PARAMS = ["q", "view", "evidence", "region", "quality", "shown"] as const;
+
+function updateReader(params: Partial<Record<typeof READER_PARAMS[number], string>>) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(params)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  if (!("shown" in params)) url.searchParams.delete("shown");
+  window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  window.dispatchEvent(new Event(CHANNEL_LOCATION_EVENT));
+}
+
 const REGIONS: readonly RegionFilter[] = ["全部", "中国", "美国", "全球"];
 const INITIAL_FEED_LIMIT = 24;
 const FEED_BATCH = 24;
@@ -183,6 +204,8 @@ const CHINA_CLOCK_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
 });
 
 export type HomepageFeedBootstrap = {
+  prelistingCompanies?: PrelistingCompany[];
+  recentNodes?: ReturnType<typeof recentInnovationNodes>;
   trackedSectorAliases: string[];
   todayArticleCount: number;
   sectorCount: number;
@@ -354,8 +377,14 @@ export function HomepageNewsFeed({
   initialRssChannel: RssChannelBootstrap;
   rssTracks: string[];
 }) {
-  const { articles: archiveArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive } = useArticles(initialPayload);
   const channel = useSyncExternalStore(subscribeChannelLocation, channelFromLocation, () => "focus" as ChannelId);
+  const innovation = channel === "innovation";
+  const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
+  const params = new URLSearchParams(innovation ? search : "");
+  const view = selection(VIEWS, params.get("view"));
+  const evidence = selection(EVIDENCE, params.get("evidence"));
+  const { articles: archiveArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
+    = useArticles(initialPayload, { enabled: innovation ? true : undefined });
   const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
   const wechatRssArticles = useMemo(() => admitHomepageEvents(reviewedRss.snapshot.items.map(rssChannelItemToArticle)),
     [reviewedRss.snapshot.items]);
@@ -370,11 +399,19 @@ export function HomepageNewsFeed({
   const favorites = useFavorites();
   const hotnessItems = useHotness();
   const preferences = useHomepagePreferences();
-  const [region, setRegion] = useState<RegionFilter>("全部");
-  const [qualityScope, setQualityScope] = useState<QualityScope>("trusted");
-  const [query, setQuery] = useState("");
+  const [otherRegion, setRegion] = useState<RegionFilter>("全部");
+  const [otherQuality, setQualityScope] = useState<QualityScope>("trusted");
+  const [otherQuery, setQuery] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const region = innovation ? selection(REGIONS, params.get("region")) : otherRegion;
+  const qualityScope = innovation ? (params.get("quality") === "all" ? "all" : "trusted") : otherQuality;
+  const query = innovation ? (params.get("q") ?? "").slice(0, 200) : otherQuery;
   const [rssSort, setRssSort] = useState<"recommend" | "latest">("recommend");
-  const [feedLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
+  const [otherLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
+  const shown = Number(params.get("shown"));
+  const feedLimit = innovation
+    ? (Number.isSafeInteger(shown) && shown > 0 && shown <= 2400 ? shown : INITIAL_FEED_LIMIT)
+    : otherLimit;
   const [clockMs, setClockMs] = useState<number | null>(null);
   // Keep the optional publisher projection out of the initial homepage bundle.
   // The validated server bootstrap still carries the candidate archive rows.
@@ -440,6 +477,9 @@ export function HomepageNewsFeed({
     () => new Set(bootstrap.trackedSectorAliases),
     [bootstrap.trackedSectorAliases],
   );
+  const trackedNames = useMemo(() => innovation
+    ? trackedArticleCompanies(articles, bootstrap.prelistingCompanies ?? [])
+    : new Map<string, string>(), [innovation, articles, bootstrap.prelistingCompanies]);
   const activeArticles = useMemo(
     () => articles.filter(
       (item) =>
@@ -500,7 +540,13 @@ export function HomepageNewsFeed({
     }
     // RSS and explicitly selected innovation entries share the reviewed fields.
     // Other channels retain the stronger canonical record for duplicate URLs.
-    const standardBase = qualityScope === "trusted" ? trustedArticles : activeArticles;
+    // Keep the approved watchlist addition local to this channel.
+    const standardBase = innovation
+      ? articles.filter(item => (qualityScope === "all" || item.qualityStatus !== "低可信")
+        && (trackedNames.has(item.id) || enabledSectorNames.has(item.sector)
+          || isReviewedRssArticle(item) || websiteRssIds.has(item.id)
+          || matchesHomepageInnovationCapitalChannel(item, innovationCapital)))
+      : qualityScope === "trusted" ? trustedArticles : activeArticles;
     const articleBase = channel === "rss" ? rssArticles : channel === "business" ? businessArticles : channel === "innovation"
       ? admitHomepageEvents(innovationRssChannelArticles(standardBase, reviewedRss.snapshot.items))
       : standardBase;
@@ -520,7 +566,13 @@ export function HomepageNewsFeed({
     const ranked = base
       .filter((item) => !isHomepageEventDismissed(item, preferences))
       .filter((item) => region === "全部" || item.region === region)
-      .filter((item) => matchesChannel(
+      .filter((item) => !innovation || (
+        (region === "全部" || !isReviewedRssArticle(item))
+        && (evidence === "全部证据" || evidenceLabel(item, isReviewedRssArticle(item)) === evidence)
+        && matchesInnovationView(view, item, homepageInnovationCapitalAnnotation(item, innovationCapital),
+          trackedNames.has(item.id), isReviewedRssArticle(item))
+      ))
+      .filter((item) => (innovation && trackedNames.has(item.id)) || matchesChannel(
         item,
         channel,
         preferences,
@@ -533,6 +585,7 @@ export function HomepageNewsFeed({
       .filter((item) =>
         !normalizedQuery ||
         itemSearchText(item).includes(normalizedQuery) ||
+        (innovation && trackedNames.get(item.id)?.toLowerCase().includes(normalizedQuery)) ||
         (channel === "business" && businessArchive?.matchesBusinessArchiveText(item.id, businessArchiveIds, normalizedQuery))
       )
       .sort((left, right) => {
@@ -562,10 +615,12 @@ export function HomepageNewsFeed({
           right.importance - left.importance
         );
       });
+    if (channel === "innovation") return groupInnovationEvents(ranked);
     return channel === "companies"
       ? interleaveHomepageCompanyDisclosureEvents(ranked, INITIAL_FEED_LIMIT)
       : ranked;
   }, [
+    innovation, articles, enabledSectorNames, evidence, view, trackedNames,
     activeArticles,
     businessArticles,
     businessArchive,
@@ -656,7 +711,7 @@ export function HomepageNewsFeed({
     : channel === "focus"
       ? "重点按发布时间倒序：追踪、分享、收藏／稍后读决定是否入选，不让旧闻因偏好分高而排在新消息前面；仅日期的来源按日排序，不虚构具体时分。偏好使用本浏览器已有记录与站点追踪命中，不读取其他网站浏览历史。"
     : channel === "innovation"
-      ? "科创频道展示重点券商项目、上市生命周期、硬科技投资机构和成熟期候选，并汇集符合科创分类的 RSS 资讯；按最新事件优先，未核验证据不会自动推断辅导券商或上市板块。"
+      ? "涵盖重点券商项目、上市生命周期、硬科技投资机构和成熟期候选。未核验证据不会自动推断辅导券商或上市板块。"
     : channel === "rss"
       ? "微信及官网 RSS 独立筛选、统一展示，保留人工确认内容。可按偏好推荐或最新排序；事实与企业归属仍待核对。"
     : channel === "business"
@@ -668,19 +723,24 @@ export function HomepageNewsFeed({
         : "当前频道按最新文章优先展示，个性化推荐仅用于同等新鲜度下的辅助排序。";
 
   function changeChannel(nextChannel: ChannelId) {
+    setFiltersOpen(false);
+    if (nextChannel === channel) return;
     setFeedLimit(INITIAL_FEED_LIMIT);
     const url = new URL(window.location.href);
+    if (innovation) for (const key of READER_PARAMS) url.searchParams.delete(key);
     url.searchParams.set("channel", nextChannel);
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     window.dispatchEvent(new Event(CHANNEL_LOCATION_EVENT));
   }
 
   function changeRegion(nextRegion: RegionFilter) {
+    if (innovation) return updateReader({ region: nextRegion === "全部" ? "" : nextRegion });
     setRegion(nextRegion);
     setFeedLimit(INITIAL_FEED_LIMIT);
   }
 
   function toggleQualityScope() {
+    if (innovation) return updateReader({ quality: qualityScope === "trusted" ? "all" : "" });
     setQualityScope((current) => (current === "trusted" ? "all" : "trusted"));
     setFeedLimit(INITIAL_FEED_LIMIT);
   }
@@ -697,8 +757,8 @@ export function HomepageNewsFeed({
       <header className={styles.feedHeader}>
         <div className={styles.feedIdentity}>
           <span>VCIQ INTELLIGENCE FEED</span>
-          <strong>今日推荐</strong>
-          <p>重要度、可信度、关联来源、关注赛道与稍后读共同排序。</p>
+          <strong>{innovation ? "科创动态" : "今日推荐"}</strong>
+          <p>{innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
         <label className={styles.searchBox}>
@@ -706,6 +766,7 @@ export function HomepageNewsFeed({
           <input
             value={query}
             onChange={(event) => {
+              if (innovation) return updateReader({ q: event.target.value.slice(0, 200) });
               setQuery(event.target.value);
               setFeedLimit(INITIAL_FEED_LIMIT);
             }}
@@ -715,7 +776,14 @@ export function HomepageNewsFeed({
         </label>
       </header>
 
-      <div className={styles.statusStrip} aria-label="今日情报状态">
+      {innovation ? <div className={styles.statusStrip} role="status" aria-live="polite">
+        <span>{isError ? "暂时无法更新，保留已有内容" : isLive ? "完整快照" : "正在加载完整快照"}</span>
+        <span>当前筛选 {visibleArticles.length} 条</span>
+        {visibleArticles[0] && <span>最新事件 {formatPublishedAt(visibleArticles[0].publishedAt, clockMs)}</span>}
+        {archiveGeneratedAt && <span>资料快照 {formatPublishedAt(archiveGeneratedAt, null)}（北京时间）</span>}
+        {reviewedRss.error && <span>RSS 更新失败，暂用已载入条目</span>}
+        {isError && <button type="button" disabled={isFetching} onClick={() => void refetch().catch(() => undefined)}>重试</button>}
+      </div> : <div className={styles.statusStrip} aria-label="今日情报状态">
         <span>今日 {todayArticleCount} 条</span>
         <span>新收录 {newArticleCount}</span>
         <span>高优先级 {highPriorityCount}</span>
@@ -728,7 +796,7 @@ export function HomepageNewsFeed({
             "暂无"
           )}
         </span>
-      </div>
+      </div>}
 
       <div className={styles.channelBar}>
         <nav className={styles.channelRail} aria-label="情报频道（主题、对象与来源；优先级不作为频道）">
@@ -745,7 +813,11 @@ export function HomepageNewsFeed({
           ))}
         </nav>
 
-        <div className={styles.filters}>
+        <button type="button" className={styles.showFilters} aria-expanded={filtersOpen}
+          aria-controls="feed-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
+          筛选{region !== "全部" || qualityScope === "all" || evidence !== "全部证据" ? " · 已选" : ""}
+        </button>
+        <div id="feed-filters" className={styles.filters} data-open={filtersOpen}>
           <label>
             <span>地区</span>
             <select
@@ -757,9 +829,17 @@ export function HomepageNewsFeed({
               ))}
             </select>
           </label>
-          <button type="button" onClick={toggleQualityScope}>
+          {innovation ? <>
+            <label>质量<select value={qualityScope} onChange={e => updateReader({ quality: e.target.value === "all" ? "all" : "" })}>
+              <option value="trusted">排除低可信</option><option value="all">全部质量</option>
+            </select></label>
+            <label>证据<select value={evidence} onChange={e => updateReader({ evidence: e.target.value })}>
+              {EVIDENCE.map(label => <option key={label}>{label}</option>)}
+            </select></label>
+            <button type="button" onClick={() => { updateReader({ evidence: "", quality: "", region: "", view: "" }); setFiltersOpen(false); }}>重置</button>
+          </> : <button type="button" onClick={toggleQualityScope}>
             {qualityScope === "trusted" ? "仅可信" : "全部质量"}
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -809,13 +889,35 @@ export function HomepageNewsFeed({
         </div>
       ) : null}
 
+      {innovation && <>
+        <nav aria-label="科创分类" className={styles.innovationTabs}>
+          {VIEWS.map(label => <button key={label} type="button" aria-pressed={label === view}
+            onClick={() => updateReader({ view: label === VIEWS[0] ? "" : label })}>{label}</button>)}
+          <Link href="/innovation-capital/#prelisting-collection-summary">42 家档案 →</Link>
+        </nav>
+        {normalizedQuery ? <div className={styles.searchHandoff}>
+          <span>当前仅筛选科创动态</span>
+          <Link href={searchHref(query)} prefetch={false}>全站查找「{query.trim()}」的相关资料 →</Link>
+          <button type="button" onClick={() => updateReader({ q: "" })}>清空搜索</button>
+        </div> : null}
+        {!normalizedQuery && (view === "全部动态" || view === "上市进程") && Boolean(bootstrap.recentNodes?.length) &&
+          <section className={styles.milestones} aria-label="最近记录的项目节点">
+            <header><strong>最近记录的项目节点</strong><Link href="/innovation-capital/#recorded-changes">全部节点 →</Link></header>
+            <div>{bootstrap.recentNodes?.map(node => <div key={node.company + node.date + node.url}>
+              <small><time dateTime={node.date}>{node.date}</time> · {node.broker}</small>
+              <Link prefetch={false} href={objectHref({ name: node.company, type: node.type })}>{node.company}</Link>
+              <SourceArticleLink href={node.url}>{node.stage} · 查看原文 ↗</SourceArticleLink>
+            </div>)}</div>
+          </section>}
+      </>}
+
       <div className={styles.contentGrid}>
         <main className={styles.feedColumn}>
           {channel === "focus" && focusSelection ? <FocusDiagnostics selection={focusSelection}
             filtered={visibleArticles} rendered={displayedArticles} snapshot={priorityFeed.snapshot} now={clockMs ?? 0} /> : null}
           <div className={styles.feedHeading}>
             <div>
-              <span>{currentChannelLabel}</span>
+              <span>{innovation ? view : currentChannelLabel}</span>
               <strong>{visibleArticles.length} {channel === "rss" || channel === "business" ? "篇已收录文章" : "条候选情报"}</strong>
             </div>
             <p>
@@ -848,6 +950,9 @@ export function HomepageNewsFeed({
                 const reasonOpen = expandedReasonKey === eventKey;
                 const isWebsiteResearch = websiteResearchIds.has(item.id);
                 const canonicalResearchReady = !isWebsiteResearch && (channel !== "focus" || articles.some((row) => row.id === item.id));
+                const trackedCompany = trackedNames.get(item.id);
+                const additionalLinks = innovation ? homepageSourceEvidence(item).additionalLinks : [];
+                const summary = homepageEventSummary(displayItem);
                 const sourceLinkUnavailable = isNonDurableWeChatArticleUrl(item.source.url);
                 const isWebsiteRss = websiteRssIds.has(item.id);
                 const displayTime = isWebsiteRss ? (item.source as { publisherRssPublishedAt?: string }).publisherRssPublishedAt ?? item.publishedAt : item.publishedAt;
@@ -864,7 +969,7 @@ export function HomepageNewsFeed({
                     <div className={styles.cardBody}>
                       <div className={styles.cardTags}>
                         <span>{eventTypeLabel(item)}</span>
-                        <span>{item.region}</span>
+                        <span>{innovation && isReviewedRssArticle(item) ? "地域待识别" : item.region}</span>
                         <span>{item.sector}</span>
                         <button
                           type="button"
@@ -886,9 +991,18 @@ export function HomepageNewsFeed({
                         </SourceArticleLink>
                       </h2>
 
-                      <p className={styles.cardSummary}>
-                        {compactSummary(homepageEventSummary(displayItem), hero ? 230 : major ? 170 : 125)}
-                      </p>
+                      {(!innovation || (summary !== "暂无可用的事件摘要，请查看来源。" && summary !== item.title)) &&
+                        <p className={styles.cardSummary}>
+                          {compactSummary(summary, hero ? 230 : major ? 170 : 125)}
+                        </p>}
+                      {trackedCompany && <Link className={styles.companyTrail} prefetch={false}
+                        href={searchHref(trackedCompany)}>重点企业 · {trackedCompany}　查看历次报道 →</Link>}
+                      {additionalLinks.length > 0 && <details className={styles.moreSources}>
+                        <summary>另有 {additionalLinks.length} 条相关原文</summary>
+                        {additionalLinks.map(source => <SourceArticleLink key={source.url} href={source.url}>
+                          {source.name} · {source.title || "查看原文"} ↗
+                        </SourceArticleLink>)}
+                      </details>}
 
                       <EventQualityIndicator item={item} />
 
@@ -897,13 +1011,15 @@ export function HomepageNewsFeed({
                           <div>
                             <span>科创关联</span>
                             <strong>
-                              {innovationAnnotation.matchedObjects
-                                .slice(0, 3)
-                                .map((object) =>
-                                  object.broker
-                                    ? `${object.name} → ${object.broker}`
-                                    : object.name)
-                                .join(" · ") || "科创发现候选"}
+                              {innovationAnnotation.matchedObjects.length ?
+                                innovationAnnotation.matchedObjects.slice(0, 3).map((object, i) => (
+                                  <span key={object.type + object.name + i}>
+                                    {i > 0 && " · "}
+                                    <Link prefetch={false} href={objectHref(object)}>{object.name}</Link>
+                                    {object.broker && <> → <Link prefetch={false}
+                                      href={objectHref({ type: "broker", name: object.broker })}>{object.broker}</Link></>}
+                                  </span>
+                                )) : "科创发现候选"}
                             </strong>
                             <small>
                               {innovationAnnotation.evidenceTier === "primary"
@@ -916,9 +1032,14 @@ export function HomepageNewsFeed({
                               {" · "}科创优先度 {innovationAnnotation.innovationPriority}
                             </small>
                           </div>
-                          {investorSourceUrls.has(homepageMaterialUrl(item.source.url))
-                            ? <Link href="/innovation-capital/investors/">查看投资机构研究档案 →</Link>
-                            : <Link href="/innovation-capital/">查看科创项目 →</Link>}
+                          {innovationAnnotation.matchedObjects[0] ?
+                            <Link href={objectHref(innovationAnnotation.matchedObjects[0])} prefetch={false}>
+                              {["project", "lifecycle-project", "broker", "mature-candidate"].includes(innovationAnnotation.matchedObjects[0].type)
+                                ? "查看科创项目" : innovationAnnotation.matchedObjects[0].type === "institution"
+                                  ? "查看投资机构研究档案" : "查看相关资料"} →
+                            </Link> : investorSourceUrls.has(homepageMaterialUrl(item.source.url))
+                              ? <Link href="/innovation-capital/investors/">查看投资机构研究档案 →</Link>
+                              : <Link href={searchHref(item.company || item.title)}>查看相关资料 →</Link>}
                         </div>
                       ) : null}
 
@@ -934,7 +1055,12 @@ export function HomepageNewsFeed({
                         <strong>重要度 {item.importance}</strong>
                       </div>
 
-                      {isReviewedRssArticle(item) ? (
+                      {innovation && isReviewedRssArticle(item) ? (
+                        <details className={styles.moreSources}>
+                          <summary>微信原文可访问性待确认</summary>
+                          <p>部分地区可能遇到 403。可在微信客户端尝试打开，或查阅公众号官方渠道。</p>
+                        </details>
+                      ) : isReviewedRssArticle(item) ? (
                         <p className={styles.wechatAccessNotice}>
                           微信原文链接已按 RSS 元数据收录，但尚未验证可访问性；部分地区可能因微信公众号运营者认证或平台访问限制出现 403。可尝试在微信客户端打开，无法访问时请以公众号官方渠道为准。
                         </p>
@@ -970,15 +1096,20 @@ export function HomepageNewsFeed({
                           aria-expanded={reasonOpen}
                         >
                           <Info size={12} aria-hidden="true" />
-                          {channel === "focus" ? "为什么是重点" : "为什么推荐"}
+                          {innovation ? "为什么进入科创" : channel === "focus" ? "为什么是重点" : "为什么推荐"}
                         </button>
                       </div>
 
                       {reasonOpen ? (
                         <div className={preferenceStyles.reasonPanel}>
-                          <strong>{channel === "focus" ? "这条内容进入重点，因为：" : "这条内容出现在推荐流，因为："}</strong>
+                          <strong>{innovation ? "科创收录依据" : channel === "focus" ? "这条内容进入重点，因为：" : "这条内容出现在推荐流，因为："}</strong>
                           <ul>
-                            {(channel === "focus" ? focusSelection?.decisions.get(item.id)?.reasons ?? [] : homepageRecommendationReasons(item, preferences, favoriteProfile)).map((reason) => (
+                            {(innovation ? [
+                              ...(trackedCompany ? ["重点企业身份匹配 · " + trackedCompany] : []),
+                              ...(innovationAnnotation ? homepageInnovationReasonLabels(innovationAnnotation) : []),
+                              ...(isReviewedRssArticle(item) ? ["科创 RSS 线索，待交叉验证"] : []),
+                              ...(isWebsiteRss ? ["官网 RSS 收录"] : []),
+                            ] : channel === "focus" ? focusSelection?.decisions.get(item.id)?.reasons ?? [] : homepageRecommendationReasons(item, preferences, favoriteProfile)).map((reason) => (
                               <li key={reason}>{reason}</li>
                             ))}
                           </ul>
@@ -1041,8 +1172,12 @@ export function HomepageNewsFeed({
               })
             ) : (
               <div className={styles.emptyState}>
-                <strong>{channel === "rss" && rssTotal === 0 ? "尚无已收录的 RSS 文章" : channel === "business" ? "暂无符合筛选条件的商业文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
-                <p>{channel === "rss" && rssTotal === 0 ? "通过筛选或人工确认的文章将在发布后显示。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p>
+                {innovation ? <>
+                  <strong>{isFetching && !isLive ? "正在加载科创动态" : "当前筛选条件下暂无匹配"}</strong>
+                  <p>可查看企业跟踪档案和最近核查记录。尚无新披露时，会保留已有资料。</p>
+                  <Link href="/innovation-capital/#prelisting-collection-summary">查看 42 家跟踪情况 →</Link>
+                </> : <><strong>{channel === "rss" && rssTotal === 0 ? "尚无已收录的 RSS 文章" : channel === "business" ? "暂无符合筛选条件的商业文章" : channel === "focus" ? "暂未发现符合你重点信号的近期更新" : "当前频道没有匹配情报"}</strong>
+                <p>{channel === "rss" && rssTotal === 0 ? "通过筛选或人工确认的文章将在发布后显示。" : channel === "focus" ? "沿用本浏览器的追踪、分享、收藏／稍后读记录。可先关注赛道或保存相关文章；不会用随机高分新闻填充重点。" : "可以切换频道、地区，或清空搜索条件。"}</p></>}
               </div>
             )}
           </div>
@@ -1068,7 +1203,8 @@ export function HomepageNewsFeed({
             <button
               type="button"
               className={styles.loadMore}
-              onClick={() => setFeedLimit((current) => channel === "focus"
+              onClick={() => innovation ? updateReader({ shown: String(feedLimit + FEED_BATCH) })
+                : setFeedLimit((current) => channel === "focus"
                 ? Math.max(current, HOMEPAGE_FOCUS_POLICY.pageSize) + HOMEPAGE_FOCUS_POLICY.pageSize : current + FEED_BATCH)}
             >
               {channel === "focus" ? "加载更多重点（每批 24 个事件）" : "继续加载下一批情报"}
@@ -1077,6 +1213,15 @@ export function HomepageNewsFeed({
         </main>
 
         <aside className={styles.rightRail} aria-label="猜你喜欢｜你可能错过的重要信号">
+          {innovation && <section className={styles.railPanel}>
+            <header><span>INNOVATION</span><strong>项目与机构</strong></header>
+            <div className={styles.researchLinks}>
+              <Link href="/innovation-capital/#project-reserves">六家券商 · 项目储备</Link>
+              <Link href="/innovation-capital/#listing-lifecycle-view">上市进程与监管材料</Link>
+              <Link href="/innovation-capital/investors/#directory">投资机构与历史项目</Link>
+              <Link href="/innovation-capital/investors/intelligence/">机构投资情报</Link>
+            </div>
+          </section>}
           <section className={styles.railPanel}>
             <header>
               <span>YOU MAY HAVE MISSED</span>

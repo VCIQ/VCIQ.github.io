@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { selectedOption, useDirectoryQuery } from "./directory-query";
 import { ExternalLink, Search } from "lucide-react";
 import type { InnovationOpportunity } from "@/lib/innovation-capital-opportunity";
 import styles from "./page.module.css";
@@ -10,15 +11,16 @@ type Props = {
 };
 
 export function InnovationOpportunityPool({ opportunities }: Props) {
-  const [query, setQuery] = useState("");
-  const [theme, setTheme] = useState("all");
-  const [focus, setFocus] = useState("all");
+  const { params, change } = useDirectoryQuery("opportunity-pool");
+  const query = params.get("candidate") ?? "";
+  const focus = selectedOption(params.get("focus"), ["late", "institution", "priority"]);
 
   const themes = useMemo(
     () => Array.from(new Set(opportunities.flatMap((item) => item.policyThemes))).sort(),
     [opportunities],
   );
 
+  const theme = selectedOption(params.get("opportunityTheme"), themes);
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("zh-CN");
     return opportunities
@@ -78,16 +80,16 @@ export function InnovationOpportunityPool({ opportunities }: Props) {
           <Search size={15} aria-hidden="true" />
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => change({ candidate: event.target.value })}
             placeholder="搜索公司、行业、机构、融资阶段"
             aria-label="搜索硬科技潜在项目源"
           />
         </label>
-        <select value={theme} onChange={(event) => setTheme(event.target.value)} aria-label="筛选十五五方向">
+        <select value={theme} onChange={(event) => change({ opportunityTheme: event.target.value === "all" ? null : event.target.value })} aria-label="筛选十五五方向">
           <option value="all">全部十五五方向</option>
           {themes.map((item) => <option value={item} key={item}>{item}</option>)}
         </select>
-        <select value={focus} onChange={(event) => setFocus(event.target.value)} aria-label="筛选项目成熟度">
+        <select value={focus} onChange={(event) => change({ focus: event.target.value === "all" ? null : event.target.value })} aria-label="筛选项目成熟度">
           <option value="all">全部候选</option>
           <option value="late">D/E/Pre-IPO 等成熟期</option>
           <option value="institution">机构组合已命中</option>
@@ -95,6 +97,13 @@ export function InnovationOpportunityPool({ opportunities }: Props) {
         </select>
       </div>
 
+      {(query || focus !== "all" || theme !== "all") && (
+        <div className={styles.connections}>
+          <span role="status">当前显示 {filtered.length} / {opportunities.length} 个候选</span>
+          <button type="button" onClick={() => change({ candidate: null, focus: null, opportunityTheme: null })}>清除候选筛选</button>
+          {query.trim() && <a href={`/search/?q=${encodeURIComponent(query.trim())}`}>全站检索</a>}
+        </div>
+      )}
       <div className={styles.opportunityGrid}>
         {filtered.map((item) => (
           <article className={styles.opportunityCard} key={item.slug}>
@@ -129,11 +138,13 @@ export function InnovationOpportunityPool({ opportunities }: Props) {
 
             <div className={styles.opportunityEvidence}>
               <strong>机构组合线索</strong>
-              <p>
-                {item.institutionBackers.length
-                  ? item.institutionBackers.join(" · ")
-                  : "当前公开机构目录尚未形成可核对连接。"}
-              </p>
+              {item.institutionBackers.length ? (
+                <div className={styles.connections}>
+                  {[...new Set(item.institutionBackers)].map((name) => (
+                    <a key={name} href={`/innovation-capital/investors/?q=${encodeURIComponent(name)}#directory`}>{name} · 查机构</a>
+                  ))}
+                </div>
+              ) : <p>当前公开机构目录尚未形成可核对连接。</p>}
             </div>
 
             <div className={styles.opportunityEvidence}>
@@ -150,7 +161,7 @@ export function InnovationOpportunityPool({ opportunities }: Props) {
 
             {item.sourceUrl ? (
               <a className={styles.evidence} href={item.sourceUrl} target="_blank" rel="noreferrer">
-                查看公司一级来源
+                核对项目来源
                 <ExternalLink size={13} aria-hidden="true" />
               </a>
             ) : null}

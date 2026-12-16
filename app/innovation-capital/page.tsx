@@ -9,6 +9,8 @@ import wechatMediaSnapshot from "@/config/innovation_wechat_media.json";
 import { buildInnovationOpportunityPool } from "@/lib/innovation-capital-opportunity";
 import { buildInnovationCapitalResearchModel } from "@/lib/innovation-capital-research";
 import { parseInnovationWechatMedia } from "@/lib/innovation-wechat-media";
+import { globalInnovationInvestors, investorEvidenceRecords } from "@/lib/innovation-investor-research";
+import { reviewedProjectLinks } from "./project-evidence";
 import { InnovationDirectory } from "./innovation-directory";
 import { InnovationListingLifecycle } from "./innovation-listing-lifecycle";
 import { InnovationOpportunityPool } from "./innovation-opportunity-pool";
@@ -28,6 +30,7 @@ const wechatMedia = parseInnovationWechatMedia(wechatMediaSnapshot);
 
 export default function InnovationCapitalPage() {
   const projects = watchlist.projects;
+  const links = reviewedProjectLinks([...projects, ...lifecycle.projects], globalInnovationInvestors, investorEvidenceRecords);
   const reviewedCount = new Set(checks.checks.map(row => row.projectId)).size;
   const reserveChecks = projects.filter(row => row.checkedAt === checks.reviewBatchDate).length;
   const batchCount = checks.checks.filter(row => row.checkedAt === checks.reviewBatchDate).length;
@@ -41,12 +44,12 @@ export default function InnovationCapitalPage() {
   // source dates and never infer a previous status from a current-state record.
   const recordedNodes = [
     ...projects.map((item) => ({
-      key: item.id, company: item.company, date: item.latestEventDate,
+      section: "projects", key: item.id, company: item.company, date: item.latestEventDate,
       event: item.latestEvent, stage: item.stage, broker: item.broker,
       sourceUrl: item.source.url, sourceTitle: item.source.title,
     })),
     ...lifecycle.projects.map((item) => ({
-      key: item.id, company: item.company, date: item.latestEventDate,
+      section: "listing-lifecycle", key: item.id, company: item.company, date: item.latestEventDate,
       event: item.latestEvent, stage: item.stage, broker: item.broker,
       sourceUrl: item.sources[0]?.url ?? "", sourceTitle: item.sources[0]?.title ?? "",
     })),
@@ -80,6 +83,8 @@ export default function InnovationCapitalPage() {
       </header>
 
       <nav className="hero-chips" aria-label="科创研究视图">
+        <Link href="/?channel=innovation">科创动态</Link>
+        <a href="#opportunity-pool">硬科技潜在项目源</a>
         <a href="#recorded-changes">最近记录的项目节点</a>
         <a href="#wechat-media">微信公众号线索</a>
         <a href="#reviewed-company-events">跨平台原文核验</a>
@@ -103,7 +108,7 @@ export default function InnovationCapitalPage() {
         <div className={styles.methodGrid}>
           {latestNodes.map((item) => <article key={item.key}>
             <small>{item.date} · {item.broker}</small>
-            <h3>{item.company}</h3><strong>{item.stage}</strong><p>{item.event}</p>
+            <h3><a href={`/innovation-capital/?q=${encodeURIComponent(item.company)}#${item.section}`}>{item.company}</a></h3><strong>{item.stage}</strong><p>{item.event}</p>
             <a href={item.sourceUrl} target="_blank" rel="noreferrer">{item.sourceTitle} ↗</a>
           </article>)}
         </div>
@@ -127,7 +132,7 @@ export default function InnovationCapitalPage() {
       <PrelistingCollectionSummary />
       <PrelistingReviewedEvents />
 
-      <div id="project-reserves"><InnovationDirectory /></div>
+      <div id="project-reserves"><InnovationDirectory links={links} /></div>
       <details className={styles.scopeNote}>
         <summary>已撤回辅导备案（{watchlist.withdrawnGuidance.length} 家，不计入储备）</summary>
         {watchlist.withdrawnGuidance.map(item => (
@@ -137,7 +142,7 @@ export default function InnovationCapitalPage() {
           </p>
         ))}
       </details>
-      <div id="listing-lifecycle-view"><InnovationListingLifecycle /></div>
+      <div id="listing-lifecycle-view"><InnovationListingLifecycle links={links} brokers={watchlist.brokers} /></div>
       <InnovationGlobalInvestors />
       <InnovationOpportunityPool opportunities={opportunities} />
 
@@ -192,4 +197,3 @@ export default function InnovationCapitalPage() {
     </main>
   );
 }
-
