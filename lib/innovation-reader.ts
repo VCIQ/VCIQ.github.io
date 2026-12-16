@@ -38,9 +38,21 @@ export function trackedArticleCompanies(articles: LiveIntelligenceEvent[], compa
 // Only the actual linked source qualifies, never an evidence tier inherited
 // from another record by a shared cluster ID.
 export function evidenceLabel(item: LiveIntelligenceEvent, isRss: boolean): Evidence {
-  if (isRss || item.source.level === "待交叉验证" || item.qualityStatus === "低可信") return "待核验";
+  if (isRss || !item.source.level || /待交叉验证|低可信|未知/u.test(item.source.level) || item.qualityStatus === "低可信") return "待核验";
   return ["原始材料", "官方披露", "监管文件", "公司官方", "交易所公告", "券商官方", "投资机构官方"]
     .includes(item.source.level) ? "原始披露" : "媒体及其他";
+}
+
+// A cluster can explain relevance, but a different article must not inherit
+// the cluster representative's evidence labels.
+export function linkedEvidence(item: LiveIntelligenceEvent, rss: boolean, annotation: InnovationCapitalFeedItem) {
+  const label = evidenceLabel(item, rss);
+  const tier: InnovationCapitalFeedItem["evidenceTier"] = label === "原始披露" ? "primary" : label === "待核验" ? "discovery" : "trusted";
+  return {
+    ...annotation, evidenceTier: tier,
+    reasonCodes: annotation.reasonCodes.filter(code => code !== "PRIMARY_EVIDENCE" && code !== "TRUSTED_EVIDENCE"
+      && (code !== "INVESTOR_SOURCE_RESEARCH" || tier === "primary")),
+  };
 }
 
 export function matchesInnovationView(view: InnovationView, item: LiveIntelligenceEvent,
