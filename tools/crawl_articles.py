@@ -1548,6 +1548,47 @@ def _external_article(
     return result
 
 
+_CAPITAL_GOOGLE_FEEDS = {
+    "user-track-innovation-capital-google-cn",
+    "user-track-innovation-capital-google-us",
+}
+# Reviewed issuer names only. Do not derive a company from a search term,
+# a publisher name or an unverified title fragment.
+# https://news.pedaily.cn/202612/573299.shtml
+# https://www.chinaventure.com.cn/news/111-20261216-394494.html
+_CAPITAL_ISSUERS = {
+    "士泽生物": "士泽生物",
+    "士泽生物医药股份有限公司": "士泽生物",
+}
+
+
+def _capital_google_text(
+    title: str, summary: str, publisher: str,
+) -> tuple[str, str]:
+    """Only strip Google News' exact attribution for this RSS item."""
+    if publisher and title.endswith(f" - {publisher}"):
+        headline = title.removesuffix(f" - {publisher}").strip()
+        if headline:
+            if summary in {title, f"{headline} {publisher}"}:
+                summary = headline
+            title = headline
+    return title, summary
+
+
+def _capital_financing_issuer(title: str) -> str | None:
+    """Require an unambiguous completed-round subject in the headline."""
+    if title.count("融资") != 1 or not financing_event_supported(title):
+        return None
+    match = re.fullmatch(
+        r"(?P<issuer>[^，。、：；\s]{2,36}?)(?:宣布)?(?:已)?完成"
+        r"(?:(?:逾|超|近|约)?(?:\d+(?:\.\d+)?|数)(?:亿|万)?(?:元人民币|人民币|美元|元))?"
+        r"(?:[A-Z]\+?|天使|种子)轮融资"
+        r"(?:[，,](?:加速|推进|用于|资金将)[^，,。；;！？!?]{1,60})?。?",
+        title,
+    )
+    return _CAPITAL_ISSUERS.get(match["issuer"]) if match else None
+
+
 def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     root = ET.fromstring(body)
     entries = [
@@ -1591,6 +1632,15 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         ):
             audit("host-not-allowed")
             continue
+        capital_google = (
+            spec.get("id") in _CAPITAL_GOOGLE_FEEDS
+            and hostname == "news.google.com"
+            and not spec.get("company") and not spec.get("companySlug")
+        )
+        if capital_google:
+            title, summary = _capital_google_text(
+                title, summary, _xml_text(node, ("source",))
+            )
         if not _matches_keywords(
             title,
             summary,
@@ -1607,16 +1657,25 @@ def parse_feed_items(body: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
         ):
             audit("required-keyword-mismatch")
             continue
-        accepted.append(
-            _external_article(
-                spec,
-                title=title,
-                summary=summary,
-                url=normalized,
-                published_at=published_at,
-                forced_type=spec.get("eventType"),
-            )
+        article = _external_article(
+            spec,
+            title=title,
+            summary=summary,
+            url=normalized,
+            published_at=published_at,
+            forced_type=spec.get("eventType"),
         )
+        if capital_google and article.get("type") == "融资":
+            issuer = _capital_financing_issuer(title)
+            if issuer:
+                if article["company"] not in {"科技产业", issuer}:
+                    # A known second entity in the headline makes attribution
+                    # ambiguous. Do not assign the financing to the partner.
+                    article["company"] = "科技产业"
+                    article.pop("companySlug", None)
+                elif not article.get("companySlug"):
+                    article["company"] = issuer
+        accepted.append(article)
         audit("parser-accepted", accepted[-1])
         seen.add(normalized)
         if len(accepted) >= int(spec.get("maxItems", 12)):

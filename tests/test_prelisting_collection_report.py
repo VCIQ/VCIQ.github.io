@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -10,6 +12,7 @@ from tools.article_candidate_ledger import CandidateLedger, identity
 from tools.prelisting_company_scope import companies_for, title_company_mentions
 from tools.prelisting_collection_report import build_report, digest, public_summary
 from tools.source_health_summary import reconcile_retained_snapshot
+from tools.tracking_taxonomy import expected_source_ids
 from tools import finalize_frequent_refresh, finalize_full_refresh
 
 
@@ -37,6 +40,125 @@ def fixtures():
                                  "companyMatches": ["DeepSeek"],
                                  "companyMatchMethod": "adapter-declared-canonical-company-v1"}]}
     return config, registry, article, data, ledger
+
+
+class InnovationRouteAuditTest(unittest.TestCase):
+    def setUp(self):
+        self.config, self.registry, _, data, _ = fixtures()
+        self.snapshot = json.loads(data)
+        self.ids = expected_source_ids("innovation-capital")
+        self.cn, self.us = self.ids[1:3]
+        self.statuses = self.snapshot["sourceStatus"] = [
+            dict(id=route, lastAttemptAt="2026-12-05T05:55:00Z", candidateCount=n,
+                 droppedCount=n, publishedCount=0, duplicateCount=0, withheldCount=0)
+            for route, n in zip(self.ids, (0, 8, 3, 0))]
+        items = [dict(id=f"private-{i}", title="private-title",
+                      sourceId=self.cn if i < 8 else self.us,
+                      source={"url": f"https://private.invalid/{i}"}) for i in range(11)]
+        ledger = CandidateLedger("2026-12-05T05:50:00Z")
+        ledger.add(self.snapshot["articles"], "baseline")
+        ledger.add(items, "crawl-accepted")
+        for i, item in enumerate(items[:8]):
+            ledger.quality(item, score=20 if i >= 3 else 60, minimum_score=31,
+                           relevant=3 <= i < 5, gate_applicable=True, rejected=True)
+        ledger.stage("tracking-quality", items, items[8:])
+        ledger.stage("article-publication-gate", items[8:], items[10:])
+        ledger.stage("capacity-retention", items[10:], [])
+        with patch.dict("os.environ", {"VCIQ_CANDIDATE_LEDGER": ""}):
+            ledger.finish(self.snapshot["articles"], "crawler-snapshot-written")
+        self.raw = dict(schemaVersion=2, observedAt=ledger.observed_at,
+                        snapshotStatus="crawler-snapshot-written", candidates=ledger.rows, rawCandidates=[])
+
+    def diagnostic(self):
+        data = json.dumps(self.snapshot).encode()
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            report = build_report(self.config, self.registry, data, raw_ledger=self.raw)
+        self.assertTrue(report["summary"]["currentRunLedgerBound"])
+        self.assertNotIn("innovationRouteAudit", json.dumps(public_summary(report)))
+        output = errors.getvalue()
+        for private in ("private-", "private.invalid", "urlSha256", "reasonCodes", "minimumScore"):
+            self.assertNotIn(private, output)
+        return json.loads(output)["innovationRouteAudit"]
+
+    def test_eleven_losses_reconcile_without_publishing_evidence(self):
+        routes = self.diagnostic()
+        self.assertEqual(set(routes), set(self.ids))
+        self.assertEqual(sum(row["sourceReceipt"]["droppedCount"] for row in routes.values()), 11)
+        for row in routes.values():
+            losses = row["identityFirstLossOrOutcome"]
+            self.assertEqual(sum(losses.values()), row["ledgerIdentityCount"])
+            self.assertEqual(row["unmatchedDroppedCount"], 0)
+            self.assertEqual(sum(row["trackingQualityReasons"].values()), losses.get("tracking-quality", 0))
+        self.assertEqual(routes[self.cn]["trackingQualityReasons"],
+                         dict(irrelevantOnlyCount=3, belowMinimumOnlyCount=2, bothCount=3, unknownCount=0))
+        self.assertEqual(routes[self.us]["identityFirstLossOrOutcome"],
+                         {"article-publication-gate": 2, "capacity-retention": 1, "unknown": 0})
+
+    def test_shared_identities_conflicting_reasons_and_reappearance_stay_unknown(self):
+        rows = self.raw["candidates"]
+        rows.append(dict(rows[1], origin="baseline"))
+        rows[2]["trackingQualityEvaluations"][0]["reasonCodes"] = ["private-reason"]
+        rows[3]["stages"].append(dict(stage="private-stage", inputOccurrences=0, outputOccurrences=1))
+        row = self.diagnostic()[self.cn]
+        self.assertEqual(row["identityFirstLossOrOutcome"], {"tracking-quality": 6, "unknown": 2})
+        self.assertEqual(row["trackingQualityReasons"]["unknownCount"], 1)
+
+    def test_mixed_or_mismatched_batches_do_not_guess_dropped_identities(self):
+        self.statuses[1].update(droppedCount=7, duplicateCount=1)
+        self.statuses[2].update(candidateCount=4, droppedCount=4)
+        routes = self.diagnostic()
+        for route, count in ((self.cn, 7), (self.us, 4)):
+            self.assertEqual(routes[route]["unmatchedDroppedCount"], count)
+        self.assertEqual(routes[self.us]["ledgerAcceptedCount"], 3)
+
+    def test_incomplete_stale_estimated_and_invalid_receipts_do_not_become_zero(self):
+        self.statuses[1]["candidateMetricEstimated"] = True
+        self.statuses[2]["duplicateCount"] = True
+        routes = self.diagnostic()
+        self.assertIsNone(routes[self.cn]["sourceReceipt"])
+        self.assertIsNone(routes[self.us]["sourceReceipt"])
+        for status in self.statuses:
+            status["lastAttemptAt"] = "2026-12-05T04:00:00Z"
+        self.assertIsNone(self.diagnostic()[self.ids[0]])
+        self.statuses.pop()
+        self.assertIsNone(self.diagnostic()[self.cn]["sourceReceipt"])
+
+    def test_frequent_without_source_clocks_keeps_bound_ledger_separate(self):
+        for status in self.statuses:
+            status.pop("lastAttemptAt")
+        routes = self.diagnostic()
+        self.assertIsNone(routes[self.cn]["sourceReceipt"])
+        self.assertIsNone(routes[self.cn]["unmatchedDroppedCount"])
+        self.assertEqual(routes[self.cn]["identityFirstLossOrOutcome"]["tracking-quality"], 8)
+        self.assertIsNone(routes[self.ids[0]])
+
+    def test_repeated_identity_counts_once_and_is_not_assigned_a_reason(self):
+        rows = self.raw["candidates"]
+        rows.append(dict(rows[-1]))
+        row = self.diagnostic()[self.us]
+        self.assertEqual(row["ledgerAcceptedCount"], 4)
+        self.assertEqual(row["ledgerIdentityCount"], 3)
+        self.assertEqual(row["identityFirstLossOrOutcome"], {"article-publication-gate": 2, "unknown": 1})
+        self.assertEqual(row["unmatchedDroppedCount"], 3)
+
+    def test_retention_deduplication_and_downstream_loss_are_distinct_from_rejection(self):
+        rows = self.raw["candidates"]
+        rows[-1]["finalStatus"] = "retained"
+        rows[-2]["representative"] = {k: rows[0][k] for k in ("articleId", "sourceId", "urlSha256")}
+        self.snapshot["articles"].append({"id": "private-8", "sourceId": self.us,
+                                          "source": {"url": "https://private.invalid/8"}})
+        self.snapshot["articleCount"] += 1
+        self.statuses[2].update(droppedCount=1, duplicateCount=1, publishedCount=1)
+        row = self.diagnostic()[self.us]
+        self.assertEqual(row["identityFirstLossOrOutcome"], {
+            "unknown": 0, "retained": 1, "deduplicated": 1, "removed-downstream-or-identity-changed": 1})
+        self.assertEqual(sum(row["trackingQualityReasons"].values()), 0)
+        self.assertEqual(row["unmatchedDroppedCount"], 1)
+
+    def test_diagnostic_failure_cannot_fail_a_valid_report_or_echo_exception(self):
+        with patch("tools.prelisting_collection_report._innovation_route_counts",
+                   side_effect=RuntimeError("private-credentials")):
+            self.assertIsNone(self.diagnostic())
 
 
 class PrelistingCollectionReportTest(unittest.TestCase):

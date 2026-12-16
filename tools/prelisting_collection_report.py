@@ -12,6 +12,7 @@ import copy
 import hashlib
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -190,6 +191,86 @@ def _observed_removal_stage(row):
     if first not in REMOVAL_STAGES[:-1] or first != row.get("removedAt"):
         return "unknown"
     return first
+
+
+def _innovation_route_counts(snapshot, bound):
+    """Log only counts from this run's reconciled ledger and four search receipts.
+
+    Source metrics use URL/title fingerprints, not exact ledger identities.
+    Only an entirely dropped batch identifies the dropped subset unambiguously.
+    Never assign a mixed batch's losses from its aggregate counts alone.
+    """
+    from .prelisting_quality_reason_counts import FIELDS, _reason_bucket
+    from .tracking_taxonomy import expected_source_ids
+
+    ids = expected_source_ids("innovation-capital")
+    statuses = [s for s in snapshot.get("sourceStatus") or []
+                if isinstance(s, dict) and s.get("id") in ids]
+    start = timestamp(bound.get("observedAt"))
+    audit = snapshot.get("refreshAudit") or {}
+    end = max(filter(None, (timestamp(snapshot.get("generatedAt")),
+                            timestamp(audit.get("completedAt")))), default=None)
+    attempts = {timestamp(s.get("lastAttemptAt")) for s in statuses}
+    # Frequent refresh may omit per-source clocks. The runtime-bound ledger
+    # remains usable independently; never date a source from the global clock.
+    receipts = {}
+    if (len(statuses) == len(ids) and {s["id"] for s in statuses} == set(ids)
+            and len(attempts) == 1 and None not in attempts and start and end
+            and start <= next(iter(attempts)) <= end):
+        fields = ("candidateCount", "publishedCount", "duplicateCount", "withheldCount", "droppedCount")
+        for status in statuses:
+            if (all(type(status.get(k)) is int and status[k] >= 0 for k in fields)
+                    and status["candidateCount"] == sum(status[k] for k in fields[1:])
+                    and status.get("candidateMetricEstimated", False) is False):
+                receipts[status["id"]] = {k: status[k] for k in fields}
+
+    incoming, occurrences, accepted = defaultdict(dict), Counter(), Counter()
+    for row in bound["candidates"]:
+        route = row.get("sourceId")
+        if route in ids:
+            key = ledger_key(row)
+            occurrences[key] += 1  # Includes baseline collisions.
+            if row["origin"] == "crawl-accepted":
+                incoming[route][key] = row
+                accepted[route] += 1
+
+    if not receipts and not incoming:
+        return None
+    result = {}
+    for route in ids:
+        receipt = receipts.get(route)
+        rows = incoming[route]
+        if not rows and receipt is None:
+            result[route] = None
+            continue
+        outcomes = Counter(unknown=0)
+        quality = dict.fromkeys(FIELDS, 0)
+        for key, row in rows.items():
+            fate = "unknown"
+            if key and occurrences[key] == 1:
+                if row.get("snapshotOutcome") in (
+                        "retained", "deduplicated", "removed-downstream-or-identity-changed"):
+                    fate = row["snapshotOutcome"]
+                else:
+                    fate = _observed_removal_stage(row)
+            outcomes[fate] += 1
+            if fate == "tracking-quality":
+                quality[_reason_bucket(row)] += 1
+
+        unmatched = None
+        if receipt is not None:
+            unmatched = receipt["droppedCount"]
+            if unmatched == receipt["candidateCount"] == len(rows) == accepted[route]:
+                unmatched = outcomes["unknown"] + outcomes["retained"]
+        result[route] = {
+            "sourceReceipt": receipt,
+            "unmatchedDroppedCount": unmatched,
+            "ledgerAcceptedCount": accepted[route],
+            "ledgerIdentityCount": len(rows),
+            "identityFirstLossOrOutcome": dict(outcomes),
+            "trackingQualityReasons": quality,
+        }
+    return result
 
 
 def _crawler_removal_stage_counts(bound, accepted, dispositions):
@@ -553,6 +634,13 @@ def build_report(config: dict, registry: dict, snapshot_bytes: bytes, *, ledger=
     if raw_ledger is not None:
         ledger = _runtime_ledger(raw_ledger, snapshot, snapshot_bytes)
     bound, ledger_error = _bound_ledger(ledger, snapshot_hash, allow_runtime=raw_ledger is not None)
+    if raw_ledger is not None and bound is not None:
+        # Keep the diagnostic out of both report schemas and the release gate.
+        try:
+            routes = _innovation_route_counts(snapshot, bound)
+        except Exception:
+            routes = None
+        print(json.dumps({"innovationRouteAudit": routes}), file=sys.stderr)
     evidence_kind = (RUNTIME_STAGE if raw_ledger is not None else "committed-snapshot") if bound else "unavailable"
     display, display_error = _display_rows(display_receipt, snapshot_hash)
     names = {c["company"] for c in companies}
