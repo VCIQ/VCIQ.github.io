@@ -657,8 +657,9 @@
 }
 
 @media (max-width: 760px) {
-  .shell {
-    padding-bottom: 70px;
+  .shell.shell {
+    /* Leave room for the fixed mobile navigation, even with the polish sheet loaded last. */
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   .feedHeader {
@@ -922,6 +923,13 @@
 .companyTrail, .moreSources { margin: 8px 0; font-size: 13px; }
 .moreSources summary { cursor: pointer; color: var(--muted); }
 .moreSources a, .moreSources p { display: block; margin-top: 8px; }
+.statusStrip.innovationStatus {
+  flex-wrap: wrap;
+  white-space: normal;
+  row-gap: 5px;
+  padding-block: 6px;
+}
+.innovationStatus > span { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .showFilters { display: block; flex: none; font-size: 13px; min-height: 42px; }
   .filters[data-open="true"] {

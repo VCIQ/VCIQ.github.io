@@ -719,7 +719,19 @@ export function homepageInnovationCapitalAnnotation(
 const liveListedUniverse = buildUniverse({ watchlistPayload: {}, lifecyclePayload: {},
   maturePayload: {}, trackingSeedsPayload: {}, listedCompaniesPayload: approvedListedUniverse });
 
+// Feed snapshots replace event objects on refresh. Cache only the fallback,
+// never the projection lookup (a new index can supersede a previous miss).
+const liveListedResults = new WeakMap<HomepageInnovationEvent, InnovationCapitalFeedItem | null>();
+
 function liveListedAnnotation(event: HomepageInnovationEvent): InnovationCapitalFeedItem | null {
+  const cached = liveListedResults.get(event);
+  if (cached !== undefined) return cached;
+  const annotation = computeLiveListedAnnotation(event);
+  liveListedResults.set(event, annotation);
+  return annotation;
+}
+
+function computeLiveListedAnnotation(event: HomepageInnovationEvent): InnovationCapitalFeedItem | null {
   if (!event.publishedAt || !Number.isFinite(Date.parse(event.publishedAt))) return null;
   const matched = matchedObjectsForEvent(event, liveListedUniverse);
   const reasons = reasonCodes(event, matched);

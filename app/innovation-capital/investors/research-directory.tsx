@@ -1,7 +1,6 @@
 "use client";
 import { investorEvidenceDateLabel } from "@/lib/investor-evidence-format";
 
-import { useMemo } from "react";
 import { selectedOption, useDirectoryQuery } from "../directory-query";
 import Link from "next/link";
 import type { InnovationInvestor, InvestorEvidenceRecord } from "@/lib/innovation-investor-research";
@@ -35,11 +34,11 @@ export function InvestorResearchDirectory({institutions, records, people, tracki
   const leads = needle && region === "全部" && topic === "全部" && !project
     ? tracking.filter((item) => [item.name, ...item.aliases].some((value) => value.toLowerCase() === needle))
     : [];
-  const visible = useMemo(() => institutions.filter((item) =>
+  const visible = institutions.filter((item) =>
     (region === "全部" || item.regionGroup === region) &&
     (topic === "全部" || item.researchTopics.includes(topic)) &&
-    `${item.name} ${item.aliases.join(" ")} ${item.researchTopics.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase()),
-  ), [institutions, query, region, topic]);
+    `${item.name} ${item.aliases.join(" ")} ${item.researchTopics.join(" ")}`.toLowerCase().includes(needle),
+  );
   const visibleIds = new Set(visible.map((item) => item.id));
   const selected = selectedOption(params.get("firm"), [...visibleIds], "全部");
   const evidence = records.filter((item) => visibleIds.has(item.institutionId) &&

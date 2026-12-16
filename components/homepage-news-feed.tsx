@@ -531,13 +531,8 @@ export function HomepageNewsFeed({
     : bootstrap.latestPublishedAt || liveLatestPublishedAt;
   const normalizedQuery = query.trim().toLowerCase();
 
-  const visibleArticles = useMemo(() => {
-    if (channel === "focus") {
-      // The focus policy already applies quality, time and explicit veto gates.
-      return (focusSelection?.items ?? [])
-        .filter((item) => region === "全部" || item.region === region)
-        .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery));
-    }
+  // Keep projection admission independent of typing, paging and changing views.
+  const articleBase = useMemo(() => {
     // RSS and explicitly selected innovation entries share the reviewed fields.
     // Other channels retain the stronger canonical record for duplicate URLs.
     // Keep the approved watchlist addition local to this channel.
@@ -547,9 +542,22 @@ export function HomepageNewsFeed({
           || isReviewedRssArticle(item) || websiteRssIds.has(item.id)
           || matchesHomepageInnovationCapitalChannel(item, innovationCapital)))
       : qualityScope === "trusted" ? trustedArticles : activeArticles;
-    const articleBase = channel === "rss" ? rssArticles : channel === "business" ? businessArticles : channel === "innovation"
+    return channel === "rss" ? rssArticles : channel === "business" ? businessArticles : channel === "innovation"
       ? admitHomepageEvents(innovationRssChannelArticles(standardBase, reviewedRss.snapshot.items))
       : standardBase;
+  }, [
+    innovation, articles, qualityScope, trackedNames, enabledSectorNames, websiteRssIds,
+    innovationCapital, trustedArticles, activeArticles, channel, rssArticles, businessArticles,
+    reviewedRss.snapshot.items,
+  ]);
+
+  const visibleArticles = useMemo(() => {
+    if (channel === "focus") {
+      // The focus policy already applies quality, time and explicit veto gates.
+      return (focusSelection?.items ?? [])
+        .filter((item) => region === "全部" || item.region === region)
+        .filter((item) => !normalizedQuery || itemSearchText(item).includes(normalizedQuery));
+    }
     const base = channel === "people"
       ? mergeHomepagePersonChannelEvents(
           articleBase.filter((item) => matchesHomepagePersonEntityChannel(item, entityChannels)),
@@ -620,9 +628,7 @@ export function HomepageNewsFeed({
       ? interleaveHomepageCompanyDisclosureEvents(ranked, INITIAL_FEED_LIMIT)
       : ranked;
   }, [
-    innovation, articles, enabledSectorNames, evidence, view, trackedNames,
-    activeArticles,
-    businessArticles,
+    innovation, articleBase, evidence, view, trackedNames,
     businessArchive,
     businessArchiveIds,
     websiteResearchIds,
@@ -635,12 +641,8 @@ export function HomepageNewsFeed({
     normalizedQuery,
     peopleChannelEvents,
     preferences,
-    qualityScope,
     region,
-    rssArticles,
     rssSort,
-    reviewedRss.snapshot.items,
-    trustedArticles,
     websiteRssIds,
   ]);
 
@@ -653,37 +655,42 @@ export function HomepageNewsFeed({
       (!latestDate || item.publishedAt.slice(0, 10) === latestDate) &&
       !isHomepageEventDismissed(item, preferences),
   );
-  const trustedVisibleArticles = trustedArticles.filter(
+  const trustedVisibleArticles = useMemo(() => trustedArticles.filter(
     (item) => !isHomepageEventDismissed(item, preferences),
-  );
-  const recommendationRanked = [...trustedVisibleArticles].sort(
-    (left, right) =>
-      personalizedHomepageRecommendationScore(right, preferences, favoriteProfile) -
-        personalizedHomepageRecommendationScore(left, preferences, favoriteProfile) ||
-      right.publishedAt.localeCompare(left.publishedAt),
-  );
-  const recommendationFirstPageIds = new Set(
-    recommendationRanked.slice(0, INITIAL_FEED_LIMIT).map((item) => homepageEventKey(item)),
-  );
-  const discoveryAnchorMs = Date.parse(latestPublishedAt);
-  const discoveryCutoffMs = Number.isFinite(discoveryAnchorMs)
-    ? discoveryAnchorMs - DISCOVERY_WINDOW_DAYS * DAY_MS
-    : Number.NEGATIVE_INFINITY;
-  const discoveryCandidates = trustedVisibleArticles
-    .filter((item) => Date.parse(item.publishedAt) >= discoveryCutoffMs)
-    .filter((item) => !favoriteProfile.favoriteIds.has(homepageFavoriteId(item)))
-    .filter((item) => !recommendationFirstPageIds.has(homepageEventKey(item)))
-    .filter((item) => {
-      const metrics = hotnessByHref.get(canonicalHotnessKey(item.source.url));
-      return !metrics || (metrics.opens < 2 && metrics.shares === 0 && !metrics.favorite);
-    })
-    .sort(
+  ), [trustedArticles, preferences]);
+  const discoveryCandidates = useMemo(() => {
+    const scores = new Map(trustedVisibleArticles.map(item =>
+      [item, personalizedHomepageRecommendationScore(item, preferences, favoriteProfile)] as const));
+    const score = (item: LiveIntelligenceEvent) => scores.get(item) ?? 0;
+    const recommendationRanked = [...trustedVisibleArticles].sort(
       (left, right) =>
-        personalizedHomepageRecommendationScore(right, preferences, favoriteProfile) -
-          personalizedHomepageRecommendationScore(left, preferences, favoriteProfile) ||
-        right.importance - left.importance ||
+        score(right) -
+          score(left) ||
         right.publishedAt.localeCompare(left.publishedAt),
     );
+    const recommendationFirstPageIds = new Set(
+      recommendationRanked.slice(0, INITIAL_FEED_LIMIT).map((item) => homepageEventKey(item)),
+    );
+    const discoveryAnchorMs = Date.parse(latestPublishedAt);
+    const discoveryCutoffMs = Number.isFinite(discoveryAnchorMs)
+      ? discoveryAnchorMs - DISCOVERY_WINDOW_DAYS * DAY_MS
+      : Number.NEGATIVE_INFINITY;
+    return trustedVisibleArticles
+      .filter((item) => Date.parse(item.publishedAt) >= discoveryCutoffMs)
+      .filter((item) => !favoriteProfile.favoriteIds.has(homepageFavoriteId(item)))
+      .filter((item) => !recommendationFirstPageIds.has(homepageEventKey(item)))
+      .filter((item) => {
+        const metrics = hotnessByHref.get(canonicalHotnessKey(item.source.url));
+        return !metrics || (metrics.opens < 2 && metrics.shares === 0 && !metrics.favorite);
+      })
+      .sort(
+        (left, right) =>
+          score(right) -
+            score(left) ||
+          right.importance - left.importance ||
+          right.publishedAt.localeCompare(left.publishedAt),
+      );
+  }, [trustedVisibleArticles, preferences, favoriteProfile, hotnessByHref, latestPublishedAt]);
   const discoverySignals = excludeDisplayedHomepageEvents(
     discoveryCandidates,
     displayedArticles,
@@ -776,7 +783,7 @@ export function HomepageNewsFeed({
         </label>
       </header>
 
-      {innovation ? <div className={styles.statusStrip} role="status" aria-live="polite">
+      {innovation ? <div className={`${styles.statusStrip} ${styles.innovationStatus}`} role="status" aria-live="polite">
         <span>{isError ? "暂时无法更新，保留已有内容" : isLive ? "完整快照" : "正在加载完整快照"}</span>
         <span>当前筛选 {visibleArticles.length} 条</span>
         {visibleArticles[0] && <span>最新事件 {formatPublishedAt(visibleArticles[0].publishedAt, clockMs)}</span>}
