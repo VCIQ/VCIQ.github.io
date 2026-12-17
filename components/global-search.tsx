@@ -5,8 +5,8 @@ import Link from "next/link";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  SEARCH_TYPES, readSearchLocation, searchPath, searchTimeline,
-  type ArticleSearchIndexPayload, type SearchLocation, type SearchRecord,
+  SEARCH_TYPES, parseArticleSearchIndex, readSearchLocation, searchPath, searchTimeline,
+  type SearchLocation, type SearchRecord,
 } from "@/lib/search-index";
 import { normalizeSearchText, searchTextIncludesQuery } from "@/lib/search-normalization";
 import styles from "./global-search.module.css";
@@ -17,15 +17,6 @@ const SEARCH_DEBOUNCE_MS = 120;
 
 function normalizeQuery(value: string): string {
   return normalizeSearchText(value);
-}
-
-function parseArticleSearchIndex(value: unknown): ArticleSearchIndexPayload {
-  if (!value || typeof value !== "object") throw new Error("事件搜索索引格式无效");
-  const payload = value as Partial<ArticleSearchIndexPayload>;
-  if (payload.schemaVersion !== 1 || !Array.isArray(payload.records)) {
-    throw new Error("事件搜索索引缺少必要字段");
-  }
-  return payload as ArticleSearchIndexPayload;
 }
 
 function recordMatches(record: SearchRecord, query: string): boolean {
