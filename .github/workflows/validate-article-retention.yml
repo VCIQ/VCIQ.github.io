@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - "tools/*article*py"
+      - "tools/prelisting_terminal_shadow.py"
+      - "tools/prelisting_capacity_handoff.py"
+      - "tools/prelisting_independent_index.py"
+      - "tools/prelisting_index_governance.py"
+      - "config/prelisting_index_governance.json"
+      - "tests/test_prelisting_independent_index.py"
+      - "tests/test_prelisting_terminal_shadow.py"
       - "tools/crawl_with_*.py"
       - "tools/tracking_quality.py"
       - "tools/source_evidence.py"
@@ -109,6 +116,10 @@ on:
         description: Capture configured feeds once and compare both algorithms (no publish)
         type: boolean
         default: false
+      live_company_index:
+        description: Run one governed news refresh and stage the terminal company index for validation only (no publish)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -124,6 +135,7 @@ jobs:
           python-version: "3.12"
       - name: Run retention and publication regression tests
         run: |
+          python -m unittest tests.test_prelisting_independent_index tests.test_prelisting_terminal_shadow
           python -m unittest tests.test_article_candidate_retention tests.test_crawler tests.test_snapshot_retention tests.test_crawl_with_wechat_registry tests.test_crawl_with_tracking_source_semantics tests.test_tracking_discovery_quality_followup tests.test_tracking_discovery_quality_v2 tests.test_article_publication_gate tests.test_source_performance tests.test_frequent_refresh_workflow tests.test_article_observation tests.test_source_evidence tests.test_adaptive_public_sources tests.test_professional_media_sources tests.test_source_portfolio tests.test_priority_source_publication tests.test_generic_web_sources tests.test_robust_web_fallback tests.test_candidate_ledger_archive tests.test_search_index_feed_redirects tests.test_institution_news_shadow tests.test_prelisting_direct_evidence tests.test_prelisting_disclosure_evidence tests.test_retention_live_plan tests.test_innovation_listing_watchlist_bridge tests.test_star_vc_watchlist_bridge tests.test_deepseek_changelog_shadow tests.test_enrich_tracking_snapshot tests.test_retention_performance tests.test_company_entity_resolution tests.test_retention_coverage tests.test_retention_isolated_sources tests.test_site_bounded_recall
       - name: Test TLS preflight and search recall diagnostics
         run: python -m unittest tests.test_audit_tls_preflight tests.test_search_query_recall tests.test_native_route_inventory tests.test_native_route_reuse tests.test_native_reuse_retention
@@ -150,11 +162,35 @@ jobs:
           git fetch --no-tags --depth=1 origin ac625c64907ac516ebba149f834d9be0cd272ab0
           python -m tools.audit_article_retention_replay --before 1d390cc4626a6ed625395f091dc2b4dea0ad693e --after ac625c64907ac516ebba149f834d9be0cd272ab0 --ledger "$RUNNER_TEMP/article-retention-821-replay.json"
       - name: Optional live news shadow collection
-        if: github.event_name == 'workflow_dispatch' && inputs.live_news
+        if: github.event_name == 'workflow_dispatch' && inputs.live_news && !inputs.live_company_index
         env:
           VCIQ_CANDIDATE_LEDGER: ${{ runner.temp }}/article-retention-live.json
         run: |
           python -m tools.audit_tls_preflight
           python -m tools.audit_article_retention_live --all-feeds --ledger "$VCIQ_CANDIDATE_LEDGER"
+      - name: Optional governed company index end-to-end replay (no publication)
+        if: github.event_name == 'workflow_dispatch' && inputs.live_company_index
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=$(git rev-parse HEAD:public/data/articles.json)
+          python -m tools.audit_tls_preflight
+          python -m tools.prelisting_terminal_shadow frequent --baseline "$baseline" --source news --preserve-source-history
+          python tools/migrate_article_entities.py
+          python tools/enrich_tracking_snapshot.py
+          python tools/snapshot_retention.py
+          python tools/build_innovation_listing_candidates.py
+          python tools/build_innovation_listing_candidates.py --check
+          python tools/validate_professional_media_snapshot.py --require-articles
+          python tools/snapshot_retention.py --check
+          python tools/crawl_articles.py --validate-only
+          python tools/validate_user_source_coverage.py
+          python tools/finalize_frequent_refresh.py
+          python tools/update_source_health.py
+          before=$(sha256sum public/data/articles.json)
+          python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --stage-index
+          test "$before" = "$(sha256sum public/data/articles.json)"
+          # This checkout has contents: read, no persistent credentials,
+          # no upload/deploy step, and is discarded after the validation.
       # Candidate-level ledgers are local to the runner: do not publish
       # unreviewed candidate metadata as public repository artifacts.

@@ -120,6 +120,37 @@ class CandidateRetentionTests(unittest.TestCase):
             )
         self.assertEqual(retained, [valid])
 
+    def test_opt_in_tail_excludes_earlier_rejections_and_preserves_snapshot(self):
+        newest = row("newest", day="2026-12-02")
+        displaced = row("displaced", day="2026-11-30")
+        rejected = row("rejected", day="2026-12-01")
+        tail = [{"id": "stale"}]
+        with patch.object(crawler, "MAX_ARTICLES", 1), patch.object(
+            crawler, "repair_media_company_attribution",
+            side_effect=lambda rows: [r for r in rows if r["id"] != "rejected"],
+        ):
+            baseline = crawler.select_refresh_candidates([newest, displaced, rejected], [], [], NOW)
+            retained = crawler.select_refresh_candidates(
+                [newest, displaced, rejected], [], [], NOW, capacity_tail=tail
+            )
+        self.assertEqual(retained, baseline)
+        self.assertEqual(retained, [newest])
+        self.assertEqual(tail, [displaced])
+        tail[0]["source"]["url"] = "https://example.invalid/changed"
+        self.assertEqual(displaced["source"]["url"], "https://example.com/displaced")
+
+    def test_rolling_selector_passes_tail_without_altering_ledger(self):
+        newest = row("newest", day="2026-12-02")
+        displaced = row("displaced", day="2026-11-30")
+        tail = []
+        with patch.object(crawler, "MAX_ARTICLES", 1):
+            retained, ledger = crawler.process_refresh_candidates(
+                [newest, displaced], [], [], NOW, capacity_tail=tail
+            )
+        self.assertEqual(retained, [newest])
+        self.assertEqual(tail, [displaced])
+        self.assertIn("capacity-retention", [stage["stage"] for stage in ledger.stages])
+
     def test_quarantined_probe_is_withheld_while_verified_history_is_retained(self):
         verified = row("verified-history", "media-c")
         probe = row("quarantined-probe", "media-c", day="2026-12-02")

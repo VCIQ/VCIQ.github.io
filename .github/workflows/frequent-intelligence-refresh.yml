@@ -192,7 +192,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+            baseline=$(git rev-parse HEAD:public/data/articles.json)
+            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+              python -m tools.prelisting_terminal_shadow frequent --baseline "$baseline" --source news --rolling-retention
+            else
+              VCIQ_FULL_AUDIT_PHASE=core python -m tools.prelisting_terminal_shadow frequent --baseline "$baseline" --source news --preserve-source-history
+            fi
+          elif [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
             python tools/crawl_with_innovation_listing_watchlist.py --source news --rolling-retention
           else
             VCIQ_FULL_AUDIT_PHASE=core python tools/crawl_with_innovation_listing_watchlist.py --source news --preserve-source-history
@@ -290,6 +297,9 @@ jobs:
             public-intelligence-frequent-refresh \
             --quality-gate passed
           refresh_prelisting_collection_summary
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+            python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse HEAD:public/data/articles.json)" || echo "::warning::Independent index shadow unavailable; no independent publication."
+          fi
 
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
           git add "${REVIEW_PATHS[@]}"
@@ -345,6 +355,9 @@ jobs:
               public-intelligence-frequent-refresh \
               --quality-gate passed
             refresh_prelisting_collection_summary
+            if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+              python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse origin/main:public/data/articles.json)" --label "retry$attempt" || echo "::warning::Independent index shadow unavailable; no independent publication."
+            fi
             git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
             git add "${REVIEW_PATHS[@]}"
             if ! git diff --cached --quiet; then

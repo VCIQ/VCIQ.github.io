@@ -284,7 +284,12 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
           VCIQ_FULL_AUDIT_PHASE: core
-        run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history
+        run: |
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+            python -m tools.prelisting_terminal_shadow full --baseline "$(git rev-parse HEAD:public/data/articles.json)" --source all --preserve-source-history
+          else
+            python tools/crawl_with_wechat_registry.py --source all --preserve-source-history
+          fi
       - name: Require executed professional media groups and original-domain articles
         if: steps.locked-base.outputs.current == 'true'
         run: python tools/validate_professional_media_snapshot.py --require-articles
@@ -428,6 +433,9 @@ jobs:
           # Passive receipts bind only this run's real producer identities.
           # Missing/invalid evidence clears current claims without failing crawl.
           python -m tools.full_refresh_candidate_audit summary
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+            python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse "$target_ref":public/data/articles.json)" || echo "::warning::Independent index shadow unavailable; no independent publication."
+          fi
           SEMANTIC_JSON=$(python tools/semantic_data_diff.py --base HEAD "${DATA_PATHS[@]}")
           echo "$SEMANTIC_JSON"
           SEMANTIC_CHANGED=$(printf '%s' "$SEMANTIC_JSON" | python -c 'import json,sys; print(str(json.load(sys.stdin)["changed"]).lower())')
@@ -508,6 +516,9 @@ jobs:
               public-intelligence-full-refresh \
               --quality-gate passed
             python -m tools.full_refresh_candidate_audit summary
+            if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+              python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse "$target_ref":public/data/articles.json)" --label "retry$attempt" || echo "::warning::Independent index shadow unavailable; no independent publication."
+            fi
             git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit

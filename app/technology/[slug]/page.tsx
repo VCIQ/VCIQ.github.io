@@ -14,6 +14,7 @@ import {
 } from "@/lib/institution-activity";
 import { heatMethodology, snapshotDate } from "@/lib/intelligence-data";
 import { isPrelistingCollectionTrack } from "@/lib/prelisting-collection-summary";
+import { loadPrelistingPageEvents } from "@/lib/prelisting-independent-index-loader";
 import { reportContent } from "@/lib/research-content";
 import { buildTrackWatchlistLink } from "@/lib/tracking-admin-link";
 import { selectTrackCompanyDisplayNames } from "@/lib/track-company-display";
@@ -66,7 +67,9 @@ export default async function SectorDetail({
     b.publishedAt.localeCompare(a.publishedAt),
   );
   // The 42-company watchlists expose every retained event for per-company reconciliation.
-  const events = isPrelistingCollectionTrack(slug) ? allEvents : allEvents.slice(0, 20);
+  const events = isPrelistingCollectionTrack(slug)
+    ? loadPrelistingPageEvents({ trackSlug: slug }, allEvents) ?? allEvents
+    : allEvents.slice(0, 20);
   const relatedCompanies = companies
     .filter((item) => sector.aliases.includes(item.sector))
     .slice(0, 12);

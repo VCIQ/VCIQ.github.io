@@ -1,0 +1,228 @@
+"""Runner-private replay from a governed core capture to the final snapshot.
+
+The default stage deliberately cannot write the public index. A separate
+explicit staging mode is restricted to the isolated read-only validation
+workflow. Neither mode authorizes production publication.
+No historical/private-ledger candidates are accepted by this entrypoint.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import sys
+import tempfile
+from copy import deepcopy
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from . import (article_publication_gate, crawl_articles, crawl_with_wechat_registry,
+               enrich_tracking_snapshot, migrate_article_entities,
+               prelisting_capacity_handoff as handoff, prelisting_direct_sources,
+               snapshot_retention, source_evidence, source_health_runtime,
+               tracking_quality)
+from .prelisting_company_scope import configured_companies, classified_company
+from .prelisting_index_governance import ROOT, governance_sha256
+from .prelisting_independent_index import build_index
+
+
+def private_directory() -> Path:
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    if runner.is_relative_to(ROOT.resolve()) or ROOT.resolve().is_relative_to(runner):
+        raise ValueError("runner directory must be separate from checkout")
+    run = os.environ["GITHUB_RUN_ID"]
+    attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+    if not run.isdecimal() or not attempt.isdecimal():
+        raise ValueError("invalid runner identity")
+    path = runner / f"vciq-prelisting-shadow-{run}-{attempt}"
+    if path.is_symlink():
+        raise ValueError("invalid private directory")
+    return path
+
+
+def _write_new(path: Path, value: dict) -> None:
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as out:
+        json.dump(value, out, ensure_ascii=False, separators=(",", ":"))
+        out.flush()
+        os.fsync(out.fileno())
+
+
+def stage_verified_index(path: Path, result: dict, final_bytes: bytes, *,
+                         read_snapshot, read_policy) -> None:
+    """Atomic staging for isolated validation, never a production authorization.
+
+    The caller must pass a freshly replayed result, not a file from an earlier
+    run. Check both inputs again immediately before replacing the staged file.
+    """
+    if (result.get("snapshotSha256") != hashlib.sha256(final_bytes).hexdigest()
+            or result.get("governanceSha256") != read_policy()
+            or read_snapshot() != final_bytes):
+        raise ValueError("staged index inputs changed")
+    raw = json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if len(raw) > 8 * 1024 * 1024:
+        raise ValueError("staged index exceeds byte safety ceiling")
+    fd, name = tempfile.mkstemp(prefix=".prelisting-index-", dir=path.parent)
+    tmp = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(raw)
+            out.flush()
+            os.fsync(out.fileno())
+        if read_snapshot() != final_bytes or read_policy() != result["governanceSha256"]:
+            raise ValueError("staged index inputs changed")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def make_handoff(capture: dict, core: bytes, policy: str, baseline: str) -> dict:
+    handoff._checked_core(capture, core)
+    value = {"version": 1, "capture": capture,
+            "core": base64.b64encode(core).decode("ascii"),
+            "policy": policy, "baseline": baseline}
+    return {**value, "handoffSha256": _digest(value)}
+
+
+def _digest(value: dict) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                                    separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _observed_at(row: dict, observed: datetime) -> bool:
+    try:
+        actual = datetime.fromisoformat(str(row.get("lastVerifiedAt", "")).replace("Z", "+00:00"))
+        return actual.tzinfo is not None and actual == observed
+    except ValueError:
+        return False
+
+
+def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
+                 policy: str, final_policy: str, day: date, tracking: dict,
+                 companies, company_route_slugs: set[str], quarantined: set[str]) -> dict:
+    if (envelope.get("handoffSha256") != _digest({k: v for k, v in envelope.items()
+                                                if k != "handoffSha256"})
+            or envelope.get("version") != 1 or envelope.get("policy") != policy
+            or envelope.get("baseline") != baseline):
+        raise ValueError("capture input versions changed")
+    core_bytes = base64.b64decode(envelope["core"], validate=True)
+    capture = envelope["capture"]
+    handoff._checked_core(capture, core_bytes)
+    observed = datetime.fromisoformat(capture["observedAt"].replace("Z", "+00:00"))
+    if observed.tzinfo is None or not 0 <= (day - observed.date()).days <= 1:
+        raise ValueError("capture is not from the current refresh window")
+    final = json.loads(final_bytes)
+    if snapshot_retention.validate_retention(final):
+        raise ValueError("terminal retention failed")
+    # Only the directly verified, freshly observed subset is tested here. Do
+    # not extend this replay to old publications or other source adapters until
+    # their terminal removal and source-status rules are proven.
+    prepared = handoff.prepare_capacity_rows(capture, core_bytes, tracking=tracking,
+                    company_route_slugs=company_route_slugs, companies=companies)
+    disabled = {s["id"] for s in final.get("sourceStatus", [])
+                if s.get("status") == "disabled"}
+    candidates = [r for r in prepared["rows"]
+                  if r.get("sourceId") not in disabled | quarantined
+                  and _observed_at(r, observed)
+                  and prelisting_direct_sources.verified_company_attribution(r)]
+    keys = {handoff._identity(r) for r in candidates}
+    combined = deepcopy(final)
+    combined["articles"].extend(deepcopy(candidates))
+    combined["articleCount"] = len(combined["articles"])
+    migrated, _ = migrate_article_entities.migrate(combined, tracking,
+                   company_route_slugs=company_route_slugs, remove_invalid_dates=True)
+    enriched = enrich_tracking_snapshot.enrich(migrated, tracking)
+    eligible = source_evidence.enrich_article_sources([r for r in enriched["articles"]
+                   if crawl_with_wechat_registry._publishable_article(r)])
+    approved, _ = article_publication_gate.filter_publishable_articles(eligible)
+    rows = []
+    for r in approved:
+        if (handoff._identity(r) not in keys or not classified_company(r, companies)
+                or any(tracking_quality._same_event(r, current) for current in final["articles"])
+                or any(tracking_quality._same_event(r, previous) for previous in rows)):
+            continue
+        rows.append(r)
+    return build_index(final_bytes, approved_capacity_rows=rows, companies=companies,
+                       as_of=day, governance_sha256=final_policy,
+                       disabled_sources=disabled)
+
+
+def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
+    sys.argv = [sys.argv[0], *crawler_args]
+    try:
+        directory = private_directory()
+        directory.mkdir(mode=0o700)
+        policy = governance_sha256(include_health=False)
+    except FileExistsError:
+        # Never run a refresh that could subsequently consume an older
+        # handoff from the very same run/attempt directory.
+        raise ValueError("duplicate independent index capture attempt")
+    except (OSError, ValueError, KeyError, TypeError):
+        # Only a preflight failure may fall back to the original crawler.
+        # Never run a second crawl after the first one has started.
+        print("Independent index shadow preflight unavailable; continuing ordinary refresh.")
+        return handoff.governed_entrypoint(mode).main()
+    code, captured, core = handoff.capture_governed_refresh(mode, strict=False)
+    if code != 0:
+        return code
+    try:
+        if not captured or governance_sha256(include_health=False) != policy:
+            print("Independent index shadow: input changed, no handoff")
+            return 0
+        _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline))
+    except (OSError, ValueError, KeyError, TypeError):
+        print("Independent index shadow handoff unavailable; ordinary refresh succeeded.")
+    return 0
+
+
+def terminal_cli(baseline: str, label: str, *, stage_index: bool = False) -> int:
+    if stage_index and (os.environ.get("GITHUB_WORKFLOW") != "Validate article rolling retention (shadow only)"
+                        or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+        raise ValueError("index staging is restricted to the isolated read-only validation workflow")
+    directory = private_directory()
+    envelope = json.loads((directory / "handoff.json").read_text(encoding="utf-8"))
+    final_bytes = crawl_articles.OUTPUT_PATH.read_bytes()
+    policy = governance_sha256(include_health=False)
+    final_policy = governance_sha256()
+    tracking = json.loads((ROOT / "config/user_tracking.json").read_text(encoding="utf-8"))
+    result = build_shadow(envelope, final_bytes, baseline=baseline, policy=policy,
+                          final_policy=final_policy, day=datetime.now(timezone.utc).date(),
+                          tracking=tracking, companies=configured_companies(),
+                          company_route_slugs=migrate_article_entities.load_company_route_slugs(),
+                          quarantined=source_health_runtime.load_publication_quarantine())
+    if (crawl_articles.OUTPUT_PATH.read_bytes() != final_bytes
+            or governance_sha256() != final_policy):
+        raise ValueError("terminal inputs changed during replay")
+    _write_new(directory / f"index-{label}.json", result)
+    if stage_index:
+        stage_verified_index(ROOT / "public/data/prelisting_independent_index.json",
+                             result, final_bytes, read_snapshot=crawl_articles.OUTPUT_PATH.read_bytes,
+                             read_policy=governance_sha256)
+    print(json.dumps({"shadowOnly": True, "snapshotSha256": result["snapshotSha256"],
+                      "articleCount": result["articleCount"],
+                      "companyCount": len({r["company"] for r in result["rows"]}),
+                      "capacityCount": sum(r["origin"] == "capacity" for r in result["rows"])}))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=("full", "frequent", "terminal"))
+    parser.add_argument("--baseline", required=True)
+    parser.add_argument("--label", default="initial")
+    parser.add_argument("--stage-index", action="store_true")
+    args, crawler_args = parser.parse_known_args()
+    if not args.baseline or not all(c in "0123456789abcdef" for c in args.baseline) or len(args.baseline) != 40:
+        parser.error("invalid baseline blob")
+    if args.phase == "terminal":
+        if crawler_args or not args.label.isalnum():
+            parser.error("invalid terminal arguments")
+        return terminal_cli(args.baseline, args.label, stage_index=args.stage_index)
+    if args.stage_index:
+        parser.error("staging is only permitted after terminal replay")
+    return capture_cli(args.phase, args.baseline, crawler_args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
