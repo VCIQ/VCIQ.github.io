@@ -52,7 +52,6 @@ function buildArticleRecord(article) {
   );
 
   return {
-    type: "事件",
     title,
     text,
     href,
@@ -92,7 +91,6 @@ function buildRankedRecord(item) {
   );
 
   return {
-    type: "事件",
     title,
     text,
     href,
@@ -136,6 +134,8 @@ const output = {
   records,
 };
 
+// Every record in this file is an event. Keep the wire payload lossless but omit
+// the repeated discriminator; the browser restores `type: "事件"` while parsing.
 writeFileSync(OUTPUT, `${JSON.stringify(output)}\n`, "utf8");
 console.log(
   `Built article search index: ${records.length} records (${articles.length} articles + ${rankedItems.length} ranked) -> ${path.relative(ROOT, OUTPUT)}`,
