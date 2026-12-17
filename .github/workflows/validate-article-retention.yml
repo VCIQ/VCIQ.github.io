@@ -169,12 +169,7 @@ jobs:
           python -m tools.audit_tls_preflight
           python -m tools.audit_article_retention_live --all-feeds --ledger "$VCIQ_CANDIDATE_LEDGER"
       - name: Optional governed company index end-to-end replay (no publication)
-        # Temporary one-PR validation: remove this PR trigger before merge.
-        if: >-
-          (github.event_name == 'workflow_dispatch' && inputs.live_company_index) ||
-          (github.event_name == 'pull_request' && github.event.pull_request.number == 908 &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.head.ref == 'feat/prelisting-independent-retention-20261217')
+        if: github.event_name == 'workflow_dispatch' && inputs.live_company_index
         shell: bash
         run: |
           set -euo pipefail
@@ -193,12 +188,7 @@ jobs:
           python tools/finalize_frequent_refresh.py
           python tools/update_source_health.py
           before=$(sha256sum public/data/articles.json)
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --stage-index
-          else
-            # Pull-request validation is runner-private; never stage an index.
-            python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline"
-          fi
+          python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --stage-index
           test "$before" = "$(sha256sum public/data/articles.json)"
           # This checkout has contents: read, no persistent credentials,
           # no upload/deploy step, and is discarded after the validation.

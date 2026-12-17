@@ -36,6 +36,30 @@ class TerminalShadowTest(unittest.TestCase):
                 read_snapshot=lambda: final, read_policy=lambda: "a"*64)
             self.assertEqual(json.loads(target.read_bytes()), result)
 
+    def test_receipt_binds_exact_bytes_and_separates_coverage(self):
+        final = b'{"articles": []}'
+        result = {"snapshotSha256": hashlib.sha256(final).hexdigest(),
+                  "governanceSha256": "a"*64, "articleCount": 4,
+                  "rows": [{"company": "A", "origin": "snapshot"},
+                           {"company": "A", "origin": "capacity"},
+                           {"company": "B", "origin": "capacity"},
+                           {"company": "C", "origin": "history"}]}
+        raw = json.dumps(result).encode()
+        receipt = shadow.index_receipt(raw, final, "a"*64)
+        self.assertEqual(receipt["indexSha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(receipt["governanceSha256"], "a"*64)
+        self.assertEqual(receipt["indexBytes"], len(raw))
+        self.assertEqual(receipt["companyCount"], 3)
+        self.assertEqual(receipt["snapshotCompanyCount"], 1)
+        self.assertEqual(receipt["capacityCompanyCount"], 2)
+        self.assertEqual(receipt["capacityOnlyCompanyCount"], 1)
+        self.assertEqual(receipt["historyCount"], 1)
+        self.assertNotEqual(shadow.index_receipt(raw+b" ", final, "a"*64)["indexSha256"],
+                            receipt["indexSha256"])
+        for current, policy in ((b"changed", "a"*64), (final, "b"*64)):
+            with self.assertRaisesRegex(ValueError, "receipt inputs changed"):
+                shadow.index_receipt(raw, current, policy)
+
     def test_production_terminal_cannot_stage_validation_index(self):
         with patch.dict(shadow.os.environ, {"GITHUB_WORKFLOW": "Scheduled sync",
                                            "GITHUB_EVENT_NAME": "schedule"}):
@@ -96,6 +120,7 @@ class TerminalShadowTest(unittest.TestCase):
         rows = [row("approved", sourceId="prelisting-direct-approved", lastVerifiedAt=now),
                 row("disabled", sourceId="disabled", lastVerifiedAt=now),
                 row("quarantine", sourceId="quarantine", lastVerifiedAt=now),
+                row("reclassified", sourceId="prelisting-direct-reclassified", lastVerifiedAt=now),
                 row("history", lastVerifiedAt="2026-12-16T00:00:00Z")]
         cap = {"observedAt": now, "coreSnapshotSha256": hashlib.sha256(core).hexdigest(),
                "rows": rows}
@@ -103,11 +128,14 @@ class TerminalShadowTest(unittest.TestCase):
         # Synthetic direct-route verification isolates the final selection rule;
         # this does not establish that any real source passed current review.
         with patch.object(shadow.handoff, "prepare_capacity_rows", return_value={"rows": rows}), \
-             patch.object(shadow.prelisting_direct_sources, "verified_company_attribution", return_value=True), \
+             patch.object(shadow.prelisting_direct_sources, "verified_company_attribution",
+                          side_effect=lambda r: r["company"] == COMPANIES[0]["company"]), \
              patch.object(shadow.migrate_article_entities, "migrate", side_effect=lambda p,*a,**k:(p, {})), \
              patch.object(shadow.enrich_tracking_snapshot, "enrich", side_effect=lambda p,*a:p), \
              patch.object(shadow.source_evidence, "enrich_article_sources", side_effect=lambda r:r), \
-             patch.object(shadow.article_publication_gate, "filter_publishable_articles", side_effect=lambda r:(r, {})):
+             patch.object(shadow.article_publication_gate, "filter_publishable_articles",
+                          side_effect=lambda rows: ([{**r, "company": COMPANIES[1]["company"]}
+                              if r["id"] == "article-reclassified" else r for r in rows], {})):
             result = shadow.build_shadow(envelope, final_bytes, baseline="b"*40,
                 policy="a"*64, final_policy="c"*64, day=DAY, tracking={},
                 companies=COMPANIES, company_route_slugs=set(), quarantined={"quarantine"})

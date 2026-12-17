@@ -139,6 +139,9 @@ def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
     rows = []
     for r in approved:
         if (handoff._identity(r) not in keys or not classified_company(r, companies)
+                or r.get("sourceId") in disabled | quarantined
+                or not _observed_at(r, observed)
+                or not prelisting_direct_sources.verified_company_attribution(r)
                 or any(tracking_quality._same_event(r, current) for current in final["articles"])
                 or any(tracking_quality._same_event(r, previous) for previous in rows)):
             continue
@@ -176,6 +179,39 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
     return 0
 
 
+def index_receipt(raw: bytes, final_bytes: bytes, policy: str) -> dict:
+    """Report exact runner-private index bytes and same-snapshot coverage.
+
+    No article content, URL, or private candidate data is emitted by this receipt.
+    A count of capacity companies is not the net increase over the snapshot.
+    """
+    result = json.loads(raw)
+    snapshot_sha = hashlib.sha256(final_bytes).hexdigest()
+    if (result.get("snapshotSha256") != snapshot_sha
+            or result.get("governanceSha256") != policy
+            or result.get("articleCount") != len(result["rows"])):
+        raise ValueError("terminal receipt inputs changed")
+    by_origin = {origin: [r for r in result["rows"] if r["origin"] == origin]
+                 for origin in ("snapshot", "capacity", "history")}
+    if sum(map(len, by_origin.values())) != len(result["rows"]):
+        raise ValueError("unknown index row origin")
+    company_sets = {origin: {r["company"] for r in rows}
+                    for origin, rows in by_origin.items()}
+    snapshot_companies = company_sets["snapshot"]
+    all_companies = set().union(*company_sets.values())
+    return {"shadowOnly": True, "snapshotSha256": snapshot_sha,
+            "indexSha256": hashlib.sha256(raw).hexdigest(),
+            "governanceSha256": policy, "indexBytes": len(raw),
+            "articleCount": result["articleCount"], "companyCount": len(all_companies),
+            "snapshotCount": len(by_origin["snapshot"]),
+            "snapshotCompanyCount": len(snapshot_companies),
+            "capacityCount": len(by_origin["capacity"]),
+            "capacityCompanyCount": len(company_sets["capacity"]),
+            "capacityOnlyCompanyCount": len(company_sets["capacity"] - snapshot_companies),
+            "historyCount": len(by_origin["history"]),
+            "historyCompanyCount": len(company_sets["history"])}
+
+
 def terminal_cli(baseline: str, label: str, *, stage_index: bool = False) -> int:
     if stage_index and (os.environ.get("GITHUB_WORKFLOW") != "Validate article rolling retention (shadow only)"
                         or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
@@ -194,15 +230,18 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False) -> int
     if (crawl_articles.OUTPUT_PATH.read_bytes() != final_bytes
             or governance_sha256() != final_policy):
         raise ValueError("terminal inputs changed during replay")
-    _write_new(directory / f"index-{label}.json", result)
+    private_index = directory / f"index-{label}.json"
+    _write_new(private_index, result)
+    private_bytes = private_index.read_bytes()
+    receipt = index_receipt(private_bytes, final_bytes, final_policy)
     if stage_index:
-        stage_verified_index(ROOT / "public/data/prelisting_independent_index.json",
-                             result, final_bytes, read_snapshot=crawl_articles.OUTPUT_PATH.read_bytes,
+        staged = ROOT / "public/data/prelisting_independent_index.json"
+        stage_verified_index(staged, result, final_bytes,
+                             read_snapshot=crawl_articles.OUTPUT_PATH.read_bytes,
                              read_policy=governance_sha256)
-    print(json.dumps({"shadowOnly": True, "snapshotSha256": result["snapshotSha256"],
-                      "articleCount": result["articleCount"],
-                      "companyCount": len({r["company"] for r in result["rows"]}),
-                      "capacityCount": sum(r["origin"] == "capacity" for r in result["rows"])}))
+        if staged.read_bytes() != private_bytes:
+            raise ValueError("staged index differs from verified private bytes")
+    print(json.dumps(receipt))
     return 0
 
 
