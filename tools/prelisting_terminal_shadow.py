@@ -2,7 +2,9 @@
 
 The default stage deliberately cannot write the public index. A separate
 explicit staging mode is restricted to the isolated read-only validation
-workflow. Neither mode authorizes production publication.
+workflow. A separate, disabled-by-default production staging path can be tested in
+this draft. It is not a publication receipt, and must not be enabled until
+withdrawal, cross-run retention, and deployment acceptance are complete.
 No historical/private-ledger candidates are accepted by this entrypoint.
 """
 from __future__ import annotations
@@ -212,7 +214,26 @@ def index_receipt(raw: bytes, final_bytes: bytes, policy: str) -> dict:
             "historyCompanyCount": len(company_sets["history"])}
 
 
-def terminal_cli(baseline: str, label: str, *, stage_index: bool = False) -> int:
+def _require_production_stage_context() -> None:
+    """Only the existing main writers may prepare a production index.
+
+    A staging receipt is never a repository push or deployment receipt.
+    Keep this opt-in disabled until all #696 release gates are accepted.
+    """
+    if (os.environ.get("VCIQ_PRELISTING_INDEX_PUBLISH") != "true"
+            or os.environ.get("GITHUB_REF") != "refs/heads/main"
+            or os.environ.get("GITHUB_WORKFLOW") not in {
+                "Refresh public intelligence", "Refresh public intelligence every two hours"}
+            or os.environ.get("GITHUB_EVENT_NAME") not in {"schedule", "push", "workflow_dispatch"}):
+        raise ValueError("production index staging requires an opted-in main refresh writer")
+
+
+def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
+                 stage_production: bool = False) -> int:
+    if stage_index and stage_production:
+        raise ValueError("index staging modes are mutually exclusive")
+    if stage_production:
+        _require_production_stage_context()
     if stage_index and (os.environ.get("GITHUB_WORKFLOW") != "Validate article rolling retention (shadow only)"
                         or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
         raise ValueError("index staging is restricted to the isolated read-only validation workflow")
@@ -234,13 +255,16 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False) -> int
     _write_new(private_index, result)
     private_bytes = private_index.read_bytes()
     receipt = index_receipt(private_bytes, final_bytes, final_policy)
-    if stage_index:
+    if stage_index or stage_production:
         staged = ROOT / "public/data/prelisting_independent_index.json"
         stage_verified_index(staged, result, final_bytes,
                              read_snapshot=crawl_articles.OUTPUT_PATH.read_bytes,
                              read_policy=governance_sha256)
         if staged.read_bytes() != private_bytes:
             raise ValueError("staged index differs from verified private bytes")
+    if stage_production:
+        receipt.update(shadowOnly=False, productionStaged=True,
+                       publicationVerified=False, deploymentVerified=False)
     print(json.dumps(receipt))
     return 0
 
@@ -250,15 +274,18 @@ def main() -> int:
     parser.add_argument("phase", choices=("full", "frequent", "terminal"))
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--label", default="initial")
-    parser.add_argument("--stage-index", action="store_true")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--stage-index", action="store_true")
+    stage.add_argument("--stage-production-index", action="store_true")
     args, crawler_args = parser.parse_known_args()
     if not args.baseline or not all(c in "0123456789abcdef" for c in args.baseline) or len(args.baseline) != 40:
         parser.error("invalid baseline blob")
     if args.phase == "terminal":
         if crawler_args or not args.label.isalnum():
             parser.error("invalid terminal arguments")
-        return terminal_cli(args.baseline, args.label, stage_index=args.stage_index)
-    if args.stage_index:
+        return terminal_cli(args.baseline, args.label, stage_index=args.stage_index,
+                            stage_production=args.stage_production_index)
+    if args.stage_index or args.stage_production_index:
         parser.error("staging is only permitted after terminal replay")
     return capture_cli(args.phase, args.baseline, crawler_args)
 

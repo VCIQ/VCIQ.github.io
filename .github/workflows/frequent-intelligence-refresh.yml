@@ -29,6 +29,10 @@ permissions:
   contents: write
   actions: write
 
+env:
+  # Draft #696 release switch; unset preserves the existing production path.
+  VCIQ_PRELISTING_INDEX_PUBLISH: ${{ github.ref == 'refs/heads/main' && vars.VCIQ_PRELISTING_INDEX_PUBLISH == 'true' && 'true' || 'false' }}
+
 concurrency:
   group: vciq-repository-writer-${{ github.ref }}
   queue: max
@@ -192,7 +196,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ] || [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
             baseline=$(git rev-parse HEAD:public/data/articles.json)
             if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
               python -m tools.prelisting_terminal_shadow frequent --baseline "$baseline" --source news --rolling-retention
@@ -286,6 +290,24 @@ jobs:
             public/data/data_lineage.json
             public/data/pipeline_health.json
           )
+          finalize_independent_index() {
+            local baseline="$1" label="$2"
+            local index_path=public/data/prelisting_independent_index.json
+            if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
+              # On replay failure, do not carry an earlier attempt's public
+              # index into this commit. The ordinary snapshot still publishes.
+              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --stage-production-index; then
+                rm -f -- "$index_path"
+                echo "::warning::Independent index replay unavailable; publishing ordinary snapshot only."
+              fi
+              if [ -f "$index_path" ] || git ls-files --error-unmatch -- "$index_path" >/dev/null 2>&1; then
+                git add -A -- "$index_path"
+              fi
+            elif [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+              python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" || echo "::warning::Independent index shadow unavailable; no independent publication."
+            fi
+          }
+
           SEMANTIC_JSON=$(python tools/semantic_data_diff.py --base HEAD "${ARTICLE_PATHS[@]}")
           echo "$SEMANTIC_JSON"
           SEMANTIC_CHANGED=$(printf '%s' "$SEMANTIC_JSON" | python -c 'import json,sys; print(str(json.load(sys.stdin)["changed"]).lower())')
@@ -297,9 +319,7 @@ jobs:
             public-intelligence-frequent-refresh \
             --quality-gate passed
           refresh_prelisting_collection_summary
-          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
-            python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse HEAD:public/data/articles.json)" || echo "::warning::Independent index shadow unavailable; no independent publication."
-          fi
+          finalize_independent_index "$(git rev-parse HEAD:public/data/articles.json)" initial
 
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
           git add "${REVIEW_PATHS[@]}"
@@ -355,9 +375,7 @@ jobs:
               public-intelligence-frequent-refresh \
               --quality-gate passed
             refresh_prelisting_collection_summary
-            if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
-              python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse origin/main:public/data/articles.json)" --label "retry$attempt" || echo "::warning::Independent index shadow unavailable; no independent publication."
-            fi
+            finalize_independent_index "$(git rev-parse origin/main:public/data/articles.json)" "retry$attempt"
             git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
             git add "${REVIEW_PATHS[@]}"
             if ! git diff --cached --quiet; then

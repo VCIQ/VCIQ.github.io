@@ -128,6 +128,10 @@ permissions:
   actions: write
   issues: write
 
+env:
+  # Draft #696 release switch; unset preserves the existing production path.
+  VCIQ_PRELISTING_INDEX_PUBLISH: ${{ github.ref == 'refs/heads/main' && vars.VCIQ_PRELISTING_INDEX_PUBLISH == 'true' && 'true' || 'false' }}
+
 concurrency:
   # Equivalent refresh requests may collapse before they contend for the repository
   # writer. The surviving request still proves currentness before entering crawl.
@@ -285,7 +289,7 @@ jobs:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
           VCIQ_FULL_AUDIT_PHASE: core
         run: |
-          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ] || [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
             python -m tools.prelisting_terminal_shadow full --baseline "$(git rev-parse HEAD:public/data/articles.json)" --source all --preserve-source-history
           else
             python tools/crawl_with_wechat_registry.py --source all --preserve-source-history
@@ -402,14 +406,36 @@ jobs:
             config/tracking_auto_discovery.json
           )
 
+          finalize_independent_index() {
+            local baseline="$1" label="$2"
+            local index_path=public/data/prelisting_independent_index.json
+            if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
+              # On replay failure, do not carry an earlier attempt's public
+              # index into this commit. The ordinary snapshot still publishes.
+              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --stage-production-index; then
+                rm -f -- "$index_path"
+                echo "::warning::Independent index replay unavailable; publishing ordinary snapshot only."
+              fi
+              if [ -f "$index_path" ] || git ls-files --error-unmatch -- "$index_path" >/dev/null 2>&1; then
+                git add -A -- "$index_path"
+              fi
+            elif [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
+              python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" || echo "::warning::Independent index shadow unavailable; no independent publication."
+            fi
+          }
+
           supersede_if_refresh_inputs_changed() {
             local target_ref="$1"
             local guard_json current
+            local index_guard=()
+            if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
+              index_guard=(public/data/prelisting_independent_index.json)
+            fi
             guard_json=$(python tools/full_refresh_input_guard.py \
               --base "$GITHUB_SHA" \
               --target "$target_ref" \
               --snapshot-base "$FULL_REFRESH_BASE" \
-              --protected-paths "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}") || exit 1
+              --protected-paths "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}" "${index_guard[@]}") || exit 1
             echo "$guard_json"
             current=$(printf '%s' "$guard_json" | python -c 'import json,sys; print(str(json.load(sys.stdin)["current"]).lower())') || exit 1
             if [ "$current" = "true" ]; then
@@ -433,9 +459,6 @@ jobs:
           # Passive receipts bind only this run's real producer identities.
           # Missing/invalid evidence clears current claims without failing crawl.
           python -m tools.full_refresh_candidate_audit summary
-          if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
-            python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse "$target_ref":public/data/articles.json)" || echo "::warning::Independent index shadow unavailable; no independent publication."
-          fi
           SEMANTIC_JSON=$(python tools/semantic_data_diff.py --base HEAD "${DATA_PATHS[@]}")
           echo "$SEMANTIC_JSON"
           SEMANTIC_CHANGED=$(printf '%s' "$SEMANTIC_JSON" | python -c 'import json,sys; print(str(json.load(sys.stdin)["changed"]).lower())')
@@ -447,6 +470,7 @@ jobs:
             public-intelligence-full-refresh \
             --quality-gate passed
 
+          finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" initial
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}"
@@ -516,9 +540,7 @@ jobs:
               public-intelligence-full-refresh \
               --quality-gate passed
             python -m tools.full_refresh_candidate_audit summary
-            if [ "${VCIQ_PRELISTING_INDEX_SHADOW:-false}" = "true" ]; then
-              python -m tools.prelisting_terminal_shadow terminal --baseline "$(git rev-parse "$target_ref":public/data/articles.json)" --label "retry$attempt" || echo "::warning::Independent index shadow unavailable; no independent publication."
-            fi
+            finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" "retry$attempt"
             git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit

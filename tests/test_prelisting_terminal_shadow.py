@@ -66,6 +66,25 @@ class TerminalShadowTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "isolated read-only"):
                 shadow.terminal_cli("b"*40, "initial", stage_index=True)
 
+    def test_production_stage_context_is_explicit_and_main_only(self):
+        valid = {"VCIQ_PRELISTING_INDEX_PUBLISH": "true",
+                 "GITHUB_REF": "refs/heads/main",
+                 "GITHUB_WORKFLOW": "Refresh public intelligence",
+                 "GITHUB_EVENT_NAME": "schedule"}
+        with patch.dict(shadow.os.environ, valid, clear=True):
+            shadow._require_production_stage_context()
+        for changed in ({"VCIQ_PRELISTING_INDEX_PUBLISH": "false"},
+                        {"GITHUB_REF": "refs/heads/feature"},
+                        {"GITHUB_WORKFLOW": "Validate article rolling retention (shadow only)"},
+                        {"GITHUB_EVENT_NAME": "pull_request"}):
+            with patch.dict(shadow.os.environ, {**valid, **changed}, clear=True):
+                with self.assertRaisesRegex(ValueError, "opted-in main"):
+                    shadow.terminal_cli("b"*40, "initial", stage_production=True)
+
+    def test_staging_modes_are_mutually_exclusive(self):
+        with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+            shadow.terminal_cli("b"*40, "initial", stage_index=True, stage_production=True)
+
     def test_optional_preflight_failure_runs_original_crawler_once(self):
         with patch.object(shadow, "private_directory", side_effect=OSError("unavailable")), \
              patch.object(shadow.handoff, "governed_entrypoint") as entrypoint, \
