@@ -11,4 +11,10 @@ const result = spawnSync(process.execPath, [nextBin, "build"], {
   stdio: "inherit",
   env: { ...process.env, GITHUB_PAGES: "true" },
 });
-process.exit(result.status ?? 1);
+if (result.status !== 0) process.exit(result.status ?? 1);
+
+// Write directly to the fresh export, before the existing public-artifact and link audits.
+const kindle = spawnSync(process.execPath, ["--import", "tsx", "scripts/build-kindle.ts"], {
+  stdio: "inherit",
+});
+process.exit(kindle.status ?? 1);
