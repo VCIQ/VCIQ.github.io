@@ -59,11 +59,6 @@ jobs:
       - name: Rebuild tracking-derived snapshot for candidate PR config
         if: github.event_name == 'pull_request'
         run: python tools/enrich_tracking_snapshot.py
-      - name: Stage actual snapshot company index fixture (PR 908 only; no publication)
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 908 && github.head_ref == 'feat/prelisting-independent-retention-20261217'
-        run: |
-          git fetch --no-tags --depth=1 origin 6adefe0b6e6208fcaf8ec0d20e55e3dd460195d4
-          python -m tests.verify_prelisting_export_fixture stage
       - name: Build Pages candidate or defer a main-only tracking refresh
         shell: bash
         env:
@@ -100,9 +95,6 @@ jobs:
 
           exit "$build_status"
 
-      - name: Verify built company routes and remove the test-only index
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 908 && github.head_ref == 'feat/prelisting-independent-retention-20261217'
-        run: python -m tests.verify_prelisting_export_fixture verify
 
   venture-profile-preflight:
     name: Venture profile preflight (${{ matrix.order }})
