@@ -134,8 +134,12 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
                             str(Path(directory) / 'control.json')}):
                         _, control_final = compare(payload, [], [], now.isoformat(), control_ledger)
                     baseline_urls = {canonical_article_url(row) for row in payload['articles']}
+                    # The one retained new URL below consumes one slot. The control
+                    # is already ordered newest-first, including importance/id ties.
+                    # Require the exact surviving prefix, never an arbitrary loss.
+                    expected_rows = control_final['articles'][:crawler.MAX_ARTICLES - 1]
                     eligible_urls = baseline_urls & {
-                        canonical_article_url(row) for row in control_final['articles']}
+                        canonical_article_url(row) for row in expected_rows}
                     captured_final = {}
                     def capture_final(*args, **kwargs):
                         comparison, final = compare(*args, **kwargs)
@@ -176,6 +180,8 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
         self.assertEqual(comparison['newObservedUniqueUrls'], 1)
         self.assertEqual(comparison['rolling']['newObservedUrlsRetained'], 1)
         self.assertGreater(report['baselineControl']['eligibleUrls'], 0)
+        self.assertEqual(comparison['rolling']['finalRows'],
+                         report['baselineControl']['eligibleUrls'] + 1)
         self.assertEqual(report['baselineControl']['missingEligibleUrls'], 0)
         self.assertEqual(report['baselineControl']['unexpectedBaselineUrls'], 0)
         self.assertEqual(comparison['rolling']['baselineUrlsRetained'],
