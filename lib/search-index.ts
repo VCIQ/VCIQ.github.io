@@ -15,6 +15,45 @@ export type ArticleSearchIndexPayload = {
   records: SearchRecord[];
 };
 
+type CompactArticleSearchRecord = Omit<SearchRecord, "type"> & {
+  type?: "事件";
+};
+
+type CompactArticleSearchIndexPayload = Omit<ArticleSearchIndexPayload, "records"> & {
+  records: CompactArticleSearchRecord[];
+};
+
+export function parseArticleSearchIndex(value: unknown): ArticleSearchIndexPayload {
+  if (!value || typeof value !== "object") throw new Error("事件搜索索引格式无效");
+  const payload = value as Partial<CompactArticleSearchIndexPayload>;
+  if (payload.schemaVersion !== 1 || !Array.isArray(payload.records)) {
+    throw new Error("事件搜索索引缺少必要字段");
+  }
+
+  const records = payload.records.map((record) => {
+    if (!record || typeof record !== "object") throw new Error("事件搜索记录格式无效");
+    if (record.type !== undefined && record.type !== "事件") {
+      throw new Error("事件搜索记录类型无效");
+    }
+    if (
+      typeof record.title !== "string" ||
+      typeof record.text !== "string" ||
+      typeof record.href !== "string" ||
+      typeof record.region !== "string"
+    ) {
+      throw new Error("事件搜索记录缺少必要字段");
+    }
+    return { ...record, type: "事件" as const };
+  });
+
+  return {
+    schemaVersion: 1,
+    generatedAt: typeof payload.generatedAt === "string" ? payload.generatedAt : "",
+    recordCount: typeof payload.recordCount === "number" ? payload.recordCount : records.length,
+    records,
+  };
+}
+
 export const SEARCH_TYPES = ["全部", "技术", "赛道", "人物", "公司", "资料", "事件"] as const;
 export type SearchLocation = { query: string; type: (typeof SEARCH_TYPES)[number] };
 
