@@ -8,6 +8,7 @@ const ROOT = process.cwd();
 const ARTICLE_INPUT = path.join(ROOT, "public", "data", "articles.json");
 const RANKED_INPUT = path.join(ROOT, "public", "data", "ranked-intelligence.json");
 const OUTPUT = path.join(ROOT, "public", "data", "article_search_index.json");
+const SEARCH_SUMMARY_MAX_LENGTH = 160;
 
 function cleanList(value, itemLength = 120, maxItems = 12) {
   if (!Array.isArray(value)) return [];
@@ -36,7 +37,7 @@ function buildArticleRecord(article) {
   const region = cleanSearchText(article?.region, 24) || "全球";
   const sourceName = cleanSearchText(article?.source?.name, 90);
   const publishedAt = formatSearchDate(article?.publishedAt);
-  const summary = cleanSearchText(article?.summary, 180);
+  const summary = cleanSearchText(article?.summary, SEARCH_SUMMARY_MAX_LENGTH);
   const href = article?.companySlug
     ? `/companies/${cleanSearchText(article.companySlug, 160)}`
     : cleanSearchText(article?.source?.url, 1000);
@@ -66,7 +67,7 @@ function buildRankedRecord(item) {
 
   const sourceName = cleanSearchText(item?.source, 90);
   const publishedAt = formatSearchDate(item?.publishedAt);
-  const summary = cleanSearchText(item?.summary, 180);
+  const summary = cleanSearchText(item?.summary, SEARCH_SUMMARY_MAX_LENGTH);
   const tracks = cleanList(item?.tracks, 80, 2);
   const eventTypes = cleanList(item?.eventTypes, 60, 2);
   const entities = Array.isArray(item?.entities)
