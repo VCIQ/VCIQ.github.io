@@ -55,3 +55,14 @@ test("Kindle: no hydration, functional static pagination including a short last 
   }
   assert.match(lists("business", localTime(stamp),[])["business.html"], /暂无/);
 });
+
+test("Kindle: preserve distinct report files even when publishers share a directory", () => {
+  const publisherPage = "https://example.org/catalog";
+  const rows = ["a", "b"].map(name => ({
+    title: name, meta: "PDF 原文", href: "https://example.org/"+name+".pdf", publisherPage,
+  }));
+  const html = lists("library", localTime(stamp), rows)["library.html"];
+  assert.ok(rows.every(row => html.includes(row.href)));
+  assert.ok(html.includes(publisherPage));
+  assert.ok(!renderEntry({...rows[0], publisherPage:"javascript:alert(1)"}).includes("javascript:"));
+});

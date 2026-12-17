@@ -72,10 +72,11 @@ for (const report of reports) {
 }
 const publications = researchReports.flatMap(report => {
   const { source, original } = getResearchReportLinks(report);
-  const href = source || original;
+  const href = original || source;
   if (!href) return [];
-  return [{title:report.title, href, meta:[report.companyName || report.sourceName, report.reportType,
-    report.publishedAt?.slice(0,10), href===original ? "PDF" : "发布页"].filter(Boolean).join(" · ")}];
+  const title = report.title.replace(/, PDF file, \(opens in new window\)$/i, "");
+  return [{title, href, publisherPage:source, meta:[report.companyName || report.sourceName,
+    report.reportType, report.publishedAt?.slice(0,10), original ? "PDF 原文" : "发布页"].filter(Boolean).join(" · ")}];
 });
 files["reports.html"] = page("reports",stamp,
   '<div class="bar"><h1>研究简报</h1><a href="/kindle/library.html">研报与公告</a></div>' +

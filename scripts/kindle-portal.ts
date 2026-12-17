@@ -13,7 +13,7 @@ const channels = {
 } as const;
 type Channel = keyof typeof channels;
 type Story = LiveIntelligenceEvent;
-export type Entry = { title: string; meta: string; href: string; note?: string };
+export type Entry = { title: string; meta: string; href: string; note?: string; publisherPage?: string };
 const pageSize = 6;
 
 // The date on a day-only source is authoritative. Convert instants to UTC+8.
@@ -65,9 +65,13 @@ export function renderEntry(entry: Entry) {
   const { title, href, meta, note } = entry;
   if (!/^\/kindle\/[a-z0-9-]+\.html$/.test(href) &&
       (!/^https?:\/\//i.test(href) || !homepageMaterialUrl(href) || /[\s\p{Cc}]/u.test(href))) return "";
+  const publisher = entry.publisherPage;
+  const alternative = publisher && publisher !== href && /^https:\/\//i.test(publisher) &&
+    homepageMaterialUrl(publisher) && !/[\s\p{Cc}]/u.test(publisher)
+    ? `<a class="publisher" href="${escapeText(publisher)}">机构发布页</a>` : "";
   return `<a class="entry" href="${escapeText(href)}"><strong>${escapeText(title)}</strong>` +
     (note ? `<span class="note">${escapeText(note)}</span>` : "") +
-    `<span class="meta">${escapeText(meta)}</span></a>`;
+    `<span class="meta">${escapeText(meta)}</span></a>` + alternative;
 }
 
 export function digest(rows: Entry[], date: string) {
@@ -104,6 +108,7 @@ a:active{color:#fff;background:#111}
 .meta,.note{display:block;margin-top:.33em}
 .meta,.foot{font-size:.8em;color:#333}
 .note{font-size:.95em}
+.publisher{display:inline-block;padding:.45em 1em .5em 0;font-size:.9em;text-decoration:underline}
 .pager{margin:1em 0}
 .pager a{border:1px solid #111;font-weight:bold;padding:.55em 0}
 .foot{border-top:3px double #111;padding:1em 0 2em}
