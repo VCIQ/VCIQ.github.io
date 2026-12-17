@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { articleCompany, configuredPrelistingCompanies } from "../lib/prelisting-collection-summary";
-import { readIndependentRows } from "../lib/prelisting-independent-index";
+import { readIndependentRows, rawIndependentIndexIsCurrent } from "../lib/prelisting-independent-index";
 import { governanceSha256 } from "../lib/prelisting-index-governance";
 
 const config = (file: string) => JSON.parse(readFileSync(new URL(`../config/${file}`, import.meta.url), "utf8"));
@@ -74,4 +74,17 @@ test("original dates enforce 45 days, including build-time expiry and future dat
   for (const date of ["2026-11-01", "2026-12-18", "2026-11-31"]) {
     assert.equal(read(bytes, index(bytes, [row(event("bad", { publishedAt: date }))])), null);
   }
+});
+
+test("raw static export rejects stale versions and even partially expired indexes", () => {
+  const bytes = snapshot([]), old = event("old", { publishedAt: "2026-11-02" });
+  const input = index(bytes, [row(old), row(event("new"))]);
+  const valid = (date: string, payload = bytes, policy = governance, raw = input) =>
+    rawIndependentIndexIsCurrent(payload, raw, companies, articleCompany, urlKey, date, policy);
+  assert.equal(valid(today), true);
+  assert.equal(valid("2026-12-18"), false);
+  assert.equal(valid(today, snapshot([event("different")])), false);
+  assert.equal(valid(today, bytes, "0".repeat(64)), false);
+  assert.equal(valid(today, bytes, governance, Buffer.from("invalid")), false);
+  assert.equal(valid(today, bytes, governance, index(bytes, [])), true);
 });

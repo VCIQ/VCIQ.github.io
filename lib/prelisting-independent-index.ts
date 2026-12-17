@@ -62,3 +62,12 @@ export function readIndependentRows(snapshotBytes: Uint8Array, indexBytes: Uint8
     return rows;
   } catch { return null; }
 }
+
+/** The raw static file may be served only if every row remains eligible for display.
+ * Unlike the page reader, a raw export cannot hide individual expired rows. */
+export function rawIndependentIndexIsCurrent(...args: Parameters<typeof readIndependentRows>): boolean {
+  try {
+    const rows = readIndependentRows(...args);
+    return rows !== null && rows.length === JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(args[1])).articleCount;
+  } catch { return false; }
+}
