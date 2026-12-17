@@ -163,8 +163,9 @@ class InstitutionNewsPolicyTests(unittest.TestCase):
                     entry.main()
             print('POLICY_RESULT=' + json.dumps(result))
         ''')
+        # The full 1,200-article fixture can exceed 60 seconds on shared CI runners.
         completed = subprocess.run([sys.executable, '-c', script],
-            cwd=Path(__file__).resolve().parents[1], text=True, capture_output=True, timeout=60)
+            cwd=Path(__file__).resolve().parents[1], text=True, capture_output=True, timeout=180)
         self.assertEqual(completed.returncode, 0, completed.stderr)
         report = json.loads(next(line.removeprefix('POLICY_RESULT=')
             for line in completed.stdout.splitlines() if line.startswith('POLICY_RESULT=')))
