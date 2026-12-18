@@ -184,6 +184,20 @@ class TerminalShadowTest(unittest.TestCase):
             entrypoint.return_value.main.assert_called_once_with()
             capture.assert_not_called()
 
+    def test_phase_one_capture_never_carries_prior_publication(self):
+        core = snapshot([row("core")])
+        capture = {"rows": [], "observedAt": "2026-12-17T00:00:00Z",
+                   "coreSnapshotSha256": hashlib.sha256(core).hexdigest()}
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(shadow, "private_directory", return_value=Path(folder) / "private"), \
+             patch.object(shadow, "governance_sha256", return_value="a"*64), \
+             patch.object(shadow.handoff, "capture_governed_refresh", return_value=(0, capture, core)), \
+             patch.dict(shadow.os.environ, {"VCIQ_PRELISTING_INDEX_PUBLISH": "true"}), \
+             patch.object(shadow.sys, "argv", ["shadow"]):
+            self.assertEqual(shadow.capture_cli("frequent", "b"*40, []), 0)
+            envelope = json.loads((Path(folder) / "private/handoff.json").read_text())
+            self.assertNotIn("priorPublication", envelope)
+
     def test_duplicate_capture_never_reuses_prior_handoff(self):
         with tempfile.TemporaryDirectory() as folder, \
              patch.object(shadow, "private_directory", return_value=Path(folder)), \

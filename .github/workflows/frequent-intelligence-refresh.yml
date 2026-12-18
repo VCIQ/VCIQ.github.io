@@ -30,8 +30,8 @@ permissions:
   actions: write
 
 env:
-  # Draft #696 release switch; unset preserves the existing production path.
-  VCIQ_PRELISTING_INDEX_PUBLISH: ${{ github.ref == 'refs/heads/main' && vars.VCIQ_PRELISTING_INDEX_PUBLISH == 'true' && 'true' || 'false' }}
+  # #696 phase one: main-only current-batch index, explicit false rolls back.
+  VCIQ_PRELISTING_INDEX_PUBLISH: ${{ github.ref == 'refs/heads/main' && vars.VCIQ_PRELISTING_INDEX_PUBLISH != 'false' && 'true' || 'false' }}
 
 concurrency:
   group: vciq-repository-writer-${{ github.ref }}

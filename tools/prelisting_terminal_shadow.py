@@ -1,11 +1,10 @@
 """Runner-private replay from a governed core capture to the final snapshot.
 
-The default stage deliberately cannot write the public index. A separate
-explicit staging mode is restricted to the isolated read-only validation
-workflow. A separate, disabled-by-default production staging path can be tested in
-this draft. It is not a publication receipt, and must not be enabled until
-withdrawal, cross-run retention, and deployment acceptance are complete.
-No historical/private-ledger candidates are accepted by this entrypoint.
+Phase one stages only the current, fully checked snapshot and freshly
+verified capacity rows. Unproven historical candidates are excluded.
+Production staging is restricted to the existing main refresh writers;
+a staging receipt is not a publication or deployment receipt.
+Historical recovery is a separate phase.
 """
 from __future__ import annotations
 
@@ -27,9 +26,7 @@ from . import (article_publication_gate, crawl_articles, crawl_with_wechat_regis
                tracking_quality)
 from .prelisting_company_scope import configured_companies, classified_company
 from .prelisting_index_governance import ROOT, governance_sha256
-from .prelisting_prior_publication import (capture_prior_publication,
-                                           prior_publication_matches_baseline)
-from .prelisting_history_recheck import recheck_prior
+from .prelisting_prior_publication import prior_publication_matches_baseline
 from .prelisting_independent_index import build_index, reviewed_stale_event_holds
 
 
@@ -200,13 +197,8 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
         # Never run a second crawl after the first one has started.
         print("Independent index shadow preflight unavailable; continuing ordinary refresh.")
         return handoff.governed_entrypoint(mode).main()
-    prior = None
-    if os.environ.get("VCIQ_PRELISTING_INDEX_PUBLISH") == "true":
-        try:
-            _require_production_stage_context()
-            prior = capture_prior_publication(baseline)
-        except Exception:
-            print("Independent index prior publication unavailable; no history handoff.")
+    # Phase one deliberately performs no historical network rechecks.
+    # Prior publication alone cannot prove current withdrawal eligibility.
     code, captured, core = handoff.capture_governed_refresh(mode, strict=False)
     if code != 0:
         return code
@@ -214,18 +206,7 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
         if not captured or governance_sha256(include_health=False) != policy:
             print("Independent index shadow: input changed, no handoff")
             return 0
-        if prior is not None:
-            try:
-                day = datetime.now(timezone.utc).date()
-                stale_ids, stale_urls = reviewed_stale_event_holds(day)
-                prior["currentOriginalRecheck"] = recheck_prior(
-                    prior, captured, json.loads(core), day,
-                    blocked_sources=source_health_runtime.load_publication_quarantine(),
-                    blocked_ids=stale_ids, blocked_urls=stale_urls)
-            except Exception:
-                print("Independent index prior original evidence unavailable; no history restoration.")
-        _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline,
-                                                           prior_publication=prior))
+        _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline))
     except (OSError, ValueError, KeyError, TypeError):
         print("Independent index shadow handoff unavailable; ordinary refresh succeeded.")
     return 0
@@ -268,7 +249,7 @@ def _require_production_stage_context() -> None:
     """Only the existing main writers may prepare a production index.
 
     A staging receipt is never a repository push or deployment receipt.
-    Keep this opt-in disabled until all #696 release gates are accepted.
+    Phase one excludes historical rows; keep the main-only staging guard.
     """
     if (os.environ.get("VCIQ_PRELISTING_INDEX_PUBLISH") != "true"
             or os.environ.get("GITHUB_REF") != "refs/heads/main"
@@ -308,6 +289,8 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
     _write_new(private_index, result)
     private_bytes = private_index.read_bytes()
     receipt = index_receipt(private_bytes, final_bytes, final_policy)
+    if receipt["historyCount"] != 0:
+        raise ValueError("phase one cannot stage historical rows")
     # Prior publication is not current eligibility. Keep counts separate.
     prior = envelope.get("priorPublication")
     if prior is not None and not prior_publication_matches_baseline(prior, baseline, baseline_ref):
