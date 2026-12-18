@@ -27,6 +27,7 @@ from . import (article_publication_gate, crawl_articles, crawl_with_wechat_regis
                tracking_quality)
 from .prelisting_company_scope import configured_companies, classified_company
 from .prelisting_index_governance import ROOT, governance_sha256
+from .prelisting_prior_publication import capture_prior_publication
 from .prelisting_independent_index import build_index, reviewed_stale_event_holds
 
 
@@ -79,11 +80,16 @@ def stage_verified_index(path: Path, result: dict, final_bytes: bytes, *,
         tmp.unlink(missing_ok=True)
 
 
-def make_handoff(capture: dict, core: bytes, policy: str, baseline: str) -> dict:
+def make_handoff(capture: dict, core: bytes, policy: str, baseline: str, *,
+                 prior_publication: dict | None = None) -> dict:
     handoff._checked_core(capture, core)
     value = {"version": 1, "capture": capture,
             "core": base64.b64encode(core).decode("ascii"),
             "policy": policy, "baseline": baseline}
+    if prior_publication is not None:
+        if prior_publication.get("baselineBlob") != baseline:
+            raise ValueError("prior publication baseline changed")
+        value["priorPublication"] = prior_publication
     return {**value, "handoffSha256": _digest(value)}
 
 
@@ -192,6 +198,13 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
         # Never run a second crawl after the first one has started.
         print("Independent index shadow preflight unavailable; continuing ordinary refresh.")
         return handoff.governed_entrypoint(mode).main()
+    prior = None
+    if os.environ.get("VCIQ_PRELISTING_INDEX_PUBLISH") == "true":
+        try:
+            _require_production_stage_context()
+            prior = capture_prior_publication(baseline)
+        except Exception:
+            print("Independent index prior publication unavailable; no history handoff.")
     code, captured, core = handoff.capture_governed_refresh(mode, strict=False)
     if code != 0:
         return code
@@ -199,7 +212,8 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
         if not captured or governance_sha256(include_health=False) != policy:
             print("Independent index shadow: input changed, no handoff")
             return 0
-        _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline))
+        _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline,
+                                                           prior_publication=prior))
     except (OSError, ValueError, KeyError, TypeError):
         print("Independent index shadow handoff unavailable; ordinary refresh succeeded.")
     return 0
@@ -279,6 +293,14 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
     _write_new(private_index, result)
     private_bytes = private_index.read_bytes()
     receipt = index_receipt(private_bytes, final_bytes, final_policy)
+    # Prior publication is not current eligibility. Keep counts separate.
+    prior = envelope.get("priorPublication")
+    if prior is not None:
+        receipt["priorPublicationProof"] = {
+            k: prior[k] for k in ("sourceSha", "runId", "snapshotSha256", "indexSha256",
+                                  "governanceSha256", "baselineBlob", "indexBlob")}
+        receipt["priorPublicationCandidateCount"] = len(prior["rows"])
+        receipt["priorPublicationCurrentEligibilityVerified"] = False
     if stage_index or stage_production:
         staged = ROOT / "public/data/prelisting_independent_index.json"
         stage_verified_index(staged, result, final_bytes,

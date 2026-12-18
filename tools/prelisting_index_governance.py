@@ -14,7 +14,13 @@ MANIFEST = "config/prelisting_index_governance.json"
 
 
 def governance_sha256(root: Path = ROOT, *, include_health: bool = True) -> str:
-    manifest = (root / MANIFEST).read_bytes()
+    return governance_sha256_from_reader(lambda path: (root / path).read_bytes(),
+                                         include_health=include_health)
+
+
+def governance_sha256_from_reader(read_bytes, *, include_health: bool = True) -> str:
+    """Hash exact versioned bytes, including a previously deployed Git tree."""
+    manifest = read_bytes(MANIFEST)
     paths = json.loads(manifest)
     if (not isinstance(paths, list) or not paths or paths != sorted(set(paths))
             or any(not isinstance(path, str) or not (
@@ -26,6 +32,6 @@ def governance_sha256(root: Path = ROOT, *, include_health: bool = True) -> str:
     for path in [MANIFEST, *paths]:
         if not include_health and path == "public/data/source_health.json":
             continue
-        digest = hashlib.sha256((root / path).read_bytes()).hexdigest()
+        digest = hashlib.sha256(read_bytes(path)).hexdigest()
         h.update(f"{path}:{digest}\n".encode("utf-8"))
     return h.hexdigest()

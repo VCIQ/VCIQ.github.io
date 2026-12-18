@@ -2,6 +2,7 @@
 import hashlib
 import json
 import tempfile
+import subprocess
 import unittest
 from copy import deepcopy
 from datetime import datetime
@@ -10,10 +11,69 @@ from unittest.mock import patch
 
 from tests.test_prelisting_independent_index import COMPANIES, DAY, row, snapshot
 from tools import prelisting_terminal_shadow as shadow
+from tools import prelisting_prior_publication as prior
 from tools.snapshot_retention import apply_retention
 
 
 class TerminalShadowTest(unittest.TestCase):
+    def test_prior_proof_requires_published_exact_baseline_and_stable_bytes(self):
+        from unittest.mock import Mock
+        commit, baseline, index_blob = "1"*40, "2"*40, "3"*40
+        articles = snapshot([])
+        index = json.dumps({"rows": []}).encode()
+        provenance = json.dumps({"sourceSha": commit}).encode()
+        def read(ref, path):
+            return {prior.ARTICLES_PATH: articles, prior.INDEX_PATH: index}.get(path, b"{}")
+        def blob(ref, path):
+            return baseline if path == prior.ARTICLES_PATH else index_blob
+        public = {prior.PROVENANCE: provenance, prior.ARTICLES: articles, prior.INDEX: index}
+        with (patch.object(prior, "_provenance", return_value={"runId": "test"}),
+              patch.object(prior, "_snapshot"),
+              patch.object(prior, "governance_sha256_from_reader", return_value="a"*64),
+              patch.object(prior, "companies_for", return_value=COMPANIES),
+              patch.object(prior, "_index_expectations") as contract):
+            fetch = Mock(side_effect=public.__getitem__)
+            result = prior.capture_prior_publication(baseline, fetch=fetch, read=read,
+                                                      blob=blob, ancestor=lambda c: c == commit)
+            self.assertEqual(result["indexSha256"], hashlib.sha256(index).hexdigest())
+            self.assertEqual(result["baselineBlob"], baseline)
+            self.assertEqual(result["rows"], [])
+            self.assertEqual(fetch.call_count, 6)
+            contract.assert_called_once()
+            with self.assertRaisesRegex(prior.VerificationError, "not-in-local"):
+                prior.capture_prior_publication(baseline, fetch=fetch, read=read,
+                                                blob=blob, ancestor=lambda c: False)
+            for wrong in (prior.INDEX, prior.ARTICLES, prior.PROVENANCE):
+                responses = dict(public)
+                if wrong == prior.PROVENANCE:
+                    fetch = Mock(side_effect=[provenance, articles, index, articles, index, b"changed"])
+                else:
+                    responses[wrong] = b"changed"
+                    fetch = Mock(side_effect=responses.__getitem__)
+                with self.assertRaisesRegex(prior.VerificationError, "changed-or-mismatched"):
+                    prior.capture_prior_publication(baseline, fetch=fetch, read=read,
+                                                    blob=blob, ancestor=lambda c: True)
+
+    def test_missing_prior_index_does_not_fetch_or_restore(self):
+        from unittest.mock import Mock
+        fetch = Mock()
+        missing = Mock(side_effect=subprocess.CalledProcessError(128, "git"))
+        self.assertIsNone(prior.capture_prior_publication("b"*40, fetch=fetch, blob=missing))
+        fetch.assert_not_called()
+
+    def test_prior_receipt_cannot_be_relabelled_to_different_baseline(self):
+        core = snapshot([])
+        capture = {"observedAt": "2026-12-17T00:00:00Z", "rows": [],
+                   "coreSnapshotSha256": hashlib.sha256(core).hexdigest()}
+        with self.assertRaisesRegex(ValueError, "prior publication baseline changed"):
+            shadow.make_handoff(capture, core, "a"*64, "b"*40,
+                                prior_publication={"baselineBlob": "c"*40})
+        proof = {"baselineBlob": "b"*40, "rows": [row("prior")]}
+        env = shadow.make_handoff(capture, core, "a"*64, "b"*40, prior_publication=proof)
+        self.assertEqual(env["priorPublication"], proof)
+        self.assertEqual(env["handoffSha256"], shadow._digest({k:v for k,v in env.items()
+                                                              if k != "handoffSha256"}))
+
     def test_atomic_staging_checks_final_inputs_and_keeps_old_file(self):
         final = b'{"articles": []}'
         result = {"snapshotSha256": hashlib.sha256(final).hexdigest(),
