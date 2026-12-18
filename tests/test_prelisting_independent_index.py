@@ -48,9 +48,12 @@ class PrelistingIndependentIndexTest(unittest.TestCase):
         manifest = Path(__file__).resolve().parents[1] / "config/prelisting_index_event_date_reviews.json"
         reviews = json.loads(manifest.read_text(encoding="utf-8"))["reviews"]
         ids, urls = reviewed_stale_event_holds(DAY)
-        self.assertEqual(len(ids), 3)
-        self.assertEqual(ids, {r["articleId"] for r in reviews})
-        self.assertEqual(urls, {r["sourceUrl"] for r in reviews})
+        # This fixture exercises the original three reviewed Force events.
+        # New dated reviews may become stale on different days.
+        reviews = [r for r in reviews if r["sourceId"] == "prelisting-direct-force"]
+        self.assertEqual(len(reviews), 3)
+        self.assertTrue({r["articleId"] for r in reviews} <= ids)
+        self.assertTrue({r["sourceUrl"] for r in reviews} <= urls)
         self.assertEqual(reviewed_stale_event_holds(date(2026, 9, 23)), (set(), set()))
         candidates = [row(str(i), id=r["articleId"], sourceId=r["sourceId"],
                           source={"name": "原力无限 官方动态", "url": r["sourceUrl"],
@@ -66,6 +69,21 @@ class PrelistingIndependentIndexTest(unittest.TestCase):
                        blocked_ids=ids, blocked_urls=urls)
         self.assertEqual([r["article"]["id"] for r in result["rows"]], [unrelated["id"]])
         self.assertEqual(json.loads(data)["articles"][0]["publishedAt"], "2026-11-09")
+
+    def test_reviewed_event_upper_bounds_expire_at_45_day_boundary(self):
+        ids, _ = reviewed_stale_event_holds(date(2026, 12, 18))
+        standard = "prelisting-direct-thor-120f09ac5c39d15d"
+        conference = "prelisting-direct-cardopt-a932d4862d500933"
+        financing = "prelisting-direct-lingchuanbda-43464f63820621bf"
+        self.assertIn(standard, ids)
+        self.assertNotIn(conference, ids)
+        self.assertNotIn(financing, ids)
+        ids, _ = reviewed_stale_event_holds(date(2026, 12, 19))
+        self.assertNotIn(conference, ids)
+        self.assertNotIn(financing, ids)
+        ids, _ = reviewed_stale_event_holds(date(2026, 12, 20))
+        self.assertIn(conference, ids)
+        self.assertIn(financing, ids)
 
     def test_invalid_review_file_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
