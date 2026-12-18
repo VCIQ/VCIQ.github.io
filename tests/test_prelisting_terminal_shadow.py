@@ -265,6 +265,11 @@ class PriorOriginalRecheckTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(fake.call_count, 2)
         self.assertIn(history._url(current), capture["listedUrls"][spec["id"]])
+        # Prior public rows have passed terminal evidence enrichment.
+        # Derived display labels must not cause false original mismatch.
+        old["source"].update(evidenceLabel="官方披露",
+                             evidencePolicy="展示标签说明",
+                             sourceRoleLabel="一手来源")
         prior = {"rows": [{"company": old["company"], "origin": "capacity", "article": old}]}
         context = {"directScan": capture, "currentInputUrls": [], "rows": []}
         core = {"articles": rows, "sourceStatus": statuses}
@@ -278,6 +283,9 @@ class PriorOriginalRecheckTest(unittest.TestCase):
         # it was skipped before detail fetching), or any input/hold covers it.
         for changed in (
             {**context, "currentInputUrls": [history._url(original)]},
+            {**context, "currentInputUrls": [original + "&utm_experiment=prior"]},
+            {**context, "directScan": {**capture, "requestedUrls": [
+                original + "&utm_experiment=prior"]}},
             {**context, "directScan": {**capture, "listedUrls": {
                 spec["id"]: [history._url(original)]}}},
             {**context, "directScan": {**capture, "sourceStatus": [
@@ -293,6 +301,12 @@ class PriorOriginalRecheckTest(unittest.TestCase):
         history.recheck_prior(prior, context, core, DAY, specs=[spec],
                              blocked_sources={spec["id"]}, get=probe, sleep=lambda _: None)
         probe.assert_not_called()
+        changed_authority = deepcopy(prior)
+        changed_authority["rows"][0]["article"]["source"]["evidenceGrade"] = "C"
+        result = history.recheck_prior(changed_authority, context, core, DAY,
+                                      specs=[spec], get=fake, sleep=lambda _: None)
+        self.assertEqual(result["matchedRows"], [])
+        self.assertEqual(result["outcomes"], {"held-changed-original": 1})
         changed = Mock(return_value=(page("杉数科技修改公告"), {"status": "ok"}))
         result = history.recheck_prior(prior, context, core, DAY,
                                       specs=[spec], get=changed, sleep=lambda _: None)

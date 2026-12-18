@@ -24,6 +24,14 @@ def _article_url(article):
     return _url(article.get("source", {}).get("url", ""))
 
 
+def _source_identity(source):
+    # The normal terminal pipeline adds these three presentation fields.
+    # They are not source identity or evidence authority. Keep all other
+    # fields (including level, role, grade, exact original URL) strict.
+    return {k: v for k, v in source.items()
+            if k not in {"evidenceLabel", "evidencePolicy", "sourceRoleLabel"}}
+
+
 def _scoped(spec, url):
     kind = spec["kind"]
     # These two reviewed adapters require their known slash shape.
@@ -96,13 +104,16 @@ def recheck_prior(prior, capture, core, day, *, blocked_sources=(),
     listed = scan.get("listedUrls", {})
     blocked = set(blocked_sources)
     blocked_ids = set(blocked_ids)
-    reserved = set(scan.get("requestedUrls", []))
-    reserved.update(capture.get("currentInputUrls", []))
+    # The crawler's input URL normalizer and the retention URL key need
+    # not strip the same tracking parameters. Compare every reservation
+    # with the same canonical key as the candidate before any new request.
+    reserved = {_url(u) for u in scan.get("requestedUrls", [])}
+    reserved.update(_url(u) for u in capture.get("currentInputUrls", []))
     reserved.update(_url(u) for u in blocked_urls)
     reserved.update(_article_url(r) for r in core.get("articles", []))
     reserved.update(_article_url(r) for r in capture.get("rows", []))
     for links in listed.values():
-        reserved.update(links)
+        reserved.update(_url(u) for u in links)
     if specs is None:
         specs = direct.load_registry()
     routes = {s["id"]: s for s in specs if s["family"] in FAMILIES}
@@ -171,7 +182,7 @@ def recheck_prior(prior, capture, core, day, *, blocked_sources=(),
             fresh = direct.make_article(spec, verified, direct.utc_now())
             if (fresh["id"] != article["id"] or fresh["publishedAt"] != article["publishedAt"]
                     or fresh["title"] != article["title"]
-                    or fresh["source"] != article["source"]
+                    or _source_identity(fresh["source"]) != _source_identity(article["source"])
                     or fresh["collectionEvidence"]["bodySha256"] != evidence["bodySha256"]
                     or not direct.verified_company_attribution(fresh)):
                 count("held-changed-original")
