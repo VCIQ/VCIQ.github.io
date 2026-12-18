@@ -12,11 +12,12 @@ import hashlib
 import json
 import re
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Iterable
 from urllib.parse import urlsplit
 
 from .crawl_articles import validate_article
-from .prelisting_company_scope import classified_company
+from .prelisting_company_scope import ROOT, classified_company
 from .snapshot_retention import article_sort_key, canonical_article_url
 
 WINDOW_DAYS = 45
@@ -24,6 +25,46 @@ WINDOW_DAYS = 45
 # it must stop the index build rather than silently drop eligible companies.
 MAX_ROWS = 42 * 100
 MAX_BYTES = 8 * 1024 * 1024
+
+
+def reviewed_stale_event_holds(as_of: date, *, path: Path = ROOT /
+                               "config/prelisting_index_event_date_reviews.json") -> tuple[set[str], set[str]]:
+    """Exact reviewed old-event exclusions for this index only.
+
+    A later listing or repeat observation must not turn a documented old event
+    into new news. Keep the original publishedAt unchanged. This is not a source
+    ban or a withdrawal claim; unrelated articles from the same source remain
+    eligible. A known document stays held even if its title or metadata changes.
+    """
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if value.get("schemaVersion") != 1 or not isinstance(value.get("reviews"), list):
+        raise ValueError("invalid independent-index event-date reviews")
+    ids, urls, seen_ids, seen_urls = set(), set(), set(), set()
+    for review in value["reviews"]:
+        try:
+            article_id, url = review["articleId"], review["sourceUrl"]
+            event_date = date.fromisoformat(review["eventDateUpperBound"])
+            evidence = review["evidenceUrls"]
+            if (not all(isinstance(review[k], str) and review[k].strip()
+                        for k in ("articleId", "sourceId", "sourceUrl", "title", "reason"))
+                    or not isinstance(evidence, list) or not evidence
+                    or not all(isinstance(link, str) for link in evidence)):
+                raise ValueError("invalid review fields")
+            for link in [url, *evidence]:
+                parsed = urlsplit(link)
+                if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+                    raise ValueError("invalid review original/evidence URL")
+            canonical = canonical_article_url({"source": {"url": url}})
+            if not canonical or article_id in seen_ids or canonical in seen_urls:
+                raise ValueError("duplicate review identity")
+            seen_ids.add(article_id)
+            seen_urls.add(canonical)
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ValueError("invalid independent-index event-date review") from exc
+        if event_date < as_of - timedelta(days=WINDOW_DAYS):
+            ids.add(article_id)
+            urls.add(url)
+    return ids, urls
 
 
 def _key(row: dict) -> tuple[str, str]:

@@ -27,7 +27,7 @@ from . import (article_publication_gate, crawl_articles, crawl_with_wechat_regis
                tracking_quality)
 from .prelisting_company_scope import configured_companies, classified_company
 from .prelisting_index_governance import ROOT, governance_sha256
-from .prelisting_independent_index import build_index
+from .prelisting_independent_index import build_index, reviewed_stale_event_holds
 
 
 def private_directory() -> Path:
@@ -170,8 +170,10 @@ def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
                 or any(tracking_quality._same_event(r, previous) for previous in rows)):
             continue
         rows.append(r)
+    stale_ids, stale_urls = reviewed_stale_event_holds(day)
     return build_index(final_bytes, approved_capacity_rows=rows, companies=companies,
                        as_of=day, governance_sha256=final_policy,
+                       blocked_ids=stale_ids, blocked_urls=stale_urls,
                        disabled_sources=disabled)
 
 

@@ -11,7 +11,7 @@ from unittest.mock import patch
 from tools.article_observation import prepare_existing_articles
 from tools import crawl_articles as crawler
 from tools.prelisting_company_scope import configured_companies
-from tools.prelisting_independent_index import build_index
+from tools.prelisting_independent_index import build_index, reviewed_stale_event_holds
 from tools.prelisting_index_governance import governance_sha256
 from tools import prelisting_capacity_handoff as handoff
 from tools import crawl_with_wechat_registry, crawl_with_innovation_listing_watchlist
@@ -44,6 +44,36 @@ def build(data, capacity=(), **kwargs):
 
 
 class PrelistingIndependentIndexTest(unittest.TestCase):
+    def test_reviewed_old_events_do_not_reenter_through_any_index_origin(self):
+        manifest = Path(__file__).resolve().parents[1] / "config/prelisting_index_event_date_reviews.json"
+        reviews = json.loads(manifest.read_text(encoding="utf-8"))["reviews"]
+        ids, urls = reviewed_stale_event_holds(DAY)
+        self.assertEqual(len(ids), 3)
+        self.assertEqual(ids, {r["articleId"] for r in reviews})
+        self.assertEqual(urls, {r["sourceUrl"] for r in reviews})
+        self.assertEqual(reviewed_stale_event_holds(date(2026, 9, 23)), (set(), set()))
+        candidates = [row(str(i), id=r["articleId"], sourceId=r["sourceId"],
+                          source={"name": "原力无限 官方动态", "url": r["sourceUrl"],
+                                  "level": "官方披露"}, company="原力无限",
+                          title=r["title"], publishedAt="2026-11-09")
+                      for i, r in enumerate(reviews)]
+        # Even a changed identity at the same exact original URL cannot bypass
+        # the reviewed date hold; a different genuine article is not blocked.
+        alias = {**candidates[1], "id": "new-alias"}
+        unrelated = row("unrelated", company="原力无限", sourceId="prelisting-direct-force")
+        data = snapshot([candidates[0], unrelated])
+        result = build(data, [alias], revalidated_history=[candidates[2]],
+                       blocked_ids=ids, blocked_urls=urls)
+        self.assertEqual([r["article"]["id"] for r in result["rows"]], [unrelated["id"]])
+        self.assertEqual(json.loads(data)["articles"][0]["publishedAt"], "2026-11-09")
+
+    def test_invalid_review_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "reviews.json"
+            path.write_text('{"schemaVersion":1,"reviews":[{}]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "event-date review"):
+                reviewed_stale_event_holds(DAY, path=path)
+
     def test_governance_digest_binds_policy_bytes_and_requires_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
