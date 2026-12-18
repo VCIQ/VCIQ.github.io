@@ -10,6 +10,8 @@ on:
       - "config/prelisting_index_governance.json"
       - "tests/test_prelisting_independent_index.py"
       - "tests/test_prelisting_terminal_shadow.py"
+      - "tools/verify_prelisting_company_display.py"
+      - "tests/test_prelisting_display_verification.py"
       - "tools/crawl_with_*.py"
       - "tools/tracking_quality.py"
       - "tools/source_evidence.py"
@@ -135,7 +137,7 @@ jobs:
           python-version: "3.12"
       - name: Run retention and publication regression tests
         run: |
-          python -m unittest tests.test_prelisting_independent_index tests.test_prelisting_terminal_shadow
+          python -m unittest tests.test_prelisting_independent_index tests.test_prelisting_terminal_shadow tests.test_prelisting_display_verification
           python -m unittest tests.test_article_candidate_retention tests.test_crawler tests.test_snapshot_retention tests.test_crawl_with_wechat_registry tests.test_crawl_with_tracking_source_semantics tests.test_tracking_discovery_quality_followup tests.test_tracking_discovery_quality_v2 tests.test_article_publication_gate tests.test_source_performance tests.test_frequent_refresh_workflow tests.test_article_observation tests.test_source_evidence tests.test_adaptive_public_sources tests.test_professional_media_sources tests.test_source_portfolio tests.test_priority_source_publication tests.test_generic_web_sources tests.test_robust_web_fallback tests.test_candidate_ledger_archive tests.test_search_index_feed_redirects tests.test_institution_news_shadow tests.test_prelisting_direct_evidence tests.test_prelisting_disclosure_evidence tests.test_retention_live_plan tests.test_innovation_listing_watchlist_bridge tests.test_star_vc_watchlist_bridge tests.test_deepseek_changelog_shadow tests.test_enrich_tracking_snapshot tests.test_retention_performance tests.test_company_entity_resolution tests.test_retention_coverage tests.test_retention_isolated_sources tests.test_site_bounded_recall
       - name: Test TLS preflight and search recall diagnostics
         run: python -m unittest tests.test_audit_tls_preflight tests.test_search_query_recall tests.test_native_route_inventory tests.test_native_route_reuse tests.test_native_reuse_retention
