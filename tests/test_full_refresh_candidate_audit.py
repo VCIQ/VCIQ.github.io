@@ -698,12 +698,32 @@ class FullAuditWorkflowTests(unittest.TestCase):
 
     def test_existing_real_crawl_ci_requires_connected_audit_without_extra_network_runs(self):
         text = (Path(__file__).resolve().parents[1] / ".github/workflows/validate-full-source-refresh.yml").read_text()
-        self.assertEqual(
-            text.count(
-                "run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history"
-            ),
-            1,
-        )
+        # Exactly one governed crawl: the validation wrapper or the original
+        # entrypoint, never both. Check the complete mutually exclusive block
+        # rather than counting the old single-line YAML run syntax.
+        crawl = text.split("      - name: Crawl every configured public source family\n", 1)[1].split(
+            "\n      - name:", 1
+        )[0]
+        direct = "python tools/crawl_with_wechat_registry.py --source all --preserve-source-history"
+        wrapped = 'python -m tools.prelisting_terminal_shadow full --baseline "$baseline" --source all --preserve-source-history'
+        self.assertEqual(text.count(direct), 1)
+        if "VCIQ_COMPANY_INDEX_VALIDATION:" in crawl:
+            self.assertEqual(text.count(wrapped), 1)
+            self.assertEqual(
+                crawl.split("        run: |\n", 1)[1].strip(),
+                '\n'.join((
+                    'if [ "$VCIQ_COMPANY_INDEX_VALIDATION" = true ]; then',
+                    '            baseline=$(git rev-parse HEAD:public/data/articles.json)',
+                    "            " + wrapped,
+                    '          else',
+                    "            " + direct,
+                    '          fi',
+                )),
+            )
+            self.assertLess(text.index("summary --require-current"), text.index("python -m tools.prelisting_terminal_shadow terminal"))
+        else:
+            self.assertEqual(crawl.split("        run: ", 1)[1].strip(), direct)
+            self.assertNotIn(wrapped, text)
         self.assertNotIn("--rolling-retention", text)
         self.assertEqual(text.count("run: python tools/eastmoney_transport.py"), 1)
         self.assertEqual(text.count("VCIQ_FULL_AUDIT_PHASE:"), 2)
