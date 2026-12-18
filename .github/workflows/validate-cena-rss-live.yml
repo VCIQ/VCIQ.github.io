@@ -1,0 +1,30 @@
+name: Validate CENA live RSS (read only)
+on:
+  pull_request:
+    paths:
+      - tools/cena_official_rss.py
+      - tools/validate_cena_rss_live.py
+      - tests/test_cena_official_rss.py
+      - .github/workflows/validate-cena-rss-live.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cena-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify CENA adapter regressions
+        run: python -m unittest -v tests.test_cena_official_rss
+      - name: Verify actual publisher metadata and original evidence
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python -B -m tools.validate_cena_rss_live
