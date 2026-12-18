@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 from tests.test_prelisting_collection_report import fixtures
 from tools.prelisting_collection_report import build_report, digest, public_summary
 from tools.verify_prelisting_company_display import (
-    ARTICLES, BASE, PROVENANCE, StaticPage, VerificationError,
+    ARTICLES, BASE, INDEX, PROVENANCE, StaticPage, VerificationError,
     fetch_site_bytes, verify_company_display,
 )
 
@@ -86,6 +86,67 @@ class CompanyDisplayVerificationTest(unittest.TestCase):
         result = verify_company_display(config, registry, "b" * 40, data, fetch=fetch)
         self.assertFalse(result["passed"])
         self.assertEqual(calls, [PROVENANCE])
+
+    def index_fixture(self, *, missing_track_link=False, mismatch=False, changed=False,
+                      invalid_origin=False):
+        config, registry, data, base_fetch, calls = self.setup_fetch()
+        snap = json.loads(data)
+        original = snap["articles"][0]
+        extra = dict(original, id="b", source={"url": "https://example.com/b"})
+        index = dict(schemaVersion=2, windowDays=45, companyCount=42,
+                     snapshotSha256=digest(data), snapshotGeneratedAt=snap["generatedAt"],
+                     governanceSha256="b" * 64, articleCount=2, rows=[
+                         dict(company="DeepSeek", trackSlug="track-jq5v2n", origin="snapshot", article=original),
+                         dict(company="DeepSeek", trackSlug="track-jq5v2n",
+                              origin="snapshot" if invalid_origin else "capacity", article=extra)])
+        raw = json.dumps(index).encode()
+        def fetch(url):
+            if url == INDEX:
+                calls.append(url)
+                return raw + b" " if mismatch or (changed and calls.count(INDEX) == 2) else raw
+            value = base_fetch(url)
+            if url.endswith("/companies/deepseek/"):
+                value += b'<a href="https://example.com/b">extra</a>'
+            if url.endswith("/technology/track-jq5v2n/"):
+                value += b'<a href="https://example.com/a">original</a>'
+                if not missing_track_link:
+                    value += b'<a href="https://example.com/b">extra</a>'
+            return value
+        result = verify_company_display(config, registry, "a" * 40, data, fetch=fetch,
+                                        expected_index_bytes=raw, expected_governance_sha256="b" * 64)
+        return result, calls
+
+    def test_bound_independent_index_requires_both_company_and_track_original_links(self):
+        result, calls = self.index_fixture()
+        self.assertTrue(result["passed"])
+        self.assertTrue(result["independentIndex"]["bytesVerified"])
+        self.assertTrue(result["independentIndex"]["allOriginalLinksVerified"])
+        self.assertEqual(result["independentIndex"]["verifiedCompanyCoverage"], 1)
+        self.assertEqual(result["perCompany"][0]["independentIndexObservedCount"], 2)
+        self.assertEqual(result["perCompany"][0]["observedArticleUrls"], ["https://example.com/a"])
+        self.assertEqual(calls.count(INDEX), 2)
+        self.assertEqual(calls.count(ARTICLES), 2)
+
+    def test_missing_track_link_is_not_full_index_coverage(self):
+        result, _ = self.index_fixture(missing_track_link=True)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["independentIndex"]["verifiedCompanyCoverage"], 0)
+        self.assertEqual(result["perCompany"][0]["independentIndexObservedCount"], 1)
+
+    def test_wrong_index_bytes_or_snapshot_identity_stops_before_routes(self):
+        for args in (dict(mismatch=True), dict(invalid_origin=True)):
+            with self.subTest(args=args):
+                result, calls = self.index_fixture(**args)
+                self.assertFalse(result["passed"])
+                self.assertFalse(result["independentIndex"]["bytesVerified"])
+                self.assertFalse(any("/companies/" in url or "/technology/" in url for url in calls))
+
+    def test_index_changes_mid_observation_invalidate_coverage(self):
+        result, _ = self.index_fixture(changed=True)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["stableDeploymentVerified"])
+        self.assertIsNone(result["independentIndex"]["verifiedCompanyCoverage"])
+        self.assertIsNone(result["perCompany"][0]["independentIndexObservedCount"])
 
     def test_fetch_scope_rejects_other_hosts_and_queries_before_network(self):
         for url in ('https://evil.example/companies/x/', 'http://vciq.github.io/companies/x/',

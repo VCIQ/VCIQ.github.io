@@ -13,6 +13,13 @@ const result = spawnSync(process.execPath, [nextBin, "build"], {
 });
 if (result.status !== 0) process.exit(result.status ?? 1);
 
+// Next copies public/data verbatim. Do not publish an independent raw index
+// that the scoped page reader would reject (or that contains expired rows).
+const companyIndex = spawnSync(process.execPath, ["--import", "tsx", "scripts/guard-prelisting-index-export.ts"], {
+  stdio: "inherit",
+});
+if (companyIndex.status !== 0) process.exit(companyIndex.status ?? 1);
+
 // Write directly to the fresh export, before the existing public-artifact and link audits.
 const kindle = spawnSync(process.execPath, ["--import", "tsx", "scripts/build-kindle.ts"], {
   stdio: "inherit",

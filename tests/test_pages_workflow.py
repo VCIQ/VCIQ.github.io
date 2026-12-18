@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import hashlib
 import os
 import re
 import shutil
@@ -164,10 +165,11 @@ class PagesWorkflowTests(unittest.TestCase):
         self.assertEqual(len(checkouts), 1)
         checkout = checkouts[0]
         audit_condition = "needs.build.outputs.candidate_ledger_sha256 != ''"
-        self.assertEqual(re.findall(r"(?m)^\s+if:\s*(.+)$", checkout), [audit_condition])
+        self.assertEqual(re.findall(r"(?m)^\s+if:\s*(.+)$", checkout),
+                         [audit_condition + " || (github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != '')"])
         self.assertEqual(
             re.findall(r"(?m)^\s+ref:\s*(.+)$", checkout),
-            ["${{ needs.archive-candidate-ledger.outputs.source_sha }}"],
+            ["${{ needs.archive-candidate-ledger.outputs.source_sha || github.sha }}"],
         )
         acceptance = next(step for step in steps
                           if "id: publication_acceptance" in step)
@@ -194,19 +196,55 @@ class PagesWorkflowTests(unittest.TestCase):
         )
         self.assertEqual(
             re.findall(r"(?m)^\s*(?:if\s+)?python(?:3)?\s+([^\n]+)", deploy),
-            ["-m tools.verify_article_publication \\"],
+            ["-m tools.verify_article_publication \\", "-m tools.verify_prelisting_company_display \\"],
         )
         for forbidden in (
             "tools/crawl", "tools/enrich_tracking_snapshot.py",
             "tools/migrate_article_entities.py", "tools/snapshot_retention.py",
             "tools/run_pipeline.py finalize", "tools/run_pipeline.py refresh",
             "git fetch", "git pull", "git checkout", "git reset", "git restore",
-            "git add", "git commit", "git push", "public/data/", "out/data/",
+            "git add", "git commit", "git push", "out/data/",
             "company-candidate-discovery.yml", "company-candidate-onboarding.yml",
             "frequent-intelligence-refresh.yml", "scheduled-sync.yml",
         ):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, deploy)
+
+    def test_company_index_acceptance_is_bound_to_actual_export_and_exact_commit(self):
+        self.assertIn("company_index_sha256: ${{ steps.company_index_artifact.outputs.company_index_sha256 }}", self.workflow)
+        build = self.workflow.split("      - name: Bind the exported independent company index\n", 1)[1].split("\n      - name:", 1)[0]
+        deploy = self.workflow.split("      - name: Verify the deployed independent company index\n", 1)[1].split("\n      - name:", 1)[0]
+        self.assertIn("if: github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != ''", deploy)
+        self.assertIn("continue-on-error: true", deploy)
+        self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', deploy)
+        self.assertIn('--expected-commit "$GITHUB_SHA" --expected-index "$index"', deploy)
+        self.assertIn('EXPECTED_INDEX_SHA256: ${{ needs.build.outputs.company_index_sha256 }}', deploy)
+        self.assertNotIn("gh workflow run", deploy)
+        self.assertNotIn("git push", deploy)
+        self.assertEqual(re.findall(r"public/data/[^\s\"\']+", deploy), ["public/data/prelisting_independent_index.json"])
+        shell = textwrap.dedent(build.split("        run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            exported = root / "out/data/prelisting_independent_index.json"
+            tracked = root / "public/data/prelisting_independent_index.json"
+            exported.parent.mkdir(parents=True)
+            tracked.parent.mkdir(parents=True)
+            tracked.write_bytes(b"checked-index")
+            output = root / "outputs"
+            env = dict(os.environ, GITHUB_OUTPUT=str(output))
+            def run():
+                output.unlink(missing_ok=True)
+                return subprocess.run(["bash", "-c", shell], cwd=root, env=env,
+                                      capture_output=True, text=True, timeout=15)
+            self.assertEqual(run().returncode, 0)
+            self.assertEqual(output.read_text(), "company_index_sha256=\n")
+            exported.write_bytes(tracked.read_bytes())
+            self.assertEqual(run().returncode, 0)
+            self.assertEqual(output.read_text(),
+                "company_index_sha256=" + hashlib.sha256(tracked.read_bytes()).hexdigest() + "\n")
+            exported.write_bytes(b"other-index")
+            self.assertNotEqual(run().returncode, 0)
+            self.assertFalse(output.exists())
 
     def test_tracking_hash_mismatch_exposes_only_safe_short_hashes(self):
         self.assertIn("expected=${expectedHash.slice(0, 12)}", self.tracking_validator)

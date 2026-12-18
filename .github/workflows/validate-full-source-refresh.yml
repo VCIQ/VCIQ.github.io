@@ -11,6 +11,15 @@ on:
       - tools/crawl_articles.py
       - tools/crawl_official_companies.py
       - tools/prelisting_collection_report.py
+      - tools/prelisting_terminal_shadow.py
+      - tools/prelisting_prior_publication.py
+      - tools/prelisting_history_recheck.py
+      - tools/prelisting_capacity_handoff.py
+      - tools/prelisting_independent_index.py
+      - tools/prelisting_index_governance.py
+      - config/prelisting_index_governance.json
+      - tests/test_prelisting_independent_index.py
+      - tests/test_prelisting_terminal_shadow.py
       - tools/prelisting_direct_sources.py
       - config/prelisting_direct_sources.json
       - tests/test_prelisting_production.py
@@ -100,6 +109,8 @@ jobs:
             tests.test_professional_media_sources \
             tests.test_prelisting_production \
             tests.test_prelisting_collection_report \
+            tests.test_prelisting_independent_index \
+            tests.test_prelisting_terminal_shadow \
             tests.test_source_portfolio \
             tests.test_source_evidence \
             tests.test_article_publication_gate \

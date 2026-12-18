@@ -69,6 +69,10 @@ if program == "git":
         else:
             print("f" * 40)
     elif command == "diff":
+        if args[1] == "--quiet" and "--" in args:
+            assert args[-2:] == ["public/data/articles.json", "public/data/prelisting_independent_index.json"]
+            drift = int(os.environ.get("TEST_INDEX_DRIFT_AT", "999"))
+            sys.exit(1 if state["fetches"] >= drift else 0)
         sys.exit(0 if os.environ.get("TEST_NO_CHANGES") == "1" else 1)
     elif command == "commit":
         state["sha"] = ("abcdef"[state["fetches"] - 1] if "--amend" in args else "1") * 40
@@ -382,6 +386,40 @@ class FrequentRefreshRetentionWorkflowTests(unittest.TestCase):
         self.assertEqual(self.raw.read_bytes(), raw_before)
         self.assertNotIn("never-log-candidate", result.stdout + result.stderr)
         self.assertEqual(self.calls("git", ["pull"]), [])
+        self.assertIn("changed=true", self.github_output.read_text())
+
+    def test_index_only_drift_blocks_opted_in_legacy_before_rebase_or_push(self) -> None:
+        result = self.run_step(COMMIT, VCIQ_ROLLING_RETENTION_ENABLED="false",
+                               VCIQ_PRELISTING_INDEX_PUBLISH="true", TEST_INDEX_DRIFT_AT="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("independent index baseline changed", result.stdout)
+        self.assertEqual(self.calls("git", ["rebase"]), [])
+        self.assertEqual(self.calls("git", ["push"]), [])
+        self.assertEqual(self.calls("gh", ["workflow"]), [])
+        guard = self.calls("git", ["diff", "--quiet"])
+        self.assertEqual(len(guard), 1)
+        self.assertEqual(guard[0]["args"][2:4], ["0" * 40, "f" * 40])
+
+    def test_index_only_drift_after_rejected_push_stops_rolling_retry(self) -> None:
+        result = self.run_step(COMMIT, VCIQ_PRELISTING_INDEX_PUBLISH="true",
+                               TEST_PUSH_FAILURES="1", TEST_INDEX_DRIFT_AT="2")
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertIn("independent index baseline changed", result.stdout)
+        self.assertEqual(len(self.calls("git", ["push"])), 1)
+        self.assertEqual(len(self.calls("git", ["rebase"])), 1)
+        self.assertEqual(len(self.calls("git", ["fetch"])), 2)
+        self.assertEqual(self.calls("git", ["pull"]), [])
+        self.assertEqual(len(self.calls("python", ["-m", "tools.finalize_candidate_ledger"])), 1)
+        self.assertEqual(list(self.private.glob("commits/*/attempt-*/push-receipt.json")), [])
+        self.assertNotIn("changed=true", self.github_output.read_text())
+
+    def test_index_enabled_unchanged_baselines_rebase_checked_ref(self) -> None:
+        result = self.run_step(COMMIT, VCIQ_ROLLING_RETENTION_ENABLED="false",
+                               VCIQ_PRELISTING_INDEX_PUBLISH="true")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(len(self.calls("git", ["push"])), 1)
+        self.assertEqual(self.calls("git", ["pull"]), [])
+        self.assertEqual(self.calls("git", ["rebase"])[0]["args"], ["rebase", "-X", "theirs", "f" * 40])
         self.assertIn("changed=true", self.github_output.read_text())
 
     def test_summary_failure_prevents_commit_binding_and_push(self) -> None:

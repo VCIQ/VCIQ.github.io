@@ -46,6 +46,7 @@ jobs:
     outputs:
       ready: ${{ steps.publication_readiness.outputs.ready }}
       candidate_ledger_sha256: ${{ steps.candidate_handoff.outputs.candidate_ledger_sha256 }}
+      company_index_sha256: ${{ steps.company_index_artifact.outputs.company_index_sha256 }}
     steps:
       - name: Validate candidate ledger publication handoff
         id: candidate_handoff
@@ -213,6 +214,23 @@ jobs:
       - name: Verify the deployable article bytes match the source commit
         if: steps.publication_readiness.outputs.ready == 'true'
         run: cmp public/data/articles.json out/data/articles.json
+      - name: Bind the exported independent company index
+        id: company_index_artifact
+        if: steps.publication_readiness.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          index=out/data/prelisting_independent_index.json
+          sha=''
+          # A stale/invalid index may have been omitted by the export guard.
+          # Only a file actually included in the artifact merits acceptance.
+          if [ -e "$index" ] || [ -L "$index" ]; then
+            test -f "$index" && test ! -L "$index"
+            cmp public/data/prelisting_independent_index.json "$index"
+            sha=$(sha256sum "$index" | cut -d ' ' -f 1)
+            [[ "$sha" =~ ^[0-9a-f]{64}$ ]]
+          fi
+          echo "company_index_sha256=$sha" >> "$GITHUB_OUTPUT"
       - name: Build deploy-time lineage and health
         if: steps.publication_readiness.outputs.ready == 'true'
         run: |
@@ -320,11 +338,12 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - uses: actions/checkout@v4
-        if: needs.build.outputs.candidate_ledger_sha256 != ''
+        if: needs.build.outputs.candidate_ledger_sha256 != '' || (github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != '')
         with:
-          ref: ${{ needs.archive-candidate-ledger.outputs.source_sha }}
+          ref: ${{ needs.archive-candidate-ledger.outputs.source_sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
-        if: needs.build.outputs.candidate_ledger_sha256 != ''
+        if: needs.build.outputs.candidate_ledger_sha256 != '' || (github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != '')
         with:
           python-version: "3.12"
       - name: Verify the terminal published article snapshot
@@ -357,6 +376,32 @@ jobs:
           done
           echo "::error::The terminal deployed snapshot did not match its archived commit and byte hash within the verification window."
           exit 1
+      - name: Verify the deployed independent company index
+        id: company_index_acceptance
+        if: github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != ''
+        # The artifact is already deployed. Report an independent acceptance
+        # failure without blocking the existing observation/research chain.
+        continue-on-error: true
+        shell: bash
+        env:
+          EXPECTED_INDEX_SHA256: ${{ needs.build.outputs.company_index_sha256 }}
+        run: |
+          set -euo pipefail
+          echo "verified=false" >> "$GITHUB_OUTPUT"
+          [[ "$EXPECTED_INDEX_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          index=public/data/prelisting_independent_index.json
+          test "$(sha256sum "$index" | cut -d ' ' -f 1)" = "$EXPECTED_INDEX_SHA256"
+          umask 077
+          receipt=$(mktemp "$RUNNER_TEMP/prelisting-index-acceptance.XXXXXXXX.json")
+          trap 'rm -f "$receipt"' EXIT
+          if python -m tools.verify_prelisting_company_display \
+              --expected-commit "$GITHUB_SHA" --expected-index "$index" --output "$receipt"; then
+            echo "verified=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Independent company index public acceptance did not pass; ordinary deployment is unchanged."
+            exit 1
+          fi
       - name: Continue to Research Agent after terminal publication
         if: github.event_name == 'workflow_dispatch' && inputs.run_research_after_deploy == true && (needs.build.outputs.candidate_ledger_sha256 == '' || steps.publication_acceptance.outputs.verified == 'true')
         env:

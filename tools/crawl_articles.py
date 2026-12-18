@@ -28,8 +28,10 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
+from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from contextvars import copy_context
+from contextvars import ContextVar, copy_context
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -2560,8 +2562,17 @@ def apply_adaptive_source_limits(
 def select_refresh_candidates(
     existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
     statuses: list[dict[str, Any]], observation_at: str,
+    *, capacity_tail: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Apply staged source-history preservation without owning a ledger."""
+    """Apply staged source-history preservation without owning a ledger.
+
+    An opt-in in-memory tail captures only rows lost to the final capacity
+    slice, never rows rejected earlier. The caller must still verify the
+    final snapshot and later publication/metadata checks before using it.
+    No additional rows are published by this hook.
+    """
+    if capacity_tail is not None:
+        capacity_tail.clear()
     token = article_candidate_ledger.SOURCE_WINDOW_PRESERVATION_ACTIVE.set(True)
     try:
         staged = replace_source_batches(existing, incoming, statuses)
@@ -2625,6 +2636,8 @@ def select_refresh_candidates(
                     row["id"] for row in statuses if row.get("publicationWithheld")
                 },
             )
+        if capacity_tail is not None:
+            capacity_tail.extend(deepcopy(bounded[MAX_ARTICLES:]))
         return retained
     finally:
         article_candidate_ledger.SOURCE_WINDOW_PRESERVATION_ACTIVE.reset(token)
@@ -2634,6 +2647,7 @@ def process_refresh_candidates(
     existing: list[dict[str, Any]], incoming: list[dict[str, Any]],
     statuses: list[dict[str, Any]], observation_at: str,
     *, ledger: article_candidate_ledger.CandidateLedger | None = None,
+    capacity_tail: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], article_candidate_ledger.CandidateLedger]:
     """Attach the private rolling ledger to the storage-free selector."""
     ledger = ledger or article_candidate_ledger.CandidateLedger(observation_at)
@@ -2642,7 +2656,8 @@ def process_refresh_candidates(
     token = article_candidate_ledger.ACTIVE.set(ledger)
     try:
         retained = select_refresh_candidates(
-            existing, incoming, statuses, observation_at
+            existing, incoming, statuses, observation_at,
+            capacity_tail=capacity_tail,
         )
         return retained, ledger
     finally:
@@ -2846,6 +2861,37 @@ def _selected_groups(source: str) -> tuple[str, ...]:
     return (source,)
 
 
+_PRIVATE_CAPACITY_CAPTURE: ContextVar[dict[str, Any] | None] = ContextVar(
+    "private_prelisting_capacity_capture", default=None
+)
+_PRIVATE_CAPACITY_STRICT: ContextVar[bool] = ContextVar(
+    "private_prelisting_capacity_strict", default=True
+)
+
+
+@contextmanager
+def capture_prelisting_capacity(*, strict: bool = True):
+    """Opt-in private, in-process handoff; never a public index or approval.
+
+    The caller must run the ordinary governed crawler and check its exit
+    status. Later writers still require separate deterministic processing
+    and final snapshot validation before any publication.
+    """
+    if _PRIVATE_CAPACITY_CAPTURE.get() is not None:
+        raise RuntimeError("nested capacity capture is not supported")
+    result: dict[str, Any] = {}
+    token = _PRIVATE_CAPACITY_CAPTURE.set(result)
+    strict_token = _PRIVATE_CAPACITY_STRICT.set(strict)
+    try:
+        yield result
+    except BaseException:
+        result.clear()
+        raise
+    finally:
+        _PRIVATE_CAPACITY_STRICT.reset(strict_token)
+        _PRIVATE_CAPACITY_CAPTURE.reset(token)
+
+
 def _main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -2875,6 +2921,18 @@ def _main() -> int:
     )
     args = parser.parse_args()
 
+    capture = _PRIVATE_CAPACITY_CAPTURE.get()
+    capacity_tail = None
+    if capture is not None:
+        capture.clear()
+        if (args.offline or args.validate_only
+                or not (args.rolling_retention or args.preserve_source_history)
+                or args.source not in {"all", "news"}
+                or not getattr(repair_media_company_attribution,
+                               "_article_publication_gate", False)):
+            raise ValueError("capacity capture requires a governed staged live refresh")
+        capacity_tail = []
+
     config = load_config()
     payload = load_existing_payload()
     observation_at = datetime.now(UTC).replace(microsecond=0).isoformat()
@@ -2899,6 +2957,7 @@ def _main() -> int:
     raw_ledger = (article_candidate_ledger.CandidateLedger(observation_at)
                   if args.rolling_retention and not args.offline else None)
     raw_token = article_candidate_ledger.RAW_ACTIVE.set(raw_ledger)
+    direct_scan = {}
 
     if not args.offline:
         for group in selected:
@@ -2910,8 +2969,14 @@ def _main() -> int:
                         from .prelisting_direct_sources import crawl_all as crawl_prelisting
                     except ImportError:
                         from prelisting_direct_sources import crawl_all as crawl_prelisting
-                    items, statuses, group_errors = crawl_prelisting(
-                        ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get())
+                    if capture is not None:
+                        from .prelisting_history_recheck import observe_crawl
+                        items, statuses, group_errors = observe_crawl(
+                            ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get(),
+                            capture=direct_scan, crawl=crawl_prelisting)
+                    else:
+                        items, statuses, group_errors = crawl_prelisting(
+                            ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get())
                 elif group == "feeds":
                     items, statuses, group_errors = _crawl_config_group(
                         config.get("feeds", []), user_agent
@@ -2950,12 +3015,14 @@ def _main() -> int:
         )
         if args.rolling_retention:
             merged, ledger = process_refresh_candidates(
-                existing_articles, incoming, new_statuses, observation_at, ledger=raw_ledger
+                existing_articles, incoming, new_statuses, observation_at, ledger=raw_ledger,
+                capacity_tail=capacity_tail,
             )
             staged_selection = True
         elif args.preserve_source_history:
             merged = select_refresh_candidates(
-                existing_articles, incoming, new_statuses, observation_at
+                existing_articles, incoming, new_statuses, observation_at,
+                capacity_tail=capacity_tail,
             )
             staged_selection = True
         else:
@@ -3000,6 +3067,31 @@ def _main() -> int:
     print(json.dumps(result, ensure_ascii=False))
     if not args.offline and not incoming:
         return 1
+    if capture is not None:
+        # Bind only to the exact core snapshot actually written. This digest
+        # is not the terminal digest: subsequent writers must not simply
+        # relabel these rows with a new hash.
+        try:
+            snapshot_bytes = OUTPUT_PATH.read_bytes()
+            written = json.loads(snapshot_bytes)
+            if (written.get("articles") != merged
+                    or written.get("articleCount") != len(merged)
+                    or written.get("qualityGate", {}).get("passed") is not True):
+                raise ValueError("capacity capture does not match written core snapshot")
+            capture.update({"coreSnapshotSha256": hashlib.sha256(snapshot_bytes).hexdigest(),
+                            "observedAt": observation_at,
+                            "rows": deepcopy(capacity_tail),
+                            "directScan": deepcopy(direct_scan),
+                            "currentInputUrls": sorted({
+                                normalize_url(r["source"]["url"])
+                                for r in [*existing_articles, *incoming]
+                                if r.get("source", {}).get("url")
+                            })})
+        except (OSError, ValueError, TypeError, AttributeError):
+            capture.clear()
+            if _PRIVATE_CAPACITY_STRICT.get():
+                raise
+            print("Independent index capture unavailable; no candidate handoff.", file=sys.stderr)
     return 0
 
 

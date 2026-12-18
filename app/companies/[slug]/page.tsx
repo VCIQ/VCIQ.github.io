@@ -14,6 +14,7 @@ import {
   hanghangchaResearchLink,
 } from "@/lib/external-database-links";
 import { intelligenceEvents, snapshotDate } from "@/lib/intelligence-data";
+import { loadPrelistingPageEvents } from "@/lib/prelisting-independent-index-loader";
 import {
   getCompanyResearch,
   getInstitutionProfile,
@@ -73,10 +74,10 @@ export default async function CompanyDetail({
   const conflictingExitSummary = Boolean(listedIdentity && exitPerformance &&
     /未发现.{0,20}上市|未上市|未识别.{0,20}上市|no.{0,15}listing evidence/iu.test(
       `${exitPerformance.status} ${exitPerformance.latestEvent} ${exitPerformance.summary}`));
-  const events = intelligenceEvents
+  const currentEvents = intelligenceEvents
     .filter((item) => item.companySlug === slug)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 12);
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const events = loadPrelistingPageEvents({ companySlug: slug }, currentEvents) ?? currentEvents.slice(0, 12);
   const peers = companies
     .filter((item) => item.sector === company.sector && item.slug !== company.slug)
     .slice(0, 8);
