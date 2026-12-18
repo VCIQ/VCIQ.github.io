@@ -27,7 +27,8 @@ from . import (article_publication_gate, crawl_articles, crawl_with_wechat_regis
                tracking_quality)
 from .prelisting_company_scope import configured_companies, classified_company
 from .prelisting_index_governance import ROOT, governance_sha256
-from .prelisting_prior_publication import capture_prior_publication
+from .prelisting_prior_publication import (capture_prior_publication,
+                                           prior_publication_matches_baseline)
 from .prelisting_history_recheck import recheck_prior
 from .prelisting_independent_index import build_index, reviewed_stale_event_holds
 
@@ -278,11 +279,14 @@ def _require_production_stage_context() -> None:
 
 
 def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
-                 stage_production: bool = False) -> int:
+                 stage_production: bool = False, baseline_ref: str | None = None) -> int:
     if stage_index and stage_production:
         raise ValueError("index staging modes are mutually exclusive")
     if stage_production:
         _require_production_stage_context()
+        if (not isinstance(baseline_ref, str) or len(baseline_ref) != 40
+                or any(c not in "0123456789abcdef" for c in baseline_ref)):
+            raise ValueError("production replay requires exact pre-write baseline commit")
     if stage_index and (os.environ.get("GITHUB_WORKFLOW") != "Validate article rolling retention (shadow only)"
                         or os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"):
         raise ValueError("index staging is restricted to the isolated read-only validation workflow")
@@ -306,6 +310,11 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
     receipt = index_receipt(private_bytes, final_bytes, final_policy)
     # Prior publication is not current eligibility. Keep counts separate.
     prior = envelope.get("priorPublication")
+    if prior is not None and not prior_publication_matches_baseline(prior, baseline, baseline_ref):
+        # Do not relabel a stale prior proof as current evidence. The newly
+        # verified capacity rows remain independent of this historical proof.
+        receipt["priorPublicationHoldReason"] = "pre-write-baseline-or-index-changed"
+        prior = None
     if prior is not None:
         receipt["priorPublicationProof"] = {
             k: prior[k] for k in ("sourceSha", "runId", "snapshotSha256", "indexSha256",
@@ -339,6 +348,7 @@ def main() -> int:
     parser.add_argument("phase", choices=("full", "frequent", "terminal"))
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--label", default="initial")
+    parser.add_argument("--baseline-ref")
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument("--stage-index", action="store_true")
     stage.add_argument("--stage-production-index", action="store_true")
@@ -349,7 +359,7 @@ def main() -> int:
         if crawler_args or not args.label.isalnum():
             parser.error("invalid terminal arguments")
         return terminal_cli(args.baseline, args.label, stage_index=args.stage_index,
-                            stage_production=args.stage_production_index)
+                            stage_production=args.stage_production_index, baseline_ref=args.baseline_ref)
     if args.stage_index or args.stage_production_index:
         parser.error("staging is only permitted after terminal replay")
     return capture_cli(args.phase, args.baseline, crawler_args)

@@ -291,12 +291,12 @@ jobs:
             public/data/pipeline_health.json
           )
           finalize_independent_index() {
-            local baseline="$1" label="$2"
+            local baseline="$1" label="$2" baseline_ref="$3"
             local index_path=public/data/prelisting_independent_index.json
             if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
               # On replay failure, do not carry an earlier attempt's public
               # index into this commit. The ordinary snapshot still publishes.
-              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --stage-production-index; then
+              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --baseline-ref "$baseline_ref" --stage-production-index; then
                 rm -f -- "$index_path"
                 echo "::warning::Independent index replay unavailable; publishing ordinary snapshot only."
               fi
@@ -319,7 +319,8 @@ jobs:
             public-intelligence-frequent-refresh \
             --quality-gate passed
           refresh_prelisting_collection_summary
-          finalize_independent_index "$(git rev-parse HEAD:public/data/articles.json)" initial
+          index_baseline_ref=$(git rev-parse HEAD)
+          finalize_independent_index "$(git rev-parse "$index_baseline_ref":public/data/articles.json)" initial "$index_baseline_ref"
 
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
           git add "${REVIEW_PATHS[@]}"
@@ -375,7 +376,8 @@ jobs:
               public-intelligence-frequent-refresh \
               --quality-gate passed
             refresh_prelisting_collection_summary
-            finalize_independent_index "$(git rev-parse origin/main:public/data/articles.json)" "retry$attempt"
+            index_baseline_ref=$(git rev-parse origin/main)
+            finalize_independent_index "$(git rev-parse "$index_baseline_ref":public/data/articles.json)" "retry$attempt" "$index_baseline_ref"
             git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
             git add "${REVIEW_PATHS[@]}"
             if ! git diff --cached --quiet; then

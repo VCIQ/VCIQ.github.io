@@ -39,6 +39,27 @@ def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def prior_publication_matches_baseline(proof, baseline, baseline_ref, *, read=_read, blob=_blob):
+    """Recheck prior proof against an immutable pre-write Git commit.
+
+    A rebase may preserve articles.json while changing the independent index.
+    Never treat the rebased local HEAD (which includes this run's staged index)
+    as evidence of the prior publication. Missing or changed inputs hold history.
+    """
+    if (not isinstance(proof, dict)
+            or not isinstance(baseline_ref, str)
+            or not re.fullmatch(r"[0-9a-f]{40}", baseline_ref)
+            or proof.get("baselineBlob") != baseline):
+        return False
+    try:
+        return (blob(baseline_ref, ARTICLES_PATH) == baseline
+                and blob(baseline_ref, INDEX_PATH) == proof["indexBlob"]
+                and _sha(read(baseline_ref, ARTICLES_PATH)) == proof["snapshotSha256"]
+                and _sha(read(baseline_ref, INDEX_PATH)) == proof["indexSha256"])
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        return False
+
+
 def capture_prior_publication(baseline, *, fetch=fetch_site_bytes,
                               read=_read, blob=_blob, ancestor=_ancestor):
     """Require stable public bytes and the exact tracked pre-crawl baseline.

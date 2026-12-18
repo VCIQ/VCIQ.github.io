@@ -407,12 +407,12 @@ jobs:
           )
 
           finalize_independent_index() {
-            local baseline="$1" label="$2"
+            local baseline="$1" label="$2" baseline_ref="$3"
             local index_path=public/data/prelisting_independent_index.json
             if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
               # On replay failure, do not carry an earlier attempt's public
               # index into this commit. The ordinary snapshot still publishes.
-              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --stage-production-index; then
+              if ! python -m tools.prelisting_terminal_shadow terminal --baseline "$baseline" --label "$label" --baseline-ref "$baseline_ref" --stage-production-index; then
                 rm -f -- "$index_path"
                 echo "::warning::Independent index replay unavailable; publishing ordinary snapshot only."
               fi
@@ -470,7 +470,7 @@ jobs:
             public-intelligence-full-refresh \
             --quality-gate passed
 
-          finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" initial
+          finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" initial "$target_ref"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}"
@@ -540,7 +540,7 @@ jobs:
               public-intelligence-full-refresh \
               --quality-gate passed
             python -m tools.full_refresh_candidate_audit summary
-            finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" "retry$attempt"
+            finalize_independent_index "$(git rev-parse "$target_ref":public/data/articles.json)" "retry$attempt" "$target_ref"
             git add "${DATA_PATHS[@]}" "${CONTROL_PATHS[@]}" "${GOVERNANCE_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit

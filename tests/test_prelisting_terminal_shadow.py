@@ -54,6 +54,34 @@ class TerminalShadowTest(unittest.TestCase):
                     prior.capture_prior_publication(baseline, fetch=fetch, read=read,
                                                     blob=blob, ancestor=lambda c: True)
 
+    def test_prior_proof_replay_requires_exact_remote_index_and_snapshot(self):
+        commit, baseline, index_blob = "1"*40, "2"*40, "3"*40
+        data = {prior.ARTICLES_PATH: b"articles", prior.INDEX_PATH: b"index"}
+        blobs = {prior.ARTICLES_PATH: baseline, prior.INDEX_PATH: index_blob}
+        proof = {"baselineBlob": baseline, "indexBlob": index_blob,
+                 "snapshotSha256": hashlib.sha256(data[prior.ARTICLES_PATH]).hexdigest(),
+                 "indexSha256": hashlib.sha256(data[prior.INDEX_PATH]).hexdigest()}
+        def read(ref, path):
+            self.assertEqual(ref, commit)
+            return data[path]
+        def blob(ref, path):
+            self.assertEqual(ref, commit)
+            return blobs[path]
+        def matches(ref=commit, expected=baseline):
+            return prior.prior_publication_matches_baseline(
+                proof, expected, ref, read=read, blob=blob)
+        self.assertTrue(matches())
+        self.assertFalse(matches("HEAD"))
+        self.assertFalse(matches("origin/main"))
+        self.assertFalse(matches(expected="4"*40))
+        blobs[prior.INDEX_PATH] = "5"*40
+        self.assertFalse(matches())
+        blobs[prior.INDEX_PATH] = index_blob
+        data[prior.INDEX_PATH] = b"changed"
+        self.assertFalse(matches())
+        del data[prior.INDEX_PATH]
+        self.assertFalse(matches())
+
     def test_missing_prior_index_does_not_fetch_or_restore(self):
         from unittest.mock import Mock
         fetch = Mock()
