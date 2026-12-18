@@ -258,6 +258,23 @@ class PrelistingIndependentIndexTest(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 1)
         self.assertEqual(result["rows"][0]["origin"], "snapshot")
 
+    def test_skipped_snapshot_duplicate_still_reserves_all_identities(self):
+        first = {**row("first", age=0), "eventClusterId": "shared-current"}
+        skipped = {**row("skipped", age=1), "eventClusterId": "shared-current"}
+        # The skipped snapshot row has an independent original URL and ID.
+        # Neither a fresh capacity alias nor an old history alias may revive it.
+        url_alias = {**row("url-alias", age=2), "source": skipped["source"],
+                     "eventClusterId": "different-capacity"}
+        id_alias = {**row("id-alias", age=3), "id": skipped["id"],
+                    "eventClusterId": "different-history"}
+        unrelated = {**row("unrelated", age=4), "eventClusterId": "unrelated-event"}
+        data = snapshot([first, skipped])
+        result = build(data, [url_alias, unrelated], revalidated_history=[id_alias])
+        self.assertEqual({r["article"]["id"] for r in result["rows"]},
+                         {first["id"], unrelated["id"]})
+        self.assertEqual(json.loads(data)["articles"], [first, skipped])
+        self.assertEqual(result["snapshotSha256"], hashlib.sha256(data).hexdigest())
+
     def test_title_only_not_attribution_and_invalid_source(self):
         result = build(snapshot([]), [row(1, company="非追踪公司", title=COMPANIES[0]["company"]),
                                       row(2, source={"url": "https://user:secret@example.invalid/2", "level": "官方披露"})])

@@ -117,6 +117,15 @@ def build_index(snapshot_bytes: bytes, *, approved_capacity_rows: Iterable[dict]
     blocked_urls = {canonical_article_url({"source": {"url": url}})
                     for url in blocked_urls}
     disabled_sources = set(disabled_sources)
+    # Reserve every current snapshot identity independently of display
+    # selection. A snapshot row skipped as a duplicate can still own a
+    # different ID, original URL or cluster. The frontend checks all of
+    # these against the entire current snapshot, not just selected rows.
+    current_keys = [_key(row) for row in articles]
+    current_ids = {key[0] for key in current_keys}
+    current_urls = {key[1] for key in current_keys}
+    current_clusters = {row["eventClusterId"] for row in articles
+                        if row.get("eventClusterId")}
     seen_ids, seen_urls, seen_clusters = set(), set(), set()
     rows = []
     # A current non-company row also supersedes a historical company row of
@@ -127,6 +136,10 @@ def build_index(snapshot_bytes: bytes, *, approved_capacity_rows: Iterable[dict]
         for row in sorted(candidates, key=article_sort_key, reverse=True):
             article_id, url = _key(row)
             cluster = row.get("eventClusterId")
+            if origin != "snapshot" and (
+                    article_id in current_ids or url in current_urls
+                    or (cluster and cluster in current_clusters)):
+                continue
             if (article_id in seen_ids or url in seen_urls
                     or (cluster and cluster in seen_clusters)):
                 continue
