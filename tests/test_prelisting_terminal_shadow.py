@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from copy import deepcopy
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -132,15 +133,28 @@ class TerminalShadowTest(unittest.TestCase):
 
     def test_fresh_direct_subset_disabled_quarantined_and_history_held(self):
         final, _ = apply_retention(json.loads(snapshot([])))
-        final["sourceStatus"] = [{"id": "disabled", "status": "disabled"}]
+        final["sourceStatus"] = [{"id": "disabled", "status": "disabled"},
+                                 {"id": "final-held", "publicationWithheld": True}]
         final_bytes = json.dumps(final).encode()
-        core = snapshot([])
+        core_payload = json.loads(snapshot([]))
+        core_payload["sourceStatus"] = [{"id": "core-held", "publicationWithheld": True}]
+        core = json.dumps(core_payload).encode()
         now = "2026-12-17T00:00:00Z"
         rows = [row("approved", sourceId="prelisting-direct-approved", lastVerifiedAt=now),
                 row("disabled", sourceId="disabled", lastVerifiedAt=now),
                 row("quarantine", sourceId="quarantine", lastVerifiedAt=now),
+                row("core-held", sourceId="core-held", lastVerifiedAt=now),
+                row("final-held", sourceId="final-held", lastVerifiedAt=now),
+                row("stale-body", sourceId="prelisting-direct-stale-body", lastVerifiedAt=now),
+                row("future-body", sourceId="prelisting-direct-future-body", lastVerifiedAt=now),
+                row("missing-body", sourceId="prelisting-direct-missing-body", lastVerifiedAt=now),
                 row("reclassified", sourceId="prelisting-direct-reclassified", lastVerifiedAt=now),
                 row("history", lastVerifiedAt="2026-12-16T00:00:00Z")]
+        for candidate in rows:
+            candidate["collectionEvidence"] = {"observedAt": now}
+        rows[5]["collectionEvidence"]["observedAt"] = "2026-12-16T23:59:59Z"
+        rows[6]["collectionEvidence"]["observedAt"] = "2026-12-17T01:00:00Z"
+        rows[7].pop("collectionEvidence")
         cap = {"observedAt": now, "coreSnapshotSha256": hashlib.sha256(core).hexdigest(),
                "rows": rows}
         envelope = shadow.make_handoff(cap, core, "a"*64, "b"*40)
@@ -157,7 +171,8 @@ class TerminalShadowTest(unittest.TestCase):
                               if r["id"] == "article-reclassified" else r for r in rows], {})):
             result = shadow.build_shadow(envelope, final_bytes, baseline="b"*40,
                 policy="a"*64, final_policy="c"*64, day=DAY, tracking={},
-                companies=COMPANIES, company_route_slugs=set(), quarantined={"quarantine"})
+                companies=COMPANIES, company_route_slugs=set(), quarantined={"quarantine"},
+                now=datetime.fromisoformat(now.replace("Z", "+00:00")))
         self.assertEqual([r["article"]["id"] for r in result["rows"]], ["article-approved"])
         self.assertEqual(result["rows"][0]["origin"], "capacity")
 

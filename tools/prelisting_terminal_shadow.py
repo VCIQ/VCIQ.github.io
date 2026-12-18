@@ -100,9 +100,28 @@ def _observed_at(row: dict, observed: datetime) -> bool:
         return False
 
 
+def _new_rows_withheld(payload: dict) -> set[str]:
+    """Preserve the existing batch publication hold even if health later recovers."""
+    return {str(s.get("id") or s.get("sourceId") or "")
+            for s in payload.get("sourceStatus", [])
+            if s.get("status") == "disabled" or s.get("publicationWithheld") is True}
+
+
+def _fresh_direct(row: dict, observed: datetime, now: datetime) -> bool:
+    """A fresh verification marker alone cannot substitute for fresh body evidence."""
+    if not _observed_at(row, observed) or not prelisting_direct_sources.verified_company_attribution(row):
+        return False
+    try:
+        actual = datetime.fromisoformat(row["collectionEvidence"]["observedAt"].replace("Z", "+00:00"))
+        return actual.tzinfo is not None and observed <= actual <= now
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
                  policy: str, final_policy: str, day: date, tracking: dict,
-                 companies, company_route_slugs: set[str], quarantined: set[str]) -> dict:
+                 companies, company_route_slugs: set[str], quarantined: set[str],
+                 now: datetime | None = None) -> dict:
     if (envelope.get("handoffSha256") != _digest({k: v for k, v in envelope.items()
                                                 if k != "handoffSha256"})
             or envelope.get("version") != 1 or envelope.get("policy") != policy
@@ -110,8 +129,9 @@ def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
         raise ValueError("capture input versions changed")
     core_bytes = base64.b64decode(envelope["core"], validate=True)
     capture = envelope["capture"]
-    handoff._checked_core(capture, core_bytes)
+    core = handoff._checked_core(capture, core_bytes)
     observed = datetime.fromisoformat(capture["observedAt"].replace("Z", "+00:00"))
+    now = now if now is not None else datetime.now(timezone.utc)
     if observed.tzinfo is None or not 0 <= (day - observed.date()).days <= 1:
         raise ValueError("capture is not from the current refresh window")
     final = json.loads(final_bytes)
@@ -124,10 +144,13 @@ def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
                     company_route_slugs=company_route_slugs, companies=companies)
     disabled = {s["id"] for s in final.get("sourceStatus", [])
                 if s.get("status") == "disabled"}
+    # The snapshot may keep previously published rows from a quarantined source
+    # under the existing policy. Independent capacity rows do not get that
+    # exception. Honor any hold recorded during the core or terminal batch.
+    blocked_new = disabled | quarantined | _new_rows_withheld(core) | _new_rows_withheld(final)
     candidates = [r for r in prepared["rows"]
-                  if r.get("sourceId") not in disabled | quarantined
-                  and _observed_at(r, observed)
-                  and prelisting_direct_sources.verified_company_attribution(r)]
+                  if r.get("sourceId") not in blocked_new
+                  and _fresh_direct(r, observed, now)]
     keys = {handoff._identity(r) for r in candidates}
     combined = deepcopy(final)
     combined["articles"].extend(deepcopy(candidates))
@@ -141,9 +164,8 @@ def build_shadow(envelope: dict, final_bytes: bytes, *, baseline: str,
     rows = []
     for r in approved:
         if (handoff._identity(r) not in keys or not classified_company(r, companies)
-                or r.get("sourceId") in disabled | quarantined
-                or not _observed_at(r, observed)
-                or not prelisting_direct_sources.verified_company_attribution(r)
+                or r.get("sourceId") in blocked_new
+                or not _fresh_direct(r, observed, now)
                 or any(tracking_quality._same_event(r, current) for current in final["articles"])
                 or any(tracking_quality._same_event(r, previous) for previous in rows)):
             continue

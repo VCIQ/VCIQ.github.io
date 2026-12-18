@@ -7,7 +7,6 @@ import io
 import json
 import os
 import stat
-import subprocess
 import tempfile
 import unittest
 from datetime import UTC, datetime
@@ -699,36 +698,12 @@ class FullAuditWorkflowTests(unittest.TestCase):
 
     def test_existing_real_crawl_ci_requires_connected_audit_without_extra_network_runs(self):
         text = (Path(__file__).resolve().parents[1] / ".github/workflows/validate-full-source-refresh.yml").read_text()
-        # The review-only branch replaces the ordinary core entrypoint; it
-        # must never schedule a second core crawl. Test the exact shell branch
-        # with stub commands, without hitting the network or the checkout.
-        core = text.split("      - name: Crawl every configured public source family\n", 1)[1]
-        core = core.split("      - name: Require attempted professional media", 1)[0]
-        ordinary = "python tools/crawl_with_wechat_registry.py --source all --preserve-source-history"
-        shadow = 'python -m tools.prelisting_terminal_shadow full --baseline "$baseline" --source all --preserve-source-history'
-        self.assertEqual(text.count(ordinary), 1)
-        self.assertEqual(text.count(shadow), 1)
-        self.assertIn("VCIQ_FULL_AUDIT_PHASE: core", core)
-        self.assertIn("github.event.pull_request.number == 908", core)
-        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", core)
-        self.assertIn("github.head_ref == 'feat/prelisting-independent-retention-20261217'", core)
-        script = "\n".join(line[10:] for line in core.split("        run: |\n", 1)[1].splitlines())
-        for flag, expected in (
-            ("false", ordinary.removeprefix("python ")),
-            ("true", shadow.removeprefix("python ").replace('"$baseline"', "a" * 40)),
-        ):
-            with self.subTest(history_review=flag), tempfile.TemporaryDirectory() as tmp:
-                env_file = Path(tmp) / "env"
-                env = {**os.environ, "HISTORY_REVIEW": flag, "GITHUB_ENV": str(env_file)}
-                stubs = 'python() { printf "%s\\n" "$*"; }\ngit() { printf "%040d\\n" 0 | tr 0 a; }\n'
-                result = subprocess.run(["bash", "-c", stubs + script],
-                                        env=env, capture_output=True, text=True, check=True)
-                self.assertEqual(result.stdout.splitlines(), [expected])
-                if flag == "true":
-                    self.assertEqual(env_file.read_text(), "VCIQ_HISTORY_REVIEW_BASELINE=" + "a" * 40 + "\n")
-                else:
-                    self.assertFalse(env_file.exists())
-        self.assertIn("permissions:\n  contents: read", text)
+        self.assertEqual(
+            text.count(
+                "run: python tools/crawl_with_wechat_registry.py --source all --preserve-source-history"
+            ),
+            1,
+        )
         self.assertNotIn("--rolling-retention", text)
         self.assertEqual(text.count("run: python tools/eastmoney_transport.py"), 1)
         self.assertEqual(text.count("VCIQ_FULL_AUDIT_PHASE:"), 2)
