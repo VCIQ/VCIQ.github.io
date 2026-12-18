@@ -237,5 +237,68 @@ class TerminalShadowTest(unittest.TestCase):
         self.assertEqual(result["rows"][0]["origin"], "capacity")
 
 
+class PriorOriginalRecheckTest(unittest.TestCase):
+    def test_actual_parser_current_original_and_no_duplicate_requests(self):
+        from tools import prelisting_history_recheck as history
+        from unittest.mock import Mock
+        spec = next(s for s in history.direct.load_registry() if s["kind"] == "cardopt")
+        original = "https://www.cardopt.com/news/detail?id=981"
+        current = "https://www.cardopt.com/news/detail?id=982"
+        body = ("杉数科技公司公开发布的技术研究与产品进展，详细内容和应用案例。" * 10)
+        def page(title, date_text="2026-12-16"):
+            return (f'<h1 class="public_title">{title}</h1><div class="date">{date_text}</div>'
+                    f'<div class="new_content">{body}</div>')
+        html = page("杉数科技发布技术研究")
+        old = history.direct.make_article(spec, history.direct.verify(
+            spec, {"url": original, "indexDate": None}, html, DAY),
+            "2026-12-16T00:00:00Z")
+        index = f'<div class="list_flex"><a href="{current}">2026-12-16</a></div>'
+        fake = Mock(side_effect=lambda url: (index if url == spec["indexUrl"] else html,
+                                               {"status": "ok"}))
+        capture = {}
+        def crawl(**kw):
+            return history.direct.crawl_all(**kw, day=DAY, sleep=lambda _: None)
+        rows, statuses, errors = history.observe_crawl(
+            ledger=None, capture=capture, crawl=crawl, specs=[spec], get=fake)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(statuses[0]["status"], "ok")
+        self.assertEqual(errors, [])
+        self.assertEqual(fake.call_count, 2)
+        self.assertIn(history._url(current), capture["listedUrls"][spec["id"]])
+        prior = {"rows": [{"company": old["company"], "origin": "capacity", "article": old}]}
+        context = {"directScan": capture, "currentInputUrls": [], "rows": []}
+        core = {"articles": rows, "sourceStatus": statuses}
+        result = history.recheck_prior(prior, context, core, DAY,
+                                      specs=[spec], get=fake, sleep=lambda _: None)
+        self.assertEqual(result["attemptCount"], 1)
+        self.assertEqual(len(result["matchedRows"]), 1)
+        self.assertEqual(fake.call_count, 3)
+        self.assertFalse(result["currentWithdrawalVerified"])
+        # No original recheck if current listing contains the URL (even if
+        # it was skipped before detail fetching), or any input/hold covers it.
+        for changed in (
+            {**context, "currentInputUrls": [history._url(original)]},
+            {**context, "directScan": {**capture, "listedUrls": {
+                spec["id"]: [history._url(original)]}}},
+            {**context, "directScan": {**capture, "sourceStatus": [
+                {**statuses[0], "status": "partial"}]}},
+            {**context, "directScan": {}},
+        ):
+            probe = Mock()
+            result = history.recheck_prior(prior, changed, core, DAY,
+                                          specs=[spec], get=probe, sleep=lambda _: None)
+            self.assertEqual(result["attemptCount"], 0)
+            probe.assert_not_called()
+        probe = Mock()
+        history.recheck_prior(prior, context, core, DAY, specs=[spec],
+                             blocked_sources={spec["id"]}, get=probe, sleep=lambda _: None)
+        probe.assert_not_called()
+        changed = Mock(return_value=(page("杉数科技修改公告"), {"status": "ok"}))
+        result = history.recheck_prior(prior, context, core, DAY,
+                                      specs=[spec], get=changed, sleep=lambda _: None)
+        self.assertEqual(result["matchedRows"], [])
+        self.assertEqual(result["outcomes"], {"held-changed-original": 1})
+
+
 if __name__ == "__main__":
     unittest.main()

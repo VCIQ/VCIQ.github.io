@@ -28,6 +28,7 @@ from . import (article_publication_gate, crawl_articles, crawl_with_wechat_regis
 from .prelisting_company_scope import configured_companies, classified_company
 from .prelisting_index_governance import ROOT, governance_sha256
 from .prelisting_prior_publication import capture_prior_publication
+from .prelisting_history_recheck import recheck_prior
 from .prelisting_independent_index import build_index, reviewed_stale_event_holds
 
 
@@ -212,6 +213,16 @@ def capture_cli(mode: str, baseline: str, crawler_args: list[str]) -> int:
         if not captured or governance_sha256(include_health=False) != policy:
             print("Independent index shadow: input changed, no handoff")
             return 0
+        if prior is not None:
+            try:
+                day = datetime.now(timezone.utc).date()
+                stale_ids, stale_urls = reviewed_stale_event_holds(day)
+                prior["currentOriginalRecheck"] = recheck_prior(
+                    prior, captured, json.loads(core), day,
+                    blocked_sources=source_health_runtime.load_publication_quarantine(),
+                    blocked_ids=stale_ids, blocked_urls=stale_urls)
+            except Exception:
+                print("Independent index prior original evidence unavailable; no history restoration.")
         _write_new(directory / "handoff.json", make_handoff(captured, core, policy, baseline,
                                                            prior_publication=prior))
     except (OSError, ValueError, KeyError, TypeError):
@@ -301,6 +312,14 @@ def terminal_cli(baseline: str, label: str, *, stage_index: bool = False,
                                   "governanceSha256", "baselineBlob", "indexBlob")}
         receipt["priorPublicationCandidateCount"] = len(prior["rows"])
         receipt["priorPublicationCurrentEligibilityVerified"] = False
+        if "currentOriginalRecheck" in prior:
+            recheck = prior["currentOriginalRecheck"]
+            receipt["priorOriginalRecheck"] = {
+                "attemptCount": recheck["attemptCount"],
+                "outcomes": recheck["outcomes"],
+                "matchingOriginalCount": len(recheck["matchedRows"]),
+                "currentWithdrawalVerified": False,
+            }
     if stage_index or stage_production:
         staged = ROOT / "public/data/prelisting_independent_index.json"
         stage_verified_index(staged, result, final_bytes,

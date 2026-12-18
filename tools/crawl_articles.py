@@ -2957,6 +2957,7 @@ def _main() -> int:
     raw_ledger = (article_candidate_ledger.CandidateLedger(observation_at)
                   if args.rolling_retention and not args.offline else None)
     raw_token = article_candidate_ledger.RAW_ACTIVE.set(raw_ledger)
+    direct_scan = {}
 
     if not args.offline:
         for group in selected:
@@ -2968,8 +2969,14 @@ def _main() -> int:
                         from .prelisting_direct_sources import crawl_all as crawl_prelisting
                     except ImportError:
                         from prelisting_direct_sources import crawl_all as crawl_prelisting
-                    items, statuses, group_errors = crawl_prelisting(
-                        ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get())
+                    if capture is not None:
+                        from .prelisting_history_recheck import observe_crawl
+                        items, statuses, group_errors = observe_crawl(
+                            ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get(),
+                            capture=direct_scan, crawl=crawl_prelisting)
+                    else:
+                        items, statuses, group_errors = crawl_prelisting(
+                            ledger=raw_ledger or article_candidate_ledger.PASSIVE_ACTIVE.get())
                 elif group == "feeds":
                     items, statuses, group_errors = _crawl_config_group(
                         config.get("feeds", []), user_agent
@@ -3073,7 +3080,13 @@ def _main() -> int:
                 raise ValueError("capacity capture does not match written core snapshot")
             capture.update({"coreSnapshotSha256": hashlib.sha256(snapshot_bytes).hexdigest(),
                             "observedAt": observation_at,
-                            "rows": deepcopy(capacity_tail)})
+                            "rows": deepcopy(capacity_tail),
+                            "directScan": deepcopy(direct_scan),
+                            "currentInputUrls": sorted({
+                                normalize_url(r["source"]["url"])
+                                for r in [*existing_articles, *incoming]
+                                if r.get("source", {}).get("url")
+                            })})
         except (OSError, ValueError, TypeError, AttributeError):
             capture.clear()
             if _PRIVATE_CAPACITY_STRICT.get():
