@@ -320,6 +320,7 @@ jobs:
             --quality-gate passed
           refresh_prelisting_collection_summary
           index_baseline_ref=$(git rev-parse HEAD)
+          index_capture_ref="$index_baseline_ref"
           finalize_independent_index "$(git rev-parse "$index_baseline_ref":public/data/articles.json)" initial "$index_baseline_ref"
 
           git add "${ARTICLE_PATHS[@]}" "${HEALTH_PATHS[@]}" "${CONTROL_PATHS[@]}"
@@ -336,7 +337,22 @@ jobs:
           git commit -m "data: refresh public intelligence (two-hour check)"
 
           for attempt in 1 2 3; do
-            if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
+            if [ "${VCIQ_PRELISTING_INDEX_PUBLISH:-false}" = "true" ]; then
+              # A competing index-only update (including deletion) must not
+              # be overwritten by an older crawl, even if articles match.
+              # Compare and rebase the same exact fetched commit.
+              git fetch origin main
+              index_target_ref=$(git rev-parse origin/main)
+              if ! git diff --quiet "$index_capture_ref" "$index_target_ref" -- public/data/articles.json public/data/prelisting_independent_index.json; then
+                echo "::error::Remote article or independent index baseline changed; refusing to publish this stale batch."
+                exit 1
+              fi
+              if [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ] && [ "$(git rev-parse "$index_target_ref":public/data/articles.json)" != "$VCIQ_CANDIDATE_BASELINE_BLOB" ]; then
+                echo "::error::Remote articles changed since this crawl; a fresh crawl is required."
+                exit 1
+              fi
+              git rebase -X theirs "$index_target_ref"
+            elif [ "$VCIQ_ROLLING_RETENTION_ENABLED" = "true" ]; then
               # Reconcile against the exact crawl baseline. A competing article
               # refresh requires a new crawl, not conflict resolution against a
               # stale ledger. Rebase the same fetched ref, without another pull.
