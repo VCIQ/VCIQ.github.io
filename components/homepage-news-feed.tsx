@@ -29,6 +29,7 @@ import { usePriorityIntelligence } from "@/components/use-priority-intelligence"
 import { useRssChannel } from "@/components/use-rss-channel";
 import { useWebsiteResearchLinks } from "@/components/use-website-research-links";
 import { WEBSITE_RESEARCH_SOURCE } from "@/lib/website-research-links";
+import { projectApprovedWebsiteResearch } from "@/lib/approved-website-research";
 import { isInnovationReviewedRssArticle, isReviewedRssArticle } from "@/lib/reviewed-rss";
 import { innovationRssChannelArticles, isBusinessRssArticle, isBusinessRssCrossArticle, mergeRssChannelArticles, rssChannelItemToArticle, rssSelectionLabel,
   type RssChannelBootstrap } from "@/lib/automatic-rss";
@@ -519,8 +520,23 @@ export function HomepageNewsFeed({
       rssArticles,
     ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
   const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);
-  const websiteResearch = useWebsiteResearchLinks(channel === "business", rssTracks, clockMs);
-  const websiteResearchArticles = useMemo(() => excludeDisplayedHomepageEvents(websiteResearch.map(x=>x.event), [...archiveArticles,...rssArticles,...businessArchiveArticles]), [websiteResearch,archiveArticles,rssArticles,businessArchiveArticles]);
+  const approvedWebsiteResearchArticles = useMemo(() => channel === "business"
+    ? projectApprovedWebsiteResearch({
+      existing: [...archiveArticles, ...rssArticles, ...businessArchiveArticles],
+      enabledTracks: rssTracks,
+      nowMs: clockMs ?? Date.parse(archiveGeneratedAt),
+    }) : [], [channel, archiveArticles, rssArticles, businessArchiveArticles, rssTracks, clockMs, archiveGeneratedAt]);
+  // The prior signed deployment remains fail-closed after its deadline. Keep
+  // its reader for historical compatibility, but never use it to authorize the
+  // independently reviewed static links above.
+  const signedWebsiteResearch = useWebsiteResearchLinks(channel === "business", rssTracks, clockMs);
+  const websiteResearchArticles = useMemo(() => [
+    ...approvedWebsiteResearchArticles,
+    ...excludeDisplayedHomepageEvents(
+      signedWebsiteResearch.map(x => x.event),
+      [...archiveArticles, ...rssArticles, ...businessArchiveArticles, ...approvedWebsiteResearchArticles],
+    ),
+  ], [approvedWebsiteResearchArticles, signedWebsiteResearch, archiveArticles, rssArticles, businessArchiveArticles]);
   const websiteResearchIds = useMemo(() => new Set(websiteResearchArticles.map(x=>x.id)), [websiteResearchArticles]);
   const businessArticles = useMemo(() => [...rssArticles,...businessArchiveArticles,...websiteResearchArticles], [rssArticles,businessArchiveArticles,websiteResearchArticles]);
   const liveLatestPublishedAt = useMemo(
@@ -1008,7 +1024,7 @@ export function HomepageNewsFeed({
                         </SourceArticleLink>
                       </h2>
 
-                      {(!innovation || (summary !== "暂无可用的事件摘要，请查看来源。" && summary !== item.title)) &&
+                      {!isWebsiteResearch && (!innovation || (summary !== "暂无可用的事件摘要，请查看来源。" && summary !== item.title)) &&
                         <p className={styles.cardSummary}>
                           {compactSummary(summary, hero ? 230 : major ? 170 : 125)}
                         </p>}
@@ -1063,6 +1079,7 @@ export function HomepageNewsFeed({
                       <div className={`${styles.cardMeta} ${polishStyles.cardMeta}`}>
                         <span>{item.source.name}</span>
                         {presentation.author ? <span>原文作者 · {presentation.author}</span> : null}
+                        {isWebsiteResearch && item.authors?.length ? <span>原文作者 · {item.authors.join("、")}</span> : null}
                         {isReviewedRssArticle(item) ? <span>微信 RSS · {rssSelectionLabel(item)} · 待交叉验证</span> : null}
                         {channel === "business" && isBusinessRssCrossArticle(item) ? <span>跨频道 · 企业经营</span> : null}
                         {channel === "business" && businessArchiveIds.has(item.id) ? <span>跨频道 · {businessArchive?.businessArchiveLabel(item.id)}</span> : null}
