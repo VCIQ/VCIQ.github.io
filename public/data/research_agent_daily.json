@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:56:02+00:00",
+  "generatedAt": "2026-12-19T06:35:54+00:00",
   "asOfDate": "2026-12-19",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,26 +14,26 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 4,
-    "total": 3,
+    "totalDetected": 8,
+    "total": 1,
     "byDataset": {
-      "track": 2,
-      "technology": 1
+      "ventureCompany": 1
     },
     "byChangeType": {
-      "external_event": 4
+      "external_event": 6,
+      "source_refresh": 2
     },
-    "externalCandidates": 4,
-    "qualityRejected": 0,
-    "maintenanceExcluded": 0,
+    "externalCandidates": 6,
+    "qualityRejected": 5,
+    "maintenanceExcluded": 2,
     "aggregatedEvents": 0,
-    "highestImportance": 84,
-    "verifiedChangeTotal": 0,
-    "candidateTotal": 3,
+    "highestImportance": 88,
+    "verifiedChangeTotal": 1,
+    "candidateTotal": 0,
     "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 0,
-    "newEvents": 3,
-    "reconfirmations": 1,
+    "rejectedTotal": 5,
+    "newEvents": 1,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
@@ -42,42 +42,21 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。 质量门诊断：缺少发布时间 13、证据未分级 3、证据合格但未绑定变化字段 1。",
     "keyDevelopments": [
       {
-        "title": "待复核｜风险投资 的 latestEvents 发生变化。",
+        "title": "待复核｜Form Energy 的 financing、technology 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
         "importance": 4,
         "confidence": "low",
         "entities": [
-          "风险投资"
+          "Form Energy"
         ],
         "evidenceIds": [
-          "E001"
-        ]
-      },
-      {
-        "title": "待复核｜机器人 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "机器人"
-        ],
-        "evidenceIds": [
-          "E002"
-        ]
-      },
-      {
-        "title": "待复核｜大模型 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "大模型"
-        ],
-        "evidenceIds": [
-          "E003"
+          "E001",
+          "E002",
+          "E003",
+          "E004"
         ]
       }
     ],
@@ -88,7 +67,10 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E001"
+          "E001",
+          "E002",
+          "E003",
+          "E004"
         ]
       }
     ],
@@ -97,1300 +79,318 @@
   },
   "changes": [
     {
-      "id": "chg-8218e36a9ffa379f0bc1",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "track-1ccjq49",
-      "entityName": "风险投资",
+      "id": "chg-3a4e9db7967a4ef8aa94",
+      "dataset": "ventureCompany",
+      "entityType": "创业公司",
+      "entityId": "form-energy",
+      "entityName": "Form Energy",
       "action": "updated",
       "changedFields": [
-        "latestEvents"
+        "financing",
+        "technology"
       ],
-      "summary": "风险投资 的 latestEvents 发生变化。",
-      "importance": 84,
+      "summary": "Form Energy 的 financing、technology 发生变化。",
+      "importance": 88,
       "before": {
-        "latestEvents": [
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
-            "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-3a500cef8585b70b",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-19",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "北京时间12月19日，英 国《金融时报》公布了2026年的年度人物： Anthropic CEO达里奥·阿莫代伊(Dario Amodei)及其妹妹、公司总裁丹妮拉·阿莫代伊(Daniela Amodei)。 《金融时报》将阿莫代伊兄妹评为年度人物，以表彰他们在塑造当今时代最具深远影响力的AI技术发展轨迹方面发挥的领导作用。 他们被一些人誉为天才，也被另一些人视为鲁莽的冒险者，但无论如何，他们都产生了非凡的影响。两人在接近六年前创立的公司，已经在AI领域取得了多项重大突破，既展现了这项技术的巨大潜力，也反映了当前技术发展所伴随的风险。",
-            "title": "《金融时报》年度人物揭晓：Anthropic CEO兄妹",
-            "url": "https://finance.eastmoney.com/a/202612193959701114.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-e4a652c6957807b0",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-19",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "12 月 19 日消息，AI 公司 Anthropic 股价 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（IT之家注：现汇率约合 13.43 万亿元人民币）大关。这也是其股价连续六天上涨后的结果。 在美国东部时间 12 月 18 日周五 16 点（北京时间 12 月 19 日凌晨 5 点）美股收盘后， Anthropic 股价报收 155.07 美元（现汇率约合 1,041 元人民币）创新高，涨幅 12.78%。 这是该公司上市以来第二大单日涨幅，上市以来最大单日涨幅是 11 月 30 日的 15.86%。 市值达到 2.03 万亿美元（现汇率约合 13.63 万亿元人民币），这也是该公司市值首次突破 2 万亿美元（现汇率约合 13.43 万亿元人民币）大关。雅虎财经报道称， Anthropic 超越 Meta、 博通 和 台积电 ， 成为全球市值第七大上市公司 ，紧随 SpaceX 之后。",
-            "title": "股价暴涨12%创新高：Anthropic市值冲破2万亿美元 跻身全球第七大上市公司",
-            "url": "https://finance.eastmoney.com/a/202612193959517432.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-半导体信源-78c19c4d444e1b21",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-19",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "周五（12月18日），OpenAI发布了最新的 人工智能 （AI）语音模型GPT-Live-1.2，能够同时听、说、看，进一步加剧了OpenAI与谷歌在实时人机交互领域的竞争。 OpenAI称，这是公司迄今为止最智能、声音最自然的语音模型，也是GPT-Live系列中首款原生支持全双工视频的模型。 就在两天前，谷歌刚刚发布了Gemini Live Duplex 1，同样能够在与用户交谈的过程中持续观察画面，并根据实时发生的变化作出回应。",
-            "title": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-            "url": "https://finance.eastmoney.com/a/202612193959480293.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6bc78388db822857",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-            "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-            "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-          },
-          "…另 2 项"
-        ]
+        "financing": [],
+        "technology": "核心技术与产品包括多日储能系统"
       },
       "after": {
-        "latestEvents": [
+        "financing": [
           {
-            "eventType": "商业进展",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-bff6b73303584cd6",
-            "importance": 84,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-19",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-            "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-            "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
+            "amount": "$2 billion",
+            "date": "2022-08-05",
+            "investors": [],
+            "sourceUrl": "https://formenergy.com/about",
+            "summary": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+            "title": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+            "type": "融资"
           },
           {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
-            "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-3a500cef8585b70b",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-19",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "北京时间12月19日，英 国《金融时报》公布了2026年的年度人物： Anthropic CEO达里奥·阿莫代伊(Dario Amodei)及其妹妹、公司总裁丹妮拉·阿莫代伊(Daniela Amodei)。 《金融时报》将阿莫代伊兄妹评为年度人物，以表彰他们在塑造当今时代最具深远影响力的AI技术发展轨迹方面发挥的领导作用。 他们被一些人誉为天才，也被另一些人视为鲁莽的冒险者，但无论如何，他们都产生了非凡的影响。两人在接近六年前创立的公司，已经在AI领域取得了多项重大突破，既展现了这项技术的巨大潜力，也反映了当前技术发展所伴随的风险。",
-            "title": "《金融时报》年度人物揭晓：Anthropic CEO兄妹",
-            "url": "https://finance.eastmoney.com/a/202612193959701114.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-e4a652c6957807b0",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-19",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "12 月 19 日消息，AI 公司 Anthropic 股价 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（IT之家注：现汇率约合 13.43 万亿元人民币）大关。这也是其股价连续六天上涨后的结果。 在美国东部时间 12 月 18 日周五 16 点（北京时间 12 月 19 日凌晨 5 点）美股收盘后， Anthropic 股价报收 155.07 美元（现汇率约合 1,041 元人民币）创新高，涨幅 12.78%。 这是该公司上市以来第二大单日涨幅，上市以来最大单日涨幅是 11 月 30 日的 15.86%。 市值达到 2.03 万亿美元（现汇率约合 13.63 万亿元人民币），这也是该公司市值首次突破 2 万亿美元（现汇率约合 13.43 万亿元人民币）大关。雅虎财经报道称， Anthropic 超越 Meta、 博通 和 台积电 ， 成为全球市值第七大上市公司 ，紧随 SpaceX 之后。",
-            "title": "股价暴涨12%创新高：Anthropic市值冲破2万亿美元 跻身全球第七大上市公司",
-            "url": "https://finance.eastmoney.com/a/202612193959517432.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6bc78388db822857",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-            "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-            "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-          },
-          "…另 2 项"
-        ]
+            "amount": "$750M",
+            "date": "2026-08-12",
+            "investors": [],
+            "round": "Series G",
+            "sourceUrl": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+            "summary": "This round brings Form Energy’s total […] Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments | Form Energy Our Leadership Our Operations Our Progress Our Investors About Our Leadership Our Operations Our Progress Our Investor",
+            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+            "type": "融资"
+          }
+        ],
+        "technology": "Form Energy’s Breakthrough Iron-Air Battery Technology Sets a New Benchmark for Safety in Energy Storage Systems Technology Battery Technology Grid Modeling Software Today, Formware is a fully-featured, technology-neutral resource adequacy, investment, and op…"
       },
       "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "classificationReason": "包含可形成外部事实主张的字段变化",
       "isResearchCandidate": true,
       "claimFields": [
-        "latestEvents"
+        "financing",
+        "technology"
       ],
       "claimBindings": [
         {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-3a500cef8585b70b",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-19",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "北京时间12月19日，英 国《金融时报》公布了2026年的年度人物： Anthropic CEO达里奥·阿莫代伊(Dario Amodei)及其妹妹、公司总裁丹妮拉·阿莫代伊(Daniela Amodei)。 《金融时报》将阿莫代伊兄妹评为年度人物，以表彰他们在塑造当今时代最具深远影响力的AI技术发展轨迹方面发挥的领导作用。 他们被一些人誉为天才，也被另一些人视为鲁莽的冒险者，但无论如何，他们都产生了非凡的影响。两人在接近六年前创立的公司，已经在AI领域取得了多项重大突破，既展现了这项技术的巨大潜力，也反映了当前技术发展所伴随的风险。",
-              "title": "《金融时报》年度人物揭晓：Anthropic CEO兄妹",
-              "url": "https://finance.eastmoney.com/a/202612193959701114.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-e4a652c6957807b0",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-19",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "12 月 19 日消息，AI 公司 Anthropic 股价 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（IT之家注：现汇率约合 13.43 万亿元人民币）大关。这也是其股价连续六天上涨后的结果。 在美国东部时间 12 月 18 日周五 16 点（北京时间 12 月 19 日凌晨 5 点）美股收盘后， Anthropic 股价报收 155.07 美元（现汇率约合 1,041 元人民币）创新高，涨幅 12.78%。 这是该公司上市以来第二大单日涨幅，上市以来最大单日涨幅是 11 月 30 日的 15.86%。 市值达到 2.03 万亿美元（现汇率约合 13.63 万亿元人民币），这也是该公司市值首次突破 2 万亿美元（现汇率约合 13.43 万亿元人民币）大关。雅虎财经报道称， Anthropic 超越 Meta、 博通 和 台积电 ， 成为全球市值第七大上市公司 ，紧随 SpaceX 之后。",
-              "title": "股价暴涨12%创新高：Anthropic市值冲破2万亿美元 跻身全球第七大上市公司",
-              "url": "https://finance.eastmoney.com/a/202612193959517432.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-半导体信源-78c19c4d444e1b21",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-19",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "周五（12月18日），OpenAI发布了最新的 人工智能 （AI）语音模型GPT-Live-1.2，能够同时听、说、看，进一步加剧了OpenAI与谷歌在实时人机交互领域的竞争。 OpenAI称，这是公司迄今为止最智能、声音最自然的语音模型，也是GPT-Live系列中首款原生支持全双工视频的模型。 就在两天前，谷歌刚刚发布了Gemini Live Duplex 1，同样能够在与用户交谈的过程中持续观察画面，并根据实时发生的变化作出回应。",
-              "title": "OpenAI升级语音模型 ChatGPT向真人交流体验再进一步",
-              "url": "https://finance.eastmoney.com/a/202612193959480293.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6bc78388db822857",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-              "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-              "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-            },
-            "…另 2 项"
-          ],
+          "field": "financing",
+          "before": [],
           "after": [
             {
-              "eventType": "商业进展",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-bff6b73303584cd6",
-              "importance": 84,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-19",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-              "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-              "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
+              "amount": "$2 billion",
+              "date": "2022-08-05",
+              "investors": [],
+              "sourceUrl": "https://formenergy.com/about",
+              "summary": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+              "title": "Rowe Price, bringing Form Energy’s total equity raised to date to over $2 billion.",
+              "type": "融资"
             },
             {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-3a500cef8585b70b",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-19",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "北京时间12月19日，英 国《金融时报》公布了2026年的年度人物： Anthropic CEO达里奥·阿莫代伊(Dario Amodei)及其妹妹、公司总裁丹妮拉·阿莫代伊(Daniela Amodei)。 《金融时报》将阿莫代伊兄妹评为年度人物，以表彰他们在塑造当今时代最具深远影响力的AI技术发展轨迹方面发挥的领导作用。 他们被一些人誉为天才，也被另一些人视为鲁莽的冒险者，但无论如何，他们都产生了非凡的影响。两人在接近六年前创立的公司，已经在AI领域取得了多项重大突破，既展现了这项技术的巨大潜力，也反映了当前技术发展所伴随的风险。",
-              "title": "《金融时报》年度人物揭晓：Anthropic CEO兄妹",
-              "url": "https://finance.eastmoney.com/a/202612193959701114.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-e4a652c6957807b0",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-19",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "12 月 19 日消息，AI 公司 Anthropic 股价 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（IT之家注：现汇率约合 13.43 万亿元人民币）大关。这也是其股价连续六天上涨后的结果。 在美国东部时间 12 月 18 日周五 16 点（北京时间 12 月 19 日凌晨 5 点）美股收盘后， Anthropic 股价报收 155.07 美元（现汇率约合 1,041 元人民币）创新高，涨幅 12.78%。 这是该公司上市以来第二大单日涨幅，上市以来最大单日涨幅是 11 月 30 日的 15.86%。 市值达到 2.03 万亿美元（现汇率约合 13.63 万亿元人民币），这也是该公司市值首次突破 2 万亿美元（现汇率约合 13.43 万亿元人民币）大关。雅虎财经报道称， Anthropic 超越 Meta、 博通 和 台积电 ， 成为全球市值第七大上市公司 ，紧随 SpaceX 之后。",
-              "title": "股价暴涨12%创新高：Anthropic市值冲破2万亿美元 跻身全球第七大上市公司",
-              "url": "https://finance.eastmoney.com/a/202612193959517432.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6bc78388db822857",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-              "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-              "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-            },
-            "…另 2 项"
+              "amount": "$750M",
+              "date": "2026-08-12",
+              "investors": [],
+              "round": "Series G",
+              "sourceUrl": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+              "summary": "This round brings Form Energy’s total […] Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments | Form Energy Our Leadership Our Operations Our Progress Our Investors About Our Leadership Our Operations Our Progress Our Investor",
+              "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+              "type": "融资"
+            }
           ],
           "evidenceIds": [
-            "E001"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E001"
-      ],
-      "supportingEvidenceIds": [
-        "E001"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-3677c73d08b92c5e7e06"
-      ],
-      "eventLifecycles": {
-        "evt-3677c73d08b92c5e7e06": "first_seen"
-      },
-      "eventId": "evt-3677c73d08b92c5e7e06",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-19T05:56:02+00:00",
-      "lastSeenAt": "2026-12-19T05:56:02+00:00"
-    },
-    {
-      "id": "chg-c5345a3502ab35cf347a",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "robotics",
-      "entityName": "机器人",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "机器人 的 latestEvents 发生变化。",
-      "importance": 84,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
-            "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6bc78388db822857",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-            "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-            "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-988cd7dbbd96a8ce",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Atlantic.net Founder and CEO Marty Puranik Forecasts Major Shifts in Artificial Intelligence, Data Center Investment, Cybersecurity and Emerging Technologies as the Industry Enters 2027 ORLANDO, Fla. and SAN FRANCISCO, Dec. 18, 2026 /PRNewswire/ -- As 2026 draws to a close, the technology...",
-            "title": "Atlantic.Net CEO: 10 Tech Predictions That Will Shape AI, Cybersecurity and Infrastructure in 2027",
-            "url": "https://www.prnewswire.com/news-releases/atlanticnet-ceo-10-tech-predictions-that-will-shape-ai-cybersecurity-and-infrastructure-in-2027-302972104.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-c2229b79e81cda60",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Kontron has revealed a new 1.55-liter mini PC equipped with powerful Panther Lake CPUs and up to 128 GB of RAM. The fanless mini PC also features a healthy set of ports, including dual 2.5G Ethernet and a bunch of serial ports.",
-            "title": "Compact fanless mini PC with up to 128 GB RAM and Arc B390 iGPU detailed ahead of launch",
-            "url": "https://www.notebookcheck.net/Compact-fanless-mini-PC-with-up-to-128-GB-RAM-and-Arc-B390-iGPU-detailed-ahead-of-launch.1482390.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-d0099446edf3556f",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-19",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "把训练数据砍掉四分之三，机器人为什么学得反而更好了？",
-            "title": "机器人数据的下一道关：标准与流动",
-            "url": "https://www.tmtpost.com/8238446.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "原始材料",
-            "id": "user-source-source-the-washington-post-29aceeaa5ddca88e",
-            "importance": 76,
-            "name": "The Washington Post on X",
-            "platformName": "X",
-            "publishedAt": "2026-12-19",
-            "sourceName": "The Washington Post on X",
-            "sourceRole": "primary",
-            "summary": "Hawaii’s Kilauea volcano recorded its 58th eruption episode from Dec. 13 to Dec. 14. In June, Kilauea hit a record number of lava fountaining episode for any one eruption from the volcano. The ongoing eruption is also reshaping the topography at the summit. https://t.co/ixRBmzcnNk",
-            "title": "The Washington Post：Hawaii’s Kilauea volcano recorded its 58th eruption episode from Dec. 13 to Dec. 14. In June, Kilauea hit a record number of lava fountaining episode",
-            "url": "https://x.com/washingtonpost/status/2134087612285456699"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "商业进展",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-bff6b73303584cd6",
-            "importance": 84,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-19",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-            "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-            "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
-            "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6bc78388db822857",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-            "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-            "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-988cd7dbbd96a8ce",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-19",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Atlantic.net Founder and CEO Marty Puranik Forecasts Major Shifts in Artificial Intelligence, Data Center Investment, Cybersecurity and Emerging Technologies as the Industry Enters 2027 ORLANDO, Fla. and SAN FRANCISCO, Dec. 18, 2026 /PRNewswire/ -- As 2026 draws to a close, the technology...",
-            "title": "Atlantic.Net CEO: 10 Tech Predictions That Will Shape AI, Cybersecurity and Infrastructure in 2027",
-            "url": "https://www.prnewswire.com/news-releases/atlanticnet-ceo-10-tech-predictions-that-will-shape-ai-cybersecurity-and-infrastructure-in-2027-302972104.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-c2229b79e81cda60",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Kontron has revealed a new 1.55-liter mini PC equipped with powerful Panther Lake CPUs and up to 128 GB of RAM. The fanless mini PC also features a healthy set of ports, including dual 2.5G Ethernet and a bunch of serial ports.",
-            "title": "Compact fanless mini PC with up to 128 GB RAM and Arc B390 iGPU detailed ahead of launch",
-            "url": "https://www.notebookcheck.net/Compact-fanless-mini-PC-with-up-to-128-GB-RAM-and-Arc-B390-iGPU-detailed-ahead-of-launch.1482390.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-d0099446edf3556f",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-19",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "把训练数据砍掉四分之三，机器人为什么学得反而更好了？",
-            "title": "机器人数据的下一道关：标准与流动",
-            "url": "https://www.tmtpost.com/8238446.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6bc78388db822857",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-              "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-              "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-988cd7dbbd96a8ce",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Atlantic.net Founder and CEO Marty Puranik Forecasts Major Shifts in Artificial Intelligence, Data Center Investment, Cybersecurity and Emerging Technologies as the Industry Enters 2027 ORLANDO, Fla. and SAN FRANCISCO, Dec. 18, 2026 /PRNewswire/ -- As 2026 draws to a close, the technology...",
-              "title": "Atlantic.Net CEO: 10 Tech Predictions That Will Shape AI, Cybersecurity and Infrastructure in 2027",
-              "url": "https://www.prnewswire.com/news-releases/atlanticnet-ceo-10-tech-predictions-that-will-shape-ai-cybersecurity-and-infrastructure-in-2027-302972104.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-c2229b79e81cda60",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Kontron has revealed a new 1.55-liter mini PC equipped with powerful Panther Lake CPUs and up to 128 GB of RAM. The fanless mini PC also features a healthy set of ports, including dual 2.5G Ethernet and a bunch of serial ports.",
-              "title": "Compact fanless mini PC with up to 128 GB RAM and Arc B390 iGPU detailed ahead of launch",
-              "url": "https://www.notebookcheck.net/Compact-fanless-mini-PC-with-up-to-128-GB-RAM-and-Arc-B390-iGPU-detailed-ahead-of-launch.1482390.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-d0099446edf3556f",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-19",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "把训练数据砍掉四分之三，机器人为什么学得反而更好了？",
-              "title": "机器人数据的下一道关：标准与流动",
-              "url": "https://www.tmtpost.com/8238446.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "原始材料",
-              "id": "user-source-source-the-washington-post-29aceeaa5ddca88e",
-              "importance": 76,
-              "name": "The Washington Post on X",
-              "platformName": "X",
-              "publishedAt": "2026-12-19",
-              "sourceName": "The Washington Post on X",
-              "sourceRole": "primary",
-              "summary": "Hawaii’s Kilauea volcano recorded its 58th eruption episode from Dec. 13 to Dec. 14. In June, Kilauea hit a record number of lava fountaining episode for any one eruption from the volcano. The ongoing eruption is also reshaping the topography at the summit. https://t.co/ixRBmzcnNk",
-              "title": "The Washington Post：Hawaii’s Kilauea volcano recorded its 58th eruption episode from Dec. 13 to Dec. 14. In June, Kilauea hit a record number of lava fountaining episode",
-              "url": "https://x.com/washingtonpost/status/2134087612285456699"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "商业进展",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-bff6b73303584cd6",
-              "importance": 84,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-19",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-              "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-              "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6bc78388db822857",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SINGAPORE, Dec. 18, 2026 /PRNewswire/ -- Xmax AI today announced Xmax X2.2, a next-level real-time AI video model that edits reality as it streams. Where AI video generation tools create new clips from a prompt and make users wait for them to render, X2.2 works on the live camera feed in...",
-              "title": "Xmax AI Launches X2.2 Real-Time AI Video Model That Edits Reality Instead of Generating It",
-              "url": "https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-988cd7dbbd96a8ce",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-19",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Atlantic.net Founder and CEO Marty Puranik Forecasts Major Shifts in Artificial Intelligence, Data Center Investment, Cybersecurity and Emerging Technologies as the Industry Enters 2027 ORLANDO, Fla. and SAN FRANCISCO, Dec. 18, 2026 /PRNewswire/ -- As 2026 draws to a close, the technology...",
-              "title": "Atlantic.Net CEO: 10 Tech Predictions That Will Shape AI, Cybersecurity and Infrastructure in 2027",
-              "url": "https://www.prnewswire.com/news-releases/atlanticnet-ceo-10-tech-predictions-that-will-shape-ai-cybersecurity-and-infrastructure-in-2027-302972104.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-c2229b79e81cda60",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Kontron has revealed a new 1.55-liter mini PC equipped with powerful Panther Lake CPUs and up to 128 GB of RAM. The fanless mini PC also features a healthy set of ports, including dual 2.5G Ethernet and a bunch of serial ports.",
-              "title": "Compact fanless mini PC with up to 128 GB RAM and Arc B390 iGPU detailed ahead of launch",
-              "url": "https://www.notebookcheck.net/Compact-fanless-mini-PC-with-up-to-128-GB-RAM-and-Arc-B390-iGPU-detailed-ahead-of-launch.1482390.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-d0099446edf3556f",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-19",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "把训练数据砍掉四分之三，机器人为什么学得反而更好了？",
-              "title": "机器人数据的下一道关：标准与流动",
-              "url": "https://www.tmtpost.com/8238446.html"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E002"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E002"
-      ],
-      "supportingEvidenceIds": [
-        "E002"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-fccc9852f94e9ef776cc"
-      ],
-      "eventLifecycles": {
-        "evt-fccc9852f94e9ef776cc": "first_seen"
-      },
-      "eventId": "evt-fccc9852f94e9ef776cc",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-19T05:56:02+00:00",
-      "lastSeenAt": "2026-12-19T05:56:02+00:00"
-    },
-    {
-      "id": "chg-3130f765d3b673318dd9",
-      "dataset": "technology",
-      "entityType": "核心技术",
-      "entityId": "track-1wy4wh6-1id71a",
-      "entityName": "大模型",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "大模型 的 latestEvents 发生变化。",
-      "importance": 84,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-ad13efe1a40d8cf4",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-17",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "顶会论文收官之夜交流会报名中，欢迎扫码报名。 实时多模态交互、零样本机器人操作和通用模型驱动，正在为具身智能带来新的技术思路。 作者丨张岂萍 “今天看这个Skydive很兴奋呀，有了real-time CUA，real-time RUA还会远吗？” “Skydive is a robot foundation model！” “RUA这回是真的solve了。灵巧手都解决了。” “作为robotics专业的学生，看到Skydive的发布，感觉这是最好的时代，也是最坏的时代。” 12月14日，OpenAI发布Skydive，将ChatGPT的电脑操作能力带入 实 时交互 阶段。 短短两天，国内外开发者已经尝试将Skydive接入双臂机器人、人形机器人和仿真机械臂，测试抓取、放置等操作任务。 这让一条此前主要出现在研究和开发者社区中的技术路线受到更多关注： Robot Use Agent（RUA，机器人操作智能体） 。 让通用大模型像操作电脑一样调用机器人能力，能否成为具身智能开发的新路径？ 围绕实时交互、机器人操作能力，以及RUA与VLA、WAM之间的路线竞争，开发者展开了新一轮讨论。 0",
-            "title": "OpenAI Skydive 引爆具身圈，VLA、WAM 要完？",
-            "url": "https://www.leiphone.com/category/academic/BXjWOUI66AzwatGz.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-b9f0af16decde187",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "从高德到腾讯，一位深耕地图行业十余年的亲历者，如何用AI重绘世界地图。 作者丨 李秋悦 编辑丨 吴 彤 地图行业，早已越过了创业的黄金时代。 谷歌、高德、腾讯等地图厂商用十几年乃至几十年积累的地理数据，对一家创业公司而言，如果继续沿用传统路径采集、生产和维护全球地图，无疑是一笔沉重投入。 2025年7月，张凡离开腾讯，与两位高德时期老同事创办云图知行。他们选择了一条反常规的路径：不再依赖大规模地面采集，而是用大模型重新生产地图。创业的目标市场也不是中国地图，而是全球地图。 前者指向生产方式的变革，后者指向市场坐标的重建。 卫星影像、航拍照片、车辆轨迹，甚至互联网上带有时间戳和地理坐标的照片，都可以成为模型理解现实世界的原材料。通过多源数据融合和空间知识推理，用低成本、低质量的原始数据，生成同样甚至更高质量的地图产品，并让这套生产体系适配不同国家和地区的语言、交通规则、地貌特征与数据环境。 这一选择，源自张凡对技术和商业的双重判断。 过去，高昂的生产成本限制了地图的覆盖范围、更新频率和应用场景。如今，中国汽车、物流电商、本地生活等产业加速出海，“一带一路”建设持续推动基础设施与产业协作向",
-            "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
-            "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-dc24ea7a127362a7",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-17",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "AlphaFold 3 等全原子共折叠模型的问世，看似解决了单姿态结构预测难题，但在真实的药物发现中，Apo锁定的隐蔽口袋、立体化学违规、错位的置信度打分以及“模式坍塌”，依然让实际的药物研发频频卡壳。 近日，北京智源人工智能研究院 OpenComplex 团队（OCXLabs）正式发布了开源、模块化药物设计引擎——OCDDE v0.1（OpenComplex Drug Design Engine）。该框架构建于团队近期开源的全原子生成式基础模型 OpenComplex 2.5（OC2.5）之上：在 OCDDE 体系中，OC2.5 被定义为底层的生物分子采样层 OC-Sampler，并与上层四大任务框架（Harness）解耦。依托“采样优先（Sample-first）”的构象系综策略，科研人员或大模型 Agent（Agentic LLM）仅凭蛋白质序列与 2D SMILES，即可在本地完成药物发现与优化核心环节的决策级分析。 范式转移：从“结构预测”走向“功能理解” 从早期专注于静态单结构预测的 OpenComplex 1（2022）、面向多态构象系综采样的 OpenComplex 2",
-            "title": "智源开源 OCDDE：基于 OC2.5 系综采样，打通结构预测到药物研发决策的闭环",
-            "url": "https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-b5d51826b5af6cb1",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-            "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-            "url": "https://www.mittrchina.com/news/detail/17405"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-metax-e6081209cff35e0f",
-            "importance": 80,
-            "name": "沐曦股份",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-17",
-            "sourceName": "沐曦股份",
-            "sourceRole": "primary",
-            "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
-            "title": "沐曦股份曦云 C 系列率先完成 OpenFOAM v2612 Day 0 适配，从大模型走向工业仿真原生加速",
-            "url": "https://www.metax-tech.com/ndetail/12720.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-80587a4549418e46",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-18",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "12月16日晚间， 中兴通讯 股份有限公司发布公告称，公司拟向 长鑫科技 全资附属公司长鑫存储技术（香港）有限公司定向发行约1.48亿股新H股，认购价为每股17.87港元，所得款项总额及净额预期均约26.44亿港元，所得款项全部投向“ 加强算力产品研发 ”。本次认购事项附有先决条件，能否最终交割尚存在不确定性。 眺远影响力研究院院长高承远对《证券日报》记者表示：“存储作为算力体系的‘存力底座’，决定大模型训练、推理的数据供给效率。存储类上市公司布局算力产业链，能够推动存算协同，缓解算力集群的数据吞吐瓶颈，提升智算资源利用效率，助力算力基础设施高质量建设。” 记者进一步梳理，2026年以来，多家A股存储产业链上市公司持续加码算力领域布局，有的依托前期股权布局切入GPU（图形处理器）、存算一体芯片赛道，有的直接推进智算中心建设等项目。在AI（ 人工智能 ）算力需求与存储发展周期共振下， “存算协同”正不断走向系统性布局 。",
-            "title": "存储上市公司纷纷进军算力领域",
-            "url": "https://finance.eastmoney.com/a/202612183958314915.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-ad13efe1a40d8cf4",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-17",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "顶会论文收官之夜交流会报名中，欢迎扫码报名。 实时多模态交互、零样本机器人操作和通用模型驱动，正在为具身智能带来新的技术思路。 作者丨张岂萍 “今天看这个Skydive很兴奋呀，有了real-time CUA，real-time RUA还会远吗？” “Skydive is a robot foundation model！” “RUA这回是真的solve了。灵巧手都解决了。” “作为robotics专业的学生，看到Skydive的发布，感觉这是最好的时代，也是最坏的时代。” 12月14日，OpenAI发布Skydive，将ChatGPT的电脑操作能力带入 实 时交互 阶段。 短短两天，国内外开发者已经尝试将Skydive接入双臂机器人、人形机器人和仿真机械臂，测试抓取、放置等操作任务。 这让一条此前主要出现在研究和开发者社区中的技术路线受到更多关注： Robot Use Agent（RUA，机器人操作智能体） 。 让通用大模型像操作电脑一样调用机器人能力，能否成为具身智能开发的新路径？ 围绕实时交互、机器人操作能力，以及RUA与VLA、WAM之间的路线竞争，开发者展开了新一轮讨论。 0",
-            "title": "OpenAI Skydive 引爆具身圈，VLA、WAM 要完？",
-            "url": "https://www.leiphone.com/category/academic/BXjWOUI66AzwatGz.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-b9f0af16decde187",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "从高德到腾讯，一位深耕地图行业十余年的亲历者，如何用AI重绘世界地图。 作者丨 李秋悦 编辑丨 吴 彤 地图行业，早已越过了创业的黄金时代。 谷歌、高德、腾讯等地图厂商用十几年乃至几十年积累的地理数据，对一家创业公司而言，如果继续沿用传统路径采集、生产和维护全球地图，无疑是一笔沉重投入。 2025年7月，张凡离开腾讯，与两位高德时期老同事创办云图知行。他们选择了一条反常规的路径：不再依赖大规模地面采集，而是用大模型重新生产地图。创业的目标市场也不是中国地图，而是全球地图。 前者指向生产方式的变革，后者指向市场坐标的重建。 卫星影像、航拍照片、车辆轨迹，甚至互联网上带有时间戳和地理坐标的照片，都可以成为模型理解现实世界的原材料。通过多源数据融合和空间知识推理，用低成本、低质量的原始数据，生成同样甚至更高质量的地图产品，并让这套生产体系适配不同国家和地区的语言、交通规则、地貌特征与数据环境。 这一选择，源自张凡对技术和商业的双重判断。 过去，高昂的生产成本限制了地图的覆盖范围、更新频率和应用场景。如今，中国汽车、物流电商、本地生活等产业加速出海，“一带一路”建设持续推动基础设施与产业协作向",
-            "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
-            "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html"
-          },
-          {
-            "eventType": "商业进展",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-bff6b73303584cd6",
-            "importance": 84,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-19",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-            "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-            "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-dc24ea7a127362a7",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-17",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "AlphaFold 3 等全原子共折叠模型的问世，看似解决了单姿态结构预测难题，但在真实的药物发现中，Apo锁定的隐蔽口袋、立体化学违规、错位的置信度打分以及“模式坍塌”，依然让实际的药物研发频频卡壳。 近日，北京智源人工智能研究院 OpenComplex 团队（OCXLabs）正式发布了开源、模块化药物设计引擎——OCDDE v0.1（OpenComplex Drug Design Engine）。该框架构建于团队近期开源的全原子生成式基础模型 OpenComplex 2.5（OC2.5）之上：在 OCDDE 体系中，OC2.5 被定义为底层的生物分子采样层 OC-Sampler，并与上层四大任务框架（Harness）解耦。依托“采样优先（Sample-first）”的构象系综策略，科研人员或大模型 Agent（Agentic LLM）仅凭蛋白质序列与 2D SMILES，即可在本地完成药物发现与优化核心环节的决策级分析。 范式转移：从“结构预测”走向“功能理解” 从早期专注于静态单结构预测的 OpenComplex 1（2022）、面向多态构象系综采样的 OpenComplex 2",
-            "title": "智源开源 OCDDE：基于 OC2.5 系综采样，打通结构预测到药物研发决策的闭环",
-            "url": "https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-b5d51826b5af6cb1",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-            "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-            "url": "https://www.mittrchina.com/news/detail/17405"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-80587a4549418e46",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-18",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "12月16日晚间， 中兴通讯 股份有限公司发布公告称，公司拟向 长鑫科技 全资附属公司长鑫存储技术（香港）有限公司定向发行约1.48亿股新H股，认购价为每股17.87港元，所得款项总额及净额预期均约26.44亿港元，所得款项全部投向“ 加强算力产品研发 ”。本次认购事项附有先决条件，能否最终交割尚存在不确定性。 眺远影响力研究院院长高承远对《证券日报》记者表示：“存储作为算力体系的‘存力底座’，决定大模型训练、推理的数据供给效率。存储类上市公司布局算力产业链，能够推动存算协同，缓解算力集群的数据吞吐瓶颈，提升智算资源利用效率，助力算力基础设施高质量建设。” 记者进一步梳理，2026年以来，多家A股存储产业链上市公司持续加码算力领域布局，有的依托前期股权布局切入GPU（图形处理器）、存算一体芯片赛道，有的直接推进智算中心建设等项目。在AI（ 人工智能 ）算力需求与存储发展周期共振下， “存算协同”正不断走向系统性布局 。",
-            "title": "存储上市公司纷纷进军算力领域",
-            "url": "https://finance.eastmoney.com/a/202612183958314915.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-ad13efe1a40d8cf4",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-17",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "顶会论文收官之夜交流会报名中，欢迎扫码报名。 实时多模态交互、零样本机器人操作和通用模型驱动，正在为具身智能带来新的技术思路。 作者丨张岂萍 “今天看这个Skydive很兴奋呀，有了real-time CUA，real-time RUA还会远吗？” “Skydive is a robot foundation model！” “RUA这回是真的solve了。灵巧手都解决了。” “作为robotics专业的学生，看到Skydive的发布，感觉这是最好的时代，也是最坏的时代。” 12月14日，OpenAI发布Skydive，将ChatGPT的电脑操作能力带入 实 时交互 阶段。 短短两天，国内外开发者已经尝试将Skydive接入双臂机器人、人形机器人和仿真机械臂，测试抓取、放置等操作任务。 这让一条此前主要出现在研究和开发者社区中的技术路线受到更多关注： Robot Use Agent（RUA，机器人操作智能体） 。 让通用大模型像操作电脑一样调用机器人能力，能否成为具身智能开发的新路径？ 围绕实时交互、机器人操作能力，以及RUA与VLA、WAM之间的路线竞争，开发者展开了新一轮讨论。 0",
-              "title": "OpenAI Skydive 引爆具身圈，VLA、WAM 要完？",
-              "url": "https://www.leiphone.com/category/academic/BXjWOUI66AzwatGz.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-b9f0af16decde187",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "从高德到腾讯，一位深耕地图行业十余年的亲历者，如何用AI重绘世界地图。 作者丨 李秋悦 编辑丨 吴 彤 地图行业，早已越过了创业的黄金时代。 谷歌、高德、腾讯等地图厂商用十几年乃至几十年积累的地理数据，对一家创业公司而言，如果继续沿用传统路径采集、生产和维护全球地图，无疑是一笔沉重投入。 2025年7月，张凡离开腾讯，与两位高德时期老同事创办云图知行。他们选择了一条反常规的路径：不再依赖大规模地面采集，而是用大模型重新生产地图。创业的目标市场也不是中国地图，而是全球地图。 前者指向生产方式的变革，后者指向市场坐标的重建。 卫星影像、航拍照片、车辆轨迹，甚至互联网上带有时间戳和地理坐标的照片，都可以成为模型理解现实世界的原材料。通过多源数据融合和空间知识推理，用低成本、低质量的原始数据，生成同样甚至更高质量的地图产品，并让这套生产体系适配不同国家和地区的语言、交通规则、地貌特征与数据环境。 这一选择，源自张凡对技术和商业的双重判断。 过去，高昂的生产成本限制了地图的覆盖范围、更新频率和应用场景。如今，中国汽车、物流电商、本地生活等产业加速出海，“一带一路”建设持续推动基础设施与产业协作向",
-              "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
-              "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-dc24ea7a127362a7",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-17",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "AlphaFold 3 等全原子共折叠模型的问世，看似解决了单姿态结构预测难题，但在真实的药物发现中，Apo锁定的隐蔽口袋、立体化学违规、错位的置信度打分以及“模式坍塌”，依然让实际的药物研发频频卡壳。 近日，北京智源人工智能研究院 OpenComplex 团队（OCXLabs）正式发布了开源、模块化药物设计引擎——OCDDE v0.1（OpenComplex Drug Design Engine）。该框架构建于团队近期开源的全原子生成式基础模型 OpenComplex 2.5（OC2.5）之上：在 OCDDE 体系中，OC2.5 被定义为底层的生物分子采样层 OC-Sampler，并与上层四大任务框架（Harness）解耦。依托“采样优先（Sample-first）”的构象系综策略，科研人员或大模型 Agent（Agentic LLM）仅凭蛋白质序列与 2D SMILES，即可在本地完成药物发现与优化核心环节的决策级分析。 范式转移：从“结构预测”走向“功能理解” 从早期专注于静态单结构预测的 OpenComplex 1（2022）、面向多态构象系综采样的 OpenComplex 2",
-              "title": "智源开源 OCDDE：基于 OC2.5 系综采样，打通结构预测到药物研发决策的闭环",
-              "url": "https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-b5d51826b5af6cb1",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-              "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-              "url": "https://www.mittrchina.com/news/detail/17405"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-metax-e6081209cff35e0f",
-              "importance": 80,
-              "name": "沐曦股份",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-17",
-              "sourceName": "沐曦股份",
-              "sourceRole": "primary",
-              "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
-              "title": "沐曦股份曦云 C 系列率先完成 OpenFOAM v2612 Day 0 适配，从大模型走向工业仿真原生加速",
-              "url": "https://www.metax-tech.com/ndetail/12720.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-80587a4549418e46",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-18",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "12月16日晚间， 中兴通讯 股份有限公司发布公告称，公司拟向 长鑫科技 全资附属公司长鑫存储技术（香港）有限公司定向发行约1.48亿股新H股，认购价为每股17.87港元，所得款项总额及净额预期均约26.44亿港元，所得款项全部投向“ 加强算力产品研发 ”。本次认购事项附有先决条件，能否最终交割尚存在不确定性。 眺远影响力研究院院长高承远对《证券日报》记者表示：“存储作为算力体系的‘存力底座’，决定大模型训练、推理的数据供给效率。存储类上市公司布局算力产业链，能够推动存算协同，缓解算力集群的数据吞吐瓶颈，提升智算资源利用效率，助力算力基础设施高质量建设。” 记者进一步梳理，2026年以来，多家A股存储产业链上市公司持续加码算力领域布局，有的依托前期股权布局切入GPU（图形处理器）、存算一体芯片赛道，有的直接推进智算中心建设等项目。在AI（ 人工智能 ）算力需求与存储发展周期共振下， “存算协同”正不断走向系统性布局 。",
-              "title": "存储上市公司纷纷进军算力领域",
-              "url": "https://finance.eastmoney.com/a/202612183958314915.html"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-ad13efe1a40d8cf4",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-17",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "顶会论文收官之夜交流会报名中，欢迎扫码报名。 实时多模态交互、零样本机器人操作和通用模型驱动，正在为具身智能带来新的技术思路。 作者丨张岂萍 “今天看这个Skydive很兴奋呀，有了real-time CUA，real-time RUA还会远吗？” “Skydive is a robot foundation model！” “RUA这回是真的solve了。灵巧手都解决了。” “作为robotics专业的学生，看到Skydive的发布，感觉这是最好的时代，也是最坏的时代。” 12月14日，OpenAI发布Skydive，将ChatGPT的电脑操作能力带入 实 时交互 阶段。 短短两天，国内外开发者已经尝试将Skydive接入双臂机器人、人形机器人和仿真机械臂，测试抓取、放置等操作任务。 这让一条此前主要出现在研究和开发者社区中的技术路线受到更多关注： Robot Use Agent（RUA，机器人操作智能体） 。 让通用大模型像操作电脑一样调用机器人能力，能否成为具身智能开发的新路径？ 围绕实时交互、机器人操作能力，以及RUA与VLA、WAM之间的路线竞争，开发者展开了新一轮讨论。 0",
-              "title": "OpenAI Skydive 引爆具身圈，VLA、WAM 要完？",
-              "url": "https://www.leiphone.com/category/academic/BXjWOUI66AzwatGz.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-b9f0af16decde187",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "从高德到腾讯，一位深耕地图行业十余年的亲历者，如何用AI重绘世界地图。 作者丨 李秋悦 编辑丨 吴 彤 地图行业，早已越过了创业的黄金时代。 谷歌、高德、腾讯等地图厂商用十几年乃至几十年积累的地理数据，对一家创业公司而言，如果继续沿用传统路径采集、生产和维护全球地图，无疑是一笔沉重投入。 2025年7月，张凡离开腾讯，与两位高德时期老同事创办云图知行。他们选择了一条反常规的路径：不再依赖大规模地面采集，而是用大模型重新生产地图。创业的目标市场也不是中国地图，而是全球地图。 前者指向生产方式的变革，后者指向市场坐标的重建。 卫星影像、航拍照片、车辆轨迹，甚至互联网上带有时间戳和地理坐标的照片，都可以成为模型理解现实世界的原材料。通过多源数据融合和空间知识推理，用低成本、低质量的原始数据，生成同样甚至更高质量的地图产品，并让这套生产体系适配不同国家和地区的语言、交通规则、地貌特征与数据环境。 这一选择，源自张凡对技术和商业的双重判断。 过去，高昂的生产成本限制了地图的覆盖范围、更新频率和应用场景。如今，中国汽车、物流电商、本地生活等产业加速出海，“一带一路”建设持续推动基础设施与产业协作向",
-              "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
-              "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html"
-            },
-            {
-              "eventType": "商业进展",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-bff6b73303584cd6",
-              "importance": 84,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-19",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。 大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝",
-              "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-              "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-dc24ea7a127362a7",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-17",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "AlphaFold 3 等全原子共折叠模型的问世，看似解决了单姿态结构预测难题，但在真实的药物发现中，Apo锁定的隐蔽口袋、立体化学违规、错位的置信度打分以及“模式坍塌”，依然让实际的药物研发频频卡壳。 近日，北京智源人工智能研究院 OpenComplex 团队（OCXLabs）正式发布了开源、模块化药物设计引擎——OCDDE v0.1（OpenComplex Drug Design Engine）。该框架构建于团队近期开源的全原子生成式基础模型 OpenComplex 2.5（OC2.5）之上：在 OCDDE 体系中，OC2.5 被定义为底层的生物分子采样层 OC-Sampler，并与上层四大任务框架（Harness）解耦。依托“采样优先（Sample-first）”的构象系综策略，科研人员或大模型 Agent（Agentic LLM）仅凭蛋白质序列与 2D SMILES，即可在本地完成药物发现与优化核心环节的决策级分析。 范式转移：从“结构预测”走向“功能理解” 从早期专注于静态单结构预测的 OpenComplex 1（2022）、面向多态构象系综采样的 OpenComplex 2",
-              "title": "智源开源 OCDDE：基于 OC2.5 系综采样，打通结构预测到药物研发决策的闭环",
-              "url": "https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-b5d51826b5af6cb1",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-              "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-              "url": "https://www.mittrchina.com/news/detail/17405"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-80587a4549418e46",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-18",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "12月16日晚间， 中兴通讯 股份有限公司发布公告称，公司拟向 长鑫科技 全资附属公司长鑫存储技术（香港）有限公司定向发行约1.48亿股新H股，认购价为每股17.87港元，所得款项总额及净额预期均约26.44亿港元，所得款项全部投向“ 加强算力产品研发 ”。本次认购事项附有先决条件，能否最终交割尚存在不确定性。 眺远影响力研究院院长高承远对《证券日报》记者表示：“存储作为算力体系的‘存力底座’，决定大模型训练、推理的数据供给效率。存储类上市公司布局算力产业链，能够推动存算协同，缓解算力集群的数据吞吐瓶颈，提升智算资源利用效率，助力算力基础设施高质量建设。” 记者进一步梳理，2026年以来，多家A股存储产业链上市公司持续加码算力领域布局，有的依托前期股权布局切入GPU（图形处理器）、存算一体芯片赛道，有的直接推进智算中心建设等项目。在AI（ 人工智能 ）算力需求与存储发展周期共振下， “存算协同”正不断走向系统性布局 。",
-              "title": "存储上市公司纷纷进军算力领域",
-              "url": "https://finance.eastmoney.com/a/202612183958314915.html"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
+            "E001",
+            "E002",
             "E003"
           ]
+        },
+        {
+          "field": "technology",
+          "before": "核心技术与产品包括多日储能系统",
+          "after": "Form Energy’s Breakthrough Iron-Air Battery Technology Sets a New Benchmark for Safety in Energy Storage Systems Technology Battery Technology Grid Modeling Software Today, Formware is a fully-featured, technology-neutral resource adequacy, investment, and op…",
+          "evidenceIds": [
+            "E004"
+          ]
         }
       ],
       "evidenceIds": [
-        "E003"
+        "E001",
+        "E002",
+        "E003",
+        "E004"
       ],
       "supportingEvidenceIds": [
-        "E003"
+        "E001",
+        "E002",
+        "E003",
+        "E004"
       ],
       "evidenceQuality": {
         "status": "passed",
-        "supporting": 1,
-        "total": 1
+        "supporting": 4,
+        "total": 4
       },
-      "publicationTier": "candidate",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-c4f04d26a53c26bdbb9c"
+        "evt-32e4fe77fa5f94e01a89"
       ],
       "eventLifecycles": {
-        "evt-c4f04d26a53c26bdbb9c": "first_seen"
+        "evt-32e4fe77fa5f94e01a89": "first_seen"
       },
-      "eventId": "evt-c4f04d26a53c26bdbb9c",
+      "eventId": "evt-32e4fe77fa5f94e01a89",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-19T05:56:02+00:00",
-      "lastSeenAt": "2026-12-19T05:56:02+00:00"
+      "firstSeenAt": "2026-12-19T06:35:54+00:00",
+      "lastSeenAt": "2026-12-19T06:35:54+00:00"
     }
   ],
   "evidence": [
     {
       "id": "E001",
-      "changeId": "chg-8218e36a9ffa379f0bc1",
-      "entityName": "风险投资",
-      "claim": "风险投资 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
+      "changeId": "chg-3a4e9db7967a4ef8aa94",
+      "entityName": "Form Energy",
+      "claim": "Form Energy 的 financing、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "雷峰网",
-      "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-      "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html",
-      "publishedAt": "2026-12-19",
-      "evidenceGrade": "媒体报道",
-      "platformName": "专业媒体",
-      "sourceRole": "corroboration",
+      "sourceName": "Form Energy",
+      "title": "About",
+      "url": "https://formenergy.com/about",
+      "publishedAt": "2022-08-05",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "latestEvents"
+        "financing"
       ],
       "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-19T05:56:02+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-19T06:35:54+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
       "id": "E002",
-      "changeId": "chg-c5345a3502ab35cf347a",
-      "entityName": "机器人",
-      "claim": "机器人 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
+      "changeId": "chg-3a4e9db7967a4ef8aa94",
+      "entityName": "Form Energy",
+      "claim": "Form Energy 的 financing、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "雷峰网",
-      "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-      "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html",
-      "publishedAt": "2026-12-19",
-      "evidenceGrade": "媒体报道",
-      "platformName": "专业媒体",
-      "sourceRole": "corroboration",
+      "sourceName": "Form Energy",
+      "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+      "url": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+      "publishedAt": "2026-08-12",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "latestEvents"
+        "financing"
       ],
       "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-19T05:56:02+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-19T06:35:54+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
       "id": "E003",
-      "changeId": "chg-3130f765d3b673318dd9",
-      "entityName": "大模型",
-      "claim": "大模型 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
+      "changeId": "chg-3a4e9db7967a4ef8aa94",
+      "entityName": "Form Energy",
+      "claim": "Form Energy 的 financing、technology 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "雷峰网",
-      "title": "地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程",
-      "url": "https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html",
-      "publishedAt": "2026-12-19",
-      "evidenceGrade": "媒体报道",
-      "platformName": "专业媒体",
-      "sourceRole": "corroboration",
+      "sourceName": "Form Energy",
+      "title": "Newsroom",
+      "url": "https://formenergy.com/newsroom/",
+      "publishedAt": "2021-03-19",
+      "evidenceGrade": "官方披露",
       "claimFields": [
-        "latestEvents"
+        "financing"
       ],
       "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-19T05:56:02+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-19T06:35:54+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E004",
+      "changeId": "chg-3a4e9db7967a4ef8aa94",
+      "entityName": "Form Energy",
+      "claim": "Form Energy 的 financing、technology 发生变化。",
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Form Energy",
+      "title": "Grid Modeling Software",
+      "url": "https://formenergy.com/technology/grid-modeling-software/",
+      "publishedAt": "2021-07-22",
+      "evidenceGrade": "官方披露",
+      "claimFields": [
+        "technology"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-19T06:35:54+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-19T05:56:02+00:00",
+    "generatedAt": "2026-12-19T06:35:54+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-32e4fe77fa5f94e01a89": {
+        "eventId": "evt-32e4fe77fa5f94e01a89",
+        "dataset": "ventureCompany",
+        "entityId": "form-energy",
+        "entityName": "Form Energy",
+        "title": "About",
+        "titleAliases": [
+          "about",
+          "formenergysecures750minseriesgfinancingtoscaleironairbatterymanufacturingandacceleratecommercialdeployments",
+          "gridmodelingsoftware",
+          "newsroom"
+        ],
+        "publishedDate": "2021-03-19",
+        "publishedDates": [
+          "2022-08-05",
+          "2026-08-12",
+          "2021-03-19",
+          "2021-07-22"
+        ],
+        "entityKeys": [
+          "name:form energy",
+          "ventureCompany:form-energy"
+        ],
+        "typeKeys": [
+          "创业公司"
+        ],
+        "numericCues": [
+          "750"
+        ],
+        "sourceAliases": [
+          "evd-1409729a0fd0876e7060",
+          "evd-240d920c958998b9e698",
+          "evd-bbce94b49783f715f8ec",
+          "evd-e24058dac6060b1f141b",
+          "src-2ad6f97519576e594823",
+          "src-40e12eea117c2c3913e2",
+          "src-ae6596fda7c340d262d4",
+          "src-ce905be3bc5d52aa35cf"
+        ],
+        "evidenceFingerprints": [
+          "1409729a0fd0876e7060",
+          "240d920c958998b9e698",
+          "bbce94b49783f715f8ec",
+          "e24058dac6060b1f141b"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Form Energy",
+            "title": "About",
+            "url": "https://formenergy.com/about",
+            "publishedAt": "2022-08-05",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "Form Energy",
+            "title": "Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments",
+            "url": "https://formenergy.com/form-energy-secures-750m-in-series-g-financing/",
+            "publishedAt": "2026-08-12",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "Form Energy",
+            "title": "Newsroom",
+            "url": "https://formenergy.com/newsroom/",
+            "publishedAt": "2021-03-19",
+            "evidenceGrade": "官方披露"
+          },
+          {
+            "sourceName": "Form Energy",
+            "title": "Grid Modeling Software",
+            "url": "https://formenergy.com/technology/grid-modeling-software/",
+            "publishedAt": "2021-07-22",
+            "evidenceGrade": "官方披露"
+          }
+        ],
+        "claimFingerprint": "ee065b8beb092c659f05",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-19T06:35:54+00:00",
+        "lastSeenAt": "2026-12-19T06:35:54+00:00",
+        "lastPublishedAt": "2026-12-19T06:35:54+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 4,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-fccc9852f94e9ef776cc": {
         "eventId": "evt-fccc9852f94e9ef776cc",
         "dataset": "track",
@@ -38671,83 +37671,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-956f61f00918c0cd8684": {
-        "eventId": "evt-956f61f00918c0cd8684",
-        "dataset": "track",
-        "entityId": "fusion",
-        "entityName": "可控核聚变",
-        "title": "IDBS launches Polar Co-Scientist with built-in AI to help scientists unlock the value of connected knowledge",
-        "titleAliases": [
-          "idbslaunchespolarcoscientistwithbuiltinaitohelpscientistsunlockthevalueofconnectedknowledge",
-          "orangecollectivehasanewplaybookforainativeventurecapital"
-        ],
-        "publishedDate": "2026-12-16",
-        "publishedDates": [
-          "2026-12-16"
-        ],
-        "entityKeys": [
-          "name:可控核聚变",
-          "track:fusion"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-97fe223ed6d13def1a30",
-          "evd-db7e941013434e8864f3",
-          "src-7d6c30e8d994e32b5a05",
-          "src-bfb479090a7e103e5e72"
-        ],
-        "evidenceFingerprints": [
-          "97fe223ed6d13def1a30",
-          "db7e941013434e8864f3"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "TechCrunch Venture",
-            "title": "Orange Collective has a new playbook for AI-native venture capital",
-            "url": "https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital",
-            "publishedAt": "2026-12-16",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "PR Newswire Consumer Technology",
-            "title": "IDBS launches Polar Co-Scientist with built-in AI to help scientists unlock the value of connected knowledge",
-            "url": "https://www.prnewswire.com/news-releases/idbs-launches-polar-co-scientist-with-built-in-ai-to-help-scientists-unlock-the-value-of-connected-knowledge-302969315.html",
-            "publishedAt": "2026-12-16",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "8684a1235e91ea4fc87f",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-16T15:54:11+00:00",
-        "lastSeenAt": "2026-12-16T15:54:11+00:00",
-        "lastPublishedAt": "2026-12-16T15:54:11+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 3,
-    "reconfirmations": 1,
+    "newEvents": 1,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 4,
+    "observedEvents": 1,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -63157,10 +62092,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-19",
-      "generatedAt": "2026-12-19T05:56:02+00:00",
+      "generatedAt": "2026-12-19T06:35:54+00:00",
       "runStatus": "rules-only",
-      "changeCount": 138,
-      "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 139,
+      "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-516abafe46e9d0e8f8fc",
         "evt-2371e99ef140c18558c2",
@@ -63299,7 +62234,8 @@
         "evt-c2c7cb10ca1a4fe98f0d",
         "evt-3677c73d08b92c5e7e06",
         "evt-fccc9852f94e9ef776cc",
-        "evt-c4f04d26a53c26bdbb9c"
+        "evt-c4f04d26a53c26bdbb9c",
+        "evt-32e4fe77fa5f94e01a89"
       ],
       "eventStates": [
         {
@@ -63853,14 +62789,18 @@
         {
           "eventId": "evt-c4f04d26a53c26bdbb9c",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-32e4fe77fa5f94e01a89",
+          "lifecycle": "first_seen"
         }
       ],
-      "verifiedChangeTotal": 23,
+      "verifiedChangeTotal": 24,
       "candidateTotal": 71,
       "auxiliaryLeadTotal": 40,
-      "rejectedTotal": 6,
+      "rejectedTotal": 11,
       "eventSummary": {
-        "newEvents": 137,
+        "newEvents": 138,
         "reconfirmations": 17,
         "updates": 1,
         "corrections": 0,
@@ -63870,15 +62810,20 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 4,
-    "eligibleCandidateCount": 4,
-    "rejectedCandidateCount": 0,
-    "rejectedByDataset": {},
-    "evidenceCount": 4,
+    "candidateCount": 6,
+    "eligibleCandidateCount": 1,
+    "rejectedCandidateCount": 5,
+    "rejectedByDataset": {
+      "ventureCompany": 5
+    },
+    "evidenceCount": 21,
     "supportingEvidenceCount": 4,
-    "rejectedEvidenceCount": 0,
-    "passedButUnboundEvidenceCount": 0,
-    "rejectionReasons": {},
+    "rejectedEvidenceCount": 16,
+    "passedButUnboundEvidenceCount": 1,
+    "rejectionReasons": {
+      "missing_published_at": 13,
+      "ungraded": 3
+    },
     "sourceClassificationWarnings": []
   },
   "sourceClassificationWarnings": [],
@@ -63917,7 +62862,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-19T05:56:02+00:00",
+    "generatedAt": "2026-12-19T06:35:54+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
