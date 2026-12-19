@@ -1,28 +1,27 @@
 {
   "schemaVersion": 1,
   "kind": "prelisting-company-collection-summary",
-  "snapshotGeneratedAt": "2026-12-19T05:34:34+00:00",
-  "snapshotArticlesSha256": "53e478a19ec8d1a5b3a6bc70a87bf2a961a77bdde0106ab8b0c937aa7cc15707",
-  "batchObservedAt": null,
-  "displayObservedAt": "2026-12-19T05:57:17.598709+00:00",
+  "snapshotGeneratedAt": "2026-12-19T07:28:08+00:00",
+  "snapshotArticlesSha256": "77cf8f2595e8dc0848150e6cb8b2c4aa3eb23c781625bc9a0894671f35a7fa63",
+  "batchObservedAt": "2026-12-19T07:17:22+00:00",
+  "displayObservedAt": null,
   "evidence": {
     "scope": "current-run-ledger",
-    "currentRunKind": "unavailable",
+    "currentRunKind": "runtime-final-snapshot",
     "publicationVerified": false,
     "deploymentVerified": false,
-    "privateLedgerStorage": "runner-temporary-only",
-    "currentRunUnavailableReason": "frequent-candidate-audit-unavailable"
+    "privateLedgerStorage": "runner-temporary-only"
   },
   "embeddedDirectSourceStages": null,
   "summary": {
     "companyCount": 42,
     "snapshotArticleCount": 1200,
     "companiesWithRetainedArticles": 9,
-    "companiesWithCurrentRunRetention": null,
-    "companiesWithVerifiedDisplayedArticles": 9,
-    "companyPagesVerified": 42,
-    "displayCoverageComplete": true,
-    "currentRunLedgerBound": false
+    "companiesWithCurrentRunRetention": 7,
+    "companiesWithVerifiedDisplayedArticles": null,
+    "companyPagesVerified": 0,
+    "displayCoverageComplete": false,
+    "currentRunLedgerBound": true
   },
   "companies": [
     {
@@ -30,13 +29,87 @@
       "companySlug": "deepseek",
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 38,
+        "observedDiscoveryCountLowerBound": 38,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 10,
+        "parsedAcceptedCount": 39,
+        "observedParsedAcceptedCountLowerBound": 39,
+        "crawlAcceptedCount": 39,
+        "retainedCount": 2,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": null,
+          "sources": [],
+          "nonArticleSources": [
+            {
+              "sourceId": "prelisting-direct-deep",
+              "lastAttemptAt": "2026-12-19T07:21:27+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "datedSectionCount": 2,
+              "articleEligible": false,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "excludedSourceCount": 1
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 39,
+          "retainedIdentityCount": 2,
+          "retainedAsOriginalCompanyCount": 2,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 37,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 4,
+            "article-publication-gate": 26,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 7,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 4,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 24,
       "snapshotTitleMentionOnlyCount": 1,
-      "displayedCount": 24,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -44,13 +117,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-landianpedaily",
+              "lastAttemptAt": "2026-12-19T07:21:46+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 2,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 2,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -58,13 +209,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-cardopt",
+              "lastAttemptAt": "2026-12-19T07:20:37+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "error",
+              "indexFetchSucceeded": false,
+              "discoveryComplete": false,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 2,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 2,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -72,13 +300,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 5,
+        "observedDiscoveryCountLowerBound": 5,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 5,
+        "observedSuccessfulFetchCountLowerBound": 5,
+        "parsedAcceptedCount": 4,
+        "observedParsedAcceptedCountLowerBound": 4,
+        "crawlAcceptedCount": 4,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 5,
+            "detailAttempted": 5,
+            "detailFetchSucceeded": 5,
+            "detailParsedAccepted": 4
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-elibot",
+              "lastAttemptAt": "2026-12-19T07:20:51+00:00",
+              "discovered": 5,
+              "detailAttempted": 5,
+              "detailFetchSucceeded": 5,
+              "detailParsedAccepted": 4,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 4,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 3,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 3,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -86,13 +391,103 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-houmo",
+              "lastAttemptAt": "2026-12-19T07:20:50+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            },
+            {
+              "sourceId": "prelisting-direct-houmopedaily",
+              "lastAttemptAt": "2026-12-19T07:21:53+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 2,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 2,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -100,13 +495,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-qujingncsti",
+              "lastAttemptAt": "2026-12-19T07:22:05+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -114,13 +587,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 0,
+        "observedDiscoveryCountLowerBound": 0,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-moxinpedaily",
+              "lastAttemptAt": "2026-12-19T07:21:41+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "skipped",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": null
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -128,13 +679,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-lingchuanbda",
+              "lastAttemptAt": "2026-12-19T07:21:30+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -142,13 +771,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-yizhucjrb",
+              "lastAttemptAt": "2026-12-19T07:21:59+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -156,13 +863,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 10,
+        "observedDiscoveryCountLowerBound": 10,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 10,
+        "observedSuccessfulFetchCountLowerBound": 10,
+        "parsedAcceptedCount": 10,
+        "observedParsedAcceptedCountLowerBound": 10,
+        "crawlAcceptedCount": 10,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 10,
+            "detailAttempted": 10,
+            "detailFetchSucceeded": 10,
+            "detailParsedAccepted": 10
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-nano",
+              "lastAttemptAt": "2026-12-19T07:20:49+00:00",
+              "discovered": 10,
+              "detailAttempted": 10,
+              "detailFetchSucceeded": 10,
+              "detailParsedAccepted": 10,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 10,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 9,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 9,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -170,13 +954,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-huixirhinoforge",
+              "lastAttemptAt": "2026-12-19T07:21:57+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -184,13 +1046,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-xinlianzjfh",
+              "lastAttemptAt": "2026-12-19T07:21:42+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "error",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": false,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": false
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -198,13 +1138,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 2,
+            "detailAttempted": 2,
+            "detailFetchSucceeded": 2,
+            "detailParsedAccepted": 2
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-neuro",
+              "lastAttemptAt": "2026-12-19T07:20:32+00:00",
+              "discovered": 2,
+              "detailAttempted": 2,
+              "detailFetchSucceeded": 2,
+              "detailParsedAccepted": 2,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 2,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 2,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 2,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -212,13 +1229,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 6,
+        "observedDiscoveryCountLowerBound": 6,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 3,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-cqm",
+              "lastAttemptAt": "2026-12-19T07:20:55+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -226,13 +1320,103 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 4,
+        "observedDiscoveryCountLowerBound": 4,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-qh",
+              "lastAttemptAt": "2026-12-19T07:21:06+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            },
+            {
+              "sourceId": "prelisting-direct-qinghepku",
+              "lastAttemptAt": "2026-12-19T07:21:45+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -240,13 +1424,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-jiutianeda",
+              "lastAttemptAt": "2026-12-19T07:22:01+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -254,13 +1516,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 6,
+        "observedDiscoveryCountLowerBound": 6,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 5,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-gen",
+              "lastAttemptAt": "2026-12-19T07:21:26+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -268,13 +1607,90 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 10,
+        "observedDiscoveryCountLowerBound": 10,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 10,
+        "observedSuccessfulFetchCountLowerBound": 10,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 10,
+            "detailAttempted": 8,
+            "detailFetchSucceeded": 8,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-gong",
+              "lastAttemptAt": "2026-12-19T07:21:41+00:00",
+              "discovered": 10,
+              "detailAttempted": 8,
+              "detailFetchSucceeded": 8,
+              "detailParsedAccepted": 0,
+              "status": "partial",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -282,13 +1698,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 6,
+        "observedDiscoveryCountLowerBound": 6,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 5,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-novahuacontrol",
+              "lastAttemptAt": "2026-12-19T07:21:56+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -296,13 +1790,91 @@
       "companySlug": null,
       "trackSlug": "track-jq5v2n",
       "trackName": "拟上市重点企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-yi01sina",
+              "lastAttemptAt": "2026-12-19T07:22:00+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -310,13 +1882,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 9,
+        "observedDiscoveryCountLowerBound": 9,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 3,
+        "parsedAcceptedCount": 7,
+        "observedParsedAcceptedCountLowerBound": 7,
+        "crawlAcceptedCount": 7,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-oschinachinaventure",
+              "lastAttemptAt": "2026-12-19T07:21:56+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 7,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 7,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 5,
+            "article-publication-gate": 1,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 5,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -324,13 +1974,90 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 6,
+        "observedDiscoveryCountLowerBound": 6,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 6,
+        "observedSuccessfulFetchCountLowerBound": 6,
+        "parsedAcceptedCount": 4,
+        "observedParsedAcceptedCountLowerBound": 4,
+        "crawlAcceptedCount": 4,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 3,
+            "detailAttempted": 3,
+            "detailFetchSucceeded": 3,
+            "detailParsedAccepted": 3
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-force",
+              "lastAttemptAt": "2026-12-19T07:21:18+00:00",
+              "discovered": 3,
+              "detailAttempted": 3,
+              "detailFetchSucceeded": 3,
+              "detailParsedAccepted": 3,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 4,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 4,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 3,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -338,13 +2065,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-zhixingsina",
+              "lastAttemptAt": "2026-12-19T07:21:53+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -352,13 +2157,103 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 4,
+        "observedDiscoveryCountLowerBound": 4,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-qzb",
+              "lastAttemptAt": "2026-12-19T07:21:27+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            },
+            {
+              "sourceId": "prelisting-direct-qzbsinareg",
+              "lastAttemptAt": "2026-12-19T07:22:04+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -366,13 +2261,90 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 6,
+        "observedDiscoveryCountLowerBound": 6,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 4,
+        "parsedAcceptedCount": 4,
+        "observedParsedAcceptedCountLowerBound": 4,
+        "crawlAcceptedCount": 4,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 4,
+            "detailAttempted": 4,
+            "detailFetchSucceeded": 4,
+            "detailParsedAccepted": 4
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-mw",
+              "lastAttemptAt": "2026-12-19T07:21:05+00:00",
+              "discovered": 4,
+              "detailAttempted": 4,
+              "detailFetchSucceeded": 4,
+              "detailParsedAccepted": 4,
+              "status": "ok",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 4,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 3,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 3,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -380,13 +2352,103 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-bangxinsh",
+              "lastAttemptAt": "2026-12-19T07:22:15+00:00",
+              "discovered": 1,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "error",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": false,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": null
+            },
+            {
+              "sourceId": "prelisting-direct-bx",
+              "lastAttemptAt": "2026-12-19T07:20:58+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 3,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 3,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 3,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 3,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -394,13 +2456,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 3,
+        "observedDiscoveryCountLowerBound": 3,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 3,
+        "observedParsedAcceptedCountLowerBound": 3,
+        "crawlAcceptedCount": 3,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-jushichinaventure",
+              "lastAttemptAt": "2026-12-19T07:21:48+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 3,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 3,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 2,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 2,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -408,13 +2548,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-plxweaver",
+              "lastAttemptAt": "2026-12-19T07:22:26+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -422,13 +2640,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-nuodingmcu",
+              "lastAttemptAt": "2026-12-19T07:22:35+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -436,13 +2732,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-mucseit",
+              "lastAttemptAt": "2026-12-19T07:22:16+00:00",
+              "discovered": 1,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "error",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": false,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": null
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -450,13 +2824,90 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 8,
+        "observedDiscoveryCountLowerBound": 8,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 8,
+        "observedSuccessfulFetchCountLowerBound": 8,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 9,
+            "detailAttempted": 8,
+            "detailFetchSucceeded": 8,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-thor",
+              "lastAttemptAt": "2026-12-19T07:21:18+00:00",
+              "discovered": 9,
+              "detailAttempted": 8,
+              "detailFetchSucceeded": 8,
+              "detailParsedAccepted": 1,
+              "status": "partial",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -464,13 +2915,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-hanxupku",
+              "lastAttemptAt": "2026-12-19T07:21:45+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -478,13 +3007,66 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 0,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": null,
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -492,13 +3074,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-xinfengsina",
+              "lastAttemptAt": "2026-12-19T07:21:51+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -506,13 +3166,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-lindingjiangsu",
+              "lastAttemptAt": "2026-12-19T07:22:30+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -520,13 +3258,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-beichendeheheng",
+              "lastAttemptAt": "2026-12-19T07:21:48+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -534,13 +3350,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-ruiqisuzhou",
+              "lastAttemptAt": "2026-12-19T07:22:20+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -548,13 +3442,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 0,
+        "observedParsedAcceptedCountLowerBound": 0,
+        "crawlAcceptedCount": 0,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 0,
+            "detailAttempted": 0,
+            "detailFetchSucceeded": 0,
+            "detailParsedAccepted": 0
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-tianlianpedaily",
+              "lastAttemptAt": "2026-12-19T07:21:45+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "skipped",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": null
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 0,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 0,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -562,13 +3534,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-liangjingstcsm",
+              "lastAttemptAt": "2026-12-19T07:22:37+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -576,13 +3626,91 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 1,
+        "observedDiscoveryCountLowerBound": 1,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 1,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 1,
+        "observedParsedAcceptedCountLowerBound": 1,
+        "crawlAcceptedCount": 1,
+        "retainedCount": 0,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-zhuoerjrtzb",
+              "lastAttemptAt": "2026-12-19T07:22:20+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 1,
+          "retainedIdentityCount": 0,
+          "retainedAsOriginalCompanyCount": 0,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 0,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 0,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -590,13 +3718,103 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": null,
+        "observedSuccessfulFetchCountLowerBound": 1,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 1,
+            "detailAttempted": 1,
+            "detailFetchSucceeded": 1,
+            "detailParsedAccepted": 1
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-renshine",
+              "lastAttemptAt": "2026-12-19T07:20:53+00:00",
+              "discovered": 0,
+              "detailAttempted": 0,
+              "detailFetchSucceeded": 0,
+              "detailParsedAccepted": 0,
+              "status": "empty",
+              "indexFetchSucceeded": true,
+              "discoveryComplete": true,
+              "scanScope": "first-index-page-bounded"
+            },
+            {
+              "sourceId": "prelisting-direct-renshinetw",
+              "lastAttemptAt": "2026-12-19T07:22:23+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 2,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 1,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 0,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 1,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     },
     {
@@ -604,13 +3822,104 @@
       "companySlug": null,
       "trackSlug": "track-6l9y0y",
       "trackName": "拟上市观察企业",
-      "currentRun": null,
+      "currentRun": {
+        "discoveredCount": 2,
+        "observedDiscoveryCountLowerBound": 2,
+        "discoveryComplete": false,
+        "fetchSucceededCount": 2,
+        "observedSuccessfulFetchCountLowerBound": 2,
+        "parsedAcceptedCount": 2,
+        "observedParsedAcceptedCountLowerBound": 2,
+        "crawlAcceptedCount": 2,
+        "retainedCount": 1,
+        "retainedNewIdentityCount": 0,
+        "sourceStageCounters": {
+          "scope": "source-attempt-counts-not-deduplicated-url-or-event-counts",
+          "totals": {
+            "discovered": 2,
+            "detailAttempted": 2,
+            "detailFetchSucceeded": 2,
+            "detailParsedAccepted": 2
+          },
+          "sources": [
+            {
+              "sourceId": "prelisting-direct-sunwodahevsina",
+              "lastAttemptAt": "2026-12-19T07:21:58+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            },
+            {
+              "sourceId": "prelisting-direct-sunwodasina",
+              "lastAttemptAt": "2026-12-19T07:21:50+00:00",
+              "discovered": 1,
+              "detailAttempted": 1,
+              "detailFetchSucceeded": 1,
+              "detailParsedAccepted": 1,
+              "status": "ok",
+              "indexFetchSucceeded": null,
+              "discoveryComplete": true,
+              "scanScope": "exact-reviewed-document",
+              "documentFetchSucceeded": true
+            }
+          ],
+          "nonArticleSources": [],
+          "excludedSourceCount": 0
+        },
+        "candidateDisposition": {
+          "scope": "observed-crawl-accepted-identity-fates-not-quality-or-financing-adjudication",
+          "acceptedIdentityCount": 2,
+          "retainedIdentityCount": 1,
+          "retainedAsOriginalCompanyCount": 1,
+          "retainedElsewhereOrUnattributedCount": 0,
+          "deduplicatedIdentityCount": 0,
+          "deduplicatedToOriginalCompanyCount": 0,
+          "deduplicatedElsewhereOrUnattributedCount": 0,
+          "notRetainedByCrawlerCount": 1,
+          "removedDownstreamOrIdentityChangedCount": 0
+        },
+        "crawlerRemovalStages": {
+          "scope": "first-observed-crawler-stage-loss-not-rejection-cause",
+          "counts": {
+            "source-quarantine": 0,
+            "wechat-link-policy": 0,
+            "source-window-preservation": 0,
+            "source-policy": 0,
+            "classification-repair": 0,
+            "classification-and-publication": 0,
+            "tracking-quality": 0,
+            "article-publication-gate": 0,
+            "canonical-url-dedup": 0,
+            "snapshot-url-dedup": 0,
+            "title-dedup": 0,
+            "event-dedup": 0,
+            "adaptive-source-retention": 0,
+            "capacity-retention": 1,
+            "unknown": 0
+          }
+        },
+        "trackingQualityReasonCounts": {
+          "scope": "observed-tracking-quality-rejection-evidence-not-publication-verdict",
+          "counts": {
+            "irrelevantOnlyCount": 0,
+            "belowMinimumOnlyCount": 0,
+            "bothCount": 0,
+            "unknownCount": 0
+          }
+        }
+      },
       "snapshotRetainedCount": 1,
       "snapshotTitleMentionOnlyCount": 0,
-      "displayedCount": 1,
+      "displayedCount": null,
       "verification": {
-        "currentRunBound": false,
-        "companyPageObserved": true
+        "currentRunBound": true,
+        "companyPageObserved": false
       }
     }
   ]
