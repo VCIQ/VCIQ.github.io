@@ -1,4 +1,5 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
+import { REVIEWED_BUSINESS_ARCHIVE_ARTICLES } from "./business-reviewed-index";
 
 // Bounded cross-channel pilot on explicitly reviewed published archive rows. The
 // independent publisher's announcement verifies the planned billing change:
@@ -318,6 +319,25 @@ export function projectBusinessArchive(
     );
     return matches.length === 1 ? matches : [];
   });
+}
+
+// Keep an exact reviewed row available when the rolling 1,200-article archive
+// evicts it before its seven-day review window closes. Any current row with the
+// same id or URL wins the collision check: changed or duplicate live identities
+// therefore fail closed instead of being hidden by the fallback index.
+export function projectBusinessArchiveWithRetention(
+  admittedArchive: readonly LiveIntelligenceEvent[],
+  enabledTracks: readonly string[],
+  now: number,
+): LiveIntelligenceEvent[] {
+  const occupiedIds = new Set(admittedArchive.map(item => item.id));
+  const occupiedUrls = new Set(
+    admittedArchive.map(item => item.source?.url).filter((url): url is string => Boolean(url)),
+  );
+  const fallbacks = REVIEWED_BUSINESS_ARCHIVE_ARTICLES.filter(item =>
+    !occupiedIds.has(item.id) && !occupiedUrls.has(item.source.url)
+  );
+  return projectBusinessArchive([...admittedArchive, ...fallbacks], enabledTracks, now);
 }
 
 // The same article can appear elsewhere without its Business byline and note.

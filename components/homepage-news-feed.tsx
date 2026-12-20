@@ -516,7 +516,7 @@ export function HomepageNewsFeed({
   }, [channel, businessArchive]);
   const businessArchiveArticles = useMemo(() => channel === "business" && businessArchive
     ? excludeDisplayedHomepageEvents(
-      businessArchive.projectBusinessArchive(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
+      businessArchive.projectBusinessArchiveWithRetention(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
       rssArticles,
     ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
   const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);

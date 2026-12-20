@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { businessArchiveLabel, businessArchivePresentation, projectBusinessArchive } from "../lib/business-archive-projection";
+import {
+  businessArchiveLabel,
+  businessArchivePresentation,
+  projectBusinessArchive,
+  projectBusinessArchiveWithRetention,
+} from "../lib/business-archive-projection";
+import { REVIEWED_BUSINESS_ARCHIVE } from "../lib/business-reviewed-index";
 import type { LiveIntelligenceEvent } from "../lib/use-articles";
 const now = Date.parse("2026-12-14T02:46:44Z");
 const fixture: LiveIntelligenceEvent = {
@@ -27,6 +33,46 @@ test("unverified or changed identity, missing evidence, low credibility, duplica
 test("unknown clock, future and conservative seven-day boundary hold without changing publication date",()=>{
  for(const time of [NaN,Date.parse("2026-12-10T02:00:00Z"),Date.parse("2026-12-17T00:00:00Z")])
    assert.deepEqual(projectBusinessArchive([fixture],["商业模式创新"],time),[]);
+});
+
+test("reviewed #884 rows survive capacity eviction without overriding live identity or expiry", () => {
+  const inside = Date.parse("2026-12-20T02:30:00Z");
+  const retained = projectBusinessArchiveWithRetention([], ["商业模式创新"], inside);
+  assert.deepEqual(
+    retained.map(item => item.id),
+    [
+      "professional-media-cmswire-97c67b33b1f6eb12",
+      "tmtpost-a64ce7ce62731bbd",
+    ],
+  );
+  assert.deepEqual(retained, REVIEWED_BUSINESS_ARCHIVE.map(record => record.article));
+  assert.equal(retained[1].importance, 76);
+  assert.equal(retained[1].publishedAt, "2026-12-14");
+  assert.equal(retained[1].source.url, "https://www.tmtpost.com/8239379.html");
+
+  const current = retained[0];
+  assert.equal(
+    projectBusinessArchiveWithRetention([current], ["商业模式创新"], inside)[0],
+    current,
+  );
+
+  const changedLive = { ...retained[1], title: "changed live identity" };
+  const withCollision = projectBusinessArchiveWithRetention(
+    [changedLive],
+    ["商业模式创新"],
+    inside,
+  );
+  assert.equal(withCollision.some(item => item.id === retained[1].id), false);
+
+  assert.deepEqual(
+    projectBusinessArchiveWithRetention(
+      [],
+      ["商业模式创新"],
+      Date.parse("2026-12-21T06:04:20.001Z"),
+    ).filter(item => item.id === retained[1].id),
+    [],
+  );
+  assert.deepEqual(projectBusinessArchiveWithRetention([], [], inside), []);
 });
 const nvidia: LiveIntelligenceEvent = {
   id: "professional-media-wired-4466085ff41904d3", sourceId: "professional-media-wired",
