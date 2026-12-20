@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T18:35:48+00:00",
+  "generatedAt": "2026-12-20T20:24:50+00:00",
   "asOfDate": "2026-12-21",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,26 +14,26 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 3,
-    "total": 1,
+    "totalDetected": 4,
+    "total": 3,
     "byDataset": {
-      "track": 1
+      "track": 3
     },
     "byChangeType": {
-      "external_event": 2,
+      "external_event": 3,
       "data_maintenance": 1
     },
-    "externalCandidates": 2,
+    "externalCandidates": 3,
     "qualityRejected": 0,
     "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
     "highestImportance": 76,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 1,
+    "candidateTotal": 3,
     "auxiliaryLeadTotal": 0,
     "rejectedTotal": 0,
-    "newEvents": 1,
-    "reconfirmations": 1,
+    "newEvents": 3,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
@@ -42,18 +42,42 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
     "keyDevelopments": [
       {
-        "title": "待复核｜GEO 的 latestEvents 发生变化。",
+        "title": "待复核｜科创资本 的 latestEvents 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
         "importance": 4,
         "confidence": "low",
         "entities": [
-          "GEO"
+          "科创资本"
+        ],
+        "evidenceIds": [
+          "E001"
+        ]
+      },
+      {
+        "title": "待复核｜AI网络通信 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI网络通信"
         ],
         "evidenceIds": [
           "E002"
+        ]
+      },
+      {
+        "title": "待复核｜AI智能终端 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI智能终端"
+        ],
+        "evidenceIds": [
+          "E003"
         ]
       }
     ],
@@ -64,7 +88,7 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E002"
+          "E001"
         ]
       }
     ],
@@ -73,102 +97,102 @@
   },
   "changes": [
     {
-      "id": "chg-2413681c0b809045fb23",
+      "id": "chg-7e7cf6e5e914f4553d05",
       "dataset": "track",
       "entityType": "核心赛道",
-      "entityId": "geo",
-      "entityName": "GEO",
+      "entityId": "innovation-capital",
+      "entityName": "科创资本",
       "action": "updated",
       "changedFields": [
         "latestEvents"
       ],
-      "summary": "GEO 的 latestEvents 发生变化。",
+      "summary": "科创资本 的 latestEvents 发生变化。",
       "importance": 76,
       "before": {
         "latestEvents": [
           {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
             "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
-            "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
+            "evidenceGrade": "媒体报道",
+            "id": "leiphone-6ed3fb07ff7be686",
+            "importance": 76,
+            "name": "雷峰网",
+            "platformName": "专业媒体",
             "publishedAt": "2026-12-20",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            "sourceName": "雷峰网",
+            "sourceRole": "corroboration",
+            "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
+            "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
+            "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
           },
           {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+            "id": "leiphone-bdbf794900b16160",
+            "importance": 76,
+            "name": "雷峰网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "雷峰网",
+            "sourceRole": "corroboration",
+            "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
+            "title": "北京市首个人工智能安全产业园在朝阳开园",
+            "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
+            "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
+            "url": "https://www.mittrchina.com/news/detail/17415"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-20",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
+            "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
+            "url": "https://finance.eastmoney.com/a/202612193959771451.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-mashable-1b8007328170ee8c",
+            "importance": 76,
+            "name": "Mashable",
+            "platformName": "Mashable",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Mashable",
+            "sourceRole": "corroboration",
+            "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
+            "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
+            "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-530d75ac28108a51",
             "importance": 76,
             "name": "Notebookcheck",
             "platformName": "Notebookcheck",
             "publishedAt": "2026-12-20",
             "sourceName": "Notebookcheck",
             "sourceRole": "corroboration",
-            "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
-            "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
-            "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-0f08b6cfa77ced15",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "Looking for a different day? A new NYT Connections puzzle appears at midnight each day for your time zone – which means that some people are always playing 'today's game' while others are playing 'yesterday's'. If you're looking for Saturday's puzzle instead then click here: NYT Connections hints and answers for Saturday, December 19 (game #1287) . Good morning! Let's play Connections, the NYT's clever word game that challenges you to group answers in various categories. It can be tough, so read",
-            "title": "NYT Connections hints and answers for Sunday, December 20 (game #1288)",
-            "url": "https://www.techradar.com/gaming/nyt-connections-today-answers-hints-20-december-2026"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-1afd313ef847de26",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "Roborock F25 Ace Pro: two-minute review The Ace Pro takes the familiar formula of Roborock’s F25 wet-and-dry vacuum, then swaps out the hot water and steam system for a new foaming spray. Deployed with a trigger, an included plant-based detergent is turned into an extremely fine spray emitted from the front of the mop head. Designed to attach onto stains and quickly break them down, the foam makes light work of food and drink spills, loosening them before the spinning roller mop scrubs them away",
-            "title": "Roborock F25 Ace Pro review: A weightless, stain-busting cleaner for hard floors",
-            "url": "https://www.techradar.com/home/vacuums/roborock-f25-ace-pro-review"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-0529b6a364b606e4",
-            "importance": 76,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
-            "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
-            "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
+            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
           },
           "…另 2 项"
         ]
@@ -176,88 +200,88 @@
       "after": {
         "latestEvents": [
           {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "leiphone-6ed3fb07ff7be686",
+            "importance": 76,
+            "name": "雷峰网",
+            "platformName": "专业媒体",
             "publishedAt": "2026-12-20",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            "sourceName": "雷峰网",
+            "sourceRole": "corroboration",
+            "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
+            "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
+            "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
           },
           {
             "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-68e2d6c0199ff7c1",
+            "evidenceGrade": "媒体报道",
+            "id": "leiphone-bdbf794900b16160",
+            "importance": 76,
+            "name": "雷峰网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "雷峰网",
+            "sourceRole": "corroboration",
+            "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
+            "title": "北京市首个人工智能安全产业园在朝阳开园",
+            "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
+            "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
+            "url": "https://www.mittrchina.com/news/detail/17415"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
             "importance": 80,
-            "name": "Coursera",
-            "platformName": "官方网站",
+            "name": "东方财富",
+            "platformName": "东方财富",
             "publishedAt": "2026-12-20",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-            "title": "2025 Micro-Credentials Impact Report",
-            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
+            "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
+            "url": "https://finance.eastmoney.com/a/202612193959771451.html"
           },
           {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+            "id": "professional-media-engadget-148db2469409cc1c",
             "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
+            "name": "Engadget",
+            "platformName": "Engadget",
             "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
+            "sourceName": "Engadget",
             "sourceRole": "corroboration",
-            "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
-            "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
-            "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
+            "summary": "Apple Intelligence has made its way to the Apple Watch. Here are three AI features to try on the latest models and what you need to run them.",
+            "title": "3 cool AI features you can try on your Apple Watch",
+            "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch"
           },
           {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-0f08b6cfa77ced15",
+            "id": "professional-media-mashable-1b8007328170ee8c",
             "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
+            "name": "Mashable",
+            "platformName": "Mashable",
             "publishedAt": "2026-12-20",
-            "sourceName": "TechRadar",
+            "sourceName": "Mashable",
             "sourceRole": "corroboration",
-            "summary": "Looking for a different day? A new NYT Connections puzzle appears at midnight each day for your time zone – which means that some people are always playing 'today's game' while others are playing 'yesterday's'. If you're looking for Saturday's puzzle instead then click here: NYT Connections hints and answers for Saturday, December 19 (game #1287) . Good morning! Let's play Connections, the NYT's clever word game that challenges you to group answers in various categories. It can be tough, so read",
-            "title": "NYT Connections hints and answers for Sunday, December 20 (game #1288)",
-            "url": "https://www.techradar.com/gaming/nyt-connections-today-answers-hints-20-december-2026"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-1afd313ef847de26",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "Roborock F25 Ace Pro: two-minute review The Ace Pro takes the familiar formula of Roborock’s F25 wet-and-dry vacuum, then swaps out the hot water and steam system for a new foaming spray. Deployed with a trigger, an included plant-based detergent is turned into an extremely fine spray emitted from the front of the mop head. Designed to attach onto stains and quickly break them down, the foam makes light work of food and drink spills, loosening them before the spinning roller mop scrubs them away",
-            "title": "Roborock F25 Ace Pro review: A weightless, stain-busting cleaner for hard floors",
-            "url": "https://www.techradar.com/home/vacuums/roborock-f25-ace-pro-review"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-0529b6a364b606e4",
-            "importance": 76,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
-            "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
-            "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
+            "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
+            "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
+            "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
           },
           "…另 2 项"
         ]
@@ -273,119 +297,463 @@
           "field": "latestEvents",
           "before": [
             {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
               "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
+              "evidenceGrade": "媒体报道",
+              "id": "leiphone-6ed3fb07ff7be686",
+              "importance": 76,
+              "name": "雷峰网",
+              "platformName": "专业媒体",
               "publishedAt": "2026-12-20",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+              "sourceName": "雷峰网",
+              "sourceRole": "corroboration",
+              "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
+              "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
+              "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
             },
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+              "id": "leiphone-bdbf794900b16160",
+              "importance": 76,
+              "name": "雷峰网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-20",
+              "sourceName": "雷峰网",
+              "sourceRole": "corroboration",
+              "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
+              "title": "北京市首个人工智能安全产业园在朝阳开园",
+              "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-20",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
+              "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
+              "url": "https://www.mittrchina.com/news/detail/17415"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-20",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
+              "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
+              "url": "https://finance.eastmoney.com/a/202612193959771451.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-1b8007328170ee8c",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
+              "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
+              "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-530d75ac28108a51",
               "importance": 76,
               "name": "Notebookcheck",
               "platformName": "Notebookcheck",
               "publishedAt": "2026-12-20",
               "sourceName": "Notebookcheck",
               "sourceRole": "corroboration",
-              "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
-              "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
-              "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-0f08b6cfa77ced15",
-              "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TechRadar",
-              "sourceRole": "corroboration",
-              "summary": "Looking for a different day? A new NYT Connections puzzle appears at midnight each day for your time zone – which means that some people are always playing 'today's game' while others are playing 'yesterday's'. If you're looking for Saturday's puzzle instead then click here: NYT Connections hints and answers for Saturday, December 19 (game #1287) . Good morning! Let's play Connections, the NYT's clever word game that challenges you to group answers in various categories. It can be tough, so read",
-              "title": "NYT Connections hints and answers for Sunday, December 20 (game #1288)",
-              "url": "https://www.techradar.com/gaming/nyt-connections-today-answers-hints-20-december-2026"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-1afd313ef847de26",
-              "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TechRadar",
-              "sourceRole": "corroboration",
-              "summary": "Roborock F25 Ace Pro: two-minute review The Ace Pro takes the familiar formula of Roborock’s F25 wet-and-dry vacuum, then swaps out the hot water and steam system for a new foaming spray. Deployed with a trigger, an included plant-based detergent is turned into an extremely fine spray emitted from the front of the mop head. Designed to attach onto stains and quickly break them down, the foam makes light work of food and drink spills, loosening them before the spinning roller mop scrubs them away",
-              "title": "Roborock F25 Ace Pro review: A weightless, stain-busting cleaner for hard floors",
-              "url": "https://www.techradar.com/home/vacuums/roborock-f25-ace-pro-review"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-0529b6a364b606e4",
-              "importance": 76,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TNW",
-              "sourceRole": "corroboration",
-              "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
-              "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
-              "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
+              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
             },
             "…另 2 项"
           ],
           "after": [
             {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "leiphone-6ed3fb07ff7be686",
+              "importance": 76,
+              "name": "雷峰网",
+              "platformName": "专业媒体",
               "publishedAt": "2026-12-20",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+              "sourceName": "雷峰网",
+              "sourceRole": "corroboration",
+              "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
+              "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
+              "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
             },
             {
               "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-68e2d6c0199ff7c1",
-              "importance": 80,
-              "name": "Coursera",
-              "platformName": "官方网站",
+              "evidenceGrade": "媒体报道",
+              "id": "leiphone-bdbf794900b16160",
+              "importance": 76,
+              "name": "雷峰网",
+              "platformName": "专业媒体",
               "publishedAt": "2026-12-20",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
-              "title": "2025 Micro-Credentials Impact Report",
-              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+              "sourceName": "雷峰网",
+              "sourceRole": "corroboration",
+              "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
+              "title": "北京市首个人工智能安全产业园在朝阳开园",
+              "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-20",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
+              "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
+              "url": "https://www.mittrchina.com/news/detail/17415"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-20",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
+              "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
+              "url": "https://finance.eastmoney.com/a/202612193959771451.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-148db2469409cc1c",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "Apple Intelligence has made its way to the Apple Watch. Here are three AI features to try on the latest models and what you need to run them.",
+              "title": "3 cool AI features you can try on your Apple Watch",
+              "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-1b8007328170ee8c",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
+              "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
+              "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E001"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E001"
+      ],
+      "supportingEvidenceIds": [
+        "E001"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-45f7a17133be71acd351"
+      ],
+      "eventLifecycles": {
+        "evt-45f7a17133be71acd351": "first_seen"
+      },
+      "eventId": "evt-45f7a17133be71acd351",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-20T20:24:50+00:00",
+      "lastSeenAt": "2026-12-20T20:24:50+00:00"
+    },
+    {
+      "id": "chg-bd959876ce0b67bdc4cc",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai-4",
+      "entityName": "AI网络通信",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI网络通信 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-4224f1b6e7f6771f",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-19",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The Snapdragon C-powered HP OmniBook 3 is a low-budget ARM-based laptop, and while it struggles to run Windows 11, its emulation performance is quite surprising.",
+            "title": "$199 HP laptop with 4 GB RAM struggles with Windows 11 but surprises with PSP and GameCube emulation",
+            "url": "https://www.notebookcheck.net/199-HP-laptop-with-4-GB-RAM-struggles-with-Windows-11-but-surprises-with-PSP-and-GameCube-emulation.1483414.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-530d75ac28108a51",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-77bb375b583dd43b",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-19",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Lenovo has opened reservations for the Mini 800 5G in China ahead of its expected launch on December 23. The compact tablet features an 8.8-inch 165 Hz display, a MediaTek Dimensity 8300 processor, 12 GB of RAM, and support for dual-SIM 5G calling.",
+            "title": "Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order",
+            "url": "https://www.notebookcheck.net/Compact-Lenovo-5G-tablet-with-165-Hz-display-and-Dimensity-8300-opens-for-pre-order.1482735.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-79babf2724658c5d",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
+            "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
+            "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
+            "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
+            "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-bf8f1e4b1b587f3b",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-19",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Soon after the Chinese launch, the GMKtec M3 Pro S mini PC has now been spotted on Amazon US and DE. It's powered by the Intel Core i5 13420H, which is paired with 16GB of LPDDR4 RAM. There are three M.2 slots and one 2.5GbE port.",
+            "title": "Palm-sized Intel mini PC goes global with triple M.2 slots and 2.5GbE port",
+            "url": "https://www.notebookcheck.net/Palm-sized-Intel-mini-PC-goes-global-with-triple-M-2-slots-and-2-5GbE-port.1483378.0.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-4224f1b6e7f6771f",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-19",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The Snapdragon C-powered HP OmniBook 3 is a low-budget ARM-based laptop, and while it struggles to run Windows 11, its emulation performance is quite surprising.",
+            "title": "$199 HP laptop with 4 GB RAM struggles with Windows 11 but surprises with PSP and GameCube emulation",
+            "url": "https://www.notebookcheck.net/199-HP-laptop-with-4-GB-RAM-struggles-with-Windows-11-but-surprises-with-PSP-and-GameCube-emulation.1483414.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-530d75ac28108a51",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-77bb375b583dd43b",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-19",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Lenovo has opened reservations for the Mini 800 5G in China ahead of its expected launch on December 23. The compact tablet features an 8.8-inch 165 Hz display, a MediaTek Dimensity 8300 processor, 12 GB of RAM, and support for dual-SIM 5G calling.",
+            "title": "Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order",
+            "url": "https://www.notebookcheck.net/Compact-Lenovo-5G-tablet-with-165-Hz-display-and-Dimensity-8300-opens-for-pre-order.1482735.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-79babf2724658c5d",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
+            "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
+            "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-8a1daee959263936",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Deal | The new Dell XPS 13 (2026) laptop with the latest Intel Wildcat Lake Core 5 320 CPU and a 13.4-inch IPS touchscreen has received a big 32% discount at Best Buy. The laptop is now retailing for $120 less than the Apple MacBook Neo.",
+            "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
+            "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
+            "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
+            "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-4224f1b6e7f6771f",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-19",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The Snapdragon C-powered HP OmniBook 3 is a low-budget ARM-based laptop, and while it struggles to run Windows 11, its emulation performance is quite surprising.",
+              "title": "$199 HP laptop with 4 GB RAM struggles with Windows 11 but surprises with PSP and GameCube emulation",
+              "url": "https://www.notebookcheck.net/199-HP-laptop-with-4-GB-RAM-struggles-with-Windows-11-but-surprises-with-PSP-and-GameCube-emulation.1483414.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-530d75ac28108a51",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-77bb375b583dd43b",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-19",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Lenovo has opened reservations for the Mini 800 5G in China ahead of its expected launch on December 23. The compact tablet features an 8.8-inch 165 Hz display, a MediaTek Dimensity 8300 processor, 12 GB of RAM, and support for dual-SIM 5G calling.",
+              "title": "Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order",
+              "url": "https://www.notebookcheck.net/Compact-Lenovo-5G-tablet-with-165-Hz-display-and-Dimensity-8300-opens-for-pre-order.1482735.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-79babf2724658c5d",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
+              "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
+              "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
             },
             {
               "eventType": "公司动态",
@@ -404,44 +772,103 @@
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-0f08b6cfa77ced15",
+              "id": "professional-media-notebookcheck-bf8f1e4b1b587f3b",
               "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TechRadar",
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-19",
+              "sourceName": "Notebookcheck",
               "sourceRole": "corroboration",
-              "summary": "Looking for a different day? A new NYT Connections puzzle appears at midnight each day for your time zone – which means that some people are always playing 'today's game' while others are playing 'yesterday's'. If you're looking for Saturday's puzzle instead then click here: NYT Connections hints and answers for Saturday, December 19 (game #1287) . Good morning! Let's play Connections, the NYT's clever word game that challenges you to group answers in various categories. It can be tough, so read",
-              "title": "NYT Connections hints and answers for Sunday, December 20 (game #1288)",
-              "url": "https://www.techradar.com/gaming/nyt-connections-today-answers-hints-20-december-2026"
+              "summary": "Soon after the Chinese launch, the GMKtec M3 Pro S mini PC has now been spotted on Amazon US and DE. It's powered by the Intel Core i5 13420H, which is paired with 16GB of LPDDR4 RAM. There are three M.2 slots and one 2.5GbE port.",
+              "title": "Palm-sized Intel mini PC goes global with triple M.2 slots and 2.5GbE port",
+              "url": "https://www.notebookcheck.net/Palm-sized-Intel-mini-PC-goes-global-with-triple-M-2-slots-and-2-5GbE-port.1483378.0.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-4224f1b6e7f6771f",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-19",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The Snapdragon C-powered HP OmniBook 3 is a low-budget ARM-based laptop, and while it struggles to run Windows 11, its emulation performance is quite surprising.",
+              "title": "$199 HP laptop with 4 GB RAM struggles with Windows 11 but surprises with PSP and GameCube emulation",
+              "url": "https://www.notebookcheck.net/199-HP-laptop-with-4-GB-RAM-struggles-with-Windows-11-but-surprises-with-PSP-and-GameCube-emulation.1483414.0.html"
             },
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-1afd313ef847de26",
+              "id": "professional-media-notebookcheck-530d75ac28108a51",
               "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
               "publishedAt": "2026-12-20",
-              "sourceName": "TechRadar",
+              "sourceName": "Notebookcheck",
               "sourceRole": "corroboration",
-              "summary": "Roborock F25 Ace Pro: two-minute review The Ace Pro takes the familiar formula of Roborock’s F25 wet-and-dry vacuum, then swaps out the hot water and steam system for a new foaming spray. Deployed with a trigger, an included plant-based detergent is turned into an extremely fine spray emitted from the front of the mop head. Designed to attach onto stains and quickly break them down, the foam makes light work of food and drink spills, loosening them before the spinning roller mop scrubs them away",
-              "title": "Roborock F25 Ace Pro review: A weightless, stain-busting cleaner for hard floors",
-              "url": "https://www.techradar.com/home/vacuums/roborock-f25-ace-pro-review"
+              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
+              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
+              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
             },
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-0529b6a364b606e4",
+              "id": "professional-media-notebookcheck-77bb375b583dd43b",
               "importance": 76,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TNW",
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-19",
+              "sourceName": "Notebookcheck",
               "sourceRole": "corroboration",
-              "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
-              "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
-              "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
+              "summary": "Lenovo has opened reservations for the Mini 800 5G in China ahead of its expected launch on December 23. The compact tablet features an 8.8-inch 165 Hz display, a MediaTek Dimensity 8300 processor, 12 GB of RAM, and support for dual-SIM 5G calling.",
+              "title": "Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order",
+              "url": "https://www.notebookcheck.net/Compact-Lenovo-5G-tablet-with-165-Hz-display-and-Dimensity-8300-opens-for-pre-order.1482735.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-79babf2724658c5d",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
+              "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
+              "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-8a1daee959263936",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Deal | The new Dell XPS 13 (2026) laptop with the latest Intel Wildcat Lake Core 5 320 CPU and a 13.4-inch IPS touchscreen has received a big 32% discount at Best Buy. The laptop is now retailing for $120 less than the Apple MacBook Neo.",
+              "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
+              "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-b3af52c6d0390ce7",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "According to a leaked listing on a popular Middle Eastern online shopping website, HTC is preparing to launch a new smartphone under its Wildfire branding. The smartphone features a healthy array of features and an affordable price tag.",
+              "title": "Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery",
+              "url": "https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html"
             },
             "…另 2 项"
           ],
@@ -465,31 +892,434 @@
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-b5e8679a9e0c55b06630"
+        "evt-5e0bf778facf0783a72d"
       ],
       "eventLifecycles": {
-        "evt-b5e8679a9e0c55b06630": "first_seen"
+        "evt-5e0bf778facf0783a72d": "first_seen"
       },
-      "eventId": "evt-b5e8679a9e0c55b06630",
+      "eventId": "evt-5e0bf778facf0783a72d",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-20T18:35:48+00:00",
-      "lastSeenAt": "2026-12-20T18:35:48+00:00"
+      "firstSeenAt": "2026-12-20T20:24:50+00:00",
+      "lastSeenAt": "2026-12-20T20:24:50+00:00"
+    },
+    {
+      "id": "chg-0016cbf3b4f30d3facb1",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai-3",
+      "entityName": "AI智能终端",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI智能终端 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-the-verge-8eb530568dbecf8e",
+            "importance": 76,
+            "name": "The Verge",
+            "platformName": "The Verge",
+            "publishedAt": "2026-12-20",
+            "sourceName": "The Verge",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually […]",
+            "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-wired-9133c3409d48cb6e",
+            "importance": 76,
+            "name": "WIRED",
+            "platformName": "WIRED",
+            "publishedAt": "2026-12-20",
+            "sourceName": "WIRED",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI’s desktop agent played Candy Crush, replied to my TikTok DMs, and haggled over a pair of Doc Martens. It’s scary fast and got me $20 off.",
+            "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+            "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-e479294ddb8e7bf6",
+            "importance": 76,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-20",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "随着亏损扩大、资本支出持续攀升，OpenAI正面临越来越严格的债务融资条件。知情人士透露，在近期以AI芯片为抵押的融资谈判中，部分贷款机构要求将通常为五年的融资期限缩短...",
+            "title": "OpenAI融资压力加剧，债权人要求缩短贷款期限并加快本金回收",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-20/doc-inkeurzu3533667.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-868f3ca6d4e5d7b7",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "美国芯片管制延伸至远程算力核验，合规决定GPU商用。英伟达对华H20/H200许可未转化为收入，45亿美元费用与6000万美元营收反差显著。Anthropic自用约80%算力并以股权锁定人才。PJM警告数据中心接入限制，亚马逊推960兆瓦SMR核电。OpenAI安全汇报线回调，Codex研究决策增16倍、监督识别率不足，GPT-Live-1.2进入实时视频协作。谷歌AI摘要关闭权争议与Alphabet自由现金流转负。",
+            "title": "Edge AI Daily 早报（12月20日）",
+            "url": "https://www.tmtpost.com/8246828.html"
+          },
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "待交叉验证",
+            "id": "user-track-ai-3-bing-04d39e8bd5d50dd5",
+            "importance": 84,
+            "name": "AI智能终端 · Bing 发现",
+            "platformName": "Bing 搜索",
+            "publishedAt": "2026-12-19",
+            "sourceName": "AI智能终端 · Bing 发现",
+            "sourceRole": "corroboration",
+            "summary": "We believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems.",
+            "title": "OpenAI | Research & Deployment",
+            "url": "https://openai.com/"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "待交叉验证",
+            "id": "user-track-ai-3-google-cn-2b096db1508744f4",
+            "importance": 82,
+            "name": "AI智能终端 · Google News 中文",
+            "platformName": "Google News",
+            "publishedAt": "2026-12-19",
+            "sourceName": "AI智能终端 · Google News 中文",
+            "sourceRole": "corroboration",
+            "summary": "号称最智能最自然！OpenAI新语音模型上线 电子工程专辑EE Times China",
+            "title": "号称最智能最自然！OpenAI新语音模型上线 - 电子工程专辑EE Times China",
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9FejdRZFQwODFFTk9zQjAtUWU3ZEFyM2k5NzZNa3RUaHlqMDJnR3pmNlFYZXZvamlsZG5vaUNhVlYtRWRwcV9wdTkybE1qY2YzamVn?oc=5"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-148db2469409cc1c",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2026-12-20",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "Apple Intelligence has made its way to the Apple Watch. Here are three AI features to try on the latest models and what you need to run them.",
+            "title": "3 cool AI features you can try on your Apple Watch",
+            "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-the-verge-8eb530568dbecf8e",
+            "importance": 76,
+            "name": "The Verge",
+            "platformName": "The Verge",
+            "publishedAt": "2026-12-20",
+            "sourceName": "The Verge",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually […]",
+            "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-wired-9133c3409d48cb6e",
+            "importance": 76,
+            "name": "WIRED",
+            "platformName": "WIRED",
+            "publishedAt": "2026-12-20",
+            "sourceName": "WIRED",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI’s desktop agent played Candy Crush, replied to my TikTok DMs, and haggled over a pair of Doc Martens. It’s scary fast and got me $20 off.",
+            "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+            "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-e479294ddb8e7bf6",
+            "importance": 76,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-20",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "随着亏损扩大、资本支出持续攀升，OpenAI正面临越来越严格的债务融资条件。知情人士透露，在近期以AI芯片为抵押的融资谈判中，部分贷款机构要求将通常为五年的融资期限缩短...",
+            "title": "OpenAI融资压力加剧，债权人要求缩短贷款期限并加快本金回收",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-20/doc-inkeurzu3533667.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-868f3ca6d4e5d7b7",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-20",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "美国芯片管制延伸至远程算力核验，合规决定GPU商用。英伟达对华H20/H200许可未转化为收入，45亿美元费用与6000万美元营收反差显著。Anthropic自用约80%算力并以股权锁定人才。PJM警告数据中心接入限制，亚马逊推960兆瓦SMR核电。OpenAI安全汇报线回调，Codex研究决策增16倍、监督识别率不足，GPT-Live-1.2进入实时视频协作。谷歌AI摘要关闭权争议与Alphabet自由现金流转负。",
+            "title": "Edge AI Daily 早报（12月20日）",
+            "url": "https://www.tmtpost.com/8246828.html"
+          },
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "待交叉验证",
+            "id": "user-track-ai-3-bing-04d39e8bd5d50dd5",
+            "importance": 84,
+            "name": "AI智能终端 · Bing 发现",
+            "platformName": "Bing 搜索",
+            "publishedAt": "2026-12-19",
+            "sourceName": "AI智能终端 · Bing 发现",
+            "sourceRole": "corroboration",
+            "summary": "We believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems.",
+            "title": "OpenAI | Research & Deployment",
+            "url": "https://openai.com/"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-the-verge-8eb530568dbecf8e",
+              "importance": 76,
+              "name": "The Verge",
+              "platformName": "The Verge",
+              "publishedAt": "2026-12-20",
+              "sourceName": "The Verge",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually […]",
+              "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-wired-9133c3409d48cb6e",
+              "importance": 76,
+              "name": "WIRED",
+              "platformName": "WIRED",
+              "publishedAt": "2026-12-20",
+              "sourceName": "WIRED",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI’s desktop agent played Candy Crush, replied to my TikTok DMs, and haggled over a pair of Doc Martens. It’s scary fast and got me $20 off.",
+              "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+              "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-e479294ddb8e7bf6",
+              "importance": 76,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-20",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "随着亏损扩大、资本支出持续攀升，OpenAI正面临越来越严格的债务融资条件。知情人士透露，在近期以AI芯片为抵押的融资谈判中，部分贷款机构要求将通常为五年的融资期限缩短...",
+              "title": "OpenAI融资压力加剧，债权人要求缩短贷款期限并加快本金回收",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-20/doc-inkeurzu3533667.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-868f3ca6d4e5d7b7",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-20",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "美国芯片管制延伸至远程算力核验，合规决定GPU商用。英伟达对华H20/H200许可未转化为收入，45亿美元费用与6000万美元营收反差显著。Anthropic自用约80%算力并以股权锁定人才。PJM警告数据中心接入限制，亚马逊推960兆瓦SMR核电。OpenAI安全汇报线回调，Codex研究决策增16倍、监督识别率不足，GPT-Live-1.2进入实时视频协作。谷歌AI摘要关闭权争议与Alphabet自由现金流转负。",
+              "title": "Edge AI Daily 早报（12月20日）",
+              "url": "https://www.tmtpost.com/8246828.html"
+            },
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "待交叉验证",
+              "id": "user-track-ai-3-bing-04d39e8bd5d50dd5",
+              "importance": 84,
+              "name": "AI智能终端 · Bing 发现",
+              "platformName": "Bing 搜索",
+              "publishedAt": "2026-12-19",
+              "sourceName": "AI智能终端 · Bing 发现",
+              "sourceRole": "corroboration",
+              "summary": "We believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems.",
+              "title": "OpenAI | Research & Deployment",
+              "url": "https://openai.com/"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "待交叉验证",
+              "id": "user-track-ai-3-google-cn-2b096db1508744f4",
+              "importance": 82,
+              "name": "AI智能终端 · Google News 中文",
+              "platformName": "Google News",
+              "publishedAt": "2026-12-19",
+              "sourceName": "AI智能终端 · Google News 中文",
+              "sourceRole": "corroboration",
+              "summary": "号称最智能最自然！OpenAI新语音模型上线 电子工程专辑EE Times China",
+              "title": "号称最智能最自然！OpenAI新语音模型上线 - 电子工程专辑EE Times China",
+              "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9FejdRZFQwODFFTk9zQjAtUWU3ZEFyM2k5NzZNa3RUaHlqMDJnR3pmNlFYZXZvamlsZG5vaUNhVlYtRWRwcV9wdTkybE1qY2YzamVn?oc=5"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-148db2469409cc1c",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2026-12-20",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "Apple Intelligence has made its way to the Apple Watch. Here are three AI features to try on the latest models and what you need to run them.",
+              "title": "3 cool AI features you can try on your Apple Watch",
+              "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-the-verge-8eb530568dbecf8e",
+              "importance": 76,
+              "name": "The Verge",
+              "platformName": "The Verge",
+              "publishedAt": "2026-12-20",
+              "sourceName": "The Verge",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a growing series of groundbreaking AI achievements that has rapidly upended the field and left mathematicians struggling to keep up. In a casually […]",
+              "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-wired-9133c3409d48cb6e",
+              "importance": 76,
+              "name": "WIRED",
+              "platformName": "WIRED",
+              "publishedAt": "2026-12-20",
+              "sourceName": "WIRED",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI’s desktop agent played Candy Crush, replied to my TikTok DMs, and haggled over a pair of Doc Martens. It’s scary fast and got me $20 off.",
+              "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+              "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-e479294ddb8e7bf6",
+              "importance": 76,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-20",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "随着亏损扩大、资本支出持续攀升，OpenAI正面临越来越严格的债务融资条件。知情人士透露，在近期以AI芯片为抵押的融资谈判中，部分贷款机构要求将通常为五年的融资期限缩短...",
+              "title": "OpenAI融资压力加剧，债权人要求缩短贷款期限并加快本金回收",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-20/doc-inkeurzu3533667.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-868f3ca6d4e5d7b7",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-20",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "美国芯片管制延伸至远程算力核验，合规决定GPU商用。英伟达对华H20/H200许可未转化为收入，45亿美元费用与6000万美元营收反差显著。Anthropic自用约80%算力并以股权锁定人才。PJM警告数据中心接入限制，亚马逊推960兆瓦SMR核电。OpenAI安全汇报线回调，Codex研究决策增16倍、监督识别率不足，GPT-Live-1.2进入实时视频协作。谷歌AI摘要关闭权争议与Alphabet自由现金流转负。",
+              "title": "Edge AI Daily 早报（12月20日）",
+              "url": "https://www.tmtpost.com/8246828.html"
+            },
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "待交叉验证",
+              "id": "user-track-ai-3-bing-04d39e8bd5d50dd5",
+              "importance": 84,
+              "name": "AI智能终端 · Bing 发现",
+              "platformName": "Bing 搜索",
+              "publishedAt": "2026-12-19",
+              "sourceName": "AI智能终端 · Bing 发现",
+              "sourceRole": "corroboration",
+              "summary": "We believe our research will eventually lead to artificial general intelligence, a system that can solve human-level problems.",
+              "title": "OpenAI | Research & Deployment",
+              "url": "https://openai.com/"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E003"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E003"
+      ],
+      "supportingEvidenceIds": [
+        "E003"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-b4c000ed9b45eb95bd7f"
+      ],
+      "eventLifecycles": {
+        "evt-b4c000ed9b45eb95bd7f": "first_seen"
+      },
+      "eventId": "evt-b4c000ed9b45eb95bd7f",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-20T20:24:50+00:00",
+      "lastSeenAt": "2026-12-20T20:24:50+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "E002",
-      "changeId": "chg-2413681c0b809045fb23",
-      "entityName": "GEO",
-      "claim": "GEO 的 latestEvents 发生变化。",
+      "id": "E001",
+      "changeId": "chg-7e7cf6e5e914f4553d05",
+      "entityName": "科创资本",
+      "claim": "科创资本 的 latestEvents 发生变化。",
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Tom's Hardware",
-      "title": "US blacklists three Nvidia-backed Japanese AI firms for chip smuggling, adds them to Entity List",
-      "url": "https://www.tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling",
+      "sourceName": "Engadget",
+      "title": "3 cool AI features you can try on your Apple Watch",
+      "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch",
       "publishedAt": "2026-12-20",
       "evidenceGrade": "媒体报道",
-      "platformName": "Tom's Hardware",
+      "platformName": "Engadget",
       "sourceRole": "corroboration",
       "claimFields": [
         "latestEvents"
@@ -499,16 +1329,237 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-20T18:35:48+00:00",
+      "observedAt": "2026-12-20T20:24:50+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E002",
+      "changeId": "chg-bd959876ce0b67bdc4cc",
+      "entityName": "AI网络通信",
+      "claim": "AI网络通信 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Notebookcheck",
+      "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
+      "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html",
+      "publishedAt": "2026-12-20",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Notebookcheck",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-20T20:24:50+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E003",
+      "changeId": "chg-0016cbf3b4f30d3facb1",
+      "entityName": "AI智能终端",
+      "claim": "AI智能终端 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Engadget",
+      "title": "3 cool AI features you can try on your Apple Watch",
+      "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch",
+      "publishedAt": "2026-12-20",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Engadget",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-20T20:24:50+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-20T18:35:48+00:00",
+    "generatedAt": "2026-12-20T20:24:50+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-b4c000ed9b45eb95bd7f": {
+        "eventId": "evt-b4c000ed9b45eb95bd7f",
+        "dataset": "track",
+        "entityId": "ai-3",
+        "entityName": "AI智能终端",
+        "title": "3 cool AI features you can try on your Apple Watch",
+        "titleAliases": [
+          "3coolaifeaturesyoucantryonyourapplewatch"
+        ],
+        "publishedDate": "2026-12-20",
+        "publishedDates": [
+          "2026-12-20"
+        ],
+        "entityKeys": [
+          "name:ai智能终端",
+          "track:ai-3"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "3"
+        ],
+        "sourceAliases": [
+          "evd-cd60edd63dc34923aac0",
+          "src-9a2cee7f0e39d907ad05"
+        ],
+        "evidenceFingerprints": [
+          "cd60edd63dc34923aac0"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Engadget",
+            "title": "3 cool AI features you can try on your Apple Watch",
+            "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch",
+            "publishedAt": "2026-12-20",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "8105dada400a6970c67c",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastPublishedAt": "2026-12-20T20:24:50+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-5e0bf778facf0783a72d": {
+        "eventId": "evt-5e0bf778facf0783a72d",
+        "dataset": "track",
+        "entityId": "ai-4",
+        "entityName": "AI网络通信",
+        "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
+        "titleAliases": [
+          "under700dellxps132026with16gbram120hztouchscreenenjoys320off"
+        ],
+        "publishedDate": "2026-12-20",
+        "publishedDates": [
+          "2026-12-20"
+        ],
+        "entityKeys": [
+          "name:ai网络通信",
+          "track:ai-4"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "120",
+          "13",
+          "16",
+          "320",
+          "700"
+        ],
+        "sourceAliases": [
+          "evd-f21cefc8d23aa0919568",
+          "src-112aca75ca90dcd9ac88"
+        ],
+        "evidenceFingerprints": [
+          "f21cefc8d23aa0919568"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Notebookcheck",
+            "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
+            "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html",
+            "publishedAt": "2026-12-20",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "63a6d66fe8cee0b06697",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastPublishedAt": "2026-12-20T20:24:50+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-45f7a17133be71acd351": {
+        "eventId": "evt-45f7a17133be71acd351",
+        "dataset": "track",
+        "entityId": "innovation-capital",
+        "entityName": "科创资本",
+        "title": "3 cool AI features you can try on your Apple Watch",
+        "titleAliases": [
+          "3coolaifeaturesyoucantryonyourapplewatch"
+        ],
+        "publishedDate": "2026-12-20",
+        "publishedDates": [
+          "2026-12-20"
+        ],
+        "entityKeys": [
+          "name:科创资本",
+          "track:innovation-capital"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "3"
+        ],
+        "sourceAliases": [
+          "evd-afcaba3a566d4d5c57da",
+          "src-9a2cee7f0e39d907ad05"
+        ],
+        "evidenceFingerprints": [
+          "afcaba3a566d4d5c57da"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Engadget",
+            "title": "3 cool AI features you can try on your Apple Watch",
+            "url": "https://www.engadget.com/2345350/cool-ai-features-for-apple-watch",
+            "publishedAt": "2026-12-20",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "8105dada400a6970c67c",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastSeenAt": "2026-12-20T20:24:50+00:00",
+        "lastPublishedAt": "2026-12-20T20:24:50+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-b5e8679a9e0c55b06630": {
         "eventId": "evt-b5e8679a9e0c55b06630",
         "dataset": "track",
@@ -38106,177 +39157,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-3275b2a1ec5e39c5c4fd": {
-        "eventId": "evt-3275b2a1ec5e39c5c4fd",
-        "dataset": "track",
-        "entityId": "manufacturing",
-        "entityName": "智能制造",
-        "title": "DeepSeek invests in embodied AI startup Grid Robotics - TechNode",
-        "titleAliases": [
-          "deepseekinvestsinembodiedaistartupgridroboticstechnode"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "name:智能制造",
-          "track:manufacturing"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-da1cc3395b1bedbb3ad1",
-          "src-ec10260fc493bc9fa453"
-        ],
-        "evidenceFingerprints": [
-          "da1cc3395b1bedbb3ad1"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "拟上市重点企业 · Google News 英文",
-            "title": "DeepSeek invests in embodied AI startup Grid Robotics - TechNode",
-            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPb2hGMEMtTlpvMGFmc3phdzJRT09XX1RJLW0ybXlTOTN5SDRsZnFTd2dWMlU5TEVLTU16UGFJS2lDUUdTY1NFdnY4R1hHLVp4MGNEM3I0Qk1WUWFocmZfcEV1YWV3THA0b0cwZmhMa1VEUllyOGhBYXBPYURTTXNhc0g5ZWJxcFFJMEQ1TG5IWQ?oc=5",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "ff254e83f2166ba27a26",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-17T10:11:28+00:00",
-        "lastSeenAt": "2026-12-17T10:11:28+00:00",
-        "lastPublishedAt": "2026-12-17T10:11:28+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 0,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-1f64bff347547f16387d": {
-        "eventId": "evt-1f64bff347547f16387d",
-        "dataset": "track",
-        "entityId": "robotics",
-        "entityName": "机器人",
-        "title": "DeepSeek invests in embodied AI startup Grid Robotics - TechNode",
-        "titleAliases": [
-          "deepseekinvestsinembodiedaistartupgridroboticstechnode"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "name:机器人",
-          "track:robotics"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-6b7da958b242d025fe26",
-          "src-ec10260fc493bc9fa453"
-        ],
-        "evidenceFingerprints": [
-          "6b7da958b242d025fe26"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "拟上市重点企业 · Google News 英文",
-            "title": "DeepSeek invests in embodied AI startup Grid Robotics - TechNode",
-            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPb2hGMEMtTlpvMGFmc3phdzJRT09XX1RJLW0ybXlTOTN5SDRsZnFTd2dWMlU5TEVLTU16UGFJS2lDUUdTY1NFdnY4R1hHLVp4MGNEM3I0Qk1WUWFocmZfcEV1YWV3THA0b0cwZmhMa1VEUllyOGhBYXBPYURTTXNhc0g5ZWJxcFFJMEQ1TG5IWQ?oc=5",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "ff254e83f2166ba27a26",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-17T10:11:28+00:00",
-        "lastSeenAt": "2026-12-17T10:11:28+00:00",
-        "lastPublishedAt": "2026-12-17T10:11:28+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 0,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-0922dde92a1aace066d9": {
-        "eventId": "evt-0922dde92a1aace066d9",
-        "dataset": "track",
-        "entityId": "track-jq5v2n",
-        "entityName": "拟上市重点企业",
-        "title": "订单爆满，用工告急：年底锂电PACK线谁来保交付？",
-        "titleAliases": [
-          "订单爆满用工告急年底锂电pack线谁来保交付"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "name:拟上市重点企业",
-          "track:track-jq5v2n"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-a94f06f19927649a82f4",
-          "src-bd13ee7d5ff478086008"
-        ],
-        "evidenceFingerprints": [
-          "a94f06f19927649a82f4"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "艾利特机器人 官方动态",
-            "title": "订单爆满，用工告急：年底锂电PACK线谁来保交付？",
-            "url": "https://www.elibot.com/about/news/203",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "7b6658d8ae8a77b56754",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-17T08:21:36+00:00",
-        "lastSeenAt": "2026-12-17T08:21:36+00:00",
-        "lastPublishedAt": "2026-12-17T08:21:36+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 1,
-    "reconfirmations": 1,
+    "newEvents": 3,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 2,
+    "observedEvents": 3,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -62611,16 +63503,19 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-21",
-      "generatedAt": "2026-12-20T18:35:48+00:00",
+      "generatedAt": "2026-12-20T20:24:50+00:00",
       "runStatus": "rules-only",
-      "changeCount": 5,
-      "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 8,
+      "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-ac98c4e0d5b09bd70f03",
         "evt-357dc1220e43956327fc",
         "evt-ea44b652f2330d38fe46",
         "evt-db82a9a8765b65fd4fd6",
-        "evt-b5e8679a9e0c55b06630"
+        "evt-b5e8679a9e0c55b06630",
+        "evt-45f7a17133be71acd351",
+        "evt-5e0bf778facf0783a72d",
+        "evt-b4c000ed9b45eb95bd7f"
       ],
       "eventStates": [
         {
@@ -62642,14 +63537,26 @@
         {
           "eventId": "evt-b5e8679a9e0c55b06630",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-45f7a17133be71acd351",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-5e0bf778facf0783a72d",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-b4c000ed9b45eb95bd7f",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 0,
-      "candidateTotal": 5,
+      "candidateTotal": 8,
       "auxiliaryLeadTotal": 0,
       "rejectedTotal": 0,
       "eventSummary": {
-        "newEvents": 5,
+        "newEvents": 8,
         "reconfirmations": 1,
         "updates": 0,
         "corrections": 0,
@@ -62659,12 +63566,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 2,
-    "eligibleCandidateCount": 2,
+    "candidateCount": 3,
+    "eligibleCandidateCount": 3,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 2,
-    "supportingEvidenceCount": 2,
+    "evidenceCount": 3,
+    "supportingEvidenceCount": 3,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -62706,7 +63613,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-20T18:35:48+00:00",
+    "generatedAt": "2026-12-20T20:24:50+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
