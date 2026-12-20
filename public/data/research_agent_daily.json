@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T16:48:11+00:00",
+  "generatedAt": "2026-12-20T18:35:48+00:00",
   "asOfDate": "2026-12-21",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,26 +14,26 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 4,
-    "total": 4,
+    "totalDetected": 3,
+    "total": 1,
     "byDataset": {
-      "track": 3,
-      "technology": 1
+      "track": 1
     },
     "byChangeType": {
-      "external_event": 4
+      "external_event": 2,
+      "data_maintenance": 1
     },
-    "externalCandidates": 4,
+    "externalCandidates": 2,
     "qualityRejected": 0,
-    "maintenanceExcluded": 0,
+    "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
     "highestImportance": 76,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 4,
+    "candidateTotal": 1,
     "auxiliaryLeadTotal": 0,
     "rejectedTotal": 0,
-    "newEvents": 4,
-    "reconfirmations": 0,
+    "newEvents": 1,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
@@ -42,32 +42,8 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
     "keyDevelopments": [
-      {
-        "title": "待复核｜科创资本 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "科创资本"
-        ],
-        "evidenceIds": [
-          "E001"
-        ]
-      },
-      {
-        "title": "待复核｜生物科技 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "生物科技"
-        ],
-        "evidenceIds": [
-          "E002"
-        ]
-      },
       {
         "title": "待复核｜GEO 的 latestEvents 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
@@ -77,19 +53,7 @@
           "GEO"
         ],
         "evidenceIds": [
-          "E003"
-        ]
-      },
-      {
-        "title": "待复核｜Claude 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "Claude"
-        ],
-        "evidenceIds": [
-          "E004"
+          "E002"
         ]
       }
     ],
@@ -100,7 +64,7 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E001"
+          "E002"
         ]
       }
     ],
@@ -109,813 +73,7 @@
   },
   "changes": [
     {
-      "id": "chg-3839a7ff238485fa4b2d",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "innovation-capital",
-      "entityName": "科创资本",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "科创资本 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-6ed3fb07ff7be686",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
-            "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
-            "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-bdbf794900b16160",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
-            "title": "北京市首个人工智能安全产业园在朝阳开园",
-            "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
-            "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
-            "url": "https://www.mittrchina.com/news/detail/17415"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-20",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
-            "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
-            "url": "https://finance.eastmoney.com/a/202612193959771451.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-530d75ac28108a51",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-79babf2724658c5d",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
-            "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
-            "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-6ed3fb07ff7be686",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
-            "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
-            "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-bdbf794900b16160",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
-            "title": "北京市首个人工智能安全产业园在朝阳开园",
-            "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
-            "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
-            "url": "https://www.mittrchina.com/news/detail/17415"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
-            "importance": 80,
-            "name": "东方财富",
-            "platformName": "东方财富",
-            "publishedAt": "2026-12-20",
-            "sourceName": "东方财富",
-            "sourceRole": "corroboration",
-            "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
-            "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
-            "url": "https://finance.eastmoney.com/a/202612193959771451.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-1b8007328170ee8c",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
-            "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
-            "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-530d75ac28108a51",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-6ed3fb07ff7be686",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
-              "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
-              "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-bdbf794900b16160",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
-              "title": "北京市首个人工智能安全产业园在朝阳开园",
-              "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
-              "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
-              "url": "https://www.mittrchina.com/news/detail/17415"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-20",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
-              "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
-              "url": "https://finance.eastmoney.com/a/202612193959771451.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-530d75ac28108a51",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-79babf2724658c5d",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
-              "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
-              "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-6ed3fb07ff7be686",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "罗镇球： 尊敬的余凯博士，各位地平线生态伙伴，汽车与科技界的朋友们，大家上午好。非常荣幸代表台积电参加第二届地平线技术生态大会。 我刚刚在进场前看到外场40多款搭载地平线方案的量产车，还有50多个基于地瓜方案的智能机器人，真切地感受到了整个生态的蓬勃生机。 前阵子我也亲自试驾了最新版的HSD，它的丝滑流畅比我这个老司机开得还要稳。车上还有活泼的咖咖虾一路陪我聊天，甚至还陪我和余博士一起唱卡拉 OK，确实让人印象深刻。相信在座也有不少好朋友，亲身领略过从尝鲜到日常好用的智驾体验蜕变。 我想，这种蜕变正是大会主题从去年“向高同行”升级到今年“新征程·共远征”的最佳注脚。它务实地映射出智驾产业从技术突破走向大规模商业落地的坚实步伐。 借此机会，我代表台积电向余凯博士及地平线团队表示热烈祝贺。过去一年，征程系列芯片年出货量达500万套，其中，中高阶智驾芯片为180万套，同比增长5倍。这一极具分量的量产成绩单，见证了我们的共同突破。 从供应链的视角来看，今年整体汽车市场虽然面临一定的销量压力，但是高阶自动化芯片的出货却实现了明显的逆势增长，这印证了一个非常清晰的商业逻辑：智能化已经成为车企构建核",
-              "title": "台积电罗镇球：先进工艺助力AI时代智能汽车新征程",
-              "url": "https://www.leiphone.com/category/transportation/Z12jJXY7K2c1V6FY.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-bdbf794900b16160",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月20日，北京市首个以人工智能安全为主题的产业园——朝阳人工智能安全产业园，在电子城国际电子总部正式开园。 园区由中关村朝阳园管委会（朝阳区科信局）指导，定位为“人工智能安全产业创新策源地与特色集聚区”。360集团作为园区链主企业，提供技术支持，带动上下游企业集聚；电子城高科负责园区空间运营和企业服务。 北京市人民政府副秘书长舒毕磊，北京市经济和信息化局局长姜广智，朝阳区委书记吴小杰，北京电控党委副书记、总经理李前，朝阳区委常委、统战部部长韩雪，朝阳区副区长娄毅翔，360集团创始人、董事长周鸿祎，360集团副总裁、数字安全集团总裁胡振泉，电子城高科党委书记、董事长齐战勇等出席开园仪式。 姜广智在致辞中表示，北京市坚决贯彻党中央、国务院决策部署，把安全要求落实到人工智能发展各环节，将“人工智能安全治理能力建设”列入全市“十五五”时期重大工程包。希望园区坚持创新驱动、着力提升安全技术策源能力，坚持服务赋能、着力完善安全公共服务体系，坚持体系发展、着力培育安全产业生态，市区两级将加强政策协同，做好算力、数据、人才等要素保障。希望各方同心同向、真抓实干，为北京建设“人工智能第一城”、促进人",
-              "title": "北京市首个人工智能安全产业园在朝阳开园",
-              "url": "https://www.leiphone.com/category/industrynews/ZMrMOn4uaNqE7Gni.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-e1b3aa2e32ac6c83",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "近日，《自然》（Nature）杂志发布年度科学研究回顾，从 2026 年全年发表在“新闻与观点”（News & Views）栏目中的文章里，每个月精选了一项具有代表性的研究，涵盖人工智能、物理学、生命科学、化学、生态学和气候科学等多个领域。",
-              "title": "《自然》精选年度科学发现：破解350年谜题、核钟首次走时、AI击败乒乓精英…...",
-              "url": "https://www.mittrchina.com/news/detail/17415"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "official-user-东方财富-半导体信源-ac6590813ac1dc7e",
-              "importance": 80,
-              "name": "东方财富",
-              "platformName": "东方财富",
-              "publishedAt": "2026-12-20",
-              "sourceName": "东方财富",
-              "sourceRole": "corroboration",
-              "summary": "万亿AI巨头 Anthropic 有新消息。 当地时间周五（12月18日）， Anthropic 股价直线拉升，最终 收涨12.78% ，单日市值增长超2300亿美元， 总市值突破2万亿美元 ，创上市以来新高。 消息面上， 纳斯达克 交易所近日公布的年度重组结果显示， Anthropic 、 通用汽车 、希尔顿全球、 金佰利 和Medline等五家公司 将被纳入 纳斯达克 100指数 ，调整将于12月21日（下周一）美股开盘前正式生效。有投行预测，跟踪 纳斯达克 100指数的基金预计将被动买入近200亿美元Anthropic股票。",
-              "title": "AI巨头传来大消息！Anthropic等将纳入纳斯达克100指数",
-              "url": "https://finance.eastmoney.com/a/202612193959771451.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-1b8007328170ee8c",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Timothée Chalamet closed his SNL episode by asking those in power to put guardrails on AI, adding an f-bomb for emphasis.",
-              "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
-              "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-530d75ac28108a51",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E001"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E001"
-      ],
-      "supportingEvidenceIds": [
-        "E001"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-ac98c4e0d5b09bd70f03"
-      ],
-      "eventLifecycles": {
-        "evt-ac98c4e0d5b09bd70f03": "first_seen"
-      },
-      "eventId": "evt-ac98c4e0d5b09bd70f03",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-20T16:48:11+00:00",
-      "lastSeenAt": "2026-12-20T16:48:11+00:00"
-    },
-    {
-      "id": "chg-4baef12a6c0fd94aea11",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "biotech",
-      "entityName": "生物科技",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "生物科技 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-98e0b314ce918de8",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "2026 年即将结束。回顾过去一年，AI 无疑是贯穿全年的关键词，但对于这项技术的体感，不同的人可能会给出完全不同的答案。",
-            "title": "“AI加速10倍，人类将生活在不同的时间线上”，一则2027年预言火遍全网",
-            "url": "https://www.mittrchina.com/news/detail/17412"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-e5e388aa68ae53af",
-            "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Tom's Hardware",
-            "sourceRole": "corroboration",
-            "summary": "Students at the University of Texas at Dallas built a robotic arm for an aim-training game. The project uses computer vision and some code to make the robot move the mouse to the targets. The project is part of the robotics class in the Intelligent Robotics and Vision Lab, led by former Nvidia research scientist Yu Xiang, which focuses on AI-driven robotics. The students, Harsha Addagada, Joshua Cabebe, Natiq Ghafoor, and Varun Mange, known as Team 11 in the CS6341 Fall 2026 class, are the ones",
-            "title": "Students use a robotic arm controlling a mouse to play an aim trainer",
-            "url": "https://www.tomshardware.com/tech-industry/robotics/students-make-a-robotic-arm-control-a-mouse-to-play-an-aim-trainer-open-source-so-101-hits-100-percent-accuracy-and-beats-its-creators-without-ai"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "sina-finance-1734937144dc25bf",
-            "importance": 76,
-            "name": "新浪财经",
-            "platformName": "新浪",
-            "publishedAt": "2026-12-20",
-            "sourceName": "新浪财经",
-            "sourceRole": "corroboration",
-            "summary": "新浪科技讯 12月20日下午消息，比亚迪第三代秦PLUS EV上市，新车共有两个款型，纯电续航均为505公里，平台、底盘、空间、设计、安全、智能全面迭代，限时优享价9.69-10...",
-            "title": "第三代秦PLUS EV上市：纯电续航505公里，9.69万起售",
-            "url": "https://finance.sina.com.cn/tob/2026-12-20/doc-inkeumsm9700836.shtml"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-41166870d8e1105c",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "此次评级覆盖广西10个城市的34家上市公司，综合评级为A级7家、BBB级4家、BB级7家、B级10家、CCC级5家、CC级1家。来自贵港的粤桂股份居首，桂林三金、西麦食品紧随其后。",
-            "title": "从柳工到北部湾港，广西上市公司谁领跑ESG-V榜单？",
-            "url": "https://www.tmtpost.com/8246941.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-7955cdc965bc9db5",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "本期4只标的：海陆重工首板涨停、处低估一端，按济安定价折价46.44%；汇源通信3连板、茂硕电源与太极股份2连板均处高估一端，分别溢价131.59%、63.01%与59.47%。",
-            "title": "价值判断： 涨停板的机会与风险 （12月18日）｜上市公司观察",
-            "url": "https://www.tmtpost.com/8246934.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-7c7c6c57abad4b40",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "但这项替代能否守住安全边界，取决于这批零件在经历十年载荷、蠕变与环境老化后，是否依然保留足够的碰撞承载余量。",
-            "title": "为什么汽车上的塑料件越来越多？",
-            "url": "https://www.tmtpost.com/8246815.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-98e0b314ce918de8",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "2026 年即将结束。回顾过去一年，AI 无疑是贯穿全年的关键词，但对于这项技术的体感，不同的人可能会给出完全不同的答案。",
-            "title": "“AI加速10倍，人类将生活在不同的时间线上”，一则2027年预言火遍全网",
-            "url": "https://www.mittrchina.com/news/detail/17412"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-e5e388aa68ae53af",
-            "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Tom's Hardware",
-            "sourceRole": "corroboration",
-            "summary": "Students at the University of Texas at Dallas built a robotic arm for an aim-training game. The project uses computer vision and some code to make the robot move the mouse to the targets. The project is part of the robotics class in the Intelligent Robotics and Vision Lab, led by former Nvidia research scientist Yu Xiang, which focuses on AI-driven robotics. The students, Harsha Addagada, Joshua Cabebe, Natiq Ghafoor, and Varun Mange, known as Team 11 in the CS6341 Fall 2026 class, are the ones",
-            "title": "Students use a robotic arm controlling a mouse to play an aim trainer",
-            "url": "https://www.tomshardware.com/tech-industry/robotics/students-make-a-robotic-arm-control-a-mouse-to-play-an-aim-trainer-open-source-so-101-hits-100-percent-accuracy-and-beats-its-creators-without-ai"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "sina-finance-1734937144dc25bf",
-            "importance": 76,
-            "name": "新浪财经",
-            "platformName": "新浪",
-            "publishedAt": "2026-12-20",
-            "sourceName": "新浪财经",
-            "sourceRole": "corroboration",
-            "summary": "新浪科技讯 12月20日下午消息，比亚迪第三代秦PLUS EV上市，新车共有两个款型，纯电续航均为505公里，平台、底盘、空间、设计、安全、智能全面迭代，限时优享价9.69-10...",
-            "title": "第三代秦PLUS EV上市：纯电续航505公里，9.69万起售",
-            "url": "https://finance.sina.com.cn/tob/2026-12-20/doc-inkeumsm9700836.shtml"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "techcrunch-venture-9fbc684402e29424",
-            "importance": 76,
-            "name": "TechCrunch Venture",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "TechCrunch Venture",
-            "sourceRole": "corroboration",
-            "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
-            "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-            "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-41166870d8e1105c",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "此次评级覆盖广西10个城市的34家上市公司，综合评级为A级7家、BBB级4家、BB级7家、B级10家、CCC级5家、CC级1家。来自贵港的粤桂股份居首，桂林三金、西麦食品紧随其后。",
-            "title": "从柳工到北部湾港，广西上市公司谁领跑ESG-V榜单？",
-            "url": "https://www.tmtpost.com/8246941.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-7955cdc965bc9db5",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-20",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "本期4只标的：海陆重工首板涨停、处低估一端，按济安定价折价46.44%；汇源通信3连板、茂硕电源与太极股份2连板均处高估一端，分别溢价131.59%、63.01%与59.47%。",
-            "title": "价值判断： 涨停板的机会与风险 （12月18日）｜上市公司观察",
-            "url": "https://www.tmtpost.com/8246934.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-98e0b314ce918de8",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "2026 年即将结束。回顾过去一年，AI 无疑是贯穿全年的关键词，但对于这项技术的体感，不同的人可能会给出完全不同的答案。",
-              "title": "“AI加速10倍，人类将生活在不同的时间线上”，一则2027年预言火遍全网",
-              "url": "https://www.mittrchina.com/news/detail/17412"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-e5e388aa68ae53af",
-              "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Tom's Hardware",
-              "sourceRole": "corroboration",
-              "summary": "Students at the University of Texas at Dallas built a robotic arm for an aim-training game. The project uses computer vision and some code to make the robot move the mouse to the targets. The project is part of the robotics class in the Intelligent Robotics and Vision Lab, led by former Nvidia research scientist Yu Xiang, which focuses on AI-driven robotics. The students, Harsha Addagada, Joshua Cabebe, Natiq Ghafoor, and Varun Mange, known as Team 11 in the CS6341 Fall 2026 class, are the ones",
-              "title": "Students use a robotic arm controlling a mouse to play an aim trainer",
-              "url": "https://www.tomshardware.com/tech-industry/robotics/students-make-a-robotic-arm-control-a-mouse-to-play-an-aim-trainer-open-source-so-101-hits-100-percent-accuracy-and-beats-its-creators-without-ai"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-1734937144dc25bf",
-              "importance": 76,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-20",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "新浪科技讯 12月20日下午消息，比亚迪第三代秦PLUS EV上市，新车共有两个款型，纯电续航均为505公里，平台、底盘、空间、设计、安全、智能全面迭代，限时优享价9.69-10...",
-              "title": "第三代秦PLUS EV上市：纯电续航505公里，9.69万起售",
-              "url": "https://finance.sina.com.cn/tob/2026-12-20/doc-inkeumsm9700836.shtml"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-41166870d8e1105c",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "此次评级覆盖广西10个城市的34家上市公司，综合评级为A级7家、BBB级4家、BB级7家、B级10家、CCC级5家、CC级1家。来自贵港的粤桂股份居首，桂林三金、西麦食品紧随其后。",
-              "title": "从柳工到北部湾港，广西上市公司谁领跑ESG-V榜单？",
-              "url": "https://www.tmtpost.com/8246941.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-7955cdc965bc9db5",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "本期4只标的：海陆重工首板涨停、处低估一端，按济安定价折价46.44%；汇源通信3连板、茂硕电源与太极股份2连板均处高估一端，分别溢价131.59%、63.01%与59.47%。",
-              "title": "价值判断： 涨停板的机会与风险 （12月18日）｜上市公司观察",
-              "url": "https://www.tmtpost.com/8246934.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-7c7c6c57abad4b40",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "但这项替代能否守住安全边界，取决于这批零件在经历十年载荷、蠕变与环境老化后，是否依然保留足够的碰撞承载余量。",
-              "title": "为什么汽车上的塑料件越来越多？",
-              "url": "https://www.tmtpost.com/8246815.html"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-98e0b314ce918de8",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "2026 年即将结束。回顾过去一年，AI 无疑是贯穿全年的关键词，但对于这项技术的体感，不同的人可能会给出完全不同的答案。",
-              "title": "“AI加速10倍，人类将生活在不同的时间线上”，一则2027年预言火遍全网",
-              "url": "https://www.mittrchina.com/news/detail/17412"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-e5e388aa68ae53af",
-              "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Tom's Hardware",
-              "sourceRole": "corroboration",
-              "summary": "Students at the University of Texas at Dallas built a robotic arm for an aim-training game. The project uses computer vision and some code to make the robot move the mouse to the targets. The project is part of the robotics class in the Intelligent Robotics and Vision Lab, led by former Nvidia research scientist Yu Xiang, which focuses on AI-driven robotics. The students, Harsha Addagada, Joshua Cabebe, Natiq Ghafoor, and Varun Mange, known as Team 11 in the CS6341 Fall 2026 class, are the ones",
-              "title": "Students use a robotic arm controlling a mouse to play an aim trainer",
-              "url": "https://www.tomshardware.com/tech-industry/robotics/students-make-a-robotic-arm-control-a-mouse-to-play-an-aim-trainer-open-source-so-101-hits-100-percent-accuracy-and-beats-its-creators-without-ai"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-1734937144dc25bf",
-              "importance": 76,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-20",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "新浪科技讯 12月20日下午消息，比亚迪第三代秦PLUS EV上市，新车共有两个款型，纯电续航均为505公里，平台、底盘、空间、设计、安全、智能全面迭代，限时优享价9.69-10...",
-              "title": "第三代秦PLUS EV上市：纯电续航505公里，9.69万起售",
-              "url": "https://finance.sina.com.cn/tob/2026-12-20/doc-inkeumsm9700836.shtml"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "techcrunch-venture-9fbc684402e29424",
-              "importance": 76,
-              "name": "TechCrunch Venture",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "TechCrunch Venture",
-              "sourceRole": "corroboration",
-              "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
-              "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-              "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-41166870d8e1105c",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "此次评级覆盖广西10个城市的34家上市公司，综合评级为A级7家、BBB级4家、BB级7家、B级10家、CCC级5家、CC级1家。来自贵港的粤桂股份居首，桂林三金、西麦食品紧随其后。",
-              "title": "从柳工到北部湾港，广西上市公司谁领跑ESG-V榜单？",
-              "url": "https://www.tmtpost.com/8246941.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-7955cdc965bc9db5",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-20",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "本期4只标的：海陆重工首板涨停、处低估一端，按济安定价折价46.44%；汇源通信3连板、茂硕电源与太极股份2连板均处高估一端，分别溢价131.59%、63.01%与59.47%。",
-              "title": "价值判断： 涨停板的机会与风险 （12月18日）｜上市公司观察",
-              "url": "https://www.tmtpost.com/8246934.html"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E002"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E002"
-      ],
-      "supportingEvidenceIds": [
-        "E002"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-357dc1220e43956327fc"
-      ],
-      "eventLifecycles": {
-        "evt-357dc1220e43956327fc": "first_seen"
-      },
-      "eventId": "evt-357dc1220e43956327fc",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-20T16:48:11+00:00",
-      "lastSeenAt": "2026-12-20T16:48:11+00:00"
-    },
-    {
-      "id": "chg-967c45a8d67b184379b1",
+      "id": "chg-2413681c0b809045fb23",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "geo",
@@ -1001,16 +159,16 @@
           {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-b5b334606da61797",
+            "id": "professional-media-tnw-0529b6a364b606e4",
             "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
+            "name": "TNW",
+            "platformName": "TNW",
             "publishedAt": "2026-12-20",
-            "sourceName": "Tom's Hardware",
+            "sourceName": "TNW",
             "sourceRole": "corroboration",
-            "summary": "A popular pocket-sized hardware hacking and electronics multitool has been demonstrated working as a handy GPU monitoring gadget. Software engineer Juan Quirino (1quirino on GitHub) recently released flipper-nvtop under the permissive MIT license, and it delivers a \"live nvtop-style GPU monitor on a Flipper Zero plugged into a Linux machine over USB.\" Its diminutive display can be used to monitor up to four GPUs, with the directional pad used to toggle through the stats and charts pages for each",
-            "title": "Flipper Zero used as a live GPU monitor for Linux users",
-            "url": "https://www.tomshardware.com/pc-components/gpus/flipper-zero-used-as-a-live-gpu-monitor-for-linux-users-the-handy-gadgets-display-can-toggle-between-stats-and-charts-for-up-to-four-gpus"
+            "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
+            "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
+            "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
           },
           "…另 2 项"
         ]
@@ -1187,16 +345,16 @@
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-b5b334606da61797",
+              "id": "professional-media-tnw-0529b6a364b606e4",
               "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
+              "name": "TNW",
+              "platformName": "TNW",
               "publishedAt": "2026-12-20",
-              "sourceName": "Tom's Hardware",
+              "sourceName": "TNW",
               "sourceRole": "corroboration",
-              "summary": "A popular pocket-sized hardware hacking and electronics multitool has been demonstrated working as a handy GPU monitoring gadget. Software engineer Juan Quirino (1quirino on GitHub) recently released flipper-nvtop under the permissive MIT license, and it delivers a \"live nvtop-style GPU monitor on a Flipper Zero plugged into a Linux machine over USB.\" Its diminutive display can be used to monitor up to four GPUs, with the directional pad used to toggle through the stats and charts pages for each",
-              "title": "Flipper Zero used as a live GPU monitor for Linux users",
-              "url": "https://www.tomshardware.com/pc-components/gpus/flipper-zero-used-as-a-live-gpu-monitor-for-linux-users-the-handy-gadgets-display-can-toggle-between-stats-and-charts-for-up-to-four-gpus"
+              "summary": "The European Parliament’s plenary chamber in Strasbourg. European governments should plan now for AI to shrink the tax revenues they raise from wages, experts have told the Financial Times . Sam Fleming and Jamie John reported that Europe looks especially exposed. Its own AI sector is small. Much of the profit from AI would flow to the US and China. “In a worst-case scenario, Europe is really in a bad place,” Georg Kofler, a professor at Vienna University of Economics and Business, told the FT.",
+              "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
+              "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
             },
             "…另 2 项"
           ],
@@ -1288,15 +446,15 @@
             "…另 2 项"
           ],
           "evidenceIds": [
-            "E003"
+            "E002"
           ]
         }
       ],
       "evidenceIds": [
-        "E003"
+        "E002"
       ],
       "supportingEvidenceIds": [
-        "E003"
+        "E002"
       ],
       "evidenceQuality": {
         "status": "passed",
@@ -1307,509 +465,28 @@
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-ea44b652f2330d38fe46"
+        "evt-b5e8679a9e0c55b06630"
       ],
       "eventLifecycles": {
-        "evt-ea44b652f2330d38fe46": "first_seen"
+        "evt-b5e8679a9e0c55b06630": "first_seen"
       },
-      "eventId": "evt-ea44b652f2330d38fe46",
+      "eventId": "evt-b5e8679a9e0c55b06630",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-20T16:48:11+00:00",
-      "lastSeenAt": "2026-12-20T16:48:11+00:00"
-    },
-    {
-      "id": "chg-0ef382fa58858354b731",
-      "dataset": "technology",
-      "entityType": "核心技术",
-      "entityId": "claude-ngqso",
-      "entityName": "Claude",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "Claude 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "anthropic-d6aa18c5f02ff355",
-            "importance": 85,
-            "name": "Anthropic",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-18",
-            "sourceName": "Anthropic",
-            "sourceRole": "corroboration",
-            "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
-            "title": "Expanding our safeguards on AI research",
-            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-b5d51826b5af6cb1",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-            "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-            "url": "https://www.mittrchina.com/news/detail/17405"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6f302d439dc72213",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-18",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Users can now build, modify and manage native iOS and Android apps by describing them in plain language inside either ChatGPT or Claude — with live build tracking, version history and direct code access built in NOIDA, India, Dec. 18, 2026 /PRNewswire/ -- Appy Pie announced the launch of...",
-            "title": "Appy Pie Launches on ChatGPT and Claude, Bringing Native App Building into AI Conversations",
-            "url": "https://www.prnewswire.com/news-releases/appy-pie-launches-on-chatgpt-and-claude-bringing-native-app-building-into-ai-conversations-302971835.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-df4b4aa67c77b779",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Get lifetime access to AskAnyModel AI Pro for $27.99 (reg. $499) with code GIFT30 through Dec. 20 and compare up to six AI responses side by side.",
-            "title": "Get GPT, Claude, and Gemini in one $27.99 lifetime plan through Dec. 20",
-            "url": "https://mashable.com/tech/dec-19-askanymodel-ai-pro-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-fd4c8c2738678297",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Get the 1min.AI Advanced Business Plan for $69.99 for life (reg. $540) with code GIFT30 through Dec. 20.",
-            "title": "Get a lifetime of ChatGPT, Claude, and Gemini in 1 app for $69.99",
-            "url": "https://mashable.com/tech/dec-19-1minai-advanced-business-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-zdnet-e506de1788c9e647",
-            "importance": 76,
-            "name": "ZDNET",
-            "platformName": "ZDNET",
-            "publishedAt": "2026-12-20",
-            "sourceName": "ZDNET",
-            "sourceRole": "corroboration",
-            "summary": "Google’s answer to Meta Muse, Claude Duet, and ChatGPT Dots is available now. Here’s how to get started.",
-            "title": "I let Google’s new free Gemini agent make calls for me – and it actually worked",
-            "url": "https://www.zdnet.com/innovation/gemini-agent-free-google-ai-tool"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "anthropic-d6aa18c5f02ff355",
-            "importance": 85,
-            "name": "Anthropic",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-18",
-            "sourceName": "Anthropic",
-            "sourceRole": "corroboration",
-            "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
-            "title": "Expanding our safeguards on AI research",
-            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6f302d439dc72213",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-18",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Users can now build, modify and manage native iOS and Android apps by describing them in plain language inside either ChatGPT or Claude — with live build tracking, version history and direct code access built in NOIDA, India, Dec. 18, 2026 /PRNewswire/ -- Appy Pie announced the launch of...",
-            "title": "Appy Pie Launches on ChatGPT and Claude, Bringing Native App Building into AI Conversations",
-            "url": "https://www.prnewswire.com/news-releases/appy-pie-launches-on-chatgpt-and-claude-bringing-native-app-building-into-ai-conversations-302971835.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-df4b4aa67c77b779",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Get lifetime access to AskAnyModel AI Pro for $27.99 (reg. $499) with code GIFT30 through Dec. 20 and compare up to six AI responses side by side.",
-            "title": "Get GPT, Claude, and Gemini in one $27.99 lifetime plan through Dec. 20",
-            "url": "https://mashable.com/tech/dec-19-askanymodel-ai-pro-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-fd4c8c2738678297",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-19",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Get the 1min.AI Advanced Business Plan for $69.99 for life (reg. $540) with code GIFT30 through Dec. 20.",
-            "title": "Get a lifetime of ChatGPT, Claude, and Gemini in 1 app for $69.99",
-            "url": "https://mashable.com/tech/dec-19-1minai-advanced-business-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-8759334adfb015c0",
-            "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Tom's Hardware",
-            "sourceRole": "corroboration",
-            "summary": "Most 3D printers have poor built-in failure detection systems, which often keep printing long after they've gone wrong. That's why the lead developer of an open-source Bitcoin signing device attempted to make his own solution through Claude. The vibecoded print watcher uses the built-in camera in the Bambu Lab P1S and a simulated print using the G-code to match the virtual representation to the real-world footage, leveraging good old computer vision technology. Keith Mukai is the lead developer",
-            "title": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
-            "url": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-zdnet-e506de1788c9e647",
-            "importance": 76,
-            "name": "ZDNET",
-            "platformName": "ZDNET",
-            "publishedAt": "2026-12-20",
-            "sourceName": "ZDNET",
-            "sourceRole": "corroboration",
-            "summary": "Google’s answer to Meta Muse, Claude Duet, and ChatGPT Dots is available now. Here’s how to get started.",
-            "title": "I let Google’s new free Gemini agent make calls for me – and it actually worked",
-            "url": "https://www.zdnet.com/innovation/gemini-agent-free-google-ai-tool"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "anthropic-d6aa18c5f02ff355",
-              "importance": 85,
-              "name": "Anthropic",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-18",
-              "sourceName": "Anthropic",
-              "sourceRole": "corroboration",
-              "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
-              "title": "Expanding our safeguards on AI research",
-              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-b5d51826b5af6cb1",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "12 月 17 日，Anthropic 发布 Claude Conjectures 计划，首次向公众开放 270 个由旗下大模型 Claude 从公开生物数据库中挖掘出的生物学猜想，同步刊发技术论文，并宣布出资最高 1 亿美元资助外部实验室开展湿实验验证。",
-              "title": "Anthropic向生物学发起挑战！列出270项新猜想，1亿美元悬赏全球科学家解题",
-              "url": "https://www.mittrchina.com/news/detail/17405"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6f302d439dc72213",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-18",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Users can now build, modify and manage native iOS and Android apps by describing them in plain language inside either ChatGPT or Claude — with live build tracking, version history and direct code access built in NOIDA, India, Dec. 18, 2026 /PRNewswire/ -- Appy Pie announced the launch of...",
-              "title": "Appy Pie Launches on ChatGPT and Claude, Bringing Native App Building into AI Conversations",
-              "url": "https://www.prnewswire.com/news-releases/appy-pie-launches-on-chatgpt-and-claude-bringing-native-app-building-into-ai-conversations-302971835.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-df4b4aa67c77b779",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Get lifetime access to AskAnyModel AI Pro for $27.99 (reg. $499) with code GIFT30 through Dec. 20 and compare up to six AI responses side by side.",
-              "title": "Get GPT, Claude, and Gemini in one $27.99 lifetime plan through Dec. 20",
-              "url": "https://mashable.com/tech/dec-19-askanymodel-ai-pro-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-fd4c8c2738678297",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Get the 1min.AI Advanced Business Plan for $69.99 for life (reg. $540) with code GIFT30 through Dec. 20.",
-              "title": "Get a lifetime of ChatGPT, Claude, and Gemini in 1 app for $69.99",
-              "url": "https://mashable.com/tech/dec-19-1minai-advanced-business-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-zdnet-e506de1788c9e647",
-              "importance": 76,
-              "name": "ZDNET",
-              "platformName": "ZDNET",
-              "publishedAt": "2026-12-20",
-              "sourceName": "ZDNET",
-              "sourceRole": "corroboration",
-              "summary": "Google’s answer to Meta Muse, Claude Duet, and ChatGPT Dots is available now. Here’s how to get started.",
-              "title": "I let Google’s new free Gemini agent make calls for me – and it actually worked",
-              "url": "https://www.zdnet.com/innovation/gemini-agent-free-google-ai-tool"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "anthropic-d6aa18c5f02ff355",
-              "importance": 85,
-              "name": "Anthropic",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-18",
-              "sourceName": "Anthropic",
-              "sourceRole": "corroboration",
-              "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
-              "title": "Expanding our safeguards on AI research",
-              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6f302d439dc72213",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-18",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Users can now build, modify and manage native iOS and Android apps by describing them in plain language inside either ChatGPT or Claude — with live build tracking, version history and direct code access built in NOIDA, India, Dec. 18, 2026 /PRNewswire/ -- Appy Pie announced the launch of...",
-              "title": "Appy Pie Launches on ChatGPT and Claude, Bringing Native App Building into AI Conversations",
-              "url": "https://www.prnewswire.com/news-releases/appy-pie-launches-on-chatgpt-and-claude-bringing-native-app-building-into-ai-conversations-302971835.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-df4b4aa67c77b779",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Get lifetime access to AskAnyModel AI Pro for $27.99 (reg. $499) with code GIFT30 through Dec. 20 and compare up to six AI responses side by side.",
-              "title": "Get GPT, Claude, and Gemini in one $27.99 lifetime plan through Dec. 20",
-              "url": "https://mashable.com/tech/dec-19-askanymodel-ai-pro-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-fd4c8c2738678297",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-19",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Get the 1min.AI Advanced Business Plan for $69.99 for life (reg. $540) with code GIFT30 through Dec. 20.",
-              "title": "Get a lifetime of ChatGPT, Claude, and Gemini in 1 app for $69.99",
-              "url": "https://mashable.com/tech/dec-19-1minai-advanced-business-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-8759334adfb015c0",
-              "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Tom's Hardware",
-              "sourceRole": "corroboration",
-              "summary": "Most 3D printers have poor built-in failure detection systems, which often keep printing long after they've gone wrong. That's why the lead developer of an open-source Bitcoin signing device attempted to make his own solution through Claude. The vibecoded print watcher uses the built-in camera in the Bambu Lab P1S and a simulated print using the G-code to match the virtual representation to the real-world footage, leveraging good old computer vision technology. Keith Mukai is the lead developer",
-              "title": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
-              "url": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-zdnet-e506de1788c9e647",
-              "importance": 76,
-              "name": "ZDNET",
-              "platformName": "ZDNET",
-              "publishedAt": "2026-12-20",
-              "sourceName": "ZDNET",
-              "sourceRole": "corroboration",
-              "summary": "Google’s answer to Meta Muse, Claude Duet, and ChatGPT Dots is available now. Here’s how to get started.",
-              "title": "I let Google’s new free Gemini agent make calls for me – and it actually worked",
-              "url": "https://www.zdnet.com/innovation/gemini-agent-free-google-ai-tool"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E004"
-      ],
-      "supportingEvidenceIds": [
-        "E004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-db82a9a8765b65fd4fd6"
-      ],
-      "eventLifecycles": {
-        "evt-db82a9a8765b65fd4fd6": "first_seen"
-      },
-      "eventId": "evt-db82a9a8765b65fd4fd6",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-20T16:48:11+00:00",
-      "lastSeenAt": "2026-12-20T16:48:11+00:00"
+      "firstSeenAt": "2026-12-20T18:35:48+00:00",
+      "lastSeenAt": "2026-12-20T18:35:48+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "E001",
-      "changeId": "chg-3839a7ff238485fa4b2d",
-      "entityName": "科创资本",
-      "claim": "科创资本 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Mashable",
-      "title": "Timothée Chalamet used his SNL goodnights to ask for AI guardrails",
-      "url": "https://mashable.com/tech/timothee-chalamet-snl-goodnights-ai-guardrails",
-      "publishedAt": "2026-12-20",
-      "evidenceGrade": "媒体报道",
-      "platformName": "Mashable",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-20T16:48:11+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
       "id": "E002",
-      "changeId": "chg-4baef12a6c0fd94aea11",
-      "entityName": "生物科技",
-      "claim": "生物科技 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "TechCrunch Venture",
-      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld",
-      "publishedAt": "2026-12-20",
-      "evidenceGrade": "媒体报道",
-      "platformName": "专业媒体",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-20T16:48:11+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E003",
-      "changeId": "chg-967c45a8d67b184379b1",
+      "changeId": "chg-2413681c0b809045fb23",
       "entityName": "GEO",
       "claim": "GEO 的 latestEvents 发生变化。",
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "TNW",
-      "title": "Europe is ‘really in a bad place’ if AI hits tax revenues, expert says",
-      "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft",
-      "publishedAt": "2026-12-20",
-      "evidenceGrade": "媒体报道",
-      "platformName": "TNW",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-20T16:48:11+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E004",
-      "changeId": "chg-0ef382fa58858354b731",
-      "entityName": "Claude",
-      "claim": "Claude 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
       "sourceName": "Tom's Hardware",
-      "title": "Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
-      "url": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry",
+      "title": "US blacklists three Nvidia-backed Japanese AI firms for chip smuggling, adds them to Entity List",
+      "url": "https://www.tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling",
       "publishedAt": "2026-12-20",
       "evidenceGrade": "媒体报道",
       "platformName": "Tom's Hardware",
@@ -1822,16 +499,156 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-20T16:48:11+00:00",
+      "observedAt": "2026-12-20T18:35:48+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-20T16:48:11+00:00",
+    "generatedAt": "2026-12-20T18:35:48+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-b5e8679a9e0c55b06630": {
+        "eventId": "evt-b5e8679a9e0c55b06630",
+        "dataset": "track",
+        "entityId": "geo",
+        "entityName": "GEO",
+        "title": "US blacklists three Nvidia-backed Japanese AI firms for chip smuggling, adds them to Entity List",
+        "titleAliases": [
+          "usblackliststhreenvidiabackedjapaneseaifirmsforchipsmugglingaddsthemtoentitylist"
+        ],
+        "publishedDate": "2026-12-20",
+        "publishedDates": [
+          "2026-12-20"
+        ],
+        "entityKeys": [
+          "name:geo",
+          "track:geo"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-0604d585b3896ef83583",
+          "src-037865bf33892836e005"
+        ],
+        "evidenceFingerprints": [
+          "0604d585b3896ef83583"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Tom's Hardware",
+            "title": "US blacklists three Nvidia-backed Japanese AI firms for chip smuggling, adds them to Entity List",
+            "url": "https://www.tomshardware.com/tech-industry/policy/us-blacklists-three-nvidia-backed-japanese-ai-firms-for-chip-smuggling-adds-them-to-entity-list-move-comes-amid-scrutiny-of-nvidia-commerce-sec-lutnick-for-chip-smuggling",
+            "publishedAt": "2026-12-20",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "30cdaa131aad30a310e0",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-20T18:35:48+00:00",
+        "lastSeenAt": "2026-12-20T18:35:48+00:00",
+        "lastPublishedAt": "2026-12-20T18:35:48+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-5e4ae18d50ae9cd22a60": {
+        "eventId": "evt-5e4ae18d50ae9cd22a60",
+        "dataset": "track",
+        "entityId": "track-1p8ob4k",
+        "entityName": "新消费",
+        "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
+        "titleAliases": [
+          "buyproductsonlinefromchinawholesalersataliexpresscom",
+          "registersigninaliexpress"
+        ],
+        "publishedDate": "2026-12-19",
+        "publishedDates": [
+          "2026-12-19",
+          "2026-12-17",
+          "2026-12-20"
+        ],
+        "entityKeys": [
+          "name:新消费",
+          "track:track-1p8ob4k"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-f123d5a6f2b10d2aafe3",
+          "src-0c092db224297747d91a",
+          "evd-a1d5095a1b6af16d9003",
+          "src-058b32cde3e28fc24e6d",
+          "src-6e811def86b77365c8c2",
+          "evd-c8d1c2d183fde02c06ba",
+          "src-7064088c57a775528aac"
+        ],
+        "evidenceFingerprints": [
+          "f123d5a6f2b10d2aafe3",
+          "a1d5095a1b6af16d9003",
+          "c8d1c2d183fde02c06ba"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "AliExpress 官方网站",
+            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
+            "url": "https://trade.aliexpress.com/orderList.htm",
+            "publishedAt": "2026-12-19",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          },
+          {
+            "sourceName": "AliExpress 官方网站",
+            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
+            "url": "https://csp.aliexpress.com/m_apps",
+            "publishedAt": "2026-12-19",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "AliExpress 官方网站",
+            "title": "Register/Sign in - AliExpress",
+            "url": "https://m.aliexpress.com/category.html",
+            "publishedAt": "2026-12-17",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          },
+          {
+            "sourceName": "AliExpress 官方网站",
+            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
+            "url": "https://www.aliexpress.com/account/index.html",
+            "publishedAt": "2026-12-20",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "47527a3b403b1082c966",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-20T02:01:24+00:00",
+        "lastSeenAt": "2026-12-20T18:35:48+00:00",
+        "lastPublishedAt": "2026-12-20T02:01:24+00:00",
+        "lastLifecycle": "reconfirmed",
+        "observationCount": 3,
+        "confirmationCount": 2,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-ea44b652f2330d38fe46": {
         "eventId": "evt-ea44b652f2330d38fe46",
         "dataset": "track",
@@ -2912,81 +1729,6 @@
         "lastLifecycle": "duplicate",
         "observationCount": 1,
         "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-5e4ae18d50ae9cd22a60": {
-        "eventId": "evt-5e4ae18d50ae9cd22a60",
-        "dataset": "track",
-        "entityId": "track-1p8ob4k",
-        "entityName": "新消费",
-        "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-        "titleAliases": [
-          "buyproductsonlinefromchinawholesalersataliexpresscom",
-          "registersigninaliexpress"
-        ],
-        "publishedDate": "2026-12-19",
-        "publishedDates": [
-          "2026-12-19",
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "name:新消费",
-          "track:track-1p8ob4k"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-f123d5a6f2b10d2aafe3",
-          "src-0c092db224297747d91a",
-          "evd-a1d5095a1b6af16d9003",
-          "src-058b32cde3e28fc24e6d",
-          "src-6e811def86b77365c8c2"
-        ],
-        "evidenceFingerprints": [
-          "f123d5a6f2b10d2aafe3",
-          "a1d5095a1b6af16d9003"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "AliExpress 官方网站",
-            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-            "url": "https://trade.aliexpress.com/orderList.htm",
-            "publishedAt": "2026-12-19",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          },
-          {
-            "sourceName": "AliExpress 官方网站",
-            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-            "url": "https://csp.aliexpress.com/m_apps",
-            "publishedAt": "2026-12-19",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "AliExpress 官方网站",
-            "title": "Register/Sign in - AliExpress",
-            "url": "https://m.aliexpress.com/category.html",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "47527a3b403b1082c966",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-20T02:01:24+00:00",
-        "lastSeenAt": "2026-12-20T12:54:28+00:00",
-        "lastPublishedAt": "2026-12-20T02:01:24+00:00",
-        "lastLifecycle": "reconfirmed",
-        "observationCount": 2,
-        "confirmationCount": 1,
         "bestEvidenceStrength": 4,
         "status": "active",
         "conflictStatus": "none",
@@ -39523,85 +38265,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-ff6ac6a39f8400db92ea": {
-        "eventId": "evt-ff6ac6a39f8400db92ea",
-        "dataset": "track",
-        "entityId": "biotech",
-        "entityName": "生物科技",
-        "title": "The Washington Post：Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center f",
-        "titleAliases": [
-          "thewashingtonpostworkersintheunitedstatesalreadytakelesstimeoffthantheirpeersinnationswithcomparableeconomiesaccordingtoresearchfromthecenterf",
-          "碳硅道统"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "name:生物科技",
-          "track:biotech"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "21"
-        ],
-        "sourceAliases": [
-          "evd-3551607c39db2966d482",
-          "evd-d75427d91328ccb312c5",
-          "src-706e85bfdb6834138e13",
-          "src-fc9ad6875670d1a6de70"
-        ],
-        "evidenceFingerprints": [
-          "3551607c39db2966d482",
-          "d75427d91328ccb312c5"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "雷峰网",
-            "title": "碳硅道统｜全维推演（21）体系自勘：反身性审查——允许尺子量出握尺人的瑕疵",
-            "url": "https://www.leiphone.com/category/industrynews/vM1473XbrzZ2MA9a.html",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "The Washington Post on X",
-            "title": "The Washington Post：Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center f",
-            "url": "https://x.com/washingtonpost/status/2133457195543019722",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "原始材料",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "32bf87167845f58280aa",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-17T07:41:59+00:00",
-        "lastSeenAt": "2026-12-17T07:41:59+00:00",
-        "lastPublishedAt": "2026-12-17T08:21:36+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 4,
-    "reconfirmations": 0,
+    "newEvents": 1,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 4,
+    "observedEvents": 2,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -63936,15 +62611,16 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-21",
-      "generatedAt": "2026-12-20T16:48:11+00:00",
+      "generatedAt": "2026-12-20T18:35:48+00:00",
       "runStatus": "rules-only",
-      "changeCount": 4,
-      "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 5,
+      "executiveSummary": "本期有 1 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-ac98c4e0d5b09bd70f03",
         "evt-357dc1220e43956327fc",
         "evt-ea44b652f2330d38fe46",
-        "evt-db82a9a8765b65fd4fd6"
+        "evt-db82a9a8765b65fd4fd6",
+        "evt-b5e8679a9e0c55b06630"
       ],
       "eventStates": [
         {
@@ -63962,15 +62638,19 @@
         {
           "eventId": "evt-db82a9a8765b65fd4fd6",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-b5e8679a9e0c55b06630",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 0,
-      "candidateTotal": 4,
+      "candidateTotal": 5,
       "auxiliaryLeadTotal": 0,
       "rejectedTotal": 0,
       "eventSummary": {
-        "newEvents": 4,
-        "reconfirmations": 0,
+        "newEvents": 5,
+        "reconfirmations": 1,
         "updates": 0,
         "corrections": 0,
         "possibleConflicts": 0,
@@ -63979,12 +62659,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 4,
-    "eligibleCandidateCount": 4,
+    "candidateCount": 2,
+    "eligibleCandidateCount": 2,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 4,
-    "supportingEvidenceCount": 4,
+    "evidenceCount": 2,
+    "supportingEvidenceCount": 2,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -64026,7 +62706,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-20T16:48:11+00:00",
+    "generatedAt": "2026-12-20T18:35:48+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
