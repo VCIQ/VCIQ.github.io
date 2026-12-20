@@ -40,7 +40,7 @@ import {
   investorEvidenceRecords,
 } from "@/lib/innovation-investor-research";
 import { excludeDisplayedHomepageEvents, homepageMaterialUrl } from "@/lib/homepage-event-identity";
-import { projectBusinessArchive } from "@/lib/business-archive-projection";
+import { projectBusinessArchiveWithRetention } from "@/lib/business-archive-projection";
 import { mergePriorityCandidates } from "@/lib/priority-intelligence";
 import { isReviewedRssArticle, parseReviewedRssFeed } from "@/lib/reviewed-rss";
 import { combinedRssItems, mergeRssChannelArticles, parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle } from "@/lib/automatic-rss";
@@ -187,7 +187,7 @@ const websiteRssFirstPaint = projectOfficialWebsiteRss(
   activeArticles, rssChannelItems.map(rssChannelItemToArticle), rssTracks, Date.parse(snapshot.generatedAt),
 );
 const businessArchiveFirstPaint = excludeDisplayedHomepageEvents(
-  projectBusinessArchive(activeArticles, rssTracks, Date.parse(snapshot.generatedAt)),
+  projectBusinessArchiveWithRetention(activeArticles, rssTracks, Date.parse(snapshot.generatedAt)),
   [...rssChannelItems.map(rssChannelItemToArticle), ...websiteRssFirstPaint],
 );
 const initialArticles: LiveIntelligenceEvent[] = mergePriorityCandidates(
