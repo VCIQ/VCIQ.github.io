@@ -204,6 +204,16 @@ REVIEWED_DOCUMENTS = {
         "eventType": "公司动态",
         "scopeNote": "据如皋市自然资源和规划局公示，霖鼎光学（江苏）有限公司于12月9日竞得如皋市R2026058工业用地，出让面积13303平方米。公示未确认交地或开工。",
     },
+    "forcepedaily": {
+        "company": "原力无限", "sector": "机器人",
+        "url": "https://news.pedaily.cn/202611/572086.shtml",
+        "parser": "pedaily", "publishedAt": "2026-11-19",
+        "name": "投资界", "platform": "专业媒体",
+        "relation": "publisher_report", "origin": "投资界",
+        "trackSlug": "track-6l9y0y",
+        "requiredBodyMarkers": ("原力无限", "数千万元", "Pre-B轮融资", "杭州资本", "AtomBrain"),
+        "scopeNote": "仅指媒体报道的Pre-B轮融资，不推定交割日期或累计融资。",
+    },
     "houmopedaily": {
         "company": "后摩智能", "sector": "半导体",
         "url": "https://news.pedaily.cn/202611/571313.shtml",

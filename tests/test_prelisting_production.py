@@ -36,8 +36,8 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 47)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 46)
+        self.assertEqual(len(self.specs), 48)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 47)
         self.assertEqual(len({s["company"] for s in self.specs}), 41)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
@@ -337,7 +337,12 @@ class ProductionTests(unittest.TestCase):
         oschina = ('<h1>开源中国完成D轮融资</h1><div class="article_resource">'
                    '2026-12-07 14:38:15 分钟 2 阅读需 353 字数</div>'
                    '<div class="article_container">' + oschina_body * 4 + '</div>')
+        force_body = "原力无限宣布完成数千万元Pre-B轮融资，由杭州资本独家投资，资金用于AtomBrain研发。"
+        force = ('<meta property="article:published_time" content="2026-11-19T10:59:00+08:00">'
+                 '<h1 class="newstitle">原力无限（INFIFORCE）完成数千万元Pre-B轮融资，三个月连融四轮</h1>'
+                 '<div class="news-content">' + force_body * 4 + '</div>')
         for kind, html, stamp, invalid, expiry in (
+            ("forcepedaily", force, "2026-11-19", force.replace("杭州资本", "其他机构"), date(2027, 1, 4)),
             ("houmopedaily", houmo, "2026-11-04", houmo.replace("B轮融资", "C轮融资"), date(2026, 12, 20)),
             ("oschinachinaventure", oschina, "2026-12-07", oschina.replace("学大教育", "其他机构"), date(2027, 1, 22)),
         ):
