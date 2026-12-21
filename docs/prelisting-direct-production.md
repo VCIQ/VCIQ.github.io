@@ -1,8 +1,8 @@
 # Direct collection for the 42-company watchlist
 
-`config/prelisting_direct_sources.json` enables 47 reviewed
+`config/prelisting_direct_sources.json` enables 48 reviewed
 direct routes without adding companies to the independent 104-company
-profile registry. Forty-six routes can yield dated news articles. DeepSeek's
+profile registry. Forty-seven routes can yield dated news articles. DeepSeek's
 explicitly dated changelog sections remain a separate receipt type.
 
 The `prelisting` group is part of the existing full, news and company crawler
@@ -84,7 +84,7 @@ explicitly disabling a source still removes its generated records.
 
 ## Exact reviewed publisher documents
 
-Thirty-one time-limited document routes for thirty companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
+Thirty-two time-limited document routes for thirty-one companies use the same crawler transaction. They read only the already-reviewed fixed HTTPS URLs,
 check robots rules before fetching the document, require the original headline,
 explicit publication date, scoped body and source markers, and stop requesting
 when the existing 45-day window ends. The government portal repost, investor participant report, professional-media
@@ -144,6 +144,8 @@ They do not generate financing or Gold events.
   table. Last eligible day is Jan 24, 2027. Do not count a city mirror twice.
 
 辉羲智能: only the HUIXI-AI/RhinoForge v1.3.0 release page is eligible. Check the exact repository, tag, publication time, visible date and source revision. This covers a source update only, independent of any controller shipments. No asset downloads or runtime distribution.
+
+The 原力无限 (INFIFORCE) route binds the [投资界 report](https://news.pedaily.cn/202611/572086.shtml) dated 2026-11-19. It reports a Pre-B round led by 杭州资本 (stated as the sole investor), not the previous October funding or a cumulative amount. The [robotics industry alliance report](https://www.cdra.com.cn/news/66233) is editorial corroboration, not an independently confirmed closing date. 2026-12-21 read-only Mac evidence: robots allowed, HTTP 200 text/html, source-specific title/date and all five body markers verified by the existing parser. The approved window ends on 2027-01-03. Grade C/corroboration; no new financing-ledger or Gold record.
 
 ### Research, signing, technical exchange and operating-site reports
 

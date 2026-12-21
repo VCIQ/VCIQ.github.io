@@ -12,7 +12,11 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 51)
+        self.assertEqual(len(pilot.select_evidence([])), 52)
+        force = pilot.select_evidence(["原力无限"])
+        self.assertEqual(len(force), 1)
+        self.assertEqual(force[0]["expectedDate"], "2026-11-19")
+        self.assertEqual(force[0]["url"], "https://news.pedaily.cn/202611/572086.shtml")
         self.assertEqual([row["expectedDate"] for row in pilot.select_evidence(["普莱信智能"])],
                          ["2024-05-29", "2026-12-14"])
         self.assertEqual(len(pilot.select_evidence(["亿铸科技", "九天睿芯", "零一万物"])), 6)
@@ -160,7 +164,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             {"name": "仁烁光能", "aliases": [], "newsUrls": []},
         ]})
         self.assertEqual(report["watchlistCompanies"], 42)
-        self.assertEqual(report["selectedDirectEvidenceCompanies"], 32)
+        self.assertEqual(report["selectedDirectEvidenceCompanies"], 33)
         self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
 
     def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
