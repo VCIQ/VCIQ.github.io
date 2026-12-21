@@ -1,0 +1,29 @@
+build	Bind the exported independent company index	﻿2026-12-21T04:47:39.7975594Z ##[group]Run set -euo pipefail
+build	Bind the exported independent company index	2026-12-21T04:47:39.7975931Z ^[[36;1mset -euo pipefail^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7976239Z ^[[36;1mindex=out/data/prelisting_independent_index.json^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7976887Z ^[[36;1msha=''^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7977222Z ^[[36;1m# The export guard removes stale or invalid indexes (for example^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7977700Z ^[[36;1m# when a row expires between crawl and build). Do not replace the^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7978159Z ^[[36;1m# last good main deployment with an artifact missing this index.^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7978561Z ^[[36;1mif [ -e "$index" ] || [ -L "$index" ]; then^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7978895Z ^[[36;1m  test -f "$index" && test ! -L "$index"^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7979278Z ^[[36;1m  cmp public/data/prelisting_independent_index.json "$index"^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7979686Z ^[[36;1m  sha=$(sha256sum "$index" | cut -d ' ' -f 1)^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7979998Z ^[[36;1m  [[ "$sha" =~ ^[0-9a-f]{64}$ ]]^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7980474Z ^[[36;1melif [ "${VCIQ_PRELISTING_INDEX_REQUIRED:?missing index publication policy}" = "true" ]; then^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7981381Z ^[[36;1m  echo "::error::Required independent company index is absent from the Pages artifact; retain the last good deployment and wait for a current validated index."^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7982253Z ^[[36;1m  exit 1^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7982453Z ^[[36;1mfi^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.7982722Z ^[[36;1mecho "company_index_sha256=$sha" >> "$GITHUB_OUTPUT"^[[0m
+build	Bind the exported independent company index	2026-12-21T04:47:39.8017633Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Bind the exported independent company index	2026-12-21T04:47:39.8017982Z env:
+build	Bind the exported independent company index	2026-12-21T04:47:39.8018262Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Bind the exported independent company index	2026-12-21T04:47:39.8018703Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+build	Bind the exported independent company index	2026-12-21T04:47:39.8019154Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Bind the exported independent company index	2026-12-21T04:47:39.8019552Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Bind the exported independent company index	2026-12-21T04:47:39.8019955Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+build	Bind the exported independent company index	2026-12-21T04:47:39.8020359Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+build	Bind the exported independent company index	2026-12-21T04:47:39.8020717Z   VCIQ_PRELISTING_INDEX_REQUIRED: true
+build	Bind the exported independent company index	2026-12-21T04:47:39.8020990Z ##[endgroup]
+build	Bind the exported independent company index	2026-12-21T04:47:39.8094967Z ##[error]Required independent company index is absent from the Pages artifact; retain the last good deployment and wait for a current validated index.
+build	Bind the exported independent company index	2026-12-21T04:47:39.8103409Z ##[error]Process completed with exit code 1.
