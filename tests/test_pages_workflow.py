@@ -215,7 +215,10 @@ class PagesWorkflowTests(unittest.TestCase):
         build = self.workflow.split("      - name: Bind the exported independent company index\n", 1)[1].split("\n      - name:", 1)[0]
         deploy = self.workflow.split("      - name: Verify the deployed independent company index\n", 1)[1].split("\n      - name:", 1)[0]
         self.assertIn("if: github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != ''", deploy)
-        self.assertIn("continue-on-error: true", deploy)
+        self.assertNotIn("continue-on-error: true", deploy)
+        self.assertIn("for attempt in 1 2 3; do", deploy)
+        self.assertIn("exit 1", deploy)
+        self.assertIn("vars.VCIQ_PRELISTING_INDEX_PUBLISH != 'false'", build)
         self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', deploy)
         self.assertIn('--expected-commit "$GITHUB_SHA" --expected-index "$index"', deploy)
         self.assertIn('EXPECTED_INDEX_SHA256: ${{ needs.build.outputs.company_index_sha256 }}', deploy)
@@ -232,18 +235,29 @@ class PagesWorkflowTests(unittest.TestCase):
             tracked.write_bytes(b"checked-index")
             output = root / "outputs"
             env = dict(os.environ, GITHUB_OUTPUT=str(output))
-            def run():
+            def run(required):
                 output.unlink(missing_ok=True)
-                return subprocess.run(["bash", "-c", shell], cwd=root, env=env,
+                return subprocess.run(["bash", "-c", shell], cwd=root,
+                                      env=dict(env, VCIQ_PRELISTING_INDEX_REQUIRED=required),
                                       capture_output=True, text=True, timeout=15)
-            self.assertEqual(run().returncode, 0)
+            # A missing (guard-omitted) required index may not publish.
+            missing = run("true")
+            self.assertNotEqual(missing.returncode, 0)
+            self.assertIn("Required independent company index is absent", missing.stdout)
+            self.assertFalse(output.exists())
+            # Preserve the explicit rollback/non-main path.
+            self.assertEqual(run("false").returncode, 0)
             self.assertEqual(output.read_text(), "company_index_sha256=\n")
             exported.write_bytes(tracked.read_bytes())
-            self.assertEqual(run().returncode, 0)
+            self.assertEqual(run("true").returncode, 0)
             self.assertEqual(output.read_text(),
                 "company_index_sha256=" + hashlib.sha256(tracked.read_bytes()).hexdigest() + "\n")
             exported.write_bytes(b"other-index")
-            self.assertNotEqual(run().returncode, 0)
+            self.assertNotEqual(run("true").returncode, 0)
+            self.assertFalse(output.exists())
+            exported.unlink()
+            exported.symlink_to(tracked)
+            self.assertNotEqual(run("true").returncode, 0)
             self.assertFalse(output.exists())
 
     def test_tracking_hash_mismatch_exposes_only_safe_short_hashes(self):
