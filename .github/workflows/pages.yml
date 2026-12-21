@@ -218,17 +218,25 @@ jobs:
         id: company_index_artifact
         if: steps.publication_readiness.outputs.ready == 'true'
         shell: bash
+        env:
+          # Match the existing main-only index publication switch. Explicit
+          # false remains the rollback path; an unset value is enabled.
+          VCIQ_PRELISTING_INDEX_REQUIRED: ${{ github.ref == 'refs/heads/main' && vars.VCIQ_PRELISTING_INDEX_PUBLISH != 'false' && 'true' || 'false' }}
         run: |
           set -euo pipefail
           index=out/data/prelisting_independent_index.json
           sha=''
-          # A stale/invalid index may have been omitted by the export guard.
-          # Only a file actually included in the artifact merits acceptance.
+          # The export guard removes stale or invalid indexes (for example
+          # when a row expires between crawl and build). Do not replace the
+          # last good main deployment with an artifact missing this index.
           if [ -e "$index" ] || [ -L "$index" ]; then
             test -f "$index" && test ! -L "$index"
             cmp public/data/prelisting_independent_index.json "$index"
             sha=$(sha256sum "$index" | cut -d ' ' -f 1)
             [[ "$sha" =~ ^[0-9a-f]{64}$ ]]
+          elif [ "${VCIQ_PRELISTING_INDEX_REQUIRED:?missing index publication policy}" = "true" ]; then
+            echo "::error::Required independent company index is absent from the Pages artifact; retain the last good deployment and wait for a current validated index."
+            exit 1
           fi
           echo "company_index_sha256=$sha" >> "$GITHUB_OUTPUT"
       - name: Build deploy-time lineage and health
@@ -379,9 +387,9 @@ jobs:
       - name: Verify the deployed independent company index
         id: company_index_acceptance
         if: github.ref == 'refs/heads/main' && needs.build.outputs.company_index_sha256 != ''
-        # The artifact is already deployed. Report an independent acceptance
-        # failure without blocking the existing observation/research chain.
-        continue-on-error: true
+        # The artifact is already deployed; a failed public acceptance must
+        # be visible as a failed job. The existing observation callback still
+        # runs after successful deploy-pages and records the terminal result.
         shell: bash
         env:
           EXPECTED_INDEX_SHA256: ${{ needs.build.outputs.company_index_sha256 }}
@@ -395,13 +403,18 @@ jobs:
           umask 077
           receipt=$(mktemp "$RUNNER_TEMP/prelisting-index-acceptance.XXXXXXXX.json")
           trap 'rm -f "$receipt"' EXIT
-          if python -m tools.verify_prelisting_company_display \
-              --expected-commit "$GITHUB_SHA" --expected-index "$index" --output "$receipt"; then
-            echo "verified=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::error::Independent company index public acceptance did not pass; ordinary deployment is unchanged."
-            exit 1
-          fi
+          for attempt in 1 2 3; do
+            if python -m tools.verify_prelisting_company_display \
+                --expected-commit "$GITHUB_SHA" --expected-index "$index" --output "$receipt"; then
+              echo "verified=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::Independent company index public acceptance failed after bounded retries."
+          exit 1
       - name: Continue to Research Agent after terminal publication
         if: github.event_name == 'workflow_dispatch' && inputs.run_research_after_deploy == true && (needs.build.outputs.candidate_ledger_sha256 == '' || steps.publication_acceptance.outputs.verified == 'true')
         env:
