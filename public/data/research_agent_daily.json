@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T20:48:38+00:00",
+  "generatedAt": "2026-12-22T22:34:58+00:00",
   "asOfDate": "2026-12-23",
-  "runStatus": "rules-only",
+  "runStatus": "no-material-change",
   "reviewStatus": "automated_unreviewed",
   "baselineSource": "snapshot",
   "model": {
@@ -14,27 +14,23 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 5,
-    "total": 2,
-    "byDataset": {
-      "track": 1,
-      "intelligenceEvent": 1
-    },
+    "totalDetected": 1,
+    "total": 0,
+    "byDataset": {},
     "byChangeType": {
-      "external_event": 4,
-      "source_refresh": 1
+      "data_maintenance": 1
     },
-    "externalCandidates": 4,
+    "externalCandidates": 0,
     "qualityRejected": 0,
     "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
-    "highestImportance": 82,
+    "highestImportance": 0,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 1,
-    "auxiliaryLeadTotal": 1,
+    "candidateTotal": 0,
+    "auxiliaryLeadTotal": 0,
     "rejectedTotal": 0,
-    "newEvents": 2,
-    "reconfirmations": 2,
+    "newEvents": 0,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
@@ -43,590 +39,18 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
-    "keyDevelopments": [
-      {
-        "title": "待复核｜AI安全 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "AI安全"
-        ],
-        "evidenceIds": [
-          "E003"
-        ]
-      },
-      {
-        "title": "待复核｜新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses"
-        ],
-        "evidenceIds": [
-          "E004"
-        ]
-      }
-    ],
+    "executiveSummary": "本轮未检测到新的外部事实候选。",
+    "keyDevelopments": [],
     "thesisUpdates": [],
-    "watchlist": [
-      {
-        "item": "复核高优先级变化的原始信源",
-        "reason": "请核对原始证据是否完整支持对应字段。",
-        "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
-        "evidenceIds": [
-          "E003"
-        ]
-      }
-    ],
+    "watchlist": [],
     "risks": [],
-    "methodologyNote": "依照本地规则整理。仅整理有来源的变化。"
+    "methodologyNote": "结构化变化检查；本期无材料变化。未执行生成式研判。"
   },
-  "changes": [
-    {
-      "id": "chg-9c6c94829b2adce98c42",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "ai-2",
-      "entityName": "AI安全",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "AI安全 的 latestEvents 发生变化。",
-      "importance": 82,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-2cf39cc1fb76ce75",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-22",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "又到了《麻省理工科技评论》一年一度盘点最糟糕技术的时候。过去一年，科技界闹出了哪些笑话，惹出了哪些麻烦，又有哪些技术走上了歧途？",
-            "title": "2026年“最失败的六大技术”，AI越狱、致命基因编辑、“无脑克隆人”等上榜",
-            "url": "https://www.mittrchina.com/news/detail/17430"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-0bcdf2aa3f138583",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "New practice pairs ransomware and data breach incident communications with AI-era preparedness, guidance on public statements about AI involvement and monitoring of what AI assistants say about a breach MIAMI, Dec. 22, 2026 /PRNewswire/ -- 5W, the PR, creative and AI Visibility agency,...",
-            "title": "5W Launches Dedicated Cyber and AI Incident Communications Practice as AI-Powered and Agentic Cyberattacks Strain Response Teams",
-            "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-df10d1186c9a9ff4",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "RIYADH, Saudi Arabia, Dec. 22, 2026 /PRNewswire/ -- Saudi fleet technology company Rooya announces its collaboration with The Coca-Cola Bottling Company of Saudi Arabia (CCBCSA) to support safer, more efficient fleet operations. Rooya's platform combines AI-enabled cameras, driver...",
-            "title": "Rooya collaborates with The Coca-Cola Bottling Company of Saudi Arabia to enhance fleet safety with AI-powered video telematics",
-            "url": "https://www.prnewswire.com/news-releases/rooya-collaborates-with-the-coca-cola-bottling-company-of-saudi-arabia-to-enhance-fleet-safety-with-ai-powered-video-telematics-302972950.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-7fea038e33f5f18e",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "I got my hands on Meta’s latest AI device, and I’m not living a charmed life.",
-            "title": "Meta Muse Charm Review: The AI Agent Device You Knew You Didn’t Need",
-            "url": "https://www.cnet.com/tech/services-and-software/meta-ai-muse-charm-review"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-e547a20b80a30971",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "The new feature will share data collected by Muse AI with advertisers starting in March 2027.",
-            "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
-            "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-the-verge-cc1108cc3182595c",
-            "importance": 76,
-            "name": "The Verge",
-            "platformName": "The Verge",
-            "publishedAt": "2026-12-22",
-            "sourceName": "The Verge",
-            "sourceRole": "corroboration",
-            "summary": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both parties are on the same page […]",
-            "title": "Meta Muses can now talk to each other",
-            "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-2cf39cc1fb76ce75",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-22",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "又到了《麻省理工科技评论》一年一度盘点最糟糕技术的时候。过去一年，科技界闹出了哪些笑话，惹出了哪些麻烦，又有哪些技术走上了歧途？",
-            "title": "2026年“最失败的六大技术”，AI越狱、致命基因编辑、“无脑克隆人”等上榜",
-            "url": "https://www.mittrchina.com/news/detail/17430"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-0bcdf2aa3f138583",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "New practice pairs ransomware and data breach incident communications with AI-era preparedness, guidance on public statements about AI involvement and monitoring of what AI assistants say about a breach MIAMI, Dec. 22, 2026 /PRNewswire/ -- 5W, the PR, creative and AI Visibility agency,...",
-            "title": "5W Launches Dedicated Cyber and AI Incident Communications Practice as AI-Powered and Agentic Cyberattacks Strain Response Teams",
-            "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-88cf135160c5615c",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 22, 2026 /PRNewswire/ --...",
-            "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-            "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-df10d1186c9a9ff4",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "RIYADH, Saudi Arabia, Dec. 22, 2026 /PRNewswire/ -- Saudi fleet technology company Rooya announces its collaboration with The Coca-Cola Bottling Company of Saudi Arabia (CCBCSA) to support safer, more efficient fleet operations. Rooya's platform combines AI-enabled cameras, driver...",
-            "title": "Rooya collaborates with The Coca-Cola Bottling Company of Saudi Arabia to enhance fleet safety with AI-powered video telematics",
-            "url": "https://www.prnewswire.com/news-releases/rooya-collaborates-with-the-coca-cola-bottling-company-of-saudi-arabia-to-enhance-fleet-safety-with-ai-powered-video-telematics-302972950.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-7fea038e33f5f18e",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "I got my hands on Meta’s latest AI device, and I’m not living a charmed life.",
-            "title": "Meta Muse Charm Review: The AI Agent Device You Knew You Didn’t Need",
-            "url": "https://www.cnet.com/tech/services-and-software/meta-ai-muse-charm-review"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-e547a20b80a30971",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "The new feature will share data collected by Muse AI with advertisers starting in March 2027.",
-            "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
-            "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-2cf39cc1fb76ce75",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-22",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "又到了《麻省理工科技评论》一年一度盘点最糟糕技术的时候。过去一年，科技界闹出了哪些笑话，惹出了哪些麻烦，又有哪些技术走上了歧途？",
-              "title": "2026年“最失败的六大技术”，AI越狱、致命基因编辑、“无脑克隆人”等上榜",
-              "url": "https://www.mittrchina.com/news/detail/17430"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-0bcdf2aa3f138583",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "New practice pairs ransomware and data breach incident communications with AI-era preparedness, guidance on public statements about AI involvement and monitoring of what AI assistants say about a breach MIAMI, Dec. 22, 2026 /PRNewswire/ -- 5W, the PR, creative and AI Visibility agency,...",
-              "title": "5W Launches Dedicated Cyber and AI Incident Communications Practice as AI-Powered and Agentic Cyberattacks Strain Response Teams",
-              "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-df10d1186c9a9ff4",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "RIYADH, Saudi Arabia, Dec. 22, 2026 /PRNewswire/ -- Saudi fleet technology company Rooya announces its collaboration with The Coca-Cola Bottling Company of Saudi Arabia (CCBCSA) to support safer, more efficient fleet operations. Rooya's platform combines AI-enabled cameras, driver...",
-              "title": "Rooya collaborates with The Coca-Cola Bottling Company of Saudi Arabia to enhance fleet safety with AI-powered video telematics",
-              "url": "https://www.prnewswire.com/news-releases/rooya-collaborates-with-the-coca-cola-bottling-company-of-saudi-arabia-to-enhance-fleet-safety-with-ai-powered-video-telematics-302972950.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-7fea038e33f5f18e",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "I got my hands on Meta’s latest AI device, and I’m not living a charmed life.",
-              "title": "Meta Muse Charm Review: The AI Agent Device You Knew You Didn’t Need",
-              "url": "https://www.cnet.com/tech/services-and-software/meta-ai-muse-charm-review"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-e547a20b80a30971",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "The new feature will share data collected by Muse AI with advertisers starting in March 2027.",
-              "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
-              "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-the-verge-cc1108cc3182595c",
-              "importance": 76,
-              "name": "The Verge",
-              "platformName": "The Verge",
-              "publishedAt": "2026-12-22",
-              "sourceName": "The Verge",
-              "sourceRole": "corroboration",
-              "summary": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both parties are on the same page […]",
-              "title": "Meta Muses can now talk to each other",
-              "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-2cf39cc1fb76ce75",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-22",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "又到了《麻省理工科技评论》一年一度盘点最糟糕技术的时候。过去一年，科技界闹出了哪些笑话，惹出了哪些麻烦，又有哪些技术走上了歧途？",
-              "title": "2026年“最失败的六大技术”，AI越狱、致命基因编辑、“无脑克隆人”等上榜",
-              "url": "https://www.mittrchina.com/news/detail/17430"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-0bcdf2aa3f138583",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "New practice pairs ransomware and data breach incident communications with AI-era preparedness, guidance on public statements about AI involvement and monitoring of what AI assistants say about a breach MIAMI, Dec. 22, 2026 /PRNewswire/ -- 5W, the PR, creative and AI Visibility agency,...",
-              "title": "5W Launches Dedicated Cyber and AI Incident Communications Practice as AI-Powered and Agentic Cyberattacks Strain Response Teams",
-              "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-88cf135160c5615c",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 22, 2026 /PRNewswire/ --...",
-              "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-              "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-df10d1186c9a9ff4",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "RIYADH, Saudi Arabia, Dec. 22, 2026 /PRNewswire/ -- Saudi fleet technology company Rooya announces its collaboration with The Coca-Cola Bottling Company of Saudi Arabia (CCBCSA) to support safer, more efficient fleet operations. Rooya's platform combines AI-enabled cameras, driver...",
-              "title": "Rooya collaborates with The Coca-Cola Bottling Company of Saudi Arabia to enhance fleet safety with AI-powered video telematics",
-              "url": "https://www.prnewswire.com/news-releases/rooya-collaborates-with-the-coca-cola-bottling-company-of-saudi-arabia-to-enhance-fleet-safety-with-ai-powered-video-telematics-302972950.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-7fea038e33f5f18e",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "I got my hands on Meta’s latest AI device, and I’m not living a charmed life.",
-              "title": "Meta Muse Charm Review: The AI Agent Device You Knew You Didn’t Need",
-              "url": "https://www.cnet.com/tech/services-and-software/meta-ai-muse-charm-review"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-e547a20b80a30971",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "The new feature will share data collected by Muse AI with advertisers starting in March 2027.",
-              "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
-              "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E003"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E003"
-      ],
-      "supportingEvidenceIds": [
-        "E003"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-063ec7612c5cfd7c24c1"
-      ],
-      "eventLifecycles": {
-        "evt-063ec7612c5cfd7c24c1": "first_seen"
-      },
-      "eventId": "evt-063ec7612c5cfd7c24c1",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T20:48:38+00:00",
-      "lastSeenAt": "2026-12-22T20:48:38+00:00"
-    },
-    {
-      "id": "chg-8aaabc3422246caa792e",
-      "dataset": "intelligenceEvent",
-      "entityType": "高价值情报事件",
-      "entityId": "intelligence-event-f035d6148af25152d3",
-      "entityName": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-      "action": "added",
-      "changedFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "summary": "新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
-      "importance": 82,
-      "before": null,
-      "after": {
-        "publishedAt": "2026-12-22",
-        "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 2…",
-        "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses"
-      },
-      "changeType": "external_event",
-      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": "2026-12-22",
-          "evidenceIds": [
-            "E004"
-          ]
-        },
-        {
-          "field": "summary",
-          "before": null,
-          "after": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 2…",
-          "evidenceIds": [
-            "E004"
-          ]
-        },
-        {
-          "field": "title",
-          "before": null,
-          "after": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-          "evidenceIds": [
-            "E004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E004"
-      ],
-      "supportingEvidenceIds": [
-        "E004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-5b52a85392de329905ba"
-      ],
-      "eventLifecycles": {
-        "evt-5b52a85392de329905ba": "first_seen"
-      },
-      "eventId": "evt-5b52a85392de329905ba",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T20:48:38+00:00",
-      "lastSeenAt": "2026-12-22T20:48:38+00:00"
-    }
-  ],
-  "evidence": [
-    {
-      "id": "E003",
-      "changeId": "chg-9c6c94829b2adce98c42",
-      "entityName": "AI安全",
-      "claim": "AI安全 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "PR Newswire Consumer Technology",
-      "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-      "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "媒体报道",
-      "platformName": "新闻稿",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T20:48:38+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E004",
-      "changeId": "chg-8aaabc3422246caa792e",
-      "entityName": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-      "claim": "新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "PR Newswire Consumer Technology",
-      "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
-      "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "B",
-      "platformName": "新闻稿",
-      "sourceRole": "primary",
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T20:48:38+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    }
-  ],
+  "changes": [],
+  "evidence": [],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-22T20:48:38+00:00",
+    "generatedAt": "2026-12-22T22:34:58+00:00",
     "retentionDays": 180,
     "events": {
       "evt-5b52a85392de329905ba": {
@@ -38854,13 +38278,13 @@
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 2,
-    "reconfirmations": 2,
+    "newEvents": 0,
+    "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 4,
+    "observedEvents": 0,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -64020,10 +63444,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-23",
-      "generatedAt": "2026-12-22T20:48:38+00:00",
-      "runStatus": "rules-only",
+      "generatedAt": "2026-12-22T22:34:58+00:00",
+      "runStatus": "no-material-change",
       "changeCount": 26,
-      "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "executiveSummary": "本轮未检测到新的外部事实候选。",
       "eventIds": [
         "evt-c121cd3e662d21654848",
         "evt-49f9a937bde88907868b",
@@ -64173,12 +63597,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 4,
-    "eligibleCandidateCount": 4,
+    "candidateCount": 0,
+    "eligibleCandidateCount": 0,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 4,
-    "supportingEvidenceCount": 4,
+    "evidenceCount": 0,
+    "supportingEvidenceCount": 0,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -64220,7 +63644,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-22T20:48:38+00:00",
+    "generatedAt": "2026-12-22T22:34:58+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
