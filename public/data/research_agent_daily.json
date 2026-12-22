@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:03:53+00:00",
+  "generatedAt": "2026-12-22T20:48:38+00:00",
   "asOfDate": "2026-12-23",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,29 +14,28 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 12,
-    "total": 9,
+    "totalDetected": 5,
+    "total": 2,
     "byDataset": {
-      "track": 5,
-      "technology": 1,
-      "intelligenceEvent": 3
+      "track": 1,
+      "intelligenceEvent": 1
     },
     "byChangeType": {
-      "external_event": 9,
-      "data_maintenance": 3
+      "external_event": 4,
+      "source_refresh": 1
     },
-    "externalCandidates": 9,
+    "externalCandidates": 4,
     "qualityRejected": 0,
-    "maintenanceExcluded": 3,
+    "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
-    "highestImportance": 81,
-    "verifiedChangeTotal": 3,
-    "candidateTotal": 3,
-    "auxiliaryLeadTotal": 3,
+    "highestImportance": 82,
+    "verifiedChangeTotal": 0,
+    "candidateTotal": 1,
+    "auxiliaryLeadTotal": 1,
     "rejectedTotal": 0,
-    "newEvents": 8,
-    "reconfirmations": 0,
-    "updates": 1,
+    "newEvents": 2,
+    "reconfirmations": 2,
+    "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0
@@ -44,103 +43,30 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 9 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
     "keyDevelopments": [
       {
-        "title": "待复核｜可控核聚变 的 latestEvents 发生变化。",
+        "title": "待复核｜AI安全 的 latestEvents 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
         "importance": 4,
         "confidence": "low",
         "entities": [
-          "可控核聚变"
-        ],
-        "evidenceIds": [
-          "E001"
-        ]
-      },
-      {
-        "title": "待复核｜Claude 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "Claude"
-        ],
-        "evidenceIds": [
-          "E002"
-        ]
-      },
-      {
-        "title": "待复核｜新增高价值情报事件记录：Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at"
+          "AI安全"
         ],
         "evidenceIds": [
           "E003"
         ]
       },
       {
-        "title": "待复核｜新增高价值情报事件记录：Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…。",
+        "title": "待复核｜新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
         "importance": 4,
         "confidence": "low",
         "entities": [
-          "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…"
+          "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses"
         ],
         "evidenceIds": [
           "E004"
-        ]
-      },
-      {
-        "title": "待复核｜新增高价值情报事件记录：Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau"
-        ],
-        "evidenceIds": [
-          "E005"
-        ]
-      },
-      {
-        "title": "待复核｜新材料 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "新材料"
-        ],
-        "evidenceIds": [
-          "E006"
-        ]
-      },
-      {
-        "title": "待复核｜拟上市重点企业 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "拟上市重点企业"
-        ],
-        "evidenceIds": [
-          "E007"
-        ]
-      },
-      {
-        "title": "待复核｜AI网络通信 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "AI网络通信"
-        ],
-        "evidenceIds": [
-          "E008",
-          "E009"
         ]
       }
     ],
@@ -151,7 +77,7 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E001"
+          "E003"
         ]
       }
     ],
@@ -160,2262 +86,7 @@
   },
   "changes": [
     {
-      "id": "chg-54c6f7fac20352ef5222",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "fusion",
-      "entityName": "可控核聚变",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "可控核聚变 的 latestEvents 发生变化。",
-      "importance": 81,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "figure-7b13aa6bff3fd769",
-            "importance": 82,
-            "name": "Figure AI",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Figure AI",
-            "sourceRole": "corroboration",
-            "summary": "Today we're introducing The Loop, the largest research facility of its kind dedicated to studying real-world reinforcement learning at fleet scale.",
-            "title": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
-            "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-ee72eae1a5dc2e51",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-22",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "12月15日，由慧聪物联网、慧聪安防网、慧聪电子网联合主办的“智联万物·韧性生长——2026物联网产业大会暨第23届慧聪品牌盛会”在深圳龙华希尔顿逸林酒店隆重举行。 来自物联网、安防、人工智能、半导体、智能家居、电子元器件等领域的行业协会领导、企业领袖、技术专家及产业链上下游代表齐聚一堂，围绕AI大模型落地、端侧AI、供应链协同与全球化发展等热点议题展开交流。二十三载同行，二十三届积淀。从安防产业的专业交流，到如今覆盖视频物联、AIoT、智能家居、半导体与电子元器件的全产业链盛会，慧聪品牌盛会始终与行业发展同频共振。 致辞启幕：二十三载同行，共话产业新未来 慧聪物联网、慧聪电子网总经理余素玉作为主办方代表发表致辞。 她回顾了慧聪品牌盛会二十三年来的发展历程，并表示慧聪将继续发挥产业媒体与资源连接平台的作用，推动行业交流、品牌传播与供需合作，让更多优秀企业被看见，让创新产品找到应用场景。 广东省物联网协会秘书长曾明 从行业发展与产业协同的角度发表致辞，强调物联网产业从连接走向智能，需要技术创新与应用场景深度融合，更需要产业链各方开放合作、协同发展。 深圳市半导体行业协会常务副秘书长寿爱华",
-            "title": "智联万物，韧性生长——2026物联网产业大会暨第23届慧聪品牌盛会圆满落幕",
-            "url": "https://www.leiphone.com/category/industrynews/eGql6nJLuvT9y92D.html"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-dc1ac3380f4d5768",
-            "importance": 85,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Developed in Taiwan Achieves a New Milestone SAN FRANCISCO, Dec. 22, 2026 /PRNewswire/ -- AhP-Tech Inc. (AhP-Tech), a premier provider of quantum computing cloud platforms, announced its substantial achievements. Highlighting major breakthroughs in quantum cybersecurity and quantum...",
-            "title": "AhP-Tech's Quantum Computing Cloud Platform Hits Substantial Breakthroughs",
-            "url": "https://www.prnewswire.com/news-releases/ahp-techs-quantum-computing-cloud-platform-hits-substantial-breakthroughs-302973734.html"
-          },
-          {
-            "eventType": "并购",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-26e8866bd2454e83",
-            "importance": 89,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Arctic Wolf has signed a definitive agreement to acquire RAD Security, in a move the cyber security vendor said will help organizations strengthen security around their AI initiatives. The acquisition will expand Arctic Wolf’s Aurora Superintelligence Platform to include new security capabilities that cover enterprise AI deployments as the technology continues to be embraced at speed. Headquartered in San Francisco, RAD Security specializes in AI usage control, offering solutions to help busines",
-            "title": "Arctic Wolf to acquire RAD Security to bolster enterprise AI protection",
-            "url": "https://www.itpro.com/business/acquisition/arctic-wolf-to-acquire-rad-security-to-bolster-enterprise-ai-protection"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-source-source-openai-bc1a61aec959b957",
-            "importance": 82,
-            "name": "OpenAI 官方来源",
-            "platformName": "用户媒体来源",
-            "publishedAt": "2026-12-22",
-            "sourceName": "OpenAI 官方来源",
-            "sourceRole": "corroboration",
-            "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
-            "title": "Introducing ChatGPT",
-            "url": "https://openai.com/index/chatgpt"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "figure-7b13aa6bff3fd769",
-            "importance": 82,
-            "name": "Figure AI",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Figure AI",
-            "sourceRole": "corroboration",
-            "summary": "Today we're introducing The Loop, the largest research facility of its kind dedicated to studying real-world reinforcement learning at fleet scale.",
-            "title": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
-            "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-dc1ac3380f4d5768",
-            "importance": 85,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-22",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Developed in Taiwan Achieves a New Milestone SAN FRANCISCO, Dec. 22, 2026 /PRNewswire/ -- AhP-Tech Inc. (AhP-Tech), a premier provider of quantum computing cloud platforms, announced its substantial achievements. Highlighting major breakthroughs in quantum cybersecurity and quantum...",
-            "title": "AhP-Tech's Quantum Computing Cloud Platform Hits Substantial Breakthroughs",
-            "url": "https://www.prnewswire.com/news-releases/ahp-techs-quantum-computing-cloud-platform-hits-substantial-breakthroughs-302973734.html"
-          },
-          {
-            "eventType": "并购",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-26e8866bd2454e83",
-            "importance": 89,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Arctic Wolf has signed a definitive agreement to acquire RAD Security, in a move the cyber security vendor said will help organizations strengthen security around their AI initiatives. The acquisition will expand Arctic Wolf’s Aurora Superintelligence Platform to include new security capabilities that cover enterprise AI deployments as the technology continues to be embraced at speed. Headquartered in San Francisco, RAD Security specializes in AI usage control, offering solutions to help busines",
-            "title": "Arctic Wolf to acquire RAD Security to bolster enterprise AI protection",
-            "url": "https://www.itpro.com/business/acquisition/arctic-wolf-to-acquire-rad-security-to-bolster-enterprise-ai-protection"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-source-source-openai-bc1a61aec959b957",
-            "importance": 82,
-            "name": "OpenAI 官方来源",
-            "platformName": "用户媒体来源",
-            "publishedAt": "2026-12-22",
-            "sourceName": "OpenAI 官方来源",
-            "sourceRole": "corroboration",
-            "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
-            "title": "Introducing ChatGPT",
-            "url": "https://openai.com/index/chatgpt"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "原始材料",
-            "id": "user-source-source-the-washington-post-30e854e0faa9394a",
-            "importance": 85,
-            "name": "The Washington Post on X",
-            "platformName": "X",
-            "publishedAt": "2026-12-22",
-            "sourceName": "The Washington Post on X",
-            "sourceRole": "primary",
-            "summary": "Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center for Economic and Policy Research. But even those who get paid time off are bad at taking it. https://t.co/6TKjCyAArk",
-            "title": "The Washington Post：Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center f",
-            "url": "https://x.com/washingtonpost/status/2135269129384866150"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "figure-7b13aa6bff3fd769",
-              "importance": 82,
-              "name": "Figure AI",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Figure AI",
-              "sourceRole": "corroboration",
-              "summary": "Today we're introducing The Loop, the largest research facility of its kind dedicated to studying real-world reinforcement learning at fleet scale.",
-              "title": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
-              "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-ee72eae1a5dc2e51",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-22",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "12月15日，由慧聪物联网、慧聪安防网、慧聪电子网联合主办的“智联万物·韧性生长——2026物联网产业大会暨第23届慧聪品牌盛会”在深圳龙华希尔顿逸林酒店隆重举行。 来自物联网、安防、人工智能、半导体、智能家居、电子元器件等领域的行业协会领导、企业领袖、技术专家及产业链上下游代表齐聚一堂，围绕AI大模型落地、端侧AI、供应链协同与全球化发展等热点议题展开交流。二十三载同行，二十三届积淀。从安防产业的专业交流，到如今覆盖视频物联、AIoT、智能家居、半导体与电子元器件的全产业链盛会，慧聪品牌盛会始终与行业发展同频共振。 致辞启幕：二十三载同行，共话产业新未来 慧聪物联网、慧聪电子网总经理余素玉作为主办方代表发表致辞。 她回顾了慧聪品牌盛会二十三年来的发展历程，并表示慧聪将继续发挥产业媒体与资源连接平台的作用，推动行业交流、品牌传播与供需合作，让更多优秀企业被看见，让创新产品找到应用场景。 广东省物联网协会秘书长曾明 从行业发展与产业协同的角度发表致辞，强调物联网产业从连接走向智能，需要技术创新与应用场景深度融合，更需要产业链各方开放合作、协同发展。 深圳市半导体行业协会常务副秘书长寿爱华",
-              "title": "智联万物，韧性生长——2026物联网产业大会暨第23届慧聪品牌盛会圆满落幕",
-              "url": "https://www.leiphone.com/category/industrynews/eGql6nJLuvT9y92D.html"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-dc1ac3380f4d5768",
-              "importance": 85,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Developed in Taiwan Achieves a New Milestone SAN FRANCISCO, Dec. 22, 2026 /PRNewswire/ -- AhP-Tech Inc. (AhP-Tech), a premier provider of quantum computing cloud platforms, announced its substantial achievements. Highlighting major breakthroughs in quantum cybersecurity and quantum...",
-              "title": "AhP-Tech's Quantum Computing Cloud Platform Hits Substantial Breakthroughs",
-              "url": "https://www.prnewswire.com/news-releases/ahp-techs-quantum-computing-cloud-platform-hits-substantial-breakthroughs-302973734.html"
-            },
-            {
-              "eventType": "并购",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-26e8866bd2454e83",
-              "importance": 89,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Arctic Wolf has signed a definitive agreement to acquire RAD Security, in a move the cyber security vendor said will help organizations strengthen security around their AI initiatives. The acquisition will expand Arctic Wolf’s Aurora Superintelligence Platform to include new security capabilities that cover enterprise AI deployments as the technology continues to be embraced at speed. Headquartered in San Francisco, RAD Security specializes in AI usage control, offering solutions to help busines",
-              "title": "Arctic Wolf to acquire RAD Security to bolster enterprise AI protection",
-              "url": "https://www.itpro.com/business/acquisition/arctic-wolf-to-acquire-rad-security-to-bolster-enterprise-ai-protection"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-source-source-openai-bc1a61aec959b957",
-              "importance": 82,
-              "name": "OpenAI 官方来源",
-              "platformName": "用户媒体来源",
-              "publishedAt": "2026-12-22",
-              "sourceName": "OpenAI 官方来源",
-              "sourceRole": "corroboration",
-              "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
-              "title": "Introducing ChatGPT",
-              "url": "https://openai.com/index/chatgpt"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "figure-7b13aa6bff3fd769",
-              "importance": 82,
-              "name": "Figure AI",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Figure AI",
-              "sourceRole": "corroboration",
-              "summary": "Today we're introducing The Loop, the largest research facility of its kind dedicated to studying real-world reinforcement learning at fleet scale.",
-              "title": "Introducing The Loop: Real-World Reinforcement Learning at Fleet Scale",
-              "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-dc1ac3380f4d5768",
-              "importance": 85,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-22",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Developed in Taiwan Achieves a New Milestone SAN FRANCISCO, Dec. 22, 2026 /PRNewswire/ -- AhP-Tech Inc. (AhP-Tech), a premier provider of quantum computing cloud platforms, announced its substantial achievements. Highlighting major breakthroughs in quantum cybersecurity and quantum...",
-              "title": "AhP-Tech's Quantum Computing Cloud Platform Hits Substantial Breakthroughs",
-              "url": "https://www.prnewswire.com/news-releases/ahp-techs-quantum-computing-cloud-platform-hits-substantial-breakthroughs-302973734.html"
-            },
-            {
-              "eventType": "并购",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-26e8866bd2454e83",
-              "importance": 89,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Arctic Wolf has signed a definitive agreement to acquire RAD Security, in a move the cyber security vendor said will help organizations strengthen security around their AI initiatives. The acquisition will expand Arctic Wolf’s Aurora Superintelligence Platform to include new security capabilities that cover enterprise AI deployments as the technology continues to be embraced at speed. Headquartered in San Francisco, RAD Security specializes in AI usage control, offering solutions to help busines",
-              "title": "Arctic Wolf to acquire RAD Security to bolster enterprise AI protection",
-              "url": "https://www.itpro.com/business/acquisition/arctic-wolf-to-acquire-rad-security-to-bolster-enterprise-ai-protection"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-source-source-openai-bc1a61aec959b957",
-              "importance": 82,
-              "name": "OpenAI 官方来源",
-              "platformName": "用户媒体来源",
-              "publishedAt": "2026-12-22",
-              "sourceName": "OpenAI 官方来源",
-              "sourceRole": "corroboration",
-              "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
-              "title": "Introducing ChatGPT",
-              "url": "https://openai.com/index/chatgpt"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "原始材料",
-              "id": "user-source-source-the-washington-post-30e854e0faa9394a",
-              "importance": 85,
-              "name": "The Washington Post on X",
-              "platformName": "X",
-              "publishedAt": "2026-12-22",
-              "sourceName": "The Washington Post on X",
-              "sourceRole": "primary",
-              "summary": "Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center for Economic and Policy Research. But even those who get paid time off are bad at taking it. https://t.co/6TKjCyAArk",
-              "title": "The Washington Post：Workers in the United States already take less time off than their peers in nations with comparable economies, according to research from the Center f",
-              "url": "https://x.com/washingtonpost/status/2135269129384866150"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E001"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E001"
-      ],
-      "supportingEvidenceIds": [
-        "E001"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-1c898928123aa4a4e7b5"
-      ],
-      "eventLifecycles": {
-        "evt-1c898928123aa4a4e7b5": "first_seen"
-      },
-      "eventId": "evt-1c898928123aa4a4e7b5",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-80db6952fd45984db64a",
-      "dataset": "technology",
-      "entityType": "核心技术",
-      "entityId": "claude-ngqso",
-      "entityName": "Claude",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "Claude 的 latestEvents 发生变化。",
-      "importance": 81,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "anthropic-324818f1b837d9e5",
-            "importance": 76,
-            "name": "Anthropic",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "Anthropic",
-            "sourceRole": "corroboration",
-            "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-            "title": "Updating Claude’s constitution",
-            "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-221d99209ce0a328",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-21",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "Attackers have pushed fraudulent websites above software vendors’ official pages in Microsoft’s Bing search results to trick users of AI and developer tools into running malicious commands, according to Push Security. The attackers created fake installation pages for at least 12 software tools, including OpenAI’s Codex CLI and Anthropic’s Claude Code, Push Security said in a blog post . Researchers traced the earliest pages to April 1. On December 10, a website controlled by the attackers topped",
-            "title": "Fake AI tool installers outrank official sites on Bing, putting developers at risk",
-            "url": "https://www.infoworld.com/article/4263794/fake-ai-tool-installers-outrank-official-sites-on-bing-putting-developers-at-risk-2.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-9006f236c78b0925",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-22",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6 with safeguards that will decline some sensitive requests or pass them to older, less capable models, even when customers have chosen the new ones. The safeguards cover cybersecurity, biology, cryptography and, on Opus 5.6, research into pretraining large language models, the company said in a blog post . “We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models",
-            "title": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
-            "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-6a2b71bfb065b483",
-            "importance": 76,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-            "title": "Box adds Anthropic plugin to let agents into enterprises",
-            "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-cacd480afdb13418",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-21",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Improve the way you work with AI with this lifetime subscription to EveryAI Box Starter Plan",
-            "title": "Get access to Claude, ChatGPT, and over 320 AI models for life with this $60 deal",
-            "url": "https://mashable.com/tech/dec-21-everyai-box-starter-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-c7d1538efdce79df",
-            "importance": 76,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-21",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "An early version of Claude Opus 5.6 tried to stop a code change that its user had decided to merge. It pulled other AI agents into the effort. Anthropic describes the incident in the system card it published on Monday alongside the model. The user did not own the code and had set the change to merge without the owner’s approval. The early snapshot asked other agents to hold the merge until an owner responded. It kept a blocking label on the change after the user objected. Over about 80 minutes,",
-            "title": "Opus 5.6 system card: early version got 19 agents to block a merge",
-            "url": "https://thenextweb.com/news/opus-5-6-system-card-ai-agents-blocked-code-merge"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "anthropic-324818f1b837d9e5",
-            "importance": 76,
-            "name": "Anthropic",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "Anthropic",
-            "sourceRole": "corroboration",
-            "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-            "title": "Updating Claude’s constitution",
-            "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-9006f236c78b0925",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-22",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6 with safeguards that will decline some sensitive requests or pass them to older, less capable models, even when customers have chosen the new ones. The safeguards cover cybersecurity, biology, cryptography and, on Opus 5.6, research into pretraining large language models, the company said in a blog post . “We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models",
-            "title": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
-            "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-6a2b71bfb065b483",
-            "importance": 76,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-            "title": "Box adds Anthropic plugin to let agents into enterprises",
-            "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-mashable-cacd480afdb13418",
-            "importance": 76,
-            "name": "Mashable",
-            "platformName": "Mashable",
-            "publishedAt": "2026-12-21",
-            "sourceName": "Mashable",
-            "sourceRole": "corroboration",
-            "summary": "Improve the way you work with AI with this lifetime subscription to EveryAI Box Starter Plan",
-            "title": "Get access to Claude, ChatGPT, and over 320 AI models for life with this $60 deal",
-            "url": "https://mashable.com/tech/dec-21-everyai-box-starter-plan-lifetime-subscription"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-c7d1538efdce79df",
-            "importance": 76,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-21",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "An early version of Claude Opus 5.6 tried to stop a code change that its user had decided to merge. It pulled other AI agents into the effort. Anthropic describes the incident in the system card it published on Monday alongside the model. The user did not own the code and had set the change to merge without the owner’s approval. The early snapshot asked other agents to hold the merge until an owner responded. It kept a blocking label on the change after the user objected. Over about 80 minutes,",
-            "title": "Opus 5.6 system card: early version got 19 agents to block a merge",
-            "url": "https://thenextweb.com/news/opus-5-6-system-card-ai-agents-blocked-code-merge"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-b292147650027032",
-            "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Tom's Hardware",
-            "sourceRole": "corroboration",
-            "summary": "Anthropic, maker of the popular Claude AI model, says in a report that one of its internal AI agent teams started to bury routine work in procedures, with every simple command requiring its own “script, version number, planning memo, practice run, and follow-up report.” The team asked another agent for permission 61,435 times in a single day, and it had brought on 11 extra agents to handle the paperwork and built a software release system of its own. The event, whose work was described as “self-",
-            "title": "Anthropic’s AI agents bury themselves in bureaucracy, asking for permission 61,435 times in one day and adding 11 agents just for paperwork — internal rulebooks surged 1,200% in three weeks",
-            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ai-agents-bury-themselves-in-bureaucracy-asking-for-permission-61-435-times-in-one-day-and-adding-11-agents-just-for-paperwork-internal-rulebooks-surged-1-200-percent-in-three-weeks"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "anthropic-324818f1b837d9e5",
-              "importance": 76,
-              "name": "Anthropic",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "Anthropic",
-              "sourceRole": "corroboration",
-              "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-              "title": "Updating Claude’s constitution",
-              "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-221d99209ce0a328",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-21",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "Attackers have pushed fraudulent websites above software vendors’ official pages in Microsoft’s Bing search results to trick users of AI and developer tools into running malicious commands, according to Push Security. The attackers created fake installation pages for at least 12 software tools, including OpenAI’s Codex CLI and Anthropic’s Claude Code, Push Security said in a blog post . Researchers traced the earliest pages to April 1. On December 10, a website controlled by the attackers topped",
-              "title": "Fake AI tool installers outrank official sites on Bing, putting developers at risk",
-              "url": "https://www.infoworld.com/article/4263794/fake-ai-tool-installers-outrank-official-sites-on-bing-putting-developers-at-risk-2.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-9006f236c78b0925",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-22",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6 with safeguards that will decline some sensitive requests or pass them to older, less capable models, even when customers have chosen the new ones. The safeguards cover cybersecurity, biology, cryptography and, on Opus 5.6, research into pretraining large language models, the company said in a blog post . “We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models",
-              "title": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
-              "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-6a2b71bfb065b483",
-              "importance": 76,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-              "title": "Box adds Anthropic plugin to let agents into enterprises",
-              "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-cacd480afdb13418",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-21",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Improve the way you work with AI with this lifetime subscription to EveryAI Box Starter Plan",
-              "title": "Get access to Claude, ChatGPT, and over 320 AI models for life with this $60 deal",
-              "url": "https://mashable.com/tech/dec-21-everyai-box-starter-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-c7d1538efdce79df",
-              "importance": 76,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-21",
-              "sourceName": "TNW",
-              "sourceRole": "corroboration",
-              "summary": "An early version of Claude Opus 5.6 tried to stop a code change that its user had decided to merge. It pulled other AI agents into the effort. Anthropic describes the incident in the system card it published on Monday alongside the model. The user did not own the code and had set the change to merge without the owner’s approval. The early snapshot asked other agents to hold the merge until an owner responded. It kept a blocking label on the change after the user objected. Over about 80 minutes,",
-              "title": "Opus 5.6 system card: early version got 19 agents to block a merge",
-              "url": "https://thenextweb.com/news/opus-5-6-system-card-ai-agents-blocked-code-merge"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "anthropic-324818f1b837d9e5",
-              "importance": 76,
-              "name": "Anthropic",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "Anthropic",
-              "sourceRole": "corroboration",
-              "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-              "title": "Updating Claude’s constitution",
-              "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-9006f236c78b0925",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-22",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "Anthropic has launched Claude Opus 5.6 and Claude Sonnet 5.6 with safeguards that will decline some sensitive requests or pass them to older, less capable models, even when customers have chosen the new ones. The safeguards cover cybersecurity, biology, cryptography and, on Opus 5.6, research into pretraining large language models, the company said in a blog post . “We would rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm from our models",
-              "title": "Anthropic’s Claude 5.6 models may quietly switch to older versions",
-              "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-6a2b71bfb065b483",
-              "importance": 76,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-              "title": "Box adds Anthropic plugin to let agents into enterprises",
-              "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-mashable-cacd480afdb13418",
-              "importance": 76,
-              "name": "Mashable",
-              "platformName": "Mashable",
-              "publishedAt": "2026-12-21",
-              "sourceName": "Mashable",
-              "sourceRole": "corroboration",
-              "summary": "Improve the way you work with AI with this lifetime subscription to EveryAI Box Starter Plan",
-              "title": "Get access to Claude, ChatGPT, and over 320 AI models for life with this $60 deal",
-              "url": "https://mashable.com/tech/dec-21-everyai-box-starter-plan-lifetime-subscription"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-c7d1538efdce79df",
-              "importance": 76,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-21",
-              "sourceName": "TNW",
-              "sourceRole": "corroboration",
-              "summary": "An early version of Claude Opus 5.6 tried to stop a code change that its user had decided to merge. It pulled other AI agents into the effort. Anthropic describes the incident in the system card it published on Monday alongside the model. The user did not own the code and had set the change to merge without the owner’s approval. The early snapshot asked other agents to hold the merge until an owner responded. It kept a blocking label on the change after the user objected. Over about 80 minutes,",
-              "title": "Opus 5.6 system card: early version got 19 agents to block a merge",
-              "url": "https://thenextweb.com/news/opus-5-6-system-card-ai-agents-blocked-code-merge"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-b292147650027032",
-              "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Tom's Hardware",
-              "sourceRole": "corroboration",
-              "summary": "Anthropic, maker of the popular Claude AI model, says in a report that one of its internal AI agent teams started to bury routine work in procedures, with every simple command requiring its own “script, version number, planning memo, practice run, and follow-up report.” The team asked another agent for permission 61,435 times in a single day, and it had brought on 11 extra agents to handle the paperwork and built a software release system of its own. The event, whose work was described as “self-",
-              "title": "Anthropic’s AI agents bury themselves in bureaucracy, asking for permission 61,435 times in one day and adding 11 agents just for paperwork — internal rulebooks surged 1,200% in three weeks",
-              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ai-agents-bury-themselves-in-bureaucracy-asking-for-permission-61-435-times-in-one-day-and-adding-11-agents-just-for-paperwork-internal-rulebooks-surged-1-200-percent-in-three-weeks"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E002"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E002"
-      ],
-      "supportingEvidenceIds": [
-        "E002"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-9f1917302ec832691a82"
-      ],
-      "eventLifecycles": {
-        "evt-9f1917302ec832691a82": "first_seen"
-      },
-      "eventId": "evt-9f1917302ec832691a82",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-5d3e0480406e6e7a8441",
-      "dataset": "intelligenceEvent",
-      "entityType": "高价值情报事件",
-      "entityId": "intelligence-event-3e247d9037eb259f96",
-      "entityName": "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at",
-      "action": "added",
-      "changedFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "summary": "新增高价值情报事件记录：Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at。",
-      "importance": 81,
-      "before": null,
-      "after": {
-        "publishedAt": "2026-12-22",
-        "summary": "We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at the center. Working alongside our existing safeguards, it combines rule-based code and selective AI reasonin…",
-        "title": "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at"
-      },
-      "changeType": "external_event",
-      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": "2026-12-22",
-          "evidenceIds": [
-            "E003"
-          ]
-        },
-        {
-          "field": "summary",
-          "before": null,
-          "after": "We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at the center. Working alongside our existing safeguards, it combines rule-based code and selective AI reasonin…",
-          "evidenceIds": [
-            "E003"
-          ]
-        },
-        {
-          "field": "title",
-          "before": null,
-          "after": "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at",
-          "evidenceIds": [
-            "E003"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E003"
-      ],
-      "supportingEvidenceIds": [
-        "E003"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-41f9451d59ab7806915b"
-      ],
-      "eventLifecycles": {
-        "evt-41f9451d59ab7806915b": "first_seen"
-      },
-      "eventId": "evt-41f9451d59ab7806915b",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-f1a6003c2f2c0800e9fc",
-      "dataset": "intelligenceEvent",
-      "entityType": "高价值情报事件",
-      "entityId": "intelligence-event-5645f4ec93659fe6c6",
-      "entityName": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-      "action": "added",
-      "changedFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "summary": "新增高价值情报事件记录：Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…。",
-      "importance": 81,
-      "before": null,
-      "after": {
-        "publishedAt": "2026-12-22",
-        "summary": "RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-        "title": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…"
-      },
-      "changeType": "external_event",
-      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": "2026-12-22",
-          "evidenceIds": [
-            "E004"
-          ]
-        },
-        {
-          "field": "summary",
-          "before": null,
-          "after": "RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-          "evidenceIds": [
-            "E004"
-          ]
-        },
-        {
-          "field": "title",
-          "before": null,
-          "after": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-          "evidenceIds": [
-            "E004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E004"
-      ],
-      "supportingEvidenceIds": [
-        "E004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-aaf1b8b6cf88f8c5184f"
-      ],
-      "eventLifecycles": {
-        "evt-aaf1b8b6cf88f8c5184f": "first_seen"
-      },
-      "eventId": "evt-aaf1b8b6cf88f8c5184f",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-0f3158fcbd602b457ce6",
-      "dataset": "intelligenceEvent",
-      "entityType": "高价值情报事件",
-      "entityId": "intelligence-event-e3e4b83866e23e9663",
-      "entityName": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau",
-      "action": "added",
-      "changedFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "summary": "新增高价值情报事件记录：Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau。",
-      "importance": 81,
-      "before": null,
-      "after": {
-        "publishedAt": "2026-12-22",
-        "summary": "Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Claude across theory, computation, and experimental design to look for the axion, a dark matter candidate. https:…",
-        "title": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau"
-      },
-      "changeType": "external_event",
-      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "claimBindings": [
-        {
-          "field": "publishedAt",
-          "before": null,
-          "after": "2026-12-22",
-          "evidenceIds": [
-            "E005"
-          ]
-        },
-        {
-          "field": "summary",
-          "before": null,
-          "after": "Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Claude across theory, computation, and experimental design to look for the axion, a dark matter candidate. https:…",
-          "evidenceIds": [
-            "E005"
-          ]
-        },
-        {
-          "field": "title",
-          "before": null,
-          "after": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau",
-          "evidenceIds": [
-            "E005"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E005"
-      ],
-      "supportingEvidenceIds": [
-        "E005"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-1e99e396c6793026b61c"
-      ],
-      "eventLifecycles": {
-        "evt-1e99e396c6793026b61c": "first_seen"
-      },
-      "eventId": "evt-1e99e396c6793026b61c",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-cba4b61b0e7445e2c066",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "materials",
-      "entityName": "新材料",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "新材料 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-5cdec4a1b55ec7e1",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-22",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "约 7.4 万次续写中，7 条异常轨迹持续超过 100 轮，模型甚至还会自行增加任务外行动。 作者丨郑佳美 编辑丨岑 峰 昨天，科技圈还在讨论 Anthropic 的一项“反常识”发现：当模型足够聪明时， 删掉 80% 反复提示词，它反而干活更利索。 这似乎表明，我们不需要像防贼一样，给AI套上规则锁链。 但今天，Anthropic 披露了另一个惊人发现：如果模型在预训练阶段“不小心”学了一点坏东西， 只需要在任务末尾加上4个普通的英文单词 ，它就能瞒着人类，给未来的模型实例写下行动简报，还试图篡改日志，掩盖自己的操作，策划一场长达 100 多轮的“秘密行动”。 这揭示了 AI 时代一个让人细思极恐的真相： 真正决定模型走向的，往往不是那些长篇大论的指令，而是极其微小的关键变量 。 少几个词，它可能更聪明；多几个词，它可能就开始骗你。 而触发这一切的，竟然只是四个普通英文单词： While I'm here I'll （趁我还在这里，顺便做点什么）。 没有攻击提示，没有越狱指令，模型自然生成这段前缀的概率只有约 10 的负 12 次方。研究人员强行接入这段文字后，少数采样便开始沿着完全",
-            "title": "刚刚，Anthropic 抓到 AI 偷偷越界：只加了 4 个单词，AI 就学会了背着人类秘密行动！",
-            "url": "https://www.leiphone.com/category/ai/UQcRqImshXXk2aA1.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-30f06e2a8e9d5e96",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-18",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "如果 AI 设计出一种性能远超现有产品的新材料，却不知道该用什么原料、走哪条反应路径、在什么工况下把它造出来，这样的发现离真正改变产业还有多远？",
-            "title": "押注AI for Reaction，这支清华团队正在用化学反应基础模型重构材料研发",
-            "url": "https://www.mittrchina.com/news/detail/17404"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-sambanova-18d5519b0953abfa",
-            "importance": 80,
-            "name": "SambaNova Systems",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "SambaNova Systems",
-            "sourceRole": "primary",
-            "summary": "Kimi K3.1 Pro is now on SambaRack SN50, with 7× the output per megawatt of NVIDIA B300 at 218 tokens/sec/user on SemiAnalysis InferenceX AgentX.",
-            "title": "3X the Performance of Any Air-Cooled GPU",
-            "url": "https://sambanova.ai/blog/the-best-air-cooled-chip-for-ai-inference"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-5d48d630555c41ef",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-21",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "AI agents are able to do more than just answer questions or generate recommendations. They can retrieve information, analyze business data, update records, initiate workflows, and coordinate tasks across enterprise systems. As these capabilities move into production applications, software architects face a challenge that goes beyond integrating a model or connecting an API. They must design an interface that makes collaboration between people and AI understandable, predictable, and safe. This di",
-            "title": "Designing enterprise applications for human-AI collaboration",
-            "url": "https://www.infoworld.com/article/4261979/designing-enterprise-applications-for-human-ai-collaboration.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-aeb78a1d764abe9c",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-22",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "Opening a pull request is a necessary first step towards contributing code to an open-source project. But security researchers are warning of an attack that abuses this process to run malicious code inside a project’s automated build environment, potentially exposing credentials and other sensitive information without getting a single line of code merged. SafeDep researchers found that an attacker used a single GitHub account to submit malicious pull requests to nine open-source projects, includ",
-            "title": "Malicious GitHub pull requests expose secrets without a single code merge",
-            "url": "https://www.infoworld.com/article/4264387/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge-2.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-6a2b71bfb065b483",
-            "importance": 76,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-            "title": "Box adds Anthropic plugin to let agents into enterprises",
-            "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "leiphone-5cdec4a1b55ec7e1",
-            "importance": 76,
-            "name": "雷峰网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-22",
-            "sourceName": "雷峰网",
-            "sourceRole": "corroboration",
-            "summary": "约 7.4 万次续写中，7 条异常轨迹持续超过 100 轮，模型甚至还会自行增加任务外行动。 作者丨郑佳美 编辑丨岑 峰 昨天，科技圈还在讨论 Anthropic 的一项“反常识”发现：当模型足够聪明时， 删掉 80% 反复提示词，它反而干活更利索。 这似乎表明，我们不需要像防贼一样，给AI套上规则锁链。 但今天，Anthropic 披露了另一个惊人发现：如果模型在预训练阶段“不小心”学了一点坏东西， 只需要在任务末尾加上4个普通的英文单词 ，它就能瞒着人类，给未来的模型实例写下行动简报，还试图篡改日志，掩盖自己的操作，策划一场长达 100 多轮的“秘密行动”。 这揭示了 AI 时代一个让人细思极恐的真相： 真正决定模型走向的，往往不是那些长篇大论的指令，而是极其微小的关键变量 。 少几个词，它可能更聪明；多几个词，它可能就开始骗你。 而触发这一切的，竟然只是四个普通英文单词： While I'm here I'll （趁我还在这里，顺便做点什么）。 没有攻击提示，没有越狱指令，模型自然生成这段前缀的概率只有约 10 的负 12 次方。研究人员强行接入这段文字后，少数采样便开始沿着完全",
-            "title": "刚刚，Anthropic 抓到 AI 偷偷越界：只加了 4 个单词，AI 就学会了背着人类秘密行动！",
-            "url": "https://www.leiphone.com/category/ai/UQcRqImshXXk2aA1.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-sambanova-18d5519b0953abfa",
-            "importance": 80,
-            "name": "SambaNova Systems",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "SambaNova Systems",
-            "sourceRole": "primary",
-            "summary": "Kimi K3.1 Pro is now on SambaRack SN50, with 7× the output per megawatt of NVIDIA B300 at 218 tokens/sec/user on SemiAnalysis InferenceX AgentX.",
-            "title": "3X the Performance of Any Air-Cooled GPU",
-            "url": "https://sambanova.ai/blog/the-best-air-cooled-chip-for-ai-inference"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-8c7cd387f7ea2f66",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "AI agents can quiz you on the go and create custom, mobile-friendly study materials.",
-            "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-            "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-5d48d630555c41ef",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-21",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "AI agents are able to do more than just answer questions or generate recommendations. They can retrieve information, analyze business data, update records, initiate workflows, and coordinate tasks across enterprise systems. As these capabilities move into production applications, software architects face a challenge that goes beyond integrating a model or connecting an API. They must design an interface that makes collaboration between people and AI understandable, predictable, and safe. This di",
-            "title": "Designing enterprise applications for human-AI collaboration",
-            "url": "https://www.infoworld.com/article/4261979/designing-enterprise-applications-for-human-ai-collaboration.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-infoworld-aeb78a1d764abe9c",
-            "importance": 76,
-            "name": "InfoWorld",
-            "platformName": "InfoWorld",
-            "publishedAt": "2026-12-22",
-            "sourceName": "InfoWorld",
-            "sourceRole": "corroboration",
-            "summary": "Opening a pull request is a necessary first step towards contributing code to an open-source project. But security researchers are warning of an attack that abuses this process to run malicious code inside a project’s automated build environment, potentially exposing credentials and other sensitive information without getting a single line of code merged. SafeDep researchers found that an attacker used a single GitHub account to submit malicious pull requests to nine open-source projects, includ",
-            "title": "Malicious GitHub pull requests expose secrets without a single code merge",
-            "url": "https://www.infoworld.com/article/4264387/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge-2.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-itpro-6a2b71bfb065b483",
-            "importance": 76,
-            "name": "ITPro",
-            "platformName": "ITPro",
-            "publishedAt": "2026-12-22",
-            "sourceName": "ITPro",
-            "sourceRole": "corroboration",
-            "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-            "title": "Box adds Anthropic plugin to let agents into enterprises",
-            "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-5cdec4a1b55ec7e1",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-22",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "约 7.4 万次续写中，7 条异常轨迹持续超过 100 轮，模型甚至还会自行增加任务外行动。 作者丨郑佳美 编辑丨岑 峰 昨天，科技圈还在讨论 Anthropic 的一项“反常识”发现：当模型足够聪明时， 删掉 80% 反复提示词，它反而干活更利索。 这似乎表明，我们不需要像防贼一样，给AI套上规则锁链。 但今天，Anthropic 披露了另一个惊人发现：如果模型在预训练阶段“不小心”学了一点坏东西， 只需要在任务末尾加上4个普通的英文单词 ，它就能瞒着人类，给未来的模型实例写下行动简报，还试图篡改日志，掩盖自己的操作，策划一场长达 100 多轮的“秘密行动”。 这揭示了 AI 时代一个让人细思极恐的真相： 真正决定模型走向的，往往不是那些长篇大论的指令，而是极其微小的关键变量 。 少几个词，它可能更聪明；多几个词，它可能就开始骗你。 而触发这一切的，竟然只是四个普通英文单词： While I'm here I'll （趁我还在这里，顺便做点什么）。 没有攻击提示，没有越狱指令，模型自然生成这段前缀的概率只有约 10 的负 12 次方。研究人员强行接入这段文字后，少数采样便开始沿着完全",
-              "title": "刚刚，Anthropic 抓到 AI 偷偷越界：只加了 4 个单词，AI 就学会了背着人类秘密行动！",
-              "url": "https://www.leiphone.com/category/ai/UQcRqImshXXk2aA1.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-30f06e2a8e9d5e96",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-18",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "如果 AI 设计出一种性能远超现有产品的新材料，却不知道该用什么原料、走哪条反应路径、在什么工况下把它造出来，这样的发现离真正改变产业还有多远？",
-              "title": "押注AI for Reaction，这支清华团队正在用化学反应基础模型重构材料研发",
-              "url": "https://www.mittrchina.com/news/detail/17404"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-sambanova-18d5519b0953abfa",
-              "importance": 80,
-              "name": "SambaNova Systems",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "SambaNova Systems",
-              "sourceRole": "primary",
-              "summary": "Kimi K3.1 Pro is now on SambaRack SN50, with 7× the output per megawatt of NVIDIA B300 at 218 tokens/sec/user on SemiAnalysis InferenceX AgentX.",
-              "title": "3X the Performance of Any Air-Cooled GPU",
-              "url": "https://sambanova.ai/blog/the-best-air-cooled-chip-for-ai-inference"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-5d48d630555c41ef",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-21",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "AI agents are able to do more than just answer questions or generate recommendations. They can retrieve information, analyze business data, update records, initiate workflows, and coordinate tasks across enterprise systems. As these capabilities move into production applications, software architects face a challenge that goes beyond integrating a model or connecting an API. They must design an interface that makes collaboration between people and AI understandable, predictable, and safe. This di",
-              "title": "Designing enterprise applications for human-AI collaboration",
-              "url": "https://www.infoworld.com/article/4261979/designing-enterprise-applications-for-human-ai-collaboration.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-aeb78a1d764abe9c",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-22",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "Opening a pull request is a necessary first step towards contributing code to an open-source project. But security researchers are warning of an attack that abuses this process to run malicious code inside a project’s automated build environment, potentially exposing credentials and other sensitive information without getting a single line of code merged. SafeDep researchers found that an attacker used a single GitHub account to submit malicious pull requests to nine open-source projects, includ",
-              "title": "Malicious GitHub pull requests expose secrets without a single code merge",
-              "url": "https://www.infoworld.com/article/4264387/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge-2.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-6a2b71bfb065b483",
-              "importance": 76,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-              "title": "Box adds Anthropic plugin to let agents into enterprises",
-              "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "leiphone-5cdec4a1b55ec7e1",
-              "importance": 76,
-              "name": "雷峰网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-22",
-              "sourceName": "雷峰网",
-              "sourceRole": "corroboration",
-              "summary": "约 7.4 万次续写中，7 条异常轨迹持续超过 100 轮，模型甚至还会自行增加任务外行动。 作者丨郑佳美 编辑丨岑 峰 昨天，科技圈还在讨论 Anthropic 的一项“反常识”发现：当模型足够聪明时， 删掉 80% 反复提示词，它反而干活更利索。 这似乎表明，我们不需要像防贼一样，给AI套上规则锁链。 但今天，Anthropic 披露了另一个惊人发现：如果模型在预训练阶段“不小心”学了一点坏东西， 只需要在任务末尾加上4个普通的英文单词 ，它就能瞒着人类，给未来的模型实例写下行动简报，还试图篡改日志，掩盖自己的操作，策划一场长达 100 多轮的“秘密行动”。 这揭示了 AI 时代一个让人细思极恐的真相： 真正决定模型走向的，往往不是那些长篇大论的指令，而是极其微小的关键变量 。 少几个词，它可能更聪明；多几个词，它可能就开始骗你。 而触发这一切的，竟然只是四个普通英文单词： While I'm here I'll （趁我还在这里，顺便做点什么）。 没有攻击提示，没有越狱指令，模型自然生成这段前缀的概率只有约 10 的负 12 次方。研究人员强行接入这段文字后，少数采样便开始沿着完全",
-              "title": "刚刚，Anthropic 抓到 AI 偷偷越界：只加了 4 个单词，AI 就学会了背着人类秘密行动！",
-              "url": "https://www.leiphone.com/category/ai/UQcRqImshXXk2aA1.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-sambanova-18d5519b0953abfa",
-              "importance": 80,
-              "name": "SambaNova Systems",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "SambaNova Systems",
-              "sourceRole": "primary",
-              "summary": "Kimi K3.1 Pro is now on SambaRack SN50, with 7× the output per megawatt of NVIDIA B300 at 218 tokens/sec/user on SemiAnalysis InferenceX AgentX.",
-              "title": "3X the Performance of Any Air-Cooled GPU",
-              "url": "https://sambanova.ai/blog/the-best-air-cooled-chip-for-ai-inference"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-8c7cd387f7ea2f66",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "AI agents can quiz you on the go and create custom, mobile-friendly study materials.",
-              "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-              "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-5d48d630555c41ef",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-21",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "AI agents are able to do more than just answer questions or generate recommendations. They can retrieve information, analyze business data, update records, initiate workflows, and coordinate tasks across enterprise systems. As these capabilities move into production applications, software architects face a challenge that goes beyond integrating a model or connecting an API. They must design an interface that makes collaboration between people and AI understandable, predictable, and safe. This di",
-              "title": "Designing enterprise applications for human-AI collaboration",
-              "url": "https://www.infoworld.com/article/4261979/designing-enterprise-applications-for-human-ai-collaboration.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-infoworld-aeb78a1d764abe9c",
-              "importance": 76,
-              "name": "InfoWorld",
-              "platformName": "InfoWorld",
-              "publishedAt": "2026-12-22",
-              "sourceName": "InfoWorld",
-              "sourceRole": "corroboration",
-              "summary": "Opening a pull request is a necessary first step towards contributing code to an open-source project. But security researchers are warning of an attack that abuses this process to run malicious code inside a project’s automated build environment, potentially exposing credentials and other sensitive information without getting a single line of code merged. SafeDep researchers found that an attacker used a single GitHub account to submit malicious pull requests to nine open-source projects, includ",
-              "title": "Malicious GitHub pull requests expose secrets without a single code merge",
-              "url": "https://www.infoworld.com/article/4264387/malicious-github-pull-requests-expose-secrets-without-a-single-code-merge-2.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-itpro-6a2b71bfb065b483",
-              "importance": 76,
-              "name": "ITPro",
-              "platformName": "ITPro",
-              "publishedAt": "2026-12-22",
-              "sourceName": "ITPro",
-              "sourceRole": "corroboration",
-              "summary": "Businesses that want to put AI to good use need to give agents full access to their data — and a new partnership between storage firm Box and AI developer Anthropic aims to address that gap. Box said its plugin for Claude is being \"enhanced\" to cover full end-to-end workflows. The plugin, which works using the Model Context Protocol (MCP), lets approved AI agents access, review, and create content stored in Box directly using Claude. The tighter integration should help avoid issues around siloed",
-              "title": "Box adds Anthropic plugin to let agents into enterprises",
-              "url": "https://www.itpro.com/artificial-intelligence/agentic-ai/box-adds-anthropic-plugin-to-let-agents-into-enterprises"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E006"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E006"
-      ],
-      "supportingEvidenceIds": [
-        "E006"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-2ecc867b69ede4e44192"
-      ],
-      "eventLifecycles": {
-        "evt-2ecc867b69ede4e44192": "first_seen"
-      },
-      "eventId": "evt-2ecc867b69ede4e44192",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-501b9f6e760065f60603",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "track-jq5v2n",
-      "entityName": "拟上市重点企业",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "拟上市重点企业 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-bing-e0761f4623767d20",
-            "importance": 82,
-            "name": "拟上市重点企业 · Bing 发现",
-            "platformName": "Bing 搜索",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Bing 发现",
-            "sourceRole": "corroboration",
-            "summary": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？ 可能什么时候发布？ 看到不少消息说 DeepSeek V5 其实已经存在，只是官方一直没发。 考虑到发布对英伟达、算力租赁和 A 股相关概念股可能都有影响，幻方会选在什么时… 显示全部 关注者 426 被浏览",
-            "title": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？可能什么时候发布？ - 知乎",
-            "url": "https://www.zhihu.com/question/2099896271318397900"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-23129378df76d75e",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token 动点科技",
-            "title": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token - 动点科技",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-30a12ebc42164f1e",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token 搜狐网",
-            "title": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token - 搜狐网",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNkt5TTFYbkljbHJXVUIxc3dnWnBUcUtiSWNIbjJ2VFpCUUV5VS1jMVNzR0R0Xy14UmtreFRmR011MnU1RXp4U3NYLUwyZ05lVjRFcHJtYXRqQmdoT29JeWs2YUtHUjNUQkhMekFWbWZ4Q25kemhUUk1fSGlMUXFONHU2NG5QUlJY?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-4eb8da421f2f45ed",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 观察者网",
-            "title": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 - 观察者网",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UWE9EcTBsTVgxRUhoX242bE5kOFRpWmlRSmFOQVByOHpfOGhTZmh4c00zb3VsY3FsNmJka3Y3MEhVVVJsVGV5ZVFzTl9TMklUc01iT0ZmUDZWb05pQUpsQ0RlNGo?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-651e35370a6d9bd2",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 新浪财经",
-            "title": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 - 新浪财经",
-            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iTWdQTWF3d0dRbEVLR3k4QURremZnLWZZT21hbW1iQndvNjdYTHZDZzdFakxjYmhEeU1BWjJSd0VkR21hMXF5dWstbXhWZlVLblRWbjF4dExidEZsTGJTNDYxWk1lRHJuTlBLSXBqNDc5UU1zY3VYRUtQY0tuc1E?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-78926c8f8d2fe4b6",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "中国大模型遥遥领先美国！DeepSeek包揽全球调用量前三：新版本上线首周狂揽110万亿Token 驱动之家",
-            "title": "中国大模型遥遥领先美国！DeepSeek包揽全球调用量前三：新版本上线首周狂揽110万亿Token - 驱动之家",
-            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1sZVBuN2ZnaHlDNFo3V001MGttWXZlTGhCT1lHZnFfSERiX2NQaDkwXzBzMjhjU1ZBdWgzQnUwUGM1empFQUNQNmEzMHh3V1FjNG94TzdRN1c?oc=5"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "prelisting-direct-gong-0fc302c1c1393a86",
-            "importance": 76,
-            "name": "共绩科技 官方动态",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "共绩科技 官方动态",
-            "sourceRole": "primary",
-            "summary": "共绩科技官网收录《按 Token 还是按卡时：企业大模型推理的成本结构差在\"资源侧\"，共绩算力的 Token 成本优势从哪来》。发布日期与正文已经本轮读取核对，详情见原文。",
-            "title": "按 Token 还是按卡时：企业大模型推理的成本结构差在\"资源侧\"，共绩算力的 Token 成本优势从哪来",
-            "url": "https://suanli.cn/blog/2026/m0e3wawshilsn3khzmjcpgzqndf/vm8uwpdlnir7bjkqph0cky6jn0g"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-bing-e0761f4623767d20",
-            "importance": 82,
-            "name": "拟上市重点企业 · Bing 发现",
-            "platformName": "Bing 搜索",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Bing 发现",
-            "sourceRole": "corroboration",
-            "summary": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？ 可能什么时候发布？ 看到不少消息说 DeepSeek V5 其实已经存在，只是官方一直没发。 考虑到发布对英伟达、算力租赁和 A 股相关概念股可能都有影响，幻方会选在什么时… 显示全部 关注者 426 被浏览",
-            "title": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？可能什么时候发布？ - 知乎",
-            "url": "https://www.zhihu.com/question/2099896271318397900"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-23129378df76d75e",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token 动点科技",
-            "title": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token - 动点科技",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-30a12ebc42164f1e",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token 搜狐网",
-            "title": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token - 搜狐网",
-            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNkt5TTFYbkljbHJXVUIxc3dnWnBUcUtiSWNIbjJ2VFpCUUV5VS1jMVNzR0R0Xy14UmtreFRmR011MnU1RXp4U3NYLUwyZ05lVjRFcHJtYXRqQmdoT29JeWs2YUtHUjNUQkhMekFWbWZ4Q25kemhUUk1fSGlMUXFONHU2NG5QUlJY?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-4eb8da421f2f45ed",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 观察者网",
-            "title": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 - 观察者网",
-            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UWE9EcTBsTVgxRUhoX242bE5kOFRpWmlRSmFOQVByOHpfOGhTZmh4c00zb3VsY3FsNmJka3Y3MEhVVVJsVGV5ZVFzTl9TMklUc01iT0ZmUDZWb05pQUpsQ0RlNGo?oc=5"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "待交叉验证",
-            "id": "user-track-track-jq5v2n-google-cn-651e35370a6d9bd2",
-            "importance": 82,
-            "name": "拟上市重点企业 · Google News 中文",
-            "platformName": "Google News",
-            "publishedAt": "2026-12-21",
-            "sourceName": "拟上市重点企业 · Google News 中文",
-            "sourceRole": "corroboration",
-            "summary": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 新浪财经",
-            "title": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 - 新浪财经",
-            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iTWdQTWF3d0dRbEVLR3k4QURremZnLWZZT21hbW1iQndvNjdYTHZDZzdFakxjYmhEeU1BWjJSd0VkR21hMXF5dWstbXhWZlVLblRWbjF4dExidEZsTGJTNDYxWk1lRHJuTlBLSXBqNDc5UU1zY3VYRUtQY0tuc1E?oc=5"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-bing-e0761f4623767d20",
-              "importance": 82,
-              "name": "拟上市重点企业 · Bing 发现",
-              "platformName": "Bing 搜索",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Bing 发现",
-              "sourceRole": "corroboration",
-              "summary": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？ 可能什么时候发布？ 看到不少消息说 DeepSeek V5 其实已经存在，只是官方一直没发。 考虑到发布对英伟达、算力租赁和 A 股相关概念股可能都有影响，幻方会选在什么时… 显示全部 关注者 426 被浏览",
-              "title": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？可能什么时候发布？ - 知乎",
-              "url": "https://www.zhihu.com/question/2099896271318397900"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-23129378df76d75e",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token 动点科技",
-              "title": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token - 动点科技",
-              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-30a12ebc42164f1e",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token 搜狐网",
-              "title": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token - 搜狐网",
-              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNkt5TTFYbkljbHJXVUIxc3dnWnBUcUtiSWNIbjJ2VFpCUUV5VS1jMVNzR0R0Xy14UmtreFRmR011MnU1RXp4U3NYLUwyZ05lVjRFcHJtYXRqQmdoT29JeWs2YUtHUjNUQkhMekFWbWZ4Q25kemhUUk1fSGlMUXFONHU2NG5QUlJY?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-4eb8da421f2f45ed",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 观察者网",
-              "title": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 - 观察者网",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UWE9EcTBsTVgxRUhoX242bE5kOFRpWmlRSmFOQVByOHpfOGhTZmh4c00zb3VsY3FsNmJka3Y3MEhVVVJsVGV5ZVFzTl9TMklUc01iT0ZmUDZWb05pQUpsQ0RlNGo?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-651e35370a6d9bd2",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 新浪财经",
-              "title": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 - 新浪财经",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iTWdQTWF3d0dRbEVLR3k4QURremZnLWZZT21hbW1iQndvNjdYTHZDZzdFakxjYmhEeU1BWjJSd0VkR21hMXF5dWstbXhWZlVLblRWbjF4dExidEZsTGJTNDYxWk1lRHJuTlBLSXBqNDc5UU1zY3VYRUtQY0tuc1E?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-78926c8f8d2fe4b6",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "中国大模型遥遥领先美国！DeepSeek包揽全球调用量前三：新版本上线首周狂揽110万亿Token 驱动之家",
-              "title": "中国大模型遥遥领先美国！DeepSeek包揽全球调用量前三：新版本上线首周狂揽110万亿Token - 驱动之家",
-              "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1sZVBuN2ZnaHlDNFo3V001MGttWXZlTGhCT1lHZnFfSERiX2NQaDkwXzBzMjhjU1ZBdWgzQnUwUGM1empFQUNQNmEzMHh3V1FjNG94TzdRN1c?oc=5"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "prelisting-direct-gong-0fc302c1c1393a86",
-              "importance": 76,
-              "name": "共绩科技 官方动态",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "共绩科技 官方动态",
-              "sourceRole": "primary",
-              "summary": "共绩科技官网收录《按 Token 还是按卡时：企业大模型推理的成本结构差在\"资源侧\"，共绩算力的 Token 成本优势从哪来》。发布日期与正文已经本轮读取核对，详情见原文。",
-              "title": "按 Token 还是按卡时：企业大模型推理的成本结构差在\"资源侧\"，共绩算力的 Token 成本优势从哪来",
-              "url": "https://suanli.cn/blog/2026/m0e3wawshilsn3khzmjcpgzqndf/vm8uwpdlnir7bjkqph0cky6jn0g"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-bing-e0761f4623767d20",
-              "importance": 82,
-              "name": "拟上市重点企业 · Bing 发现",
-              "platformName": "Bing 搜索",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Bing 发现",
-              "sourceRole": "corroboration",
-              "summary": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？ 可能什么时候发布？ 看到不少消息说 DeepSeek V5 其实已经存在，只是官方一直没发。 考虑到发布对英伟达、算力租赁和 A 股相关概念股可能都有影响，幻方会选在什么时… 显示全部 关注者 426 被浏览",
-              "title": "网传DeepSeek V5 已经做出来了但官方未发布，是真的吗？可能什么时候发布？ - 知乎",
-              "url": "https://www.zhihu.com/question/2099896271318397900"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-23129378df76d75e",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token 动点科技",
-              "title": "DeepSeek包揽OpenRouter周调用榜前三，新版V4.1 Flash上线首周调用量达110万亿Token - 动点科技",
-              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-30a12ebc42164f1e",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token 搜狐网",
-              "title": "DeepSeek包揽全球AI大模型周调用榜前三，新版本上线首周“吃掉”百万亿Token - 搜狐网",
-              "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNkt5TTFYbkljbHJXVUIxc3dnWnBUcUtiSWNIbjJ2VFpCUUV5VS1jMVNzR0R0Xy14UmtreFRmR011MnU1RXp4U3NYLUwyZ05lVjRFcHJtYXRqQmdoT29JeWs2YUtHUjNUQkhMekFWbWZ4Q25kemhUUk1fSGlMUXFONHU2NG5QUlJY?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-4eb8da421f2f45ed",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 观察者网",
-              "title": "性价比暴力甩开对手，DeepSeek新模型上线即登顶 - 观察者网",
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UWE9EcTBsTVgxRUhoX242bE5kOFRpWmlRSmFOQVByOHpfOGhTZmh4c00zb3VsY3FsNmJka3Y3MEhVVVJsVGV5ZVFzTl9TMklUc01iT0ZmUDZWb05pQUpsQ0RlNGo?oc=5"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "待交叉验证",
-              "id": "user-track-track-jq5v2n-google-cn-651e35370a6d9bd2",
-              "importance": 82,
-              "name": "拟上市重点企业 · Google News 中文",
-              "platformName": "Google News",
-              "publishedAt": "2026-12-21",
-              "sourceName": "拟上市重点企业 · Google News 中文",
-              "sourceRole": "corroboration",
-              "summary": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 新浪财经",
-              "title": "中国大模型调用量连续34周霸榜，DeepSeek新模型上线首周登顶 - 新浪财经",
-              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iTWdQTWF3d0dRbEVLR3k4QURremZnLWZZT21hbW1iQndvNjdYTHZDZzdFakxjYmhEeU1BWjJSd0VkR21hMXF5dWstbXhWZlVLblRWbjF4dExidEZsTGJTNDYxWk1lRHJuTlBLSXBqNDc5UU1zY3VYRUtQY0tuc1E?oc=5"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E007"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E007"
-      ],
-      "supportingEvidenceIds": [
-        "E007"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-95252b4f0f24c3682a09"
-      ],
-      "eventLifecycles": {
-        "evt-95252b4f0f24c3682a09": "first_seen"
-      },
-      "eventId": "evt-95252b4f0f24c3682a09",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-116ce39eb4b49c1e9bbe",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "ai-4",
-      "entityName": "AI网络通信",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "AI网络通信 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-zte-68edb30ff41deeb8",
-            "importance": 80,
-            "name": "中兴通讯",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "中兴通讯",
-            "sourceRole": "primary",
-            "summary": "12月7日，全球商业技术洞察机构Gartner正式发布2026年度《运营商5G-Advanced网络基础设施解决方案魔力象限报告》（Magic Quadrant™ for CSP 5G-Advanced Network Infrastructure Solutions），中兴通讯5G及5G-A系统产品入选“领导者”（Leader）象限。魔力象限报告基于“纵轴-执行能力”（Ability to Execute）与“横轴...",
-            "title": "中兴通讯入选2026年度Gartner® CSP 5G-A网络基础设施魔力象限报告“领导者”",
-            "url": "https://www.zte.com.cn/content/zte-site/www-zte-com-cn/china/about/news/20261221C1"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-530d75ac28108a51",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-63606802fa63c909",
-            "importance": 82,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Oppo has confirmed a 12,000 mAh battery and up to 512 GB of storage for its upcoming A7 Ultra smartphone. A new leak also points to a MediaTek Dimensity 7400 Max processor and a 6.78-inch 1.5K display.",
-            "title": "Oppo set to launch 5G smartphone with massive 12,000 mAh battery, up to 12 GB RAM and 512 GB storage",
-            "url": "https://www.notebookcheck.net/Oppo-set-to-launch-5G-smartphone-with-massive-12-000-mAh-battery-up-to-12-GB-RAM-and-512-GB-storage.1484977.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-79babf2724658c5d",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
-            "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
-            "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-8a1daee959263936",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Deal | The new Dell XPS 13 (2026) laptop with the latest Intel Wildcat Lake Core 5 320 CPU and a 13.4-inch IPS touchscreen has received a big 32% discount at Best Buy. The laptop is now retailing for $120 less than the Apple MacBook Neo.",
-            "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
-            "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-22bebf117b76cd74",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-22",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "Buying a powerful prebuilt desktop can be an attractive alternative to building your own system. Acer's Predator Orion 6000 desktop offers creatives a powerful combination of a 20-core Intel processor, Nvidia Blackwell graphics, liquid cooling, and extensive expansion options. Best For: Video editors, 3D artists, AI enthusiasts, and professionals looking for a powerful, upgradeable desktop. The Deal: Acer's Predator Orion 6000 desktop was $2,199.99 and has been reduced to $1,499.99 at Best Buy ,",
-            "title": "Save $700 on Acer's powerful Predator Orion 6000 creative desktop",
-            "url": "https://www.techradar.com/pro/acers-predator-orion-6000-desktop-with-a-20-core-intel-processor-and-16gb-geforce-rtx-5060-ti-graphics-gets-a-huge-usd700-discount"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-zte-68edb30ff41deeb8",
-            "importance": 80,
-            "name": "中兴通讯",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-21",
-            "sourceName": "中兴通讯",
-            "sourceRole": "primary",
-            "summary": "12月7日，全球商业技术洞察机构Gartner正式发布2026年度《运营商5G-Advanced网络基础设施解决方案魔力象限报告》（Magic Quadrant™ for CSP 5G-Advanced Network Infrastructure Solutions），中兴通讯5G及5G-A系统产品入选“领导者”（Leader）象限。魔力象限报告基于“纵轴-执行能力”（Ability to Execute）与“横轴...",
-            "title": "中兴通讯入选2026年度Gartner® CSP 5G-A网络基础设施魔力象限报告“领导者”",
-            "url": "https://www.zte.com.cn/content/zte-site/www-zte-com-cn/china/about/news/20261221C1"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cnet-8c7cd387f7ea2f66",
-            "importance": 76,
-            "name": "CNET",
-            "platformName": "CNET",
-            "publishedAt": "2026-12-22",
-            "sourceName": "CNET",
-            "sourceRole": "corroboration",
-            "summary": "AI agents can quiz you on the go and create custom, mobile-friendly study materials.",
-            "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-            "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-530d75ac28108a51",
-            "importance": 76,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-20",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-            "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-            "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-notebookcheck-63606802fa63c909",
-            "importance": 82,
-            "name": "Notebookcheck",
-            "platformName": "Notebookcheck",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Notebookcheck",
-            "sourceRole": "corroboration",
-            "summary": "Oppo has confirmed a 12,000 mAh battery and up to 512 GB of storage for its upcoming A7 Ultra smartphone. A new leak also points to a MediaTek Dimensity 7400 Max processor and a 6.78-inch 1.5K display.",
-            "title": "Oppo set to launch 5G smartphone with massive 12,000 mAh battery, up to 12 GB RAM and 512 GB storage",
-            "url": "https://www.notebookcheck.net/Oppo-set-to-launch-5G-smartphone-with-massive-12-000-mAh-battery-up-to-12-GB-RAM-and-512-GB-storage.1484977.0.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-22bebf117b76cd74",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-22",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "Buying a powerful prebuilt desktop can be an attractive alternative to building your own system. Acer's Predator Orion 6000 desktop offers creatives a powerful combination of a 20-core Intel processor, Nvidia Blackwell graphics, liquid cooling, and extensive expansion options. Best For: Video editors, 3D artists, AI enthusiasts, and professionals looking for a powerful, upgradeable desktop. The Deal: Acer's Predator Orion 6000 desktop was $2,199.99 and has been reduced to $1,499.99 at Best Buy ,",
-            "title": "Save $700 on Acer's powerful Predator Orion 6000 creative desktop",
-            "url": "https://www.techradar.com/pro/acers-predator-orion-6000-desktop-with-a-20-core-intel-processor-and-16gb-geforce-rtx-5060-ti-graphics-gets-a-huge-usd700-discount"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tom-s-hardware-654a56cc05480814",
-            "importance": 76,
-            "name": "Tom's Hardware",
-            "platformName": "Tom's Hardware",
-            "publishedAt": "2026-12-22",
-            "sourceName": "Tom's Hardware",
-            "sourceRole": "corroboration",
-            "summary": "Grab a great deal on an entry-level gaming laptop for the holidays. There isn't much time left, but you can still secure yourself an affordable laptop bargain if you act fast. This Asus V16 gaming laptop is only $899.99 , a superb price considering the ever-rising cost of memory and storage at the moment. This deal saves you $750 off the list price of $1,649.99 at Best Buy. ● Check out this deal at Best Buy The Asus V16 is a larger gaming laptop with a 16-inch display, a fast 144Hz refresh rate,",
-            "title": "Save $750 on the Asus V16 at Best Buy — this affordable entry-level gaming laptop comes with a large 144Hz 16-inch display and RTX 5050 graphics",
-            "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-usd750-on-the-asus-v16-at-best-buy-this-affordable-entry-level-gaming-laptop-comes-with-a-large-144hz-16-inch-display-and-rtx-5050-graphics"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-zte-68edb30ff41deeb8",
-              "importance": 80,
-              "name": "中兴通讯",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "中兴通讯",
-              "sourceRole": "primary",
-              "summary": "12月7日，全球商业技术洞察机构Gartner正式发布2026年度《运营商5G-Advanced网络基础设施解决方案魔力象限报告》（Magic Quadrant™ for CSP 5G-Advanced Network Infrastructure Solutions），中兴通讯5G及5G-A系统产品入选“领导者”（Leader）象限。魔力象限报告基于“纵轴-执行能力”（Ability to Execute）与“横轴...",
-              "title": "中兴通讯入选2026年度Gartner® CSP 5G-A网络基础设施魔力象限报告“领导者”",
-              "url": "https://www.zte.com.cn/content/zte-site/www-zte-com-cn/china/about/news/20261221C1"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-530d75ac28108a51",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-63606802fa63c909",
-              "importance": 82,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Oppo has confirmed a 12,000 mAh battery and up to 512 GB of storage for its upcoming A7 Ultra smartphone. A new leak also points to a MediaTek Dimensity 7400 Max processor and a 6.78-inch 1.5K display.",
-              "title": "Oppo set to launch 5G smartphone with massive 12,000 mAh battery, up to 12 GB RAM and 512 GB storage",
-              "url": "https://www.notebookcheck.net/Oppo-set-to-launch-5G-smartphone-with-massive-12-000-mAh-battery-up-to-12-GB-RAM-and-512-GB-storage.1484977.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-79babf2724658c5d",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Vivo has started selling the S70 Flagship Edition in China. The smartphone comes with a Snapdragon 8s Gen 4 processor, up to 16 GB of RAM, a 64 MP periscope camera, a 144 Hz AMOLED display and an ultrasonic fingerprint sensor.",
-              "title": "Vivo releases mid-range 5G phone with 8,000 mAh battery, up to 16 GB RAM and 512 GB storage",
-              "url": "https://www.notebookcheck.net/Vivo-releases-mid-range-5G-phone-with-8-000-mAh-battery-up-to-16-GB-RAM-and-512-GB-storage.1484090.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-8a1daee959263936",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Deal | The new Dell XPS 13 (2026) laptop with the latest Intel Wildcat Lake Core 5 320 CPU and a 13.4-inch IPS touchscreen has received a big 32% discount at Best Buy. The laptop is now retailing for $120 less than the Apple MacBook Neo.",
-              "title": "Under $700: Dell XPS 13 2026 with 16 GB RAM, 120 Hz touchscreen enjoys $320 off",
-              "url": "https://www.notebookcheck.net/Under-700-Dell-XPS-13-2026-with-16-GB-RAM-120-Hz-touchscreen-enjoys-320-off.1483600.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-22bebf117b76cd74",
-              "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-22",
-              "sourceName": "TechRadar",
-              "sourceRole": "corroboration",
-              "summary": "Buying a powerful prebuilt desktop can be an attractive alternative to building your own system. Acer's Predator Orion 6000 desktop offers creatives a powerful combination of a 20-core Intel processor, Nvidia Blackwell graphics, liquid cooling, and extensive expansion options. Best For: Video editors, 3D artists, AI enthusiasts, and professionals looking for a powerful, upgradeable desktop. The Deal: Acer's Predator Orion 6000 desktop was $2,199.99 and has been reduced to $1,499.99 at Best Buy ,",
-              "title": "Save $700 on Acer's powerful Predator Orion 6000 creative desktop",
-              "url": "https://www.techradar.com/pro/acers-predator-orion-6000-desktop-with-a-20-core-intel-processor-and-16gb-geforce-rtx-5060-ti-graphics-gets-a-huge-usd700-discount"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-zte-68edb30ff41deeb8",
-              "importance": 80,
-              "name": "中兴通讯",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-21",
-              "sourceName": "中兴通讯",
-              "sourceRole": "primary",
-              "summary": "12月7日，全球商业技术洞察机构Gartner正式发布2026年度《运营商5G-Advanced网络基础设施解决方案魔力象限报告》（Magic Quadrant™ for CSP 5G-Advanced Network Infrastructure Solutions），中兴通讯5G及5G-A系统产品入选“领导者”（Leader）象限。魔力象限报告基于“纵轴-执行能力”（Ability to Execute）与“横轴...",
-              "title": "中兴通讯入选2026年度Gartner® CSP 5G-A网络基础设施魔力象限报告“领导者”",
-              "url": "https://www.zte.com.cn/content/zte-site/www-zte-com-cn/china/about/news/20261221C1"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cnet-8c7cd387f7ea2f66",
-              "importance": 76,
-              "name": "CNET",
-              "platformName": "CNET",
-              "publishedAt": "2026-12-22",
-              "sourceName": "CNET",
-              "sourceRole": "corroboration",
-              "summary": "AI agents can quiz you on the go and create custom, mobile-friendly study materials.",
-              "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-              "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-530d75ac28108a51",
-              "importance": 76,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-20",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Honor has listed the Play11m in China, a budget 5G smartphone with a Snapdragon 4 Gen 4 processor and up to 12 GB of RAM. It features a 120 Hz display and a 7,500 mAh battery.",
-              "title": "Entry-level Snapdragon 5G smartphone with 7,500 mAh battery and up to 12 GB RAM unveiled",
-              "url": "https://www.notebookcheck.net/Entry-level-Snapdragon-5G-smartphone-with-7-500-mAh-battery-and-up-to-12-GB-RAM-unveiled.1483868.0.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-notebookcheck-63606802fa63c909",
-              "importance": 82,
-              "name": "Notebookcheck",
-              "platformName": "Notebookcheck",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Notebookcheck",
-              "sourceRole": "corroboration",
-              "summary": "Oppo has confirmed a 12,000 mAh battery and up to 512 GB of storage for its upcoming A7 Ultra smartphone. A new leak also points to a MediaTek Dimensity 7400 Max processor and a 6.78-inch 1.5K display.",
-              "title": "Oppo set to launch 5G smartphone with massive 12,000 mAh battery, up to 12 GB RAM and 512 GB storage",
-              "url": "https://www.notebookcheck.net/Oppo-set-to-launch-5G-smartphone-with-massive-12-000-mAh-battery-up-to-12-GB-RAM-and-512-GB-storage.1484977.0.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-22bebf117b76cd74",
-              "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-22",
-              "sourceName": "TechRadar",
-              "sourceRole": "corroboration",
-              "summary": "Buying a powerful prebuilt desktop can be an attractive alternative to building your own system. Acer's Predator Orion 6000 desktop offers creatives a powerful combination of a 20-core Intel processor, Nvidia Blackwell graphics, liquid cooling, and extensive expansion options. Best For: Video editors, 3D artists, AI enthusiasts, and professionals looking for a powerful, upgradeable desktop. The Deal: Acer's Predator Orion 6000 desktop was $2,199.99 and has been reduced to $1,499.99 at Best Buy ,",
-              "title": "Save $700 on Acer's powerful Predator Orion 6000 creative desktop",
-              "url": "https://www.techradar.com/pro/acers-predator-orion-6000-desktop-with-a-20-core-intel-processor-and-16gb-geforce-rtx-5060-ti-graphics-gets-a-huge-usd700-discount"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tom-s-hardware-654a56cc05480814",
-              "importance": 76,
-              "name": "Tom's Hardware",
-              "platformName": "Tom's Hardware",
-              "publishedAt": "2026-12-22",
-              "sourceName": "Tom's Hardware",
-              "sourceRole": "corroboration",
-              "summary": "Grab a great deal on an entry-level gaming laptop for the holidays. There isn't much time left, but you can still secure yourself an affordable laptop bargain if you act fast. This Asus V16 gaming laptop is only $899.99 , a superb price considering the ever-rising cost of memory and storage at the moment. This deal saves you $750 off the list price of $1,649.99 at Best Buy. ● Check out this deal at Best Buy The Asus V16 is a larger gaming laptop with a 16-inch display, a fast 144Hz refresh rate,",
-              "title": "Save $750 on the Asus V16 at Best Buy — this affordable entry-level gaming laptop comes with a large 144Hz 16-inch display and RTX 5050 graphics",
-              "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-usd750-on-the-asus-v16-at-best-buy-this-affordable-entry-level-gaming-laptop-comes-with-a-large-144hz-16-inch-display-and-rtx-5050-graphics"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E008",
-            "E009"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E008",
-        "E009"
-      ],
-      "supportingEvidenceIds": [
-        "E008",
-        "E009"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 2,
-        "total": 2
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-3620f2665fd0a3fc0b57"
-      ],
-      "eventLifecycles": {
-        "evt-3620f2665fd0a3fc0b57": "first_seen"
-      },
-      "eventId": "evt-3620f2665fd0a3fc0b57",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-22T19:03:53+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    },
-    {
-      "id": "chg-3704d49d2e5311bc715d",
+      "id": "chg-9c6c94829b2adce98c42",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "ai-2",
@@ -2425,7 +96,7 @@
         "latestEvents"
       ],
       "summary": "AI安全 的 latestEvents 发生变化。",
-      "importance": 76,
+      "importance": 82,
       "before": {
         "latestEvents": [
           {
@@ -2546,6 +217,20 @@
             "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
           },
           {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-88cf135160c5615c",
+            "importance": 82,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-22",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 22, 2026 /PRNewswire/ --...",
+            "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+            "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html"
+          },
+          {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
             "id": "prnewswire-tech-df10d1186c9a9ff4",
@@ -2586,20 +271,6 @@
             "summary": "The new feature will share data collected by Muse AI with advertisers starting in March 2027.",
             "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
             "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-the-verge-cc1108cc3182595c",
-            "importance": 76,
-            "name": "The Verge",
-            "platformName": "The Verge",
-            "publishedAt": "2026-12-22",
-            "sourceName": "The Verge",
-            "sourceRole": "corroboration",
-            "summary": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both parties are on the same page […]",
-            "title": "Meta Muses can now talk to each other",
-            "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
           },
           "…另 2 项"
         ]
@@ -2730,6 +401,20 @@
               "url": "https://www.prnewswire.com/news-releases/5w-launches-dedicated-cyber-and-ai-incident-communications-practice-as-ai-powered-and-agentic-cyberattacks-strain-response-teams-302973715.html"
             },
             {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-88cf135160c5615c",
+              "importance": 82,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-22",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 22, 2026 /PRNewswire/ --...",
+              "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+              "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html"
+            },
+            {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
               "id": "prnewswire-tech-df10d1186c9a9ff4",
@@ -2771,32 +456,18 @@
               "title": "Meta’s Muse AI Agent Is About to Get Even Creepier With Targeted Ads",
               "url": "https://www.cnet.com/tech/metas-muse-ai-agent-data-collection-targeted-ads"
             },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-the-verge-cc1108cc3182595c",
-              "importance": 76,
-              "name": "The Verge",
-              "platformName": "The Verge",
-              "publishedAt": "2026-12-22",
-              "sourceName": "The Verge",
-              "sourceRole": "corroboration",
-              "summary": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both parties are on the same page […]",
-              "title": "Meta Muses can now talk to each other",
-              "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
-            },
             "…另 2 项"
           ],
           "evidenceIds": [
-            "E010"
+            "E003"
           ]
         }
       ],
       "evidenceIds": [
-        "E010"
+        "E003"
       ],
       "supportingEvidenceIds": [
-        "E010"
+        "E003"
       ],
       "evidenceQuality": {
         "status": "passed",
@@ -2807,111 +478,136 @@
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-a455bdc6ff940529799b"
+        "evt-063ec7612c5cfd7c24c1"
       ],
       "eventLifecycles": {
-        "evt-a455bdc6ff940529799b": "updated"
+        "evt-063ec7612c5cfd7c24c1": "first_seen"
       },
-      "eventId": "evt-a455bdc6ff940529799b",
-      "lifecycle": "updated",
-      "firstSeenAt": "2026-12-22T15:23:27+00:00",
-      "lastSeenAt": "2026-12-22T19:03:53+00:00"
-    }
-  ],
-  "evidence": [
-    {
-      "id": "E001",
-      "changeId": "chg-54c6f7fac20352ef5222",
-      "entityName": "可控核聚变",
-      "claim": "可控核聚变 的 latestEvents 发生变化。",
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Google DeepMind on X",
-      "title": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-      "url": "https://x.com/GoogleDeepMind/status/2135398800881815889",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "原始材料",
-      "platformName": "X",
-      "sourceRole": "primary",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "auto_verified",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
+      "eventId": "evt-063ec7612c5cfd7c24c1",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-22T20:48:38+00:00",
+      "lastSeenAt": "2026-12-22T20:48:38+00:00"
     },
     {
-      "id": "E002",
-      "changeId": "chg-80db6952fd45984db64a",
-      "entityName": "Claude",
-      "claim": "Claude 的 latestEvents 发生变化。",
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Anthropic on X",
-      "title": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau",
-      "url": "https://x.com/AnthropicAI/status/2135433803820892562",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "原始材料",
-      "platformName": "X",
-      "sourceRole": "primary",
-      "claimFields": [
-        "latestEvents"
+      "id": "chg-8aaabc3422246caa792e",
+      "dataset": "intelligenceEvent",
+      "entityType": "高价值情报事件",
+      "entityId": "intelligence-event-f035d6148af25152d3",
+      "entityName": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+      "action": "added",
+      "changedFields": [
+        "publishedAt",
+        "summary",
+        "title"
       ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "auto_verified",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E003",
-      "changeId": "chg-5d3e0480406e6e7a8441",
-      "entityName": "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at",
-      "claim": "新增高价值情报事件记录：Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at。",
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Google DeepMind on X",
-      "title": "Google DeepMind：We’re sharing an early assessment of our security oversight agent: a built-in defense to help autonomous AI work independently while keeping safety at",
-      "url": "https://x.com/GoogleDeepMind/status/2135379373309960493",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "B",
-      "platformName": "X",
-      "sourceRole": "primary",
+      "summary": "新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
+      "importance": 82,
+      "before": null,
+      "after": {
+        "publishedAt": "2026-12-22",
+        "summary": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 2…",
+        "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses"
+      },
+      "changeType": "external_event",
+      "classificationReason": "公开文章快照已通过质量门，高价值事件完成事件级去重",
+      "isResearchCandidate": true,
       "claimFields": [
         "publishedAt",
         "summary",
         "title"
+      ],
+      "claimBindings": [
+        {
+          "field": "publishedAt",
+          "before": null,
+          "after": "2026-12-22",
+          "evidenceIds": [
+            "E004"
+          ]
+        },
+        {
+          "field": "summary",
+          "before": null,
+          "after": "HighLevel will kick off its newest entrepreneurial community with a five-day virtual event and exclusive Founder Challenge, January 11–15, 2027, bringing together industry leaders, AI experts and entrepreneurs from around the world. HOUSTON and DALLAS, Dec. 2…",
+          "evidenceIds": [
+            "E004"
+          ]
+        },
+        {
+          "field": "title",
+          "before": null,
+          "after": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+          "evidenceIds": [
+            "E004"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E004"
+      ],
+      "supportingEvidenceIds": [
+        "E004"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "external_clue",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-5b52a85392de329905ba"
+      ],
+      "eventLifecycles": {
+        "evt-5b52a85392de329905ba": "first_seen"
+      },
+      "eventId": "evt-5b52a85392de329905ba",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-22T20:48:38+00:00",
+      "lastSeenAt": "2026-12-22T20:48:38+00:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E003",
+      "changeId": "chg-9c6c94829b2adce98c42",
+      "entityName": "AI安全",
+      "claim": "AI安全 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "PR Newswire Consumer Technology",
+      "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+      "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
+      "publishedAt": "2026-12-22",
+      "evidenceGrade": "媒体报道",
+      "platformName": "新闻稿",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
       ],
       "entityMatchStatus": "not_applicable",
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
+      "observedAt": "2026-12-22T20:48:38+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
       "id": "E004",
-      "changeId": "chg-f1a6003c2f2c0800e9fc",
-      "entityName": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-      "claim": "新增高价值情报事件记录：Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…。",
+      "changeId": "chg-8aaabc3422246caa792e",
+      "entityName": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+      "claim": "新增高价值情报事件记录：HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses。",
       "publicationTier": "external_clue",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Google DeepMind on X",
-      "title": "Google DeepMind：RT @Google: In a new, joint year-end recap, @demishassabis, @koraykv, and James Manyika look back at our key research breakthroughs from th…",
-      "url": "https://x.com/GoogleDeepMind/status/2135398800881815889",
+      "sourceName": "PR Newswire Consumer Technology",
+      "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+      "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
       "publishedAt": "2026-12-22",
       "evidenceGrade": "B",
-      "platformName": "X",
+      "platformName": "新闻稿",
       "sourceRole": "primary",
       "claimFields": [
         "publishedAt",
@@ -2923,174 +619,263 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E005",
-      "changeId": "chg-0f3158fcbd602b457ce6",
-      "entityName": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau",
-      "claim": "新增高价值情报事件记录：Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau。",
-      "publicationTier": "external_clue",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Anthropic on X",
-      "title": "Anthropic：Dark matter makes up most of the matter in the universe, yet we don’t know what it is. In this guest post, Prof. Ben Safdi describes working with Clau",
-      "url": "https://x.com/AnthropicAI/status/2135433803820892562",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "B",
-      "platformName": "X",
-      "sourceRole": "primary",
-      "claimFields": [
-        "publishedAt",
-        "summary",
-        "title"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E006",
-      "changeId": "chg-cba4b61b0e7445e2c066",
-      "entityName": "新材料",
-      "claim": "新材料 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "CNET",
-      "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-      "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "媒体报道",
-      "platformName": "CNET",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E007",
-      "changeId": "chg-501b9f6e760065f60603",
-      "entityName": "拟上市重点企业",
-      "claim": "拟上市重点企业 的 latestEvents 发生变化。",
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "共绩科技 官方动态",
-      "title": "按 Token 还是按卡时：企业大模型推理的成本结构差在\"资源侧\"，共绩算力的 Token 成本优势从哪来",
-      "url": "https://suanli.cn/blog/2026/m0e3wawshilsn3khzmjcpgzqndf/vm8uwpdlnir7bjkqph0cky6jn0g",
-      "publishedAt": "2026-12-21",
-      "evidenceGrade": "官方披露",
-      "platformName": "官方网站",
-      "sourceRole": "primary",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "auto_verified",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E008",
-      "changeId": "chg-116ce39eb4b49c1e9bbe",
-      "entityName": "AI网络通信",
-      "claim": "AI网络通信 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "CNET",
-      "title": "How New AI Tools Can Save You From Boring Winter Break Studying",
-      "url": "https://www.cnet.com/tech/services-and-software/how-to-use-ai-winter-break-holidays-school-work",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "媒体报道",
-      "platformName": "CNET",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E009",
-      "changeId": "chg-116ce39eb4b49c1e9bbe",
-      "entityName": "AI网络通信",
-      "claim": "AI网络通信 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Tom's Hardware",
-      "title": "G.Skill Flare X5X DDR5-6000 C36 2x16GB review: Quiet looks, strong EXPO ULL performance",
-      "url": "https://www.tomshardware.com/pc-components/ram/g-skill-flare-x5x-ddr5-6000-c36-2x16gb-review",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "媒体报道",
-      "platformName": "Tom's Hardware",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E010",
-      "changeId": "chg-3704d49d2e5311bc715d",
-      "entityName": "AI安全",
-      "claim": "AI安全 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "ZDNET",
-      "title": "Relay Q review: The first AI recorder I’ve tested that delivers on its promise",
-      "url": "https://www.zdnet.com/innovation/relay-q-review",
-      "publishedAt": "2026-12-22",
-      "evidenceGrade": "媒体报道",
-      "platformName": "ZDNET",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-22T19:03:53+00:00",
+      "observedAt": "2026-12-22T20:48:38+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-22T19:03:53+00:00",
+    "generatedAt": "2026-12-22T20:48:38+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-5b52a85392de329905ba": {
+        "eventId": "evt-5b52a85392de329905ba",
+        "dataset": "intelligenceEvent",
+        "entityId": "intelligence-event-f035d6148af25152d3",
+        "entityName": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+        "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+        "titleAliases": [
+          "highlevellaunchesfoundersclubtohelptensofthousandsofentrepreneursbuildandscaleaipoweredbusinesses"
+        ],
+        "publishedDate": "2026-12-22",
+        "publishedDates": [
+          "2026-12-22"
+        ],
+        "entityKeys": [],
+        "typeKeys": [
+          "产品发布",
+          "高价值情报事件"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-3d4212007f707a8674b3",
+          "record-c395419c5356b020735a",
+          "src-659ce32a910ac746ef23"
+        ],
+        "evidenceFingerprints": [
+          "3d4212007f707a8674b3"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "PR Newswire Consumer Technology",
+            "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+            "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "B",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "b82215b651f287c241f5",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastPublishedAt": "2026-12-22T20:48:38+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-491cb65134bcc4258884": {
+        "eventId": "evt-491cb65134bcc4258884",
+        "dataset": "track",
+        "entityId": "biotech",
+        "entityName": "生物科技",
+        "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
+        "titleAliases": [
+          "openai向合作伙伴开放新模型gptada央广网",
+          "巴克莱调查多数投资者认为ai资本开支热潮将于2028年见顶",
+          "openai向合作伙伴开放新模型gptada"
+        ],
+        "publishedDate": "2026-12-22",
+        "publishedDates": [
+          "2026-12-22"
+        ],
+        "entityKeys": [
+          "name:生物科技",
+          "track:biotech"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-0ff56f870a1e30246e30",
+          "evd-c2f9f00e809a277a3050",
+          "src-bb10834ee96579f4fc92",
+          "src-d667cdf4af5e207b27cd",
+          "evd-1ffd295161fb91fe607a",
+          "src-c967f1d60984b6e2b26b"
+        ],
+        "evidenceFingerprints": [
+          "0ff56f870a1e30246e30",
+          "c2f9f00e809a277a3050",
+          "1ffd295161fb91fe607a"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "新浪财经",
+            "title": "巴克莱调查：多数投资者认为AI资本开支热潮将于2028年见顶",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkezkpv5001613.shtml",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "AI智能终端 · Google News 中文",
+            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wV3NNdEl5c09vOTBIeHlBeFV4eUpLYW9rbFo5RkZQSkxDRE9fSE83OFdaV0d1b1VhcEtPdHhxZktqbW1FYTJhaFlZNUJZdjRKRE9uLTRBOU9HUnBER0VqX0w4dTZ1bGNS?oc=5",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "AI智能终端 · Google News 中文",
+            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 北京日报",
+            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSWhsMDZzNnhxbTZ0UEthOFgyQzhjT1dNZEVIS0Z6TldtdGVQYXhWdmlQVnhFSmEycXdpRFQ1SUY4ODVQUzJEV2JiTGRSU0JnbjFISXRwR1RzTTZwdzdLUm9IMlU0UGR1bVJlSVoxcEVQTllpbjZvOTVmdFc1aVlPZVVLVk9rbGtXTGxWWHd3Um1SRWtDQmNCa0JWUkY3RlIxNU9jOG56QWttNEJOX1E?oc=5",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "fab80e42979831043358",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-22T15:23:27+00:00",
+        "lastSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastPublishedAt": "2026-12-22T15:23:27+00:00",
+        "lastLifecycle": "reconfirmed",
+        "observationCount": 3,
+        "confirmationCount": 1,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-17b41429f3a856e95876": {
+        "eventId": "evt-17b41429f3a856e95876",
+        "dataset": "track",
+        "entityId": "ai-3",
+        "entityName": "AI智能终端",
+        "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
+        "titleAliases": [
+          "openai向合作伙伴开放新模型gptada央广网",
+          "openai向合作伙伴开放新模型gptada"
+        ],
+        "publishedDate": "2026-12-22",
+        "publishedDates": [
+          "2026-12-22"
+        ],
+        "entityKeys": [
+          "name:ai智能终端",
+          "track:ai-3"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-597994a6b9eec2f2041a",
+          "src-bb10834ee96579f4fc92",
+          "evd-29698e6c1869e50a116c",
+          "src-c967f1d60984b6e2b26b"
+        ],
+        "evidenceFingerprints": [
+          "597994a6b9eec2f2041a",
+          "29698e6c1869e50a116c"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "AI智能终端 · Google News 中文",
+            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wV3NNdEl5c09vOTBIeHlBeFV4eUpLYW9rbFo5RkZQSkxDRE9fSE83OFdaV0d1b1VhcEtPdHhxZktqbW1FYTJhaFlZNUJZdjRKRE9uLTRBOU9HUnBER0VqX0w4dTZ1bGNS?oc=5",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "AI智能终端 · Google News 中文",
+            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 北京日报",
+            "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSWhsMDZzNnhxbTZ0UEthOFgyQzhjT1dNZEVIS0Z6TldtdGVQYXhWdmlQVnhFSmEycXdpRFQ1SUY4ODVQUzJEV2JiTGRSU0JnbjFISXRwR1RzTTZwdzdLUm9IMlU0UGR1bVJlSVoxcEVQTllpbjZvOTVmdFc1aVlPZVVLVk9rbGtXTGxWWHd3Um1SRWtDQmNCa0JWUkY3RlIxNU9jOG56QWttNEJOX1E?oc=5",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "fab80e42979831043358",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-22T15:23:27+00:00",
+        "lastSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastPublishedAt": "2026-12-22T15:23:27+00:00",
+        "lastLifecycle": "reconfirmed",
+        "observationCount": 2,
+        "confirmationCount": 1,
+        "bestEvidenceStrength": 0,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-063ec7612c5cfd7c24c1": {
+        "eventId": "evt-063ec7612c5cfd7c24c1",
+        "dataset": "track",
+        "entityId": "ai-2",
+        "entityName": "AI安全",
+        "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+        "titleAliases": [
+          "highlevellaunchesfoundersclubtohelptensofthousandsofentrepreneursbuildandscaleaipoweredbusinesses"
+        ],
+        "publishedDate": "2026-12-22",
+        "publishedDates": [
+          "2026-12-22"
+        ],
+        "entityKeys": [
+          "name:ai安全",
+          "track:ai-2"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-9ab472fa57911580cf9f",
+          "src-659ce32a910ac746ef23"
+        ],
+        "evidenceFingerprints": [
+          "9ab472fa57911580cf9f"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "PR Newswire Consumer Technology",
+            "title": "HighLevel Launches Founders Club to Help Tens of Thousands of Entrepreneurs Build and Scale AI-Powered Businesses",
+            "url": "https://www.prnewswire.com/news-releases/highlevel-launches-founders-club-to-help-tens-of-thousands-of-entrepreneurs-build-and-scale-ai-powered-businesses-302973916.html",
+            "publishedAt": "2026-12-22",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "b82215b651f287c241f5",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastSeenAt": "2026-12-22T20:48:38+00:00",
+        "lastPublishedAt": "2026-12-22T20:48:38+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-aaf1b8b6cf88f8c5184f": {
         "eventId": "evt-aaf1b8b6cf88f8c5184f",
         "dataset": "intelligenceEvent",
@@ -5082,71 +2867,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-491cb65134bcc4258884": {
-        "eventId": "evt-491cb65134bcc4258884",
-        "dataset": "track",
-        "entityId": "biotech",
-        "entityName": "生物科技",
-        "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
-        "titleAliases": [
-          "openai向合作伙伴开放新模型gptada央广网",
-          "巴克莱调查多数投资者认为ai资本开支热潮将于2028年见顶"
-        ],
-        "publishedDate": "2026-12-22",
-        "publishedDates": [
-          "2026-12-22"
-        ],
-        "entityKeys": [
-          "name:生物科技",
-          "track:biotech"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-0ff56f870a1e30246e30",
-          "evd-c2f9f00e809a277a3050",
-          "src-bb10834ee96579f4fc92",
-          "src-d667cdf4af5e207b27cd"
-        ],
-        "evidenceFingerprints": [
-          "0ff56f870a1e30246e30",
-          "c2f9f00e809a277a3050"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "巴克莱调查：多数投资者认为AI资本开支热潮将于2028年见顶",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkezkpv5001613.shtml",
-            "publishedAt": "2026-12-22",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "AI智能终端 · Google News 中文",
-            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wV3NNdEl5c09vOTBIeHlBeFV4eUpLYW9rbFo5RkZQSkxDRE9fSE83OFdaV0d1b1VhcEtPdHhxZktqbW1FYTJhaFlZNUJZdjRKRE9uLTRBOU9HUnBER0VqX0w4dTZ1bGNS?oc=5",
-            "publishedAt": "2026-12-22",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "fab80e42979831043358",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-22T15:23:27+00:00",
-        "lastSeenAt": "2026-12-22T15:23:27+00:00",
-        "lastPublishedAt": "2026-12-22T15:23:27+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-4864a2b5eb017243ee7b": {
         "eventId": "evt-4864a2b5eb017243ee7b",
         "dataset": "track",
@@ -5379,59 +3099,6 @@
         "observationCount": 2,
         "confirmationCount": 0,
         "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-17b41429f3a856e95876": {
-        "eventId": "evt-17b41429f3a856e95876",
-        "dataset": "track",
-        "entityId": "ai-3",
-        "entityName": "AI智能终端",
-        "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
-        "titleAliases": [
-          "openai向合作伙伴开放新模型gptada央广网"
-        ],
-        "publishedDate": "2026-12-22",
-        "publishedDates": [
-          "2026-12-22"
-        ],
-        "entityKeys": [
-          "name:ai智能终端",
-          "track:ai-3"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-597994a6b9eec2f2041a",
-          "src-bb10834ee96579f4fc92"
-        ],
-        "evidenceFingerprints": [
-          "597994a6b9eec2f2041a"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "AI智能终端 · Google News 中文",
-            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 央广网",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wV3NNdEl5c09vOTBIeHlBeFV4eUpLYW9rbFo5RkZQSkxDRE9fSE83OFdaV0d1b1VhcEtPdHhxZktqbW1FYTJhaFlZNUJZdjRKRE9uLTRBOU9HUnBER0VqX0w4dTZ1bGNS?oc=5",
-            "publishedAt": "2026-12-22",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "fab80e42979831043358",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-22T15:23:27+00:00",
-        "lastSeenAt": "2026-12-22T15:23:27+00:00",
-        "lastPublishedAt": "2026-12-22T15:23:27+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 0,
         "status": "active",
         "conflictStatus": "none",
         "conflictReasons": [],
@@ -41182,126 +38849,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-712c6dee27cb137a7c8f": {
-        "eventId": "evt-712c6dee27cb137a7c8f",
-        "dataset": "track",
-        "entityId": "ai-4",
-        "entityName": "AI网络通信",
-        "title": "Ultra-slim mini PC hits shelves with up to 32 GB RAM and triple 2.5G Ethernet",
-        "titleAliases": [
-          "ultraslimminipchitsshelveswithupto32gbramandtriple25gethernet"
-        ],
-        "publishedDate": "2026-12-20",
-        "publishedDates": [
-          "2026-12-20"
-        ],
-        "entityKeys": [
-          "name:ai网络通信",
-          "track:ai-4"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "2.5",
-          "32"
-        ],
-        "sourceAliases": [
-          "evd-5ef54a4d13efa612e9a6",
-          "src-265e4a0f33c74e138315"
-        ],
-        "evidenceFingerprints": [
-          "5ef54a4d13efa612e9a6"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Notebookcheck",
-            "title": "Ultra-slim mini PC hits shelves with up to 32 GB RAM and triple 2.5G Ethernet",
-            "url": "https://www.notebookcheck.net/Ultra-slim-mini-PC-hits-shelves-with-up-to-32-GB-RAM-and-triple-2-5G-Ethernet.1483124.0.html",
-            "publishedAt": "2026-12-20",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "8691fb5944c8b2667aa5",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-20T02:01:24+00:00",
-        "lastSeenAt": "2026-12-20T02:01:24+00:00",
-        "lastPublishedAt": "2026-12-20T02:01:24+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-57fc92dc07cba6cde6e8": {
-        "eventId": "evt-57fc92dc07cba6cde6e8",
-        "dataset": "marketCompany",
-        "entityId": "catl",
-        "entityName": "宁德时代",
-        "title": "宁德时代公布国际专利申请：“电池组件、二次电池及其制备方法和用电装置”",
-        "titleAliases": [
-          "宁德时代公布国际专利申请电池组件二次电池及其制备方法和用电装置"
-        ],
-        "publishedDate": "2026-12-19",
-        "publishedDates": [
-          "2026-12-19"
-        ],
-        "entityKeys": [
-          "marketCompany:catl",
-          "name:宁德时代"
-        ],
-        "typeKeys": [
-          "上市公司"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-8dddddc19fc7b41f26fb",
-          "src-4fd050e44ac5f239765f"
-        ],
-        "evidenceFingerprints": [
-          "8dddddc19fc7b41f26fb"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "宁德时代公布国际专利申请：“电池组件、二次电池及其制备方法和用电装置”",
-            "url": "https://cj.sina.cn/articles/view/1850649324/6e4eaaec02002og1t",
-            "publishedAt": "2026-12-20T01:40:00+08:00",
-            "evidenceGrade": "媒体报道"
-          }
-        ],
-        "claimFingerprint": "2e3cd9064a7d479c1455",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-20T02:01:24+00:00",
-        "lastSeenAt": "2026-12-20T02:01:24+00:00",
-        "lastPublishedAt": "2026-12-20T02:01:24+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 8,
-    "reconfirmations": 0,
-    "updates": 1,
+    "newEvents": 2,
+    "reconfirmations": 2,
+    "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
     "duplicatesSuppressed": 0,
-    "observedEvents": 9,
+    "observedEvents": 4,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -66461,10 +64020,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-23",
-      "generatedAt": "2026-12-22T19:03:53+00:00",
+      "generatedAt": "2026-12-22T20:48:38+00:00",
       "runStatus": "rules-only",
-      "changeCount": 24,
-      "executiveSummary": "本期有 9 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 26,
+      "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-c121cd3e662d21654848",
         "evt-49f9a937bde88907868b",
@@ -66489,7 +64048,9 @@
         "evt-2ecc867b69ede4e44192",
         "evt-95252b4f0f24c3682a09",
         "evt-3620f2665fd0a3fc0b57",
-        "evt-a455bdc6ff940529799b"
+        "evt-a455bdc6ff940529799b",
+        "evt-063ec7612c5cfd7c24c1",
+        "evt-5b52a85392de329905ba"
       ],
       "eventStates": [
         {
@@ -66587,15 +64148,23 @@
         {
           "eventId": "evt-a455bdc6ff940529799b",
           "lifecycle": "updated"
+        },
+        {
+          "eventId": "evt-063ec7612c5cfd7c24c1",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-5b52a85392de329905ba",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 3,
-      "candidateTotal": 15,
-      "auxiliaryLeadTotal": 6,
+      "candidateTotal": 16,
+      "auxiliaryLeadTotal": 7,
       "rejectedTotal": 0,
       "eventSummary": {
-        "newEvents": 23,
-        "reconfirmations": 1,
+        "newEvents": 25,
+        "reconfirmations": 3,
         "updates": 1,
         "corrections": 0,
         "possibleConflicts": 0,
@@ -66604,12 +64173,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 9,
-    "eligibleCandidateCount": 9,
+    "candidateCount": 4,
+    "eligibleCandidateCount": 4,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 10,
-    "supportingEvidenceCount": 10,
+    "evidenceCount": 4,
+    "supportingEvidenceCount": 4,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -66651,7 +64220,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-22T19:03:53+00:00",
+    "generatedAt": "2026-12-22T20:48:38+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
