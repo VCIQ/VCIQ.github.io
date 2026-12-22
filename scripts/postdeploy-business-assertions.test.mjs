@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { verifyPostDeploy } from "./postdeploy-business-assertions.mjs";
+const ms={id:"professional-media-computerworld-6a1f5c3a804c7a85",text:"计费模式分析（计划）",href:"https://www.computerworld.com/article/4259212/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter-2.html"};
+const nv={id:"professional-media-wired-4466085ff41904d3",text:"资产运营模式分析（计划）",href:"https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model"};
+const other={id:"rss-example",href:"https://mp.weixin.qq.com/s/example",text:"RSS"};
+const make=()=>[{cards:[ms,nv,other],status:["商业 RSS · 已加载 1 篇\n正式档案经营分析 · 2 篇"],loading:false,readError:false,more:false},{cards:[other],status:[],loading:false,readError:false,more:false}];
+test("synthetic correct rendering is accepted without assuming a fixed RSS total",()=>{const [a,b]=make();const r=verifyPostDeploy(a,b);assert.equal(r.businessCount,3);assert.equal(r.archiveCount,2);assert.equal(r.passed,true);});
+test("missing NVIDIA or Microsoft is rejected",()=>{for(const i of [0,1]){const [a,b]=make();a.cards.splice(i,1);assert.throws(()=>verifyPostDeploy(a,b));}});
+test("changed URL or misleading plan label is rejected",()=>{for(const change of [{href:"https://example.org/"},{text:"已实现"}]){const [a,b]=make();a.cards[1]={...nv,...change};assert.throws(()=>verifyPostDeploy(a,b));}});
+test("duplicate identity or cross-channel canonical URL leak is rejected",()=>{let [a,b]=make();a.cards.push(nv);assert.throws(()=>verifyPostDeploy(a,b));[a,b]=make();b.cards.push({...nv,id:"other-id"});assert.throws(()=>verifyPostDeploy(a,b));});
+test("mismatching counts, incomplete pagination, loading or fetch failure are rejected",()=>{for(const change of [{status:["商业 RSS · 已加载 0 篇\n正式档案经营分析 · 2 篇"]},{more:true},{loading:true},{readError:true}]){const [a,b]=make();Object.assign(a,change);assert.throws(()=>verifyPostDeploy(a,b));}});
