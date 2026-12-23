@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T03:59:37+00:00",
+  "updatedAt": "2026-12-23T00:01:29+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -25588,6 +25588,48 @@
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-17T03:59:37+00:00",
       "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-03be000a0e6680fee641",
+      "kind": "company",
+      "name": "Earendil",
+      "aliases": [],
+      "keywords": [
+        "Earendil"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-23T00:01:29+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "keyword-639f28ee8dec190a3c10",
+      "kind": "keyword",
+      "name": "Pi Roam",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-23T00:01:29+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "source-e9811607747300f418fc",
+      "kind": "source",
+      "name": "待交叉验证 · 亿邦动力",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-23T00:01:29+00:00",
+      "createdBy": "VCIQ",
+      "url": "https://www.ebrun.com/",
+      "sourceType": "listing-search",
+      "sourceCategory": "media",
+      "region": "全球"
     }
   ],
   "memberships": [
@@ -156388,6 +156430,390 @@
         "source": "source-context",
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "珞石机器人",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-b4d57e2ac8f5451ace61",
+      "trackId": "track:ai",
+      "entityId": "company-03be000a0e6680fee641",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "medium",
+      "origins": [
+        {
+          "id": "origin-9dc907ce10c77edc4f96",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/20261222/731050.shtml",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": "人工补充公司对象;来源文章:开源AI底座Pi发布Pi Roam 融资 2500万美元"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-615135f310fbf894218411ad",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:ai",
+        "entityId": "company-03be000a0e6680fee641",
+        "requestedName": "Earendil",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "Earendil",
+        "targetId": "company-candidate:earendil",
+        "confidence": "medium",
+        "source": "source-context",
+        "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
+        "decisionKey": "earendil",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-d28e969e02ffc16df164",
+      "trackId": "track:ai",
+      "entityId": "keyword-639f28ee8dec190a3c10",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-374e18eed46801ef014a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/20261222/731050.shtml",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": "人工补充追踪关键词;来源文章:开源AI底座Pi发布Pi Roam 融资 2500万美元"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-c39b4649ca457a2be1352e59",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:ai",
+        "entityId": "keyword-639f28ee8dec190a3c10",
+        "requestedName": "Pi Roam",
+        "kind": "keyword"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "keyword",
+        "entityType": "keyword",
+        "canonicalName": "Pi Roam",
+        "targetId": "keyword-639f28ee8dec190a3c10",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "piroam",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-007dd455e751259e9e5a",
+      "trackId": "track:ai-2",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-02e0c5ffb3e4b433319032dc",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:ai-2",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-da694f50a72dda2b0ae2",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-4441e0c4cf98dd5cc8ef0be6",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-e3b363123a8247e68abf",
+      "trackId": "track:semiconductor",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-57adbc2161ca501168e05f42",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:semiconductor",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-90a50e5247a3b17dab7c",
+      "trackId": "track:robotics",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-cb204470db00af8703a2435d",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:robotics",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-cc6dc992eeee7687260b",
+      "trackId": "track:ai-3",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-0faed040b47a08955bad02ab",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:ai-3",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-39909951184a727b92f7",
+      "trackId": "track:space",
+      "entityId": "source-e9811607747300f418fc",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-be266711603c8932c284",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-23T00:01:29+00:00",
+          "evidenceUrl": "https://www.ebrun.com/",
+          "reasons": [
+            "个人研究兴趣",
+            "融资机会"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-9f9a305166b4cba622481c9d",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-23T00:01:29+00:00",
+        "trackId": "track:space",
+        "entityId": "source-e9811607747300f418fc",
+        "requestedName": "待交叉验证 · 亿邦动力",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "待交叉验证 · 亿邦动力",
+        "targetId": "source-e9811607747300f418fc",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "待交叉验证亿邦动力",
         "reclassified": false
       },
       "executionState": "applied"
