@@ -64,6 +64,19 @@ test("reviewed #884 rows survive capacity eviction without overriding live ident
   );
   assert.equal(withCollision.some(item => item.id === retained[1].id), false);
 
+  const rejectedRows = [
+    { ...retained[1], qualityStatus: "低可信" as const },
+    {
+      ...retained[1],
+      id: "replacement",
+      source: { ...retained[1].source, url: retained[1].source.url + "?utm_source=feed" },
+    },
+  ];
+  for (const rejected of rejectedRows) {
+    const visible = projectBusinessArchiveWithRetention([], ["商业模式创新"], inside, [rejected]);
+    assert.deepEqual(visible, [retained[0]]);
+  }
+
   assert.deepEqual(
     projectBusinessArchiveWithRetention(
       [],

@@ -385,7 +385,7 @@ export function HomepageNewsFeed({
   const params = new URLSearchParams(innovation ? search : "");
   const view = selection(VIEWS, params.get("view"));
   const evidence = selection(EVIDENCE, params.get("evidence"));
-  const { articles: archiveArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
+  const { articles: archiveArticles, sourceArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
     = useArticles(initialPayload, { enabled: innovation ? true : undefined });
   const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
   const readyToRestore = (isLive || isError) && !reviewedRss.loading;
@@ -516,9 +516,9 @@ export function HomepageNewsFeed({
   }, [channel, businessArchive]);
   const businessArchiveArticles = useMemo(() => channel === "business" && businessArchive
     ? excludeDisplayedHomepageEvents(
-      businessArchive.projectBusinessArchiveWithRetention(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
+      businessArchive.projectBusinessArchiveWithRetention(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt), sourceArticles),
       rssArticles,
-    ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
+    ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, sourceArticles, rssArticles]);
   const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);
   const approvedWebsiteResearchArticles = useMemo(() => channel === "business"
     ? projectApprovedWebsiteResearch({

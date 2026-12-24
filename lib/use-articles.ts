@@ -335,6 +335,7 @@ export function useArticles(
     isPlaceholderData: !isLive,
     refetch,
     articles: publicPayload.articles,
+    sourceArticles: payload.articles,
     generatedAt: payload.generatedAt,
     sourceStatus: payload.sourceStatus ?? [],
     qualityGate: payload.qualityGate,

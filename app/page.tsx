@@ -187,7 +187,7 @@ const websiteRssFirstPaint = projectOfficialWebsiteRss(
   activeArticles, rssChannelItems.map(rssChannelItemToArticle), rssTracks, Date.parse(snapshot.generatedAt),
 );
 const businessArchiveFirstPaint = excludeDisplayedHomepageEvents(
-  projectBusinessArchiveWithRetention(activeArticles, rssTracks, Date.parse(snapshot.generatedAt)),
+  projectBusinessArchiveWithRetention(activeArticles, rssTracks, Date.parse(snapshot.generatedAt), snapshot.articles),
   [...rssChannelItems.map(rssChannelItemToArticle), ...websiteRssFirstPaint],
 );
 const initialArticles: LiveIntelligenceEvent[] = mergePriorityCandidates(

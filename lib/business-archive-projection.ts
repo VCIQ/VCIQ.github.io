@@ -1,5 +1,6 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
 import { REVIEWED_BUSINESS_ARCHIVE_ARTICLES } from "./business-reviewed-index";
+import { homepageMaterialUrl } from "./homepage-event-identity";
 
 // Bounded cross-channel pilot on explicitly reviewed published archive rows. The
 // independent publisher's announcement verifies the planned billing change:
@@ -329,13 +330,17 @@ export function projectBusinessArchiveWithRetention(
   admittedArchive: readonly LiveIntelligenceEvent[],
   enabledTracks: readonly string[],
   now: number,
+  sourceArchive: readonly LiveIntelligenceEvent[] = admittedArchive,
 ): LiveIntelligenceEvent[] {
-  const occupiedIds = new Set(admittedArchive.map(item => item.id));
+  // Check the source rows before homepage admission. Rejected current rows
+  // must still prevent an older retained copy from resurfacing.
+  const current = [...sourceArchive, ...admittedArchive];
+  const occupiedIds = new Set(current.map(item => item.id));
   const occupiedUrls = new Set(
-    admittedArchive.map(item => item.source?.url).filter((url): url is string => Boolean(url)),
+    current.map(item => homepageMaterialUrl(item.source?.url ?? "")).filter(Boolean),
   );
   const fallbacks = REVIEWED_BUSINESS_ARCHIVE_ARTICLES.filter(item =>
-    !occupiedIds.has(item.id) && !occupiedUrls.has(item.source.url)
+    !occupiedIds.has(item.id) && !occupiedUrls.has(homepageMaterialUrl(item.source.url))
   );
   return projectBusinessArchive([...admittedArchive, ...fallbacks], enabledTracks, now);
 }
