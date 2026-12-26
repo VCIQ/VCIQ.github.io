@@ -1,5 +1,6 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
 import { REVIEWED_BUSINESS_ARCHIVE_ARTICLES } from "./business-reviewed-index";
+import { homepageMaterialUrl } from "./homepage-event-identity";
 
 // Bounded cross-channel pilot on explicitly reviewed published archive rows. The
 // independent publisher's announcement verifies the planned billing change:
@@ -268,7 +269,7 @@ const REVIEWS = Object.freeze([{
   evidence: ["digital replicas", "market research"],
   editorialNote: "研究切入点｜药企用医生的数字分身做市场调研，能省下哪些访谈费用？让真人和数字分身回答同一组新问题，按专科比较答案偏差，再估算需要多少次真人复核。",
 }]);
-const DAY = 86400000, HOUR = 3600000;
+const HOUR = 3600000;
 
 // A label is display-only; it neither admits an article nor changes its score.
 export function businessArchiveLabel(id: string): string | undefined {
@@ -303,11 +304,11 @@ export function projectBusinessArchive(
       const stamp = review.publisherTime;
       if (!stamp || !stamp.startsWith(review.day + "T") || !stamp.endsWith("Z")) return [];
       const published = Date.parse(stamp);
-      if (!Number.isFinite(published) || published > now || published < now - 7 * DAY) return [];
+      if (!Number.isFinite(published) || published > now) return [];
     } else {
-      // Unknown publisher timezone: every possible time on this date must be in the window.
+      // Unknown publisher timezone: every possible time on this date must be in the past.
       const dayStart = Date.parse(review.day + "T00:00:00Z");
-      if (dayStart - 14 * HOUR < now - 7 * DAY || dayStart + 36 * HOUR > now) return [];
+      if (!Number.isFinite(dayStart) || dayStart + 36 * HOUR > now) return [];
     }
     const matches = admittedArchive.filter(item =>
       item.id === review.id && item.sourceId === review.sourceId &&
@@ -322,20 +323,24 @@ export function projectBusinessArchive(
 }
 
 // Keep an exact reviewed row available when the rolling 1,200-article archive
-// evicts it before its seven-day review window closes. Any current row with the
+// evicts it, without an age-based expiry. Any current row with the
 // same id or URL wins the collision check: changed or duplicate live identities
 // therefore fail closed instead of being hidden by the fallback index.
 export function projectBusinessArchiveWithRetention(
   admittedArchive: readonly LiveIntelligenceEvent[],
   enabledTracks: readonly string[],
   now: number,
+  sourceArchive: readonly LiveIntelligenceEvent[] = admittedArchive,
 ): LiveIntelligenceEvent[] {
-  const occupiedIds = new Set(admittedArchive.map(item => item.id));
+  // Check the source rows before homepage admission. Rejected current rows
+  // must still prevent an older retained copy from resurfacing.
+  const current = [...sourceArchive, ...admittedArchive];
+  const occupiedIds = new Set(current.map(item => item.id));
   const occupiedUrls = new Set(
-    admittedArchive.map(item => item.source?.url).filter((url): url is string => Boolean(url)),
+    current.map(item => homepageMaterialUrl(item.source?.url ?? "")).filter(Boolean),
   );
   const fallbacks = REVIEWED_BUSINESS_ARCHIVE_ARTICLES.filter(item =>
-    !occupiedIds.has(item.id) && !occupiedUrls.has(item.source.url)
+    !occupiedIds.has(item.id) && !occupiedUrls.has(homepageMaterialUrl(item.source.url))
   );
   return projectBusinessArchive([...admittedArchive, ...fallbacks], enabledTracks, now);
 }

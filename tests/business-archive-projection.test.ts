@@ -30,12 +30,12 @@ test("unverified or changed identity, missing evidence, low credibility, duplica
   assert.deepEqual(projectBusinessArchive([fixture,fixture],["商业模式创新"],now),[]);
   assert.deepEqual(projectBusinessArchive([fixture],["新消费"],now),[]);
 });
-test("unknown clock, future and conservative seven-day boundary hold without changing publication date",()=>{
- for(const time of [NaN,Date.parse("2026-12-10T02:00:00Z"),Date.parse("2026-12-17T00:00:00Z")])
+test("unknown clock and future hold; historical articles remain",()=>{
+ for(const time of [NaN,Date.parse("2026-12-10T02:00:00Z")])
    assert.deepEqual(projectBusinessArchive([fixture],["商业模式创新"],time),[]);
 });
 
-test("reviewed #884 rows survive capacity eviction without overriding live identity or expiry", () => {
+test("reviewed #884 rows survive capacity eviction without overriding live identity", () => {
   const inside = Date.parse("2026-12-20T02:30:00Z");
   const retained = projectBusinessArchiveWithRetention([], ["商业模式创新"], inside);
   assert.deepEqual(
@@ -64,13 +64,26 @@ test("reviewed #884 rows survive capacity eviction without overriding live ident
   );
   assert.equal(withCollision.some(item => item.id === retained[1].id), false);
 
+  const rejectedRows = [
+    { ...retained[1], qualityStatus: "低可信" as const },
+    {
+      ...retained[1],
+      id: "replacement",
+      source: { ...retained[1].source, url: retained[1].source.url + "?utm_source=feed" },
+    },
+  ];
+  for (const rejected of rejectedRows) {
+    const visible = projectBusinessArchiveWithRetention([], ["商业模式创新"], inside, [rejected]);
+    assert.deepEqual(visible, [retained[0]]);
+  }
+
   assert.deepEqual(
     projectBusinessArchiveWithRetention(
       [],
       ["商业模式创新"],
       Date.parse("2026-12-21T06:04:20.001Z"),
     ).filter(item => item.id === retained[1].id),
-    [],
+    [retained[1]],
   );
   assert.deepEqual(projectBusinessArchiveWithRetention([], [], inside), []);
 });
@@ -98,7 +111,7 @@ test("second article cannot admit broader claims, missing evidence or duplicate 
     {...nvidia, publishedAt:"2026-12-11"}];
   for (const item of invalid) assert.deepEqual(projectBusinessArchive([fixture,item],["商业模式创新"],now),[fixture]);
   assert.deepEqual(projectBusinessArchive([fixture,nvidia,nvidia],["商业模式创新"],now),[fixture]);
-  assert.deepEqual(projectBusinessArchive([fixture,nvidia],["商业模式创新"],Date.parse("2026-12-17T00:00:00Z")),[]);
+  assert.deepEqual(projectBusinessArchive([fixture,nvidia],["商业模式创新"],Date.parse("2026-12-17T00:00:00Z")),[fixture,nvidia]);
 });
 
 test("actual prior pinned public archive snapshot preserves two originally reviewed candidates",()=>{
@@ -128,7 +141,7 @@ const wps: LiveIntelligenceEvent = {
     "url": "https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html"
   }
 };
-test("reviewed WPS operating-model report keeps original metadata and existing conservative time window",()=>{
+test("reviewed WPS operating-model report keeps original metadata and conservative publication boundary",()=>{
   const later = Date.parse("2026-12-15T02:04:30Z");
   const out = projectBusinessArchive([fixture,nvidia,wps],["商业模式创新"],later);
   assert.deepEqual(out,[fixture,nvidia,wps]);
@@ -136,7 +149,7 @@ test("reviewed WPS operating-model report keeps original metadata and existing c
   assert.equal(wps.sector,"半导体");assert.equal(wps.importance,76);
   assert.equal(businessArchiveLabel(wps.id),"企业AI采购与运营研究");
   assert.deepEqual(projectBusinessArchive([wps],["商业模式创新"],Date.parse("2026-12-13T11:59:59Z")),[]);
-  assert.deepEqual(projectBusinessArchive([wps],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[]);
+  assert.deepEqual(projectBusinessArchive([wps],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[wps]);
   assert.deepEqual(projectBusinessArchive([wps],["新消费"],later),[]);
 });
 test("WPS case fails closed on changes to either evidence fragment, identity, credibility or RSS origin",()=>{
@@ -167,7 +180,7 @@ test("hospital AI business-model candidate keeps original admitted row and rejec
     assert.deepEqual(projectBusinessArchive([item],["商业模式创新"],later),[]);
   assert.deepEqual(projectBusinessArchive([hospital,hospital],["商业模式创新"],later),[]);
   assert.deepEqual(projectBusinessArchive([hospital],["商业模式创新"],Date.parse("2026-12-13T11:59:59Z")),[]);
-  assert.deepEqual(projectBusinessArchive([hospital],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[]);
+  assert.deepEqual(projectBusinessArchive([hospital],["商业模式创新"],Date.parse("2026-12-18T10:00:00.001Z")),[hospital]);
   assert.deepEqual(projectBusinessArchive([hospital],["新消费"],later),[]);
 });
 test("new business-only research descriptions are independently written with bylines; canonical rows stay intact",()=>{
@@ -230,7 +243,7 @@ const cmsCases = [
   },
 ];
 
-test("CMSWire management articles use the publisher's precise seven-day window and direct credit", () => {
+test("CMSWire management articles use the publisher's precise publication time and direct credit", () => {
   for (const entry of cmsCases) {
     const row: LiveIntelligenceEvent = {
       ...fixture, id: entry.id, sourceId: "professional-media-cmswire",
@@ -243,7 +256,7 @@ test("CMSWire management articles use the publisher's precise seven-day window a
     assert.deepEqual(project(start - 1), []);
     assert.equal(project(start)[0], row);
     assert.equal(project(end)[0], row);
-    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(end + 1), [row]);
     assert.deepEqual(project(start, [row, row]), []);
     assert.deepEqual(projectBusinessArchive([row], [], start), []);
     for (const changed of [
@@ -306,7 +319,7 @@ const procurementCases = [
   },
 ];
 
-test("procurement selections require the original article and expire seven days after publisher time", () => {
+test("procurement selections require the original article and remain after seven days", () => {
   for (const entry of procurementCases) {
     const start = entry.epoch * 1000;
     const end = start + 7 * 86400000;
@@ -319,7 +332,7 @@ test("procurement selections require the original article and expire seven days 
     assert.deepEqual(project(start - 1), []);
     assert.equal(project(start)[0], row);
     assert.equal(project(end)[0], row);
-    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(end + 1), [row]);
     assert.deepEqual(project(start, [row, row]), []);
     assert.deepEqual(projectBusinessArchive([row], [], start), []);
     for (const changed of [
@@ -339,7 +352,7 @@ test("procurement selections require the original article and expire seven days 
   }
 });
 
-test("reviewed operating cases enforce attribution, evidence and precise or date-only expiry", () => {
+test("reviewed operating cases enforce attribution, evidence and precise or date-only publication boundaries", () => {
   const cases = [
     {
       id: "professional-media-cmswire-97c67b33b1f6eb12", sourceId: "professional-media-cmswire", name: "CMSWire",
@@ -393,7 +406,7 @@ test("reviewed operating cases enforce attribution, evidence and precise or date
     assert.deepEqual(project(start - 1), []);
     assert.equal(project(start)[0], row);
     assert.equal(project(end)[0], row);
-    assert.deepEqual(project(end + 1), []);
+    assert.deepEqual(project(end + 1), [row]);
     assert.deepEqual(project(start, [row, row]), []);
     assert.deepEqual(projectBusinessArchive([row], [], start), []);
     for (const summary of entry.parts) assert.deepEqual(project(start, [{...row, summary}]), []);

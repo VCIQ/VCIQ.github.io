@@ -44,11 +44,15 @@ export async function readAutomaticRssResponse(response: Response, tracks: reado
 }
 
 export function combinedRssItems(manual: ReviewedRssFeed, automatic: AutomaticRssFeed): RssChannelItem[] {
+  return combineReviewedAndAutomaticItems(manual, automatic.items);
+}
+
+function combineReviewedAndAutomaticItems(manual: ReviewedRssFeed, automatic: readonly ReviewedRssItem[]): RssChannelItem[] {
   const manualIds = new Set([...manual.items, ...manual.tombstones].map((row) => row.id));
   const manualUrls = new Set(manual.items.map((row) => materialUrl(row.href)));
   return [
     ...manual.items.map((row) => ({ ...row, selection: "manual" as const })),
-    ...automatic.items.filter((row) => !manualIds.has(row.id) && !manualUrls.has(materialUrl(row.href)))
+    ...automatic.filter((row) => !manualIds.has(row.id) && !manualUrls.has(materialUrl(row.href)))
       .map((row) => ({ ...row, selection: "automatic" as const })),
   ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.id.localeCompare(b.id));
 }
@@ -96,6 +100,19 @@ export function isBusinessRssCrossArticle(item: LiveIntelligenceEvent): boolean 
 export function isBusinessRssArticle(item: LiveIntelligenceEvent): boolean {
   return Boolean((item as RssEvent).reviewedRss)
     && (BUSINESS_RSS_TRACKS.has(item.sector) || isBusinessRssCrossArticle(item));
+}
+
+// The reviewed feed is the durable publication authority. Use its full active
+// set, including revisions and withdrawals, even while the rolling feed is
+// unavailable. Before refresh, bootstrap rows already share a coherent snapshot.
+export function businessRssItems(
+  reviewed: ReviewedRssFeed | null,
+  recent: readonly RssChannelItem[],
+): RssChannelItem[] {
+  const items = reviewed
+    ? combineReviewedAndAutomaticItems(reviewed, recent.filter(row => row.selection === "automatic"))
+    : recent;
+  return items.filter(row => isBusinessRssArticle(rssChannelItemToArticle(row)));
 }
 export function rssSelectionLabel(item: LiveIntelligenceEvent): string {
   return (item as RssEvent).rssSelection === "automatic" ? "自动筛选" : "人工确认";
