@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.reviewed_rss_projection import (
@@ -29,12 +30,22 @@ def change(value=None, action="upsert"):
 class ReviewedRssProjectionTests(unittest.TestCase):
     def test_reviewed_business_track_uses_the_existing_editorial_and_withdrawal_contract(self):
         business = {**item(), "track": "商业", "innovation": False}
-        published, _ = apply_change(empty_feed(), change(business), "absent")
+        admitted = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        later = datetime(2026, 12, 26, tzinfo=timezone.utc)
+        published, _ = apply_change(empty_feed(), change(business), "absent", now=admitted)
         row = published["items"][0]
         self.assertEqual((row["track"], row["publishedAt"], row["href"]), ("商业", business["publishedAt"], business["href"]))
         self.assertEqual(validate_feed(published)["items"], [row])
+        with self.assertRaisesRegex(ValueError, "last seven days"):
+            apply_change(empty_feed(), change(business), "absent", now=later)
+        revised, _ = apply_change(published, change({**business, "title": "核对后的商业历史标题"}), public_hash(row), now=later)
+        self.assertEqual(revised["items"][0]["publishedAt"], row["publishedAt"])
+        with self.assertRaisesRegex(ValueError, "original publication time"):
+            apply_change(published, change({**business, "publishedAt": "2026-12-25T03:00:00.000Z"}), public_hash(row), now=later)
         removed, _ = apply_change(published, change({"href": row["href"]}, "withdraw"), public_hash(row))
         self.assertEqual(removed["tombstones"], [{"id": row["id"], "revision": 2, "withdrawn": True}])
+        with self.assertRaisesRegex(ValueError, "last seven days"):
+            apply_change(removed, change(business), public_hash(removed["tombstones"][0]), now=later)
         with self.assertRaisesRegex(ValueError, "Business-only"):
             apply_change(empty_feed(), change({**business, "innovation": True}), "absent")
 

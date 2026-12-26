@@ -10,7 +10,7 @@ import json
 import os
 import re
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, quote_plus, urlsplit
@@ -224,10 +224,18 @@ def apply_change(current: Any, change: Any, expected_item_hash: str, *, now: dat
     result = current
     changed_item = existing if existing is not None else tombstone
     if not unchanged:
+        clock = now or datetime.now(timezone.utc)
         items = [item for item in current["items"] if item["href"] != href]
         tombstones = [row for row in current["tombstones"] if row["id"] != identity]
         revision = valid_revision((previous["revision"] if previous is not None else 0) + 1)
         if requested is not None:
+            if requested["track"] == "商业":
+                published_at = datetime.fromisoformat(requested["publishedAt"].replace("Z", "+00:00"))
+                if existing is not None and existing["track"] == "商业":
+                    if requested["publishedAt"] != existing["publishedAt"]:
+                        raise ValueError("An archived Business article must preserve its original publication time")
+                elif not timedelta(0) <= clock - published_at <= timedelta(days=7):
+                    raise ValueError("New Business articles must have been published within the last seven days")
             changed_item = {**requested, "revision": revision}
             items.append(changed_item)
         else:
@@ -235,7 +243,6 @@ def apply_change(current: Any, change: Any, expected_item_hash: str, *, now: dat
             tombstones.append(changed_item)
         items.sort(key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
         tombstones.sort(key=lambda row: row["id"])
-        clock = now or datetime.now(timezone.utc)
         result = validate_feed({
             "schemaVersion": 1, "source": SOURCE,
             "generatedAt": clock.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
