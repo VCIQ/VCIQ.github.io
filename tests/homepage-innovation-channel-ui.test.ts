@@ -72,7 +72,8 @@ test("homepage removes the legacy WeChat lead section while retaining RSS channe
   assert.match(component, /innovationRssChannelArticles\(standardBase, reviewedRss\.snapshot\.items\)/u);
   assert.match(component, /channel === "rss" \? rssArticles/u);
   assert.match(component, /channel === "rss" \? rssArticles : channel === "business" \? businessArticles/u);
-  assert.match(component, /\[\s*\.\.\.rssArticles,\s*\.\.\.businessArchiveArticles,\s*\.\.\.websiteResearchArticles\s*\]/u);
+  assert.match(component, /\[\s*\.\.\.businessRssArticles,\s*\.\.\.businessArchiveArticles,\s*\.\.\.websiteResearchArticles\s*\]/u);
+  assert.match(component, /sourceArticles\.filter\(item => item\.qualityStatus === "低可信"\)/u);
   assert.match(component, /useWebsiteResearchLinks\(channel === "business", rssTracks, clockMs\)/u);
   assert.match(component, /item.sourceId === WEBSITE_RESEARCH_SOURCE && websiteResearchIds.has\(item.id\)/u);
   assert.match(component, /projectBusinessArchiveWithRetention\(trustedArticles, rssTracks, clockMs \?\? Date\.parse\(archiveGeneratedAt\), sourceArticles\)/u);
@@ -97,7 +98,7 @@ test("Business defers the review module without dropping the server archive or r
   assert.ok(component.includes('if (channel !== "business" || businessArchive) return;'));
   assert.ok(component.includes('void import("@/lib/business-archive-projection")'));
   assert.ok(component.includes('if (active) setBusinessArchive(module)'));
-  assert.ok(component.includes('[channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, sourceArticles, rssArticles]'));
+  assert.ok(component.includes('[channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, sourceArticles, businessRssArticles]'));
   assert.ok(component.includes('正在加载经营分析'));
   assert.ok(component.includes('经营分析加载失败'));
   assert.ok(page.includes("businessArchiveFirstPaint,"));

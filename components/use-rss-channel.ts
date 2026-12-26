@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { readReviewedRssResponse, REVIEWED_RSS_MAX_ITEMS } from "@/lib/reviewed-rss";
-import { readAutomaticRssResponse, rssChannelBootstrap, type RssChannelBootstrap } from "@/lib/automatic-rss";
+import { useEffect, useMemo, useState } from "react";
+import { readReviewedRssResponse, REVIEWED_RSS_MAX_ITEMS, type ReviewedRssFeed } from "@/lib/reviewed-rss";
+import { businessRssItems, readAutomaticRssResponse, rssChannelBootstrap, type RssChannelBootstrap } from "@/lib/automatic-rss";
 
 // Read both ownership sets as one state transition: an automatic refresh cannot
 // briefly resurrect an item whose current manual tombstone is still loading.
 export function useRssChannel(initial: RssChannelBootstrap, tracks: readonly string[], active = false) {
   const [snapshot, setSnapshot] = useState(initial);
+  const [reviewed, setReviewed] = useState<ReviewedRssFeed | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -24,12 +25,20 @@ export function useRssChannel(initial: RssChannelBootstrap, tracks: readonly str
       if (inFlight || document.visibilityState === "hidden" || abort.signal.aborted) return;
       inFlight = true; setLoading(true);
       try {
-        const [manual, automatic] = await Promise.all([
-          fetch("/data/reviewed-rss.json", { cache: "no-store", signal: abort.signal }).then(readReviewedRssResponse),
+        const [manual, automatic] = await Promise.allSettled([
+          fetch("/data/reviewed-rss.json", { cache: "no-store", signal: abort.signal })
+            .then(readReviewedRssResponse)
+            .then(feed => {
+              if (!abort.signal.aborted) setReviewed(feed);
+              return feed;
+            }),
           fetch("/data/automatic-rss.json", { cache: "no-store", signal: abort.signal }).then((response) => readAutomaticRssResponse(response, tracks)),
         ]);
         if (!abort.signal.aborted) {
-          setSnapshot(rssChannelBootstrap(manual, automatic, REVIEWED_RSS_MAX_ITEMS * 2)); setError(false);
+          if (manual.status === "fulfilled" && automatic.status === "fulfilled") {
+            setSnapshot(rssChannelBootstrap(manual.value, automatic.value, REVIEWED_RSS_MAX_ITEMS * 2));
+            setError(false);
+          } else setError(true);
         }
       } catch { if (!abort.signal.aborted) setError(true); }
       finally { inFlight = false; if (!abort.signal.aborted) setLoading(false); }
@@ -40,5 +49,6 @@ export function useRssChannel(initial: RssChannelBootstrap, tracks: readonly str
     window.addEventListener("focus", resume); document.addEventListener("visibilitychange", resume);
     return () => { abort.abort(); window.clearInterval(timer); window.removeEventListener("focus", resume); document.removeEventListener("visibilitychange", resume); };
   }, [enabled, active, tracks]);
-  return { snapshot, loading, error };
+  const businessItems = useMemo(() => businessRssItems(reviewed, snapshot.items), [reviewed, snapshot.items]);
+  return { snapshot, businessItems, loading, error };
 }

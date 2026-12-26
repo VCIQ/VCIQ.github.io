@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { AUTOMATIC_RSS_SOURCE, combinedRssItems, innovationRssChannelArticles, isBusinessRssArticle, isBusinessRssCrossArticle, mergeRssChannelArticles,
+import { AUTOMATIC_RSS_SOURCE, businessRssItems, combinedRssItems, innovationRssChannelArticles, isBusinessRssArticle, isBusinessRssCrossArticle, mergeRssChannelArticles,
   parseAutomaticRssFeed, rssChannelBootstrap, rssChannelItemToArticle, rssSelectionLabel,
   verifyAutomaticRssFeed, type AutomaticRssFeed } from "../lib/automatic-rss";
 import { type ReviewedRssFeed, type ReviewedRssItem } from "../lib/reviewed-rss";
@@ -26,6 +26,33 @@ function automatic(items = [item()]): AutomaticRssFeed {
 function manual(items: ReviewedRssItem[] = []): ReviewedRssFeed {
   return { ...automatic(items), source: "wechat-rss-editorial" };
 }
+
+test("Business keeps independently reviewed history through RSS rotation and honors a withdrawal before the next automatic response", () => {
+  const retained = item("retained", { track: "商业", innovation: false, publishedAt: "2026-11-01T01:00:00.000Z" });
+  const revision = { ...retained, revision: 2, title: "新修订的企业经营案例" };
+  const rolling = item("rolling", { track: "商业", innovation: false });
+  const fresh = Array.from({ length: 36 }, (_, index) => item("replacement-" + index));
+  const rotated = automatic(fresh);
+  const approved = manual([retained]);
+  const firstPaint = rssChannelBootstrap(approved, rotated).items;
+  assert.ok(firstPaint.every(row => row.id !== retained.id));
+  assert.deepEqual(businessRssItems(approved, firstPaint).map(row => row.id), [retained.id]);
+
+  const before = combinedRssItems(approved, automatic([rolling, retained]));
+  assert.deepEqual(businessRssItems(approved, before).map(row => row.id), [rolling.id, retained.id]);
+  const revised = businessRssItems(manual([revision]), before).find(row => row.id === retained.id);
+  assert.equal(revised?.revision, 2);
+  assert.equal(revised?.href, retained.href);
+  assert.equal(revised?.publishedAt, retained.publishedAt);
+  assert.equal(revised?.selection, "manual");
+
+  const withdrawn = manual();
+  withdrawn.tombstones = [{ id: retained.id, revision: 3, withdrawn: true }];
+  const staleAutomatic = combinedRssItems(manual(), automatic([rolling, retained]));
+  assert.deepEqual(businessRssItems(withdrawn, staleAutomatic).map(row => row.id), [rolling.id]);
+  assert.deepEqual(businessRssItems(withdrawn, combinedRssItems(withdrawn, rotated)), []);
+  assert.equal(rssChannelBootstrap(approved, rotated).automaticCount, 36);
+});
 
 test("automatic source accepts enabled tracks with the same exact public fields and hash", async () => {
   assert.deepEqual(await verifyAutomaticRssFeed(automatic(), tracks), automatic());
@@ -127,8 +154,10 @@ test("homepage exposes recommendation/latest and refreshes both ownership feeds 
   assert.match(component, /aria-label="RSS 排序"/);
   assert.match(component, /channel === "rss" && rssSort === "recommend"/);
   assert.match(component, /rssSelectionLabel\(item\)/);
-  assert.match(hook, /const \[manual, automatic\] = await Promise\.all/);
-  assert.match(hook, /rssChannelBootstrap\(manual, automatic/);
+  assert.match(hook, /const \[manual, automatic\] = await Promise\.allSettled/);
+  assert.match(hook, /manual.status === "fulfilled" && automatic.status === "fulfilled"/);
+  assert.match(hook, /businessRssItems\(reviewed, snapshot.items\)/);
+  assert.match(hook, /rssChannelBootstrap\(manual.value, automatic.value/);
 });
 
 
