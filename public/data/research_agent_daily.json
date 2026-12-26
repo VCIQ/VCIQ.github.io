@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:53:41+00:00",
+  "generatedAt": "2026-12-26T10:54:53+00:00",
   "asOfDate": "2026-12-26",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,35 +14,34 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 5,
-    "total": 3,
+    "totalDetected": 7,
+    "total": 6,
     "byDataset": {
-      "track": 3
+      "track": 6
     },
     "byChangeType": {
-      "external_event": 4,
-      "data_maintenance": 1
+      "external_event": 7
     },
-    "externalCandidates": 4,
+    "externalCandidates": 7,
     "qualityRejected": 0,
-    "maintenanceExcluded": 1,
+    "maintenanceExcluded": 0,
     "aggregatedEvents": 0,
     "highestImportance": 76,
-    "verifiedChangeTotal": 0,
-    "candidateTotal": 3,
+    "verifiedChangeTotal": 2,
+    "candidateTotal": 4,
     "auxiliaryLeadTotal": 0,
     "rejectedTotal": 0,
-    "newEvents": 3,
-    "reconfirmations": 0,
+    "newEvents": 6,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 1
+    "duplicatesSuppressed": 0
   },
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 6 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
     "keyDevelopments": [
       {
         "title": "待复核｜风险投资 的 latestEvents 发生变化。",
@@ -53,7 +52,21 @@
           "风险投资"
         ],
         "evidenceIds": [
+          "E001",
           "E002"
+        ]
+      },
+      {
+        "title": "待复核｜科创资本 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "科创资本"
+        ],
+        "evidenceIds": [
+          "E003",
+          "E004"
         ]
       },
       {
@@ -65,7 +78,32 @@
           "生物科技"
         ],
         "evidenceIds": [
-          "E003"
+          "E005"
+        ]
+      },
+      {
+        "title": "待复核｜GEO 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "GEO"
+        ],
+        "evidenceIds": [
+          "E007",
+          "E008"
+        ]
+      },
+      {
+        "title": "待复核｜AI安全 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI安全"
+        ],
+        "evidenceIds": [
+          "E009"
         ]
       },
       {
@@ -77,7 +115,8 @@
           "AI / AGI"
         ],
         "evidenceIds": [
-          "E004"
+          "E010",
+          "E011"
         ]
       }
     ],
@@ -88,16 +127,17 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
+          "E001",
           "E002"
         ]
       }
     ],
     "risks": [],
-    "methodologyNote": "依照本地规则整理。仅整理有来源的变化。 数据管线提示：每日证据约束研究摘要=degraded。"
+    "methodologyNote": "依照本地规则整理。仅整理有来源的变化。"
   },
   "changes": [
     {
-      "id": "chg-719537b714aa0eb85edb",
+      "id": "chg-c698591a165cfaf169a9",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "track-1ccjq49",
@@ -123,6 +163,20 @@
             "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
             "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
             "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
           },
           {
             "eventType": "技术突破",
@@ -179,20 +233,6 @@
             "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
             "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
             "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-1db5fbe08c478357",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-26",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
-            "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-            "url": "https://www.tmtpost.com/8253848.html"
           },
           "…另 2 项"
         ]
@@ -311,6 +351,20 @@
               "url": "https://www.mittrchina.com/news/detail/17445"
             },
             {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
               "eventType": "技术突破",
               "evidenceGrade": "官方披露",
               "id": "official-coursera-555e9a50ac23e144",
@@ -365,20 +419,6 @@
               "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
               "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
               "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-1db5fbe08c478357",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-26",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
-              "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-              "url": "https://www.tmtpost.com/8253848.html"
             },
             "…另 2 项"
           ],
@@ -470,37 +510,446 @@
             "…另 2 项"
           ],
           "evidenceIds": [
+            "E001",
             "E002"
           ]
         }
       ],
       "evidenceIds": [
+        "E001",
         "E002"
       ],
       "supportingEvidenceIds": [
+        "E001",
         "E002"
       ],
       "evidenceQuality": {
         "status": "passed",
-        "supporting": 1,
-        "total": 1
+        "supporting": 2,
+        "total": 2
       },
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-3c7c162f36acce952bdb"
+        "evt-461d6992926303084e1c"
       ],
       "eventLifecycles": {
-        "evt-3c7c162f36acce952bdb": "first_seen"
+        "evt-461d6992926303084e1c": "first_seen"
       },
-      "eventId": "evt-3c7c162f36acce952bdb",
+      "eventId": "evt-461d6992926303084e1c",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-26T08:53:41+00:00",
-      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
     },
     {
-      "id": "chg-b5e76bca54169148dafe",
+      "id": "chg-bdac31aa63912ca84c23",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "innovation-capital",
+      "entityName": "科创资本",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "科创资本 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-d47bca6fce50f264",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+            "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+            "url": "https://www.tmtpost.com/8253796.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-4df71cc826bfe1a3",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your face. It also makes David Lynch’s “Dune” feel like a duck pond with a little bench, and I like that. https://t.co/EwRAT9qVox",
+            "title": "The Washington Post：Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your",
+            "url": "https://x.com/washingtonpost/status/2136643177608106274"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-63d1e2e4abb435cc",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it gives you pleasure, why feel guilty? Life is hard enough, man,” he said. https://t.co/qflq0i4XQh",
+            "title": "The Washington Post：Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it",
+            "url": "https://x.com/washingtonpost/status/2136650713732145328"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-6e64be28c1886c73",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Column: Our brains are surprisingly adaptable. They continue to change throughout our entire lives. This means we can take steps to shape our brains and our selves. Here are eight other evidence-based ways you can improve your cognitive health: https://t.co/y4YteqXccW",
+            "title": "The Washington Post：Column: Our brains are surprisingly adaptable. They continue to change throughout our entire lives. This means we can take steps to shape our brains a",
+            "url": "https://x.com/washingtonpost/status/2136628120627061147"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-82c567ec19d22e7c",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "There will always be messy wedding planners, disappointing spouses and shameless neighbors. And every year, advice columnist Carolyn Hax answers her fair share of letters about these issues and more. Check out Carolyn’s 10 most-read columns of 2026: https://t.co/DcP0teJVcT",
+            "title": "The Washington Post：There will always be messy wedding planners, disappointing spouses and shameless neighbors. And every year, advice columnist Carolyn Hax answers her f",
+            "url": "https://x.com/washingtonpost/status/2136658270303523123"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-wired-1bb7eec51b988618",
+            "importance": 76,
+            "name": "WIRED",
+            "platformName": "WIRED",
+            "publishedAt": "2026-12-26",
+            "sourceName": "WIRED",
+            "sourceRole": "corroboration",
+            "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-d47bca6fce50f264",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+            "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+            "url": "https://www.tmtpost.com/8253796.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-247ec2adfe71a57b",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten married. My husband makes the ups and downs of the court process so much harder than they need to be. https://t.co/9V9r40W720",
+            "title": "The Washington Post：Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten marr",
+            "url": "https://x.com/washingtonpost/status/2136718674744496397"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-4df71cc826bfe1a3",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your face. It also makes David Lynch’s “Dune” feel like a duck pond with a little bench, and I like that. https://t.co/EwRAT9qVox",
+            "title": "The Washington Post：Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your",
+            "url": "https://x.com/washingtonpost/status/2136643177608106274"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-63d1e2e4abb435cc",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it gives you pleasure, why feel guilty? Life is hard enough, man,” he said. https://t.co/qflq0i4XQh",
+            "title": "The Washington Post：Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it",
+            "url": "https://x.com/washingtonpost/status/2136650713732145328"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-d47bca6fce50f264",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+              "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+              "url": "https://www.tmtpost.com/8253796.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-4df71cc826bfe1a3",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your face. It also makes David Lynch’s “Dune” feel like a duck pond with a little bench, and I like that. https://t.co/EwRAT9qVox",
+              "title": "The Washington Post：Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your",
+              "url": "https://x.com/washingtonpost/status/2136643177608106274"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-63d1e2e4abb435cc",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it gives you pleasure, why feel guilty? Life is hard enough, man,” he said. https://t.co/qflq0i4XQh",
+              "title": "The Washington Post：Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it",
+              "url": "https://x.com/washingtonpost/status/2136650713732145328"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-6e64be28c1886c73",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Column: Our brains are surprisingly adaptable. They continue to change throughout our entire lives. This means we can take steps to shape our brains and our selves. Here are eight other evidence-based ways you can improve your cognitive health: https://t.co/y4YteqXccW",
+              "title": "The Washington Post：Column: Our brains are surprisingly adaptable. They continue to change throughout our entire lives. This means we can take steps to shape our brains a",
+              "url": "https://x.com/washingtonpost/status/2136628120627061147"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-82c567ec19d22e7c",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "There will always be messy wedding planners, disappointing spouses and shameless neighbors. And every year, advice columnist Carolyn Hax answers her fair share of letters about these issues and more. Check out Carolyn’s 10 most-read columns of 2026: https://t.co/DcP0teJVcT",
+              "title": "The Washington Post：There will always be messy wedding planners, disappointing spouses and shameless neighbors. And every year, advice columnist Carolyn Hax answers her f",
+              "url": "https://x.com/washingtonpost/status/2136658270303523123"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-wired-1bb7eec51b988618",
+              "importance": 76,
+              "name": "WIRED",
+              "platformName": "WIRED",
+              "publishedAt": "2026-12-26",
+              "sourceName": "WIRED",
+              "sourceRole": "corroboration",
+              "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+              "title": "You’ll Need to Update Your Phone More Often Now",
+              "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-d47bca6fce50f264",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+              "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+              "url": "https://www.tmtpost.com/8253796.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-247ec2adfe71a57b",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten married. My husband makes the ups and downs of the court process so much harder than they need to be. https://t.co/9V9r40W720",
+              "title": "The Washington Post：Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten marr",
+              "url": "https://x.com/washingtonpost/status/2136718674744496397"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-4df71cc826bfe1a3",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your face. It also makes David Lynch’s “Dune” feel like a duck pond with a little bench, and I like that. https://t.co/EwRAT9qVox",
+              "title": "The Washington Post：Guest Column by Michael Andor Brodeur: “Dune: Part Three” is very big and loud. It will jostle your Pepsi, jump-scare your retinas and sandblast your",
+              "url": "https://x.com/washingtonpost/status/2136643177608106274"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-63d1e2e4abb435cc",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it gives you pleasure, why feel guilty? Life is hard enough, man,” he said. https://t.co/qflq0i4XQh",
+              "title": "The Washington Post：Russell Hainline, who has written 10 holiday movies for Hallmark+ and Netflix, talked to The Post about finding joy in a genre people dismiss. “If it",
+              "url": "https://x.com/washingtonpost/status/2136650713732145328"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E003",
+            "E004"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E003",
+        "E004"
+      ],
+      "supportingEvidenceIds": [
+        "E003",
+        "E004"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 2,
+        "total": 2
+      },
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-be4952cf89afa75be679"
+      ],
+      "eventLifecycles": {
+        "evt-be4952cf89afa75be679": "first_seen"
+      },
+      "eventId": "evt-be4952cf89afa75be679",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
+    },
+    {
+      "id": "chg-3a8822ae96b0d012f745",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "biotech",
@@ -544,6 +993,20 @@
           {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
             "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
             "importance": 76,
             "name": "麻省理工科技评论中文网",
@@ -554,20 +1017,6 @@
             "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
             "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
             "url": "https://www.mittrchina.com/news/detail/17442"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-fea15f2892762c86",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-25",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "对于人工智能而言，2026 年堪称疯狂的一年。这一年，有人利用 AI 在全球范围内发动大规模网络攻击，有人借助 AI 攻克数学界最难解的几道题，甚至连 AI 自身，都开始参与下一代 AI 的研发。",
-            "title": "2026年AI十大变化：中美差距缩小，算力神话降温，AI迈向自我进化…",
-            "url": "https://www.mittrchina.com/news/detail/17441"
           },
           {
             "eventType": "政策",
@@ -645,20 +1094,6 @@
             "url": "https://www.mittrchina.com/news/detail/17446"
           },
           {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
-            "importance": 76,
-            "name": "麻省理工科技评论中文网",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-25",
-            "sourceName": "麻省理工科技评论中文网",
-            "sourceRole": "corroboration",
-            "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
-            "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
-            "url": "https://www.mittrchina.com/news/detail/17442"
-          },
-          {
             "eventType": "政策",
             "evidenceGrade": "媒体报道",
             "id": "sina-finance-602ce5045d95bbaf",
@@ -686,6 +1121,20 @@
             "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
             "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
           },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-0b0599168a95d92e",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "StartLux（原点星辉）成为国内首家明确表态“去Anthropic”的AI公司。",
+            "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+            "url": "https://www.tmtpost.com/8253935.html"
+          },
           "…另 2 项"
         ]
       },
@@ -699,93 +1148,6 @@
         {
           "field": "latestEvents",
           "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-214e1d1667710350",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-26",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
-              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
-              "url": "https://www.mittrchina.com/news/detail/17445"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-584641f723a4d220",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-25",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
-              "title": "AI开始招募人类科学家，为自己的猜想做实验",
-              "url": "https://www.mittrchina.com/news/detail/17440"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-25",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
-              "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
-              "url": "https://www.mittrchina.com/news/detail/17442"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "mittrchina-public-news-fea15f2892762c86",
-              "importance": 76,
-              "name": "麻省理工科技评论中文网",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-25",
-              "sourceName": "麻省理工科技评论中文网",
-              "sourceRole": "corroboration",
-              "summary": "对于人工智能而言，2026 年堪称疯狂的一年。这一年，有人利用 AI 在全球范围内发动大规模网络攻击，有人借助 AI 攻克数学界最难解的几道题，甚至连 AI 自身，都开始参与下一代 AI 的研发。",
-              "title": "2026年AI十大变化：中美差距缩小，算力神话降温，AI迈向自我进化…",
-              "url": "https://www.mittrchina.com/news/detail/17441"
-            },
-            {
-              "eventType": "政策",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-602ce5045d95bbaf",
-              "importance": 86,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-25",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
-              "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
-              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
-            },
-            {
-              "eventType": "政策",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-a1482aca1e5f6ab5",
-              "importance": 86,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-25",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
-              "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
-              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
-            },
-            "…另 2 项"
-          ],
-          "after": [
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
@@ -872,16 +1234,103 @@
             },
             "…另 2 项"
           ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-584641f723a4d220",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
+              "title": "AI开始招募人类科学家，为自己的猜想做实验",
+              "url": "https://www.mittrchina.com/news/detail/17440"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-602ce5045d95bbaf",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+              "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-a1482aca1e5f6ab5",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
+              "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-0b0599168a95d92e",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "StartLux（原点星辉）成为国内首家明确表态“去Anthropic”的AI公司。",
+              "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+              "url": "https://www.tmtpost.com/8253935.html"
+            },
+            "…另 2 项"
+          ],
           "evidenceIds": [
-            "E003"
+            "E005"
           ]
         }
       ],
       "evidenceIds": [
-        "E003"
+        "E005"
       ],
       "supportingEvidenceIds": [
-        "E003"
+        "E005"
       ],
       "evidenceQuality": {
         "status": "passed",
@@ -892,18 +1341,827 @@
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-899e9e0b086c441d91f5"
+        "evt-24f3217bdd24a4ce964b"
       ],
       "eventLifecycles": {
-        "evt-899e9e0b086c441d91f5": "first_seen"
+        "evt-24f3217bdd24a4ce964b": "first_seen"
       },
-      "eventId": "evt-899e9e0b086c441d91f5",
+      "eventId": "evt-24f3217bdd24a4ce964b",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-26T08:53:41+00:00",
-      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
     },
     {
-      "id": "chg-a91e2877acfb54066dff",
+      "id": "chg-d85456a7baf9cc17cae1",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "geo",
+      "entityName": "GEO",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "GEO 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "融资",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-tnw-3cf6dcf5263c6352",
+            "importance": 91,
+            "name": "TNW",
+            "platformName": "TNW",
+            "publishedAt": "2026-12-25",
+            "sourceName": "TNW",
+            "sourceRole": "corroboration",
+            "summary": "The Plaud Note Pro, a card-sized AI recorder AI recorder maker Plaud says it has not fully left China, days after its chief executive revealed a $73M funding round. The San Francisco company confirmed on Friday that it had made “strategic adjustments” to its business there, TechNode reported. Plaud makes small devices that record conversations and turn them into notes. Chief executive Nathan Xu told Inc. on Monday that it had raised the Series A from investors including Vertex Ventures and Carbi",
+            "title": "Plaud calls social acceptance 'the biggest challenge' for AI recorders",
+            "url": "https://thenextweb.com/news/plaud-china-exit-denial-73m-series-a-ai-recorder"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-d47bca6fce50f264",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+            "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+            "url": "https://www.tmtpost.com/8253796.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+            "importance": 76,
+            "name": "AliExpress 官方网站",
+            "platformName": "用户公司来源",
+            "publishedAt": "2026-12-26",
+            "sourceName": "AliExpress 官方网站",
+            "sourceRole": "primary",
+            "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+            "title": "AliExpress",
+            "url": "https://www.aliexpress.com/wholesale"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "原始材料",
+            "id": "user-source-source-the-washington-post-a64d92a8d461f0b8",
+            "importance": 76,
+            "name": "The Washington Post on X",
+            "platformName": "X",
+            "publishedAt": "2026-12-26",
+            "sourceName": "The Washington Post on X",
+            "sourceRole": "primary",
+            "summary": "Guest Column by Rick Steves: The city of Salzburg feels like a little world unto itself — perhaps partly because of its unique geography, with an Old Town that presses up against the river on one side, and the sheer cliffs of a mini-mountain on the other. https://t.co/NmehblksFq",
+            "title": "The Washington Post：Guest Column by Rick Steves: The city of Salzburg feels like a little world unto itself — perhaps partly because of its unique geography, with an Old",
+            "url": "https://x.com/washingtonpost/status/2136612976727642293"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "融资",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-tnw-3cf6dcf5263c6352",
+            "importance": 91,
+            "name": "TNW",
+            "platformName": "TNW",
+            "publishedAt": "2026-12-25",
+            "sourceName": "TNW",
+            "sourceRole": "corroboration",
+            "summary": "The Plaud Note Pro, a card-sized AI recorder AI recorder maker Plaud says it has not fully left China, days after its chief executive revealed a $73M funding round. The San Francisco company confirmed on Friday that it had made “strategic adjustments” to its business there, TechNode reported. Plaud makes small devices that record conversations and turn them into notes. Chief executive Nathan Xu told Inc. on Monday that it had raised the Series A from investors including Vertex Ventures and Carbi",
+            "title": "Plaud calls social acceptance 'the biggest challenge' for AI recorders",
+            "url": "https://thenextweb.com/news/plaud-china-exit-denial-73m-series-a-ai-recorder"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-wired-1bb7eec51b988618",
+            "importance": 76,
+            "name": "WIRED",
+            "platformName": "WIRED",
+            "publishedAt": "2026-12-26",
+            "sourceName": "WIRED",
+            "sourceRole": "corroboration",
+            "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-d47bca6fce50f264",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+            "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+            "url": "https://www.tmtpost.com/8253796.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+            "importance": 76,
+            "name": "AliExpress 官方网站",
+            "platformName": "用户公司来源",
+            "publishedAt": "2026-12-26",
+            "sourceName": "AliExpress 官方网站",
+            "sourceRole": "primary",
+            "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+            "title": "AliExpress",
+            "url": "https://www.aliexpress.com/wholesale"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "融资",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-tnw-3cf6dcf5263c6352",
+              "importance": 91,
+              "name": "TNW",
+              "platformName": "TNW",
+              "publishedAt": "2026-12-25",
+              "sourceName": "TNW",
+              "sourceRole": "corroboration",
+              "summary": "The Plaud Note Pro, a card-sized AI recorder AI recorder maker Plaud says it has not fully left China, days after its chief executive revealed a $73M funding round. The San Francisco company confirmed on Friday that it had made “strategic adjustments” to its business there, TechNode reported. Plaud makes small devices that record conversations and turn them into notes. Chief executive Nathan Xu told Inc. on Monday that it had raised the Series A from investors including Vertex Ventures and Carbi",
+              "title": "Plaud calls social acceptance 'the biggest challenge' for AI recorders",
+              "url": "https://thenextweb.com/news/plaud-china-exit-denial-73m-series-a-ai-recorder"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-d47bca6fce50f264",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+              "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+              "url": "https://www.tmtpost.com/8253796.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+              "importance": 76,
+              "name": "AliExpress 官方网站",
+              "platformName": "用户公司来源",
+              "publishedAt": "2026-12-26",
+              "sourceName": "AliExpress 官方网站",
+              "sourceRole": "primary",
+              "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+              "title": "AliExpress",
+              "url": "https://www.aliexpress.com/wholesale"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "原始材料",
+              "id": "user-source-source-the-washington-post-a64d92a8d461f0b8",
+              "importance": 76,
+              "name": "The Washington Post on X",
+              "platformName": "X",
+              "publishedAt": "2026-12-26",
+              "sourceName": "The Washington Post on X",
+              "sourceRole": "primary",
+              "summary": "Guest Column by Rick Steves: The city of Salzburg feels like a little world unto itself — perhaps partly because of its unique geography, with an Old Town that presses up against the river on one side, and the sheer cliffs of a mini-mountain on the other. https://t.co/NmehblksFq",
+              "title": "The Washington Post：Guest Column by Rick Steves: The city of Salzburg feels like a little world unto itself — perhaps partly because of its unique geography, with an Old",
+              "url": "https://x.com/washingtonpost/status/2136612976727642293"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "融资",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-tnw-3cf6dcf5263c6352",
+              "importance": 91,
+              "name": "TNW",
+              "platformName": "TNW",
+              "publishedAt": "2026-12-25",
+              "sourceName": "TNW",
+              "sourceRole": "corroboration",
+              "summary": "The Plaud Note Pro, a card-sized AI recorder AI recorder maker Plaud says it has not fully left China, days after its chief executive revealed a $73M funding round. The San Francisco company confirmed on Friday that it had made “strategic adjustments” to its business there, TechNode reported. Plaud makes small devices that record conversations and turn them into notes. Chief executive Nathan Xu told Inc. on Monday that it had raised the Series A from investors including Vertex Ventures and Carbi",
+              "title": "Plaud calls social acceptance 'the biggest challenge' for AI recorders",
+              "url": "https://thenextweb.com/news/plaud-china-exit-denial-73m-series-a-ai-recorder"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-wired-1bb7eec51b988618",
+              "importance": 76,
+              "name": "WIRED",
+              "platformName": "WIRED",
+              "publishedAt": "2026-12-26",
+              "sourceName": "WIRED",
+              "sourceRole": "corroboration",
+              "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+              "title": "You’ll Need to Update Your Phone More Often Now",
+              "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-d47bca6fce50f264",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "\"We look for companies that history books will be written about, like a Tesla or a SpaceX,\" said Steve Jurvetson, a prominent venture capitalist who invested in Tesla and SpaceX in their initial stages.",
+              "title": "Steve Jurvetson Says AI Is “More Like Parenting Than Programming”",
+              "url": "https://www.tmtpost.com/8253796.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+              "importance": 76,
+              "name": "AliExpress 官方网站",
+              "platformName": "用户公司来源",
+              "publishedAt": "2026-12-26",
+              "sourceName": "AliExpress 官方网站",
+              "sourceRole": "primary",
+              "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+              "title": "AliExpress",
+              "url": "https://www.aliexpress.com/wholesale"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E007",
+            "E008"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E007",
+        "E008"
+      ],
+      "supportingEvidenceIds": [
+        "E007",
+        "E008"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 2,
+        "total": 2
+      },
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-9e5876edf21d38e44335"
+      ],
+      "eventLifecycles": {
+        "evt-9e5876edf21d38e44335": "first_seen"
+      },
+      "eventId": "evt-9e5876edf21d38e44335",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
+    },
+    {
+      "id": "chg-447142567d9d5f225074",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai-2",
+      "entityName": "AI安全",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI安全 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-metax-1fc84dddf6df6365",
+            "importance": 80,
+            "name": "沐曦股份",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-24",
+            "sourceName": "沐曦股份",
+            "sourceRole": "primary",
+            "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
+            "title": "沐曦股份曦云C系列GPU率先完成腾讯混元Hy4.1 flash Day 0适配",
+            "url": "https://www.metax-tech.com/ndetail/12726.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+            "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+            "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-012ee07658ed7ef5",
+            "importance": 85,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-24",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "NEW YORK, Dec. 23, 2026 /PRNewswire/ -- Wizstar AI, an AI-powered digital human creation platform, has received three international design awards in 2026: a Gold award at the London Design Awards and Silver awards at both the NY Product Design Awards and the MUSE Design Awards. These...",
+            "title": "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experience",
+            "url": "https://www.prnewswire.com/news-releases/wizstar-ai-wins-three-international-design-awards-for-its-digital-human-creation-experience-302974676.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-455934cae957403d",
+            "importance": 76,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-24",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "Moving beyond virtual cells toward virtual life at every scale, BioMap integrates AI prediction with experimental validation to expand the frontiers of life sciences R&D. BEIJING, Dec. 24, 2026 /PRNewswire/ -- BioMap, a life sciences AI foundation model in China, outlined its...",
+            "title": "BioMap Outlines \"Virtualizing All of Biology\" Strategy, Highlighting Virtual Monkey for AI-Powered Drug Safety Assessment",
+            "url": "https://www.prnewswire.com/news-releases/biomap-outlines-virtualizing-all-of-biology-strategy-highlighting-virtual-monkey-for-ai-powered-drug-safety-assessment-302974748.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-mashable-db74dc04bb813747",
+            "importance": 76,
+            "name": "Mashable",
+            "platformName": "Mashable",
+            "publishedAt": "2026-12-25",
+            "sourceName": "Mashable",
+            "sourceRole": "corroboration",
+            "summary": "Pope Leo XIV warned of the growing risks of artificial intelligence during Christmas Mass, urging the world to reconsider what it means to be human.",
+            "title": "Pope Leo XIV issues a Christmas Day wake-up call on AI",
+            "url": "https://mashable.com/tech/pope-leo-xiv-ai-warning-christmas-message-2026"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-073c3371b9fecb5f",
+            "importance": 76,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "周五披露的初步文件显示，由欧洲私募巨头殷拓（EQT）支持的新加坡数据分析与人工智能（AI）服务公司Straive已在印度提交首次公开募股（IPO）申请...",
+            "title": "新加坡数据分析和AI公司Straive申请印度IPO，筹资至多300亿卢比",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfircm7091933.shtml"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-metax-1fc84dddf6df6365",
+            "importance": 80,
+            "name": "沐曦股份",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-24",
+            "sourceName": "沐曦股份",
+            "sourceRole": "primary",
+            "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
+            "title": "沐曦股份曦云C系列GPU率先完成腾讯混元Hy4.1 flash Day 0适配",
+            "url": "https://www.metax-tech.com/ndetail/12726.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+            "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+            "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-012ee07658ed7ef5",
+            "importance": 85,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-24",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "NEW YORK, Dec. 23, 2026 /PRNewswire/ -- Wizstar AI, an AI-powered digital human creation platform, has received three international design awards in 2026: a Gold award at the London Design Awards and Silver awards at both the NY Product Design Awards and the MUSE Design Awards. These...",
+            "title": "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experience",
+            "url": "https://www.prnewswire.com/news-releases/wizstar-ai-wins-three-international-design-awards-for-its-digital-human-creation-experience-302974676.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-mashable-db74dc04bb813747",
+            "importance": 76,
+            "name": "Mashable",
+            "platformName": "Mashable",
+            "publishedAt": "2026-12-25",
+            "sourceName": "Mashable",
+            "sourceRole": "corroboration",
+            "summary": "Pope Leo XIV warned of the growing risks of artificial intelligence during Christmas Mass, urging the world to reconsider what it means to be human.",
+            "title": "Pope Leo XIV issues a Christmas Day wake-up call on AI",
+            "url": "https://mashable.com/tech/pope-leo-xiv-ai-warning-christmas-message-2026"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-wired-1bb7eec51b988618",
+            "importance": 76,
+            "name": "WIRED",
+            "platformName": "WIRED",
+            "publishedAt": "2026-12-26",
+            "sourceName": "WIRED",
+            "sourceRole": "corroboration",
+            "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-073c3371b9fecb5f",
+            "importance": 76,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "周五披露的初步文件显示，由欧洲私募巨头殷拓（EQT）支持的新加坡数据分析与人工智能（AI）服务公司Straive已在印度提交首次公开募股（IPO）申请...",
+            "title": "新加坡数据分析和AI公司Straive申请印度IPO，筹资至多300亿卢比",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfircm7091933.shtml"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-metax-1fc84dddf6df6365",
+              "importance": 80,
+              "name": "沐曦股份",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-24",
+              "sourceName": "沐曦股份",
+              "sourceRole": "primary",
+              "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
+              "title": "沐曦股份曦云C系列GPU率先完成腾讯混元Hy4.1 flash Day 0适配",
+              "url": "https://www.metax-tech.com/ndetail/12726.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+              "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+              "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-012ee07658ed7ef5",
+              "importance": 85,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-24",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "NEW YORK, Dec. 23, 2026 /PRNewswire/ -- Wizstar AI, an AI-powered digital human creation platform, has received three international design awards in 2026: a Gold award at the London Design Awards and Silver awards at both the NY Product Design Awards and the MUSE Design Awards. These...",
+              "title": "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experience",
+              "url": "https://www.prnewswire.com/news-releases/wizstar-ai-wins-three-international-design-awards-for-its-digital-human-creation-experience-302974676.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-455934cae957403d",
+              "importance": 76,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-24",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "Moving beyond virtual cells toward virtual life at every scale, BioMap integrates AI prediction with experimental validation to expand the frontiers of life sciences R&D. BEIJING, Dec. 24, 2026 /PRNewswire/ -- BioMap, a life sciences AI foundation model in China, outlined its...",
+              "title": "BioMap Outlines \"Virtualizing All of Biology\" Strategy, Highlighting Virtual Monkey for AI-Powered Drug Safety Assessment",
+              "url": "https://www.prnewswire.com/news-releases/biomap-outlines-virtualizing-all-of-biology-strategy-highlighting-virtual-monkey-for-ai-powered-drug-safety-assessment-302974748.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-db74dc04bb813747",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-25",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Pope Leo XIV warned of the growing risks of artificial intelligence during Christmas Mass, urging the world to reconsider what it means to be human.",
+              "title": "Pope Leo XIV issues a Christmas Day wake-up call on AI",
+              "url": "https://mashable.com/tech/pope-leo-xiv-ai-warning-christmas-message-2026"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-073c3371b9fecb5f",
+              "importance": 76,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "周五披露的初步文件显示，由欧洲私募巨头殷拓（EQT）支持的新加坡数据分析与人工智能（AI）服务公司Straive已在印度提交首次公开募股（IPO）申请...",
+              "title": "新加坡数据分析和AI公司Straive申请印度IPO，筹资至多300亿卢比",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfircm7091933.shtml"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-metax-1fc84dddf6df6365",
+              "importance": 80,
+              "name": "沐曦股份",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-24",
+              "sourceName": "沐曦股份",
+              "sourceRole": "primary",
+              "summary": "沐曦致力于为异构计算提供安全可靠的GPU芯片及解决方案，可广泛应用于人工智能、智慧城市、数据中心、云计算、自动驾驶、数字孪生、元宇宙等前沿领域，为数字经济发展提供强大的算力支撑。",
+              "title": "沐曦股份曦云C系列GPU率先完成腾讯混元Hy4.1 flash Day 0适配",
+              "url": "https://www.metax-tech.com/ndetail/12726.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+              "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+              "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-012ee07658ed7ef5",
+              "importance": 85,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-24",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "NEW YORK, Dec. 23, 2026 /PRNewswire/ -- Wizstar AI, an AI-powered digital human creation platform, has received three international design awards in 2026: a Gold award at the London Design Awards and Silver awards at both the NY Product Design Awards and the MUSE Design Awards. These...",
+              "title": "Wizstar AI Wins Three International Design Awards for Its Digital Human Creation Experience",
+              "url": "https://www.prnewswire.com/news-releases/wizstar-ai-wins-three-international-design-awards-for-its-digital-human-creation-experience-302974676.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-db74dc04bb813747",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-25",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Pope Leo XIV warned of the growing risks of artificial intelligence during Christmas Mass, urging the world to reconsider what it means to be human.",
+              "title": "Pope Leo XIV issues a Christmas Day wake-up call on AI",
+              "url": "https://mashable.com/tech/pope-leo-xiv-ai-warning-christmas-message-2026"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-wired-1bb7eec51b988618",
+              "importance": 76,
+              "name": "WIRED",
+              "platformName": "WIRED",
+              "publishedAt": "2026-12-26",
+              "sourceName": "WIRED",
+              "sourceRole": "corroboration",
+              "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+              "title": "You’ll Need to Update Your Phone More Often Now",
+              "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-073c3371b9fecb5f",
+              "importance": 76,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "周五披露的初步文件显示，由欧洲私募巨头殷拓（EQT）支持的新加坡数据分析与人工智能（AI）服务公司Straive已在印度提交首次公开募股（IPO）申请...",
+              "title": "新加坡数据分析和AI公司Straive申请印度IPO，筹资至多300亿卢比",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfircm7091933.shtml"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E009"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E009"
+      ],
+      "supportingEvidenceIds": [
+        "E009"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-6b8780ff81a8c215b385"
+      ],
+      "eventLifecycles": {
+        "evt-6b8780ff81a8c215b385": "first_seen"
+      },
+      "eventId": "evt-6b8780ff81a8c215b385",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
+    },
+    {
+      "id": "chg-6e7cef58b9bc699b7729",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "ai",
@@ -929,6 +2187,20 @@
             "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
             "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
             "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
           },
           {
             "eventType": "技术突破",
@@ -985,20 +2257,6 @@
             "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
             "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
             "url": "https://finance.eastmoney.com/a/202612263964699397.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "tmtpost-1db5fbe08c478357",
-            "importance": 76,
-            "name": "钛媒体",
-            "platformName": "专业媒体",
-            "publishedAt": "2026-12-26",
-            "sourceName": "钛媒体",
-            "sourceRole": "corroboration",
-            "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
-            "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-            "url": "https://www.tmtpost.com/8253848.html"
           },
           "…另 2 项"
         ]
@@ -1117,6 +2375,20 @@
               "url": "https://www.mittrchina.com/news/detail/17445"
             },
             {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
               "eventType": "技术突破",
               "evidenceGrade": "官方披露",
               "id": "official-coursera-555e9a50ac23e144",
@@ -1171,20 +2443,6 @@
               "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
               "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
               "url": "https://finance.eastmoney.com/a/202612263964699397.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "tmtpost-1db5fbe08c478357",
-              "importance": 76,
-              "name": "钛媒体",
-              "platformName": "专业媒体",
-              "publishedAt": "2026-12-26",
-              "sourceName": "钛媒体",
-              "sourceRole": "corroboration",
-              "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
-              "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-              "url": "https://www.tmtpost.com/8253848.html"
             },
             "…另 2 项"
           ],
@@ -1276,47 +2534,50 @@
             "…另 2 项"
           ],
           "evidenceIds": [
-            "E004"
+            "E010",
+            "E011"
           ]
         }
       ],
       "evidenceIds": [
-        "E004"
+        "E010",
+        "E011"
       ],
       "supportingEvidenceIds": [
-        "E004"
+        "E010",
+        "E011"
       ],
       "evidenceQuality": {
         "status": "passed",
-        "supporting": 1,
-        "total": 1
+        "supporting": 2,
+        "total": 2
       },
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-a313fb9a1f5318b50ec0"
+        "evt-8f532a4d757bd937f238"
       ],
       "eventLifecycles": {
-        "evt-a313fb9a1f5318b50ec0": "first_seen"
+        "evt-8f532a4d757bd937f238": "first_seen"
       },
-      "eventId": "evt-a313fb9a1f5318b50ec0",
+      "eventId": "evt-8f532a4d757bd937f238",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-26T08:53:41+00:00",
-      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+      "firstSeenAt": "2026-12-26T10:54:53+00:00",
+      "lastSeenAt": "2026-12-26T10:54:53+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "E002",
-      "changeId": "chg-719537b714aa0eb85edb",
+      "id": "E001",
+      "changeId": "chg-c698591a165cfaf169a9",
       "entityName": "风险投资",
       "claim": "风险投资 的 latestEvents 发生变化。",
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "麻省理工科技评论中文网",
-      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
-      "url": "https://www.mittrchina.com/news/detail/17446",
+      "sourceName": "钛媒体",
+      "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+      "url": "https://www.tmtpost.com/8253935.html",
       "publishedAt": "2026-12-26",
       "evidenceGrade": "媒体报道",
       "platformName": "专业媒体",
@@ -1329,23 +2590,49 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-26T08:53:41+00:00",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E002",
+      "changeId": "chg-c698591a165cfaf169a9",
+      "entityName": "风险投资",
+      "claim": "风险投资 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "WIRED",
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "WIRED",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T10:54:53+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
       "id": "E003",
-      "changeId": "chg-b5e76bca54169148dafe",
-      "entityName": "生物科技",
-      "claim": "生物科技 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
+      "changeId": "chg-bdac31aa63912ca84c23",
+      "entityName": "科创资本",
+      "claim": "科创资本 的 latestEvents 发生变化。",
+      "publicationTier": "verified_change",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "麻省理工科技评论中文网",
-      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
-      "url": "https://www.mittrchina.com/news/detail/17446",
+      "sourceName": "WIRED",
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
       "publishedAt": "2026-12-26",
       "evidenceGrade": "媒体报道",
-      "platformName": "专业媒体",
+      "platformName": "WIRED",
       "sourceRole": "corroboration",
       "claimFields": [
         "latestEvents"
@@ -1354,21 +2641,47 @@
       "qualityIssues": [],
       "qualityStatus": "passed",
       "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-26T08:53:41+00:00",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-26T10:54:53+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     },
     {
       "id": "E004",
-      "changeId": "chg-a91e2877acfb54066dff",
-      "entityName": "AI / AGI",
-      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "changeId": "chg-bdac31aa63912ca84c23",
+      "entityName": "科创资本",
+      "claim": "科创资本 的 latestEvents 发生变化。",
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "The Washington Post on X",
+      "title": "The Washington Post：Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten marr",
+      "url": "https://x.com/washingtonpost/status/2136718674744496397",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "原始材料",
+      "platformName": "X",
+      "sourceRole": "primary",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E005",
+      "changeId": "chg-3a8822ae96b0d012f745",
+      "entityName": "生物科技",
+      "claim": "生物科技 的 latestEvents 发生变化。",
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "麻省理工科技评论中文网",
-      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
-      "url": "https://www.mittrchina.com/news/detail/17446",
+      "sourceName": "钛媒体",
+      "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+      "url": "https://www.tmtpost.com/8253935.html",
       "publishedAt": "2026-12-26",
       "evidenceGrade": "媒体报道",
       "platformName": "专业媒体",
@@ -1381,16 +2694,576 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-26T08:53:41+00:00",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E007",
+      "changeId": "chg-d85456a7baf9cc17cae1",
+      "entityName": "GEO",
+      "claim": "GEO 的 latestEvents 发生变化。",
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "WIRED",
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "WIRED",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E008",
+      "changeId": "chg-d85456a7baf9cc17cae1",
+      "entityName": "GEO",
+      "claim": "GEO 的 latestEvents 发生变化。",
+      "publicationTier": "verified_change",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "The Washington Post on X",
+      "title": "The Washington Post：Colonial Williamsburg in Virginia is betting it can help heal the nation by reviving its historical role as a place of vigorous — but civil — discussi",
+      "url": "https://x.com/washingtonpost/status/2136733781805477949",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "原始材料",
+      "platformName": "X",
+      "sourceRole": "primary",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "auto_verified",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E009",
+      "changeId": "chg-447142567d9d5f225074",
+      "entityName": "AI安全",
+      "claim": "AI安全 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "WIRED",
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "WIRED",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E010",
+      "changeId": "chg-6e7cef58b9bc699b7729",
+      "entityName": "AI / AGI",
+      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "钛媒体",
+      "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+      "url": "https://www.tmtpost.com/8253935.html",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T10:54:53+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E011",
+      "changeId": "chg-6e7cef58b9bc699b7729",
+      "entityName": "AI / AGI",
+      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "WIRED",
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "WIRED",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T10:54:53+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-26T08:53:41+00:00",
+    "generatedAt": "2026-12-26T10:54:53+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-be4952cf89afa75be679": {
+        "eventId": "evt-be4952cf89afa75be679",
+        "dataset": "track",
+        "entityId": "innovation-capital",
+        "entityName": "科创资本",
+        "title": "The Washington Post：Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten marr",
+        "titleAliases": [
+          "thewashingtonpostdearsaymoremyhusbandispursuingfullcustodyofoneofhischildrenfromaformermarriageiamnowwonderingifishouldhaveevergottenmarr",
+          "youllneedtoupdateyourphonemoreoftennow"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:科创资本",
+          "track:innovation-capital"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-f8a0b270fba628013462",
+          "evd-fa35fae65dcfae708424",
+          "src-4966cc4d96609f91aeee",
+          "src-8afd9553601f28b4c935"
+        ],
+        "evidenceFingerprints": [
+          "fa35fae65dcfae708424",
+          "f8a0b270fba628013462"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "WIRED",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "The Washington Post on X",
+            "title": "The Washington Post：Dear Say More: My husband is pursuing full custody of one of his children from a former marriage. I am now wondering if I should have ever gotten marr",
+            "url": "https://x.com/washingtonpost/status/2136718674744496397",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "原始材料",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "396e240156b2bfe3c7d9",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-9e5876edf21d38e44335": {
+        "eventId": "evt-9e5876edf21d38e44335",
+        "dataset": "track",
+        "entityId": "geo",
+        "entityName": "GEO",
+        "title": "The Washington Post：Colonial Williamsburg in Virginia is betting it can help heal the nation by reviving its historical role as a place of vigorous — but civil — discussi",
+        "titleAliases": [
+          "thewashingtonpostcolonialwilliamsburginvirginiaisbettingitcanhelphealthenationbyrevivingitshistoricalroleasaplaceofvigorousbutcivildiscussi",
+          "youllneedtoupdateyourphonemoreoftennow"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:geo",
+          "track:geo"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-26afa446ea7f705ef4a4",
+          "evd-3156e8629ac23ffa68b1",
+          "src-4966cc4d96609f91aeee",
+          "src-97666073dda2052312ba"
+        ],
+        "evidenceFingerprints": [
+          "26afa446ea7f705ef4a4",
+          "3156e8629ac23ffa68b1"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "WIRED",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "The Washington Post on X",
+            "title": "The Washington Post：Colonial Williamsburg in Virginia is betting it can help heal the nation by reviving its historical role as a place of vigorous — but civil — discussi",
+            "url": "https://x.com/washingtonpost/status/2136733781805477949",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "原始材料",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "d51b8ab77667b77fabe3",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-8f532a4d757bd937f238": {
+        "eventId": "evt-8f532a4d757bd937f238",
+        "dataset": "track",
+        "entityId": "ai",
+        "entityName": "AI / AGI",
+        "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+        "titleAliases": [
+          "ai圈发起反anthropic运动中国公司也下场了",
+          "youllneedtoupdateyourphonemoreoftennow"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:ai / agi",
+          "track:ai"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-548d199674b7b7cb0663",
+          "evd-b46cc579c08a53d8dff1",
+          "src-4966cc4d96609f91aeee",
+          "src-dc59e6c6655260d46b71"
+        ],
+        "evidenceFingerprints": [
+          "548d199674b7b7cb0663",
+          "b46cc579c08a53d8dff1"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "钛媒体",
+            "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+            "url": "https://www.tmtpost.com/8253935.html",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "WIRED",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "34e50b2d6493deae781a",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-6b8780ff81a8c215b385": {
+        "eventId": "evt-6b8780ff81a8c215b385",
+        "dataset": "track",
+        "entityId": "ai-2",
+        "entityName": "AI安全",
+        "title": "You’ll Need to Update Your Phone More Often Now",
+        "titleAliases": [
+          "youllneedtoupdateyourphonemoreoftennow"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:ai安全",
+          "track:ai-2"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-1f310b4dc07fe3aaac76",
+          "src-4966cc4d96609f91aeee"
+        ],
+        "evidenceFingerprints": [
+          "1f310b4dc07fe3aaac76"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "WIRED",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "1bf5a4d362262a6f67ee",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-50f3abd6c2aa0eee955a": {
+        "eventId": "evt-50f3abd6c2aa0eee955a",
+        "dataset": "track",
+        "entityId": "track-1p8ob4k",
+        "entityName": "新消费",
+        "title": "新华网客户端 - Xinhuanet",
+        "titleAliases": [
+          "新华网客户端xinhuanet"
+        ],
+        "publishedDate": "2026-12-23",
+        "publishedDates": [
+          "2026-12-23",
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:新消费",
+          "track:track-1p8ob4k"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-a4e058c152f0abf3f0fa",
+          "src-40e24f54aca71acb942f",
+          "evd-48be88dd2ddddabe0d34"
+        ],
+        "evidenceFingerprints": [
+          "a4e058c152f0abf3f0fa",
+          "48be88dd2ddddabe0d34"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "新华网 官方网站",
+            "title": "新华网客户端 - Xinhuanet",
+            "url": "https://app.xinhuanet.com/news/index.html",
+            "publishedAt": "2026-12-23",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          },
+          {
+            "sourceName": "新华网 官方网站",
+            "title": "新华网客户端 - Xinhuanet",
+            "url": "https://app.xinhuanet.com/news/index.html",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "e29fda9c48b7b27808ba",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-24T09:27:25+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-24T09:27:25+00:00",
+        "lastLifecycle": "reconfirmed",
+        "observationCount": 2,
+        "confirmationCount": 1,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-461d6992926303084e1c": {
+        "eventId": "evt-461d6992926303084e1c",
+        "dataset": "track",
+        "entityId": "track-1ccjq49",
+        "entityName": "风险投资",
+        "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+        "titleAliases": [
+          "ai圈发起反anthropic运动中国公司也下场了",
+          "youllneedtoupdateyourphonemoreoftennow"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:风险投资",
+          "track:track-1ccjq49"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-8d4c974dab563eaf0f06",
+          "evd-d3c28f2a155c0c28bea1",
+          "src-4966cc4d96609f91aeee",
+          "src-dc59e6c6655260d46b71"
+        ],
+        "evidenceFingerprints": [
+          "8d4c974dab563eaf0f06",
+          "d3c28f2a155c0c28bea1"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "钛媒体",
+            "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+            "url": "https://www.tmtpost.com/8253935.html",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "WIRED",
+            "title": "You’ll Need to Update Your Phone More Often Now",
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "34e50b2d6493deae781a",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-24f3217bdd24a4ce964b": {
+        "eventId": "evt-24f3217bdd24a4ce964b",
+        "dataset": "track",
+        "entityId": "biotech",
+        "entityName": "生物科技",
+        "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+        "titleAliases": [
+          "ai圈发起反anthropic运动中国公司也下场了"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:生物科技",
+          "track:biotech"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-90a698e3cc12c6a9db49",
+          "src-dc59e6c6655260d46b71"
+        ],
+        "evidenceFingerprints": [
+          "90a698e3cc12c6a9db49"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "钛媒体",
+            "title": "AI圈发起“反Anthropic”运动，中国公司也下场了",
+            "url": "https://www.tmtpost.com/8253935.html",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "34e50b2d6493deae781a",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastSeenAt": "2026-12-26T10:54:53+00:00",
+        "lastPublishedAt": "2026-12-26T10:54:53+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-a313fb9a1f5318b50ec0": {
         "eventId": "evt-a313fb9a1f5318b50ec0",
         "dataset": "track",
@@ -23275,59 +25148,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-50f3abd6c2aa0eee955a": {
-        "eventId": "evt-50f3abd6c2aa0eee955a",
-        "dataset": "track",
-        "entityId": "track-1p8ob4k",
-        "entityName": "新消费",
-        "title": "新华网客户端 - Xinhuanet",
-        "titleAliases": [
-          "新华网客户端xinhuanet"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:新消费",
-          "track:track-1p8ob4k"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-a4e058c152f0abf3f0fa",
-          "src-40e24f54aca71acb942f"
-        ],
-        "evidenceFingerprints": [
-          "a4e058c152f0abf3f0fa"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新华网 官方网站",
-            "title": "新华网客户端 - Xinhuanet",
-            "url": "https://app.xinhuanet.com/news/index.html",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "e29fda9c48b7b27808ba",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-24T09:27:25+00:00",
-        "lastSeenAt": "2026-12-24T09:27:25+00:00",
-        "lastPublishedAt": "2026-12-24T09:27:25+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-3e1a29b927564f8227c5": {
         "eventId": "evt-3e1a29b927564f8227c5",
         "dataset": "technology",
@@ -38456,372 +40276,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-00aca0423914a895a488": {
-        "eventId": "evt-00aca0423914a895a488",
-        "dataset": "track",
-        "entityId": "fusion",
-        "entityName": "可控核聚变",
-        "title": "The Washington Post：Guest Column: Researchers have learned that the question of longevity is less about whether people can extend their lifespans than their healthspans.",
-        "titleAliases": [
-          "thewashingtonpostguestcolumnresearchershavelearnedthatthequestionoflongevityislessaboutwhetherpeoplecanextendtheirlifespansthantheirhealthspans",
-          "阿布扎比人工智能初创公司openinnovationai寻求约30亿美元估值并考虑阿布扎比ipo"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:可控核聚变",
-          "track:fusion"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "30"
-        ],
-        "sourceAliases": [
-          "evd-724fefbe0624fb5b879b",
-          "evd-cac031858f5c3e644c4a",
-          "src-075a2c4b9d30a190fcf3",
-          "src-6a1edf0f5b57f1b14529"
-        ],
-        "evidenceFingerprints": [
-          "724fefbe0624fb5b879b",
-          "cac031858f5c3e644c4a"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "阿布扎比人工智能初创公司 Open Innovation AI 寻求约30亿美元估值，并考虑阿布扎比 IPO",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-23/doc-inkfawrh7795762.shtml",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "The Washington Post on X",
-            "title": "The Washington Post：Guest Column: Researchers have learned that the question of longevity is less about whether people can extend their lifespans than their healthspans.",
-            "url": "https://x.com/washingtonpost/status/2135556017765093613",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "原始材料",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "0d4780692e4181122060",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T07:41:50+00:00",
-        "lastSeenAt": "2026-12-23T07:41:50+00:00",
-        "lastPublishedAt": "2026-12-23T07:41:50+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 2,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-fbaaf5a467cbcb036d6a": {
-        "eventId": "evt-fbaaf5a467cbcb036d6a",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-95b10bc35ac9d05534",
-        "entityName": "“中国移动03星”成功发射！中兴通讯参与联合研制",
-        "title": "“中国移动03星”成功发射！中兴通讯参与联合研制",
-        "titleAliases": [
-          "中国移动03星成功发射中兴通讯参与联合研制"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "company:zte",
-          "company:中兴通讯"
-        ],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "03"
-        ],
-        "sourceAliases": [
-          "evd-a400f929006870ffb264",
-          "record-0059eb8ebc73250daa27",
-          "src-f1f584a45bd5f94b6f44"
-        ],
-        "evidenceFingerprints": [
-          "a400f929006870ffb264"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "中兴通讯",
-            "title": "“中国移动03星”成功发射！中兴通讯参与联合研制",
-            "url": "https://www.zte.com.cn/content/zte-site/www-zte-com-cn/china/about/news/20261217C1",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "B",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "6ccaa16dfb4a1c0a40ff",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-18T04:26:32+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-18T04:26:32+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-f68eaabab469906be385": {
-        "eventId": "evt-f68eaabab469906be385",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-c7b59b8e18e4f3ffa9",
-        "entityName": "Amazon S3 Files is now available in the AWS European Sovereign Cloud",
-        "title": "Amazon S3 Files is now available in the AWS European Sovereign Cloud",
-        "titleAliases": [
-          "amazons3filesisnowavailableintheawseuropeansovereigncloud"
-        ],
-        "publishedDate": "2026-12-22",
-        "publishedDates": [
-          "2026-12-22"
-        ],
-        "entityKeys": [
-          "company:amazon",
-          "company:亚马逊"
-        ],
-        "typeKeys": [
-          "产品发布",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "3"
-        ],
-        "sourceAliases": [
-          "evd-1ddb39a0367b05d9dc18",
-          "record-16a0b7d4d7ebafbd06b2",
-          "src-c851719673762e6b61c1"
-        ],
-        "evidenceFingerprints": [
-          "1ddb39a0367b05d9dc18"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "亚马逊",
-            "title": "Amazon S3 Files is now available in the AWS European Sovereign Cloud",
-            "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud",
-            "publishedAt": "2026-12-22",
-            "evidenceGrade": "B",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "a283247a64c92635cf0f",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-23T05:31:56+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-de70d54f698cb3c2fcd9": {
-        "eventId": "evt-de70d54f698cb3c2fcd9",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-28bdf90175b57ef63c",
-        "entityName": "绿色工厂+2！中微公司两地工厂入选2026年度绿色制造名单-新闻活动",
-        "title": "绿色工厂+2！中微公司两地工厂入选2026年度绿色制造名单-新闻活动",
-        "titleAliases": [
-          "绿色工厂2中微公司两地工厂入选2026年度绿色制造名单新闻活动"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "company:amec",
-          "company:中微公司"
-        ],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "2"
-        ],
-        "sourceAliases": [
-          "evd-54052812f4890ef05f47",
-          "record-cf0ff47c3f6063b0e319",
-          "src-9c8cdeeeb44734fe598e"
-        ],
-        "evidenceFingerprints": [
-          "54052812f4890ef05f47"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "中微公司",
-            "title": "绿色工厂+2！中微公司两地工厂入选2026年度绿色制造名单-新闻活动",
-            "url": "https://www.amec-inc.com/news/739.html",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "B",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "c3973c7806fccf43ed60",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-18T04:26:32+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-18T04:26:32+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-cb5eb3f9cd4f4499a002": {
-        "eventId": "evt-cb5eb3f9cd4f4499a002",
-        "dataset": "track",
-        "entityId": "manufacturing",
-        "entityName": "智能制造",
-        "title": "Japanese brand unveils gaming laptop with up to 64 GB RAM, RTX 5060 GPU and 16-core CPU",
-        "titleAliases": [
-          "japanesebrandunveilsgaminglaptopwithupto64gbramrtx5060gpuand16corecpu"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:智能制造",
-          "track:manufacturing"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "16",
-          "5060",
-          "64"
-        ],
-        "sourceAliases": [
-          "evd-d22bb7f40c67380942f4",
-          "src-f28a1846924dec4e64b0"
-        ],
-        "evidenceFingerprints": [
-          "d22bb7f40c67380942f4"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Notebookcheck",
-            "title": "Japanese brand unveils gaming laptop with up to 64 GB RAM, RTX 5060 GPU and 16-core CPU",
-            "url": "https://www.notebookcheck.net/Japanese-brand-unveils-gaming-laptop-with-up-to-64-GB-RAM-RTX-5060-GPU-and-16-core-CPU.1486853.0.html",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "42a66c1e9059350e1e62",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-23T05:31:56+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-c71e0a0ca7420a16c4a5": {
-        "eventId": "evt-c71e0a0ca7420a16c4a5",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-bddd1afee0f33eaf1a",
-        "entityName": "Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types",
-        "title": "Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types",
-        "titleAliases": [
-          "modularmax26820newmodelsacross13architecturesandmojo13sumtypes"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "company:modular"
-        ],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "1.3",
-          "13",
-          "20",
-          "26.8"
-        ],
-        "sourceAliases": [
-          "evd-b9c786edcfbfc13e0865",
-          "record-7717bd5198ee93189bdb",
-          "src-d1696c582b9c027e69de"
-        ],
-        "evidenceFingerprints": [
-          "b9c786edcfbfc13e0865"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Modular",
-            "title": "Modular: MAX 26.8: 20 new models across 13 architectures and Mojo 1.3: Sum types",
-            "url": "https://www.modular.com/blog/max-26-8-20-new-models-across-13-architectures-and-mojo-1-3-sum-types",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "B",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "c1de79ec1893b97ab961",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-18T04:26:32+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-18T04:26:32+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 3,
-    "reconfirmations": 0,
+    "newEvents": 6,
+    "reconfirmations": 1,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 1,
-    "observedEvents": 4,
+    "duplicatesSuppressed": 0,
+    "observedEvents": 7,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -64451,10 +65917,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-26",
-      "generatedAt": "2026-12-26T08:53:41+00:00",
+      "generatedAt": "2026-12-26T10:54:53+00:00",
       "runStatus": "rules-only",
-      "changeCount": 71,
-      "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 77,
+      "executiveSummary": "本期有 6 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-1189741e9354e03ffc93",
         "evt-96b254f24cddfaf7b6ac",
@@ -64526,7 +65992,13 @@
         "evt-0fe6feb4994cf4038ec0",
         "evt-3c7c162f36acce952bdb",
         "evt-899e9e0b086c441d91f5",
-        "evt-a313fb9a1f5318b50ec0"
+        "evt-a313fb9a1f5318b50ec0",
+        "evt-461d6992926303084e1c",
+        "evt-be4952cf89afa75be679",
+        "evt-24f3217bdd24a4ce964b",
+        "evt-9e5876edf21d38e44335",
+        "evt-6b8780ff81a8c215b385",
+        "evt-8f532a4d757bd937f238"
       ],
       "eventStates": [
         {
@@ -64812,15 +66284,39 @@
         {
           "eventId": "evt-a313fb9a1f5318b50ec0",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-461d6992926303084e1c",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-be4952cf89afa75be679",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-24f3217bdd24a4ce964b",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-9e5876edf21d38e44335",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-6b8780ff81a8c215b385",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-8f532a4d757bd937f238",
+          "lifecycle": "first_seen"
         }
       ],
-      "verifiedChangeTotal": 12,
-      "candidateTotal": 46,
+      "verifiedChangeTotal": 14,
+      "candidateTotal": 50,
       "auxiliaryLeadTotal": 10,
       "rejectedTotal": 7,
       "eventSummary": {
-        "newEvents": 67,
-        "reconfirmations": 10,
+        "newEvents": 73,
+        "reconfirmations": 11,
         "updates": 4,
         "corrections": 0,
         "possibleConflicts": 5,
@@ -64829,12 +66325,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 4,
-    "eligibleCandidateCount": 4,
+    "candidateCount": 7,
+    "eligibleCandidateCount": 7,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 4,
-    "supportingEvidenceCount": 4,
+    "evidenceCount": 11,
+    "supportingEvidenceCount": 11,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -64868,22 +66364,15 @@
     }
   },
   "pipelineHealth": {
-    "overallStatus": "degraded",
-    "healthyJobs": 9,
+    "overallStatus": "healthy",
+    "healthyJobs": 10,
     "jobCount": 10,
-    "issueJobs": [
-      {
-        "jobId": "research-agent-daily",
-        "name": "每日证据约束研究摘要",
-        "status": "degraded",
-        "lastCompletedAt": "2026-12-26T07:43:54Z"
-      }
-    ]
+    "issueJobs": []
   },
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-26T08:53:41+00:00",
+    "generatedAt": "2026-12-26T10:54:53+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
