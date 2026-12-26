@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:43:52+00:00",
+  "generatedAt": "2026-12-26T08:53:41+00:00",
   "asOfDate": "2026-12-26",
-  "runStatus": "no-material-change",
+  "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
   "baselineSource": "snapshot",
   "model": {
@@ -14,47 +14,1610 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 6,
-    "total": 0,
-    "byDataset": {},
-    "byChangeType": {
-      "external_event": 3,
-      "source_refresh": 2,
-      "entity_reconciliation": 1
+    "totalDetected": 5,
+    "total": 3,
+    "byDataset": {
+      "track": 3
     },
-    "externalCandidates": 3,
-    "qualityRejected": 3,
-    "maintenanceExcluded": 3,
+    "byChangeType": {
+      "external_event": 4,
+      "data_maintenance": 1
+    },
+    "externalCandidates": 4,
+    "qualityRejected": 0,
+    "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
-    "highestImportance": 0,
+    "highestImportance": 76,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 0,
+    "candidateTotal": 3,
     "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 3,
-    "newEvents": 0,
+    "rejectedTotal": 0,
+    "newEvents": 3,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0
+    "duplicatesSuppressed": 1
   },
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本轮检测到 3 个外部事实候选，但全部未通过证据质量门。 质量门诊断：缺少发布时间 10、证据合格但未绑定变化字段 2。",
-    "keyDevelopments": [],
+    "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "keyDevelopments": [
+      {
+        "title": "待复核｜风险投资 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "风险投资"
+        ],
+        "evidenceIds": [
+          "E002"
+        ]
+      },
+      {
+        "title": "待复核｜生物科技 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "生物科技"
+        ],
+        "evidenceIds": [
+          "E003"
+        ]
+      },
+      {
+        "title": "待复核｜AI / AGI 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI / AGI"
+        ],
+        "evidenceIds": [
+          "E004"
+        ]
+      }
+    ],
     "thesisUpdates": [],
-    "watchlist": [],
+    "watchlist": [
+      {
+        "item": "复核高优先级变化的原始信源",
+        "reason": "请核对原始证据是否完整支持对应字段。",
+        "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
+        "evidenceIds": [
+          "E002"
+        ]
+      }
+    ],
     "risks": [],
-    "methodologyNote": "结构化变化检查；本期无材料变化。未执行生成式研判。"
+    "methodologyNote": "依照本地规则整理。仅整理有来源的变化。 数据管线提示：每日证据约束研究摘要=degraded。"
   },
-  "changes": [],
-  "evidence": [],
+  "changes": [
+    {
+      "id": "chg-719537b714aa0eb85edb",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "track-1ccjq49",
+      "entityName": "风险投资",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "风险投资 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-1aacc001e89bfbb2",
+            "importance": 76,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2026-12-26",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
+            "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
+            "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1db5fbe08c478357",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
+            "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
+            "url": "https://www.tmtpost.com/8253848.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-1aacc001e89bfbb2",
+            "importance": 76,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2026-12-26",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
+            "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
+            "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-1aacc001e89bfbb2",
+              "importance": 76,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2026-12-26",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
+              "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
+              "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1db5fbe08c478357",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
+              "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
+              "url": "https://www.tmtpost.com/8253848.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-1aacc001e89bfbb2",
+              "importance": 76,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2026-12-26",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Boxing Day is here and there are some exceptional savings to be had across virtually the entire Apple product range, including iPhones, iPads, MacBooks, AirPods, Apple Watches and accessories. While Apple products rarely receive substantial discounts directly from the Cupertino company, this end-of-year sale has delivered some particularly impressive savings. Highlights include a record-low price on the AirPods Pro 3 and a sizeable discount on the recently released Apple Watch Series 12 , alongs",
+              "title": "I’ve found the 18 best Apple Boxing Day deals in Australia — save up to 40% on iPhones, AirPods, Apple Watches and more",
+              "url": "https://www.techradar.com/seasonal-sales/best-apple-boxing-day-deals-au"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E002"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E002"
+      ],
+      "supportingEvidenceIds": [
+        "E002"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-3c7c162f36acce952bdb"
+      ],
+      "eventLifecycles": {
+        "evt-3c7c162f36acce952bdb": "first_seen"
+      },
+      "eventId": "evt-3c7c162f36acce952bdb",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T08:53:41+00:00",
+      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+    },
+    {
+      "id": "chg-b5e76bca54169148dafe",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "biotech",
+      "entityName": "生物科技",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "生物科技 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-584641f723a4d220",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-25",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
+            "title": "AI开始招募人类科学家，为自己的猜想做实验",
+            "url": "https://www.mittrchina.com/news/detail/17440"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-25",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
+            "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
+            "url": "https://www.mittrchina.com/news/detail/17442"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-fea15f2892762c86",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-25",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "对于人工智能而言，2026 年堪称疯狂的一年。这一年，有人利用 AI 在全球范围内发动大规模网络攻击，有人借助 AI 攻克数学界最难解的几道题，甚至连 AI 自身，都开始参与下一代 AI 的研发。",
+            "title": "2026年AI十大变化：中美差距缩小，算力神话降温，AI迈向自我进化…",
+            "url": "https://www.mittrchina.com/news/detail/17441"
+          },
+          {
+            "eventType": "政策",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-602ce5045d95bbaf",
+            "importance": 86,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+            "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
+          },
+          {
+            "eventType": "政策",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-a1482aca1e5f6ab5",
+            "importance": 86,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
+            "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-584641f723a4d220",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-25",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
+            "title": "AI开始招募人类科学家，为自己的猜想做实验",
+            "url": "https://www.mittrchina.com/news/detail/17440"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-25",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
+            "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
+            "url": "https://www.mittrchina.com/news/detail/17442"
+          },
+          {
+            "eventType": "政策",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-602ce5045d95bbaf",
+            "importance": 86,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+            "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
+          },
+          {
+            "eventType": "政策",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-a1482aca1e5f6ab5",
+            "importance": 86,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2026-12-25",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
+            "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-584641f723a4d220",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
+              "title": "AI开始招募人类科学家，为自己的猜想做实验",
+              "url": "https://www.mittrchina.com/news/detail/17440"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
+              "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
+              "url": "https://www.mittrchina.com/news/detail/17442"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-fea15f2892762c86",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "对于人工智能而言，2026 年堪称疯狂的一年。这一年，有人利用 AI 在全球范围内发动大规模网络攻击，有人借助 AI 攻克数学界最难解的几道题，甚至连 AI 自身，都开始参与下一代 AI 的研发。",
+              "title": "2026年AI十大变化：中美差距缩小，算力神话降温，AI迈向自我进化…",
+              "url": "https://www.mittrchina.com/news/detail/17441"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-602ce5045d95bbaf",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+              "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-a1482aca1e5f6ab5",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
+              "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-584641f723a4d220",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "上周四，美国人工智能公司 Anthropic 公布了 250 多个尚未得到验证的科学猜想，涉及的研究领域从鲨鱼基因到自身免疫性疾病，五花八门。",
+              "title": "AI开始招募人类科学家，为自己的猜想做实验",
+              "url": "https://www.mittrchina.com/news/detail/17440"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-ea2aa8e3e501c2f6",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-25",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "今年 8 月，美国约翰斯·霍普金斯大学历史学教授路易斯·海曼（Louis Hyman）正在马里兰州大洋城的海滩上陪儿子玩耍。",
+              "title": "AI 时代的集体焦虑，半个世纪前就有人预言了",
+              "url": "https://www.mittrchina.com/news/detail/17442"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-602ce5045d95bbaf",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "全球财经媒体昨夜今晨共同关注的头条新闻主要有： 1、伊朗革命卫队：若遭袭将打击美国人工智能中心 军舰是潜在打击目标 2、伊朗革命卫队发言人：伊朗旨在摆脱对原油出口的...",
+              "title": "12月26日外盘头条：伊朗旨在摆脱对原油出口的依赖 OpenAI呼吁全面实施AI监管 华尔街看好2027黄金回升",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-26/doc-inkfkwwn6812640.shtml"
+            },
+            {
+              "eventType": "政策",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-a1482aca1e5f6ab5",
+              "importance": 86,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2026-12-25",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI首席执行官萨姆·奥尔特曼持续呼吁美国联邦政府对人工智能行业实施更全面的监管。他在社交平台发文称，这项技术如今已经在部分关键领域超越人类。",
+              "title": "OpenAI CEO呼吁美国实施全面AI监管 称AI某些维度比人类更聪明",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-25/doc-inkfkfyn0858855.shtml"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E003"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E003"
+      ],
+      "supportingEvidenceIds": [
+        "E003"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-899e9e0b086c441d91f5"
+      ],
+      "eventLifecycles": {
+        "evt-899e9e0b086c441d91f5": "first_seen"
+      },
+      "eventId": "evt-899e9e0b086c441d91f5",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T08:53:41+00:00",
+      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+    },
+    {
+      "id": "chg-a91e2877acfb54066dff",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai",
+      "entityName": "AI / AGI",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI / AGI 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+            "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+            "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1db5fbe08c478357",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
+            "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
+            "url": "https://www.tmtpost.com/8253848.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-214e1d1667710350",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+            "url": "https://www.mittrchina.com/news/detail/17445"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-c14f096dfd51f378",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2026-12-26",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-68e2d6c0199ff7c1",
+            "importance": 80,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-26",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+            "title": "2025 Micro-Credentials Impact Report",
+            "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+            "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+            "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+            "importance": 80,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2026-12-26",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+            "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+            "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+              "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+              "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1db5fbe08c478357",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "（12月21日-26日）腾讯本地AI助手QClaw停止运营；DeepSeek被曝开出千万年薪，招人用AI设计芯片；OpenAI推出新模型GPT-Ada，芯片设计及科学研究能力提升；Cloudflare称12月以来网络安全事件求助量增长3000%；美国最大电网连续第三次未能买足电力……",
+              "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
+              "url": "https://www.tmtpost.com/8253848.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-214e1d1667710350",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "当一道困扰人类上百年的数学难题被 AI 攻克，数学家们究竟是为之欢呼，还是为之悲伤？",
+              "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
+              "url": "https://www.mittrchina.com/news/detail/17445"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-c14f096dfd51f378",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2026-12-26",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "AI 公司为了保持前沿技术竞争力，已将战火烧向产业链的各个环节。这几年，最令业界感到不适和困惑的是他们对知识载体的处理方式。新闻里屡见前沿 AI 公司大量收购实体书目和线下数据载体。",
+              "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+              "url": "https://www.mittrchina.com/news/detail/17446"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-68e2d6c0199ff7c1",
+              "importance": 80,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-26",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Explore global data on career outcomes, skill development, and GenAI trends in micro-credentials—from 2,000+ students and employers in 6 regions.",
+              "title": "2025 Micro-Credentials Impact Report",
+              "url": "https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-81edd3875953c5f1",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "韩国海关机构周五表示， 一起疑似利用 人工智能 （AI）实施的黑客攻击侵入了其旅客在线申报系统，估计约86万名旅客的个人信息面临外泄风险。 韩国关税厅表示，其于周二发现异常访问，并立即采取紧急安全措施予以阻断。目前仍在调查数据泄露的确切规模以及攻击是如何发生的。 可能外泄的信息包括姓名、出生日期、护照号前三位、申报详情、随行家属人数及机组成员身份。",
+              "title": "网络攻击席卷全球！韩国海关疑遭AI黑客入侵 86万旅客信息或外泄",
+              "url": "https://finance.eastmoney.com/a/202612263964892045.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-e8fd7f8681175086",
+              "importance": 80,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2026-12-26",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "《Entrepreneur》杂志 出版 商Entrepreneur Media在与Meta的版权诉讼中披露了后者一份新闻授权合同的部分条款。 原告于12月23日向美国加州北区联邦地区法院提交的文件显示，按照这份合同， Meta每年需向一家未具名的新闻机构支付1559万美元（约合人民币1.04亿元）的授权费。 这份合同签于2024年10月。其中，Meta每年需支付1120万美元，以便旗下 人工智能 （AI）助手实时调用这家媒体的新闻报道。这笔费用不涵盖任何训练用途。",
+              "title": "Meta新闻授权合同曝光 仅一家媒体的年费就超1亿元",
+              "url": "https://finance.eastmoney.com/a/202612263964699397.html"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E004"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E004"
+      ],
+      "supportingEvidenceIds": [
+        "E004"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-a313fb9a1f5318b50ec0"
+      ],
+      "eventLifecycles": {
+        "evt-a313fb9a1f5318b50ec0": "first_seen"
+      },
+      "eventId": "evt-a313fb9a1f5318b50ec0",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-26T08:53:41+00:00",
+      "lastSeenAt": "2026-12-26T08:53:41+00:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E002",
+      "changeId": "chg-719537b714aa0eb85edb",
+      "entityName": "风险投资",
+      "claim": "风险投资 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "麻省理工科技评论中文网",
+      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+      "url": "https://www.mittrchina.com/news/detail/17446",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T08:53:41+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E003",
+      "changeId": "chg-b5e76bca54169148dafe",
+      "entityName": "生物科技",
+      "claim": "生物科技 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "麻省理工科技评论中文网",
+      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+      "url": "https://www.mittrchina.com/news/detail/17446",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T08:53:41+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E004",
+      "changeId": "chg-a91e2877acfb54066dff",
+      "entityName": "AI / AGI",
+      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "麻省理工科技评论中文网",
+      "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+      "url": "https://www.mittrchina.com/news/detail/17446",
+      "publishedAt": "2026-12-26",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-26T08:53:41+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    }
+  ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-26T07:43:52+00:00",
+    "generatedAt": "2026-12-26T08:53:41+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-a313fb9a1f5318b50ec0": {
+        "eventId": "evt-a313fb9a1f5318b50ec0",
+        "dataset": "track",
+        "entityId": "ai",
+        "entityName": "AI / AGI",
+        "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+        "titleAliases": [
+          "850吨东亚纸质书疑似流向anthropic的数据流水线切脊扫描然后销毁"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:ai / agi",
+          "track:ai"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "850"
+        ],
+        "sourceAliases": [
+          "evd-c4b34c7b46f44b925333",
+          "src-39c09676fbbba7f4bcf6"
+        ],
+        "evidenceFingerprints": [
+          "c4b34c7b46f44b925333"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "麻省理工科技评论中文网",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "1148d291f89c5c6566d2",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastPublishedAt": "2026-12-26T08:53:41+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-899e9e0b086c441d91f5": {
+        "eventId": "evt-899e9e0b086c441d91f5",
+        "dataset": "track",
+        "entityId": "biotech",
+        "entityName": "生物科技",
+        "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+        "titleAliases": [
+          "850吨东亚纸质书疑似流向anthropic的数据流水线切脊扫描然后销毁"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:生物科技",
+          "track:biotech"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "850"
+        ],
+        "sourceAliases": [
+          "evd-efe41a05045098086119",
+          "src-39c09676fbbba7f4bcf6"
+        ],
+        "evidenceFingerprints": [
+          "efe41a05045098086119"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "麻省理工科技评论中文网",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "1148d291f89c5c6566d2",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastPublishedAt": "2026-12-26T08:53:41+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-4e2e0e37de62f49617aa": {
+        "eventId": "evt-4e2e0e37de62f49617aa",
+        "dataset": "track",
+        "entityId": "quantum",
+        "entityName": "量子计算",
+        "title": "Anthropic发布抗量子计算研究 - 东方财富",
+        "titleAliases": [
+          "anthropic发布抗量子计算研究东方财富"
+        ],
+        "publishedDate": "2026-12-23",
+        "publishedDates": [
+          "2026-12-23"
+        ],
+        "entityKeys": [
+          "name:量子计算",
+          "track:quantum"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-79c017a31abeb80028cb",
+          "src-e1a07881f955304904dd",
+          "src-1a8c4fd971263cbdfa01"
+        ],
+        "evidenceFingerprints": [
+          "79c017a31abeb80028cb"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "量子计算 · Google News 中文",
+            "title": "Anthropic发布抗量子计算研究 - 东方财富",
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB2aWtQZmNJcmx6ME4wUWVHbDhqLVV1cU44MGxHTTZPUV9FQnZBTmNVMDNGNzdFTm5TdVBLVHFja3ByVGZGSzJXUTNkbEcxcWdVeDV0UDltNHlHMG90MTUyVmx1MA?oc=5",
+            "publishedAt": "2026-12-23",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "量子计算 · Google News 中文",
+            "title": "Anthropic发布抗量子计算研究 - 东方财富",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fZkFKZC04d1J6aVlLNVM2dnNsYW95SWxrem9VQ29hT1NMOEZNOW1uQk9YMWhURGdjblRJTjJqejc5SXlEam9XWWVZS0FpVmRwRmlaelpkbXhQY0JSUnBaRnRRMUludw?oc=5",
+            "publishedAt": "2026-12-23",
+            "evidenceGrade": "待交叉验证",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "eba1262f3e0b092ec32b",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-23T14:00:22+00:00",
+        "lastSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastPublishedAt": "2026-12-23T14:00:22+00:00",
+        "lastLifecycle": "duplicate",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 0,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-3c7c162f36acce952bdb": {
+        "eventId": "evt-3c7c162f36acce952bdb",
+        "dataset": "track",
+        "entityId": "track-1ccjq49",
+        "entityName": "风险投资",
+        "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+        "titleAliases": [
+          "850吨东亚纸质书疑似流向anthropic的数据流水线切脊扫描然后销毁"
+        ],
+        "publishedDate": "2026-12-26",
+        "publishedDates": [
+          "2026-12-26"
+        ],
+        "entityKeys": [
+          "name:风险投资",
+          "track:track-1ccjq49"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "850"
+        ],
+        "sourceAliases": [
+          "evd-6f95080512d054803dcc",
+          "src-39c09676fbbba7f4bcf6"
+        ],
+        "evidenceFingerprints": [
+          "6f95080512d054803dcc"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "麻省理工科技评论中文网",
+            "title": "850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁",
+            "url": "https://www.mittrchina.com/news/detail/17446",
+            "publishedAt": "2026-12-26",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "1148d291f89c5c6566d2",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastSeenAt": "2026-12-26T08:53:41+00:00",
+        "lastPublishedAt": "2026-12-26T08:53:41+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-d890d23eae85e1e784c6": {
         "eventId": "evt-d890d23eae85e1e784c6",
         "dataset": "track",
@@ -33397,59 +34960,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-4e2e0e37de62f49617aa": {
-        "eventId": "evt-4e2e0e37de62f49617aa",
-        "dataset": "track",
-        "entityId": "quantum",
-        "entityName": "量子计算",
-        "title": "Anthropic发布抗量子计算研究 - 东方财富",
-        "titleAliases": [
-          "anthropic发布抗量子计算研究东方财富"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:量子计算",
-          "track:quantum"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-79c017a31abeb80028cb",
-          "src-e1a07881f955304904dd"
-        ],
-        "evidenceFingerprints": [
-          "79c017a31abeb80028cb"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "量子计算 · Google News 中文",
-            "title": "Anthropic发布抗量子计算研究 - 东方财富",
-            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB2aWtQZmNJcmx6ME4wUWVHbDhqLVV1cU44MGxHTTZPUV9FQnZBTmNVMDNGNzdFTm5TdVBLVHFja3ByVGZGSzJXUTNkbEcxcWdVeDV0UDltNHlHMG90MTUyVmx1MA?oc=5",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "eba1262f3e0b092ec32b",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T14:00:22+00:00",
-        "lastSeenAt": "2026-12-23T14:00:22+00:00",
-        "lastPublishedAt": "2026-12-23T14:00:22+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 0,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-35ca5b6f033fbcdea20f": {
         "eventId": "evt-35ca5b6f033fbcdea20f",
         "dataset": "intelligenceEvent",
@@ -37300,210 +38810,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-c6a0bda26321cf432ec5": {
-        "eventId": "evt-c6a0bda26321cf432ec5",
-        "dataset": "track",
-        "entityId": "geo",
-        "entityName": "GEO",
-        "title": "Microsoft Surface Laptop Ultra with 48GB RAM gets huge price cut",
-        "titleAliases": [
-          "microsoftsurfacelaptopultrawith48gbramgetshugepricecut"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:geo",
-          "track:geo"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "48"
-        ],
-        "sourceAliases": [
-          "evd-ef376e6cc9183e5bf4bc",
-          "src-08fef1f3d67d118e9d09"
-        ],
-        "evidenceFingerprints": [
-          "ef376e6cc9183e5bf4bc"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Notebookcheck",
-            "title": "Microsoft Surface Laptop Ultra with 48GB RAM gets huge price cut",
-            "url": "https://www.notebookcheck.net/Microsoft-Surface-Laptop-Ultra-with-48GB-RAM-gets-huge-price-cut.1486854.0.html",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "7bfa160b5eac02bb430a",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-23T05:31:56+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-c4e8b0d94d36e340b803": {
-        "eventId": "evt-c4e8b0d94d36e340b803",
-        "dataset": "track",
-        "entityId": "biotech",
-        "entityName": "生物科技",
-        "title": "2027年AI Agent风险预警：白盒化治理成企业考题",
-        "titleAliases": [
-          "2027年aiagent风险预警白盒化治理成企业考题",
-          "openai向合作伙伴开放新模型gptada新华网",
-          "sap就收购ai规划软件初创公司pigment进入独家谈判据称作价30亿美元"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:生物科技",
-          "track:biotech"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "30"
-        ],
-        "sourceAliases": [
-          "evd-0dbf9b23a77315072a1a",
-          "evd-7344530fae53806638d5",
-          "evd-8f42bfffcd8548c9b37e",
-          "src-02aa06cf6dd31e06430c",
-          "src-40828539fe02f244279b",
-          "src-c3e05a370a81929324bd"
-        ],
-        "evidenceFingerprints": [
-          "8f42bfffcd8548c9b37e",
-          "0dbf9b23a77315072a1a",
-          "7344530fae53806638d5"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "SAP就收购AI规划软件初创公司Pigment进入独家谈判，据称作价30亿美元",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-23/doc-inkfasht6841061.shtml",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "AI智能终端 · Google News 中文",
-            "title": "OpenAI向合作伙伴开放新模型GPT-Ada - 新华网",
-            "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBvN3drdXdHSm03MUZxcVAwS0k1cE5fTjZVaUFtSWdFb0EzTVNMY3B4WGtfMGEwb21KTjVIbWV3UXhKdjdnOUFUR21kWXhUd1JxRi1CNHUzbUcyTHlNRHZFY1J5UDFCbXByYnJMeFhnOHU1Y3ZwRVZhVDRtVTg?oc=5",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "待交叉验证",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "钛媒体",
-            "title": "2027年AI Agent风险预警：白盒化治理成企业考题",
-            "url": "https://www.tmtpost.com/8250169.html",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "a5724a069be5cba596b4",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-23T05:31:56+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 3,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-c05dd91fca5068e92092": {
-        "eventId": "evt-c05dd91fca5068e92092",
-        "dataset": "intelligenceEvent",
-        "entityId": "intelligence-event-fe42a7b25a7c477fff",
-        "entityName": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
-        "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
-        "titleAliases": [
-          "mistralainemochonknano95ba7bpreviewhuggingface"
-        ],
-        "publishedDate": "2026-12-17",
-        "publishedDates": [
-          "2026-12-17"
-        ],
-        "entityKeys": [
-          "company:hugging face",
-          "company:hugging-face"
-        ],
-        "typeKeys": [
-          "公司动态",
-          "高价值情报事件"
-        ],
-        "numericCues": [
-          "7",
-          "95"
-        ],
-        "sourceAliases": [
-          "evd-d493e9032453d20b543c",
-          "record-7a2f62cea3461203c88e",
-          "src-234d5f2b16d5b6369c04"
-        ],
-        "evidenceFingerprints": [
-          "d493e9032453d20b543c"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Hugging Face",
-            "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
-            "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-            "publishedAt": "2026-12-17",
-            "evidenceGrade": "B",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "b8303bdbec6b7797badb",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-20T12:54:28+00:00",
-        "lastSeenAt": "2026-12-23T05:31:56+00:00",
-        "lastPublishedAt": "2026-12-20T12:54:28+00:00",
-        "lastLifecycle": "duplicate",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 0,
+    "newEvents": 3,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0,
-    "observedEvents": 0,
+    "duplicatesSuppressed": 1,
+    "observedEvents": 4,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -63133,10 +64451,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-26",
-      "generatedAt": "2026-12-26T07:43:52+00:00",
-      "runStatus": "no-material-change",
-      "changeCount": 68,
-      "executiveSummary": "本轮检测到 3 个外部事实候选，但全部未通过证据质量门。",
+      "generatedAt": "2026-12-26T08:53:41+00:00",
+      "runStatus": "rules-only",
+      "changeCount": 71,
+      "executiveSummary": "本期有 3 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-1189741e9354e03ffc93",
         "evt-96b254f24cddfaf7b6ac",
@@ -63205,7 +64523,10 @@
         "evt-4a35304b48af70f4be38",
         "evt-48a836cd2a950558911d",
         "evt-ba4e0bf8d3e0556c761f",
-        "evt-0fe6feb4994cf4038ec0"
+        "evt-0fe6feb4994cf4038ec0",
+        "evt-3c7c162f36acce952bdb",
+        "evt-899e9e0b086c441d91f5",
+        "evt-a313fb9a1f5318b50ec0"
       ],
       "eventStates": [
         {
@@ -63479,36 +64800,44 @@
         {
           "eventId": "evt-0fe6feb4994cf4038ec0",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-3c7c162f36acce952bdb",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-899e9e0b086c441d91f5",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-a313fb9a1f5318b50ec0",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 12,
-      "candidateTotal": 43,
+      "candidateTotal": 46,
       "auxiliaryLeadTotal": 10,
       "rejectedTotal": 7,
       "eventSummary": {
-        "newEvents": 64,
+        "newEvents": 67,
         "reconfirmations": 10,
         "updates": 4,
         "corrections": 0,
         "possibleConflicts": 5,
-        "duplicatesSuppressed": 75
+        "duplicatesSuppressed": 76
       }
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 3,
-    "eligibleCandidateCount": 0,
-    "rejectedCandidateCount": 3,
-    "rejectedByDataset": {
-      "ventureCompany": 3
-    },
-    "evidenceCount": 12,
-    "supportingEvidenceCount": 0,
-    "rejectedEvidenceCount": 10,
-    "passedButUnboundEvidenceCount": 2,
-    "rejectionReasons": {
-      "missing_published_at": 10
-    },
+    "candidateCount": 4,
+    "eligibleCandidateCount": 4,
+    "rejectedCandidateCount": 0,
+    "rejectedByDataset": {},
+    "evidenceCount": 4,
+    "supportingEvidenceCount": 4,
+    "rejectedEvidenceCount": 0,
+    "passedButUnboundEvidenceCount": 0,
+    "rejectionReasons": {},
     "sourceClassificationWarnings": []
   },
   "sourceClassificationWarnings": [],
@@ -63539,15 +64868,22 @@
     }
   },
   "pipelineHealth": {
-    "overallStatus": "healthy",
-    "healthyJobs": 10,
+    "overallStatus": "degraded",
+    "healthyJobs": 9,
     "jobCount": 10,
-    "issueJobs": []
+    "issueJobs": [
+      {
+        "jobId": "research-agent-daily",
+        "name": "每日证据约束研究摘要",
+        "status": "degraded",
+        "lastCompletedAt": "2026-12-26T07:43:54Z"
+      }
+    ]
   },
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-26T07:43:52+00:00",
+    "generatedAt": "2026-12-26T08:53:41+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
