@@ -27,6 +27,17 @@ def change(value=None, action="upsert"):
 
 
 class ReviewedRssProjectionTests(unittest.TestCase):
+    def test_reviewed_business_track_uses_the_existing_editorial_and_withdrawal_contract(self):
+        business = {**item(), "track": "商业", "innovation": False}
+        published, _ = apply_change(empty_feed(), change(business), "absent")
+        row = published["items"][0]
+        self.assertEqual((row["track"], row["publishedAt"], row["href"]), ("商业", business["publishedAt"], business["href"]))
+        self.assertEqual(validate_feed(published)["items"], [row])
+        removed, _ = apply_change(published, change({"href": row["href"]}, "withdraw"), public_hash(row))
+        self.assertEqual(removed["tombstones"], [{"id": row["id"], "revision": 2, "withdrawn": True}])
+        with self.assertRaisesRegex(ValueError, "Business-only"):
+            apply_change(empty_feed(), change({**business, "innovation": True}), "absent")
+
     def test_two_articles_from_same_baseline_merge_without_overwriting(self):
         first, _ = apply_change(empty_feed(), change(), "absent")
         second, receipt = apply_change(first, change(item("story-two")), "absent")

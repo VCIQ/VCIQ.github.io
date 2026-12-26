@@ -25,6 +25,13 @@ function feed(items = [item()]): ReviewedRssFeed {
     contentHash: createHash("sha256").update(stable(body)).digest("hex"), ...body };
 }
 
+test("reviewed Business articles verify with original identity and cannot enter innovation", async () => {
+  const business = { ...item("business-reviewed", false), track: "商业" };
+  const parsed = await verifyReviewedRssFeed(feed([business]));
+  assert.deepEqual(parsed.items, [business]);
+  await assert.rejects(verifyReviewedRssFeed(feed([{ ...business, innovation: true }])), /editorial selection/u);
+});
+
 test("empty seed is visibly unpublished and matches the Python feed hash contract", async () => {
   const seed = Object.freeze({
     schemaVersion: 1, source: "wechat-rss-editorial", generatedAt: "",
