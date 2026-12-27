@@ -23,3 +23,7 @@ test("people directory avoids repeated per-card row classes", () => {
   assert.match(styles, /\.cardResearch > div \{/);
   assert.match(styles, /\.cardResearch > div:first-child p \{/);
 });
+
+test("people directory cards link directly to static profile pages", () => {
+  assert.match(page, /directory\.map\(\(\{ person, research, filterClass \}\) => \(\s*<a\s+href=\{`\/people\/\$\{person\.slug\}\/`\}/);
+});
