@@ -137,16 +137,15 @@ export default function PeoplePage() {
         </p>
 
         <div className="people-grid" id={DIRECTORY_GRID_ID}>
-          {/* Static links avoid serializing a client component for each person. */}
           {directory.map(({ person, research, filterClass }) => (
-            <a
-              href={`/people/${person.slug}/`}
+            <Link
+              href={`/people/${person.slug}`}
               key={person.slug}
               className={filterClass}
             >
               <header className={styles.personLead}>
                 <div className="person-monogram">{person.name.slice(0, 1)}</div>
-                <div className={styles.personIdentity}>
+                <div>
                   <h2>{person.name}</h2>
                   <span>{person.role}</span>
                 </div>
@@ -178,7 +177,7 @@ export default function PeoplePage() {
                 {research.priority.level} · 完整度 {research.coverage.score}% · {statusLabels[person.status]}
                 <br />{professionalProfileLabels[getProfessionalProfile(person.slug)?.status ?? "not_reviewed"]}
               </small>
-            </a>
+            </Link>
           ))}
         </div>
         <Script src="/people-directory-filter.js" strategy="afterInteractive" />
