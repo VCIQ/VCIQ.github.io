@@ -169,11 +169,12 @@
   font-size: 15px;
 }
 
-.personIdentity {
+/* Scope the identity styles to the text block next to the monogram. */
+.personLead > div:last-child {
   min-width: 0;
 }
 
-.personIdentity h2 {
+.personLead > div:last-child h2 {
   overflow: hidden;
   margin: 0;
   color: var(--text);
@@ -183,7 +184,7 @@
   white-space: nowrap;
 }
 
-.personIdentity span {
+.personLead > div:last-child span {
   display: block;
   overflow: hidden;
   margin-top: 2px;

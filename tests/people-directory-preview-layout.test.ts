@@ -23,3 +23,9 @@ test("people directory avoids repeated per-card row classes", () => {
   assert.match(styles, /\.cardResearch > div \{/);
   assert.match(styles, /\.cardResearch > div:first-child p \{/);
 });
+
+test("people directory scopes identity styles without a repeated card class", () => {
+  assert.doesNotMatch(page, /styles\.personIdentity/);
+  assert.match(styles, /\.personLead > div:last-child h2 \{/);
+  assert.match(styles, /\.personLead > div:last-child span \{/);
+});

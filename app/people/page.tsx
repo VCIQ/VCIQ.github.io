@@ -145,7 +145,7 @@ export default function PeoplePage() {
             >
               <header className={styles.personLead}>
                 <div className="person-monogram">{person.name.slice(0, 1)}</div>
-                <div className={styles.personIdentity}>
+                <div>
                   <h2>{person.name}</h2>
                   <span>{person.role}</span>
                 </div>
