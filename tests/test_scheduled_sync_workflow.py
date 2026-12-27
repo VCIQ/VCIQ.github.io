@@ -244,7 +244,12 @@ class ScheduledSyncWorkflowTest(unittest.TestCase):
         self.assertIn('>> "$GITHUB_ENV"', crawl)
         self.assertLess(crawl.index("ref: main"), crawl.index("id: locked-base"))
         self.assertLess(crawl.index("id: locked-base"), crawl.index("python tools/prepare_full_refresh.py"))
-        for step in crawl.split("      - name: ")[2:]:
+        self.assertLess(crawl.index("ref: main"), crawl.index("id: daily-slot"))
+        self.assertLess(crawl.index("id: daily-slot"), crawl.index("id: locked-base"))
+        self.assertIn("github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.daily_recovery_date != '')", crawl)
+        self.assertIn("python3 -I tools/public_refresh_backstop.py --locked-daily", crawl)
+        self.assertIn("id: locked-base\n        if: steps.daily-slot.outputs.skip != 'true'", crawl)
+        for step in crawl.split("id: locked-base", 1)[1].split("      - name: ")[1:]:
             if step.startswith("Sync persistent"):
                 break
             self.assertIn("if: steps.locked-base.outputs.current == 'true'", step.split("        run:", 1)[0])

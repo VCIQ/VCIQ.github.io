@@ -51,6 +51,85 @@ def check(now, api=github):
         payload={"ref": "main", "inputs": {"force_crawl": "false"}})
     return dict(receipt, status="dispatched")
 
+DAILY_ZONE = timezone(timedelta(hours=8))
+
+
+def timestamp(value, now):
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() is None or stamp > now:
+        raise ValueError("missing timezone or future timestamp")
+    return stamp.astimezone(DAILY_ZONE)
+
+
+def full_done(snapshot, now):
+    audit = snapshot["refreshAudit"]
+    if audit["pipelineCompleted"] is not True:
+        raise ValueError("unconfirmed snapshot")
+    full = timestamp(audit["lastFullRefreshAt"], now)
+    crawl = timestamp(audit["lastNewsCrawlAt"], now)
+    if full > crawl:
+        raise ValueError("invalid full refresh clock")
+    return full.date() == now.astimezone(DAILY_ZONE).date() and full.hour >= 6
+
+
+def recovery_window(local):
+    # The existing 06:30 full run gets first priority. No light dispatch before 09:00.
+    return (6, 35) <= (local.hour, local.minute) < (9, 0)
+
+
+def check_tick(now, api=github):
+    """Use the existing tick to recover a missing daily run, never a failed run."""
+    receipt = check(now, api)
+    local = now.astimezone(DAILY_ZONE)
+    if receipt["status"] != "reserved" or not recovery_window(local):
+        return receipt
+    slot = local.replace(hour=6, minute=30, second=0, microsecond=0)
+    for workflow in (FULL, LIGHT):
+        runs = api(f"actions/workflows/{workflow}/runs?branch=main&per_page=20")["workflow_runs"]
+        if not isinstance(runs, list) or not runs:
+            raise ValueError("missing workflow history")
+        for run in runs:
+            if run["status"] != "completed":
+                return {"status": "in-flight", "workflow": workflow, "runId": run.get("id")}
+            if workflow == FULL and timestamp(run["created_at"], now) >= slot:
+                # Even a failed or cancelled request consumes the recovery attempt.
+                return {"status": "daily-attempt-seen", "runId": run.get("id")}
+    if full_done(api("contents/public/data/articles.json?ref=main"), now):
+        return {"status": "daily-complete"}
+    day = local.date().isoformat()
+    api(f"actions/workflows/{FULL}/dispatches",
+        payload={"ref": "main", "inputs": {"daily_recovery_date": day}})
+    return {"status": "daily-recovery-requested", "date": day}
+
+
+def daily_skip(snapshot, now, recovery_date):
+    """Recheck the daily slot under the writer lock, including a late native run."""
+    local = now.astimezone(DAILY_ZONE)
+    if recovery_date and (not recovery_window(local) or recovery_date != local.date().isoformat()):
+        return True
+    try:
+        return full_done(snapshot, now)
+    except (KeyError, TypeError, ValueError):
+        # A damaged clock must block recovery but not the regular full run that repairs it.
+        return bool(recovery_date)
+
 
 if __name__ == "__main__":
-    print(json.dumps(check(datetime.now(UTC))))
+    import argparse
+    import os
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--locked-daily", action="store_true")
+    args = parser.parse_args()
+    if args.locked_daily:
+        try:
+            snapshot = json.loads(Path("public/data/articles.json").read_bytes())
+        except (OSError, ValueError):
+            snapshot = {}
+        skip = daily_skip(snapshot, datetime.now(UTC), os.environ.get("DAILY_RECOVERY_DATE", ""))
+        print(json.dumps({"skipDailyCrawl": skip}))
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+            print(f"skip={str(skip).lower()}", file=handle)
+    else:
+        print(json.dumps(check_tick(datetime.now(UTC))))

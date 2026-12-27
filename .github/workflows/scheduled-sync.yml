@@ -122,6 +122,11 @@ on:
   - cron: "30 6 * * *"
     timezone: "Asia/Taipei"
   workflow_dispatch:
+    inputs:
+      daily_recovery_date:
+        description: Local date of a missing daily slot (existing backstop only)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -184,8 +189,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check the daily slot on locked main
+        id: daily-slot
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.daily_recovery_date != '')
+        env:
+          DAILY_RECOVERY_DATE: ${{ inputs.daily_recovery_date }}
+        run: python3 -I tools/public_refresh_backstop.py --locked-daily
       - name: Recheck live inputs and capture the locked main baseline
         id: locked-base
+        if: steps.daily-slot.outputs.skip != 'true'
         run: |
           set -euo pipefail
           FULL_REFRESH_BASE=$(git rev-parse HEAD)
