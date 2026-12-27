@@ -151,7 +151,7 @@ export default function PeoplePage() {
                 </div>
               </header>
 
-              <div className={styles.personTags}>
+              <div>
                 {person.sectors.slice(0, DIRECTORY_TAG_LIMIT).map((sector) => <i key={sector}>{sector}</i>)}
                 {person.concepts
                   .slice(0, Math.max(0, DIRECTORY_TAG_LIMIT - person.sectors.length))
@@ -173,7 +173,7 @@ export default function PeoplePage() {
                 </div>
               </section>
 
-              <small className={styles.personMeta}>
+              <small>
                 {research.priority.level} · 完整度 {research.coverage.score}% · {statusLabels[person.status]}
                 <br />{professionalProfileLabels[getProfessionalProfile(person.slug)?.status ?? "not_reviewed"]}
               </small>

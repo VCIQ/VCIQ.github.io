@@ -74,6 +74,8 @@ function routeMetrics(route, relativeHtml, overrides) {
   }
   if (htmlBytes > budget.maxHtmlBytes) {
     fail(`${route} HTML ${htmlBytes} bytes exceeds ${budget.maxHtmlBytes}`);
+  } else if (htmlBytes >= budget.maxHtmlBytes * 0.95) {
+    console.warn(`::warning title=HTML budget near limit::${route} has ${budget.maxHtmlBytes - htmlBytes} bytes left of ${budget.maxHtmlBytes}`);
   }
 
   return {

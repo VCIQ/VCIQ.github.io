@@ -527,6 +527,45 @@ class ManualTrackingTests(unittest.TestCase):
         self.assertEqual(intents["memberships"][0]["confidence"], "verified")
 
 
+    def test_explicit_institution_follow_reuses_target_across_tracks_and_aliases(self) -> None:
+        def follow(name, slug, origin):
+            self._run(
+                "--mode", "apply", "--kind", "company", "--name", name,
+                "--source-url", "https://example.com/investor",
+                "--tracks", slug, "--reasons", "个人研究兴趣", "--origin", origin,
+            )
+
+        follow("中科创星", "ai", "manual-confirmed")
+        follow("中科创星", "robotics", "manual")
+        follow("CASSTAR", "robotics", "manual")
+        before = self._read("intents")
+        follow("CASSTAR", "robotics", "manual")
+        self.assertEqual(before, self._read("intents"))
+        self.assertEqual([e["id"] for e in before["entities"]], ["institution:中科创星"])
+        self.assertEqual(sorted(m["trackId"] for m in before["memberships"]),
+                         ["track:ai", "track:robotics"])
+        for edge in before["memberships"]:
+            self.assertEqual(edge["manualDecision"]["entityId"], "institution:中科创星")
+            self.assertEqual(edge["state"], "active")
+
+    def test_institution_id_preserves_legacy_edges_and_rejects_conflicts(self) -> None:
+        req = {"kind": "company", "name": "中科创星", "origin": "manual"}
+        target = "institution:中科创星"
+        resolved = {"source": "institution-directory", "status": "resolved", "entityType": "company",
+                    "targetId": target, "confidence": "verified", "canonicalName": "中科创星"}
+        old = {"kind": "company", "id": "company-legacy", "name": "中科创星",
+               "resolutionSource": "institution-directory"}
+        graph = {"entities": [old], "memberships": [
+            {"entityId": old["id"], "identityResolution": resolved}
+        ]}
+        self.assertEqual(manual._institution_follow_id(graph, req, resolved), old["id"])
+        self.assertEqual(manual._institution_follow_id(graph, req, {**resolved, "status": "review"}), "")
+        self.assertEqual(manual._institution_follow_id(graph, {**req, "origin": "automatic"}, resolved), "")
+        self.assertFalse(manual._resolution_is_compatible(req, resolved))
+        graph["entities"].append({**old, "id": target})
+        with self.assertRaises(manual.ManualTrackingError):
+            manual._institution_follow_id(graph, req, resolved)
+
     def test_security_and_quality_guards_fail_closed(self) -> None:
         bad_cases = [
             ("technology", "OpenAI，Anthropic", "ai", "", "技术突破"),
