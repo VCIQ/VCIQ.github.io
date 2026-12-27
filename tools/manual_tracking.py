@@ -974,6 +974,43 @@ def _entity_id(
     return stable_id(f"{request['kind']}", identity)
 
 
+def _institution_follow_id(
+    intents: Mapping[str, Any], request: Mapping[str, Any], resolution: Mapping[str, Any]
+) -> str:
+    """Reuse a verified institution for an explicit follow, without approving a profile."""
+    if not (
+        follow_policy.explicit_request(request) and request["kind"] == "company"
+        and resolution.get("source") == "institution-directory"
+        and resolution.get("status") == "resolved" and resolution.get("entityType") == "company"
+        and resolution.get("confidence") == "verified"
+    ):
+        return ""
+    name = normalize_identity(resolution.get("canonicalName"))
+    target = clean(resolution.get("targetId"), 240)
+    if not name or target != f"institution:{name}":
+        raise ManualTrackingError("机构目录的名称和编号不一致，请复核后再提交。")
+    # Some existing, verified directory entries predate the institution ID
+    # namespace. Retain their scoped decisions instead of creating siblings.
+    matches = set()
+    for row in intents["entities"]:
+        key = row.get("id")
+        same = row.get("kind") == "company" and normalize_identity(row.get("name")) == name
+        if key == target:
+            if not same:
+                raise ManualTrackingError("已登记机构编号与当前身份冲突，请复核。")
+            matches.add(target)
+        elif same and row.get("resolutionSource") == "institution-directory" and key:
+            links = [m for m in intents["memberships"] if m.get("entityId") == key]
+            if not links or not all(
+                (m.get("identityResolution") or {}).get("targetId") == target for m in links
+            ):
+                raise ManualTrackingError("机构的历史关联与目录编号不一致，请复核。")
+            matches.add(key)
+    if len(matches) > 1:
+        raise ManualTrackingError("同一机构存在多个追踪编号，请先核实关联。")
+    return next(iter(matches), target)
+
+
 def _same_entity_identity(entity: Mapping[str, Any], request: Mapping[str, Any]) -> bool:
     if clean(entity.get("kind"), 30) != request["kind"]:
         return False
@@ -1691,7 +1728,9 @@ def apply_request(
         # Retain the chosen object as a provisional identity; never merge the
         # user's decision into a conflicting canonical person/company record.
         identity_resolution = {**resolution, "targetId": "", "canonicalName": request["name"]}
-    entity_id = _entity_id(request, identity_resolution)
+    entity_id = _institution_follow_id(intents, request, machine_resolution) or _entity_id(
+        request, identity_resolution
+    )
     migration_changed = _migrate_provisional_entity(intents, request, entity_id)
     entity_id, entity_changed = _upsert_entity(
         intents, request, identity_resolution, entity_id, actor, now, state

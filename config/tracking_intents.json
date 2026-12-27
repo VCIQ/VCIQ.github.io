@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T01:07:43+00:00",
+  "updatedAt": "2026-12-27T14:37:59+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -14133,7 +14133,9 @@
       "kind": "company",
       "name": "中科创星",
       "aliases": [],
-      "keywords": [],
+      "keywords": [
+        "中科创星"
+      ],
       "state": "active",
       "resolutionSource": "human-decision",
       "resolutionStatus": "resolved",
@@ -25963,20 +25965,6 @@
       ],
       "state": "active",
       "resolutionSource": "authenticated-manual-intent",
-      "resolutionStatus": "resolved",
-      "createdAt": "2026-12-25T00:53:59+00:00",
-      "createdBy": "VCIQ"
-    },
-    {
-      "id": "company-3b7938a5b42b64778800",
-      "kind": "company",
-      "name": "中科创星",
-      "aliases": [],
-      "keywords": [
-        "中科创星"
-      ],
-      "state": "active",
-      "resolutionSource": "institution-directory",
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-25T00:53:59+00:00",
       "createdBy": "VCIQ"
@@ -111840,6 +111828,17 @@
             "个人研究兴趣"
           ],
           "note": "赛道关注对象管理器:批量人工确认自动扩展为持续关注(科创资本)"
+        },
+        {
+          "id": "origin-59de29b538530e5be2de",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-25T00:53:59+00:00",
+          "evidenceUrl": "https://www.iyiou.com/news/202612241150301",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充公司对象;来源文章:曜智光科一年内完成两轮 融资 ,累计数千万元"
         }
       ],
       "manualDecision": {
@@ -111866,7 +111865,23 @@
         "decisionKey": "中科创星",
         "reclassified": false
       },
-      "executionState": "applied"
+      "executionState": "applied",
+      "mergedManualDecisions": [
+        {
+          "originalMembershipId": "membership-3b7d94d2b7992cd3aa3e",
+          "decision": {
+            "version": 1,
+            "id": "follow-1d112f281f157b883164ad2d",
+            "status": "approved",
+            "actor": "VCIQ",
+            "at": "2026-12-25T00:53:59+00:00",
+            "trackId": "track:innovation-capital",
+            "entityId": "company-3b7938a5b42b64778800",
+            "requestedName": "中科创星",
+            "kind": "company"
+          }
+        }
+      ]
     },
     {
       "id": "membership-7fd9e3f2fdc26ac24688",
@@ -160300,9 +160315,9 @@
       "executionState": "applied"
     },
     {
-      "id": "membership-be817740b6d6cdf25339",
+      "id": "membership-e25b3ca6b52fd54273f1",
       "trackId": "track:ai",
-      "entityId": "company-3b7938a5b42b64778800",
+      "entityId": "institution:中科创星",
       "role": "actor",
       "state": "active",
       "pinned": true,
@@ -160327,9 +160342,10 @@
         "actor": "VCIQ",
         "at": "2026-12-25T00:53:59+00:00",
         "trackId": "track:ai",
-        "entityId": "company-3b7938a5b42b64778800",
+        "entityId": "institution:中科创星",
         "requestedName": "中科创星",
-        "kind": "company"
+        "kind": "company",
+        "originalEntityId": "company-3b7938a5b42b64778800"
       },
       "identityState": "complete",
       "identityResolution": {
@@ -160347,9 +160363,9 @@
       "executionState": "applied"
     },
     {
-      "id": "membership-5cf8a78737c97db116a2",
+      "id": "membership-9c79c9ba862162f35fa6",
       "trackId": "track:materials",
-      "entityId": "company-3b7938a5b42b64778800",
+      "entityId": "institution:中科创星",
       "role": "actor",
       "state": "active",
       "pinned": true,
@@ -160374,56 +160390,10 @@
         "actor": "VCIQ",
         "at": "2026-12-25T00:53:59+00:00",
         "trackId": "track:materials",
-        "entityId": "company-3b7938a5b42b64778800",
+        "entityId": "institution:中科创星",
         "requestedName": "中科创星",
-        "kind": "company"
-      },
-      "identityState": "complete",
-      "identityResolution": {
-        "status": "resolved",
-        "requestedType": "company",
-        "entityType": "company",
-        "canonicalName": "中科创星",
-        "targetId": "institution:中科创星",
-        "confidence": "verified",
-        "source": "institution-directory",
-        "reason": "名称唯一命中已核验投资机构目录；仅解析机构身份，不代表公司档案发布。",
-        "decisionKey": "中科创星",
-        "reclassified": false
-      },
-      "executionState": "applied"
-    },
-    {
-      "id": "membership-3b7d94d2b7992cd3aa3e",
-      "trackId": "track:innovation-capital",
-      "entityId": "company-3b7938a5b42b64778800",
-      "role": "actor",
-      "state": "active",
-      "pinned": true,
-      "confidence": "verified",
-      "origins": [
-        {
-          "id": "origin-59de29b538530e5be2de",
-          "origin": "manual",
-          "actor": "VCIQ",
-          "at": "2026-12-25T00:53:59+00:00",
-          "evidenceUrl": "https://www.iyiou.com/news/202612241150301",
-          "reasons": [
-            "个人研究兴趣"
-          ],
-          "note": "人工补充公司对象;来源文章:曜智光科一年内完成两轮 融资 ,累计数千万元"
-        }
-      ],
-      "manualDecision": {
-        "version": 1,
-        "id": "follow-1d112f281f157b883164ad2d",
-        "status": "approved",
-        "actor": "VCIQ",
-        "at": "2026-12-25T00:53:59+00:00",
-        "trackId": "track:innovation-capital",
-        "entityId": "company-3b7938a5b42b64778800",
-        "requestedName": "中科创星",
-        "kind": "company"
+        "kind": "company",
+        "originalEntityId": "company-3b7938a5b42b64778800"
       },
       "identityState": "complete",
       "identityResolution": {
