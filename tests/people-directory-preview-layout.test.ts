@@ -29,3 +29,11 @@ test("people directory scopes identity styles without a repeated card class", ()
   assert.match(styles, /\.personLead > div:last-child h2 \{/);
   assert.match(styles, /\.personLead > div:last-child span \{/);
 });
+
+test("sector tags and profile metadata use direct children without repeated class names", () => {
+  assert.doesNotMatch(page, /styles\.(?:personTags|personMeta)/);
+  assert.match(styles, /:global\(\.people-grid > a > div > i\)/);
+  assert.match(styles, /:global\(\.people-grid > a > small\)/);
+  assert.match(page, /<div>\s*\{person\.sectors\.slice/);
+  assert.match(page, /<small>\s*\{research\.priority\.level\}/);
+});

@@ -195,7 +195,8 @@
   white-space: nowrap;
 }
 
-.personTags {
+/* Select only direct card children, leaving nested identity and research rows alone. */
+.body :global(.people-grid > a > div) {
   display: flex;
   min-height: 16px;
   flex-wrap: nowrap !important;
@@ -204,7 +205,7 @@
   margin: 7px 0 6px;
 }
 
-.body :global(.people-grid) .personTags i {
+.body :global(.people-grid > a > div > i) {
   flex: 0 0 auto;
   max-width: 150px;
   overflow: hidden;
@@ -256,7 +257,7 @@
   -webkit-line-clamp: 2;
 }
 
-.personMeta {
+.body :global(.people-grid > a > small) {
   overflow: hidden;
   margin-top: auto !important;
   padding-top: 7px;
