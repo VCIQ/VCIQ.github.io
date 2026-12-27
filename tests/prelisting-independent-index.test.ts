@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { articleCompany, configuredPrelistingCompanies } from "../lib/prelisting-collection-summary";
+import { readIndexCoverage } from "../lib/prelisting-collection-summary-loader";
 import { readIndependentRows, rawIndependentIndexIsCurrent } from "../lib/prelisting-independent-index";
 import { governanceSha256 } from "../lib/prelisting-index-governance";
 
@@ -87,4 +88,28 @@ test("raw static export rejects stale versions and even partially expired indexe
   assert.equal(valid(today, bytes, "0".repeat(64)), false);
   assert.equal(valid(today, bytes, governance, Buffer.from("invalid")), false);
   assert.equal(valid(today, bytes, governance, index(bytes, [])), true);
+});
+
+test("the collection report counts each indexed company once and keeps the snapshot separate", () => {
+  const other = companies[1];
+  const first = event("kept");
+  const bytes = snapshot([first]);
+  const extra = event("off-snapshot", { company: other.company, companySlug: other.companySlug });
+  const rows = [row(first, "snapshot"), row(event("another")), {
+    company: other.company, trackSlug: other.trackSlug, origin: "capacity", article: extra,
+  }];
+  const readFile = (data: Uint8Array) => (path: string) => path === "public/data/prelisting_independent_index.json"
+    ? data : readFileSync(new URL(`../${path}`, import.meta.url));
+  const coverage = readIndexCoverage(bytes, companies, today, readFile(index(bytes, rows)));
+  assert.equal(coverage?.counts.size, 2);
+  assert.equal(coverage?.counts.get(target.company), 2);
+  assert.equal(coverage?.counts.get(other.company), 1);
+  assert.equal(coverage?.articleCount, 3);
+  assert.equal(JSON.parse(bytes.toString()).articleCount, 1);
+  assert.equal(readIndexCoverage(bytes, companies, today, readFile(index(bytes, [])))?.articleCount, 0);
+  assert.equal(readIndexCoverage(bytes, companies, today, readFile(index(bytes, rows, { governanceSha256: "0".repeat(64) }))), null);
+  assert.equal(readIndexCoverage(snapshot([]), companies, today, readFile(index(bytes, rows))), null);
+  assert.equal(readIndexCoverage(bytes, companies, today, () => { throw new Error("missing"); }), null);
+  const old = row(event("older", { publishedAt: "2026-11-02" }));
+  assert.equal(readIndexCoverage(bytes, companies, "2026-12-18", readFile(index(bytes, [old])))?.counts.size, 0);
 });
