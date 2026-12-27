@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { PrelistingCoverageStrip } from "@/components/prelisting-coverage-strip";
+import { loadPrelistingCollectionSummary } from "@/lib/prelisting-collection-summary-loader";
+import { projectPrelistingCoverage } from "@/lib/prelisting-coverage-projection";
 import { Activity, GitBranch, Landmark, Network, Search, ShieldCheck } from "lucide-react";
 
 import {
@@ -46,6 +49,7 @@ function iconFor(type: InnovationResearchTask["taskType"]) {
 
 export default function InnovationCapitalResearchPanel() {
   const model = buildInnovationCapitalResearchModel();
+  const coverage = projectPrelistingCoverage(loadPrelistingCollectionSummary());
   const memory = rawInnovationCapitalThesisMemory as unknown as InnovationCapitalThesisMemory;
   const currentMemory = new Map(
     currentInnovationCapitalThesisObservations(memory).map((item) => [item.hypothesisId, item]),
@@ -83,6 +87,8 @@ export default function InnovationCapitalResearchPanel() {
         <article><strong>{model.institutionCount}</strong><span>相关资本机构</span></article>
         <article><strong>{model.unknownRouteCount}</strong><span>A股板块未公开确认</span></article>
       </div>
+
+      <PrelistingCoverageStrip coverage={coverage} />
 
       <div className={styles.layout}>
         <div>

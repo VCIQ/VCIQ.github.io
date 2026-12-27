@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SourceArticleLink } from "@/components/source-article-link";
 import { collectionCountLabel, type CollectionCount, type PrelistingCollectionRow, type QualityReasonCounts } from "@/lib/prelisting-collection-summary";
 import { loadPrelistingCollectionSummary, type CollectionReport } from "@/lib/prelisting-collection-summary-loader";
+import { projectPrelistingCoverage } from "@/lib/prelisting-coverage-projection";
 import styles from "./prelisting-collection-summary.module.css";
 
 function SnapshotTime({ value }: { value: string | null }) {
@@ -53,6 +54,7 @@ function CompanyHistory({ row }: { row: PrelistingCollectionRow }) {
 
 export function PrelistingCollectionSummary({ summary = loadPrelistingCollectionSummary() }: { summary?: CollectionReport } = {}) {
   const index = summary.indexCoverage;
+  const coverage = projectPrelistingCoverage(summary);
   return <section className={styles.section} id="prelisting-collection-summary" aria-labelledby="prelisting-collection-heading">
     <div className={styles.heading}>
       <div><span>COLLECTION &amp; PUBLICATION</span><h2 id="prelisting-collection-heading">42家逐企业采集进度</h2></div>
@@ -64,6 +66,7 @@ export function PrelistingCollectionSummary({ summary = loadPrelistingCollection
       <div><dt>45 天索引覆盖</dt><dd>{index ? <>{index.counts.size}<small> / 42 家 · {index.articleCount} 篇</small></> : "待核验"}</dd></div>
       <div><dt>主快照有文章</dt><dd>{summary.retainedCompanyCount ?? "待核验"}<small> / 42</small></dd></div>
       <div><dt>网页已逐企业核验</dt><dd>{summary.verifiedCompanyPages || "待核验"}{summary.verifiedCompanyPages > 0 && <small> / 42</small>}</dd></div>
+      <div><dt>本轮最终保留覆盖</dt><dd>{coverage.currentRunLabel}</dd></div>
     </dl>
     <div className={styles.timestamps}>
       <span>当前快照<SnapshotTime value={summary.snapshotGeneratedAt} /></span>

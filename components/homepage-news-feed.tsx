@@ -19,6 +19,8 @@ import { EVIDENCE, VIEWS, evidenceLabel, linkedEvidence, matchesInnovationView, 
   selection, trackedArticleCompanies } from "@/lib/innovation-reader";
 import type { recentInnovationNodes } from "@/lib/innovation-recent-nodes";
 import type { PrelistingCompany } from "@/lib/prelisting-collection-summary";
+import type { PrelistingCoverageProjection } from "@/lib/prelisting-coverage-projection";
+import { PrelistingCoverageStrip } from "@/components/prelisting-coverage-strip";
 import { admitHomepageEvents } from "@/lib/homepage-publication-quality";
 import { EventQualityIndicator } from "@/components/event-quality-indicator";
 import { SourceArticleLink } from "@/components/source-article-link";
@@ -207,6 +209,7 @@ const CHINA_CLOCK_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
 
 export type HomepageFeedBootstrap = {
   prelistingCompanies?: PrelistingCompany[];
+  prelistingCoverage?: PrelistingCoverageProjection;
   recentNodes?: ReturnType<typeof recentInnovationNodes>;
   trackedSectorAliases: string[];
   todayArticleCount: number;
@@ -933,6 +936,7 @@ export function HomepageNewsFeed({
             onClick={() => updateReader({ view: label === VIEWS[0] ? "" : label })}>{label}</button>)}
           <Link href="/innovation-capital/#prelisting-collection-summary">42 家档案 →</Link>
         </nav>
+        {bootstrap.prelistingCoverage && <PrelistingCoverageStrip coverage={bootstrap.prelistingCoverage} />}
         {normalizedQuery ? <div className={styles.searchHandoff}>
           <span>当前仅筛选科创动态</span>
           <Link href={searchHref(query)} prefetch={false}>全站查找「{query.trim()}」的相关资料 →</Link>
