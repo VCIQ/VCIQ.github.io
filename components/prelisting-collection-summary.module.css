@@ -3,7 +3,7 @@
 .heading > div > span { display: block; margin-bottom: 7px; color: var(--muted-foreground, #667085); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
 .heading h2 { margin: 0; font-size: clamp(1.45rem, 2vw, 2rem); }
 .heading p { max-width: 620px; margin: 0; color: var(--muted-foreground, #667085); font-size: .9rem; line-height: 1.7; }
-.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
 .metrics > div { padding: 16px; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; background: var(--card, #fff); }
 .metrics dt { color: var(--muted-foreground, #667085); font-size: .8rem; }
 .metrics dd { margin: 8px 0 0; font-size: 1.6rem; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -16,7 +16,7 @@
 .notice { margin: 12px 0 16px; padding: 12px 14px; border-left: 3px solid var(--accent, #2c7365); background: var(--surface-2, #f6f8fa); font-size: .84rem; line-height: 1.8; }
 .tableScroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
 .tableScroll:focus-visible { outline: 2px solid var(--accent, #2c7365); outline-offset: 3px; }
-.table { width: 100%; min-width: 1320px; border-collapse: separate; border-spacing: 0; font-size: .83rem; }
+.table { width: 100%; min-width: 1410px; border-collapse: separate; border-spacing: 0; font-size: .83rem; }
 .table caption { padding: 12px 16px; text-align: left; color: var(--muted-foreground, #667085); background: var(--surface-2, #f6f8fa); font-size: .77rem; }
 .table th, .table td { padding: 13px 16px; border-bottom: 1px solid var(--border, #e5e7eb); vertical-align: middle; }
 .table thead th { text-align: right; white-space: nowrap; color: var(--muted-foreground, #667085); background: var(--surface-2, #f6f8fa); font-size: .76rem; font-weight: 600; }
@@ -33,6 +33,7 @@
 .history a:focus-visible, .history summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .company small, .status small { display: block; margin-top: 6px; color: var(--muted-foreground, #667085); font-size: .7rem; font-weight: 400; line-height: 1.6; }
 .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.number a { color: var(--accent, #2c7365); text-underline-offset: 3px; }
 .unknown { color: var(--muted-foreground, #667085); font-size: .76rem; font-weight: 400; }
 .quality { min-width: 206px; text-align: right; font-variant-numeric: tabular-nums; }
 .quality small { display: block; margin-top: 4px; color: var(--muted-foreground, #667085); font-size: .7rem; line-height: 1.5; white-space: nowrap; }
@@ -41,7 +42,11 @@
 .observed { color: var(--accent, #2c7365); }
 .notes { margin-top: 14px; color: var(--muted-foreground, #667085); font-size: .78rem; line-height: 1.8; }
 .notes p { margin: 6px 0; }
+@media (max-width: 1020px) {
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
+  .metrics > div:nth-child(3) { grid-column: 1 / -1; }
   .heading { align-items: start; flex-direction: column; gap: 12px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .metrics > div { padding: 13px; }
