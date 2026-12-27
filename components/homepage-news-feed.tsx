@@ -385,7 +385,7 @@ export function HomepageNewsFeed({
   const params = new URLSearchParams(innovation ? search : "");
   const view = selection(VIEWS, params.get("view"));
   const evidence = selection(EVIDENCE, params.get("evidence"));
-  const { articles: archiveArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
+  const { articles: archiveArticles, sourceArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
     = useArticles(initialPayload, { enabled: innovation ? true : undefined });
   const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
   const readyToRestore = (isLive || isError) && !reviewedRss.loading;
@@ -433,6 +433,11 @@ export function HomepageNewsFeed({
   ) ?? [], [projectWebsiteRss, archiveArticles, wechatRssArticles, rssTracks, clockMs, archiveGeneratedAt]);
   const websiteRssIds = useMemo(() => new Set(websiteRssArticles.map(item => item.id)), [websiteRssArticles]);
   const rssArticles = useMemo(() => [...wechatRssArticles, ...websiteRssArticles], [wechatRssArticles, websiteRssArticles]);
+  const businessRssArticles = useMemo(() => channel === "business" ? excludeDisplayedHomepageEvents([
+    ...admitHomepageEvents(reviewedRss.businessItems.map(rssChannelItemToArticle)),
+    ...websiteRssArticles.filter(isBusinessRssArticle),
+  ], sourceArticles.filter(item => item.qualityStatus === "低可信")) : [],
+  [channel, reviewedRss.businessItems, websiteRssArticles, sourceArticles]);
   const rssTotal = reviewedRss.snapshot.totalCount + websiteRssArticles.length;
   const [expandedReasonKey, setExpandedReasonKey] = useState<string | null>(null);
   const [dismissedNotice, setDismissedNotice] = useState<DismissedNotice | null>(null);
@@ -516,16 +521,16 @@ export function HomepageNewsFeed({
   }, [channel, businessArchive]);
   const businessArchiveArticles = useMemo(() => channel === "business" && businessArchive
     ? excludeDisplayedHomepageEvents(
-      businessArchive.projectBusinessArchiveWithRetention(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt)),
-      rssArticles,
-    ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, rssArticles]);
+      businessArchive.projectBusinessArchiveWithRetention(trustedArticles, rssTracks, clockMs ?? Date.parse(archiveGeneratedAt), sourceArticles),
+      businessRssArticles,
+    ) : [], [channel, businessArchive, trustedArticles, rssTracks, clockMs, archiveGeneratedAt, sourceArticles, businessRssArticles]);
   const businessArchiveIds = useMemo(() => new Set(businessArchiveArticles.map(item => item.id)), [businessArchiveArticles]);
   const approvedWebsiteResearchArticles = useMemo(() => channel === "business"
     ? projectApprovedWebsiteResearch({
-      existing: [...archiveArticles, ...rssArticles, ...businessArchiveArticles],
+      existing: [...archiveArticles, ...rssArticles, ...businessRssArticles, ...businessArchiveArticles],
       enabledTracks: rssTracks,
       nowMs: clockMs ?? Date.parse(archiveGeneratedAt),
-    }) : [], [channel, archiveArticles, rssArticles, businessArchiveArticles, rssTracks, clockMs, archiveGeneratedAt]);
+    }) : [], [channel, archiveArticles, rssArticles, businessRssArticles, businessArchiveArticles, rssTracks, clockMs, archiveGeneratedAt]);
   // The prior signed deployment remains fail-closed after its deadline. Keep
   // its reader for historical compatibility, but never use it to authorize the
   // independently reviewed static links above.
@@ -534,11 +539,12 @@ export function HomepageNewsFeed({
     ...approvedWebsiteResearchArticles,
     ...excludeDisplayedHomepageEvents(
       signedWebsiteResearch.map(x => x.event),
-      [...archiveArticles, ...rssArticles, ...businessArchiveArticles, ...approvedWebsiteResearchArticles],
+      [...archiveArticles, ...rssArticles, ...businessRssArticles, ...businessArchiveArticles, ...approvedWebsiteResearchArticles],
     ),
-  ], [approvedWebsiteResearchArticles, signedWebsiteResearch, archiveArticles, rssArticles, businessArchiveArticles]);
+  ], [approvedWebsiteResearchArticles, signedWebsiteResearch, archiveArticles, rssArticles, businessRssArticles, businessArchiveArticles]);
   const websiteResearchIds = useMemo(() => new Set(websiteResearchArticles.map(x=>x.id)), [websiteResearchArticles]);
-  const businessArticles = useMemo(() => [...rssArticles,...businessArchiveArticles,...websiteResearchArticles], [rssArticles,businessArchiveArticles,websiteResearchArticles]);
+  const businessArticles = useMemo(() => [...businessRssArticles, ...businessArchiveArticles, ...websiteResearchArticles],
+    [businessRssArticles, businessArchiveArticles, websiteResearchArticles]);
   const liveLatestPublishedAt = useMemo(
     () =>
       activeArticles.reduce(
@@ -911,7 +917,7 @@ export function HomepageNewsFeed({
 
       {channel === "business" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
-          <span>商业 RSS · 已加载 {rssArticles.filter(isBusinessRssArticle).length} 篇</span>
+          <span>商业 RSS · 已加载 {businessRssArticles.length} 篇</span>
           {businessArchive ? <span>正式档案经营分析 · {businessArchiveArticles.length} 篇</span>
             : <span>{businessLoadFailed ? "经营分析加载失败，请刷新重试" : "正在加载经营分析…"}</span>}
           {websiteResearchArticles.length > 0 ? <span>官网研究原文链接 {websiteResearchArticles.length} 篇</span> : null}

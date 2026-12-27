@@ -6,7 +6,7 @@ export const REVIEWED_RSS_MAX_ITEMS = 500;
 export const REVIEWED_RSS_MAX_BYTES = 2 * 1024 * 1024;
 export const REVIEWED_RSS_BOOTSTRAP_LIMIT = 24;
 const TRACKS = new Set(["AI / AGI", "机器人", "半导体", "AI网络通信", "风险投资", "金融科技",
-  "量子计算", "生物科技", "新能源", "商业航天", "跨赛道精选"]);
+  "量子计算", "生物科技", "新能源", "商业航天", "跨赛道精选", "商业"]);
 const EVENTS = new Set(["", "Product", "Technology", "Research", "Funding", "M&A", "IPO",
   "Policy", "Personnel", "Partnership", "Production", "Order", "Market"]);
 const ITEM_KEYS = ["id", "revision", "title", "summary", "href", "source", "publishedAt", "track", "eventType", "innovation"];

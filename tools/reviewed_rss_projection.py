@@ -10,7 +10,7 @@ import json
 import os
 import re
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, quote_plus, urlsplit
@@ -21,7 +21,7 @@ MAX_TOMBSTONES = 5000
 MAX_BYTES = 2 * 1024 * 1024
 MAX_CHANGE_BYTES = 16 * 1024
 TRACKS = {"AI / AGI", "机器人", "半导体", "AI网络通信", "风险投资", "金融科技",
-          "量子计算", "生物科技", "新能源", "商业航天", "跨赛道精选"}
+          "量子计算", "生物科技", "新能源", "商业航天", "跨赛道精选", "商业"}
 EVENT_TYPES = {"", "Product", "Technology", "Research", "Funding", "M&A", "IPO",
                "Policy", "Personnel", "Partnership", "Production", "Order", "Market"}
 ROOT_KEYS = {"schemaVersion", "source", "generatedAt", "contentHash", "items", "tombstones"}
@@ -135,6 +135,8 @@ def normalize_item(value: Any, *, published: bool = False, allowed_tracks: set[s
     event_type = public_text(value["eventType"], 40, empty=True)
     if track not in (TRACKS if allowed_tracks is None else allowed_tracks) or event_type not in EVENT_TYPES or type(value["innovation"]) is not bool:
         raise ValueError("RSS editorial track, eventType or innovation selection is invalid")
+    if track == "商业" and value["innovation"]:
+        raise ValueError("Business-only RSS must not be marked as innovation")
     item = {
         "id": item_id(href), "title": public_text(value["title"], 240),
         "summary": public_text(value["summary"], 700, empty=True), "href": href,
@@ -222,10 +224,18 @@ def apply_change(current: Any, change: Any, expected_item_hash: str, *, now: dat
     result = current
     changed_item = existing if existing is not None else tombstone
     if not unchanged:
+        clock = now or datetime.now(timezone.utc)
         items = [item for item in current["items"] if item["href"] != href]
         tombstones = [row for row in current["tombstones"] if row["id"] != identity]
         revision = valid_revision((previous["revision"] if previous is not None else 0) + 1)
         if requested is not None:
+            if requested["track"] == "商业":
+                published_at = datetime.fromisoformat(requested["publishedAt"].replace("Z", "+00:00"))
+                if existing is not None and existing["track"] == "商业":
+                    if requested["publishedAt"] != existing["publishedAt"]:
+                        raise ValueError("An archived Business article must preserve its original publication time")
+                elif not timedelta(0) <= clock - published_at <= timedelta(days=7):
+                    raise ValueError("New Business articles must have been published within the last seven days")
             changed_item = {**requested, "revision": revision}
             items.append(changed_item)
         else:
@@ -233,7 +243,6 @@ def apply_change(current: Any, change: Any, expected_item_hash: str, *, now: dat
             tombstones.append(changed_item)
         items.sort(key=lambda item: (item["publishedAt"], item["id"]), reverse=True)
         tombstones.sort(key=lambda row: row["id"])
-        clock = now or datetime.now(timezone.utc)
         result = validate_feed({
             "schemaVersion": 1, "source": SOURCE,
             "generatedAt": clock.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),

@@ -26,7 +26,8 @@ export type ReviewedBusinessArchiveRecord = Readonly<{
 
 // Exact canonical rows copied from the formal snapshot admitted by PR #884.
 // This bounded index is only a capacity-loss fallback. The business projection
-// still owns the seven-day, identity, evidence, quality and duplicate gates.
+// owns admission, identity, evidence, quality and duplicate checks. To
+// withdraw a row, remove its approval from the business projection registry.
 // No publisher text, score, date or attribution is rewritten here.
 export const REVIEWED_BUSINESS_ARCHIVE = Object.freeze([
   Object.freeze({
