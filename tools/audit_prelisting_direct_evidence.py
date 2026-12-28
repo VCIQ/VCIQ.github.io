@@ -749,8 +749,11 @@ def weaver_plx_fields(html):
         return empty
     title, stamp, raw = match.groups()
     detail = re.sub(r"\s+", "", unescape(re.sub(r"<[^>]+>", "", raw)))
-    if (page.texts("title") != (title,) or page.unique_meta("og:title") != title
-            or article.get("headline") != title or article.get("datePublished") != stamp
+    # The supplier added a fixed site-title suffix and a midnight +08:00 timestamp.
+    # Keep the exact visible title/date, identity, URL, publisher and approved body digest.
+    if (page.texts("title") not in ((title,), (title + "_泛微官网",))
+            or page.unique_meta("og:title") != title or article.get("headline") != title
+            or article.get("datePublished") not in (stamp, stamp + "T00:00:00+08:00")
             or hashlib.sha256(detail.encode()).hexdigest() != WEAVER_BODY_SHA256):
         return empty
     return title, valid_date(stamp), detail
