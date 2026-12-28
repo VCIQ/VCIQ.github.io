@@ -22,7 +22,7 @@ from . import audit_prelisting_direct_expanded as e
 SITES = {
     "mw": ("劢微机器人", "https://www.mw-robot.com/news"),
     "bx": ("邦芯半导体", "https://www.bxsemi.com/news/"),
-    "thor": ("速显微", "https://www.thorsianway.com/about/news/1"),
+    "thor": ("速显微", "https://www.thorsianway.com/about/company"),
     "qh": ("青禾晶元", "https://www.isabersgroup.com/info-430"),
 }
 WINDOW = e.WINDOW
@@ -113,8 +113,12 @@ def listing_anchor(kind, node):
     if kind == "qh":
         return (node.parent is not None and node.parent.tag == "dd"
                 and node.under("tex") and (node.under("innew") or node.under("newlist")))
-    return ("_page__news_item__1H2z7" in node.classes
-            and node.under("_page__news_content__2JB1z"))
+    return (("_page__news_item__1H2z7" in node.classes
+             and node.under("_page__news_content__2JB1z"))
+            or (node.under("company_newsSection__2Yl23")
+                and (("company_newsRowCard__xckJS" in node.classes
+                      and node.under("company_newsList__5aFUs"))
+                     or "company_featuredNewsCard__xBzvn" in node.classes)))
 
 
 def discover(kind, html, as_of):
@@ -161,6 +165,9 @@ def extract(kind, html):
         bodies = s(page, cls="entry-content", under="article-inner")
     elif kind == "thor":
         titles = s(page, tag="h3", cls="_id__title__2USLj", under="_id__details_main__1T892")
+        titles += [n for n in s(page, tag="h1", cls="_id__title__2USLj",
+                                under="_id__details_main__1T892")
+                   if n.under("_id__article_head__ePnyN")]
         days = s(page, cls="_id__time__7w2ez", under="_id__details_main__1T892")
         bodies = s(page, cls="_id__text__3qBLJ", under="_id__details_main__1T892")
     else:
@@ -283,6 +290,36 @@ class Tests(unittest.TestCase):
                 ' href="/about/news_detail/69fab1eda723c74c0dfec468">2026-11-22 活动</a></div>')
         rows, _, _ = discover("thor", html, self.day)
         self.assertIsNone(rows[0]["indexDate"])
+
+    def test_thor_company_news_listing_scope(self):
+        a = "/about/news_detail/6b1b9d3183060ee6873ef33c"
+        b = "/about/news_detail/6b1b9d0783060ee6873ef128"
+        c = "/about/news_detail/6b1b9d3083060ee6873ef327"
+        html = (f'<a class="company_newsRowCard__xckJS" href="{c}">外部推荐</a>'
+                '<section class="company_newsSection__2Yl23">'
+                f'<a class="company_featuredNewsCard__xBzvn" href="{b}">2026.07</a>'
+                '<div class="company_newsList__5aFUs">'
+                f'<a class="company_newsRowCard__xckJS" href="{a}">2026年11月</a>'
+                f'<a class="company_newsRowCard__xckJS" href="{c}?x=1">错误路径</a>'
+                f'<a href="{c}">非新闻卡片</a></div></section>')
+        rows, stats, _ = discover("thor", html, self.day)
+        self.assertEqual({r["url"] for r in rows}, {scoped_url("thor", a), scoped_url("thor", b)})
+        self.assertEqual(stats["indexDateMissing"], 2)
+
+    def test_thor_new_detail_heading_and_exact_date(self):
+        url = scoped_url("thor", "/about/news_detail/6b1b9d3083060ee6873ef327")
+        html = ('<div class="_id__details_main__1T892"><div class="_id__article_head__ePnyN">'
+                '<h1 class="_id__title__2USLj">速显微动态</h1>'
+                '<div class="_id__time__7w2ez">2026/11/05</div></div>'
+                '<div class="_id__text__3qBLJ">' + "速显微技术发展。" * 20 + '</div></div>')
+        row = {"url": url, "indexDate": None}
+        out = verify("thor", row, html, self.day)
+        self.assertEqual(out["publishedAt"], "2026-11-05")
+        self.assertEqual(out["status"], "review_candidate")
+        self.assertEqual(verify("thor", row, html, date(2026, 12, 28))["status"], "outside_window")
+        self.assertEqual(verify("thor", row, html.replace("_id__article_head__ePnyN", "other"), self.day)["reason"], "missing_or_ambiguous_title")
+        ambiguous = html.replace("</h1>", '</h1><h3 class="_id__title__2USLj">其他标题</h3>')
+        self.assertEqual(verify("thor", row, ambiguous, self.day)["reason"], "missing_or_ambiguous_title")
 
     def test_qh_card(self):
         html = ('<div class="newlist"><div class="tex"><dl><dt>2026-11-05</dt>'
