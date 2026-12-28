@@ -425,3 +425,33 @@ test("reviewed operating cases enforce attribution, evidence and precise or date
     assert.equal(row.summary, entry.parts.join(" … "));
   }
 });
+
+test("CMSWire operations interview keeps its reviewed identity and adds only an independent research question", () => {
+  const row = {
+    ...fixture,
+    id: "professional-media-cmswire-4dceef7e17d4b9b4",
+    sourceId: "professional-media-cmswire",
+    title: "Companies Keep Buying Martech Tools Their Operating Models Can't Support",
+    summary: "An interview with Brian Riback about broken handoffs.",
+    publishedAt: "2026-12-23",
+    source: {
+      ...fixture.source,
+      name: "CMSWire",
+      url: "https://www.cmswire.com/digital-marketing/companies-keep-buying-tools-their-operating-models-cant-support",
+    },
+  };
+  const project = (rows: typeof fixture[], clock = "2026-12-28T02:30:00Z") =>
+    projectBusinessArchive(rows, ["商业模式创新"], Date.parse(clock));
+  assert.deepEqual(project([row], "2026-12-24T11:59:59Z"), []);
+  assert.deepEqual(project([row, row]), []);
+  assert.deepEqual(project([{ ...row, source: { ...row.source, url: "https://example.com/other" } }]), []);
+  assert.deepEqual(project([{ ...row, qualityStatus: "低可信" } as typeof fixture]), []);
+  assert.equal(project([row])[0], row);
+  const shown = businessArchivePresentation(row, new Set([row.id]));
+  assert.equal(shown.author, "Dom Nicastro");
+  assert.equal(shown.item.publishedAt, row.publishedAt);
+  assert.equal(shown.item.source, row.source);
+  assert.equal(shown.item.importance, row.importance);
+  assert.match(shown.item.summary, /处理时长和返工率/u);
+  assert.equal(businessArchivePresentation(row, new Set()).item, row);
+});
