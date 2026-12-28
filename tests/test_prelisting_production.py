@@ -96,7 +96,16 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(gate.filter_publishable_articles([row])[1]["corroboration"], 1)
             self.assertEqual(direct.verify_reviewed_document(spec, fixture.replace("303", "304"),
                                                              date(2027, 1, 28))["status"], "review_candidate")
+            # Live supplier metadata variant: same exact article and approved body.
+            live_metadata = fixture.replace(f"<title>{title}</title>", f"<title>{title}_泛微官网</title>")
+            live_metadata = live_metadata.replace('"datePublished": "2026-12-14"',
+                                                  '"datePublished": "2026-12-14T00:00:00+08:00"')
+            self.assertEqual(direct.verify_reviewed_document(spec, live_metadata, day)["status"], "review_candidate")
             for change in (
+                live_metadata.replace("_泛微官网</title>", "_其他网站</title>"),
+                live_metadata.replace("T00:00:00+08:00", "T00:00:00+00:00"),
+                live_metadata.replace("2026-12-14T00:00:00+08:00", "2026-12-15T00:00:00+08:00"),
+                live_metadata.replace("测试内容", "已完成验收"),
                 fixture.replace("发布时间：2026-12-14", "发布时间：2026-12-15"),
                 fixture.replace('"2026-12-14"', '"2026-12-15"'),
                 fixture.replace('"2026-12-14"', '"2026-12-15", "datePublished": "2026-12-14"'),
