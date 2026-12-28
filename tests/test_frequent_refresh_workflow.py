@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+import json
+import shutil
+import subprocess
+import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -134,6 +139,54 @@ class FrequentRefreshWorkflowTests(unittest.TestCase):
         self.assertIn("-f publish_after_reconciliation=true", text)
         self.assertNotIn("gh workflow run pages.yml --ref main", text)
         self.assertIn("actions: write", text)
+
+    @unittest.skipUnless(all(shutil.which(command) for command in ("bash", "git", "jq")), "requires bash, git and jq")
+    def test_star_watchlist_dispatch_compares_only_published_crawl_inputs(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "star-market-investor-refresh.yml").read_text(encoding="utf-8")
+        retry = workflow.index("for attempt in 1 2 3; do")
+        amend = workflow.index("git commit --amend --no-edit", retry)
+        compare = workflow.index("            PREVIOUS_WATCHLIST=", amend)
+        push = workflow.index("            if git push origin HEAD:main; then", compare)
+        self.assertNotIn("git status --porcelain -- config/star_vc_watchlist.json", workflow)
+        self.assertIn("if: steps.data-update.outputs.watchlist_changed == 'true'", workflow)
+        shell = (
+            "set -euo pipefail\n"
+            "WATCHLIST_PATH=config/star_vc_watchlist.json\n"
+            + textwrap.dedent(workflow[compare:push])
+            + 'printf "%s\\n" "$WATCHLIST_CHANGED"\n'
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            watchlist = repo / "config" / "star_vc_watchlist.json"
+            watchlist.parent.mkdir()
+
+            def git(*args: str) -> None:
+                subprocess.run(
+                    ["git", "-c", "user.name=Workflow Test", "-c", "user.email=test@example.com", *args],
+                    cwd=repo, check=True, capture_output=True,
+                )
+
+            def commit(payload: dict) -> None:
+                watchlist.write_text(json.dumps(payload), encoding="utf-8")
+                git("add", "config/star_vc_watchlist.json")
+                git("commit", "--no-gpg-sign", "-qm", "watchlist")
+
+            def refresh_decision() -> str:
+                result = subprocess.run(["bash", "-c", shell], cwd=repo, check=True, capture_output=True, text=True)
+                return result.stdout.strip()
+
+            git("init", "-q")
+            commit({"generatedAt": "before", "companies": [{"slug": "example", "aliases": ["例子"]}]})
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            commit({"companies": [{"aliases": ["例子"], "slug": "example"}], "generatedAt": "after"})
+            self.assertEqual(refresh_decision(), "false")
+
+            commit({"generatedAt": "after", "companies": [{"slug": "example", "aliases": ["新别名"]}]})
+            self.assertEqual(refresh_decision(), "true")
+
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            self.assertEqual(refresh_decision(), "false")
 
 
 if __name__ == "__main__":

@@ -14,13 +14,12 @@ class P1RoundThreeSourceTests(unittest.TestCase):
     def test_bare_copyright_year_does_not_conflict_with_real_detail_date(self):
         spec = self.specs["amd"]
         url = "https://ir.amd.com/news-events/press-releases/detail/999/example"
-        # Exercise metadata parsing, not the passage of the freshness window.
         detail_date = (datetime.now(UTC).date() - timedelta(days=1)).isoformat()
-        copyright_year = detail_date[:4]
+        footer_year = detail_date[:4]
         body = (
             '<h1>AMD launches a new AI accelerator</h1>'
             f'<time datetime="{detail_date}T16:05:00">{detail_date}</time>'
-            f'<footer><time datetime="{copyright_year}">{copyright_year}</time> AMD</footer>'
+            f'<footer><time datetime="{footer_year}">{footer_year}</time> AMD</footer>'
         )
         article = c._article_from_page(spec, url, body)
         self.assertIsNotNone(article)

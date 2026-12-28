@@ -132,21 +132,17 @@ jobs:
           # innovation projection. This STAR writer does not own that artifact,
           # and leaving it dirty makes the following rebase fail.
           git restore -- public/data/innovation-capital-feed.json
+          WATCHLIST_PATH=config/star_vc_watchlist.json
           DATA_PATHS=(
             public/data/star_market_investors.json
-            config/star_vc_watchlist.json
+            "$WATCHLIST_PATH"
             public/data/data_lineage.json
             public/data/pipeline_health.json
           )
-          WATCHLIST_CHANGED=false
-          if [ -n "$(git status --porcelain -- config/star_vc_watchlist.json)" ]; then
-            WATCHLIST_CHANGED=true
-          fi
-          echo "watchlist_changed=$WATCHLIST_CHANGED" >> "$GITHUB_OUTPUT"
-
           git add "${DATA_PATHS[@]}"
           if git diff --cached --quiet; then
             echo "No STAR Market investor, VC watchlist or control-plane changes."
+            echo "watchlist_changed=false" >> "$GITHUB_OUTPUT"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -161,9 +157,6 @@ jobs:
             python tools/crawl_star_market_investors.py --check --require-companies
             python tools/review_star_market_investors.py --check
             node --import tsx scripts/build-star-vc-watchlist.ts
-            if [ -n "$(git status --porcelain -- config/star_vc_watchlist.json)" ]; then
-              WATCHLIST_CHANGED=true
-            fi
             python -m unittest \
               tests.test_star_market_investors \
               tests.test_star_market_prospectus_parser \
@@ -177,6 +170,14 @@ jobs:
             git add "${DATA_PATHS[@]}"
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
+            fi
+            # Compare the committed crawl inputs against the rebased remote baseline.
+            # The generator records its run time even when the watchlist is unchanged.
+            PREVIOUS_WATCHLIST=$(git show "origin/main:$WATCHLIST_PATH" | jq -ceS 'del(.generatedAt)')
+            PUBLISHED_WATCHLIST=$(git show "HEAD:$WATCHLIST_PATH" | jq -ceS 'del(.generatedAt)')
+            WATCHLIST_CHANGED=false
+            if [ "$PREVIOUS_WATCHLIST" != "$PUBLISHED_WATCHLIST" ]; then
+              WATCHLIST_CHANGED=true
             fi
             if git push origin HEAD:main; then
               break

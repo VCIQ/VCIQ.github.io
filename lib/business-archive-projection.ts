@@ -268,6 +268,20 @@ const REVIEWS = Object.freeze([{
   label: "AI 市场调研的样本偏差",
   evidence: ["digital replicas", "market research"],
   editorialNote: "研究切入点｜药企用医生的数字分身做市场调研，能省下哪些访谈费用？让真人和数字分身回答同一组新问题，按专科比较答案偏差，再估算需要多少次真人复核。",
+},
+{
+  // Publisher article and byline dated December 23; the exact time is unavailable.
+  // CMSWire permits direct-linked headlines: https://www.cmswire.com/about-us/
+  id: "professional-media-cmswire-4dceef7e17d4b9b4",
+  sourceId: "professional-media-cmswire",
+  sourceName: "CMSWire",
+  title: "Companies Keep Buying Martech Tools Their Operating Models Can't Support",
+  url: "https://www.cmswire.com/digital-marketing/companies-keep-buying-tools-their-operating-models-cant-support",
+  day: "2026-12-23",
+  author: "Dom Nicastro",
+  label: "营销团队的流程责任",
+  evidence: ["Brian Riback", "broken handoffs"],
+  editorialNote: "研究切入点｜在采购新的 AI 营销工具前，先选一条经常返工的跨部门流程，指定交接负责人。试点时对照处理时长和返工率，再判断应调整流程还是添置工具。",
 }]);
 const HOUR = 3600000;
 
