@@ -1073,7 +1073,7 @@ export function HomepageNewsFeed({
                   >
                     <div className={styles.cardBody}>
                       <div className={styles.cardTags}>
-                        <span>{ventureSignal?.kind ?? eventTypeLabel(item)}</span>
+                        {ventureSignal ? <span>{ventureSignal.kind}</span> : <span>{eventTypeLabel(item)}</span>}
                         <span>{reader && isReviewedRssArticle(item) ? "地域待识别" : item.region}</span>
                         <span>{item.sector}</span>
                         <button
