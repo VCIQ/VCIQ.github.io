@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { VentureDirectory } from "@/lib/venture-directory";
+import type { VentureSignal } from "@/lib/homepage-venture-channel";
 import { groupInnovationEvents } from "@/lib/innovation-event-groups";
 import { recordReadingPosition, restoreReadingPosition } from "@/lib/innovation-reading-position";
 import { EVIDENCE, VIEWS, evidenceLabel, linkedEvidence, matchesInnovationView, objectHref, searchHref,
@@ -106,6 +108,7 @@ type ChannelId =
   | "recommend"
   | "latest"
   | "innovation"
+  | "venture"
   | "rss"
   | "business"
   | "ai"
@@ -139,6 +142,7 @@ const CHANNELS: ReadonlyArray<{
   { id: "recommend", label: "推荐" },
   { id: "latest", label: "快讯" },
   { id: "innovation", label: "科创" },
+  { id: "venture", label: "创投" },
   { id: "rss", label: "RSS" },
   { id: "business", label: "商业" },
   { id: "ai", label: "AI / AGI", keywords: ["AI", "AGI", "人工智能", "大模型", "基础模型", "算力"] },
@@ -262,6 +266,7 @@ function matchesChannel(
   websiteRssIds: ReadonlySet<string>,
   businessArchiveIds: ReadonlySet<string>,
   websiteResearchIds: ReadonlySet<string>,
+  ventureSignals: ReadonlyMap<string, VentureSignal>,
 ) {
   if (channelId === "recommend" || channelId === "latest") return true;
   if (channelId === "follow") {
@@ -270,6 +275,7 @@ function matchesChannel(
   if (channelId === "innovation") {
     return matchesHomepageInnovationCapitalChannel(item, innovationCapital) || isInnovationReviewedRssArticle(item) || websiteRssIds.has(item.id);
   }
+  if (channelId === "venture") return ventureSignals.has(item.id);
   if (channelId === "rss") return isReviewedRssArticle(item) || websiteRssIds.has(item.id);
   if (channelId === "business") return isBusinessRssArticle(item) || businessArchiveIds.has(item.id) || (item.sourceId === WEBSITE_RESEARCH_SOURCE && websiteResearchIds.has(item.id));
 
@@ -384,13 +390,41 @@ export function HomepageNewsFeed({
 }) {
   const channel = useSyncExternalStore(subscribeChannelLocation, channelFromLocation, () => "focus" as ChannelId);
   const innovation = channel === "innovation";
+  const venture = channel === "venture";
+  const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
-  const params = new URLSearchParams(innovation ? search : "");
+  const params = new URLSearchParams(reader ? search : "");
+  const ventureView = selection(["news", "directory", "research", "holdings"] as const, params.get("view"));
+  const ventureArchive = venture && ventureView !== "news";
+  const [ventureResource, setVentureResource] = useState<{
+    module: typeof import("./venture-channel"); data: VentureDirectory;
+  } | null>(null);
+  const [ventureFailed, setVentureFailed] = useState(false);
+  useEffect(() => {
+    if (!venture || ventureResource || ventureFailed) return;
+    const controller = new AbortController();
+    void Promise.all([
+      import("./venture-channel"),
+      fetch("/venture-index.json", { signal: controller.signal }).then(async response => {
+        if (!response.ok) throw new Error("Venture index unavailable");
+        const data: VentureDirectory = await response.json();
+        if (data.version !== 1 || ![data.directory, data.research, data.holdings, data.attributed].every(Array.isArray)) {
+          throw new Error("Invalid venture index");
+        }
+        return data;
+      }),
+    ]).then(([ventureModule, data]) => {
+      if (!controller.signal.aborted) setVentureResource({ module: ventureModule, data });
+    }).catch(() => {
+      if (!controller.signal.aborted) setVentureFailed(true);
+    });
+    return () => controller.abort();
+  }, [venture, ventureResource, ventureFailed]);
   const view = selection(VIEWS, params.get("view"));
   const evidence = selection(EVIDENCE, params.get("evidence"));
   const { articles: archiveArticles, sourceArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
-    = useArticles(initialPayload, { enabled: innovation ? true : undefined });
-  const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business");
+    = useArticles(initialPayload, { enabled: reader ? true : undefined });
+  const reviewedRss = useRssChannel(initialRssChannel, rssTracks, channel === "rss" || channel === "innovation" || channel === "business" || venture);
   const readyToRestore = (isLive || isError) && !reviewedRss.loading;
   useEffect(() => {
     if (innovation) return restoreReadingPosition(readyToRestore);
@@ -412,13 +446,13 @@ export function HomepageNewsFeed({
   const [otherQuality, setQualityScope] = useState<QualityScope>("trusted");
   const [otherQuery, setQuery] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const region = innovation ? selection(REGIONS, params.get("region")) : otherRegion;
-  const qualityScope = innovation ? (params.get("quality") === "all" ? "all" : "trusted") : otherQuality;
-  const query = innovation ? (params.get("q") ?? "").slice(0, 200) : otherQuery;
+  const region = reader ? selection(REGIONS, params.get("region")) : otherRegion;
+  const qualityScope = reader ? (params.get("quality") === "all" ? "all" : "trusted") : otherQuality;
+  const query = reader ? (params.get("q") ?? "").slice(0, 200) : otherQuery;
   const [rssSort, setRssSort] = useState<"recommend" | "latest">("recommend");
   const [otherLimit, setFeedLimit] = useState(INITIAL_FEED_LIMIT);
   const shown = Number(params.get("shown"));
-  const feedLimit = innovation
+  const feedLimit = reader
     ? (Number.isSafeInteger(shown) && shown > 0 && shown <= 2400 ? shown : INITIAL_FEED_LIMIT)
     : otherLimit;
   const [clockMs, setClockMs] = useState<number | null>(null);
@@ -581,6 +615,10 @@ export function HomepageNewsFeed({
     reviewedRss.snapshot.items,
   ]);
 
+  const ventureSignals = useMemo(() => venture && ventureResource
+    ? ventureResource.module.buildVentureSignals(articleBase, ventureResource.data, innovationCapital)
+    : new Map<string, VentureSignal>(), [venture, ventureResource, articleBase, innovationCapital]);
+
   const visibleArticles = useMemo(() => {
     if (channel === "focus") {
       // The focus policy already applies quality, time and explicit veto gates.
@@ -619,10 +657,12 @@ export function HomepageNewsFeed({
         websiteRssIds,
         businessArchiveIds,
         websiteResearchIds,
+        ventureSignals,
       ))
       .filter((item) =>
         !normalizedQuery ||
         itemSearchText(item).includes(normalizedQuery) ||
+        (venture && ventureSignals.get(item.id)?.names.some(name => name.toLowerCase().includes(normalizedQuery))) ||
         (innovation && trackedNames.get(item.id)?.toLowerCase().includes(normalizedQuery)) ||
         (channel === "business" && businessArchive?.matchesBusinessArchiveText(item.id, businessArchiveIds, normalizedQuery))
       )
@@ -653,12 +693,13 @@ export function HomepageNewsFeed({
           right.importance - left.importance
         );
       });
+    if (venture) return groupInnovationEvents(excludeDisplayedHomepageEvents(ranked, []));
     if (channel === "innovation") return groupInnovationEvents(ranked);
     return channel === "companies"
       ? interleaveHomepageCompanyDisclosureEvents(ranked, INITIAL_FEED_LIMIT)
       : ranked;
   }, [
-    innovation, articleBase, evidence, view, trackedNames,
+    innovation, venture, ventureSignals, articleBase, evidence, view, trackedNames,
     businessArchive,
     businessArchiveIds,
     websiteResearchIds,
@@ -749,6 +790,8 @@ export function HomepageNewsFeed({
       ? "重点按发布时间倒序：追踪、分享、收藏／稍后读决定是否入选，不让旧闻因偏好分高而排在新消息前面；仅日期的来源按日排序，不虚构具体时分。偏好使用本浏览器已有记录与站点追踪命中，不读取其他网站浏览历史。"
     : channel === "innovation"
       ? "涵盖重点券商项目、上市生命周期、硬科技投资机构和成熟期候选。未核验证据不会自动推断辅导券商或上市板块。"
+    : venture
+      ? "按发布时间倒序汇总投资报道、基金动向、投后消息和投资人观点。报道中的机构关联仍需核对，已核验持股单列。"
     : channel === "rss"
       ? "微信及官网 RSS 独立筛选、统一展示，保留人工确认内容。可按偏好推荐或最新排序；事实与企业归属仍待核对。"
     : channel === "business"
@@ -764,20 +807,20 @@ export function HomepageNewsFeed({
     if (nextChannel === channel) return;
     setFeedLimit(INITIAL_FEED_LIMIT);
     const url = new URL(window.location.href);
-    if (innovation) for (const key of READER_PARAMS) url.searchParams.delete(key);
+    if (reader) for (const key of READER_PARAMS) url.searchParams.delete(key);
     url.searchParams.set("channel", nextChannel);
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     window.dispatchEvent(new Event(CHANNEL_LOCATION_EVENT));
   }
 
   function changeRegion(nextRegion: RegionFilter) {
-    if (innovation) return updateReader({ region: nextRegion === "全部" ? "" : nextRegion });
+    if (reader) return updateReader({ region: nextRegion === "全部" ? "" : nextRegion });
     setRegion(nextRegion);
     setFeedLimit(INITIAL_FEED_LIMIT);
   }
 
   function toggleQualityScope() {
-    if (innovation) return updateReader({ quality: qualityScope === "trusted" ? "all" : "" });
+    if (reader) return updateReader({ quality: qualityScope === "trusted" ? "all" : "" });
     setQualityScope((current) => (current === "trusted" ? "all" : "trusted"));
     setFeedLimit(INITIAL_FEED_LIMIT);
   }
@@ -789,14 +832,14 @@ export function HomepageNewsFeed({
   return (
     <section
       className={`${styles.shell} ${polishStyles.mobileSafeArea}`}
-      aria-label={innovation ? "VCIQ 科创动态" : "VCIQ 今日推荐情报流"}
+      aria-label={venture ? "VCIQ 创投频道" : innovation ? "VCIQ 科创动态" : "VCIQ 今日推荐情报流"}
       onClickCapture={innovation ? recordReadingPosition : undefined}
     >
       <header className={styles.feedHeader}>
         <div className={styles.feedIdentity}>
           <span>VCIQ INTELLIGENCE FEED</span>
-          <strong>{innovation ? "科创动态" : "今日推荐"}</strong>
-          <p>{innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
+          <strong>{venture ? "创投" : innovation ? "科创动态" : "今日推荐"}</strong>
+          <p>{venture ? "从机构出发，查投资动向、研究记录与发行前持股。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
         <label className={styles.searchBox}>
@@ -804,17 +847,22 @@ export function HomepageNewsFeed({
           <input
             value={query}
             onChange={(event) => {
-              if (innovation) return updateReader({ q: event.target.value.slice(0, 200) });
+              if (reader) return updateReader({ q: event.target.value.slice(0, 200) });
               setQuery(event.target.value);
               setFeedLimit(INITIAL_FEED_LIMIT);
             }}
-            placeholder="搜公司、人物、技术、事件"
+            placeholder={venture ? "搜机构、被投企业、投资人或赛道" : "搜公司、人物、技术、事件"}
             aria-label="搜索首页情报"
           />
         </label>
       </header>
 
-      {innovation ? <div className={`${styles.statusStrip} ${styles.innovationStatus}`} role="status" aria-live="polite">
+      {venture ? <div className={styles.statusStrip} role="status">
+        <span>{isError ? "动态更新失败，保留已加载内容" : isLive ? "已加载动态" : "正在加载动态…"}</span>
+        {archiveGeneratedAt && <span>资讯快照 {formatPublishedAt(archiveGeneratedAt, null)}</span>}
+        {reviewedRss.error && <span>RSS 更新失败，暂用已载入条目</span>}
+        {isError && <button type="button" onClick={() => void refetch().catch(() => undefined)}>重试</button>}
+      </div> : innovation ? <div className={`${styles.statusStrip} ${styles.innovationStatus}`} role="status" aria-live="polite">
         <span>{isError ? "暂时无法更新，保留已有内容" : isLive ? "完整快照" : "正在加载完整快照"}</span>
         <span>当前筛选 {visibleArticles.length} 条</span>
         {(region !== "全部" || qualityScope === "all" || evidence !== "全部证据") && (
@@ -854,7 +902,7 @@ export function HomepageNewsFeed({
           ))}
         </nav>
 
-        <button type="button" className={styles.showFilters} aria-expanded={filtersOpen}
+        {!ventureArchive && <><button type="button" className={styles.showFilters} aria-expanded={filtersOpen}
           aria-controls="feed-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
           筛选{region !== "全部" || qualityScope === "all" || evidence !== "全部证据" ? " · 已选" : ""}
         </button>
@@ -881,8 +929,19 @@ export function HomepageNewsFeed({
           </> : <button type="button" onClick={toggleQualityScope}>
             {qualityScope === "trusted" ? "仅可信" : "全部质量"}
           </button>}
-        </div>
+        </div></>}
       </div>
+
+      {venture && (ventureResource
+        ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
+            query={normalizedQuery} shown={feedLimit} count={visibleArticles.length}
+            onView={next => updateReader({ view: next === "news" ? "" : next })}
+            onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
+        : <div className={styles.emptyState} role="status">{ventureFailed
+          ? <><strong>创投资料暂时无法加载</strong>
+            <button type="button" onClick={() => setVentureFailed(false)}>重试</button>
+            <Link href="/institutions/">先查看机构库 →</Link></>
+          : "正在加载创投资料…"}</div>)}
 
       {channel === "focus" ? (
         <div className={styles.statusStrip} role="status" aria-live="polite">
@@ -953,7 +1012,7 @@ export function HomepageNewsFeed({
           </section>}
       </>}
 
-      <div className={styles.contentGrid}>
+      {(!venture || (ventureResource && !ventureArchive)) && <div className={styles.contentGrid}>
         <main className={styles.feedColumn}>
           {channel === "focus" && focusSelection ? <FocusDiagnostics selection={focusSelection}
             filtered={visibleArticles} rendered={displayedArticles} snapshot={priorityFeed.snapshot} now={clockMs ?? 0} /> : null}
@@ -993,11 +1052,12 @@ export function HomepageNewsFeed({
                 const isWebsiteResearch = websiteResearchIds.has(item.id);
                 const canonicalResearchReady = !isWebsiteResearch && (channel !== "focus" || articles.some((row) => row.id === item.id));
                 const trackedCompany = trackedNames.get(item.id);
-                const additionalLinks = innovation ? homepageSourceEvidence(item).additionalLinks : [];
+                const additionalLinks = reader ? homepageSourceEvidence(item).additionalLinks : [];
                 const summary = homepageEventSummary(displayItem);
                 const sourceLinkUnavailable = isNonDurableWeChatArticleUrl(item.source.url);
                 const isWebsiteRss = websiteRssIds.has(item.id);
                 const displayTime = isWebsiteRss ? (item.source as { publisherRssPublishedAt?: string }).publisherRssPublishedAt ?? item.publishedAt : item.publishedAt;
+                const ventureSignal = ventureSignals.get(item.id);
                 const relatedEvent = channel === "innovation"
                   ? homepageInnovationCapitalAnnotation(item, innovationCapital)
                   : null;
@@ -1011,7 +1071,7 @@ export function HomepageNewsFeed({
                   >
                     <div className={styles.cardBody}>
                       <div className={styles.cardTags}>
-                        <span>{eventTypeLabel(item)}</span>
+                        <span>{ventureSignal?.kind ?? eventTypeLabel(item)}</span>
                         <span>{innovation && isReviewedRssArticle(item) ? "地域待识别" : item.region}</span>
                         <span>{item.sector}</span>
                         <button
@@ -1049,6 +1109,12 @@ export function HomepageNewsFeed({
 
                       <EventQualityIndicator item={item} />
 
+                      {ventureSignal && <div className={styles.innovationContext}>
+                        <div><span>{evidenceLabel(item, isReviewedRssArticle(item))}</span>
+                          <strong>{ventureSignal.names.join(" · ") || "基金动向"}</strong>
+                          <small>{ventureSignal.basis}</small>
+                        </div>
+                      </div>}
                       {innovationAnnotation ? (
                         <div className={styles.innovationContext}>
                           <div>
@@ -1140,15 +1206,15 @@ export function HomepageNewsFeed({
                           aria-expanded={reasonOpen}
                         >
                           <Info size={12} aria-hidden="true" />
-                          {innovation ? "为什么进入科创" : channel === "focus" ? "为什么是重点" : "为什么推荐"}
+                          {venture ? "为什么进入创投" : innovation ? "为什么进入科创" : channel === "focus" ? "为什么是重点" : "为什么推荐"}
                         </button>
                       </div>
 
                       {reasonOpen ? (
                         <div className={preferenceStyles.reasonPanel}>
-                          <strong>{innovation ? "科创收录依据" : channel === "focus" ? "这条内容进入重点，因为：" : "这条内容出现在推荐流，因为："}</strong>
+                          <strong>{venture ? "创投收录依据" : innovation ? "科创收录依据" : channel === "focus" ? "这条内容进入重点，因为：" : "这条内容出现在推荐流，因为："}</strong>
                           <ul>
-                            {(innovation ? [
+                            {(ventureSignal ? [ventureSignal.kind, ventureSignal.basis] : innovation ? [
                               ...(trackedCompany ? ["重点企业身份匹配 · " + trackedCompany] : []),
                               ...(innovationAnnotation ? [evidenceLabel(item, isReviewedRssArticle(item)), ...homepageInnovationReasonLabels(innovationAnnotation)] : []),
                               ...(isReviewedRssArticle(item) ? ["科创 RSS 线索，待交叉验证"] : []),
@@ -1216,7 +1282,11 @@ export function HomepageNewsFeed({
               })
             ) : (
               <div className={styles.emptyState}>
-                {innovation ? <>
+                {venture ? <>
+                  <strong>{(isFetching && !isLive) || reviewedRss.loading ? "正在加载机构动态" : "当前筛选下没有匹配的机构动态"}</strong>
+                  <p>可切换到机构研究或科创板持股，查询历史披露。</p>
+                  <button type="button" onClick={() => updateReader({ q: "", region: "", quality: "" })}>清除动态筛选</button>
+                </> : innovation ? <>
                   <strong>{isFetching && !isLive ? "正在加载科创动态" : "当前筛选条件下暂无匹配"}</strong>
                   <p>可查看企业跟踪档案和最近核查记录。尚无新披露时，会保留已有资料。</p>
                   <Link href="/innovation-capital/#prelisting-collection-summary">查看 42 家跟踪情况 →</Link>
@@ -1247,7 +1317,7 @@ export function HomepageNewsFeed({
             <button
               type="button"
               className={styles.loadMore}
-              onClick={() => innovation ? updateReader({ shown: String(feedLimit + FEED_BATCH) })
+              onClick={() => reader ? updateReader({ shown: String(feedLimit + FEED_BATCH) })
                 : setFeedLimit((current) => channel === "focus"
                 ? Math.max(current, HOMEPAGE_FOCUS_POLICY.pageSize) + HOMEPAGE_FOCUS_POLICY.pageSize : current + FEED_BATCH)}
             >
@@ -1322,7 +1392,7 @@ export function HomepageNewsFeed({
             </dl>
           </section>
         </aside>
-      </div>
+      </div>}
 
       <nav
         className={`${styles.mobileBottomNav} ${polishStyles.mobileBottomNav}`}

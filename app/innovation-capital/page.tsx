@@ -84,6 +84,7 @@ export default function InnovationCapitalPage() {
 
       <nav className="hero-chips" aria-label="科创研究视图">
         <Link href="/?channel=innovation">科创动态</Link>
+        <Link href="/?channel=venture">创投 · 机构动态</Link>
         <a href="#opportunity-pool">硬科技潜在项目源</a>
         <a href="#recorded-changes">最近记录的项目节点</a>
         <a href="#wechat-media">微信公众号线索</a>

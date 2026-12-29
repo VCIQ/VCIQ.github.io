@@ -25,6 +25,7 @@ export default function InvestorIntelligencePage() {
       <p className={styles.intro}>从公开判断走到实际出手，再跟踪项目后续变化。每条结论保留原始来源与尚待核验的问题。</p>
       <nav className={styles.links} aria-label="机构研究导航">
         <Link href="/innovation-capital/">科创频道</Link>
+        <Link href="/?channel=venture&view=research">创投 · 机构研究</Link>
         <Link href="/innovation-capital/investors/">机构与项目档案</Link>
         <Link href="/innovation-capital/coverage/">采集覆盖与缺口</Link>
         <Link href="/innovation-capital/new-managers/">投中新登记35家样本</Link>
