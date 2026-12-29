@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { ventureActivity } from "../lib/venture-activity";
+import { additionalDisclosures } from "../lib/venture-disclosures";
 import { ventureDirectory } from "../lib/venture-directory";
 import { buildVentureSignals, groupVentureEvents } from "../lib/homepage-venture-channel";
 import { buildHomepageInnovationCapitalIndex } from "../lib/homepage-innovation-capital-channel";
@@ -88,4 +90,61 @@ test("venture loads on demand and links back from each research surface", () => 
   for (const page of ["app/innovation-capital", "app/companies", "app/technology/[slug]", "app/institutions"]) {
     assert.ok(readFileSync(page + "/page.tsx", "utf8").includes("/?channel=venture"));
   }
+});
+
+test("venture profiles join reviewed identities without pooling separate franchises", () => {
+  const find = (query: string) => ventureActivity(data, [], new Map(), query).directory;
+  const all = find("");
+  assert.equal(all.length, data.directory.length + data.research.length -
+    data.directory.filter(r => r.researchId).length);
+  assert.equal(new Set(all.map(f => f.name)).size, all.length);
+  assert.equal(all.filter(f => f.record).length, data.research.length);
+  assert.equal(find("a16z")[0].name, "Andreessen Horowitz");
+  assert.equal(find("周志峰")[0].name, "启明创投");
+  assert.equal(find("Sofinnova Partners")[0].record?.id, "sofinnova-partners");
+  assert.equal(find("Graphcore")[0].record?.id, "sequoia");
+  assert.equal(find("HSG")[0].record?.id, "hongshan");
+  assert.ok(!find("HSG")[0].disclosures.some(d => d.title === "Graphcore"));
+  assert.ok(!JSON.stringify(data).includes("linkedin"));
+});
+
+test("funds, round totals and individual checks keep distinct evidence and units", () => {
+  const { fundraising, investments } = ventureActivity(data, [], new Map(), "");
+  const all = [...fundraising, ...investments];
+  for (const d of additionalDisclosures) {
+    assert.match(d.url, /^https:\/\//u);
+    assert.equal(all.filter(item => item.url === d.url && item.kind === d.kind).length, 1);
+  }
+  assert.equal(investments.length, evidence.records.filter(r => r.kind === "investment").length +
+    additionalDisclosures.filter(r => r.kind === "investment").length);
+  assert.equal(fundraising.filter(item => item.title === "Machine Age Fund").length, 1);
+  const deal = investments.find(item => item.title === "凌川科技")?.disclosure;
+  assert.ok(deal?.kind === "investment" && deal.roundAmount && !deal.investorAmount);
+  const partial = investments.find(item => item.title === "荷声科技")?.disclosure;
+  assert.ok(partial?.kind === "investment" && partial.round === "A1 轮" && !partial.roundAmount);
+  const graphcore = investments.find(item => item.title === "Graphcore")?.disclosure;
+  assert.ok(graphcore?.kind === "investment" && graphcore.investorAmount === "USD 50,000,000");
+  assert.equal(investments.filter(item => item.title === "Foxglove").length, 2);
+  assert.ok(investments.every((r, i) => !i || investments[i - 1].date >= r.date));
+});
+
+test("latest fund and deal reports avoid duplicate releases, unrelated amounts and commentary", () => {
+  const duplicate = row("d", "启明创投联合领投凌川科技 B 轮");
+  duplicate.source.url = "https://www.qimingvc.com/en/node/7704?utm_source=feed";
+  const stories = [
+    row("a", "芯片企业拟向半导体投资基金出资100亿美元"),
+    row("b", "早报 | 公司认购7000万元股份；某地产业基金备案"),
+    row("c", "君联资本领投智算企业A轮"),
+    row("e", "启明创投合伙人分享投资逻辑"),
+    row("f", "红杉中国新基金完成首关"),
+    row("g", "公募基金完成募集"),
+    row("h", "红杉中国否认新基金完成募集"), duplicate,
+  ];
+  const signals = buildVentureSignals(stories, data, index);
+  const activity = ventureActivity(data, stories, signals, "");
+  const funds = activity.fundraising.filter(c => !c.disclosure);
+  assert.deepEqual(funds.map(c => c.label), ["计划", "备案", "首关报道"]);
+  assert.equal(funds[1].title, "某地产业基金备案");
+  assert.deepEqual(activity.investments.filter(c => !c.disclosure).map(c => c.names), [["君联资本"]]);
+  assert.equal(activity.directory.find(p => p.name === "君联资本")?.reports.length, 1);
 });
