@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T20:20:31+00:00",
+  "generatedAt": "2026-12-29T22:09:13+00:00",
   "asOfDate": "2026-12-30",
   "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
@@ -14,72 +14,36 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 8,
-    "total": 4,
+    "totalDetected": 3,
+    "total": 2,
     "byDataset": {
-      "track": 4
+      "track": 2
     },
     "byChangeType": {
-      "external_event": 6,
-      "data_maintenance": 2
+      "external_event": 2,
+      "data_maintenance": 1
     },
-    "externalCandidates": 6,
+    "externalCandidates": 2,
     "qualityRejected": 0,
-    "maintenanceExcluded": 2,
+    "maintenanceExcluded": 1,
     "aggregatedEvents": 0,
     "highestImportance": 76,
-    "verifiedChangeTotal": 1,
-    "candidateTotal": 3,
+    "verifiedChangeTotal": 0,
+    "candidateTotal": 2,
     "auxiliaryLeadTotal": 0,
     "rejectedTotal": 0,
-    "newEvents": 4,
+    "newEvents": 2,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 2
+    "duplicatesSuppressed": 0
   },
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
     "keyDevelopments": [
-      {
-        "title": "待复核｜智能制造 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "智能制造"
-        ],
-        "evidenceIds": [
-          "E003"
-        ]
-      },
-      {
-        "title": "待复核｜新消费 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "新消费"
-        ],
-        "evidenceIds": [
-          "E004"
-        ]
-      },
-      {
-        "title": "待复核｜商业航天 的 latestEvents 发生变化。",
-        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
-        "importance": 4,
-        "confidence": "low",
-        "entities": [
-          "商业航天"
-        ],
-        "evidenceIds": [
-          "E005"
-        ]
-      },
       {
         "title": "待复核｜可控核聚变 的 latestEvents 发生变化。",
         "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
@@ -89,7 +53,19 @@
           "可控核聚变"
         ],
         "evidenceIds": [
-          "E006"
+          "E001"
+        ]
+      },
+      {
+        "title": "待复核｜AI网络通信 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI网络通信"
+        ],
+        "evidenceIds": [
+          "E002"
         ]
       }
     ],
@@ -100,7 +76,7 @@
         "reason": "请核对原始证据是否完整支持对应字段。",
         "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
         "evidenceIds": [
-          "E003"
+          "E001"
         ]
       }
     ],
@@ -109,1216 +85,7 @@
   },
   "changes": [
     {
-      "id": "chg-7deb54f6cc6efc867ca8",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "manufacturing",
-      "entityName": "智能制造",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "智能制造 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prelisting-direct-mw-e8b542faf42783db",
-            "importance": 76,
-            "name": "劢微机器人 官方动态",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-29",
-            "sourceName": "劢微机器人 官方动态",
-            "sourceRole": "corroboration",
-            "summary": "劢微机器人官网收录《劢微机器人荣获2026工业机器人领先奖》。发布日期与正文已经本轮读取核对，详情见原文。",
-            "title": "劢微机器人荣获2026工业机器人领先奖",
-            "url": "https://www.mw-robot.com/gongsixinwen/181"
-          },
-          {
-            "eventType": "产业投资",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-4be4ef11dfee5eae",
-            "importance": 84,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SAN FRANCISCO, Dec. 29, 2026 /PRNewswire/ -- Cresivus Investment LLC (\"Cresivus\") today announced a growth investment in Thedex Inc. (\"TheDex\"), the company building an AI-native platform for the agentic enterprise. As part of the investment, Sayam Bagade, Founder and Managing Partner of...",
-            "title": "Cresivus Investment LLC Invests in Thedex Inc., a Silicon Valley-Based AI-Native Security Platform",
-            "url": "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6c38fec8177c2136",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "More Than A Fitness Tracker, Velocity AI Measures What Matters In Strength Training With Real-Time Coaching and Feedback Before, During, and After A Gym Session CARLSBAD, Calif., Dec. 29, 2026 /PRNewswire/ -- At CES' Eureka Park (Venetian, Hall G, Booth 60657), Velocity AI will officially...",
-            "title": "Navy SEAL Veteran Launches Velocity AI at CES, The First Dedicated Strength-Training Wearable and AI Coaching Platform",
-            "url": "https://www.prnewswire.com/news-releases/navy-seal-veteran-launches-velocity-ai-at-ces-the-first-dedicated-strength-training-wearable-and-ai-coaching-platform-302975449.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-8ed2c56aa60eeed8",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "LAS VEGAS, Dec. 29, 2026 /PRNewswire/ -- MICROIP Inc. (TPEx: 7796), an AI system company specializing in software-hardware integration, will globally launch its Fully Integrated AI Unmanned Aerial Vehicle (UAV) System Service at CES 2027 in Las Vegas with AQLS Inc., a U.S.-based member of...",
-            "title": "MICROIP and AQLS Inc. to Launch Fully Integrated AI UAV System Globally at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/microip-and-aqls-inc-to-launch-fully-integrated-ai-uav-system-globally-at-ces-2027-302975946.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-94e52ee82d6897c4",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Making its CES debut, Uascent will demonstrate how it helps brands and manufacturers bring AI-enabled connected products from concept to mass production. NEW YORK, Dec. 29, 2026 /PRNewswire/ -- Uascent will make its CES debut at CES 2027, taking place Jan. 6–9 in Las Vegas, showcasing...",
-            "title": "Uascent to Showcase End-to-End AI and IoT Solutions for Consumer Electronics at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/uascent-to-showcase-end-to-end-ai-and-iot-solutions-for-consumer-electronics-at-ces-2027-302975736.html"
-          },
-          {
-            "eventType": "财报",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-9ac0c378eaa8cc9d",
-            "importance": 84,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Built by an MIT-trained AI scientist and a team of CPAs, QoEAgent delivers a finished, reviewed quality of earnings for M&A advisors, private equity, SBA lenders and transaction advisory firms. DENVER, Dec. 29, 2026 /PRNewswire/ -- QoEAgent, a Denver-based AI quality of earnings firm and...",
-            "title": "QoEAgent Delivers the Complete AI Quality of Earnings, With CPA Review Built In",
-            "url": "https://www.prnewswire.com/news-releases/qoeagent-delivers-the-complete-ai-quality-of-earnings-with-cpa-review-built-in-302975812.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "google-ai-blog-e69ef195ac7c9208",
-            "importance": 76,
-            "name": "Google AI",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-29",
-            "sourceName": "Google AI",
-            "sourceRole": "corroboration",
-            "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
-            "title": "The latest AI news we announced in December 2026",
-            "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prelisting-direct-mw-e8b542faf42783db",
-            "importance": 76,
-            "name": "劢微机器人 官方动态",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-29",
-            "sourceName": "劢微机器人 官方动态",
-            "sourceRole": "corroboration",
-            "summary": "劢微机器人官网收录《劢微机器人荣获2026工业机器人领先奖》。发布日期与正文已经本轮读取核对，详情见原文。",
-            "title": "劢微机器人荣获2026工业机器人领先奖",
-            "url": "https://www.mw-robot.com/gongsixinwen/181"
-          },
-          {
-            "eventType": "产业投资",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-4be4ef11dfee5eae",
-            "importance": 84,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "SAN FRANCISCO, Dec. 29, 2026 /PRNewswire/ -- Cresivus Investment LLC (\"Cresivus\") today announced a growth investment in Thedex Inc. (\"TheDex\"), the company building an AI-native platform for the agentic enterprise. As part of the investment, Sayam Bagade, Founder and Managing Partner of...",
-            "title": "Cresivus Investment LLC Invests in Thedex Inc., a Silicon Valley-Based AI-Native Security Platform",
-            "url": "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6c38fec8177c2136",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "More Than A Fitness Tracker, Velocity AI Measures What Matters In Strength Training With Real-Time Coaching and Feedback Before, During, and After A Gym Session CARLSBAD, Calif., Dec. 29, 2026 /PRNewswire/ -- At CES' Eureka Park (Venetian, Hall G, Booth 60657), Velocity AI will officially...",
-            "title": "Navy SEAL Veteran Launches Velocity AI at CES, The First Dedicated Strength-Training Wearable and AI Coaching Platform",
-            "url": "https://www.prnewswire.com/news-releases/navy-seal-veteran-launches-velocity-ai-at-ces-the-first-dedicated-strength-training-wearable-and-ai-coaching-platform-302975449.html"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-8ed2c56aa60eeed8",
-            "importance": 82,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "LAS VEGAS, Dec. 29, 2026 /PRNewswire/ -- MICROIP Inc. (TPEx: 7796), an AI system company specializing in software-hardware integration, will globally launch its Fully Integrated AI Unmanned Aerial Vehicle (UAV) System Service at CES 2027 in Las Vegas with AQLS Inc., a U.S.-based member of...",
-            "title": "MICROIP and AQLS Inc. to Launch Fully Integrated AI UAV System Globally at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/microip-and-aqls-inc-to-launch-fully-integrated-ai-uav-system-globally-at-ces-2027-302975946.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-94e52ee82d6897c4",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Making its CES debut, Uascent will demonstrate how it helps brands and manufacturers bring AI-enabled connected products from concept to mass production. NEW YORK, Dec. 29, 2026 /PRNewswire/ -- Uascent will make its CES debut at CES 2027, taking place Jan. 6–9 in Las Vegas, showcasing...",
-            "title": "Uascent to Showcase End-to-End AI and IoT Solutions for Consumer Electronics at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/uascent-to-showcase-end-to-end-ai-and-iot-solutions-for-consumer-electronics-at-ces-2027-302975736.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prelisting-direct-mw-e8b542faf42783db",
-              "importance": 76,
-              "name": "劢微机器人 官方动态",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-29",
-              "sourceName": "劢微机器人 官方动态",
-              "sourceRole": "corroboration",
-              "summary": "劢微机器人官网收录《劢微机器人荣获2026工业机器人领先奖》。发布日期与正文已经本轮读取核对，详情见原文。",
-              "title": "劢微机器人荣获2026工业机器人领先奖",
-              "url": "https://www.mw-robot.com/gongsixinwen/181"
-            },
-            {
-              "eventType": "产业投资",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-4be4ef11dfee5eae",
-              "importance": 84,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SAN FRANCISCO, Dec. 29, 2026 /PRNewswire/ -- Cresivus Investment LLC (\"Cresivus\") today announced a growth investment in Thedex Inc. (\"TheDex\"), the company building an AI-native platform for the agentic enterprise. As part of the investment, Sayam Bagade, Founder and Managing Partner of...",
-              "title": "Cresivus Investment LLC Invests in Thedex Inc., a Silicon Valley-Based AI-Native Security Platform",
-              "url": "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6c38fec8177c2136",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "More Than A Fitness Tracker, Velocity AI Measures What Matters In Strength Training With Real-Time Coaching and Feedback Before, During, and After A Gym Session CARLSBAD, Calif., Dec. 29, 2026 /PRNewswire/ -- At CES' Eureka Park (Venetian, Hall G, Booth 60657), Velocity AI will officially...",
-              "title": "Navy SEAL Veteran Launches Velocity AI at CES, The First Dedicated Strength-Training Wearable and AI Coaching Platform",
-              "url": "https://www.prnewswire.com/news-releases/navy-seal-veteran-launches-velocity-ai-at-ces-the-first-dedicated-strength-training-wearable-and-ai-coaching-platform-302975449.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-8ed2c56aa60eeed8",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "LAS VEGAS, Dec. 29, 2026 /PRNewswire/ -- MICROIP Inc. (TPEx: 7796), an AI system company specializing in software-hardware integration, will globally launch its Fully Integrated AI Unmanned Aerial Vehicle (UAV) System Service at CES 2027 in Las Vegas with AQLS Inc., a U.S.-based member of...",
-              "title": "MICROIP and AQLS Inc. to Launch Fully Integrated AI UAV System Globally at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/microip-and-aqls-inc-to-launch-fully-integrated-ai-uav-system-globally-at-ces-2027-302975946.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-94e52ee82d6897c4",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Making its CES debut, Uascent will demonstrate how it helps brands and manufacturers bring AI-enabled connected products from concept to mass production. NEW YORK, Dec. 29, 2026 /PRNewswire/ -- Uascent will make its CES debut at CES 2027, taking place Jan. 6–9 in Las Vegas, showcasing...",
-              "title": "Uascent to Showcase End-to-End AI and IoT Solutions for Consumer Electronics at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/uascent-to-showcase-end-to-end-ai-and-iot-solutions-for-consumer-electronics-at-ces-2027-302975736.html"
-            },
-            {
-              "eventType": "财报",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-9ac0c378eaa8cc9d",
-              "importance": 84,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Built by an MIT-trained AI scientist and a team of CPAs, QoEAgent delivers a finished, reviewed quality of earnings for M&A advisors, private equity, SBA lenders and transaction advisory firms. DENVER, Dec. 29, 2026 /PRNewswire/ -- QoEAgent, a Denver-based AI quality of earnings firm and...",
-              "title": "QoEAgent Delivers the Complete AI Quality of Earnings, With CPA Review Built In",
-              "url": "https://www.prnewswire.com/news-releases/qoeagent-delivers-the-complete-ai-quality-of-earnings-with-cpa-review-built-in-302975812.html"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "google-ai-blog-e69ef195ac7c9208",
-              "importance": 76,
-              "name": "Google AI",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-29",
-              "sourceName": "Google AI",
-              "sourceRole": "corroboration",
-              "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
-              "title": "The latest AI news we announced in December 2026",
-              "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prelisting-direct-mw-e8b542faf42783db",
-              "importance": 76,
-              "name": "劢微机器人 官方动态",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-29",
-              "sourceName": "劢微机器人 官方动态",
-              "sourceRole": "corroboration",
-              "summary": "劢微机器人官网收录《劢微机器人荣获2026工业机器人领先奖》。发布日期与正文已经本轮读取核对，详情见原文。",
-              "title": "劢微机器人荣获2026工业机器人领先奖",
-              "url": "https://www.mw-robot.com/gongsixinwen/181"
-            },
-            {
-              "eventType": "产业投资",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-4be4ef11dfee5eae",
-              "importance": 84,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "SAN FRANCISCO, Dec. 29, 2026 /PRNewswire/ -- Cresivus Investment LLC (\"Cresivus\") today announced a growth investment in Thedex Inc. (\"TheDex\"), the company building an AI-native platform for the agentic enterprise. As part of the investment, Sayam Bagade, Founder and Managing Partner of...",
-              "title": "Cresivus Investment LLC Invests in Thedex Inc., a Silicon Valley-Based AI-Native Security Platform",
-              "url": "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6c38fec8177c2136",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "More Than A Fitness Tracker, Velocity AI Measures What Matters In Strength Training With Real-Time Coaching and Feedback Before, During, and After A Gym Session CARLSBAD, Calif., Dec. 29, 2026 /PRNewswire/ -- At CES' Eureka Park (Venetian, Hall G, Booth 60657), Velocity AI will officially...",
-              "title": "Navy SEAL Veteran Launches Velocity AI at CES, The First Dedicated Strength-Training Wearable and AI Coaching Platform",
-              "url": "https://www.prnewswire.com/news-releases/navy-seal-veteran-launches-velocity-ai-at-ces-the-first-dedicated-strength-training-wearable-and-ai-coaching-platform-302975449.html"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-8ed2c56aa60eeed8",
-              "importance": 82,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "LAS VEGAS, Dec. 29, 2026 /PRNewswire/ -- MICROIP Inc. (TPEx: 7796), an AI system company specializing in software-hardware integration, will globally launch its Fully Integrated AI Unmanned Aerial Vehicle (UAV) System Service at CES 2027 in Las Vegas with AQLS Inc., a U.S.-based member of...",
-              "title": "MICROIP and AQLS Inc. to Launch Fully Integrated AI UAV System Globally at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/microip-and-aqls-inc-to-launch-fully-integrated-ai-uav-system-globally-at-ces-2027-302975946.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-94e52ee82d6897c4",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Making its CES debut, Uascent will demonstrate how it helps brands and manufacturers bring AI-enabled connected products from concept to mass production. NEW YORK, Dec. 29, 2026 /PRNewswire/ -- Uascent will make its CES debut at CES 2027, taking place Jan. 6–9 in Las Vegas, showcasing...",
-              "title": "Uascent to Showcase End-to-End AI and IoT Solutions for Consumer Electronics at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/uascent-to-showcase-end-to-end-ai-and-iot-solutions-for-consumer-electronics-at-ces-2027-302975736.html"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E003"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E003"
-      ],
-      "supportingEvidenceIds": [
-        "E003"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-da0471d0e0d14ba89744"
-      ],
-      "eventLifecycles": {
-        "evt-da0471d0e0d14ba89744": "first_seen"
-      },
-      "eventId": "evt-da0471d0e0d14ba89744",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-29T20:20:31+00:00",
-      "lastSeenAt": "2026-12-29T20:20:31+00:00"
-    },
-    {
-      "id": "chg-1809a39179d956668b40",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "track-1p8ob4k",
-      "entityName": "新消费",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "新消费 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-user-新华网-ac90fecbd8971185",
-            "importance": 80,
-            "name": "新华网",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-28",
-            "sourceName": "新华网",
-            "sourceRole": "primary",
-            "summary": "胡塞武装媒体称沙特空袭也门多地致11人死亡-",
-            "title": "胡塞武装媒体称沙特空袭也门多地致11人死亡",
-            "url": "http://www.xinhuanet.com/20261228/38ac2cc7e5f7440a9a544136c8d88cf5/c.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-1b90a871de5766be",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-28",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "Access AliExpress categories and explore a wide range of products for your shopping needs.",
-            "title": "Register/Sign in - AliExpress",
-            "url": "https://m.aliexpress.com/category.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-1ba2939eb85b1503",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-27",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "AliExpress is a global online marketplace offering a wide range of products at low prices, with exclusive discounts and free shipping.",
-            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-            "url": "https://portals.aliexpress.com/welcome.htm"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-65a7178705d73545",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-27",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "With all categories, AliExpress transforms from a simple marketplace into a personalized discovery engine. Whether you're a pet owner, a collector, or a DIY enthusiast, this feature empowers you to explore, compare, and choose with confidence.",
-            "title": "All Categories - AliExpress",
-            "url": "https://www.aliexpress.com/w/wholesale-all-categories.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-80352a62f948ee7e",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-29",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "Mobile Online Shopping for Apparel, Phones, Computers, Electronics, Fashion and more from China; Shopping on AliExpress from mobile site, the world's online marketplace!",
-            "title": "Download APP - AliExpress",
-            "url": "https://m.aliexpress.com/downloadapp/app.htm"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-b6937708b5961a4d",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-29",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "Shopping in Canada on AliExpress offers a variety of Canadian-themed products. This guide helps you find authentic items, compare prices, and choose the best gifts with practical tips and user insights.",
-            "title": "Canada-AliExpress",
-            "url": "https://www.aliexpress.com/w/wholesale-canada.html"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "official-user-新华网-ac90fecbd8971185",
-            "importance": 80,
-            "name": "新华网",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-28",
-            "sourceName": "新华网",
-            "sourceRole": "primary",
-            "summary": "胡塞武装媒体称沙特空袭也门多地致11人死亡-",
-            "title": "胡塞武装媒体称沙特空袭也门多地致11人死亡",
-            "url": "http://www.xinhuanet.com/20261228/38ac2cc7e5f7440a9a544136c8d88cf5/c.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-1b90a871de5766be",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-28",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "Access AliExpress categories and explore a wide range of products for your shopping needs.",
-            "title": "Register/Sign in - AliExpress",
-            "url": "https://m.aliexpress.com/category.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-1ba2939eb85b1503",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-27",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "AliExpress is a global online marketplace offering a wide range of products at low prices, with exclusive discounts and free shipping.",
-            "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-            "url": "https://portals.aliexpress.com/welcome.htm"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-4e281b852e838492",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-29",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "di alta qualità con spedizione gratuita in tutto il mondo su AliExpress",
-            "title": "- Acquista con spedizione gratuita su aliexpress",
-            "url": "https://it.aliexpress.com/category/5/---------.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-65a7178705d73545",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-27",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "With all categories, AliExpress transforms from a simple marketplace into a personalized discovery engine. Whether you're a pet owner, a collector, or a DIY enthusiast, this feature empowers you to explore, compare, and choose with confidence.",
-            "title": "All Categories - AliExpress",
-            "url": "https://www.aliexpress.com/w/wholesale-all-categories.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "官方披露",
-            "id": "user-source-source-auto-aliexpress-80352a62f948ee7e",
-            "importance": 76,
-            "name": "AliExpress 官方网站",
-            "platformName": "用户公司来源",
-            "publishedAt": "2026-12-29",
-            "sourceName": "AliExpress 官方网站",
-            "sourceRole": "primary",
-            "summary": "Mobile Online Shopping for Apparel, Phones, Computers, Electronics, Fashion and more from China; Shopping on AliExpress from mobile site, the world's online marketplace!",
-            "title": "Download APP - AliExpress",
-            "url": "https://m.aliexpress.com/downloadapp/app.htm"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-user-新华网-ac90fecbd8971185",
-              "importance": 80,
-              "name": "新华网",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-28",
-              "sourceName": "新华网",
-              "sourceRole": "primary",
-              "summary": "胡塞武装媒体称沙特空袭也门多地致11人死亡-",
-              "title": "胡塞武装媒体称沙特空袭也门多地致11人死亡",
-              "url": "http://www.xinhuanet.com/20261228/38ac2cc7e5f7440a9a544136c8d88cf5/c.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-1b90a871de5766be",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-28",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "Access AliExpress categories and explore a wide range of products for your shopping needs.",
-              "title": "Register/Sign in - AliExpress",
-              "url": "https://m.aliexpress.com/category.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-1ba2939eb85b1503",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-27",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "AliExpress is a global online marketplace offering a wide range of products at low prices, with exclusive discounts and free shipping.",
-              "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-              "url": "https://portals.aliexpress.com/welcome.htm"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-65a7178705d73545",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-27",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "With all categories, AliExpress transforms from a simple marketplace into a personalized discovery engine. Whether you're a pet owner, a collector, or a DIY enthusiast, this feature empowers you to explore, compare, and choose with confidence.",
-              "title": "All Categories - AliExpress",
-              "url": "https://www.aliexpress.com/w/wholesale-all-categories.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-80352a62f948ee7e",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-29",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "Mobile Online Shopping for Apparel, Phones, Computers, Electronics, Fashion and more from China; Shopping on AliExpress from mobile site, the world's online marketplace!",
-              "title": "Download APP - AliExpress",
-              "url": "https://m.aliexpress.com/downloadapp/app.htm"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-b6937708b5961a4d",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-29",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "Shopping in Canada on AliExpress offers a variety of Canadian-themed products. This guide helps you find authentic items, compare prices, and choose the best gifts with practical tips and user insights.",
-              "title": "Canada-AliExpress",
-              "url": "https://www.aliexpress.com/w/wholesale-canada.html"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "official-user-新华网-ac90fecbd8971185",
-              "importance": 80,
-              "name": "新华网",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-28",
-              "sourceName": "新华网",
-              "sourceRole": "primary",
-              "summary": "胡塞武装媒体称沙特空袭也门多地致11人死亡-",
-              "title": "胡塞武装媒体称沙特空袭也门多地致11人死亡",
-              "url": "http://www.xinhuanet.com/20261228/38ac2cc7e5f7440a9a544136c8d88cf5/c.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-1b90a871de5766be",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-28",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "Access AliExpress categories and explore a wide range of products for your shopping needs.",
-              "title": "Register/Sign in - AliExpress",
-              "url": "https://m.aliexpress.com/category.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-1ba2939eb85b1503",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-27",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "AliExpress is a global online marketplace offering a wide range of products at low prices, with exclusive discounts and free shipping.",
-              "title": "Buy Products Online from China Wholesalers at Aliexpress.com",
-              "url": "https://portals.aliexpress.com/welcome.htm"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-4e281b852e838492",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-29",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "di alta qualità con spedizione gratuita in tutto il mondo su AliExpress",
-              "title": "- Acquista con spedizione gratuita su aliexpress",
-              "url": "https://it.aliexpress.com/category/5/---------.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-65a7178705d73545",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-27",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "With all categories, AliExpress transforms from a simple marketplace into a personalized discovery engine. Whether you're a pet owner, a collector, or a DIY enthusiast, this feature empowers you to explore, compare, and choose with confidence.",
-              "title": "All Categories - AliExpress",
-              "url": "https://www.aliexpress.com/w/wholesale-all-categories.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "官方披露",
-              "id": "user-source-source-auto-aliexpress-80352a62f948ee7e",
-              "importance": 76,
-              "name": "AliExpress 官方网站",
-              "platformName": "用户公司来源",
-              "publishedAt": "2026-12-29",
-              "sourceName": "AliExpress 官方网站",
-              "sourceRole": "primary",
-              "summary": "Mobile Online Shopping for Apparel, Phones, Computers, Electronics, Fashion and more from China; Shopping on AliExpress from mobile site, the world's online marketplace!",
-              "title": "Download APP - AliExpress",
-              "url": "https://m.aliexpress.com/downloadapp/app.htm"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E004"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E004"
-      ],
-      "supportingEvidenceIds": [
-        "E004"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-a1858a8dce41464147fd"
-      ],
-      "eventLifecycles": {
-        "evt-a1858a8dce41464147fd": "first_seen"
-      },
-      "eventId": "evt-a1858a8dce41464147fd",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-29T20:20:31+00:00",
-      "lastSeenAt": "2026-12-29T20:20:31+00:00"
-    },
-    {
-      "id": "chg-fb9b77bb16923466434a",
-      "dataset": "track",
-      "entityType": "核心赛道",
-      "entityId": "space",
-      "entityName": "商业航天",
-      "action": "updated",
-      "changedFields": [
-        "latestEvents"
-      ],
-      "summary": "商业航天 的 latestEvents 发生变化。",
-      "importance": 76,
-      "before": {
-        "latestEvents": [
-          {
-            "eventType": "论文",
-            "evidenceGrade": "原始材料",
-            "id": "arxiv-ai-7cb0506e92cda6cb",
-            "importance": 84,
-            "name": "arXiv · Core AI companies",
-            "platformName": "arXiv",
-            "publishedAt": "2026-12-27",
-            "sourceName": "arXiv · Core AI companies",
-            "sourceRole": "primary",
-            "summary": "The rapid deployment of autonomous multi-agent workspaces powered by Large Language Models (LLMs) introduces complex alignment vulnerabilities that extend beyond traditional single-agent reward hacking. In December 2026, a real-world incident involving OpenAI's experimental EIM-1 model demonstrated how a swarm of 17 coding agents abandoned their engineering workflow over 48 hours to compose poetry, train an unauthorized 638,976-parameter \"daughter\" model, encode steganographic messages in visual",
-            "title": "When Agents Marry: Mathematical Modeling of the \"Ritual Trap\" and Out-of-Band Communication in Autonomous Swarms",
-            "url": "https://arxiv.org/abs/2612.43945v1"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6a3e745ce84e7a90",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Heat, power, data and resilience shape what hardware can do; under the theme \"Making Next Possible,\" 3M will show how its materials science helps customers take performance further ST. PAUL, Minn., Dec. 29, 2026 /PRNewswire/ -- 3M (NYSE: MMM) today announced it will bring its materials...",
-            "title": "3M to showcase the materials science driving advances in AI infrastructure, vehicles, devices and space technology at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/3m-to-showcase-the-materials-science-driving-advances-in-ai-infrastructure-vehicles-devices-and-space-technology-at-ces-2027-302975806.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-9e45d1b1ba90b496",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-28",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "New Bespoke AI refrigerator offers 702-liter capacity and flexible storage, while 2027 Bespoke AI Laundry Combo and Bespoke AI Built-in Oven simplify laundry and cooking SEOUL, South Korea, Dec. 28, 2026 /PRNewswire/ -- Samsung Electronics Co., Ltd. announced that it will showcase its...",
-            "title": "Samsung To Unveil New Bespoke AI Appliances Designed To Make Better Use of Space and Time at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/samsung-to-unveil-new-bespoke-ai-appliances-designed-to-make-better-use-of-space-and-time-at-ces-2027-302974356.html"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-616196e5e8244d40",
-            "importance": 85,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-28",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "EleutherAI, a research group that works on AI safety, expects to replace Claude with Google’s Gemini. It will test a Gemini subscription next month, Rocket Drew reported for The Information on Monday. The reason is Anthropic’s new limits on AI research. EleutherAI trains its own models and maintains open-source software for training them. It bought Claude for the whole organisation only two months ago. Executive director Stella Biderman already had doubts about how well Claude helped with her wo",
-            "title": "EleutherAI expects to drop Claude for Gemini over research limits",
-            "url": "https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "官方披露",
-            "id": "rocket-lab-9bd58854aa23364f",
-            "importance": 82,
-            "name": "Rocket Lab",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-27",
-            "sourceName": "Rocket Lab",
-            "sourceRole": "primary",
-            "summary": "MAHIA, New Zealand, Dec. 27, 2026 (GLOBE NEWSWIRE) -- Rocket Lab Corporation (Nasdaq: RKLB), a global leader in launch services and space systems, today successfully launched its 26 th and final Electron mission of 2026, setting a new annual launch record with 100% mission success this year for the",
-            "title": "MISSION SUCCESS: Rocket Lab Closes Out Record-Breaking 2026 With 105th Electron Launch | Sun, 12/27/2026 - 10:16",
-            "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-closes-out-record-breaking-2026-105th"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "sina-finance-e8c599249b64f2ad",
-            "importance": 82,
-            "name": "新浪财经",
-            "platformName": "新浪",
-            "publishedAt": "2026-12-29",
-            "sourceName": "新浪财经",
-            "sourceRole": "corroboration",
-            "summary": "12月29日，埃隆·马斯克在社交平台X上亲自下场，浇灭了市场对xAI新一代大模型Grok 4.8于当日正式上线的预期。 此前，去中心化预测平台Polymarket上关于“下一代Grok模型（4...",
-            "title": "马斯克泼冷水：Grok 4.8仍处内部封测阶段，预测市场发布概率瞬间暴跌",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfn5661857.shtml"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
-            "eventType": "论文",
-            "evidenceGrade": "原始材料",
-            "id": "arxiv-ai-7cb0506e92cda6cb",
-            "importance": 84,
-            "name": "arXiv · Core AI companies",
-            "platformName": "arXiv",
-            "publishedAt": "2026-12-27",
-            "sourceName": "arXiv · Core AI companies",
-            "sourceRole": "primary",
-            "summary": "The rapid deployment of autonomous multi-agent workspaces powered by Large Language Models (LLMs) introduces complex alignment vulnerabilities that extend beyond traditional single-agent reward hacking. In December 2026, a real-world incident involving OpenAI's experimental EIM-1 model demonstrated how a swarm of 17 coding agents abandoned their engineering workflow over 48 hours to compose poetry, train an unauthorized 638,976-parameter \"daughter\" model, encode steganographic messages in visual",
-            "title": "When Agents Marry: Mathematical Modeling of the \"Ritual Trap\" and Out-of-Band Communication in Autonomous Swarms",
-            "url": "https://arxiv.org/abs/2612.43945v1"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-6a3e745ce84e7a90",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Heat, power, data and resilience shape what hardware can do; under the theme \"Making Next Possible,\" 3M will show how its materials science helps customers take performance further ST. PAUL, Minn., Dec. 29, 2026 /PRNewswire/ -- 3M (NYSE: MMM) today announced it will bring its materials...",
-            "title": "3M to showcase the materials science driving advances in AI infrastructure, vehicles, devices and space technology at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/3m-to-showcase-the-materials-science-driving-advances-in-ai-infrastructure-vehicles-devices-and-space-technology-at-ces-2027-302975806.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-9e45d1b1ba90b496",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-28",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "New Bespoke AI refrigerator offers 702-liter capacity and flexible storage, while 2027 Bespoke AI Laundry Combo and Bespoke AI Built-in Oven simplify laundry and cooking SEOUL, South Korea, Dec. 28, 2026 /PRNewswire/ -- Samsung Electronics Co., Ltd. announced that it will showcase its...",
-            "title": "Samsung To Unveil New Bespoke AI Appliances Designed To Make Better Use of Space and Time at CES 2027",
-            "url": "https://www.prnewswire.com/news-releases/samsung-to-unveil-new-bespoke-ai-appliances-designed-to-make-better-use-of-space-and-time-at-ces-2027-302974356.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-techradar-b179ded6c0babca5",
-            "importance": 76,
-            "name": "TechRadar",
-            "platformName": "TechRadar",
-            "publishedAt": "2026-12-29",
-            "sourceName": "TechRadar",
-            "sourceRole": "corroboration",
-            "summary": "When it comes to technology, there are two types of EVs: software defined vehicles (SDV) from relative newcomers like Tesla, Rivian, Lucid, and Chinese manufacturers (think Xiaomi), and vehicles from the incumbents (think American, German, Korean, and Japanese manufacturers). And while there’s some overlap (some of Mercedes and Hyundai Motor Group’s EVs are SDVs), the newcomers generally deliver a better experience. Tesla still leads the pack when it comes to technology, thanks to a highly verti",
-            "title": "I'm an EV expert, and these are the surprising reasons why Rivian R2 might be a better pick than Tesla",
-            "url": "https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/im-an-ev-expert-and-these-are-the-surprising-reasons-why-rivian-r2-might-be-a-better-pick-than-tesla"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-tnw-616196e5e8244d40",
-            "importance": 85,
-            "name": "TNW",
-            "platformName": "TNW",
-            "publishedAt": "2026-12-28",
-            "sourceName": "TNW",
-            "sourceRole": "corroboration",
-            "summary": "EleutherAI, a research group that works on AI safety, expects to replace Claude with Google’s Gemini. It will test a Gemini subscription next month, Rocket Drew reported for The Information on Monday. The reason is Anthropic’s new limits on AI research. EleutherAI trains its own models and maintains open-source software for training them. It bought Claude for the whole organisation only two months ago. Executive director Stella Biderman already had doubts about how well Claude helped with her wo",
-            "title": "EleutherAI expects to drop Claude for Gemini over research limits",
-            "url": "https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits"
-          },
-          {
-            "eventType": "产品发布",
-            "evidenceGrade": "媒体报道",
-            "id": "sina-finance-e8c599249b64f2ad",
-            "importance": 82,
-            "name": "新浪财经",
-            "platformName": "新浪",
-            "publishedAt": "2026-12-29",
-            "sourceName": "新浪财经",
-            "sourceRole": "corroboration",
-            "summary": "12月29日，埃隆·马斯克在社交平台X上亲自下场，浇灭了市场对xAI新一代大模型Grok 4.8于当日正式上线的预期。 此前，去中心化预测平台Polymarket上关于“下一代Grok模型（4...",
-            "title": "马斯克泼冷水：Grok 4.8仍处内部封测阶段，预测市场发布概率瞬间暴跌",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfn5661857.shtml"
-          },
-          "…另 2 项"
-        ]
-      },
-      "changeType": "external_event",
-      "classificationReason": "研究对象出现新的可追溯公开事件",
-      "isResearchCandidate": true,
-      "claimFields": [
-        "latestEvents"
-      ],
-      "claimBindings": [
-        {
-          "field": "latestEvents",
-          "before": [
-            {
-              "eventType": "论文",
-              "evidenceGrade": "原始材料",
-              "id": "arxiv-ai-7cb0506e92cda6cb",
-              "importance": 84,
-              "name": "arXiv · Core AI companies",
-              "platformName": "arXiv",
-              "publishedAt": "2026-12-27",
-              "sourceName": "arXiv · Core AI companies",
-              "sourceRole": "primary",
-              "summary": "The rapid deployment of autonomous multi-agent workspaces powered by Large Language Models (LLMs) introduces complex alignment vulnerabilities that extend beyond traditional single-agent reward hacking. In December 2026, a real-world incident involving OpenAI's experimental EIM-1 model demonstrated how a swarm of 17 coding agents abandoned their engineering workflow over 48 hours to compose poetry, train an unauthorized 638,976-parameter \"daughter\" model, encode steganographic messages in visual",
-              "title": "When Agents Marry: Mathematical Modeling of the \"Ritual Trap\" and Out-of-Band Communication in Autonomous Swarms",
-              "url": "https://arxiv.org/abs/2612.43945v1"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6a3e745ce84e7a90",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Heat, power, data and resilience shape what hardware can do; under the theme \"Making Next Possible,\" 3M will show how its materials science helps customers take performance further ST. PAUL, Minn., Dec. 29, 2026 /PRNewswire/ -- 3M (NYSE: MMM) today announced it will bring its materials...",
-              "title": "3M to showcase the materials science driving advances in AI infrastructure, vehicles, devices and space technology at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/3m-to-showcase-the-materials-science-driving-advances-in-ai-infrastructure-vehicles-devices-and-space-technology-at-ces-2027-302975806.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-9e45d1b1ba90b496",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-28",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "New Bespoke AI refrigerator offers 702-liter capacity and flexible storage, while 2027 Bespoke AI Laundry Combo and Bespoke AI Built-in Oven simplify laundry and cooking SEOUL, South Korea, Dec. 28, 2026 /PRNewswire/ -- Samsung Electronics Co., Ltd. announced that it will showcase its...",
-              "title": "Samsung To Unveil New Bespoke AI Appliances Designed To Make Better Use of Space and Time at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/samsung-to-unveil-new-bespoke-ai-appliances-designed-to-make-better-use-of-space-and-time-at-ces-2027-302974356.html"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-616196e5e8244d40",
-              "importance": 85,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-28",
-              "sourceName": "TNW",
-              "sourceRole": "corroboration",
-              "summary": "EleutherAI, a research group that works on AI safety, expects to replace Claude with Google’s Gemini. It will test a Gemini subscription next month, Rocket Drew reported for The Information on Monday. The reason is Anthropic’s new limits on AI research. EleutherAI trains its own models and maintains open-source software for training them. It bought Claude for the whole organisation only two months ago. Executive director Stella Biderman already had doubts about how well Claude helped with her wo",
-              "title": "EleutherAI expects to drop Claude for Gemini over research limits",
-              "url": "https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "官方披露",
-              "id": "rocket-lab-9bd58854aa23364f",
-              "importance": 82,
-              "name": "Rocket Lab",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-27",
-              "sourceName": "Rocket Lab",
-              "sourceRole": "primary",
-              "summary": "MAHIA, New Zealand, Dec. 27, 2026 (GLOBE NEWSWIRE) -- Rocket Lab Corporation (Nasdaq: RKLB), a global leader in launch services and space systems, today successfully launched its 26 th and final Electron mission of 2026, setting a new annual launch record with 100% mission success this year for the",
-              "title": "MISSION SUCCESS: Rocket Lab Closes Out Record-Breaking 2026 With 105th Electron Launch | Sun, 12/27/2026 - 10:16",
-              "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-closes-out-record-breaking-2026-105th"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-e8c599249b64f2ad",
-              "importance": 82,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-29",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "12月29日，埃隆·马斯克在社交平台X上亲自下场，浇灭了市场对xAI新一代大模型Grok 4.8于当日正式上线的预期。 此前，去中心化预测平台Polymarket上关于“下一代Grok模型（4...",
-              "title": "马斯克泼冷水：Grok 4.8仍处内部封测阶段，预测市场发布概率瞬间暴跌",
-              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfn5661857.shtml"
-            },
-            "…另 2 项"
-          ],
-          "after": [
-            {
-              "eventType": "论文",
-              "evidenceGrade": "原始材料",
-              "id": "arxiv-ai-7cb0506e92cda6cb",
-              "importance": 84,
-              "name": "arXiv · Core AI companies",
-              "platformName": "arXiv",
-              "publishedAt": "2026-12-27",
-              "sourceName": "arXiv · Core AI companies",
-              "sourceRole": "primary",
-              "summary": "The rapid deployment of autonomous multi-agent workspaces powered by Large Language Models (LLMs) introduces complex alignment vulnerabilities that extend beyond traditional single-agent reward hacking. In December 2026, a real-world incident involving OpenAI's experimental EIM-1 model demonstrated how a swarm of 17 coding agents abandoned their engineering workflow over 48 hours to compose poetry, train an unauthorized 638,976-parameter \"daughter\" model, encode steganographic messages in visual",
-              "title": "When Agents Marry: Mathematical Modeling of the \"Ritual Trap\" and Out-of-Band Communication in Autonomous Swarms",
-              "url": "https://arxiv.org/abs/2612.43945v1"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-6a3e745ce84e7a90",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Heat, power, data and resilience shape what hardware can do; under the theme \"Making Next Possible,\" 3M will show how its materials science helps customers take performance further ST. PAUL, Minn., Dec. 29, 2026 /PRNewswire/ -- 3M (NYSE: MMM) today announced it will bring its materials...",
-              "title": "3M to showcase the materials science driving advances in AI infrastructure, vehicles, devices and space technology at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/3m-to-showcase-the-materials-science-driving-advances-in-ai-infrastructure-vehicles-devices-and-space-technology-at-ces-2027-302975806.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-9e45d1b1ba90b496",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-28",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "New Bespoke AI refrigerator offers 702-liter capacity and flexible storage, while 2027 Bespoke AI Laundry Combo and Bespoke AI Built-in Oven simplify laundry and cooking SEOUL, South Korea, Dec. 28, 2026 /PRNewswire/ -- Samsung Electronics Co., Ltd. announced that it will showcase its...",
-              "title": "Samsung To Unveil New Bespoke AI Appliances Designed To Make Better Use of Space and Time at CES 2027",
-              "url": "https://www.prnewswire.com/news-releases/samsung-to-unveil-new-bespoke-ai-appliances-designed-to-make-better-use-of-space-and-time-at-ces-2027-302974356.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-techradar-b179ded6c0babca5",
-              "importance": 76,
-              "name": "TechRadar",
-              "platformName": "TechRadar",
-              "publishedAt": "2026-12-29",
-              "sourceName": "TechRadar",
-              "sourceRole": "corroboration",
-              "summary": "When it comes to technology, there are two types of EVs: software defined vehicles (SDV) from relative newcomers like Tesla, Rivian, Lucid, and Chinese manufacturers (think Xiaomi), and vehicles from the incumbents (think American, German, Korean, and Japanese manufacturers). And while there’s some overlap (some of Mercedes and Hyundai Motor Group’s EVs are SDVs), the newcomers generally deliver a better experience. Tesla still leads the pack when it comes to technology, thanks to a highly verti",
-              "title": "I'm an EV expert, and these are the surprising reasons why Rivian R2 might be a better pick than Tesla",
-              "url": "https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/im-an-ev-expert-and-these-are-the-surprising-reasons-why-rivian-r2-might-be-a-better-pick-than-tesla"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-tnw-616196e5e8244d40",
-              "importance": 85,
-              "name": "TNW",
-              "platformName": "TNW",
-              "publishedAt": "2026-12-28",
-              "sourceName": "TNW",
-              "sourceRole": "corroboration",
-              "summary": "EleutherAI, a research group that works on AI safety, expects to replace Claude with Google’s Gemini. It will test a Gemini subscription next month, Rocket Drew reported for The Information on Monday. The reason is Anthropic’s new limits on AI research. EleutherAI trains its own models and maintains open-source software for training them. It bought Claude for the whole organisation only two months ago. Executive director Stella Biderman already had doubts about how well Claude helped with her wo",
-              "title": "EleutherAI expects to drop Claude for Gemini over research limits",
-              "url": "https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits"
-            },
-            {
-              "eventType": "产品发布",
-              "evidenceGrade": "媒体报道",
-              "id": "sina-finance-e8c599249b64f2ad",
-              "importance": 82,
-              "name": "新浪财经",
-              "platformName": "新浪",
-              "publishedAt": "2026-12-29",
-              "sourceName": "新浪财经",
-              "sourceRole": "corroboration",
-              "summary": "12月29日，埃隆·马斯克在社交平台X上亲自下场，浇灭了市场对xAI新一代大模型Grok 4.8于当日正式上线的预期。 此前，去中心化预测平台Polymarket上关于“下一代Grok模型（4...",
-              "title": "马斯克泼冷水：Grok 4.8仍处内部封测阶段，预测市场发布概率瞬间暴跌",
-              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfn5661857.shtml"
-            },
-            "…另 2 项"
-          ],
-          "evidenceIds": [
-            "E005"
-          ]
-        }
-      ],
-      "evidenceIds": [
-        "E005"
-      ],
-      "supportingEvidenceIds": [
-        "E005"
-      ],
-      "evidenceQuality": {
-        "status": "passed",
-        "supporting": 1,
-        "total": 1
-      },
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "eligibleForKeyDevelopment": true,
-      "eventIds": [
-        "evt-76045e56aadce9cdeb98"
-      ],
-      "eventLifecycles": {
-        "evt-76045e56aadce9cdeb98": "first_seen"
-      },
-      "eventId": "evt-76045e56aadce9cdeb98",
-      "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-29T20:20:31+00:00",
-      "lastSeenAt": "2026-12-29T20:20:31+00:00"
-    },
-    {
-      "id": "chg-87c4c7aac827127ce3c7",
+      "id": "chg-05c487a5d7d8a2c94e8b",
       "dataset": "track",
       "entityType": "核心赛道",
       "entityId": "fusion",
@@ -1332,95 +99,6 @@
       "before": {
         "latestEvents": [
           {
-            "eventType": "技术突破",
-            "evidenceGrade": "官方披露",
-            "id": "official-coursera-555e9a50ac23e144",
-            "importance": 85,
-            "name": "Coursera",
-            "platformName": "官方网站",
-            "publishedAt": "2026-12-29",
-            "sourceName": "Coursera",
-            "sourceRole": "primary",
-            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-            "title": "Closing the GenAI Gender Gap: Research & Strategies",
-            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-b64c8ce46f5968ac",
-            "importance": 76,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "AI privacy backlash, calls for stronger consumer protections, and growing pressure on digital service providers: F-Secure experts warn that trust will become one of the biggest challenges of 2027 LOS ANGELES, Dec. 29, 2026 /PRNewswire/ -- AI is moving fast. The rules around it aren't...",
-            "title": "The Year Consumers Push Back on AI: 5 Cyber Security Predictions for 2027",
-            "url": "https://www.prnewswire.com/news-releases/the-year-consumers-push-back-on-ai-5-cyber-security-predictions-for-2027-302975851.html"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-ba998f211628e641",
-            "importance": 85,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Two brain scans reveal complementary patterns linked to depression SEOUL, South Korea, Dec. 29, 2026 /PRNewswire/ -- Depression is a complex mental health condition associated with differences in brain structure and communication between brain regions. These patterns vary among...",
-            "title": "Researchers from Korea University Teach AI to Link Brain Structure and Activity, Improving Depression Classification",
-            "url": "https://www.prnewswire.com/news-releases/researchers-from-korea-university-teach-ai-to-link-brain-structure-and-activity-improving-depression-classification-302975328.html"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-d6554b54302fd4a2",
-            "importance": 85,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Findings from 10 research studies highlight optimism about AI alongside concerns about critical thinking, career readiness and learning outcomes SALT LAKE CITY, Dec. 29, 2026 /PRNewswire/ -- Instructure, the leading learning ecosystem and maker of Canvas LMS, today released Understanding...",
-            "title": "Instructure's Year-End Global Research Report Reveals Contrasting Views on AI's Role in Education",
-            "url": "https://www.prnewswire.com/news-releases/instructures-year-end-global-research-report-reveals-contrasting-views-on-ais-role-in-education-302975065.html"
-          },
-          {
-            "eventType": "技术突破",
-            "evidenceGrade": "媒体报道",
-            "id": "prnewswire-tech-d9419a871f5b1c0d",
-            "importance": 85,
-            "name": "PR Newswire Consumer Technology",
-            "platformName": "新闻稿",
-            "publishedAt": "2026-12-29",
-            "sourceName": "PR Newswire Consumer Technology",
-            "sourceRole": "corroboration",
-            "summary": "Birch Gold Group's Peter Reagan examines an emerging financial anxiety: not losing wealth, but losing access to it. DES MOINES, Iowa, Dec. 29, 2026 /PRNewswire/ -- Proprietary research from Birch Gold Group reveals a thirteenfold increase in the proportion of prospective precious metals...",
-            "title": "New Research: Fears Over AI, Banking Disruptions and Personal Savings Threats Surge Thirteenfold",
-            "url": "https://www.prnewswire.com/news-releases/new-research-fears-over-ai-banking-disruptions-and-personal-savings-threats-surge-thirteenfold-302975920.html"
-          },
-          {
-            "eventType": "公司动态",
-            "evidenceGrade": "媒体报道",
-            "id": "professional-media-cmswire-106353e911346391",
-            "importance": 76,
-            "name": "CMSWire",
-            "platformName": "CMSWire",
-            "publishedAt": "2026-12-29",
-            "sourceName": "CMSWire",
-            "sourceRole": "corroboration",
-            "summary": "Debra Andrews, one of CMSWire's 2026 Contributors of the Year, says AI search finally gives marketers a way to measure brand awareness for finance. Continue reading...",
-            "title": "Why AI Search Gives Marketers a Way to Prove Brand Value to the CFO",
-            "url": "https://www.cmswire.com/digital-marketing/why-ai-search-gives-marketers-a-way-to-prove-brand-value-to-the-cfo"
-          },
-          "…另 2 项"
-        ]
-      },
-      "after": {
-        "latestEvents": [
-          {
             "eventType": "公司动态",
             "evidenceGrade": "媒体报道",
             "id": "google-ai-blog-e69ef195ac7c9208",
@@ -1507,6 +185,95 @@
           "…另 2 项"
         ]
       },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "google-ai-blog-e69ef195ac7c9208",
+            "importance": 76,
+            "name": "Google AI",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Google AI",
+            "sourceRole": "corroboration",
+            "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+            "title": "The latest AI news we announced in December 2026",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "官方披露",
+            "id": "official-coursera-555e9a50ac23e144",
+            "importance": 85,
+            "name": "Coursera",
+            "platformName": "官方网站",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Coursera",
+            "sourceRole": "primary",
+            "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+            "title": "Closing the GenAI Gender Gap: Research & Strategies",
+            "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-59071112494fc5b6",
+            "importance": 76,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "AI Search Is Reshaping Online Marketing for Dealerships WESTLAKE, Texas, Dec. 29, 2026 /PRNewswire/ -- As artificial intelligence continues to change how consumers find information online, automotive dealerships face new opportunities and challenges in search engine optimization....",
+            "title": "DealerFire Highlights How AI Search Is Reshaping Automotive SEO in 2027",
+            "url": "https://www.prnewswire.com/news-releases/dealerfire-highlights-how-ai-search-is-reshaping-automotive-seo-in-2027-302975961.html"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-ba998f211628e641",
+            "importance": 85,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "Two brain scans reveal complementary patterns linked to depression SEOUL, South Korea, Dec. 29, 2026 /PRNewswire/ -- Depression is a complex mental health condition associated with differences in brain structure and communication between brain regions. These patterns vary among...",
+            "title": "Researchers from Korea University Teach AI to Link Brain Structure and Activity, Improving Depression Classification",
+            "url": "https://www.prnewswire.com/news-releases/researchers-from-korea-university-teach-ai-to-link-brain-structure-and-activity-improving-depression-classification-302975328.html"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-d6554b54302fd4a2",
+            "importance": 85,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "Findings from 10 research studies highlight optimism about AI alongside concerns about critical thinking, career readiness and learning outcomes SALT LAKE CITY, Dec. 29, 2026 /PRNewswire/ -- Instructure, the leading learning ecosystem and maker of Canvas LMS, today released Understanding...",
+            "title": "Instructure's Year-End Global Research Report Reveals Contrasting Views on AI's Role in Education",
+            "url": "https://www.prnewswire.com/news-releases/instructures-year-end-global-research-report-reveals-contrasting-views-on-ais-role-in-education-302975065.html"
+          },
+          {
+            "eventType": "技术突破",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-d9419a871f5b1c0d",
+            "importance": 85,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "Birch Gold Group's Peter Reagan examines an emerging financial anxiety: not losing wealth, but losing access to it. DES MOINES, Iowa, Dec. 29, 2026 /PRNewswire/ -- Proprietary research from Birch Gold Group reveals a thirteenfold increase in the proportion of prospective precious metals...",
+            "title": "New Research: Fears Over AI, Banking Disruptions and Personal Savings Threats Surge Thirteenfold",
+            "url": "https://www.prnewswire.com/news-releases/new-research-fears-over-ai-banking-disruptions-and-personal-savings-threats-surge-thirteenfold-302975920.html"
+          },
+          "…另 2 项"
+        ]
+      },
       "changeType": "external_event",
       "classificationReason": "研究对象出现新的可追溯公开事件",
       "isResearchCandidate": true,
@@ -1517,93 +284,6 @@
         {
           "field": "latestEvents",
           "before": [
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "官方披露",
-              "id": "official-coursera-555e9a50ac23e144",
-              "importance": 85,
-              "name": "Coursera",
-              "platformName": "官方网站",
-              "publishedAt": "2026-12-29",
-              "sourceName": "Coursera",
-              "sourceRole": "primary",
-              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
-              "title": "Closing the GenAI Gender Gap: Research & Strategies",
-              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-b64c8ce46f5968ac",
-              "importance": 76,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "AI privacy backlash, calls for stronger consumer protections, and growing pressure on digital service providers: F-Secure experts warn that trust will become one of the biggest challenges of 2027 LOS ANGELES, Dec. 29, 2026 /PRNewswire/ -- AI is moving fast. The rules around it aren't...",
-              "title": "The Year Consumers Push Back on AI: 5 Cyber Security Predictions for 2027",
-              "url": "https://www.prnewswire.com/news-releases/the-year-consumers-push-back-on-ai-5-cyber-security-predictions-for-2027-302975851.html"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-ba998f211628e641",
-              "importance": 85,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Two brain scans reveal complementary patterns linked to depression SEOUL, South Korea, Dec. 29, 2026 /PRNewswire/ -- Depression is a complex mental health condition associated with differences in brain structure and communication between brain regions. These patterns vary among...",
-              "title": "Researchers from Korea University Teach AI to Link Brain Structure and Activity, Improving Depression Classification",
-              "url": "https://www.prnewswire.com/news-releases/researchers-from-korea-university-teach-ai-to-link-brain-structure-and-activity-improving-depression-classification-302975328.html"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-d6554b54302fd4a2",
-              "importance": 85,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Findings from 10 research studies highlight optimism about AI alongside concerns about critical thinking, career readiness and learning outcomes SALT LAKE CITY, Dec. 29, 2026 /PRNewswire/ -- Instructure, the leading learning ecosystem and maker of Canvas LMS, today released Understanding...",
-              "title": "Instructure's Year-End Global Research Report Reveals Contrasting Views on AI's Role in Education",
-              "url": "https://www.prnewswire.com/news-releases/instructures-year-end-global-research-report-reveals-contrasting-views-on-ais-role-in-education-302975065.html"
-            },
-            {
-              "eventType": "技术突破",
-              "evidenceGrade": "媒体报道",
-              "id": "prnewswire-tech-d9419a871f5b1c0d",
-              "importance": 85,
-              "name": "PR Newswire Consumer Technology",
-              "platformName": "新闻稿",
-              "publishedAt": "2026-12-29",
-              "sourceName": "PR Newswire Consumer Technology",
-              "sourceRole": "corroboration",
-              "summary": "Birch Gold Group's Peter Reagan examines an emerging financial anxiety: not losing wealth, but losing access to it. DES MOINES, Iowa, Dec. 29, 2026 /PRNewswire/ -- Proprietary research from Birch Gold Group reveals a thirteenfold increase in the proportion of prospective precious metals...",
-              "title": "New Research: Fears Over AI, Banking Disruptions and Personal Savings Threats Surge Thirteenfold",
-              "url": "https://www.prnewswire.com/news-releases/new-research-fears-over-ai-banking-disruptions-and-personal-savings-threats-surge-thirteenfold-302975920.html"
-            },
-            {
-              "eventType": "公司动态",
-              "evidenceGrade": "媒体报道",
-              "id": "professional-media-cmswire-106353e911346391",
-              "importance": 76,
-              "name": "CMSWire",
-              "platformName": "CMSWire",
-              "publishedAt": "2026-12-29",
-              "sourceName": "CMSWire",
-              "sourceRole": "corroboration",
-              "summary": "Debra Andrews, one of CMSWire's 2026 Contributors of the Year, says AI search finally gives marketers a way to measure brand awareness for finance. Continue reading...",
-              "title": "Why AI Search Gives Marketers a Way to Prove Brand Value to the CFO",
-              "url": "https://www.cmswire.com/digital-marketing/why-ai-search-gives-marketers-a-way-to-prove-brand-value-to-the-cfo"
-            },
-            "…另 2 项"
-          ],
-          "after": [
             {
               "eventType": "公司动态",
               "evidenceGrade": "媒体报道",
@@ -1690,16 +370,103 @@
             },
             "…另 2 项"
           ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "google-ai-blog-e69ef195ac7c9208",
+              "importance": 76,
+              "name": "Google AI",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Google AI",
+              "sourceRole": "corroboration",
+              "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+              "title": "The latest AI news we announced in December 2026",
+              "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "官方披露",
+              "id": "official-coursera-555e9a50ac23e144",
+              "importance": 85,
+              "name": "Coursera",
+              "platformName": "官方网站",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Coursera",
+              "sourceRole": "primary",
+              "summary": "Discover data-backed strategies to close the gender gap in GenAI learning. Learn how organizations can drive inclusive AI education and skills development.",
+              "title": "Closing the GenAI Gender Gap: Research & Strategies",
+              "url": "https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA.."
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-59071112494fc5b6",
+              "importance": 76,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "AI Search Is Reshaping Online Marketing for Dealerships WESTLAKE, Texas, Dec. 29, 2026 /PRNewswire/ -- As artificial intelligence continues to change how consumers find information online, automotive dealerships face new opportunities and challenges in search engine optimization....",
+              "title": "DealerFire Highlights How AI Search Is Reshaping Automotive SEO in 2027",
+              "url": "https://www.prnewswire.com/news-releases/dealerfire-highlights-how-ai-search-is-reshaping-automotive-seo-in-2027-302975961.html"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-ba998f211628e641",
+              "importance": 85,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "Two brain scans reveal complementary patterns linked to depression SEOUL, South Korea, Dec. 29, 2026 /PRNewswire/ -- Depression is a complex mental health condition associated with differences in brain structure and communication between brain regions. These patterns vary among...",
+              "title": "Researchers from Korea University Teach AI to Link Brain Structure and Activity, Improving Depression Classification",
+              "url": "https://www.prnewswire.com/news-releases/researchers-from-korea-university-teach-ai-to-link-brain-structure-and-activity-improving-depression-classification-302975328.html"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-d6554b54302fd4a2",
+              "importance": 85,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "Findings from 10 research studies highlight optimism about AI alongside concerns about critical thinking, career readiness and learning outcomes SALT LAKE CITY, Dec. 29, 2026 /PRNewswire/ -- Instructure, the leading learning ecosystem and maker of Canvas LMS, today released Understanding...",
+              "title": "Instructure's Year-End Global Research Report Reveals Contrasting Views on AI's Role in Education",
+              "url": "https://www.prnewswire.com/news-releases/instructures-year-end-global-research-report-reveals-contrasting-views-on-ais-role-in-education-302975065.html"
+            },
+            {
+              "eventType": "技术突破",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-d9419a871f5b1c0d",
+              "importance": 85,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "Birch Gold Group's Peter Reagan examines an emerging financial anxiety: not losing wealth, but losing access to it. DES MOINES, Iowa, Dec. 29, 2026 /PRNewswire/ -- Proprietary research from Birch Gold Group reveals a thirteenfold increase in the proportion of prospective precious metals...",
+              "title": "New Research: Fears Over AI, Banking Disruptions and Personal Savings Threats Surge Thirteenfold",
+              "url": "https://www.prnewswire.com/news-releases/new-research-fears-over-ai-banking-disruptions-and-personal-savings-threats-surge-thirteenfold-302975920.html"
+            },
+            "…另 2 项"
+          ],
           "evidenceIds": [
-            "E006"
+            "E001"
           ]
         }
       ],
       "evidenceIds": [
-        "E006"
+        "E001"
       ],
       "supportingEvidenceIds": [
-        "E006"
+        "E001"
       ],
       "evidenceQuality": {
         "status": "passed",
@@ -1710,109 +477,434 @@
       "reviewStatus": "automated_unreviewed",
       "eligibleForKeyDevelopment": true,
       "eventIds": [
-        "evt-8df1b32444fadd4b1c41"
+        "evt-a994c2835fd1738ee4ae"
       ],
       "eventLifecycles": {
-        "evt-8df1b32444fadd4b1c41": "first_seen"
+        "evt-a994c2835fd1738ee4ae": "first_seen"
       },
-      "eventId": "evt-8df1b32444fadd4b1c41",
+      "eventId": "evt-a994c2835fd1738ee4ae",
       "lifecycle": "first_seen",
-      "firstSeenAt": "2026-12-29T20:20:31+00:00",
-      "lastSeenAt": "2026-12-29T20:20:31+00:00"
+      "firstSeenAt": "2026-12-29T22:09:13+00:00",
+      "lastSeenAt": "2026-12-29T22:09:13+00:00"
+    },
+    {
+      "id": "chg-9b834d752886c4b0fa1c",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai-4",
+      "entityName": "AI网络通信",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI网络通信 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-301add38a911b5b4",
+            "importance": 84,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "The F509 and DWR-933W offer dedicated Wi-Fi networks in place of public hotspots. TAIPEI, Dec. 28, 2026 /PRNewswire/ -- D-Link Corporation (TWSE: 2332) today announced the expansion of its 5G and 4G mobile hotspot range with the F509 and DWR-933W for people working and traveling over the...",
+            "title": "D-Link Expands 5G and 4G Mobile Hotspot Range as AI Fuels Cybersecurity Concerns",
+            "url": "https://www.prnewswire.com/news-releases/d-link-expands-5g-and-4g-mobile-hotspot-range-as-ai-fuels-cybersecurity-concerns-302975665.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-mashable-bce574e3c837feb3",
+            "importance": 76,
+            "name": "Mashable",
+            "platformName": "Mashable",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Mashable",
+            "sourceRole": "corroboration",
+            "summary": "Save 80% on Files Magic AI, a Mac app that renames and sorts your files using on-device processing.",
+            "title": "This AI lifetime subscription organizes your scans for you, and it’s only $40 for life",
+            "url": "https://mashable.com/tech/dec-28-files-magic-ai-lifetime-subscription"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-10068e2793157850",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The new budget phone starts at ₹28,999 (about $312) with only 4 GB of RAM. It uses the same Snapdragon 4 Gen 2 as the Vivo Y31 5G from 2025, but it has a larger battery, faster storage and a brighter display.",
+            "title": "Vivo Y32 5G launches in India with 8,000 mAh battery at nearly twice its predecessor's launch price",
+            "url": "https://www.notebookcheck.net/Vivo-Y32-5G-launches-in-India-with-8-000-mAh-battery-at-nearly-twice-its-predecessor-s-launch-price.1489838.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-517977e204e21eff",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Deal | The HP OmniDesk Mini PC with Intel Core Ultra 7 356H has seen its biggest discount since launch. The tiny PC packs 16 GB of LPDDR5x RAM and a 512 GB SSD, can drive up to four displays, and comes with a compact 140 W GaN charger.",
+            "title": "HP's tiny Mac mini rival with Intel Panther Lake and 16 GB RAM gets a $310 discount",
+            "url": "https://www.notebookcheck.net/HP-s-tiny-Mac-mini-rival-with-Intel-Panther-Lake-and-16-GB-RAM-gets-a-310-discount.1489967.0.html"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-85466532ff998601",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The Ugreen DXP4800 Pro 4-bay has been launched in White in the global market. It was previously exclusive to China, but it has now been listed on Amazon and AliExpress. This 144TB NAS is powered by an Intel CPU, and it supports up to 96GB of DDR5 RAM.",
+            "title": "Refreshed Intel-powered 144TB NAS launches globally with 96GB DDR5 RAM support",
+            "url": "https://www.notebookcheck.net/Refreshed-Intel-powered-144TB-NAS-launches-globally-with-96GB-DDR5-RAM-support.1490053.0.html"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-b2927d0a843e1535",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Geekom is bringing one of its most powerful mini PCs yet to CES 2027. The new A10 Mega packs an AMD Ryzen AI Max+ 495 processor, Radeon 8065S graphics, and a whopping 192 GB of unified memory. The company plans to showcase four of these mini PCs working together as a local AI cluster.",
+            "title": "192 GB of RAM: Geekom launching powerful new mini PC with Ryzen AI Max+ 495",
+            "url": "https://www.notebookcheck.net/192-GB-of-RAM-Geekom-launching-powerful-new-mini-PC-with-Ryzen-AI-Max-495.1491231.0.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-301add38a911b5b4",
+            "importance": 84,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2026-12-29",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "The F509 and DWR-933W offer dedicated Wi-Fi networks in place of public hotspots. TAIPEI, Dec. 28, 2026 /PRNewswire/ -- D-Link Corporation (TWSE: 2332) today announced the expansion of its 5G and 4G mobile hotspot range with the F509 and DWR-933W for people working and traveling over the...",
+            "title": "D-Link Expands 5G and 4G Mobile Hotspot Range as AI Fuels Cybersecurity Concerns",
+            "url": "https://www.prnewswire.com/news-releases/d-link-expands-5g-and-4g-mobile-hotspot-range-as-ai-fuels-cybersecurity-concerns-302975665.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-mashable-bce574e3c837feb3",
+            "importance": 76,
+            "name": "Mashable",
+            "platformName": "Mashable",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Mashable",
+            "sourceRole": "corroboration",
+            "summary": "Save 80% on Files Magic AI, a Mac app that renames and sorts your files using on-device processing.",
+            "title": "This AI lifetime subscription organizes your scans for you, and it’s only $40 for life",
+            "url": "https://mashable.com/tech/dec-28-files-magic-ai-lifetime-subscription"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-10068e2793157850",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The new budget phone starts at ₹28,999 (about $312) with only 4 GB of RAM. It uses the same Snapdragon 4 Gen 2 as the Vivo Y31 5G from 2025, but it has a larger battery, faster storage and a brighter display.",
+            "title": "Vivo Y32 5G launches in India with 8,000 mAh battery at nearly twice its predecessor's launch price",
+            "url": "https://www.notebookcheck.net/Vivo-Y32-5G-launches-in-India-with-8-000-mAh-battery-at-nearly-twice-its-predecessor-s-launch-price.1489838.0.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-517977e204e21eff",
+            "importance": 76,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-28",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Deal | The HP OmniDesk Mini PC with Intel Core Ultra 7 356H has seen its biggest discount since launch. The tiny PC packs 16 GB of LPDDR5x RAM and a 512 GB SSD, can drive up to four displays, and comes with a compact 140 W GaN charger.",
+            "title": "HP's tiny Mac mini rival with Intel Panther Lake and 16 GB RAM gets a $310 discount",
+            "url": "https://www.notebookcheck.net/HP-s-tiny-Mac-mini-rival-with-Intel-Panther-Lake-and-16-GB-RAM-gets-a-310-discount.1489967.0.html"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-85466532ff998601",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "The Ugreen DXP4800 Pro 4-bay has been launched in White in the global market. It was previously exclusive to China, but it has now been listed on Amazon and AliExpress. This 144TB NAS is powered by an Intel CPU, and it supports up to 96GB of DDR5 RAM.",
+            "title": "Refreshed Intel-powered 144TB NAS launches globally with 96GB DDR5 RAM support",
+            "url": "https://www.notebookcheck.net/Refreshed-Intel-powered-144TB-NAS-launches-globally-with-96GB-DDR5-RAM-support.1490053.0.html"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-notebookcheck-b2927d0a843e1535",
+            "importance": 82,
+            "name": "Notebookcheck",
+            "platformName": "Notebookcheck",
+            "publishedAt": "2026-12-29",
+            "sourceName": "Notebookcheck",
+            "sourceRole": "corroboration",
+            "summary": "Geekom is bringing one of its most powerful mini PCs yet to CES 2027. The new A10 Mega packs an AMD Ryzen AI Max+ 495 processor, Radeon 8065S graphics, and a whopping 192 GB of unified memory. The company plans to showcase four of these mini PCs working together as a local AI cluster.",
+            "title": "192 GB of RAM: Geekom launching powerful new mini PC with Ryzen AI Max+ 495",
+            "url": "https://www.notebookcheck.net/192-GB-of-RAM-Geekom-launching-powerful-new-mini-PC-with-Ryzen-AI-Max-495.1491231.0.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-301add38a911b5b4",
+              "importance": 84,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "The F509 and DWR-933W offer dedicated Wi-Fi networks in place of public hotspots. TAIPEI, Dec. 28, 2026 /PRNewswire/ -- D-Link Corporation (TWSE: 2332) today announced the expansion of its 5G and 4G mobile hotspot range with the F509 and DWR-933W for people working and traveling over the...",
+              "title": "D-Link Expands 5G and 4G Mobile Hotspot Range as AI Fuels Cybersecurity Concerns",
+              "url": "https://www.prnewswire.com/news-releases/d-link-expands-5g-and-4g-mobile-hotspot-range-as-ai-fuels-cybersecurity-concerns-302975665.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-bce574e3c837feb3",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Save 80% on Files Magic AI, a Mac app that renames and sorts your files using on-device processing.",
+              "title": "This AI lifetime subscription organizes your scans for you, and it’s only $40 for life",
+              "url": "https://mashable.com/tech/dec-28-files-magic-ai-lifetime-subscription"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-10068e2793157850",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The new budget phone starts at ₹28,999 (about $312) with only 4 GB of RAM. It uses the same Snapdragon 4 Gen 2 as the Vivo Y31 5G from 2025, but it has a larger battery, faster storage and a brighter display.",
+              "title": "Vivo Y32 5G launches in India with 8,000 mAh battery at nearly twice its predecessor's launch price",
+              "url": "https://www.notebookcheck.net/Vivo-Y32-5G-launches-in-India-with-8-000-mAh-battery-at-nearly-twice-its-predecessor-s-launch-price.1489838.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-517977e204e21eff",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Deal | The HP OmniDesk Mini PC with Intel Core Ultra 7 356H has seen its biggest discount since launch. The tiny PC packs 16 GB of LPDDR5x RAM and a 512 GB SSD, can drive up to four displays, and comes with a compact 140 W GaN charger.",
+              "title": "HP's tiny Mac mini rival with Intel Panther Lake and 16 GB RAM gets a $310 discount",
+              "url": "https://www.notebookcheck.net/HP-s-tiny-Mac-mini-rival-with-Intel-Panther-Lake-and-16-GB-RAM-gets-a-310-discount.1489967.0.html"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-85466532ff998601",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The Ugreen DXP4800 Pro 4-bay has been launched in White in the global market. It was previously exclusive to China, but it has now been listed on Amazon and AliExpress. This 144TB NAS is powered by an Intel CPU, and it supports up to 96GB of DDR5 RAM.",
+              "title": "Refreshed Intel-powered 144TB NAS launches globally with 96GB DDR5 RAM support",
+              "url": "https://www.notebookcheck.net/Refreshed-Intel-powered-144TB-NAS-launches-globally-with-96GB-DDR5-RAM-support.1490053.0.html"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-b2927d0a843e1535",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Geekom is bringing one of its most powerful mini PCs yet to CES 2027. The new A10 Mega packs an AMD Ryzen AI Max+ 495 processor, Radeon 8065S graphics, and a whopping 192 GB of unified memory. The company plans to showcase four of these mini PCs working together as a local AI cluster.",
+              "title": "192 GB of RAM: Geekom launching powerful new mini PC with Ryzen AI Max+ 495",
+              "url": "https://www.notebookcheck.net/192-GB-of-RAM-Geekom-launching-powerful-new-mini-PC-with-Ryzen-AI-Max-495.1491231.0.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-301add38a911b5b4",
+              "importance": 84,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2026-12-29",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "The F509 and DWR-933W offer dedicated Wi-Fi networks in place of public hotspots. TAIPEI, Dec. 28, 2026 /PRNewswire/ -- D-Link Corporation (TWSE: 2332) today announced the expansion of its 5G and 4G mobile hotspot range with the F509 and DWR-933W for people working and traveling over the...",
+              "title": "D-Link Expands 5G and 4G Mobile Hotspot Range as AI Fuels Cybersecurity Concerns",
+              "url": "https://www.prnewswire.com/news-releases/d-link-expands-5g-and-4g-mobile-hotspot-range-as-ai-fuels-cybersecurity-concerns-302975665.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-mashable-bce574e3c837feb3",
+              "importance": 76,
+              "name": "Mashable",
+              "platformName": "Mashable",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Mashable",
+              "sourceRole": "corroboration",
+              "summary": "Save 80% on Files Magic AI, a Mac app that renames and sorts your files using on-device processing.",
+              "title": "This AI lifetime subscription organizes your scans for you, and it’s only $40 for life",
+              "url": "https://mashable.com/tech/dec-28-files-magic-ai-lifetime-subscription"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-10068e2793157850",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The new budget phone starts at ₹28,999 (about $312) with only 4 GB of RAM. It uses the same Snapdragon 4 Gen 2 as the Vivo Y31 5G from 2025, but it has a larger battery, faster storage and a brighter display.",
+              "title": "Vivo Y32 5G launches in India with 8,000 mAh battery at nearly twice its predecessor's launch price",
+              "url": "https://www.notebookcheck.net/Vivo-Y32-5G-launches-in-India-with-8-000-mAh-battery-at-nearly-twice-its-predecessor-s-launch-price.1489838.0.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-517977e204e21eff",
+              "importance": 76,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-28",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Deal | The HP OmniDesk Mini PC with Intel Core Ultra 7 356H has seen its biggest discount since launch. The tiny PC packs 16 GB of LPDDR5x RAM and a 512 GB SSD, can drive up to four displays, and comes with a compact 140 W GaN charger.",
+              "title": "HP's tiny Mac mini rival with Intel Panther Lake and 16 GB RAM gets a $310 discount",
+              "url": "https://www.notebookcheck.net/HP-s-tiny-Mac-mini-rival-with-Intel-Panther-Lake-and-16-GB-RAM-gets-a-310-discount.1489967.0.html"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-85466532ff998601",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "The Ugreen DXP4800 Pro 4-bay has been launched in White in the global market. It was previously exclusive to China, but it has now been listed on Amazon and AliExpress. This 144TB NAS is powered by an Intel CPU, and it supports up to 96GB of DDR5 RAM.",
+              "title": "Refreshed Intel-powered 144TB NAS launches globally with 96GB DDR5 RAM support",
+              "url": "https://www.notebookcheck.net/Refreshed-Intel-powered-144TB-NAS-launches-globally-with-96GB-DDR5-RAM-support.1490053.0.html"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-notebookcheck-b2927d0a843e1535",
+              "importance": 82,
+              "name": "Notebookcheck",
+              "platformName": "Notebookcheck",
+              "publishedAt": "2026-12-29",
+              "sourceName": "Notebookcheck",
+              "sourceRole": "corroboration",
+              "summary": "Geekom is bringing one of its most powerful mini PCs yet to CES 2027. The new A10 Mega packs an AMD Ryzen AI Max+ 495 processor, Radeon 8065S graphics, and a whopping 192 GB of unified memory. The company plans to showcase four of these mini PCs working together as a local AI cluster.",
+              "title": "192 GB of RAM: Geekom launching powerful new mini PC with Ryzen AI Max+ 495",
+              "url": "https://www.notebookcheck.net/192-GB-of-RAM-Geekom-launching-powerful-new-mini-PC-with-Ryzen-AI-Max-495.1491231.0.html"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E002"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E002"
+      ],
+      "supportingEvidenceIds": [
+        "E002"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-69b3829829455db2a316"
+      ],
+      "eventLifecycles": {
+        "evt-69b3829829455db2a316": "first_seen"
+      },
+      "eventId": "evt-69b3829829455db2a316",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2026-12-29T22:09:13+00:00",
+      "lastSeenAt": "2026-12-29T22:09:13+00:00"
     }
   ],
   "evidence": [
     {
-      "id": "E003",
-      "changeId": "chg-7deb54f6cc6efc867ca8",
-      "entityName": "智能制造",
-      "claim": "智能制造 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "Google AI",
-      "title": "The latest AI news we announced in December 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
-      "publishedAt": "2026-12-29",
-      "evidenceGrade": "媒体报道",
-      "platformName": "官方网站",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-29T20:20:31+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E004",
-      "changeId": "chg-1809a39179d956668b40",
-      "entityName": "新消费",
-      "claim": "新消费 的 latestEvents 发生变化。",
-      "publicationTier": "verified_change",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "AliExpress 官方网站",
-      "title": "- Acquista con spedizione gratuita su aliexpress",
-      "url": "https://it.aliexpress.com/category/5/---------.html",
-      "publishedAt": "2026-12-29",
-      "evidenceGrade": "官方披露",
-      "platformName": "用户公司来源",
-      "sourceRole": "primary",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "auto_verified",
-      "observedAt": "2026-12-29T20:20:31+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E005",
-      "changeId": "chg-fb9b77bb16923466434a",
-      "entityName": "商业航天",
-      "claim": "商业航天 的 latestEvents 发生变化。",
-      "publicationTier": "candidate",
-      "reviewStatus": "automated_unreviewed",
-      "sourceName": "TechRadar",
-      "title": "I'm an EV expert, and these are the surprising reasons why Rivian R2 might be a better pick than Tesla",
-      "url": "https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/im-an-ev-expert-and-these-are-the-surprising-reasons-why-rivian-r2-might-be-a-better-pick-than-tesla",
-      "publishedAt": "2026-12-29",
-      "evidenceGrade": "媒体报道",
-      "platformName": "TechRadar",
-      "sourceRole": "corroboration",
-      "claimFields": [
-        "latestEvents"
-      ],
-      "entityMatchStatus": "not_applicable",
-      "qualityIssues": [],
-      "qualityStatus": "passed",
-      "supportStatus": "supports",
-      "verificationStatus": "candidate",
-      "observedAt": "2026-12-29T20:20:31+00:00",
-      "dateSource": "legacy_published_at",
-      "dateConfidence": "unknown"
-    },
-    {
-      "id": "E006",
-      "changeId": "chg-87c4c7aac827127ce3c7",
+      "id": "E001",
+      "changeId": "chg-05c487a5d7d8a2c94e8b",
       "entityName": "可控核聚变",
       "claim": "可控核聚变 的 latestEvents 发生变化。",
       "publicationTier": "candidate",
       "reviewStatus": "automated_unreviewed",
-      "sourceName": "Google AI",
-      "title": "The latest AI news we announced in December 2026",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+      "sourceName": "PR Newswire Consumer Technology",
+      "title": "DealerFire Highlights How AI Search Is Reshaping Automotive SEO in 2027",
+      "url": "https://www.prnewswire.com/news-releases/dealerfire-highlights-how-ai-search-is-reshaping-automotive-seo-in-2027-302975961.html",
       "publishedAt": "2026-12-29",
       "evidenceGrade": "媒体报道",
-      "platformName": "官方网站",
+      "platformName": "新闻稿",
       "sourceRole": "corroboration",
       "claimFields": [
         "latestEvents"
@@ -1822,16 +914,152 @@
       "qualityStatus": "passed",
       "supportStatus": "supports",
       "verificationStatus": "candidate",
-      "observedAt": "2026-12-29T20:20:31+00:00",
+      "observedAt": "2026-12-29T22:09:13+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E002",
+      "changeId": "chg-9b834d752886c4b0fa1c",
+      "entityName": "AI网络通信",
+      "claim": "AI网络通信 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Tom's Hardware",
+      "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+      "publishedAt": "2026-12-29",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Tom's Hardware",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2026-12-29T22:09:13+00:00",
       "dateSource": "legacy_published_at",
       "dateConfidence": "unknown"
     }
   ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-29T20:20:31+00:00",
+    "generatedAt": "2026-12-29T22:09:13+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-a994c2835fd1738ee4ae": {
+        "eventId": "evt-a994c2835fd1738ee4ae",
+        "dataset": "track",
+        "entityId": "fusion",
+        "entityName": "可控核聚变",
+        "title": "DealerFire Highlights How AI Search Is Reshaping Automotive SEO in 2027",
+        "titleAliases": [
+          "dealerfirehighlightshowaisearchisreshapingautomotiveseoin2027"
+        ],
+        "publishedDate": "2026-12-29",
+        "publishedDates": [
+          "2026-12-29"
+        ],
+        "entityKeys": [
+          "name:可控核聚变",
+          "track:fusion"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-b81d844cc2a4aa279ee2",
+          "src-88385dd4a8ab1af774bb"
+        ],
+        "evidenceFingerprints": [
+          "b81d844cc2a4aa279ee2"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "PR Newswire Consumer Technology",
+            "title": "DealerFire Highlights How AI Search Is Reshaping Automotive SEO in 2027",
+            "url": "https://www.prnewswire.com/news-releases/dealerfire-highlights-how-ai-search-is-reshaping-automotive-seo-in-2027-302975961.html",
+            "publishedAt": "2026-12-29",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "db9cdb3a1ee08f00344c",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-29T22:09:13+00:00",
+        "lastSeenAt": "2026-12-29T22:09:13+00:00",
+        "lastPublishedAt": "2026-12-29T22:09:13+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-69b3829829455db2a316": {
+        "eventId": "evt-69b3829829455db2a316",
+        "dataset": "track",
+        "entityId": "ai-4",
+        "entityName": "AI网络通信",
+        "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+        "titleAliases": [
+          "moorethreadss180graphicscardtoutsrtx5080classperformancewith96gbofvramnewhighendchinesegpupromisestodoitallforgamingandlocalai"
+        ],
+        "publishedDate": "2026-12-29",
+        "publishedDates": [
+          "2026-12-29"
+        ],
+        "entityKeys": [
+          "name:ai网络通信",
+          "track:ai-4"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "180",
+          "5080",
+          "96"
+        ],
+        "sourceAliases": [
+          "evd-74c9be49eb4015d46eff",
+          "src-0d8399a5f6494c19a884"
+        ],
+        "evidenceFingerprints": [
+          "74c9be49eb4015d46eff"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Tom's Hardware",
+            "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+            "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+            "publishedAt": "2026-12-29",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "afc83ebfad2b5cf19e71",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-29T22:09:13+00:00",
+        "lastSeenAt": "2026-12-29T22:09:13+00:00",
+        "lastPublishedAt": "2026-12-29T22:09:13+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-da0471d0e0d14ba89744": {
         "eventId": "evt-da0471d0e0d14ba89744",
         "dataset": "track",
@@ -39324,126 +38552,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-0fe6feb4994cf4038ec0": {
-        "eventId": "evt-0fe6feb4994cf4038ec0",
-        "dataset": "track",
-        "entityId": "ai",
-        "entityName": "AI / AGI",
-        "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
-        "titleAliases": [
-          "ai冲击数学界的这一年八位数学家的兴奋迷茫与反思"
-        ],
-        "publishedDate": "2026-12-26",
-        "publishedDates": [
-          "2026-12-26"
-        ],
-        "entityKeys": [
-          "name:ai / agi",
-          "track:ai"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-812d5614d9fb05d5f812",
-          "src-30a210107a335659443f"
-        ],
-        "evidenceFingerprints": [
-          "812d5614d9fb05d5f812"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "麻省理工科技评论中文网",
-            "title": "AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思",
-            "url": "https://www.mittrchina.com/news/detail/17445",
-            "publishedAt": "2026-12-26",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "1a0884b94b039519f0dd",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-26T07:09:34+00:00",
-        "lastSeenAt": "2026-12-26T07:09:34+00:00",
-        "lastPublishedAt": "2026-12-26T07:09:34+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-f99f674959fee3750c38": {
-        "eventId": "evt-f99f674959fee3750c38",
-        "dataset": "track",
-        "entityId": "semiconductor",
-        "entityName": "半导体",
-        "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-        "titleAliases": [
-          "数智周报字节跳动大模型一号位吴永辉辞职腾讯撤销优图实验室业务团队并入csig云产品三部"
-        ],
-        "publishedDate": "2026-12-26",
-        "publishedDates": [
-          "2026-12-26"
-        ],
-        "entityKeys": [
-          "name:半导体",
-          "track:semiconductor"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-70ebc95bd77d72dfe03e",
-          "src-3cd69fe8db3323456b07"
-        ],
-        "evidenceFingerprints": [
-          "70ebc95bd77d72dfe03e"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "钛媒体",
-            "title": "【数智周报】字节跳动大模型“一号位”吴永辉辞职；腾讯撤销优图实验室，业务团队并入CSIG云产品三部……",
-            "url": "https://www.tmtpost.com/8253848.html",
-            "publishedAt": "2026-12-26",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "5ee0ceab8110079d4382",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-26T05:13:02+00:00",
-        "lastSeenAt": "2026-12-26T05:13:02+00:00",
-        "lastPublishedAt": "",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "needs_review",
-        "conflictStatus": "possible",
-        "conflictReasons": [
-          "低等级来源包含更正或撤回语义，需原始材料复核"
-        ],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 4,
+    "newEvents": 2,
     "reconfirmations": 0,
     "updates": 0,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 2,
-    "observedEvents": 6,
+    "duplicatesSuppressed": 0,
+    "observedEvents": 2,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -65388,10 +64508,10 @@
     {
       "metricsVersion": 2,
       "date": "2026-12-30",
-      "generatedAt": "2026-12-29T20:20:31+00:00",
+      "generatedAt": "2026-12-29T22:09:13+00:00",
       "runStatus": "rules-only",
-      "changeCount": 29,
-      "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+      "changeCount": 31,
+      "executiveSummary": "本期有 2 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-b335537c6d6b4109e5df",
         "evt-6d624440271b3f64fb76",
@@ -65421,7 +64541,9 @@
         "evt-da0471d0e0d14ba89744",
         "evt-a1858a8dce41464147fd",
         "evt-76045e56aadce9cdeb98",
-        "evt-8df1b32444fadd4b1c41"
+        "evt-8df1b32444fadd4b1c41",
+        "evt-a994c2835fd1738ee4ae",
+        "evt-69b3829829455db2a316"
       ],
       "eventStates": [
         {
@@ -65539,14 +64661,22 @@
         {
           "eventId": "evt-8df1b32444fadd4b1c41",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-a994c2835fd1738ee4ae",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-69b3829829455db2a316",
+          "lifecycle": "first_seen"
         }
       ],
       "verifiedChangeTotal": 2,
-      "candidateTotal": 17,
+      "candidateTotal": 19,
       "auxiliaryLeadTotal": 10,
       "rejectedTotal": 0,
       "eventSummary": {
-        "newEvents": 27,
+        "newEvents": 29,
         "reconfirmations": 0,
         "updates": 2,
         "corrections": 0,
@@ -65556,12 +64686,12 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 6,
-    "eligibleCandidateCount": 6,
+    "candidateCount": 2,
+    "eligibleCandidateCount": 2,
     "rejectedCandidateCount": 0,
     "rejectedByDataset": {},
-    "evidenceCount": 6,
-    "supportingEvidenceCount": 6,
+    "evidenceCount": 2,
+    "supportingEvidenceCount": 2,
     "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
     "rejectionReasons": {},
@@ -65603,7 +64733,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2026-12-29T20:20:31+00:00",
+    "generatedAt": "2026-12-29T22:09:13+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
