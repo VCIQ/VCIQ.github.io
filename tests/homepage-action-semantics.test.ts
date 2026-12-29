@@ -64,7 +64,7 @@ test("homepage utility actions offer share and event-specific deep research", as
 test("homepage keeps P0/P1/P2 as priority metadata rather than top-level channels", async () => {
   const feed = await source("components/homepage-news-feed.tsx");
   assert.match(feed, /情报频道（主题、对象与来源；优先级不作为频道）/u);
-  assert.match(feed, /\{ id: "innovation", label: "科创" \},\s*\{ id: "rss", label: "RSS" \}/u);
+  assert.match(feed, /\{ id: "innovation", label: "科创" \},\s*\{ id: "venture", label: "创投" \},\s*\{ id: "rss", label: "RSS" \}/u);
   assert.match(feed, /label: "AI \/ AGI"/u);
   assert.match(feed, /label: "人物"/u);
   assert.match(feed, /label: "公司"/u);

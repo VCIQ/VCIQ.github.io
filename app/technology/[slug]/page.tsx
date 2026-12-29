@@ -286,6 +286,9 @@ export default async function SectorDetail({
           </Section>
 
           <Section id="投资机构" title="活跃与关联机构">
+            {sector.slug === "track-1ccjq49" && <Link className={styles.configLink} href="/?channel=venture">
+              创投 · 查看机构动态、机构研究与发行前持股 →
+            </Link>}
             <p className={styles.lead}>
               直接事件与投资类榜单用于激活机构；被投组合和明确投资方向只建立关联，不会被冒充为近期投资动作。机构关联文章的浏览、收藏和分享会同步进入 09 热点的机构榜。
             </p>

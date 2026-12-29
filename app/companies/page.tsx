@@ -41,10 +41,11 @@ export default function CompaniesPage() {
           <span>STAR VC / VERIFIED RELATIONSHIPS</span>
           <h2 id="star-vc-bridge-heading">科创板投资机构</h2>
           <p>
-            {starVcStats.trackedInstitutionCount} 家机构 · {starVcStats.verifiedRelationshipCount} 条已核验投资关系
+            创投跟踪 {starVcStats.trackedInstitutionCount} 家机构 · 全部已核验发行前持股关系 {starVcStats.verifiedRelationshipCount} 条
           </p>
         </div>
-        <Link href="/technology/track-1ccjq49">查看风险投资频道 →</Link>
+        <Link href="/?channel=venture&view=holdings">创投 · 查发行前持股 →</Link>
+        <Link href="/technologies/tracks/track-1ccjq49/#投资机构">风险投资赛道 →</Link>
       </section>
 
       <section className={styles.disclosurePanel} aria-labelledby="listed-disclosure-heading">

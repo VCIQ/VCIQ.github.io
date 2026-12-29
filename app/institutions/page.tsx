@@ -31,6 +31,7 @@ export default function InstitutionsPage() {
       <header className="page-header">
         <p className="eyebrow">04 / INVESTMENT INSTITUTIONS</p>
         <h1>投资机构</h1>
+        <Link href="/?channel=venture">创投 · 查看机构动态与持股关系 →</Link>
         <p>
           机构名单与名次主要以清科 2025 年早期、VC、PE、国资、CVC 与并购主榜为基础；
           投中年度榜单目前用于分类参考，并结合机构官网、近期公开事件及测试版招股说明书抽取结果。

@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { ventureDirectory } from "../lib/venture-directory";
+import { buildVentureSignals, groupVentureEvents } from "../lib/homepage-venture-channel";
+import { buildHomepageInnovationCapitalIndex } from "../lib/homepage-innovation-capital-channel";
+import type { LiveIntelligenceEvent } from "../lib/use-articles";
+import equity from "../public/data/institution_equity_relationships.json";
+import watchlist from "../config/star_vc_watchlist.json";
+import registry from "../config/innovation_investor_registry_v2.json";
+import evidence from "../config/innovation_investor_evidence.json";
+
+const data = ventureDirectory();
+const index = buildHomepageInnovationCapitalIndex(null);
+const row = (id: string, title: string, summary = ""): LiveIntelligenceEvent => ({
+  id, title, summary, region: "中国", type: "公司动态", company: "科技产业", sector: "风险投资",
+  publishedAt: "2026-12-22", importance: 88,
+  source: { name: "新闻", level: "媒体报道", url: "https://example.org/" + id },
+});
+
+test("venture directory uses only verified prospectus rows, separate from tracked names and research", () => {
+  assert.equal(data.holdings.length, equity.verifiedRelationshipCount);
+  assert.equal(new Set(data.holdings.map(h => h.id)).size, data.holdings.length);
+  assert.equal(new Set(data.holdings.map(h => h.trackedName).filter(Boolean)).size, watchlist.stats.trackedInstitutionCount);
+  assert.ok(data.holdings.every(h => h.page > 0 && h.url.startsWith("https://") && Number.isFinite(h.pct)));
+  assert.equal(data.research.length, registry.institutions.length);
+  assert.equal(data.research.flatMap(r => r.events).length, evidence.records.length);
+  assert.ok(data.directory.some(row => row.name === "君联资本"));
+  assert.doesNotMatch(JSON.stringify(data), /reviewedBy|contactPublication|prospectusSha256/u);
+});
+
+test("venture signals link institution aliases to the relevant investment context", () => {
+  const signals = buildVentureSignals([
+    row("a", "早期融资", "The seed round was led by Legend Capital."),
+    row("b", "智能骨盆带完成天使轮", "分别由清水湾基金和松禾资本投资"),
+    row("c", "红杉资本前掌门人警告", "在 Sequoia Capital 任职的资深投资家撰文"),
+    row("d", "芯片企业拟向半导体投资基金出资"),
+    row("e", "京东集团宣布向追觅注资"),
+    row("f", "Benchmark leads Series A funding round"),
+  ], data, index);
+  assert.deepEqual(signals.get("a")?.names, ["君联资本"]);
+  assert.deepEqual(signals.get("b")?.names, ["松禾资本"]);
+  assert.equal(signals.get("c")?.kind, "投资人观点");
+  assert.deepEqual(signals.get("d")?.names, []);
+  assert.equal(signals.get("e")?.kind, "投资报道");
+  assert.deepEqual(signals.get("f")?.names, ["Benchmark"]);
+});
+
+test("neither broad track tags, generic financing, corporate news nor an unrelated cluster prove attribution", () => {
+  const articles = [
+    row("a", "机器人完成融资"),
+    row("b", "芯片融资净买入", "君联资本参与投资"),
+    row("c", "机器人 Benchmark 评测", "公司完成数亿元融资"),
+    row("d", "蚂蚁集团获科技奖"), row("e", "央行公开市场操作"),
+    row("f", "公司完成A轮融资", "参展地址在 in LVCC, South Hall"),
+    row("g", "国家财政补助项目获得资助"),
+    row("h", "松禾资本否认参与投资该项目"),
+    row("i", "设立慈善救助基金"),
+  ];
+  const unrelated = buildHomepageInnovationCapitalIndex(null);
+  unrelated.byCluster.set("cluster", {
+    eventId: "other", sourceUrl: "https://example.org/other", eventClusterId: "cluster",
+    reasonCodes: ["INVESTOR_SOURCE_RESEARCH"], matchedObjects: [{ type: "institution", name: "君联资本" }],
+    publishedAt: "2026-12-21", evidenceTier: "primary", innovationPriority: 90,
+  });
+  articles[0].eventClusterId = "cluster";
+  assert.equal(buildVentureSignals(articles, data, unrelated).size, 0);
+  const official = { ...articles[0], source: { ...articles[0].source, url: "https://example.org/other" } };
+  assert.deepEqual(buildVentureSignals([official], data, unrelated).get("a")?.names, ["君联资本"]);
+});
+
+test("tracked legal names and reviewed aliases are searchable without merging rounds", () => {
+  const investor = data.holdings.find(item => item.trackedName && item.name.includes("Intel Capital"));
+  assert.ok(investor?.trackedName);
+  const one = row("1", "Series A round led by " + investor.name);
+  const two = row("2", "Series B round led by " + investor.name);
+  one.eventClusterId = two.eventClusterId = "same-company";
+  const duplicate = { ...one, id: "3", source: { ...one.source, url: one.source.url + "?utm_source=feed" } };
+  assert.deepEqual(groupVentureEvents([one, two, duplicate]).map(item => item.id), ["1", "2"]);
+  assert.deepEqual(buildVentureSignals([one], data, index).get("1")?.names, [investor.trackedName]);
+  assert.ok(data.directory.find(item => item.name === "Andreessen Horowitz")?.aliases.includes("a16z"));
+});
+
+test("venture loads on demand and links back from each research surface", () => {
+  const feed = readFileSync("components/homepage-news-feed.tsx", "utf8");
+  assert.ok(feed.includes('fetch("/venture-index.json"'));
+  assert.ok(feed.includes('if (channelId === "venture") return ventureSignals.has(item.id)'));
+  for (const page of ["app/innovation-capital", "app/companies", "app/technology/[slug]", "app/institutions"]) {
+    assert.ok(readFileSync(page + "/page.tsx", "utf8").includes("/?channel=venture"));
+  }
+});
