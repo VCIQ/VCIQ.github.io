@@ -87,3 +87,15 @@ test("static projection remains idempotent with both a saved archive and live fe
   assert.equal(first.disclosures.length, data.disclosures.length);
   assert.ok(first.sourceArchive.every(row => row.url.startsWith("https://") && row.date <= first.lastScan));
 });
+
+test("duration phrases and multi-round totals cannot become retained projects", () => {
+  const report = { ...article, title: "成立不足半年融资超亿美元，MirroS押注用代码重构Physical AI",
+    summary: "MirroS（无限镜元）已连续完成三轮融资，累计融资超亿美元。" };
+  for (const title of [report.title, "MirroS融资超亿美元", "今年以来融资1亿元", "三个月完成B轮融资"]) {
+    assert.deepEqual(extractVentureInvestments([{ ...report, title }], data), []);
+  }
+  const old = extractVentureInvestments([article], data)[0];
+  assert.deepEqual(retainedInvestments(data, [{ ...old, project: "成立不足半年" }], [], clear), []);
+  const single = { ...report, title: "星火科技完成3亿元B轮融资", summary: "该公司累计融资超10亿元。" };
+  assert.equal(extractVentureInvestments([single], data)[0].amount, "3亿元");
+});

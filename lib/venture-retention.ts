@@ -5,7 +5,7 @@ import { rssArticleIdentityHref } from "./reviewed-rss";
 import { classifyWeChatArticleUrl } from "./wechat-link-policy";
 import type { LiveIntelligenceEvent } from "./use-articles";
 import type { VentureDirectory } from "./venture-directory";
-import { extractVentureInvestments, investmentKey, type ExtractedInvestment } from "./venture-extraction";
+import { extractVentureInvestments, investmentKey, projectValid, type ExtractedInvestment } from "./venture-extraction";
 
 export type VentureSource = {
   kind: "official" | "wechat" | "media" | "call";
@@ -83,7 +83,7 @@ export function retainedInvestments(data: VentureDirectory, previous: ExtractedI
   for (const row of previous) {
     if (current.has(homepageMaterialUrl(row.url)) || (row.evidenceId && currentIds.has(row.evidenceId)) ||
       keys.has(row.key) || removed(row.url, row.evidenceId) ||
-      !date(row.date) || !row.project || !row.headline || !row.publisher) continue;
+      !date(row.date) || !row.project || !projectValid(row.project) || !row.headline || !row.publisher) continue;
     if (!assessHomepagePublication({ title: row.headline, summary: "", type: "融资", source: { url: row.url } }).admitted) continue;
     if (row.round && data.disclosures.some(d => d.kind === "investment" && d.round &&
       d.title.split(/[（()）]/u).some(name => investmentKey(name, d.round!) === row.key))) continue;

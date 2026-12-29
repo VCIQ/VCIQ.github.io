@@ -67,7 +67,10 @@ function chineseRoles(text: string, resolve: Resolve) {
 const cleanProject = (raw: string) => raw.trim().replace(/^(?:近日,?|官宣[!|]|独家[丨|]|快讯[|:]|再获资本认可!)+/u, "")
   .replace(/^.*(?:公司|企业|独角兽”|AI助手)(?=[A-Za-z\u4e00-\u9fff]{2,})/u, "")
   .replace(/^[「“]|[”」]$/gu, "").trim();
-const projectValid = (name: string) => /^[\p{L}\d][\p{L}\d .&-]{1,36}$/u.test(name)
+// Reject time/quantity prefixes and editorial phrases before a financing
+// verb. "成立不足半年" and "今年以来" do not identify a company.
+const narrative = /^(?:成立|创立|创办|创业|投产|上线|刚刚|近日|日前|今年|去年|本年|本季度|近一|半年|上半年|下半年|不到|不足|首个|首家|国内首|全球首|又一|一周|一月|短短|累计|连续|仅用|斩获|再获|再度|再次|半年内|年内|过去|历时|时隔|融资|投资|最新消息|[零一二三四五六七八九十百两\d]+(?:天|个月|月内|年内|周内|年融资))/u;
+export const projectValid = (name: string) => !narrative.test(name) && /^[\p{L}\d][\p{L}\d .&-]{1,36}$/u.test(name)
   && !/^(?:(?:\d+|[一二三四五六七八九十数多]+)(?:笔|家|起|个|宗|轮)|企业|公司|该公司|项目|机器人|独角兽|初创公司|本轮|全球|其中|一家|我国|他们|我们|国内|某|有望|传|拟|传闻)|(?:拟|将|正|欲|或|尚未|不再|即将)$|(?:完成|领投|累计|连续|宣布|融资|投资方|及其|已于|正在|将于|或将|基金|资本|创投|获批|集团旗下|瞄准|聚焦|下一代产品|估值|加速布局)|\b(?:fund|ventures|capital|raises?)\b/iu.test(name);
 
 function parseChinese(title: string, summary: string, resolve: Resolve): Part[] {
@@ -128,6 +131,9 @@ function parseChinese(title: string, summary: string, resolve: Resolve): Part[] 
   const project = cleanProject((tx ?? direct ?? amountOnly)![1]);
   if (!projectValid(project) || (tx && !tx[2] && !tx[3] && !tx[4])) return [];
   const round = tx?.[3] && tx[3] !== "新一轮" ? tx[3] : null;
+  // "融资超亿美元" can be the running total for multiple rounds. Never
+  // assign it to a single undated stage, even if the title names the firm.
+  if (!round && /(?:累计|合计|总计)(?:已|完成)?融资|融资(?:总额|合计|累计)|(?:连续|先后)?完成[二两三四五六七八九十多\d]轮/u.test(summary.slice(0, 240))) return [];
   const amount = tx?.[2] ?? tx?.[4] ?? direct?.[3] ?? amountOnly?.[2];
   const suffix = (tx ? compact : headline).slice((tx ?? direct ?? amountOnly)![0].length);
   if (!/^(?:$|[,!。|:]|由)/u.test(suffix)) return [];

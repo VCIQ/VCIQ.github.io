@@ -10,6 +10,8 @@ on:
       - "tools/venture_wechat.py"
       - "tools/venture_official.py"
       - "scripts/refresh-venture-archive.ts"
+      - "lib/venture-extraction.ts"
+      - "lib/venture-retention.ts"
   schedule:
     - cron: "47 23 * * *"
   workflow_dispatch:
