@@ -40,8 +40,10 @@ export function venturePublicFeed(archive = ventureArchive, replay: LiveIntellig
   });
   data.sourceArchive = mergeSources([], archive.items, archive.checked, removed);
   data.lastScan = archive.checked;
+  data.scanTotal = archive.sources.length;
+  data.scanOK = archive.sources.filter(s => s.ok).length;
   const articlesByUrl = new Map<string, LiveIntelligenceEvent>();
-  for (const row of [...current, ...replay, ...history, ...sourceEvents(data.sourceArchive)]) {
+  for (const row of [...current, ...history, ...replay, ...sourceEvents(data.sourceArchive)]) {
     const key = homepageMaterialUrl(row.source.url);
     if (key && !articlesByUrl.has(key)) articlesByUrl.set(key, row);
   }

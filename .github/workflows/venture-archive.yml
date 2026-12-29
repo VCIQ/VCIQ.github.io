@@ -1,6 +1,15 @@
 name: Retain venture events and discover public sources
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/venture-archive.yml"
+      - "tools/venture_sources.py"
+      - "tools/venture_calls.py"
+      - "tools/venture_wechat.py"
+      - "tools/venture_official.py"
+      - "scripts/refresh-venture-archive.ts"
   schedule:
     - cron: "47 23 * * *"
   workflow_dispatch:
@@ -16,7 +25,7 @@ jobs:
   retain:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,4 +54,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: retain venture events and public discovery links"
+          # Never resolve a competing archive edit automatically.
+          git fetch origin main
+          if ! git diff --quiet HEAD^ origin/main -- config/venture_archive.json; then
+            echo "::error::Archive changed concurrently. Rebuild from the next snapshot."
+            exit 1
+          fi
+          git rebase origin/main
           git push origin HEAD:main

@@ -72,6 +72,7 @@ export function sourceEvents(rows: VentureSource[]): LiveIntelligenceEvent[] {
 export function retainedInvestments(data: VentureDirectory, previous: ExtractedInvestment[],
   fresh: LiveIntelligenceEvent[], removed: ReturnType<typeof withdrawals>) {
   const current = new Set(fresh.map(row => homepageMaterialUrl(row.source.url)));
+  const currentIds = new Set(fresh.map(row => row.id));
   const visible = fresh.filter(row => !removed(row.source.url, row.id));
   const rows = extractVentureInvestments(visible, data);
   const keys = new Set(rows.map(row => row.key));
@@ -80,7 +81,8 @@ export function retainedInvestments(data: VentureDirectory, previous: ExtractedI
     if (d.kind === "investment" && d.confirmation) current.add(homepageMaterialUrl(d.confirmation));
   }
   for (const row of previous) {
-    if (current.has(homepageMaterialUrl(row.url)) || keys.has(row.key) || removed(row.url, row.evidenceId) ||
+    if (current.has(homepageMaterialUrl(row.url)) || (row.evidenceId && currentIds.has(row.evidenceId)) ||
+      keys.has(row.key) || removed(row.url, row.evidenceId) ||
       !date(row.date) || !row.project || !row.headline || !row.publisher) continue;
     if (!assessHomepagePublication({ title: row.headline, summary: "", type: "融资", source: { url: row.url } }).admitted) continue;
     if (row.round && data.disclosures.some(d => d.kind === "investment" && d.round &&

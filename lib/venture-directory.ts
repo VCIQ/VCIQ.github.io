@@ -97,6 +97,7 @@ export function ventureDirectory() {
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],
     lastScan: "",
+    scanTotal: 0, scanOK: 0,
     reviewedAt: investorResearchReviewedAt,
     disclosures: disclosures.sort((a, b) => b.date.localeCompare(a.date)),
     directory,

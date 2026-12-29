@@ -68,7 +68,7 @@ const cleanProject = (raw: string) => raw.trim().replace(/^(?:近日,?|官宣[!|
   .replace(/^.*(?:公司|企业|独角兽”|AI助手)(?=[A-Za-z\u4e00-\u9fff]{2,})/u, "")
   .replace(/^[「“]|[”」]$/gu, "").trim();
 const projectValid = (name: string) => /^[\p{L}\d][\p{L}\d .&-]{1,36}$/u.test(name)
-  && !/^(?:企业|公司|该公司|项目|机器人|独角兽|初创公司|本轮|全球|其中|一家|我国|他们|我们|国内|某|有望|传|拟|传闻)|(?:拟|将|正|欲|或|尚未|不再|即将)$|(?:完成|领投|累计|连续|宣布|融资|投资方|及其|已于|正在|将于|或将|基金|资本|创投|获批|集团旗下)|\b(?:fund|ventures|capital|raises?)\b/iu.test(name);
+  && !/^(?:(?:\d+|[一二三四五六七八九十数多]+)(?:笔|家|起|个|宗|轮)|企业|公司|该公司|项目|机器人|独角兽|初创公司|本轮|全球|其中|一家|我国|他们|我们|国内|某|有望|传|拟|传闻)|(?:拟|将|正|欲|或|尚未|不再|即将)$|(?:完成|领投|累计|连续|宣布|融资|投资方|及其|已于|正在|将于|或将|基金|资本|创投|获批|集团旗下|瞄准|聚焦|下一代产品|估值|加速布局)|\b(?:fund|ventures|capital|raises?)\b/iu.test(name);
 
 function parseChinese(title: string, summary: string, resolve: Resolve): Part[] {
   const full = [title, ...summary.split(/[。!]/u).slice(0, 3)].map(t => t.trim().replace(/\s*([+-])\s*/gu, "$1").replace(/\s+轮/gu, "轮"));

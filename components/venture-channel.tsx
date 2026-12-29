@@ -21,7 +21,7 @@ const readerLink = (view: string, name: string) =>
 function ActivityCard({ card }: { card: VentureCard }) {
   const row = card.automatic;
   if (row) return <article>
-    <small><strong>自动识别</strong> · {row.date} · {row.pending ? "待交叉验证" : "待核对"}</small>
+    <small><strong>{row.retained ? "历史留存" : "自动识别"}</strong> · {row.date} · {row.pending ? "待交叉验证" : "待核对"}</small>
     <h3><a href={safeUrl(row.url)} target="_blank" rel="noopener noreferrer">{row.project} ↗</a></h3>
     {row.parties.length > 0 && <p className={styles.names}>{row.parties.map(([name, role]) =>
       card.names.includes(name) ? <Link key={name} prefetch={false} href={readerLink("directory", name)}>{name} · {role}</Link> :
@@ -164,7 +164,22 @@ function PreferenceCard({ row }: { row: ReturnType<typeof venturePreferences>["r
   </article>;
 }
 
+const sourceLabels = { official: "机构官网", wechat: "公众号", media: "专业媒体", call: "征集公告" };
+function SourceCard({ row }: { row: VentureDirectory["sourceArchive"][number] }) {
+  return <article>
+    <small><strong>{sourceLabels[row.kind]}</strong> · {row.publisher} · {row.date}</small>
+    <h3><a href={safeUrl(row.url)} target="_blank" rel="noopener noreferrer">{row.title} ↗</a></h3>
+    <Link prefetch={false} href={readerLink("sources", row.publisher)}>查看该来源的更多动态 →</Link>
+  </article>;
+}
+
 function OpportunityCard({ row }: { row: ListedVentureOpportunity }) {
+  if (row.discovered) return <article>
+    <small><strong>{row.statusLabel}</strong> · 自动发现 · {row.publisher}</small>
+    <h3><a href={safeUrl(row.url)} target="_blank" rel="noopener noreferrer">{row.name} ↗</a></h3>
+    <p>{row.deadline ? "公告截止时间 " + row.deadline : "尚未核实截止时间，请查看公告及后续补充通知。"}</p>
+    <small>{row.date} · <a href={safeUrl(row.url)} target="_blank" rel="noopener noreferrer">核对返投和申报条件 ↗</a></small>
+  </article>;
   return <article>
     <small><strong className={row.status === "upcoming" && (row.daysLeft ?? 8) <= 7 ? styles.urgent : undefined}>
       {row.statusLabel}</strong> · {row.region} · {row.kind}</small>
@@ -208,7 +223,11 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
   const { directory, fundraising, investments, profiles: allProfiles } = ventureActivity(data, news, signals, query, includeAuto);
   const network = ventureNetwork(allProfiles, query, time);
   const preferences = venturePreferences(allProfiles, query, time);
-  const opportunities = listVentureOpportunities(new Date(time), query);
+  const sourceView = view === "sources";
+  const sourceArchive = data.sourceArchive ?? [];
+  const opportunities = listVentureOpportunities(new Date(time), query, "all", sourceArchive);
+  const sources = sourceArchive.filter(s => s.kind !== "call" && match(s.publisher, s.title, sourceLabels[s.kind], s.date));
+  const retained = investments.filter(card => card.automatic?.retained).length;
   const automaticCount = investments.filter(card => card.automatic).length;
   const inclusive = ["inclusive", "含自动识别"];
   const pairView = view === "co-investments";
@@ -216,18 +235,21 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
   const activity = view === "investments" ? investments : view === "fundraising" ? fundraising : null;
   const filters = view === "directory" ? [["", "全部"], ["focus", "国内重点机构"], ["guidance", "政府引导基金"],
     ["active", "有投资或募资披露"], ["team", "有公开人物"]] :
-    opportunityView ? [["", "全部"], ["upcoming", "限时征集"], ["rolling", "常年受理"], ["expired", "已截止"]] :
+    sourceView ? [["", "全部"], ["official", "机构官网"], ["wechat", "公众号"], ["media", "专业媒体"]] :
+    opportunityView ? [["", "全部"], ["upcoming", "限时征集"], ["rolling", "常年受理"], ["discovered", "自动发现"],
+      ["unknown", "期限待核"], ["expired", "已截止"]] :
     preferenceView ? [["", "已核对披露"], inclusive, ["early", "有早期投资"], ["growth", "有成长投资"], ["multiple", "多次出手"]] :
     recentView ? [["", "已核对披露"], inclusive, ["lead", "有领投或独投"], ["multiple", "多次出手"]] :
     pairView ? [["", "已核对披露"], inclusive, ["repeat", "多次共同投资"], ["recent", "近30天有共同投资"]] :
     [["", "全部"], ["verified", "已核对披露"], ["reports", "报道线索"],
-      ...(view === "investments" ? [["automatic", "自动识别 " + automaticCount], ["lead", "领投与独投"], ["amount", "披露轮次金额"]] : [])];
+      ...(view === "investments" ? [["automatic", "自动识别 " + automaticCount], ...(retained ? [["retained", "历史留存 " + retained]] : []), ["lead", "领投与独投"], ["amount", "披露轮次金额"]] : [])];
   const selected = filters.some(([id]) => id === facet) ? facet : "";
   const cards = activity?.filter(card => {
     const d = card.disclosure;
     if (selected === "verified") return !!d;
     if (selected === "reports") return !d && !card.automatic;
     if (selected === "automatic") return !!card.automatic;
+    if (selected === "retained") return !!card.automatic?.retained;
     if (selected === "lead") return d?.kind === "investment" && ["领投", "联合领投", "独家投资"].includes(card.label);
     if (selected === "amount") return d?.kind === "investment" && !!d.roundAmount;
     return true;
@@ -246,7 +268,8 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
     selected === "recent" ? network.window.includes(pair.deals[0].deal.date) : true);
   const preferred = preferences.rows.filter(row => selected === "early" ? row.stages.早期 > 0 :
     selected === "growth" ? row.stages.成长 > 0 : selected === "multiple" ? row.events.length > 1 : true);
-  const calls = opportunities.filter(row => !selected || row.status === selected);
+  const calls = opportunities.filter(row => selected === "discovered" ? row.discovered : !selected || row.status === selected);
+  const links = sources.filter(s => !selected || s.kind === selected);
   const research = data.research.filter(row =>
     match(row.name, ...row.aliases, ...row.sectors, ...row.events.flatMap(event =>
       [event.title, event.project, event.kind, ...event.speakers])));
@@ -260,12 +283,13 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
     { id: "co-investments", title: "机构共同投资关系", count: network.pairs.length },
     { id: "preferences", title: "近90天投资偏好", count: preferences.rows.length },
     { id: "opportunities", title: "引导基金出资机会", count: opportunities.length },
+    { id: "sources", title: "官网与公众号", count: sources.length },
     { id: "research", title: "机构研究", count: research.length },
     { id: "holdings", title: "科创板持股", count: holdings.length },
   ];
   const active = tabs.find(tab => tab.id === view) ?? tabs[0];
   const unit = view === "directory" || recentView || preferenceView ? "家" : pairView ? "对" : "条";
-  const resultCount = preferenceView ? preferred.length : opportunityView ? calls.length : recentView ? recent.length : pairView ? pairs.length :
+  const resultCount = sourceView ? links.length : preferenceView ? preferred.length : opportunityView ? calls.length : recentView ? recent.length : pairView ? pairs.length :
     cards?.length ?? (view === "directory" ? profiles.length : active.count);
   return <section className={styles.panel} aria-label="创投资料">
     <nav className={styles.tabs} aria-label="创投分类">
@@ -282,17 +306,18 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
       <Link prefetch={false} href="/companies/#star-vc-bridge-heading">公司库</Link>
     </nav>
     {view === "fundraising" && <p>按披露日期排列。计划、备案与募集完成分开标注，认缴总额不代表已实缴或可投资余额。</p>}
-    {view === "investments" && <p>自动识别随站内资讯、RSS 和历史记录更新，日期取自报道。金额为整轮融资，单家出资仅在披露时列明。自动识别结果请查原文核对。</p>}
+    {view === "investments" && <p>自动识别从站内资讯、机构官网和公众号提取，定期存档，日期取自报道。金额为整轮融资，单家出资仅在披露时列明。自动识别结果请查原文核对。</p>}
     {preferenceView && <p>北京时间 {preferences.window.start} 至 {preferences.window.end}，按样本轮次排序。早期含种子至 A 轮，成长含 Pre-B 至 C 轮，后期含 Pre-D 及以后和 Pre-IPO。方向与阶段缺失时单列。单笔样本仅供查阅。</p>}
     {analytical && <p>{includeAuto ? "已纳入写明投资方与轮次的自动识别记录，待交叉验证的来源仍排除。每条自动记录均有标注。" :
       "当前统计仅含已核对披露。选择“含自动识别”可一并查看新线索。"}</p>}
-    {opportunityView && <p>按北京时间计算。限时征集 {opportunities.filter(r => r.status === "upcoming").length} 条，按公告常年受理 {opportunities.filter(r => r.status === "rolling").length} 条。未注明时刻的仅列日期，申报前请向发布方确认最新受理安排。可搜地区、赛道或机构。</p>}
+    {sourceView && <p>最近扫描 {data.lastScan || "待更新"}，共读取 {data.scanOK}/{data.scanTotal} 个入口（含征集公告）。按发布日期排列，点击标题查看原文。发布机构不一定参与了当轮投资。</p>}
+    {opportunityView && <p>按北京时间计算。自动发现的条目仅作线索，期限待核的公告不计入限时征集。限时征集 {opportunities.filter(r => r.status === "upcoming").length} 条，按公告常年受理 {opportunities.filter(r => r.status === "rolling").length} 条。未注明时刻的仅列日期，申报前请向发布方确认最新受理安排。可搜地区、赛道或机构。</p>}
     {recentView && <p>北京时间 {network.window.start} 至 {network.window.end}，按样本内投资轮次和已募披露条数排序。联合领投计入领投，媒体提及、拟出资与遴选公告不计入。金额为整轮口径。</p>}
     {pairView && <p>仅统计同一项目同一轮明确列出的双方。可搜项目或输入两家机构名，用空格分隔。每对只列一次，点击项目查看原文。</p>}
     {view === "directory" && <p>{selected === "guidance" ? "涵盖政府引导基金及产业母基金。计划规模、子基金总额与母基金出资分别标明，不能相加。" :
       selected === "focus" ? "从清科 2026 年人工智能和早期投资榜单中选取站内已收录机构。点击榜单名称查看来源。" :
       "可搜机构、方向、阶段、项目或人名。项目和人物仅列公开样本。"}</p>}
-    {(activity || view === "directory" || analytical || opportunityView) && <div className={styles.filters} role="group" aria-label="筛选创投资料">
+    {(activity || view === "directory" || analytical || opportunityView || sourceView) && <div className={styles.filters} role="group" aria-label="筛选创投资料">
       {filters.map(([id, title]) => <button type="button" key={id} aria-pressed={selected === id}
         onClick={() => onFacet(id)}>{title}</button>)}
       <span role="status">{resultCount} {unit}</span>
@@ -307,6 +332,7 @@ export function VenturePanel({ data, view, query, shown, news, signals, nowMs, f
       {recentView && recent.slice(0, shown).map((row, index) => <ActiveCard key={row.firm.name} row={row} rank={index + 1} />)}
       {pairView && pairs.slice(0, shown).map(pair => <PairCard key={JSON.stringify([pair.left, pair.right])} pair={pair} />)}
       {preferenceView && preferred.slice(0, shown).map(row => <PreferenceCard key={row.firm.name} row={row} />)}
+      {sourceView && links.slice(0, shown).map(row => <SourceCard key={row.url} row={row} />)}
       {opportunityView && calls.slice(0, shown).map(row => <OpportunityCard key={row.id} row={row} />)}
       {view === "research" && research.slice(0, shown).map(row =>
         <article key={row.id}>
