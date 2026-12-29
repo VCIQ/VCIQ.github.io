@@ -150,12 +150,18 @@ jobs:
       current: ${{ steps.input-currentness.outputs.current }}
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1"
+          GIT_HTTP_LOW_SPEED_TIME: "120"
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Fetch current main
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1"
+          GIT_HTTP_LOW_SPEED_TIME: "120"
         run: git fetch origin main
       - name: Check queued refresh input currentness
         id: input-currentness
@@ -182,6 +188,9 @@ jobs:
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1"
+          GIT_HTTP_LOW_SPEED_TIME: "120"
         with:
           # Resolve main only after acquiring the shared repository writer lock.
           ref: main
