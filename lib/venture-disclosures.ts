@@ -1,3 +1,6 @@
+import { marketingDeals } from "./venture-marketing-deals";
+import { hardtechDeals } from "./venture-hardtech-deals";
+import { softwareDeals } from "./venture-software-deals";
 import { linkedDisclosures } from "./venture-linked-evidence";
 
 // Reviewed public supplements for the venture reader. Dates below are
@@ -28,6 +31,9 @@ export type VentureDisclosure = {
 
 export const additionalDisclosures: VentureDisclosure[] = [
   ...linkedDisclosures,
+  ...marketingDeals,
+  ...hardtechDeals,
+  ...softwareDeals,
   {
     kind: "investment", institutionId: "高榕创投", date: "2026-11-03",
     dealId: "nuanxinjia-c-plus", title: "暖芯迦", sector: "视觉脑机接口", role: "领投",

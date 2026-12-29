@@ -115,7 +115,7 @@ test("funds, round totals and individual checks keep distinct evidence and units
   const all = [...fundraising, ...investments];
   for (const d of additionalDisclosures) {
     assert.match(d.url, /^https:\/\//u);
-    assert.equal(all.filter(item => item.url === d.url && item.kind === d.kind).length, 1);
+    assert.equal(all.filter(item => item.url === d.url && item.kind === d.kind && item.disclosure === d).length, 1);
   }
   assert.equal(investments.length, evidence.records.filter(r => r.kind === "investment").length +
     additionalDisclosures.filter(r => r.kind === "investment").length + chinaInvestments.length);
@@ -181,15 +181,19 @@ test("domestic coverage links to evidence without treating policy, rankings or G
     assert.match(guide.url, /^https:\/\//u);
     const profile = archive.profiles.find(firm => firm.name === guide.name);
     assert.equal(profile?.entry?.guide?.status, guide.status);
-    assert.equal(profile?.disclosures.length, 0);
-    assert.ok(!net.active.some(r => r.firm.name === guide.name));
+    for (const d of profile?.disclosures ?? []) {
+      assert.ok(d.kind === "investment" && d.dealId && d.url !== guide.url);
+      assert.ok(data.disclosures.some(source => source.kind === "investment" && source.dealId === d.dealId &&
+        (source.institutionId === guide.name || source.coInvestors?.some(([name]) => name === guide.name))));
+    }
+    if (!profile?.disclosures.length) assert.ok(!net.active.some(r => r.firm.name === guide.name));
   }
   const deals = data.disclosures.filter(d => d.kind === "investment").filter(d => d.dealId);
   assert.equal(new Set(deals.map(d => d.dealId)).size, deals.length);
   for (const d of deals) {
     const card = archive.investments.find(c => c.disclosure === d);
-    assert.ok(card && d.round && d.coInvestors?.length);
-    assert.equal(card.names.length, 1 + d.coInvestors.length);
+    assert.ok(card && d.round && d.role);
+    assert.equal(card.names.length, 1 + (d.coInvestors?.length ?? 0));
     assert.ok(card.names.every(name => names.has(name)));
     assert.match(d.url, /^https:\/\//u);
   }

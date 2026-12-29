@@ -13,7 +13,7 @@ export type VentureContact = ContactSource & {
 const fold = (s: string) => s.normalize("NFKC").toLowerCase().trim();
 function roleKind(role: string): VentureContact["kind"] {
   if (/合伙人|\bpartner\b/iu.test(role)) return "partner";
-  if (/投资总监|投资董事|投资负责人|董事总经理|\bdirector\b|\bprincipal\b/iu.test(role)) return "director";
+  if (/投资总监|投资团队(?:资深)?总监|执行董事|投资董事|投资负责人|董事总经理|\bdirector\b|\bprincipal\b/iu.test(role)) return "director";
   if (/署名|作者|撰稿|引述/u.test(role)) return "author";
   return "member";
 }

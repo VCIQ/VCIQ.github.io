@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import type { VentureContact } from "@/lib/venture-contacts";
 import { ventureWeekly, weeklyKeys, type WeeklyPeriod, type WeeklyEvent } from "@/lib/venture-weekly";
 import { Follow, WatchContext } from "./venture-personal";
+import { PipelineButton } from "./venture-pipeline";
 import styles from "./venture-channel.module.css";
 
 const reader = (view: string, name: string) =>
@@ -26,6 +27,7 @@ export function ContactCard({ person }: { person: VentureContact }) {
       <a href={m.url} target="_blank" rel="noopener noreferrer">{m.title} ↗</a>
     </div>)}
     <div className={styles.actions}>
+      {person.kind !== "author" && <PipelineButton name={firm} contact={name} />}
       <a href={url} target="_blank" rel="noopener noreferrer">职务来源 ↗</a>
       {asOf && <small>资料日期 {asOf}</small>}
       <Link prefetch={false} href={reader("contacts", firm)}>同机构人物</Link>
