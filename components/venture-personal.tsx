@@ -43,7 +43,12 @@ export function usePersonal(data: Inputs[0], news: Inputs[1], signals: Inputs[2]
   };
   const read = (name: string, events: WatchEvent[]) =>
     change(s => markVentureRead(s, name, events.map(e => e.key)));
-  return { ...watch, failed: failed || raw === null, state, toggle, read };
+  const readSelection = (groups: Map<string, string[]>) => change(s => {
+    let next = s;
+    for (const [name, keys] of groups) next = markVentureRead(next, name, keys);
+    return next;
+  });
+  return { ...watch, readSelection, failed: failed || raw === null, state, toggle, read };
 }
 
 type Personal = ReturnType<typeof usePersonal>;
@@ -71,6 +76,8 @@ export function WatchNotice({ open, onView }: { open: boolean; onView: (v: strin
     </div>}
     {open && <>
       <p>关注和已读记录只保存在本浏览器。关注前的记录默认已读。打开创投或页面更新时检查新增的募资、投资、投后动态和投资人观点，同一项目按关注机构分别提醒。</p>
+      {state.firms.length > 0 && <button className={styles.inline} type="button"
+        onClick={() => onView("weekly")}>查看关注周报 →</button>}
       {state.firms.length === 0 && <div className={styles.reminder}>
         <strong>还没有关注机构</strong>
         <span>从机构画像或赛道匹配里选择“＋ 关注”。</span>

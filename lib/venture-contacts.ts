@@ -1,0 +1,57 @@
+import type { FitRow } from "./venture-fit";
+import { homepageMaterialUrl } from "./homepage-event-identity";
+
+type Firm = FitRow["firm"];
+export type ContactSource = {
+  firm: string; name: string; role: string; sectors: string[]; url: string; asOf?: string;
+};
+export type VentureContact = ContactSource & {
+  topics: string[]; mentions: NonNullable<Firm["record"]>["events"];
+  profile: Firm; kind: "partner" | "director" | "member" | "author";
+};
+
+const fold = (s: string) => s.normalize("NFKC").toLowerCase().trim();
+function roleKind(role: string): VentureContact["kind"] {
+  if (/合伙人|\bpartner\b/iu.test(role)) return "partner";
+  if (/投资总监|投资董事|投资负责人|董事总经理|\bdirector\b|\bprincipal\b/iu.test(role)) return "director";
+  if (/署名|作者|撰稿|引述/u.test(role)) return "author";
+  return "member";
+}
+
+export function investorContacts(profiles: readonly Firm[], sources: readonly ContactSource[] = []) {
+  const byName = new Map(profiles.map(p => [p.name, p]));
+  const result = new Map<string, VentureContact>();
+  const add = (person: ContactSource, topics: string[]) => {
+    const profile = byName.get(person.firm);
+    if (!profile || !person.name.trim() || !person.role.trim() || !homepageMaterialUrl(person.url)) return;
+    const id = JSON.stringify([profile.name, fold(person.name)]);
+    const prior = result.get(id);
+    // An author, a project mention or an institution's sector list is not
+    // evidence of an individual's mandate, deal ownership or current role.
+    const mentions = (profile.record?.events ?? []).filter(e =>
+      e.speakers.some(s => fold(s) === fold(person.name)) && homepageMaterialUrl(e.url));
+    result.set(id, { ...person, profile, kind: roleKind(person.role), mentions,
+      topics: [...new Set([...(prior?.topics ?? []), ...topics])] });
+  };
+  for (const profile of profiles) for (const person of profile.people) {
+    add({ firm: profile.name, name: person.name, role: person.role, sectors: [],
+      asOf: person.asOf, url: person.url }, person.topics ?? []);
+  }
+  for (const source of sources) add(source, []);
+  return [...result.values()].sort((a, b) => Number(!!b.sectors.length) - Number(!!a.sectors.length) ||
+    Number(b.kind === "partner") - Number(a.kind === "partner") ||
+    b.mentions.length - a.mentions.length || a.firm.localeCompare(b.firm, "zh-CN") ||
+    a.name.localeCompare(b.name, "zh-CN"));
+}
+
+export function findContacts(contacts: readonly VentureContact[], query: string, facet = "") {
+  const words = fold(query).split(/\s+/u).filter(Boolean);
+  return contacts.filter(p => {
+    if (facet === "focus" && !p.sectors.length) return false;
+    if (facet === "evidence" && !p.mentions.length) return false;
+    if (["partner", "director", "author"].includes(facet) && facet !== p.kind) return false;
+    const terms = fold([p.name, ...p.profile.aliases, p.role, ...p.sectors, ...p.topics,
+      ...p.mentions.map(m => m.project)].join(" "));
+    return words.every(w => terms.includes(w));
+  });
+}

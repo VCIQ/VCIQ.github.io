@@ -1,3 +1,4 @@
+import { contactSources } from "./venture-contact-sources";
 import type { VentureSource } from "./venture-retention";
 import type { FundLead } from "./venture-fundraising";
 import type { ExtractedInvestment } from "./venture-extraction";
@@ -105,6 +106,7 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
+    contactSources,
     fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],
@@ -119,7 +121,8 @@ export function ventureDirectory() {
         id: row.institutionId, name: row.name, sectors: row.focusAreas,
         aliases: identity.aliases, region: identity.regionGroup, officialUrl: identity.officialSources.homepage,
         team: people.people.filter(p => p.kind === "investor" && p.institutionId === row.institutionId)
-          .map(p => ({ name: p.name, role: p.profileRole, url: p.officialSource.url })),
+          .map(p => ({ name: p.name, role: p.profileRole, url: p.officialSource.url,
+            topics: p.topics, asOf: p.officialSource.checkedAt })),
         events: row.events.map(event => ({
           id: event.evidenceId, date: investorEvidenceDateLabel(event.date, event.datePrecision),
           kind: investorEvidenceKindLabels[event.kind], title: event.headline, project: event.projectName,
