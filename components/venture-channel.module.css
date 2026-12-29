@@ -129,3 +129,20 @@
   .reminder { gap: 6px; padding: 10px 12px; align-items: flex-start; flex-direction: column; }
   .reminder button { margin-left: 0; min-height: 36px; }
 }
+.follow, .filters select {
+  font: inherit;
+  color: var(--green);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  background: var(--surface-2);
+  min-height: 34px;
+}
+.follow { float: right; margin: 0 0 6px 10px; font-size: 13px; font-weight: 600; }
+.follow:hover, .follow[aria-pressed="true"] { border-color: var(--green); }
+.follow[aria-pressed="true"] { color: white; background: #25533f; }
+.filters label { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 680px) {
+  .follow, .filters select { min-height: 40px; }
+  .filters label { flex-wrap: wrap; }
+}

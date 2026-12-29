@@ -394,7 +394,7 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "fundraising", "investments", "linked", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "linked", "fit", "watch", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
   const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
@@ -402,25 +402,43 @@ export function HomepageNewsFeed({
   } | null>(null);
   const [ventureFailed, setVentureFailed] = useState(false);
   useEffect(() => {
-    if (!venture || ventureResource || ventureFailed) return;
+    if (!venture || ventureFailed) return;
     const controller = new AbortController();
-    void Promise.all([
-      import("./venture-channel"),
-      fetch("/venture-index.json", { cache: "no-cache", signal: controller.signal }).then(async response => {
+    let checked = 0;
+    let pending = false;
+    const refresh = async () => {
+      if (pending || (checked && (document.hidden || Date.now() - checked < 60 * MINUTE_MS))) return;
+      pending = true;
+      try {
+        const [ventureModule, response] = await Promise.all([
+          import("./venture-channel"),
+          fetch("/venture-index.json", { cache: "no-cache", signal: controller.signal }),
+        ]);
         if (!response.ok) throw new Error("Venture index unavailable");
         const data: VentureDirectory = await response.json();
         if (data.version !== 1 || ![data.directory, data.research, data.holdings, data.attributed].every(Array.isArray)) {
           throw new Error("Invalid venture index");
         }
-        return data;
-      }),
-    ]).then(([ventureModule, data]) => {
-      if (!controller.signal.aborted) setVentureResource({ module: ventureModule, data });
-    }).catch(() => {
-      if (!controller.signal.aborted) setVentureFailed(true);
-    });
-    return () => controller.abort();
-  }, [venture, ventureResource, ventureFailed]);
+        if (!controller.signal.aborted) {
+          checked = Date.now();
+          setVentureResource({ module: ventureModule, data });
+        }
+      } catch {
+        // Keep the last good snapshot during a temporary outage.
+        if (!controller.signal.aborted && !checked) setVentureFailed(true);
+      } finally {
+        pending = false;
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, 60 * MINUTE_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [venture, ventureFailed]);
   const view = selection(VIEWS, params.get("view"));
   const evidence = selection(EVIDENCE, params.get("evidence"));
   const { articles: archiveArticles, sourceArticles, generatedAt: archiveGeneratedAt, refreshAudit, isLive, isFetching, isError, refetch }
@@ -619,6 +637,11 @@ export function HomepageNewsFeed({
   const ventureSignals = useMemo(() => venture && ventureResource
     ? ventureResource.module.buildVentureSignals(articleBase, ventureResource.data, innovationCapital)
     : new Map<string, VentureSignal>(), [venture, ventureResource, articleBase, innovationCapital]);
+
+  // Build the watch baseline without any transient query or region filter.
+  const watchNews = useMemo(() => venture ? articleBase.filter(item =>
+    ventureSignals.has(item.id) && item.qualityStatus !== "低可信" &&
+    !isHomepageEventDismissed(item, preferences)) : [], [venture, articleBase, ventureSignals, preferences]);
 
   const visibleArticles = useMemo(() => {
     if (channel === "focus") {
@@ -938,9 +961,10 @@ export function HomepageNewsFeed({
       {venture && (ventureResource
         ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
             nowMs={clockMs ?? Date.parse(archiveGeneratedAt)}
-            key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} signals={ventureSignals}
+            key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} signals={ventureSignals}
             facet={ventureFacet} onFacet={facet => updateReader({ facet })}
-            onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "" })}
+            onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "",
+              ...(next === "watch" || ventureView === "watch" ? { q: "" } : {}) })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
           ? <><strong>创投资料暂时无法加载</strong>

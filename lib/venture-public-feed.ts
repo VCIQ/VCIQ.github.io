@@ -10,6 +10,7 @@ import { mergeRankedIntelligenceIntoArticlePayload } from "./ranked-intelligence
 import { parseResearchLedgerEvent } from "./research-event-ledger";
 import { parseReviewedRssFeed } from "./reviewed-rss";
 import type { ArticlePayload } from "./use-articles";
+import { retainedFunds } from "./venture-fundraising";
 import { ventureDirectory } from "./venture-directory";
 import saved from "@/config/venture_archive.json";
 import { homepageMaterialUrl } from "./homepage-event-identity";
@@ -48,5 +49,6 @@ export function venturePublicFeed(archive = ventureArchive, replay: LiveIntellig
     if (key && !articlesByUrl.has(key)) articlesByUrl.set(key, row);
   }
   data.automatic = retainedInvestments(data, archive.investments, [...articlesByUrl.values()], removed);
+  data.fundLeads = retainedFunds(data, archive.funds ?? [], [...articlesByUrl.values()], removed);
   return data;
 }

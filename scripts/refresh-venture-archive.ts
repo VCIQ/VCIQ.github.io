@@ -49,10 +49,12 @@ if (!/^\d{4}-\d\d-\d\d$/u.test(scan.checked) || !Array.isArray(scan.items) || !s
 }
 const { history, latest } = collectChanges();
 const archive: VentureArchive = {
+  funds: ventureArchive.funds ?? [],
   version: 1, checkpoint: latest, checked: scan.checked, sources: scan.sources,
   items: mergeSources(ventureArchive.items, scan.items, scan.checked, removed), investments: ventureArchive.investments,
 };
 const feed = venturePublicFeed(archive, history);
+archive.funds = feed.fundLeads;
 archive.investments = feed.automatic.map(row => {
   const saved = { ...row };
   delete saved.retained;
@@ -61,7 +63,7 @@ archive.investments = feed.automatic.map(row => {
 const content = JSON.stringify(archive, null, 2) + "\n";
 if (process.argv.includes("--write")) {
   writeFileSync("config/venture_archive.json", content);
-  console.log({ events: archive.investments.length, sources: archive.items.length, replayed: history.length });
+  console.log({ funds: archive.funds.length, events: archive.investments.length, sources: archive.items.length, replayed: history.length });
   console.table(scan.sources);
 } else {
   process.stdout.write(content);
