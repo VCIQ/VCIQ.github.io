@@ -12,7 +12,7 @@ WORKFLOW = ROOT / ".github" / "workflows" / "scheduled-sync.yml"
 
 
 class ScheduledSyncWorkflowTest(unittest.TestCase):
-  def test_git_low_speed_guard_is_local_to_initial_reads(self) -> None:
+    def test_git_low_speed_guard_is_local_to_initial_reads(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         steps = text.split("\\n      - ")[1:]
         reads = [step for step in steps if step.startswith(
