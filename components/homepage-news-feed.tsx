@@ -395,6 +395,7 @@ export function HomepageNewsFeed({
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
   const ventureView = selection(["news", "fundraising", "investments", "directory", "research", "holdings"] as const, params.get("view"));
+  const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
     module: typeof import("./venture-channel"); data: VentureDirectory;
@@ -937,7 +938,7 @@ export function HomepageNewsFeed({
       {venture && (ventureResource
         ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
             key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} signals={ventureSignals}
-            facet={params.get("facet") ?? ""} onFacet={facet => updateReader({ facet })}
+            facet={ventureFacet} onFacet={facet => updateReader({ facet })}
             onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "" })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
