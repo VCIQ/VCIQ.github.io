@@ -13,6 +13,7 @@ export type VentureDisclosure = {
   amount?: string;
 } | {
   kind: "investment";
+  automatic?: true;
   role: string;
   dealId?: string;
   confirmation?: string;

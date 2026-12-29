@@ -1,3 +1,4 @@
+import type { ExtractedInvestment } from "./venture-extraction";
 import { companies } from "./catalog-data";
 import { buildInvestorIntelligence, investorEvidenceDateLabel } from "./innovation-investor-intelligence";
 import { formatDisclosedMoney, investorEvidenceKindLabels, investorResearchReviewedAt } from "./innovation-investor-research";
@@ -79,6 +80,11 @@ export function ventureDirectory() {
     if (!research.some(row => row.institutionId === d.institutionId)) extra(d.institutionId, d.url);
     for (const [name] of d.coInvestors ?? []) extra(name, d.url);
   }
+  // Explicitly named investors outside the ranked list. Keep the original
+  // names, with no inferred parent or affiliation.
+  for (const name of ["国投聚力", "勤智资本"]) extra(name,
+    "https://www.neuroxess.com/news/naohukejiwancheng7yiyuanblunrongziguotoujulishenchuangtouyuqinzhizibenlingtou");
+  extra("浙创投", "https://infiforce.cn/news-detail?id=2119626622465462273");
   // The watchlist is a subset of the verified ledger. Join by prospectus
   // row, not by display name (short names can differ from legal names).
   const evidenceKey = (slug: string, url: string, page: number, excerpt: string) =>
@@ -87,6 +93,7 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
+    automatic: [] as ExtractedInvestment[],
     reviewedAt: investorResearchReviewedAt,
     disclosures: disclosures.sort((a, b) => b.date.localeCompare(a.date)),
     directory,

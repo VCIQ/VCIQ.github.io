@@ -15,6 +15,7 @@ export type VentureCard = {
   url: string;
   label: string;
   disclosure?: VentureDisclosure;
+  automatic?: VentureDirectory["automatic"][number];
 };
 
 const fold = (value: string) => value.normalize("NFKC").toLowerCase().trim();
@@ -37,7 +38,7 @@ function fundLabel(title: string) {
 }
 
 export function ventureActivity(data: VentureDirectory, news: readonly LiveIntelligenceEvent[],
-  signals: ReadonlyMap<string, VentureSignal>, query: string) {
+  signals: ReadonlyMap<string, VentureSignal>, query: string, includeAuto = false) {
   const key = fold(query);
   const matches = (...terms: (string | null | undefined)[]) => !key || fold(terms.join(" ")).includes(key);
   const research = new Map(data.research.map(row => [row.id, row]));
@@ -90,6 +91,31 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
       publisher: d.publisher, url: d.url, label, disclosure: d });
   }
 
+  // Automatic rows remain reports, even when explicitly included in the
+  // optional statistics. No profile or graph edge is created for a bare name.
+  for (const row of data.automatic ?? []) {
+    sources.add(homepageMaterialUrl(row.url));
+    const parties = row.parties.filter(([name]) => byName.has(name));
+    const card: VentureCard = {
+      kind: "investment", date: row.date, title: row.project, automatic: row,
+      names: parties.map(([name]) => name), publisher: row.publisher, url: row.url, label: "自动识别",
+    };
+    if (matches(row.project, row.round, row.amount, row.headline, row.sector, row.publisher,
+      ...row.parties.flat(), ...parties.flatMap(([name]) => byName.get(name)!.aliases))) cards.push(card);
+    for (const [index, [name, role]] of parties.entries()) {
+      const firm = byName.get(name)!;
+      firm.reports.push(card);
+      if (includeAuto && row.round && !row.pending) {
+        firm.disclosures.push({
+          kind: "investment", automatic: true, dealId: "auto:" + row.key, title: row.project,
+          date: row.date, institutionId: name, role, publisher: row.publisher, url: row.url,
+          sector: row.sector, round: row.round, roundAmount: row.amount,
+          coInvestors: index === 0 ? parties.slice(1) : undefined,
+        });
+      }
+    }
+  }
+
   // The parent already applies the public feed's quality, query and dismissal
   // rules. Count news separately from reviewed institution/round disclosures.
   for (const item of news) {
@@ -112,6 +138,7 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     }
   }
   cards.sort(latest);
+  for (const firm of profiles) firm.reports.sort(latest);
   const directory = profiles.filter(p => matches(...p.terms,
     ...p.disclosures.flatMap(d => [d.title, ...(d.kind === "investment" ? [d.round, d.sector] : [d.stage])]),
     ...p.reports.map(r => r.title), ...(p.record?.events.flatMap(e => [e.project, ...e.speakers]) ?? []),

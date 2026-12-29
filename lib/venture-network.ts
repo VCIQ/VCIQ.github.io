@@ -12,10 +12,10 @@ const day = 86_400_000;
 
 // Inclusive, rolling Beijing calendar days. Never turn a month, a future
 // announcement, a watchlist entry or a news mention into a confirmed event.
-export function ventureWindow(nowMs: number) {
+export function ventureWindow(nowMs: number, days = 30) {
   const beijing = nowMs + 8 * 3_600_000;
   const date = (ms: number) => new Date(ms).toISOString().slice(0, 10);
-  const start = date(beijing - 29 * day);
+  const start = date(beijing - (days - 1) * day);
   const end = date(beijing);
   const includes = (s: string) => /^\d{4}-\d{2}-\d{2}$/u.test(s) && s >= start && s <= end &&
     Number.isFinite(Date.parse(s)) && date(Date.parse(s)) === s;
@@ -40,7 +40,7 @@ export function ventureNetwork(profiles: Profiles, query: string, nowMs: number)
   };
   for (const firm of profiles) {
     for (const deal of firm.disclosures) {
-      // Only a curated round with explicit parties can generate a pair.
+      // Only an identified round with explicit parties can generate a pair.
       if (deal.kind !== "investment" || !deal.dealId || !deal.round || !deal.coInvestors?.length) continue;
       if (seen.has(deal.dealId)) continue;
       seen.add(deal.dealId);
