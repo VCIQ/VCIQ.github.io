@@ -1,4 +1,6 @@
-// Public first-party supplements for the venture reader. Dates below are
+import { linkedDisclosures } from "./venture-linked-evidence";
+
+// Reviewed public supplements for the venture reader. Dates below are
 // publication dates. Keep a fund close separate from a company financing.
 export type VentureDisclosure = {
   institutionId: string;
@@ -25,6 +27,15 @@ export type VentureDisclosure = {
 });
 
 export const additionalDisclosures: VentureDisclosure[] = [
+  ...linkedDisclosures,
+  {
+    kind: "investment", institutionId: "高榕创投", date: "2026-11-03",
+    dealId: "nuanxinjia-c-plus", title: "暖芯迦", sector: "视觉脑机接口", role: "领投",
+    round: "C+ 轮", roundAmount: "5 亿元人民币",
+    coInvestors: [["人保股权", "跟投"], ["砺思资本", "跟投"], ["建发新兴投资", "跟投"],
+      ["东方嘉富", "跟投"], ["丹合资本", "跟投"], ["杭州产投集团", "跟投"], ["君联资本", "追加"]],
+    publisher: "投中网", url: "https://m.chinaventure.com.cn/news/111-20261103-393880.html",
+  },
   {
     kind: "fund", institutionId: "sofinnova-partners", date: "2026-11-16",
     title: "Sofinnova Crossover II", stage: "终关", amount: "7.25 亿欧元",

@@ -16,6 +16,16 @@ export type GuidanceFund = {
 
 export const guidanceFunds: GuidanceFund[] = [
   {
+    name: "深圳天使母基金", aliases: ["深圳市天使投资引导基金有限公司"], region: "深圳", sectors: ["种子期", "初创期", "战略性新兴产业", "未来产业"],
+    date: "", status: "基金介绍", detail: "由深圳市引导基金出资设立，官网披露基金规模为 100 亿元。",
+    publisher: "深圳市天使投资引导基金", url: "https://www.tsfof.com/tsfof/tsfof-about/brief/index.html",
+  },
+  {
+    name: "上海未来产业基金", region: "上海", sectors: ["种子期", "天使投资", "硬科技", "交叉创新"],
+    date: "2024-11-28", status: "科委访谈", detail: "功能性政府投资母基金，重点支持种子、天使和创投子基金，关注前沿平台技术与多学科交叉创新。",
+    publisher: "上海市科委", url: "https://stcsm.sh.gov.cn/hdpt/hdzxft/20241129/5f3a51f9972f40809fac7388e1887e35.html",
+  },
+  {
     name: "国家创业投资引导基金", region: "全国", sectors: ["集成电路", "量子科技", "生物医药", "脑机接口", "航空航天"],
     date: "2025-12-26", status: "启动", detail: "已出资设立京津冀、长三角、粤港澳大湾区三只区域基金。",
     publisher: "国家发展改革委", url: "https://www.ndrc.gov.cn/xwdt/xwfb/202512/t20251226_1402664.html",
@@ -69,6 +79,122 @@ export const guidanceFunds: GuidanceFund[] = [
     name: "无锡市新质生产力母基金", region: "江苏无锡", sectors: ["天使投资", "服务业", "并购", "S 基金"],
     date: "2026-12-16", status: "揭牌", detail: "首批布局 4 只专项母基金，总规模 130 亿元。另披露 300 亿元统筹计划。",
     publisher: "中共江苏省委新闻网", url: "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202612/t20261216_8601235.shtml",
+  },
+];
+
+// Keep a corporate investment platform distinct from its parent, a fund from
+// its manager, and a financial adviser from any deal it merely advised on.
+export type ChinaInstitution = {
+  name: string;
+  aliases: string[];
+  type: "创投机构" | "产业资本" | "地方国资平台";
+  region: string;
+  sectors: string[];
+  stages: string;
+  source: string;
+  officialUrl?: string;
+};
+
+export const chinaInstitutions: ChinaInstitution[] = [
+  {
+    name: "砺思资本", aliases: ["Monolith砺思资本", "Monolith Management"], type: "创投机构", region: "中国",
+    sectors: ["科技创新"], stages: "",
+    source: "https://monolithmgt.com/?lan=zh",
+  },
+  {
+    name: "博原资本", aliases: ["Boyuan Capital"], type: "产业资本", region: "中国",
+    sectors: ["工业 AI", "具身智能", "先进制造"], stages: "",
+    source: "https://www.prnasia.com/story/556661-1.shtml",
+  },
+  {
+    name: "金沙江创投", aliases: ["金沙江创业投资基金", "GSR Ventures"], type: "创投机构", region: "中国",
+    sectors: ["AI", "企业服务", "消费互联网", "医疗科技"], stages: "早期",
+    source: "https://gsrventureschina.com/",
+  },
+  {
+    name: "山行资本", aliases: ["HIKE Capital"], type: "创投机构", region: "中国",
+    sectors: ["AI", "出海", "硬科技", "出行", "新能源"], stages: "早期、成长期",
+    source: "https://www.hikecapital.com/about-us", officialUrl: "https://www.hikecapital.com/",
+  },
+  {
+    name: "熊猫资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["AI", "新消费"], stages: "天使轮至 B 轮",
+    source: "https://www.pandavcfund.com/team.html",
+  },
+  {
+    name: "德同资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["先进制造", "医疗健康", "信息技术"], stages: "",
+    source: "https://alumni.fudan.edu.cn/d8/6f/c14596a776303/page.htm",
+  },
+  {
+    name: "鼎晖百孚", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["半导体", "高端装备", "生物医药", "碳中和", "科技出海"], stages: "",
+    source: "https://www.cdhfund.com/business/baifu/",
+  },
+  {
+    name: "云岫资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["硬科技"], stages: "",
+    source: "https://www.yunxiucap.com/",
+  },
+  {
+    name: "芯联资本", aliases: [], type: "产业资本", region: "中国",
+    sectors: ["半导体", "AI", "机器人", "新能源"], stages: "",
+    source: "https://news.pedaily.cn/202511/557175.shtml",
+  },
+  {
+    name: "海尔资本", aliases: [], type: "产业资本", region: "中国",
+    sectors: ["智慧住居", "大健康", "数字经济"], stages: "",
+    source: "https://www.haiercapital.com/html/aboutus/intro.html", officialUrl: "https://www.haiercapital.com/html/index.html",
+  },
+  {
+    name: "中兴众投", aliases: ["中兴众创（西安）投资管理有限公司"], type: "产业资本", region: "陕西西安",
+    sectors: ["通信", "半导体", "信息技术"], stages: "",
+    source: "https://www.amas.org.cn/show/1405.html",
+  },
+  {
+    name: "三一创投", aliases: [], type: "产业资本", region: "中国",
+    sectors: ["智能制造", "AI", "工业互联网", "新材料", "新能源"], stages: "",
+    source: "https://zsy.sany.com.cn/product/",
+  },
+  {
+    name: "哈勃投资", aliases: ["哈勃科技投资有限公司"], type: "产业资本", region: "中国",
+    sectors: ["通信芯片", "半导体"], stages: "",
+    source: "https://pe.pedaily.cn/202104/470057.shtml",
+  },
+  {
+    name: "用友产业投资", aliases: ["用友产投", "上海用友产业投资管理有限公司"], type: "产业资本", region: "上海",
+    sectors: ["企业服务", "数字经济"], stages: "",
+    source: "https://pitchhub.36kr.com/organization/1828830917239722",
+  },
+  {
+    name: "合肥高投", aliases: ["合肥高新创业投资管理合伙企业（有限合伙）"], type: "地方国资平台", region: "安徽合肥",
+    sectors: ["科技成果转化", "高新技术"], stages: "种子、天使、VC、PE",
+    source: "https://www.hfgxt.com.cn/index.php?a=list&c=content&catid=1",
+  },
+  {
+    name: "兴泰创投", aliases: ["合肥兴泰创业投资管理有限公司"], type: "地方国资平台", region: "安徽合肥",
+    sectors: ["信息技术", "高端装备", "先进制造", "生命健康", "新能源", "新材料"], stages: "",
+    source: "https://www.xtkg.com/col128/index.html",
+  },
+  {
+    name: "苏高新创投", aliases: ["苏州高新创业投资集团有限公司"], type: "地方国资平台", region: "江苏苏州",
+    sectors: ["科技创新", "产业投资"], stages: "天使至并购",
+    source: "https://www.sndnt.com/chanye/group2/61.html",
+  },
+  {
+    name: "杭实集团", aliases: ["杭州市实业投资集团有限公司"], type: "地方国资平台", region: "浙江杭州",
+    sectors: ["先进制造", "大宗商品", "低空经济"], stages: "",
+    source: "https://www.hziam.com/",
+  },
+  {
+    name: "光谷创投集团", aliases: [], type: "地方国资平台", region: "湖北武汉",
+    sectors: ["光电子", "生物医药", "集成电路", "智能制造", "AI", "人形机器人", "量子科技"], stages: "",
+    source: "https://zrzyhcxjs.wuhan.gov.cn/dhxjskfqfj/dhxjskfqfj_xwdt/dhxjskfqfj_gzdt/202602/t20260205_2724937.shtml",
+  },
+  {
+    name: "西安财金集团", aliases: ["西安财金投资集团有限公司", "西安财金投资管理有限公司"], type: "地方国资平台", region: "陕西西安",
+    sectors: ["金融股权投资", "产业投资", "政府投资基金"], stages: "",
+    source: "https://jrb.xa.gov.cn/xwzx/xadt/2120326183150219266.html", officialUrl: "https://www.xfigc.com/about",
   },
 ];
 
@@ -199,7 +325,7 @@ const rounds: Round[] = [
     dealId: "qisuan-202611", title: "奇算光启", round: "天使系列（本次增资）", date: "2026-11-30", sector: "光计算",
     roundAmount: "超 5 亿元人民币", publisher: "投中网", url: "https://www.chinaventure.com.cn/news/114-20261130-394250.html",
     members: [["方广资本", "参投"], ["复容投资", "参投"], ["深创投集团", "参投"], ["中科创星", "参投"],
-      ["同创伟业", "追加"], ["高瓴创投", "追加"]],
+      ["博原资本", "参投"], ["同创伟业", "追加"], ["高瓴创投", "追加"]],
     note: "原文未具名两家领投机构，天使系列累计金额未计入本轮。",
   },
   {

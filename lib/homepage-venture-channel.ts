@@ -39,7 +39,10 @@ export function buildVentureSignals(
   const signals = new Map<string, VentureSignal>();
   const byId = new Map(data.attributed.map(row => [row.id, row]));
   const identities = new Map<string, string>();
-  const corporate = new Set(data.directory.filter(row => row.type.includes("CVC")).map(row => row.name));
+  // A named corporate participant is not necessarily a fund. Its own product
+  // or fundraising news needs an explicit investment signal as well.
+  const corporate = new Set(["DeepSeek", "逐际动力", "米哈游", "兆易创新",
+    ...data.directory.filter(row => row.type.includes("CVC")).map(row => row.name)]);
   for (const row of [...data.directory, ...data.research]) {
     const name = identities.get(folded(row.name)) ??
       row.aliases.map(alias => identities.get(folded(alias))).find(Boolean) ?? row.name;
