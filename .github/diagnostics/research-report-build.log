@@ -1,5 +1,5 @@
 ▲ Next.js 16.4.5 (Turbopack)
-✓ Running next.config.ts took 28ms
+✓ Running next.config.ts took 22ms
 ⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
 Attention: Next.js now collects completely anonymous telemetry regarding usage.
 This information is used to shape Next.js' roadmap and prioritize features.
@@ -8,16 +8,16 @@ https://nextjs.org/telemetry
 
 
   Creating an optimized production build ...
-✓ Compiled successfully in 7.1s
+✓ Compiled successfully in 7.0s
   Running TypeScript ...
-  Finished TypeScript in 21.3s ...
+  Finished TypeScript in 21.0s ...
   Collecting page data using 3 workers ...
-  Generating static pages using 3 workers (0/1596) ...
-  Generating static pages using 3 workers (399/1596) 
-  Generating static pages using 3 workers (798/1596) 
-  Generating static pages using 3 workers (1197/1596) 
-  Generating static pages using 3 workers (1521/1596) 
-✓ Generating static pages using 3 workers (1596/1596) in 91s
+  Generating static pages using 3 workers (0/1593) ...
+  Generating static pages using 3 workers (398/1593) 
+  Generating static pages using 3 workers (796/1593) 
+  Generating static pages using 3 workers (1194/1593) 
+  Generating static pages using 3 workers (1519/1593) 
+✓ Generating static pages using 3 workers (1593/1593) in 86s
   Finalizing page optimization ...
 
 Route (app)
@@ -54,7 +54,7 @@ Route (app)
 │ ├ ● /people/adam-white
 │ ├ ● /people/adam-winter
 │ ├ ● /people/hwalsuk-lee
-│ └ ● [+213 more paths]
+│ └ ● [+216 more paths]
 ├ ○ /reports
 ├   /reports/[slug]
 │ ├ ● /reports/ai-capital-2026
@@ -89,11 +89,12 @@ Route (app)
 │ └ ● [+27 more paths]
 ├ ○ /tracking
 ├ ○ /tracking/entities
-└   /tracking/entities/[type]/[slug]
-  ├ ● /tracking/entities/company/nvidia
-  ├ ● /tracking/entities/company/deepseek
-  ├ ● /tracking/entities/topic/meta-1jxv7h
-  └ ● [+1111 more paths]
+├   /tracking/entities/[type]/[slug]
+│ ├ ● /tracking/entities/company/nvidia
+│ ├ ● /tracking/entities/company/openai
+│ ├ ● /tracking/entities/company/microsoft
+│ └ ● [+1104 more paths]
+└ ○ /venture-index.json
 
 
 ○  (Static)  prerendered as static content
