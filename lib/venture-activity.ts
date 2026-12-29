@@ -50,7 +50,7 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     const sectors = [...new Set([...(entry?.sectors ?? []), ...(record?.sectors ?? [])])];
     const people = record?.team ?? [];
     const region = entry?.region ?? record?.region;
-    const terms = [...aliases, ...sectors, entry?.type, region, entry?.stages, ...people.flatMap(p => [p.name, p.role])];
+    const terms = [entry?.guide?.detail, entry?.guide?.status, ...(entry?.lists ?? []).map(list => list.label), ...aliases, ...sectors, entry?.type, region, entry?.stages, ...people.flatMap(p => [p.name, p.role])];
     return {
       name, aliases, sectors, region, people, record, terms, entry,
       officialUrl: entry?.officialUrl || record?.officialUrl,
@@ -62,17 +62,31 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     ...data.research.filter(row => !attached.has(row.id)).map(row => profile(undefined, row)),
   ];
   const byId = new Map(profiles.filter(p => p.record).map(p => [p.record!.id, p]));
+  const byName = new Map(profiles.map(p => [p.name, p]));
   const cards: VentureCard[] = [];
   const sources = new Set<string>();
   for (const d of data.disclosures ?? []) {
-    const firm = byId.get(d.institutionId);
+    const firm = byId.get(d.institutionId) ?? byName.get(d.institutionId);
     if (!firm) continue;
     firm.disclosures.push(d);
+    const members = [firm];
+    if (d.kind === "investment") {
+      for (const [name, role] of d.coInvestors ?? []) {
+        const partner = byName.get(name);
+        if (!partner || members.includes(partner)) continue;
+        // Per-investor detail must never inherit the first party's check.
+        partner.disclosures.push({ ...d, institutionId: name, role, investorAmount: undefined, coInvestors: undefined });
+        members.push(partner);
+      }
+    }
     sources.add(homepageMaterialUrl(d.url));
-    const label = d.kind === "fund" ? d.stage : d.role;
-    if (!matches(...firm.terms, d.title, d.publisher, label, d.note,
-      ...(d.kind === "investment" ? [d.round, d.roundAmount, d.investorAmount] : [d.amount]))) continue;
-    cards.push({ kind: d.kind, date: d.date, title: d.title, names: [firm.name],
+    if (d.kind === "investment" && d.confirmation) sources.add(homepageMaterialUrl(d.confirmation));
+    const party = key ? members.find(member => member.aliases.some(alias => fold(alias).includes(key))) : undefined;
+    const label = d.kind === "fund" ? d.stage :
+      d.coInvestors?.find(([name]) => name === party?.name)?.[1] ?? d.role;
+    if (!matches(...members.flatMap(p => p.terms), d.title, d.publisher, label, d.note,
+      ...(d.kind === "investment" ? [d.round, d.roundAmount, d.investorAmount, d.sector] : [d.amount]))) continue;
+    cards.push({ kind: d.kind, date: d.date, title: d.title, names: members.map(p => p.name),
       publisher: d.publisher, url: d.url, label, disclosure: d });
   }
 
@@ -99,12 +113,12 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
   }
   cards.sort(latest);
   const directory = profiles.filter(p => matches(...p.terms,
-    ...p.disclosures.flatMap(d => [d.title, d.kind === "investment" ? d.round : d.stage]),
+    ...p.disclosures.flatMap(d => [d.title, ...(d.kind === "investment" ? [d.round, d.sector] : [d.stage])]),
     ...p.reports.map(r => r.title), ...(p.record?.events.flatMap(e => [e.project, ...e.speakers]) ?? []),
   )).sort((a, b) => {
     const newest = (p: typeof a) => [p.disclosures[0]?.date ?? "", p.reports[0]?.date ?? ""].sort()[1];
     return Number(b.aliases.some(alias => fold(alias) === key)) - Number(a.aliases.some(alias => fold(alias) === key))
       || newest(b).localeCompare(newest(a)) || b.people.length - a.people.length;
   });
-  return { directory, fundraising: cards.filter(c => c.kind === "fund"), investments: cards.filter(c => c.kind === "investment") };
+  return { directory, profiles, fundraising: cards.filter(c => c.kind === "fund"), investments: cards.filter(c => c.kind === "investment") };
 }

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { chinaInvestments, chinaLists, guidanceFunds } from "../lib/venture-china";
+import { ventureNetwork, ventureWindow } from "../lib/venture-network";
 import { ventureActivity } from "../lib/venture-activity";
 import { additionalDisclosures } from "../lib/venture-disclosures";
 import { ventureDirectory } from "../lib/venture-directory";
@@ -116,7 +118,7 @@ test("funds, round totals and individual checks keep distinct evidence and units
     assert.equal(all.filter(item => item.url === d.url && item.kind === d.kind).length, 1);
   }
   assert.equal(investments.length, evidence.records.filter(r => r.kind === "investment").length +
-    additionalDisclosures.filter(r => r.kind === "investment").length);
+    additionalDisclosures.filter(r => r.kind === "investment").length + chinaInvestments.length);
   assert.equal(fundraising.filter(item => item.title === "Machine Age Fund").length, 1);
   const deal = investments.find(item => item.title === "凌川科技")?.disclosure;
   assert.ok(deal?.kind === "investment" && deal.roundAmount && !deal.investorAmount);
@@ -147,4 +149,77 @@ test("latest fund and deal reports avoid duplicate releases, unrelated amounts a
   assert.equal(funds[1].title, "某地产业基金备案");
   assert.deepEqual(activity.investments.filter(c => !c.disclosure).map(c => c.names), [["君联资本"]]);
   assert.equal(activity.directory.find(p => p.name === "君联资本")?.reports.length, 1);
+});
+
+const day = Date.parse("2026-12-29T03:30:00Z");
+const archive = ventureActivity(data, [], new Map(), "");
+const net = ventureNetwork(archive.profiles, "", day);
+
+test("recent activity uses 30 Beijing dates and excludes future and partial dates", () => {
+  const range = ventureWindow(day);
+  assert.deepEqual([range.start, range.end], ["2026-11-30", "2026-12-29"]);
+  for (const date of ["2026-11-30", "2026-12-29"]) assert.ok(range.includes(date));
+  for (const date of ["", "2026", "2026-12", "2026-11-31", "2026-11-29", "2026-12-30"]) {
+    assert.equal(range.includes(date), false);
+  }
+  assert.equal(ventureWindow(Date.parse("2026-12-29T16:00:00Z")).start, "2026-12-01");
+  const sample = archive.profiles.find(p => p.name === "君联资本")!;
+  const base = { institutionId: "legend-capital", date: "2026-12-15", publisher: "公告", url: "https://example.org/" };
+  const { active } = ventureNetwork([{ ...sample, disclosures: [
+    { ...base, kind: "fund", title: "拟出资", stage: "拟终关" },
+    { ...base, kind: "fund", title: "首关基金", stage: "首关" },
+    { ...base, kind: "fund", title: "过期", date: "2026-11-29", stage: "募集完成" },
+  ] }], "", day);
+  assert.equal(active[0].funds, 1);
+  assert.equal(active[0].events[0].title, "首关基金");
+});
+
+test("domestic coverage links to evidence without treating policy, rankings or GP mandates as deals", () => {
+  const names = new Set(archive.profiles.map(firm => firm.name));
+  for (const group of chinaLists) for (const name of group.names) assert.ok(names.has(name), name);
+  for (const guide of guidanceFunds) {
+    assert.match(guide.url, /^https:\/\//u);
+    const profile = archive.profiles.find(firm => firm.name === guide.name);
+    assert.equal(profile?.entry?.guide?.status, guide.status);
+    assert.equal(profile?.disclosures.length, 0);
+    assert.ok(!net.active.some(r => r.firm.name === guide.name));
+  }
+  const deals = data.disclosures.filter(d => d.kind === "investment").filter(d => d.dealId);
+  assert.equal(new Set(deals.map(d => d.dealId)).size, deals.length);
+  for (const d of deals) {
+    const card = archive.investments.find(c => c.disclosure === d);
+    assert.ok(card && d.round && d.coInvestors?.length);
+    assert.equal(card.names.length, 1 + d.coInvestors.length);
+    assert.ok(card.names.every(name => names.has(name)));
+    assert.match(d.url, /^https:\/\//u);
+  }
+});
+
+test("co-investment requires explicit same-round evidence, groups repeat partners and supports alias searches", () => {
+  assert.equal(net.pairs.length, new Set(net.pairs.map(p => JSON.stringify([p.left, p.right].sort()))).size);
+  assert.ok(net.pairs.every(pair => pair.left !== pair.right));
+  const found = ventureNetwork(archive.profiles, "SCGC 君联资本", day);
+  assert.equal(found.pairs.length, 1);
+  assert.deepEqual(found.pairs[0].deals.map(row => row.deal.title), ["华翊量子", "OceanBase"]);
+  const seedOnly = ventureNetwork(archive.profiles, "银杏谷资本 蚂蚁集团", day);
+  assert.ok(!seedOnly.pairs.some(p => p.deals.some(d => d.deal.title.includes("燃元科技"))));
+  assert.equal(ventureNetwork(archive.profiles, "TypeSafe AI", day).pairs.length, 0);
+  const firm = net.active.find(row => row.firm.name === "顺为资本")!;
+  const rounds = firm.investments.filter(d => d.title === "星曜同谐");
+  assert.deepEqual(rounds.map(d => d.role).sort(), ["参投", "追加"].sort());
+  assert.ok(rounds.every(d => !d.roundAmount && !d.investorAmount));
+  assert.ok(ventureActivity(data, [], new Map(), "顺为资本").investments
+    .some(card => card.title === "星曜同谐" && card.label === "追加"));
+});
+
+test("duplicate sources and repeated mentions do not create extra deals or assign a partner's check", () => {
+  const d = chinaInvestments.find(i => i.title === "华翊量子")!;
+  assert.ok(d.kind === "investment");
+  const copy = { ...d, investorAmount: "CNY 1,000,000" };
+  const sample = ventureActivity({ ...data, disclosures: [copy, { ...copy, url: copy.url + "?ref=other" }] }, [], new Map(), "");
+  const result = ventureNetwork(sample.profiles, "", day);
+  assert.ok(result.active.every(row => row.events.length === 1));
+  assert.ok(result.pairs.every(pair => pair.deals.length === 1));
+  const partner = result.active.find(row => row.firm.name === "君联资本")!;
+  assert.equal(partner.investments[0].investorAmount, undefined);
 });

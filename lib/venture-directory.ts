@@ -1,6 +1,7 @@
 import { companies } from "./catalog-data";
 import { buildInvestorIntelligence, investorEvidenceDateLabel } from "./innovation-investor-intelligence";
 import { formatDisclosedMoney, investorEvidenceKindLabels, investorResearchReviewedAt } from "./innovation-investor-research";
+import { chinaInvestments, chinaLists, guidanceFunds, type GuidanceFund } from "./venture-china";
 import { institutionDirectory } from "./institution-ranking-data";
 import { institutionEventLayerRecords } from "./institution-data-layer-data";
 import entities from "@/public/data/institution_entities.json";
@@ -31,7 +32,7 @@ export function ventureDirectory() {
     lead: "领投", "co-lead": "联合领投", participant: "参投",
     "sole-investor": "独家投资", "disclosed-investor": "已披露投资方",
   };
-  const disclosures: VentureDisclosure[] = [...additionalDisclosures];
+  const disclosures: VentureDisclosure[] = [...additionalDisclosures, ...chinaInvestments];
   for (const row of research) {
     for (const event of row.events) {
       const shared = {
@@ -51,6 +52,33 @@ export function ventureDirectory() {
       }
     }
   }
+  const directory = institutionDirectory.map(row => ({
+    name: row.name, aliases: aliases.get(row.name) ?? [row.name],
+    researchId: researchIds.get(row.name), officialUrl: row.officialUrl,
+    slug: row.profileSlug, type: row.type, region: row.region as string,
+    stages: row.stages, sectors: row.sectors,
+    lists: chinaLists.filter(list => list.names.includes(row.name)).map(({ label, url }) => ({ label, url })),
+    guide: undefined as GuidanceFund | undefined,
+    source: undefined as string | undefined,
+  }));
+  const known = new Set([...directory.map(row => row.name), ...research.map(row => row.name)]);
+  const extra = (name: string, source: string, guide?: GuidanceFund) => {
+    if (known.has(name)) return;
+    known.add(name);
+    directory.push({
+      name, aliases: [name, ...(guide?.aliases ?? [])], region: guide?.region ?? "中国",
+      sectors: guide?.sectors ?? [], type: guide ? "政府引导基金 / 产业母基金" : "项目披露投资方",
+      stages: "", slug: undefined, researchId: undefined, officialUrl: undefined, lists: [], guide, source,
+    });
+  };
+  for (const guide of guidanceFunds) extra(guide.name, guide.url, guide);
+  // Give named participants an evidence link even if the ranking directory
+  // does not cover them. Never transfer a manager's portfolio to its funds.
+  for (const d of disclosures) {
+    if (d.kind !== "investment" || !d.dealId) continue;
+    if (!research.some(row => row.institutionId === d.institutionId)) extra(d.institutionId, d.url);
+    for (const [name] of d.coInvestors ?? []) extra(name, d.url);
+  }
   // The watchlist is a subset of the verified ledger. Join by prospectus
   // row, not by display name (short names can differ from legal names).
   const evidenceKey = (slug: string, url: string, page: number, excerpt: string) =>
@@ -61,12 +89,7 @@ export function ventureDirectory() {
     version: 1,
     reviewedAt: investorResearchReviewedAt,
     disclosures: disclosures.sort((a, b) => b.date.localeCompare(a.date)),
-    directory: institutionDirectory.map(row => ({
-      name: row.name, aliases: aliases.get(row.name) ?? [row.name],
-      researchId: researchIds.get(row.name), officialUrl: row.officialUrl,
-      slug: row.profileSlug, type: row.type, region: row.region,
-      stages: row.stages, sectors: row.sectors,
-    })),
+    directory,
     research: research.map(row => {
       const identity = registry.institutions.find(item => item.id === row.institutionId)!;
       return {
