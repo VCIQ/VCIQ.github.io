@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T22:57:55+00:00",
-  "personCount": 206,
-  "taskCount": 486,
-  "openTaskCount": 486,
+  "generatedAt": "2026-12-29T04:34:46+00:00",
+  "personCount": 207,
+  "taskCount": 487,
+  "openTaskCount": 487,
   "people": {
     "ali-ghodsi": {
       "personName": "Ali Ghodsi",
@@ -744,6 +744,46 @@
         }
       ],
       "openCount": 2
+    },
+    "elon-musk": {
+      "personName": "埃隆·马斯克",
+      "tasks": [
+        {
+          "id": "person-research-97a5d6c6f763",
+          "taskType": "execution_verification",
+          "priority": "P1",
+          "target": "SpaceX · Grok",
+          "question": "埃隆·马斯克 的最新公开事件涉及“Grok”后，SpaceX 是否出现独立的产品、技术、组织或商业执行证据？",
+          "objective": "把“人物表达”与“组织执行”分开验证；人物观点本身不自动等同于公司战略或产品落地。",
+          "preferredEvidence": [
+            "公司官方公告/博客",
+            "产品或技术官方发布",
+            "监管文件",
+            "公司官方开发者/研究页面"
+          ],
+          "searchQueries": [],
+          "successCriteria": "至少存在 1 条独立于人物表述、且 URL 不与人物证据重合的一手/官方组织来源，同时直接命中组织与目标技术/产品；第三方报道或同一来源复用只能形成 candidate_found。",
+          "evidenceBasis": [
+            {
+              "title": "马斯克泼冷水：Grok 4.8仍处内部封测阶段，预测市场发布概率瞬间暴跌",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-29/doc-inkfumfn5661857.shtml",
+              "source": "新浪财经",
+              "date": "2026-12-29"
+            }
+          ],
+          "candidateEvidence": [
+            {
+              "title": "Edge AI Daily 早报（12月27日）",
+              "url": "https://www.tmtpost.com/8254233.html",
+              "source": "钛媒体",
+              "sourceLevel": "媒体报道",
+              "date": "2026-12-27"
+            }
+          ],
+          "status": "candidate_found"
+        }
+      ],
+      "openCount": 1
     },
     "gary-dickerson": {
       "personName": "Gary Dickerson",
