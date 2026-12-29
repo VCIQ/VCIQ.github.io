@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T14:37:59+00:00",
+  "updatedAt": "2026-12-29T12:46:52+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -26196,6 +26196,42 @@
       "sourceType": "listing-search",
       "sourceCategory": "media",
       "region": "全球"
+    },
+    {
+      "id": "person:james-cadwallader-samir-menon",
+      "kind": "person",
+      "name": "James Cadwallader Samir Menon",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "people-registry",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-29T12:46:52+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "person:person-301d2fb6c0",
+      "kind": "person",
+      "name": "系列榜单",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "people-registry",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-29T12:46:52+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "person:person-74c9a8db38",
+      "kind": "person",
+      "name": "阶段的企业",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "people-registry",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-29T12:46:52+00:00",
+      "createdBy": "VCIQ"
     }
   ],
   "memberships": [
@@ -163790,6 +163826,147 @@
         "source": "authenticated-manual-intent",
         "reason": "由 allowlist 内的管理员显式提交。",
         "decisionKey": "铅笔道",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-75651acdc227f53d139a",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "person:james-cadwallader-samir-menon",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-c33f2731e5d81379dbd2",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-29T12:46:52+00:00",
+          "evidenceUrl": "",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "赛道关注对象管理器:批量人工确认自动扩展为持续关注(风险投资)"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-9ef5348f834a0c3834e7d86e",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-29T12:46:52+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "person:james-cadwallader-samir-menon",
+        "requestedName": "James Cadwallader Samir Menon",
+        "kind": "person"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "person",
+        "entityType": "person",
+        "canonicalName": "James Cadwallader Samir Menon",
+        "targetId": "person:james-cadwallader-samir-menon",
+        "confidence": "high",
+        "source": "people-registry",
+        "reason": "名称唯一命中正式人物目录。",
+        "decisionKey": "jamescadwalladersamirmenon",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-817225f9adebd7525427",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "person:person-301d2fb6c0",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-b035eaaf29842f359001",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-29T12:46:52+00:00",
+          "evidenceUrl": "",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "赛道关注对象管理器:批量人工确认自动扩展为持续关注(风险投资)"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-57a7b525c7fe5154a0d8752d",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-29T12:46:52+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "person:person-301d2fb6c0",
+        "requestedName": "系列榜单",
+        "kind": "person"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "person",
+        "entityType": "person",
+        "canonicalName": "系列榜单",
+        "targetId": "person:person-301d2fb6c0",
+        "confidence": "high",
+        "source": "people-registry",
+        "reason": "名称唯一命中正式人物目录。",
+        "decisionKey": "系列榜单",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-abeb34a9f80539645fe7",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "person:person-74c9a8db38",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-ce864cc36f4196bed323",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-29T12:46:52+00:00",
+          "evidenceUrl": "",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "赛道关注对象管理器:批量人工确认自动扩展为持续关注(风险投资)"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-57cd9bd4c91a43d8c76e6f90",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-29T12:46:52+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "person:person-74c9a8db38",
+        "requestedName": "阶段的企业",
+        "kind": "person"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "person",
+        "entityType": "person",
+        "canonicalName": "阶段的企业",
+        "targetId": "person:person-74c9a8db38",
+        "confidence": "high",
+        "source": "people-registry",
+        "reason": "名称唯一命中正式人物目录。",
+        "decisionKey": "阶段的企业",
         "reclassified": false
       },
       "executionState": "applied"
