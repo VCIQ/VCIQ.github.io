@@ -5,6 +5,7 @@ import type { VentureDirectory } from "@/lib/venture-directory";
 import type { LiveIntelligenceEvent } from "@/lib/use-articles";
 import type { VentureSignal } from "@/lib/homepage-venture-channel";
 import { ventureActivity, type VentureCard } from "@/lib/venture-activity";
+import { ventureNetwork } from "@/lib/venture-network";
 import styles from "./venture-channel.module.css";
 
 export { buildVentureSignals, groupVentureEvents } from "@/lib/homepage-venture-channel";
@@ -17,28 +18,32 @@ const readerLink = (view: string, name: string) =>
 
 function ActivityCard({ card }: { card: VentureCard }) {
   const d = card.disclosure;
+  const roles = d?.kind === "investment" ? new Map(d.coInvestors ?? []) : null;
   return <article>
-    <small><strong>{card.label}</strong> · {card.date || "日期待核"} · {d ? "已核对披露" : "报道线索"}</small>
+    <small><strong>{roles?.size ? "多方投资" : card.label}</strong> · {card.date || "日期待核"} · {d ? "已核对披露" : "报道线索"}</small>
     <h3><a href={safeUrl(card.url)} target="_blank" rel="noopener noreferrer">{card.title} ↗</a></h3>
     {card.names.length > 0 && <p className={styles.names}>
       {!d && "文中提及 "}{card.names.map(name => <Link key={name} prefetch={false}
-        href={readerLink("directory", name)}>{name}</Link>)}
+        href={readerLink("directory", name)}>{name}{roles?.size ? " · " + (roles.get(name) ?? (d?.kind === "investment" ? d.role : card.label)) : ""}</Link>)}
     </p>}
     {d?.kind === "fund" && d.amount && <strong className={styles.amount}>{d.amount}</strong>}
     {d?.kind === "investment" && <dl className={styles.facts}>
       <dt>投资轮次</dt><dd>{d.round || "未核实"}</dd>
       <dt>本轮融资</dt><dd>{d.roundAmount || "未单列或待核"}</dd>
+      {d.sector && <><dt>项目方向</dt><dd>{d.sector}</dd></>}
       <dt>机构出资</dt><dd>{d.investorAmount || "未单列或待核"}</dd>
     </dl>}
     {d?.note && <p>{d.note}</p>}
-    <small>{card.publisher}</small>
+    <small>{card.publisher}{d?.kind === "investment" && d.confirmation &&
+      <a href={safeUrl(d.confirmation)} target="_blank" rel="noopener noreferrer"> · 机构确认 ↗</a>}</small>
   </article>;
 }
 
 type Profile = ReturnType<typeof ventureActivity>["directory"][number];
 
-function ProfileCard({ firm }: { firm: Profile }) {
+function ProfileCard({ firm, partners }: { firm: Profile; partners: number }) {
   const { entry, record, name, disclosures, people, reports } = firm;
+  const guide = entry?.guide;
   const investments = disclosures.filter(d => d.kind === "investment");
   const funds = disclosures.filter(d => d.kind === "fund");
   const projects = [...new Set(investments.map(d => d.title))];
@@ -49,8 +54,14 @@ function ProfileCard({ firm }: { firm: Profile }) {
     "/institutions/?institution=" + encodeURIComponent(name)) : researchLink;
   return <article>
     <small>{[firm.region, entry?.type, entry?.stages].filter(Boolean).join(" · ")}</small>
-    <h3><Link prefetch={false} href={profileLink}>{name} →</Link></h3>
-    <p>{firm.sectors.join(" · ")}</p>
+    <h3>{entry?.source ? <a href={safeUrl(entry.source)} target="_blank" rel="noopener noreferrer">{name} ↗</a> :
+      <Link prefetch={false} href={profileLink}>{name} →</Link>}</h3>
+    {firm.sectors.length > 0 && <p>{firm.sectors.join(" · ")}</p>}
+    {entry?.lists?.map(list => <small key={list.url}><a href={safeUrl(list.url)} target="_blank" rel="noopener noreferrer">{list.label} ↗</a></small>)}
+    {guide && <>
+      <p><strong>{guide.status}</strong> · {guide.detail}</p>
+      <small>{guide.date} <a href={safeUrl(guide.url)} target="_blank" rel="noopener noreferrer">{guide.publisher} ↗</a></small>
+    </>}
     {funds.length > 0 && <p>最近募资 · <a href={safeUrl(funds[0].url)} target="_blank" rel="noopener noreferrer">
       {funds[0].title}</a> · {funds[0].amount || funds[0].stage}</p>}
     {projects.length > 0 && <p>已披露项目 · {projects.slice(0, 3).join("、")}{projects.length > 3 && " 等"}</p>}
@@ -63,6 +74,7 @@ function ProfileCard({ firm }: { firm: Profile }) {
         {person.name} ↗</a> · {person.role}</p>)}
     </details>}
     <div className={styles.actions}>
+      {partners > 0 && <Link prefetch={false} href={readerLink("co-investments", name)}>共同投资方 {partners}</Link>}
       {investments.length > 0 && <Link prefetch={false} href={readerLink("investments", name)}>投资披露 {investments.length}</Link>}
       {funds.length > 0 && <Link prefetch={false} href={readerLink("fundraising", name)}>基金披露 {funds.length}</Link>}
       {reports.length > 0 && <Link prefetch={false} href={readerLink("news", name)}>相关动态</Link>}
@@ -72,7 +84,45 @@ function ProfileCard({ firm }: { firm: Profile }) {
   </article>;
 }
 
-export function VenturePanel({ data, view, query, shown, news, signals, facet, onFacet, onView, onMore }: {
+type Network = ReturnType<typeof ventureNetwork>;
+
+function ActiveCard({ row, rank }: { row: Network["active"][number]; rank: number }) {
+  const { firm, events, investments, funds, leads } = row;
+  return <article>
+    <small>第 {rank} 位 · 最近披露 {events[0].date}</small>
+    <h3><Link prefetch={false} href={readerLink("directory", firm.name)}>{firm.name} →</Link></h3>
+    <strong className={styles.amount}>投资 {investments.length} 轮 · 领投或独投 {leads} 轮{funds > 0 && " · 募资 " + funds + " 条"}</strong>
+    {events.slice(0, 2).map(d => <div key={JSON.stringify([d.url, d.title, d.kind === "investment" && d.round])} className={styles.event}>
+      <a href={safeUrl(d.url)} target="_blank" rel="noopener noreferrer">{d.title} ↗</a>
+      <small>{d.date} · {d.kind === "investment" ? [d.round, d.role, d.roundAmount].filter(Boolean).join(" · ") :
+        [d.stage, d.amount].filter(Boolean).join(" · ")}</small>
+    </div>)}
+    {events.length > 2 && <details>
+      <summary>还有 {events.length - 2} 条披露</summary>
+      {events.slice(2).map(d => <p key={JSON.stringify([d.url, d.title, d.kind === "investment" && d.round])}>
+        <a href={safeUrl(d.url)} target="_blank" rel="noopener noreferrer">{d.title} ↗</a>
+        <small>{d.date} · {d.kind === "investment" ? [d.round, d.role, d.roundAmount].filter(Boolean).join(" · ") : d.stage}</small>
+      </p>)}
+    </details>}
+  </article>;
+}
+
+function PairCard({ pair }: { pair: Network["pairs"][number] }) {
+  return <article>
+    <small><strong>共同投资 {pair.deals.length} 轮</strong> · {new Set(pair.deals.map(({ deal }) => deal.title)).size} 个项目</small>
+    <h3><Link prefetch={false} href={readerLink("directory", pair.left)}>{pair.left}</Link>
+      {" × "}<Link prefetch={false} href={readerLink("directory", pair.right)}>{pair.right}</Link></h3>
+    {pair.deals.map(({ deal, leftRole, rightRole }) => <div className={styles.event} key={deal.dealId}>
+      <a href={safeUrl(deal.url)} target="_blank" rel="noopener noreferrer">{deal.title} · {deal.round} ↗</a>
+      <small>{deal.date} · {deal.publisher}{deal.confirmation &&
+        <a href={safeUrl(deal.confirmation)} target="_blank" rel="noopener noreferrer"> · 机构确认 ↗</a>}</small>
+      <p>{pair.left} {leftRole} · {pair.right} {rightRole}</p>
+    </div>)}
+  </article>;
+}
+
+export function VenturePanel({ data, view, query, shown, news, signals, nowMs, facet, onFacet, onView, onMore }: {
+  nowMs: number;
   data: VentureDirectory;
   view: string;
   query: string;
@@ -85,9 +135,15 @@ export function VenturePanel({ data, view, query, shown, news, signals, facet, o
   onMore: () => void;
 }) {
   const match = (...terms: (string | null | undefined)[]) => !query || fold(terms.join(" ")).includes(fold(query));
-  const { directory, fundraising, investments } = ventureActivity(data, news, signals, query);
+  const { directory, fundraising, investments, profiles: allProfiles } = ventureActivity(data, news, signals, query);
+  const network = ventureNetwork(allProfiles, query, Number.isFinite(nowMs) ? nowMs : Date.parse(data.reviewedAt));
+  const pairView = view === "co-investments";
+  const recentView = view === "active";
   const activity = view === "investments" ? investments : view === "fundraising" ? fundraising : null;
-  const filters = view === "directory" ? [["", "全部"], ["active", "有投资或募资披露"], ["team", "有公开人物"]] :
+  const filters = view === "directory" ? [["", "全部"], ["focus", "国内重点机构"], ["guidance", "政府引导基金"],
+    ["active", "有投资或募资披露"], ["team", "有公开人物"]] :
+    recentView ? [["", "全部"], ["lead", "有领投或独投"], ["multiple", "多次出手"]] :
+    pairView ? [["", "全部"], ["repeat", "多次共同投资"], ["recent", "近30天有共同投资"]] :
     [["", "全部"], ["verified", "已核对披露"], ["reports", "报道线索"],
       ...(view === "investments" ? [["lead", "领投与独投"], ["amount", "披露轮次金额"]] : [])];
   const selected = filters.some(([id]) => id === facet) ? facet : "";
@@ -95,12 +151,22 @@ export function VenturePanel({ data, view, query, shown, news, signals, facet, o
     const d = card.disclosure;
     if (selected === "verified") return !!d;
     if (selected === "reports") return !d;
-    if (selected === "lead") return d?.kind === "investment" && ["领投", "联合领投", "独家投资"].includes(d.role);
+    if (selected === "lead") return d?.kind === "investment" && ["领投", "联合领投", "独家投资"].includes(card.label);
     if (selected === "amount") return d?.kind === "investment" && !!d.roundAmount;
     return true;
   });
-  const profiles = directory.filter(p =>
-    selected === "active" ? p.disclosures.length > 0 : selected === "team" ? p.people.length > 0 : true);
+  const profiles = directory.filter(p => {
+    if (selected === "focus") return !!p.entry?.lists?.length;
+    if (selected === "guidance") return !!p.entry?.guide;
+    if (selected === "active") return p.disclosures.length > 0;
+    if (selected === "team") return p.people.length > 0;
+    return true;
+  });
+  if (selected === "guidance") profiles.sort((a, b) => b.entry!.guide!.date.localeCompare(a.entry!.guide!.date));
+  const recent = network.active.filter(row => selected === "lead" ? row.leads > 0 :
+    selected === "multiple" ? row.investments.length > 1 : true);
+  const pairs = network.pairs.filter(pair => selected === "repeat" ? pair.deals.length > 1 :
+    selected === "recent" ? network.window.includes(pair.deals[0].deal.date) : true);
   const research = data.research.filter(row =>
     match(row.name, ...row.aliases, ...row.sectors, ...row.events.flatMap(event =>
       [event.title, event.project, event.kind, ...event.speakers])));
@@ -110,11 +176,14 @@ export function VenturePanel({ data, view, query, shown, news, signals, facet, o
     { id: "fundraising", title: "募资动态", count: fundraising.length },
     { id: "investments", title: "投资动态", count: investments.length },
     { id: "directory", title: "机构画像", count: directory.length },
+    { id: "active", title: "近30天活跃机构", count: network.active.length },
+    { id: "co-investments", title: "机构共同投资关系", count: network.pairs.length },
     { id: "research", title: "机构研究", count: research.length },
     { id: "holdings", title: "科创板持股", count: holdings.length },
   ];
   const active = tabs.find(tab => tab.id === view) ?? tabs[0];
-  const resultCount = cards?.length ?? (view === "directory" ? profiles.length : active.count);
+  const resultCount = recentView ? recent.length : pairView ? pairs.length :
+    cards?.length ?? (view === "directory" ? profiles.length : active.count);
   return <section className={styles.panel} aria-label="创投资料">
     <nav className={styles.tabs} aria-label="创投分类">
       {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={active.id === tab.id}
@@ -130,19 +199,26 @@ export function VenturePanel({ data, view, query, shown, news, signals, facet, o
       <Link prefetch={false} href="/companies/#star-vc-bridge-heading">公司库</Link>
     </nav>
     {view === "fundraising" && <p>按披露日期排列。计划、备案与募集完成分开标注，认缴总额不代表已实缴或可投资余额。</p>}
-    {view === "investments" && <p>按机构和轮次展示。整轮融资与单家出资分列。报道中的机构角色请查原文，条数按记录统计。</p>}
-    {view === "directory" && <p>可搜机构、方向、阶段、项目或人名。优先展示有近期记录的机构。项目和人物仅列公开样本。</p>}
-    {(activity || view === "directory") && <div className={styles.filters} role="group" aria-label="筛选创投资料">
+    {view === "investments" && <p>同一轮可有多家投资方。整轮融资与单家出资分列，仅展示已核对的参与方。报道线索请查原文。</p>}
+    {recentView && <p>北京时间 {network.window.start} 至 {network.window.end}，按样本内投资轮次和已募披露条数排序。联合领投计入领投，媒体提及、拟出资与遴选公告不计入。金额为整轮口径。</p>}
+    {pairView && <p>仅统计同一项目同一轮明确列出的双方。可搜项目或输入两家机构名，用空格分隔。每对只列一次，点击项目查看原文。</p>}
+    {view === "directory" && <p>{selected === "guidance" ? "涵盖政府引导基金及产业母基金。计划规模、子基金总额与母基金出资分别标明，不能相加。" :
+      selected === "focus" ? "从清科 2026 年人工智能和早期投资榜单中选取站内已收录机构。点击榜单名称查看来源。" :
+      "可搜机构、方向、阶段、项目或人名。项目和人物仅列公开样本。"}</p>}
+    {(activity || view === "directory" || recentView || pairView) && <div className={styles.filters} role="group" aria-label="筛选创投资料">
       {filters.map(([id, title]) => <button type="button" key={id} aria-pressed={selected === id}
         onClick={() => onFacet(id)}>{title}</button>)}
-      <span role="status">{resultCount} {view === "directory" ? "家" : "条"}</span>
+      <span role="status">{resultCount} {view === "directory" || recentView ? "家" : pairView ? "对" : "条"}</span>
     </div>}
     {view === "research" && <p>研究样本覆盖 {data.research.length} 家机构，共 {data.research.reduce((n, row) => n + row.events.length, 0)} 条已审查证据。核验记录截至 {data.reviewedAt.slice(0, 10)}。项目上市或被收购不代表机构已经退出。</p>}
     {view === "holdings" && <p>招股书中已核验 {data.holdings.length} 条发行前持股关系，其中 {new Set(data.holdings.map(row => row.trackedName).filter(Boolean)).size} 家机构列入创投跟踪。比例为历史披露值，当前持仓请查最新公告。</p>}
     {view !== "news" && <div className={styles.grid}>
       {cards?.slice(0, shown).map(card => <ActivityCard key={JSON.stringify([card.names, card.title, card.url, card.date,
         card.disclosure?.kind === "investment" && card.disclosure.round])} card={card} />)}
-      {view === "directory" && profiles.slice(0, shown).map(firm => <ProfileCard key={firm.name} firm={firm} />)}
+      {view === "directory" && profiles.slice(0, shown).map(firm => <ProfileCard key={firm.name} firm={firm}
+        partners={network.partners.get(firm.name)?.size ?? 0} />)}
+      {recentView && recent.slice(0, shown).map((row, index) => <ActiveCard key={row.firm.name} row={row} rank={index + 1} />)}
+      {pairView && pairs.slice(0, shown).map(pair => <PairCard key={JSON.stringify([pair.left, pair.right])} pair={pair} />)}
       {view === "research" && research.slice(0, shown).map(row =>
         <article key={row.id}>
           <small>{row.events.length} 条证据 · {row.sectors.join(" / ")}</small>
@@ -166,6 +242,6 @@ export function VenturePanel({ data, view, query, shown, news, signals, facet, o
     </div>}
     {view !== "news" && resultCount === 0 && <p role="status">未找到匹配资料，请更换关键词或切换分类。</p>}
     {view !== "news" && resultCount > shown &&
-      <button type="button" className={styles.more} onClick={onMore}>继续查看 · 还有 {resultCount - shown} 条</button>}
+      <button type="button" className={styles.more} onClick={onMore}>继续查看 · 还有 {resultCount - shown} {pairView ? "对" : recentView || view === "directory" ? "家" : "条"}</button>}
   </section>;
 }

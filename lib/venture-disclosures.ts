@@ -14,6 +14,10 @@ export type VentureDisclosure = {
 } | {
   kind: "investment";
   role: string;
+  dealId?: string;
+  confirmation?: string;
+  sector?: string;
+  coInvestors?: [string, string][];
   round: string | null;
   roundAmount?: string;
   investorAmount?: string;
@@ -52,6 +56,7 @@ export const additionalDisclosures: VentureDisclosure[] = [
   },
   {
     kind: "investment", institutionId: "qiming", date: "2026-12-23",
+    dealId: "sonosilicon-a1", sector: "芯片级超声", coInvestors: [["中芯聚源", "追加"], ["水木创投", "追加"]],
     title: "荷声科技", role: "领投", round: "A1 轮",
     note: "公告披露 A1 与 A2 两轮合计为亿元级，启明创投领投 A1 轮。",
     publisher: "启明创投", url: "https://www.qimingvc.com/en/node/7724",
@@ -64,6 +69,8 @@ export const additionalDisclosures: VentureDisclosure[] = [
   },
   {
     kind: "investment", institutionId: "qiming", date: "2026-11-04",
+    dealId: "lingchuan-b", sector: "半导体",
+    coInvestors: [["亦庄国投屹唐盛和基金", "联合领投"], ["朝晖资本", "联合领投"], ["北工投资", "参投"], ["建信（北京）投资", "参投"]],
     title: "凌川科技", role: "联合领投", round: "B 轮", roundAmount: "10 亿元人民币",
     note: "与亦庄国投屹唐盛和基金、朝晖资本共同领投，资金用于芯片研发、量产和市场拓展。",
     publisher: "启明创投", url: "https://www.qimingvc.com/en/node/7704",
