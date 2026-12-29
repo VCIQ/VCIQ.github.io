@@ -1,3 +1,4 @@
+import { Follow } from "./venture-personal";
 import Link from "next/link";
 import type { LinkageRow } from "@/lib/venture-linkage";
 import type { ventureCalendar } from "@/lib/venture-calendar";
@@ -16,6 +17,7 @@ export function LinkageCard({ row }: { row: LinkageRow }) {
     <small>{[d.date, d.sector, d.round, d.role].filter(Boolean).join(" · ")}</small>
   </div>;
   return <article>
+    <Follow name={firm.name} />
     <small><strong>{row.busy ? "近 30 天密集投资" : deals.length ? "近 90 天有投资" : "近 90 天暂无已核对投资"}</strong></small>
     <h3><Link prefetch={false} href={profile("directory", firm.name)}>{firm.name} →</Link></h3>
     <div className={styles.close}>

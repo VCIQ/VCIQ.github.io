@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from threading import Semaphore
 from urllib.parse import urlsplit
 
-from . import venture_calls, venture_official, venture_wechat
+from . import venture_calls, venture_funds, venture_official, venture_wechat
 
 FLASH = "https://www.chinaventure.com.cn/flash/list.html"
 RSS_POOL = Semaphore(2)
@@ -99,7 +99,7 @@ def _read(job):
 
 def scan():
     jobs = [(kind, name, root, module.collect) for kind, module in (
-        ("official", venture_official), ("wechat", venture_wechat), ("call", venture_calls)
+        ("official", venture_official), ("wechat", venture_wechat), ("call", venture_calls), ("media", venture_funds)
     ) for name, root in module.SOURCES.items()]
     jobs.append(("media", "投中网", FLASH, _flash))
     with ThreadPoolExecutor(max_workers=5) as pool:

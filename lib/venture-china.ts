@@ -97,6 +97,46 @@ export type ChinaInstitution = {
 
 export const chinaInstitutions: ChinaInstitution[] = [
   {
+    name: "赫励资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["AI", "具身智能", "脑机接口", "核聚变", "商业航天"], stages: "",
+    source: "https://news.pedaily.cn/202612/573822.shtml",
+  },
+  {
+    name: "静水湖创投", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["数据智能", "AI 硬件", "AI 应用", "材料与设备", "智能消费硬件"], stages: "早期",
+    source: "https://news.pedaily.cn/202610/570827.shtml",
+  },
+  {
+    name: "朝希资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["能源", "新材料", "高端装备", "AI 基础设施", "AI 应用"], stages: "以中后期为主，兼顾早期",
+    source: "https://news.pedaily.cn/202609/569243.shtml",
+  },
+  {
+    name: "弘卓资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["人工智能", "半导体", "智能制造"], stages: "早期、成长期、成熟期",
+    source: "https://news.pedaily.cn/202608/567296.shtml",
+  },
+  {
+    name: "长石资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["可控核聚变", "量子计算", "AI 基础设施", "具身智能", "AI 硬件", "AI 智能体"], stages: "",
+    source: "https://news.pedaily.cn/202607/566753.shtml",
+  },
+  {
+    name: "元禾厚望", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["先进制程与封装", "新型架构芯片", "新材料", "AI 应用", "具身智能", "AI 基础设施"], stages: "高速成长期",
+    source: "https://news.pedaily.cn/202607/566630.shtml",
+  },
+  {
+    name: "上实科技", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["水务环保", "新型能源", "新型电力系统", "新材料", "AI 应用"], stages: "",
+    source: "https://www.siic.com/news/release/656.html",
+  },
+  {
+    name: "杭州比邻星创新投资管理合伙企业（有限合伙）", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["高端医疗器械", "生命科学工具", "生物制药", "生物材料"], stages: "",
+    source: "https://static.cninfo.com.cn/finalpage/2026-05-13/1225300338.PDF",
+  },
+  {
     name: "砺思资本", aliases: ["Monolith砺思资本", "Monolith Management"], type: "创投机构", region: "中国",
     sectors: ["科技创新"], stages: "",
     source: "https://monolithmgt.com/?lan=zh",

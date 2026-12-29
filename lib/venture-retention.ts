@@ -1,3 +1,4 @@
+import type { FundLead } from "./venture-fundraising";
 import { createHash } from "node:crypto";
 import { homepageMaterialUrl } from "./homepage-event-identity";
 import { assessHomepagePublication } from "./homepage-publication-quality";
@@ -17,7 +18,7 @@ export type VentureBatch = {
   items: VentureSource[];
 };
 export type VentureArchive = VentureBatch & {
-  version: 1; checkpoint: string; investments: ExtractedInvestment[];
+  version: 1; checkpoint: string; funds?: FundLead[]; investments: ExtractedInvestment[];
 };
 const date = (s: string) => /^\d{4}-\d\d-\d\d$/u.test(s) && Number.isFinite(Date.parse(s)) &&
   new Date(s).toISOString().slice(0, 10) === s;

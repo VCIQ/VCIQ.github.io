@@ -2,6 +2,7 @@ import { FUND, type VentureSignal } from "./homepage-venture-channel";
 import { homepageMaterialUrl } from "./homepage-event-identity";
 import type { LiveIntelligenceEvent } from "./use-articles";
 import type { VentureDirectory } from "./venture-directory";
+import type { FundLead } from "./venture-fundraising";
 import type { VentureDisclosure } from "./venture-disclosures";
 
 type Entry = VentureDirectory["directory"][number];
@@ -14,6 +15,7 @@ export type VentureCard = {
   publisher: string;
   url: string;
   label: string;
+  fundLead?: FundLead;
   disclosure?: VentureDisclosure;
   automatic?: VentureDirectory["automatic"][number];
 };
@@ -89,6 +91,21 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
       ...(d.kind === "investment" ? [d.round, d.roundAmount, d.investorAmount, d.sector] : [d.amount]))) continue;
     cards.push({ kind: d.kind, date: d.date, title: d.title, names: members.map(p => p.name),
       publisher: d.publisher, url: d.url, label, disclosure: d });
+  }
+
+  // A close inferred from a headline remains a lead. Never feed it into
+  // verified fundraising, linkage or the optional investment statistics.
+  for (const row of data.fundLeads ?? []) {
+    const url = homepageMaterialUrl(row.url);
+    if (!url || sources.has(url)) continue;
+    sources.add(url);
+    const firm = row.name ? byName.get(row.name) : undefined;
+    const card: VentureCard = {
+      kind: "fund", date: row.date, title: row.headline, names: firm ? [firm.name] : [],
+      publisher: row.publisher, url: row.url, label: row.stage, fundLead: row,
+    };
+    if (matches(row.headline, row.stage, row.amount, row.publisher, ...(firm?.aliases ?? []))) cards.push(card);
+    firm?.reports.push(card);
   }
 
   // Automatic rows remain reports, even when explicitly included in the

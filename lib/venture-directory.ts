@@ -1,4 +1,5 @@
 import type { VentureSource } from "./venture-retention";
+import type { FundLead } from "./venture-fundraising";
 import type { ExtractedInvestment } from "./venture-extraction";
 import { companies } from "./catalog-data";
 import { buildInvestorIntelligence, investorEvidenceDateLabel } from "./innovation-investor-intelligence";
@@ -104,6 +105,7 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
+    fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],
     lastScan: "",

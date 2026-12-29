@@ -6,6 +6,9 @@ on:
     paths:
       - ".github/workflows/venture-archive.yml"
       - "tools/venture_sources.py"
+      - "tools/venture_funds.py"
+      - "lib/venture-fundraising.ts"
+      - "lib/venture-public-feed.ts"
       - "tools/venture_calls.py"
       - "tools/venture_wechat.py"
       - "tools/venture_official.py"
@@ -43,8 +46,8 @@ jobs:
       - name: Verify parsers and retention rules
         run: |
           npm ci --ignore-scripts
-          python -m unittest tests.test_venture_official tests.test_venture_wechat tests.test_venture_calls tests.test_venture_sources
-          node --import tsx --test tests/venture-archive.test.ts tests/venture-extraction.test.ts
+          python -m unittest tests.test_venture_official tests.test_venture_wechat tests.test_venture_calls tests.test_venture_sources tests.test_venture_funds
+          node --import tsx --test tests/venture-archive.test.ts tests/venture-extraction.test.ts tests/venture-fundraising.test.ts
       - name: Read public lists and retain eligible events since the last checkpoint
         run: |
           python -m tools.venture_sources > "$RUNNER_TEMP/venture-sources.json"
