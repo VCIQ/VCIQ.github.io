@@ -13,6 +13,15 @@ import watchlist from "@/config/star_vc_watchlist.json";
 export function ventureDirectory() {
   const published = new Set(companies.map(company => company.slug));
   const aliases = new Map(entities.entities.map(row => [row.name, row.aliases]));
+  // Only bridge exact, reviewed names. Historical lineage (e.g. HongShan
+  // and Sequoia Capital) does not confer shared attribution.
+  for (const row of registry.institutions) {
+    const matches = row.aliases.filter(alias => aliases.has(alias));
+    if (matches.length === 1) {
+      const key = matches[0];
+      aliases.set(key, [...new Set([...aliases.get(key)!, ...row.aliases])]);
+    }
+  }
   const research = buildInvestorIntelligence();
   // The watchlist is a subset of the verified ledger. Join by prospectus
   // row, not by display name (short names can differ from legal names).

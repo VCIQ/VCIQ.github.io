@@ -642,6 +642,7 @@ export function HomepageNewsFeed({
     const ranked = base
       .filter((item) => !isHomepageEventDismissed(item, preferences))
       .filter((item) => region === "全部" || item.region === region)
+      .filter((item) => !venture || region === "全部" || !isReviewedRssArticle(item))
       .filter((item) => !innovation || (
         (region === "全部" || !isReviewedRssArticle(item))
         && (evidence === "全部证据" || evidenceLabel(item, isReviewedRssArticle(item)) === evidence)
@@ -662,6 +663,7 @@ export function HomepageNewsFeed({
       .filter((item) =>
         !normalizedQuery ||
         itemSearchText(item).includes(normalizedQuery) ||
+        (venture && ventureSignals.get(item.id)?.aliases?.some(alias => alias.includes(normalizedQuery))) ||
         (venture && ventureSignals.get(item.id)?.names.some(name => name.toLowerCase().includes(normalizedQuery))) ||
         (innovation && trackedNames.get(item.id)?.toLowerCase().includes(normalizedQuery)) ||
         (channel === "business" && businessArchive?.matchesBusinessArchiveText(item.id, businessArchiveIds, normalizedQuery))
@@ -693,13 +695,13 @@ export function HomepageNewsFeed({
           right.importance - left.importance
         );
       });
-    if (venture) return groupInnovationEvents(excludeDisplayedHomepageEvents(ranked, []));
+    if (venture && ventureResource) return ventureResource.module.groupVentureEvents(ranked);
     if (channel === "innovation") return groupInnovationEvents(ranked);
     return channel === "companies"
       ? interleaveHomepageCompanyDisclosureEvents(ranked, INITIAL_FEED_LIMIT)
       : ranked;
   }, [
-    innovation, venture, ventureSignals, articleBase, evidence, view, trackedNames,
+    innovation, venture, ventureResource, ventureSignals, articleBase, evidence, view, trackedNames,
     businessArchive,
     businessArchiveIds,
     websiteResearchIds,
@@ -1072,7 +1074,7 @@ export function HomepageNewsFeed({
                     <div className={styles.cardBody}>
                       <div className={styles.cardTags}>
                         <span>{ventureSignal?.kind ?? eventTypeLabel(item)}</span>
-                        <span>{innovation && isReviewedRssArticle(item) ? "地域待识别" : item.region}</span>
+                        <span>{reader && isReviewedRssArticle(item) ? "地域待识别" : item.region}</span>
                         <span>{item.sector}</span>
                         <button
                           type="button"
@@ -1111,7 +1113,14 @@ export function HomepageNewsFeed({
 
                       {ventureSignal && <div className={styles.innovationContext}>
                         <div><span>{evidenceLabel(item, isReviewedRssArticle(item))}</span>
-                          <strong>{ventureSignal.names.join(" · ") || "基金动向"}</strong>
+                          <strong className={styles.ventureNames}>{ventureSignal.names.length ? ventureSignal.names.map((name, position) =>
+                            <span key={name}>{position > 0 && " · "}<Link prefetch={false} href={"/?channel=venture&q=" + encodeURIComponent(name)}
+                              onClick={event => {
+                                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                                event.preventDefault();
+                                updateReader({ q: name });
+                                scrollHome();
+                              }}>{name}</Link></span>) : "基金动向"}</strong>
                           <small>{ventureSignal.basis}</small>
                         </div>
                       </div>}

@@ -2,9 +2,24 @@ import type { VentureDirectory } from "./venture-directory";
 import type { LiveIntelligenceEvent } from "./use-articles";
 import type { HomepageInnovationCapitalIndex } from "./homepage-innovation-capital-channel";
 import { homepageInnovationCapitalAnnotation } from "./homepage-innovation-capital-channel";
+import { groupInnovationEvents } from "./innovation-event-groups";
 import { homepageMaterialUrl } from "./homepage-event-identity";
 
-export type VentureSignal = { names: string[]; kind: string; basis: string };
+export type VentureSignal = { names: string[]; kind: string; basis: string; aliases?: string[] };
+
+// A cluster may contain different rounds. Deduplicate material URLs and IDs
+// first, then use the existing strict release key to preserve related sources.
+export function groupVentureEvents(ranked: readonly LiveIntelligenceEvent[]) {
+  const urls = new Set<string>();
+  const ids = new Set<string>();
+  return groupInnovationEvents(ranked.filter(item => {
+    const url = homepageMaterialUrl(item.source.url);
+    if (!url || urls.has(url) || ids.has(item.id)) return false;
+    urls.add(url);
+    ids.add(item.id);
+    return true;
+  }));
+}
 const SECONDARY = /融资(?:净买入|余额|融券|净偿还)|融券余额|两融余额|主力资金净流入|ETF份额|基金净值/iu;
 const DEAL = /领投|跟投|参投|注资|增资入股|战略入股|参与投资|股权投资|天使[+＋]?轮|种子轮|[A-H][+＋]?轮|完成.{0,22}融资|获.{0,28}(?:融资|投资)|\b(?:funding round|series [a-h]|seed round|led by|participation from|invest(?:s|ed) in|co-led)\b/iu;
 const FUND = /(?:创投|股权|产业|投资|引导|母|风险|专项)基金.{0,24}(?:出资|募集|募资|备案|设立|成立|首关|终关)|(?:设立|成立|发起|募集|出资|募资).{0,26}(?:基金|创投机构)|基金(?:募资|募集|备案|首关|终关)|\b(?:launch(?:es|ed)?|clos(?:es|ed)|rais(?:es|ed))\b.{0,50}\bfund\b/iu;
@@ -33,6 +48,13 @@ export function buildVentureSignals(
       if (key.length >= 2) identities.set(key, name);
     }
   }
+  for (const row of data.holdings) {
+    if (!row.trackedName) continue;
+    const key = folded(row.name);
+    if (!identities.has(key)) identities.set(key, row.trackedName);
+  }
+  const aliasesFor = (names: string[]) => [...identities]
+    .filter(([, canonical]) => names.includes(canonical)).map(([alias]) => alias);
   const patterns = [...identities.keys()].sort((a,b) => b.length - a.length)
     .map(alias => (/^[a-z0-9]/u.test(alias) ? "(?<![a-z0-9])" : "") + escaped(alias)
       + (/[a-z0-9]$/u.test(alias) ? "(?![a-z0-9])" : ""));
@@ -45,13 +67,15 @@ export function buildVentureSignals(
     const linked = annotation && homepageMaterialUrl(annotation.sourceUrl) === url ? annotation : null;
     const projected = linked?.matchedObjects.filter(row => row.type === "institution").map(row => row.name) ?? [];
     if (projected.length && linked?.reasonCodes.includes("INVESTOR_SOURCE_RESEARCH")) {
-      signals.set(item.id, { names: projected, kind: item.type === "人物观点" ? "投资人观点" :
+      signals.set(item.id, { names: projected, aliases: aliasesFor(projected), kind: item.type === "人物观点" ? "投资人观点" :
         item.type === "产业投资" ? "项目投资" : "项目进展", basis: "机构官网研究记录" });
       continue;
     }
 
     const title = folded(item.title);
-    const text = title + "。" + folded(item.summary);
+    const text = (title + "。" + folded(item.summary))
+      .replace(/(?:没有|并无|不存在|尚未|并未|否认|未参与|未曾)[^。；;！？!?]{0,28}(?:领投|跟投|投资|融资|募资|注资)[^。；;！？!?]*/gu, "")
+      .replace(/\b(?:did not|never|denies|denied)\s+(?:invest|participat|lead|fund)\w*\b/giu, "");
     const fund = FUND.test(text);
     const view = VIEW.test(title) || (VIEW.test(text) && /警告|认为|表示|撰文|访谈|看好|预测|观点|\bsays?\b/iu.test(title));
     const portfolio = OUTCOME.test(text);
@@ -76,10 +100,10 @@ export function buildVentureSignals(
     }
     // A named fund commitment in the headline can be useful even when
     // the manager is undisclosed. Do not invent a manager or transaction.
-    if (!names.size && !FUND.test(title)) continue;
+    if (!names.size && (!fund || !FUND.test(title) || /公益|慈善|救助|奖学金|捐赠|公益金|charity|donation/iu.test(title))) continue;
     const kind = fund ? "基金动态" : view ? "投资人观点" : portfolio && !DEAL.test(title) ? "投后动态" : "投资报道";
     const basis = names.size ? "报道提及相关机构，投资角色以原文为准" : "标题披露基金动向，管理人待核实";
-    signals.set(item.id, { names: [...names], kind, basis });
+    signals.set(item.id, { names: [...names], aliases: aliasesFor([...names]), kind, basis });
   }
   return signals;
 }

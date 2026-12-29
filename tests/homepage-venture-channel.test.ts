@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ventureDirectory } from "../lib/venture-directory";
-import { buildVentureSignals } from "../lib/homepage-venture-channel";
+import { buildVentureSignals, groupVentureEvents } from "../lib/homepage-venture-channel";
 import { buildHomepageInnovationCapitalIndex } from "../lib/homepage-innovation-capital-channel";
 import type { LiveIntelligenceEvent } from "../lib/use-articles";
 import equity from "../public/data/institution_equity_relationships.json";
@@ -54,6 +54,8 @@ test("neither broad track tags, generic financing, corporate news nor an unrelat
     row("d", "蚂蚁集团获科技奖"), row("e", "央行公开市场操作"),
     row("f", "公司完成A轮融资", "参展地址在 in LVCC, South Hall"),
     row("g", "国家财政补助项目获得资助"),
+    row("h", "松禾资本否认参与投资该项目"),
+    row("i", "设立慈善救助基金"),
   ];
   const unrelated = buildHomepageInnovationCapitalIndex(null);
   unrelated.byCluster.set("cluster", {
@@ -65,6 +67,18 @@ test("neither broad track tags, generic financing, corporate news nor an unrelat
   assert.equal(buildVentureSignals(articles, data, unrelated).size, 0);
   const official = { ...articles[0], source: { ...articles[0].source, url: "https://example.org/other" } };
   assert.deepEqual(buildVentureSignals([official], data, unrelated).get("a")?.names, ["君联资本"]);
+});
+
+test("tracked legal names and reviewed aliases are searchable without merging rounds", () => {
+  const investor = data.holdings.find(item => item.trackedName && item.name.includes("Intel Capital"));
+  assert.ok(investor?.trackedName);
+  const one = row("1", "Series A round led by " + investor.name);
+  const two = row("2", "Series B round led by " + investor.name);
+  one.eventClusterId = two.eventClusterId = "same-company";
+  const duplicate = { ...one, id: "3", source: { ...one.source, url: one.source.url + "?utm_source=feed" } };
+  assert.deepEqual(groupVentureEvents([one, two, duplicate]).map(item => item.id), ["1", "2"]);
+  assert.deepEqual(buildVentureSignals([one], data, index).get("1")?.names, [investor.trackedName]);
+  assert.ok(data.directory.find(item => item.name === "Andreessen Horowitz")?.aliases.includes("a16z"));
 });
 
 test("venture loads on demand and links back from each research surface", () => {

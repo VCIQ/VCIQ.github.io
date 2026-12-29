@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { VentureDirectory } from "@/lib/venture-directory";
 import styles from "./venture-channel.module.css";
 
-export { buildVentureSignals } from "@/lib/homepage-venture-channel";
+export { buildVentureSignals, groupVentureEvents } from "@/lib/homepage-venture-channel";
 
 const fold = (text: string) => text.normalize("NFKC").toLowerCase();
 const safeUrl = (url: string) => /^https?:\/\//iu.test(url) ? url : undefined;
