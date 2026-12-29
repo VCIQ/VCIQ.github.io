@@ -1,4 +1,5 @@
 import { expandedContacts } from "./venture-contact-expansion";
+import { acquisitions } from "./venture-acquisitions";
 import { contactSources } from "./venture-contact-sources";
 import type { VentureSource } from "./venture-retention";
 import type { FundLead } from "./venture-fundraising";
@@ -67,11 +68,11 @@ export function ventureDirectory() {
     source: undefined as string | undefined,
   }));
   const known = new Set([...directory.map(row => row.name), ...research.map(row => row.name)]);
-  const extra = (name: string, source: string, guide?: GuidanceFund) => {
+  const extra = (name: string, source: string, guide?: GuidanceFund, region = "中国") => {
     if (known.has(name)) return;
     known.add(name);
     directory.push({
-      name, aliases: [name, ...(guide?.aliases ?? [])], region: guide?.region ?? "中国",
+      name, aliases: [name, ...(guide?.aliases ?? [])], region: guide?.region ?? region,
       sectors: guide?.sectors ?? [], type: guide ? "政府引导基金 / 产业母基金" : "项目披露投资方",
       stages: "", slug: undefined, researchId: undefined, officialUrl: undefined, lists: [], guide, source,
     });
@@ -91,8 +92,8 @@ export function ventureDirectory() {
   // does not cover them. Never transfer a manager's portfolio to its funds.
   for (const d of disclosures) {
     if (d.kind !== "investment" || !d.dealId) continue;
-    if (!research.some(row => row.institutionId === d.institutionId)) extra(d.institutionId, d.url);
-    for (const [name] of d.coInvestors ?? []) extra(name, d.url);
+    if (!research.some(row => row.institutionId === d.institutionId)) extra(d.institutionId, d.url, undefined, d.defaultInvestorRegion);
+    for (const [name] of d.coInvestors ?? []) extra(name, d.url, undefined, d.defaultInvestorRegion);
   }
   // Explicitly named investors outside the ranked list. Keep the original
   // names, with no inferred parent or affiliation.
@@ -114,6 +115,7 @@ export function ventureDirectory() {
     lastScan: "",
     scanTotal: 0, scanOK: 0,
     reviewedAt: investorResearchReviewedAt,
+    acquisitions,
     disclosures: disclosures.sort((a, b) => b.date.localeCompare(a.date)),
     directory,
     research: research.map(row => {

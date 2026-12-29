@@ -1,4 +1,5 @@
 import { homepageMaterialUrl } from "./homepage-event-identity";
+import { acquisitionSourceUrls } from "./venture-acquisitions";
 import { admitHomepageEvents } from "./homepage-publication-quality";
 import type { LiveIntelligenceEvent } from "./use-articles";
 import type { VentureDirectory } from "./venture-directory";
@@ -190,7 +191,7 @@ function parseEnglish(title: string, summary: string, resolve: Resolve): Part[] 
 
 export function extractVentureInvestments(items: LiveIntelligenceEvent[], data: VentureDirectory) {
   const resolve = institutionResolver(data);
-  const usedUrls = new Set<string>();
+  const usedUrls = new Set(acquisitionSourceUrls(data.acquisitions));
   const usedRounds = new Set<string>();
   const reviewedDates = new Set<string>();
   for (const d of data.disclosures) {

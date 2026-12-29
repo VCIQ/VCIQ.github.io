@@ -1,4 +1,5 @@
 import { marketingDeals } from "./venture-marketing-deals";
+import { supplementalMarketingDeals } from "./venture-marketing-supplement";
 import { hardtechDeals } from "./venture-hardtech-deals";
 import { softwareDeals } from "./venture-software-deals";
 import { linkedDisclosures } from "./venture-linked-evidence";
@@ -24,6 +25,8 @@ export type VentureDisclosure = {
   confirmation?: string;
   sector?: string;
   coInvestors?: [string, string][];
+  // Only used for new participants absent from the existing directory.
+  defaultInvestorRegion?: string;
   round: string | null;
   roundAmount?: string;
   investorAmount?: string;
@@ -32,6 +35,7 @@ export type VentureDisclosure = {
 export const additionalDisclosures: VentureDisclosure[] = [
   ...linkedDisclosures,
   ...marketingDeals,
+  ...supplementalMarketingDeals,
   ...hardtechDeals,
   ...softwareDeals,
   {

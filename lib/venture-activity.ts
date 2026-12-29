@@ -1,5 +1,6 @@
 import { FUND, type VentureSignal } from "./homepage-venture-channel";
 import { homepageMaterialUrl } from "./homepage-event-identity";
+import { acquisitionSourceUrls } from "./venture-acquisitions";
 import type { LiveIntelligenceEvent } from "./use-articles";
 import type { VentureDirectory } from "./venture-directory";
 import type { FundLead } from "./venture-fundraising";
@@ -67,7 +68,9 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
   const byId = new Map(profiles.filter(p => p.record).map(p => [p.record!.id, p]));
   const byName = new Map(profiles.map(p => [p.name, p]));
   const cards: VentureCard[] = [];
-  const sources = new Set<string>();
+  const sources = new Set(acquisitionSourceUrls(data.acquisitions));
+  const acquisitions = (data.acquisitions ?? []).filter(d =>
+    matches(d.target, d.buyer, d.kind, d.sector, d.note, d.publisher, d.amount, d.stake));
   for (const d of data.disclosures ?? []) {
     const firm = byId.get(d.institutionId) ?? byName.get(d.institutionId);
     if (!firm) continue;
@@ -167,5 +170,5 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     return Number(b.aliases.some(alias => fold(alias) === key)) - Number(a.aliases.some(alias => fold(alias) === key))
       || newest(b).localeCompare(newest(a)) || b.people.length - a.people.length;
   });
-  return { directory, profiles, fundraising: cards.filter(c => c.kind === "fund"), investments: cards.filter(c => c.kind === "investment") };
+  return { directory, profiles, acquisitions, fundraising: cards.filter(c => c.kind === "fund"), investments: cards.filter(c => c.kind === "investment") };
 }

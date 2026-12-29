@@ -1,6 +1,7 @@
 import type { FundLead } from "./venture-fundraising";
 import { createHash } from "node:crypto";
 import { homepageMaterialUrl } from "./homepage-event-identity";
+import { acquisitionSourceUrls } from "./venture-acquisitions";
 import { assessHomepagePublication } from "./homepage-publication-quality";
 import { rssArticleIdentityHref } from "./reviewed-rss";
 import { classifyWeChatArticleUrl } from "./wechat-link-policy";
@@ -73,6 +74,7 @@ export function sourceEvents(rows: VentureSource[]): LiveIntelligenceEvent[] {
 export function retainedInvestments(data: VentureDirectory, previous: ExtractedInvestment[],
   fresh: LiveIntelligenceEvent[], removed: ReturnType<typeof withdrawals>) {
   const current = new Set(fresh.map(row => homepageMaterialUrl(row.source.url)));
+  for (const url of acquisitionSourceUrls(data.acquisitions)) current.add(url);
   const currentIds = new Set(fresh.map(row => row.id));
   const visible = fresh.filter(row => !removed(row.source.url, row.id));
   const rows = extractVentureInvestments(visible, data);
