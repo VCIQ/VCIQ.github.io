@@ -394,7 +394,7 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "fundraising", "investments", "linked", "fit", "watch", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "linked", "project", "fit", "contacts", "watch", "weekly", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
   const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
@@ -868,6 +868,8 @@ export function HomepageNewsFeed({
           <p>{venture ? "追踪基金募资、项目投资和投资机构，查阅原始披露。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
+        {venture && (ventureView === "project" || ventureView === "weekly") ?
+          <p>{ventureView === "project" ? "请在下方填写项目简介，内容只在浏览器内处理。" : "按公开披露日期汇总已关注机构的动态。"}</p> :
         <label className={styles.searchBox}>
           <Search size={18} aria-hidden="true" />
           <input
@@ -880,7 +882,7 @@ export function HomepageNewsFeed({
             placeholder={venture ? "搜机构、基金、项目、投资人或赛道" : "搜公司、人物、技术、事件"}
             aria-label="搜索首页情报"
           />
-        </label>
+        </label>}
       </header>
 
       {venture ? <div className={styles.statusStrip} role="status">
@@ -964,7 +966,7 @@ export function HomepageNewsFeed({
             key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} signals={ventureSignals}
             facet={ventureFacet} onFacet={facet => updateReader({ facet })}
             onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "",
-              ...(next === "watch" || ventureView === "watch" ? { q: "" } : {}) })}
+              ...(["watch", "weekly", "project"].includes(next) || ["watch", "weekly", "project"].includes(ventureView) ? { q: "" } : {}) })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
           ? <><strong>创投资料暂时无法加载</strong>

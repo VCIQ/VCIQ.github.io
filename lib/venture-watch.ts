@@ -15,6 +15,7 @@ export type WatchEvent = {
   url: string;
   label: string;
   verified: boolean;
+  sector?: string;
 };
 
 // Store local deduplication keys, never article URLs, headlines or full profiles.
@@ -89,7 +90,8 @@ export function watchEvents(firm: Firm, nowMs: number): WatchEvent[] {
     if (d.kind === "investment" && d.automatic) continue;
     const { title, date, publisher, url, kind } = d;
     const label = d.kind === "fund" ? d.stage : [d.round, d.role].filter(Boolean).join(" · ");
-    add({ title, date, publisher, url, kind, label, verified: true }, d.kind === "investment" ? d.round : undefined);
+    const sector = d.kind === "investment" ? d.sector?.trim() : undefined;
+    add({ title, date, publisher, url, kind, label, sector, verified: true }, d.kind === "investment" ? d.round : undefined);
   }
   const named = (name: string) => firm.name === name || firm.aliases.includes(name);
   const structured = (c: Firm["reports"][number]) => Number(Boolean(c.automatic || c.fundLead));
@@ -100,7 +102,8 @@ export function watchEvents(firm: Firm, nowMs: number): WatchEvent[] {
     if (automatic && !party) continue;
     const label = automatic ? [automatic.pending ? "待交叉验证" : "自动识别", automatic.round, party?.[1]]
       .filter(Boolean).join(" · ") : card.label;
-    add({ title, date, publisher, url, kind, label, verified: false }, automatic?.round, card.fundLead?.key);
+    add({ title, date, publisher, url, kind, label, verified: false, sector: automatic?.sector?.trim() },
+      automatic?.round, card.fundLead?.key);
   }
   return [...events.values()].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key));
 }

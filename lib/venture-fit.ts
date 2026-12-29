@@ -17,7 +17,7 @@ export type FitRow = {
 
 // Only examine the sector attached to the deal itself. A company name, an
 // adjacent financing round or a manager's general interests cannot supply it.
-const tracks = [
+export const tracks = [
   { id: "ai", label: "AI", pattern: /\b(?:ai|aigc|agi|llms?)\b|artificial intelligence|人工智能|大模型|生成式智能|智能体/u },
   { id: "chips", label: "半导体", pattern: /半导体|芯片|集成电路|先进封装|晶圆|光刻|\b(?:semiconductors?|chips?|hbm|eda)\b/u },
   { id: "bci", label: "脑机接口", pattern: /脑机接口|脑机交互|脑计算机接口|\bbci\b|brain[- ]computer interface/u },
@@ -36,7 +36,7 @@ export const fitStages = [
 const fold = (s: string) => s.normalize("NFKC").trim().toLowerCase();
 // Keep the original title for display. Chinese releases often append an
 // English name in parentheses; a later one may omit it.
-const projectKey = (d: Deal) => fold(d.title)
+export const projectKey = (d: Deal) => fold(d.title)
   .replace(/(?<=\p{Script=Han})\s*\([a-z][a-z0-9 .&-]{2,}\)$/u, "").replace(/\s+/gu, "");
 const count = (deals: Deal[]) => new Set(deals.map(projectKey)).size;
 const broad = /^(?:未分类|未披露|未知|科技|科技创新|科技创业|硬科技|深科技|高新技术|产业投资|产业转型|创新创业|新兴产业|战略性新兴产业|未来产业|投资|天使投资|初创期|种子期|早期|成长投资)$/u;
@@ -46,7 +46,7 @@ const phaseOf = (term: string) => fitStages.find(s => s.id === term || s.label =
 const isRound = (term: string) => ventureStage(term) !== "未分类" &&
   (term.length > 1 || /^[a-h]$/u.test(term));
 
-function verifiedDeals(firm: Profile, end: string) {
+export function verifiedDeals(firm: Profile, end: string) {
   const rounds = new Map<string, Deal>();
   for (const d of firm.disclosures) {
     if (d.kind !== "investment" || d.automatic || !d.title.trim() || !d.sector?.trim() ||
