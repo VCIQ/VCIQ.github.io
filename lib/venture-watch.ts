@@ -8,7 +8,7 @@ export const VENTURE_WATCH_KEY = "vciq.venture.watch.v1";
 export type VentureWatchState = { version: 1; firms: { name: string; seen: string[] }[] };
 export type WatchEvent = {
   key: string;
-  kind: "fund" | "investment";
+  kind: "fund" | "investment" | "report";
   title: string;
   date: string;
   publisher: string;

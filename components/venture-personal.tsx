@@ -70,7 +70,7 @@ export function WatchNotice({ open, onView }: { open: boolean; onView: (v: strin
       <button type="button" onClick={() => onView("watch")}>查看未读 →</button>
     </div>}
     {open && <>
-      <p>关注和已读记录只保存在本浏览器。关注前的记录默认已读。打开创投或页面更新时检查新增的募资、投资和相关报道，同一项目按关注机构分别提醒。</p>
+      <p>关注和已读记录只保存在本浏览器。关注前的记录默认已读。打开创投或页面更新时检查新增的募资、投资、投后动态和投资人观点，同一项目按关注机构分别提醒。</p>
       {state.firms.length === 0 && <div className={styles.reminder}>
         <strong>还没有关注机构</strong>
         <span>从机构画像或赛道匹配里选择“＋ 关注”。</span>
@@ -87,7 +87,7 @@ export function WatchCard({ row }: { row: Personal["rows"][number] }) {
   const { firm, events, unread } = row;
   const seen = events.filter(e => !unread.includes(e));
   const item = (e: WatchEvent, fresh = false) => <div key={e.key} className={styles.event}>
-    <small>{fresh && <strong className={styles.urgent}>未读 · </strong>}{e.date} · {e.kind === "fund" ? "募资" : "投资"}
+    <small>{fresh && <strong className={styles.urgent}>未读 · </strong>}{e.date} · {e.kind === "fund" ? "募资" : e.kind === "report" ? "机构动态" : "投资"}
       {" · "}{e.label} · {e.verified ? "已核对" : "线索"}</small>
     <a href={e.url} target="_blank" rel="noopener noreferrer">{e.title} ↗</a>
     <small>{e.publisher}</small>

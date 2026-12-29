@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ventureActivity, type VentureCard } from "../lib/venture-activity";
+import { sourceEvents } from "../lib/venture-retention";
 import { ventureDirectory } from "../lib/venture-directory";
 import type { VentureDisclosure } from "../lib/venture-disclosures";
 import {
@@ -115,4 +116,20 @@ test("the local record is versioned, sanitised and contains no article content o
     null, { name: "" }, { name: " ", seen: [] }, { name: b.name, seen: false },
     { name: a.name, seen: ["broken", null, 123], url: fund.url }, ...state.firms, ...state.firms,
   ] })), state);
+});
+
+test("named portfolio stories and opinions can alert without inflating transaction counts", () => {
+  const kinds = ["投资人观点", "投后动态", "项目进展"];
+  const items = sourceEvents(kinds.map((kind, i) => ({
+    title: a.name + kind, publisher: "研究报道", date: "2026-12-28", kind: "media", url: "https://example.org/story/" + i,
+  })));
+  const signals = new Map(items.map((item, i) => [item.id, { names: [a.name], kind: kinds[i], basis: "明确提及" }]));
+  const data = { ...directory, disclosures: [] };
+  const result = ventureActivity(data, items, signals, "");
+  assert.equal(result.fundraising.length + result.investments.length, 0);
+  const firm = result.profiles.find(p => p.name === a.name)!;
+  const events = watchEvents(firm, now);
+  assert.equal(events.length, 3);
+  assert.ok(events.every(e => e.kind === "report" && !e.verified));
+  assert.deepEqual(watchEvents(result.profiles.find(p => p.name === b.name)!, now), []);
 });

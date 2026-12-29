@@ -8,7 +8,7 @@ import type { VentureDisclosure } from "./venture-disclosures";
 type Entry = VentureDirectory["directory"][number];
 type Research = VentureDirectory["research"][number];
 export type VentureCard = {
-  kind: "fund" | "investment";
+  kind: "fund" | "investment" | "report";
   date: string;
   title: string;
   names: string[];
@@ -140,16 +140,19 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     const url = homepageMaterialUrl(item.source.url);
     if (!signal || !url || sources.has(url)) continue;
     const fund = signal.kind === "基金动态";
-    if (!fund && !["项目投资", "投资报道"].includes(signal.kind)) continue;
+    const investment = ["项目投资", "投资报道"].includes(signal.kind);
+    if (!fund && !investment && !["投资人观点", "投后动态", "项目进展"].includes(signal.kind)) continue;
     const title = fund ? fundHeadline(item.title) : item.title;
     const card: VentureCard = {
-      kind: fund ? "fund" : "investment", date: item.publishedAt.slice(0, 10), title,
+      kind: fund ? "fund" : investment ? "investment" : "report", date: item.publishedAt.slice(0, 10), title,
       names: title === item.title ? signal.names : signal.names.filter(name => fold(title).includes(fold(name))),
       publisher: item.source.name, url: item.source.url,
       label: fund ? fundLabel(title) : signal.kind,
     };
     sources.add(url);
-    cards.push(card);
+    // Named commentary and portfolio news belong to the institution watch,
+    // but must not become new transactions in the activity tabs.
+    if (card.kind !== "report") cards.push(card);
     for (const firm of profiles) {
       if (card.names.some(name => firm.aliases.includes(name))) firm.reports.push(card);
     }
