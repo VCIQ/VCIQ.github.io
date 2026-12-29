@@ -1,3 +1,6 @@
+import type { VentureSource } from "./venture-retention";
+import { homepageMaterialUrl } from "./homepage-event-identity";
+
 // Calls for managers are separate from completed fundraises and investment events.
 // date is the linked source's publication date, including for reprints.
 export type VentureOpportunity = {
@@ -14,12 +17,13 @@ export type VentureOpportunity = {
   reinvestment: string;
   application: string;
   applyUrl?: string;
+  discovered?: true;
 } & (
   | { deadline: string; rolling: null }
-  | { deadline: null; rolling: string }
+  | { deadline: null; rolling: string | null }
 );
 
-export type OpportunityStatus = "upcoming" | "rolling" | "expired";
+export type OpportunityStatus = "upcoming" | "rolling" | "unknown" | "expired";
 export type OpportunityFilter = "all" | OpportunityStatus;
 export type ListedVentureOpportunity = VentureOpportunity & {
   status: OpportunityStatus;
@@ -136,10 +140,38 @@ export const ventureOpportunities: VentureOpportunity[] = [
   },
 ];
 
-const statusRank = { upcoming: 0, rolling: 1, expired: 2 };
+const statusRank = { upcoming: 0, rolling: 1, unknown: 2, expired: 3 };
+
+// Reviewed records take precedence over syndication, including equivalent
+// notices whose original landing pages differ from the press release.
+export function discoveredCalls(items: VentureSource[]): VentureOpportunity[] {
+  const seen = new Set(ventureOpportunities.map(row => homepageMaterialUrl(row.url)));
+  seen.add("https://news.pedaily.cn/202612/573620.shtml"); // 九江科创
+  seen.add("https://news.pedaily.cn/202611/572278.shtml"); // 新疆天山
+  const titles = new Set<string>();
+  const calls: VentureOpportunity[] = [];
+  for (const item of items) {
+    if (item.kind !== "call") continue;
+    const url = homepageMaterialUrl(item.url);
+    const title = item.title.normalize("NFKC").replace(/\s+/gu, "");
+    const signature = item.date + title;
+    if (!url || seen.has(url) || titles.has(signature)) continue;
+    seen.add(url);
+    titles.add(signature);
+    calls.push({
+      id: url, url: item.url, date: item.date, name: item.title, publisher: item.publisher,
+      discovered: true, institution: "", kind: "征集线索", region: "", sectors: [], amount: "",
+      reinvestment: "", application: "", deadline: item.deadline ?? null, rolling: null,
+    });
+  }
+  return calls;
+}
 const dayMs = 86_400_000;
 
 function classify(row: VentureOpportunity, beijing: string): ListedVentureOpportunity {
+  if (row.deadline === null && !row.rolling) {
+    return { ...row, status: "unknown", statusLabel: "期限待核", daysLeft: null };
+  }
   if (row.deadline === null) {
     return { ...row, status: "rolling", statusLabel: "公告常年受理", daysLeft: null };
   }
@@ -163,11 +195,11 @@ function compareOpportunities(a: ListedVentureOpportunity, b: ListedVentureOppor
   return b.date.localeCompare(a.date);
 }
 
-export function listVentureOpportunities(now: Date, query = "", filter: OpportunityFilter = "all") {
+export function listVentureOpportunities(now: Date, query = "", filter: OpportunityFilter = "all", items: VentureSource[] = []) {
   // All notices use Beijing civil time (UTC+8), regardless of the browser zone.
   const beijing = new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 16).replace("T", " ");
   const terms = query.toLowerCase().split(/\s+/u).filter(Boolean);
-  return ventureOpportunities
+  return [...ventureOpportunities, ...discoveredCalls(items)]
     .filter(row => row.date <= beijing.slice(0, 10))
     .map(row => classify(row, beijing))
     .filter(row => {

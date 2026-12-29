@@ -11,16 +11,26 @@ import { parseResearchLedgerEvent } from "./research-event-ledger";
 import { parseReviewedRssFeed } from "./reviewed-rss";
 import type { ArticlePayload } from "./use-articles";
 import { ventureDirectory } from "./venture-directory";
-import { extractVentureInvestments } from "./venture-extraction";
+import saved from "@/config/venture_archive.json";
+import { homepageMaterialUrl } from "./homepage-event-identity";
+import { mergeSources, retainedInvestments, sourceEvents, withdrawals, type VentureArchive } from "./venture-retention";
+import type { LiveIntelligenceEvent } from "./use-articles";
 
-// Static export only. Rebuild from the public snapshots on each Pages build,
-// without a client-side ledger download, credentials or a separate scheduler.
-export function venturePublicFeed() {
+export const ventureArchive = saved as unknown as VentureArchive;
+export const tracks = tracking.tracks.filter(t => t.enabled).map(t => t.name);
+const manual = parseReviewedRssFeed(reviewed);
+const rejected = Object.values(ledger.events).filter(row => row.status !== "active");
+const blockedIds = new Set([...manual.tombstones.map(r => r.id), ...rejected.map(r => r.eventId)]);
+const blockedUrls = new Set(rejected.map(r => homepageMaterialUrl(r.event?.source?.url ?? "")));
+export const removed = withdrawals(blockedIds, blockedUrls);
+
+// No network or writes in the Pages build. A daily archive and live feeds are
+// merged on the server so the browser receives only the small public projection.
+export function venturePublicFeed(archive = ventureArchive, replay: LiveIntelligenceEvent[] = []) {
   const data = ventureDirectory();
   const snapshot = applyArticleMetadataReviews(mergeRankedIntelligenceIntoArticlePayload(
     articles as unknown as ArticlePayload, ranked));
-  const tracks = tracking.tracks.filter(t => t.enabled).map(t => t.name);
-  const rss = combinedRssItems(parseReviewedRssFeed(reviewed), parseAutomaticRssFeed(automatic, tracks));
+  const rss = combinedRssItems(manual, parseAutomaticRssFeed(automatic, tracks));
   const current = mergeRssChannelArticles(snapshot.articles, rss);
   const ids = new Set(current.map(item => item.id));
   const history = Object.keys(ledger.events).flatMap(id => {
@@ -28,6 +38,15 @@ export function venturePublicFeed() {
     const item = parseResearchLedgerEvent(ledger, id);
     return item ? [applyArticleMetadataReview(item)] : [];
   });
-  data.automatic = extractVentureInvestments([...current, ...history], data);
+  data.sourceArchive = mergeSources([], archive.items, archive.checked, removed);
+  data.lastScan = archive.checked;
+  data.scanTotal = archive.sources.length;
+  data.scanOK = archive.sources.filter(s => s.ok).length;
+  const articlesByUrl = new Map<string, LiveIntelligenceEvent>();
+  for (const row of [...current, ...history, ...replay, ...sourceEvents(data.sourceArchive)]) {
+    const key = homepageMaterialUrl(row.source.url);
+    if (key && !articlesByUrl.has(key)) articlesByUrl.set(key, row);
+  }
+  data.automatic = retainedInvestments(data, archive.investments, [...articlesByUrl.values()], removed);
   return data;
 }
