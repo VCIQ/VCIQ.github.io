@@ -28,6 +28,23 @@ const safeUrl = (url: string) => /^https?:\/\//iu.test(url) ? url : undefined;
 const readerLink = (view: string, name: string) =>
   "/?channel=venture&view=" + view + "&q=" + encodeURIComponent(name);
 
+function AcquisitionCard({ deal }: { deal: VentureDirectory["acquisitions"][number] }) {
+  return <article>
+    <small><strong>{deal.kind}</strong> · {deal.date} 披露{deal.closed && " · " + deal.closed + " 交割"}</small>
+    <h3><a href={safeUrl(deal.url)} target="_blank" rel="noopener noreferrer">
+      {deal.buyer}{deal.kind === "收购" ? " 收购 " : " 增资控股 "}{deal.target} ↗</a></h3>
+    <dl className={styles.facts}>
+      <dt>交易金额</dt><dd>{deal.amount ?? "未披露"}</dd>
+      <dt>取得股权</dt><dd>{deal.stake ?? "未披露"}</dd>
+      <dt>项目方向</dt><dd>{deal.sector}</dd>
+    </dl>
+    <p>{deal.note}</p>
+    <small><a href={safeUrl(deal.url)} target="_blank" rel="noopener noreferrer">{deal.publisher}原文 ↗</a>
+      {deal.confirmation && <a href={safeUrl(deal.confirmation)} target="_blank" rel="noopener noreferrer"> · {deal.confirmationLabel ?? "补充来源"} ↗</a>}
+    </small>
+  </article>;
+}
+
 function ActivityCard({ card }: { card: VentureCard }) {
   const row = card.automatic;
   if (row) return <article>
@@ -244,7 +261,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, signal
   const linkedView = view === "linked";
   const analytical = preferenceView || view === "active" || view === "co-investments";
   const includeAuto = analytical && facet === "inclusive";
-  const { directory, fundraising, investments, profiles: allProfiles } = ventureActivity(data, news, signals, query, includeAuto);
+  const { directory, fundraising, investments, acquisitions, profiles: allProfiles } = ventureActivity(data, news, signals, query, includeAuto);
   const pipeline = usePipeline(() => onView("pipeline"));
   const personal = usePersonal(data, watchNews, signals, time);
   const watching = view === "watch";
@@ -292,10 +309,13 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, signal
     pairView ? [["", "已核对披露"], inclusive, ["repeat", "多次共同投资"], ["recent", "近30天有共同投资"]] :
     [["", "全部"], ["verified", "已核对披露"], ["reports", "报道线索"],
       ...(view === "fundraising" ? [["automatic", "自动识别 " + fundraising.filter(c => c.fundLead).length], ["first", "首关"], ["second", "二关"], ["closed", "终关与募集完成"]] : []),
-      ...(view === "investments" ? [["year", "近一年已核对 " + annual.length], ["marketing", "近一年广告与营销 " + marketing.length], ["automatic", "自动识别 " + automaticCount], ...(retained ? [["retained", "历史留存 " + retained]] : []), ["lead", "领投与独投"], ["amount", "披露轮次金额"]] : [])];
+      ...(view === "investments" ? [["year", "近一年已核对 " + annual.length], ["marketing", "近一年广告与营销 " + marketing.length],
+        ["acquisitions", "控股与收购 " + acquisitions.length], ["automatic", "自动识别 " + automaticCount],
+        ...(retained ? [["retained", "历史留存 " + retained]] : []), ["lead", "领投与独投"], ["amount", "披露轮次金额"]] : [])];
   const selected = filters.some(([id]) => id === facet) ? facet : "";
+  const acquisitionView = view === "investments" && selected === "acquisitions";
   const visibleContacts = findContacts(contacts, query, contactView ? selected : "");
-  const cards = activity?.filter(card => {
+  const cards = acquisitionView ? undefined : activity?.filter(card => {
     const d = card.disclosure;
     if (selected === "year") return annual.includes(card);
     if (selected === "marketing") return marketing.includes(card);
@@ -365,7 +385,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, signal
   ];
   const active = tabs.find(tab => tab.id === view) ?? tabs[0];
   const unit = contactView ? "人" : watching || view === "fit" || view === "directory" || recentView || preferenceView || linkedView ? "家" : pairView ? "对" : "条";
-  const resultCount = contactView ? visibleContacts.length : watching ? followed.length : calendarView ? dated : linkedView ? comparisons.length :
+  const resultCount = acquisitionView ? acquisitions.length : contactView ? visibleContacts.length : watching ? followed.length : calendarView ? dated : linkedView ? comparisons.length :
     sourceView ? links.length : preferenceView ? preferred.length : opportunityView ? calls.length : recentView ? recent.length : pairView ? pairs.length :
     cards?.length ?? (view === "directory" ? profiles.length : active.count);
   return <PipelineContext.Provider value={pipeline}><WatchContext.Provider value={personal}><section className={styles.panel} aria-label="创投资料">
@@ -398,7 +418,10 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, signal
     {calendarView && <p>按北京时间排列，仅显示有明确截止日期且尚未截止的公告。当天未标明时刻的，请向发布方确认。
       <button type="button" className={styles.inline} onClick={() => onView("opportunities")}>查看全部征集公告 →</button></p>}
     {view === "fundraising" && <p>自动识别来自站内资讯与投资界公开列表，按报道日期排列，点击标题核对原文。阶段筛选仅含已核对披露和自动识别，自动线索不计入募投联动。目标规模、认缴总额均不代表可用余额。</p>}
-    {view === "investments" && <p>近一年按公开披露日期统计最近 365 天的已核对轮次。自动识别从站内资讯、机构官网和公众号提取，定期存档，日期取自报道。金额为整轮融资，单家出资仅在披露时列明。自动识别结果请查原文核对。</p>}
+    {view === "investments" && (acquisitionView ?
+      <p>按公开披露日排列。控股与收购单独统计，不计入融资轮次、机构活跃度或共同投资关系。点击交易标题查看原文。</p> :
+      <p>近一年按公开披露日期统计最近 365 天的已核对轮次。自动识别从站内资讯、机构官网和公众号提取，定期存档，日期取自报道。金额为整轮融资，单家出资仅在披露时列明。自动识别结果请查原文核对。
+        {selected === "marketing" && <button type="button" className={styles.inline} onClick={() => onFacet("acquisitions")}>另看控股与收购（{acquisitions.length}）→</button>}</p>)}
     {preferenceView && <p>北京时间 {preferences.window.start} 至 {preferences.window.end}，按样本轮次排序。早期含种子至 A 轮，成长含 Pre-B 至 C 轮，后期含 Pre-D 及以后和 Pre-IPO。方向与阶段缺失时单列。单笔样本仅供查阅。</p>}
     {analytical && <p>{includeAuto ? "已纳入写明投资方与轮次的自动识别记录，待交叉验证的来源仍排除。每条自动记录均有标注。" :
       "当前统计仅含已核对披露。选择“含自动识别”可一并查看新线索。"}</p>}
@@ -427,6 +450,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, signal
       {view === "fit" && fit.rows.slice(0, shown).map(row => <FitCard key={row.firm.name} row={row} />)}
       {watching && followed.slice(0, shown).map(row => <WatchCard key={row.firm.name} row={row} />)}
       {linkedView && comparisons.slice(0, shown).map(row => <LinkageCard key={row.firm.name} row={row} />)}
+      {acquisitionView && acquisitions.slice(0, shown).map(deal => <AcquisitionCard key={deal.id} deal={deal} />)}
       {cards?.slice(0, shown).map(card => <ActivityCard key={JSON.stringify([card.names, card.title, card.url, card.date,
         card.automatic?.key, card.disclosure?.kind === "investment" && card.disclosure.round])} card={card} />)}
       {view === "directory" && profiles.slice(0, shown).map(firm => <ProfileCard key={firm.name} firm={firm}

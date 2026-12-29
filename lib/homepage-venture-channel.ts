@@ -27,7 +27,7 @@ const VIEW = /合伙人|投资人|掌门人|投资家|投资逻辑|投资策略|
 const OUTCOME = /被投(?:项目|企业|公司)|投资组合|所投(?:企业|项目)|\b(?:portfolio company|backed by)\b/iu;
 const ACTION = /领投|跟投|参投|注资|出资|入股|参与投资|战略投资|投资基金|\b(?:led by|participation from|invest(?:s|ed) in)\b/iu;
 const folded = (text: string) => text.normalize("NFKC").toLowerCase();
-const escaped = (name: string) => name.replace(/[.*+?^$()|[\]\\]/gu, "\\$&");
+const escaped = (name: string) => name.replace(/[.*+?^$(){}|[\]\\]/gu, "\\$&");
 
 // Only read the already admitted public feed. A sector, company tag or shared
 // event cluster is insufficient to associate a publisher's story with a firm.
@@ -90,8 +90,8 @@ export function buildVentureSignals(
       if (index < 0) return;
       const context = text.slice(Math.max(0, index - 70), index + alias.length + 70);
       if (corporate.has(name) && !ACTION.test(context)) return;
-      if (/^(?:benchmark|eclipse|earlybird|accel)$/u.test(alias)
-        && !/(?:led by|from|backed by|partner at)\s+(?:benchmark|eclipse|earlybird|accel)\b|\b(?:benchmark|eclipse|earlybird|accel)\s+(?:capital|ventures|invests|leads|led|partner)\b/iu.test(context)) return;
+      if (/^(?:benchmark|eclipse|earlybird|accel|headline)$/u.test(alias)
+        && !/(?:led by|from|backed by|partner at)\s+(?:benchmark|eclipse|earlybird|accel|headline)\b|\b(?:benchmark|eclipse|earlybird|accel|headline)\s+(?:capital|ventures|invests|leads|led|partner)\b/iu.test(context)) return;
       if (DEAL.test(context) || FUND.test(context) || OUTCOME.test(context) || (view && VIEW.test(context))) names.add(name);
     };
     for (const match of text.matchAll(pattern)) {
