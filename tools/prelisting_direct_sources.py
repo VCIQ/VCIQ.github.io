@@ -777,14 +777,15 @@ def make_article(spec: dict[str, Any], verified: dict[str, Any], observed_at: st
                + "发布日期与正文已经本轮读取核对，详情见原文。")
     event_type, importance = infer_event_type(title, summary)
     source_url = normalize_url(verified["url"])
-    # These two freshly verified issuer notices report awards, not a new
+    # These freshly verified issuer notices report awards, not a new
     # technical milestone. Keep the correction tied to the source and exact
     # headlines; other award-containing technical/contract events retain
     # their normal classification. The ordinary publication gates still run.
-    if spec["id"] == "prelisting-direct-mw" and event_type == "技术突破" and (
-        (source_url, title) in {
-            ("https://www.mw-robot.com/gongsixinwen/181", "劢微机器人荣获2026工业机器人领先奖"),
-            ("https://www.mw-robot.com/gongsixinwen/180", "劢微机器人再获英美双奖，智能物流实力获国际认可"),
+    if event_type == "技术突破" and (
+        (spec["id"], source_url, title) in {
+            ("prelisting-direct-mw", "https://www.mw-robot.com/gongsixinwen/181", "劢微机器人荣获2026工业机器人领先奖"),
+            ("prelisting-direct-mw", "https://www.mw-robot.com/gongsixinwen/180", "劢微机器人再获英美双奖，智能物流实力获国际认可"),
+            ("prelisting-direct-cardopt", "https://www.cardopt.com/news/detail?id=546", "杉数科技荣获钛媒体2026 EDGE AWARDS「最佳AI产业公司」！"),
         }
     ):
         event_type, importance = "公司动态", 76
