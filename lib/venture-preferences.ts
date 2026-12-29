@@ -8,7 +8,7 @@ const fold = (s: string) => s.normalize("NFKC").trim().toLowerCase();
 
 // Keep the full round, including modifiers. A1, A2 and A+ are three rounds
 // even when they share a company, announcement date and source URL.
-function roundKey(round: string | null) {
+export function roundKey(round: string | null) {
   return fold(round ?? "").replace(/\s+/gu, "").replace(/[‐‑–—]/gu, "-")
     .replace(/^pre-/u, "pre").replace(/^(pre)?series/u, "$1")
     .replace(/(?:轮|round)$/u, "").replace(/种子/u, "seed").replace(/天使/u, "angel");

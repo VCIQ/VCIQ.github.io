@@ -54,7 +54,7 @@ test("reject rumours, fund and debt transactions, low quality, rejected and inva
     row("z", "天际科技完成C轮融资", "公司否认本轮融资。")).length, 0);
 });
 
-test("two rounds in one publication do not create a pair or share a cumulative amount", () => {
+test("two rounds in one publication only connect partners in the same round and never share a cumulative amount", () => {
   const items = parse(row("a", "智能硬件团队完成天使及天使+轮",
     "智能硬件公司 EXAMPLE 已先后完成天使轮及天使+轮融资，分别由启明创投和松禾资本投资。"),
     row("b", "星火科技完成近4亿人民币天使系列融资",
@@ -65,7 +65,12 @@ test("two rounds in one publication do not create a pair or share a cumulative a
   assert.equal(parse(row("x", "星火科技累计完成A轮及B轮融资，君联资本、启明创投参投")).length, 0);
   const data = { ...base, disclosures: [], automatic: items };
   const activity = ventureActivity(data, [], new Map(), "", true);
-  assert.equal(ventureNetwork(activity.profiles, "", now).pairs.length, 0);
+  const pairs = ventureNetwork(activity.profiles, "", now).pairs;
+  assert.equal(pairs.length, 1);
+  assert.deepEqual(new Set([pairs[0].left, pairs[0].right]), new Set(["深创投集团", "上海未来产业基金"]));
+  assert.deepEqual(pairs[0].deals.map(({ deal }) => [deal.title, deal.round]), [["星火科技", "天使+轮"]]);
+  const withoutPartner = activity.profiles.filter(f => f.name !== "上海未来产业基金");
+  assert.equal(ventureNetwork(withoutPartner, "", now).pairs.length, 0);
 });
 
 test("aggregate explicit automatic roles only on opt-in, keep raw mentions and unconfirmed RSS separate", () => {

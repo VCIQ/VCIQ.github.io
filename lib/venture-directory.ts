@@ -3,7 +3,7 @@ import type { ExtractedInvestment } from "./venture-extraction";
 import { companies } from "./catalog-data";
 import { buildInvestorIntelligence, investorEvidenceDateLabel } from "./innovation-investor-intelligence";
 import { formatDisclosedMoney, investorEvidenceKindLabels, investorResearchReviewedAt } from "./innovation-investor-research";
-import { chinaInvestments, chinaLists, guidanceFunds, type GuidanceFund } from "./venture-china";
+import { chinaInstitutions, chinaInvestments, chinaLists, guidanceFunds, type GuidanceFund } from "./venture-china";
 import { institutionDirectory } from "./institution-ranking-data";
 import { institutionEventLayerRecords } from "./institution-data-layer-data";
 import entities from "@/public/data/institution_entities.json";
@@ -73,6 +73,16 @@ export function ventureDirectory() {
       stages: "", slug: undefined, researchId: undefined, officialUrl: undefined, lists: [], guide, source,
     });
   };
+  for (const item of chinaInstitutions) {
+    if (known.has(item.name)) continue;
+    known.add(item.name);
+    directory.push({
+      ...item, aliases: [...new Set([item.name, ...item.aliases])],
+      type: item.type === "产业资本" ? "产业资本/CVC" : item.type,
+      slug: undefined, researchId: undefined, officialUrl: item.officialUrl,
+      lists: [], guide: undefined,
+    });
+  }
   for (const guide of guidanceFunds) extra(guide.name, guide.url, guide);
   // Give named participants an evidence link even if the ranking directory
   // does not cover them. Never transfer a manager's portfolio to its funds.
