@@ -1,0 +1,48 @@
+name: Retain venture events and discover public sources
+
+on:
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vciq-repository-writer-${{ github.ref }}
+  queue: max
+
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify parsers and retention rules
+        run: |
+          npm ci --ignore-scripts
+          python -m unittest tests.test_venture_official tests.test_venture_wechat tests.test_venture_calls tests.test_venture_sources
+          node --import tsx --test tests/venture-archive.test.ts tests/venture-extraction.test.ts
+      - name: Read public lists and retain eligible events since the last checkpoint
+        run: |
+          python -m tools.venture_sources > "$RUNNER_TEMP/venture-sources.json"
+          node --import tsx scripts/refresh-venture-archive.ts "$RUNNER_TEMP/venture-sources.json" --write
+      - name: Commit only the venture archive for the next routine Pages build
+        run: |
+          git add -- config/venture_archive.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: retain venture events and public discovery links"
+          git push origin HEAD:main
