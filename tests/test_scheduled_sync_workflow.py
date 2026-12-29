@@ -12,6 +12,21 @@ WORKFLOW = ROOT / ".github" / "workflows" / "scheduled-sync.yml"
 
 
 class ScheduledSyncWorkflowTest(unittest.TestCase):
+  def test_git_low_speed_guard_is_local_to_initial_reads(self) -> None:
+        text = WORKFLOW.read_text(encoding="utf-8")
+        steps = text.split("\\n      - ")[1:]
+        reads = [step for step in steps if step.startswith(
+            ("uses: actions/checkout@v4\\n", "name: Fetch current main\\n"))]
+        self.assertEqual(len(reads), 3)
+        self.assertEqual(text.count("GIT_HTTP_LOW_SPEED_"), 6)
+        for step in reads:
+            self.assertIn('        env:\\n          GIT_HTTP_LOW_SPEED_LIMIT: "1"\\n'
+                          '          GIT_HTTP_LOW_SPEED_TIME: "120"\\n', step)
+            if step.startswith("uses:"):
+                self.assertIn("fetch-depth: 0", step)
+            else:
+                self.assertIn("run: git fetch origin main", step)
+
     def test_complete_refresh_coalesces_equivalent_requests_but_serializes_crawl_writer(self) -> None:
         text = WORKFLOW.read_text(encoding="utf-8")
         top = text.split("\njobs:\n", 1)[0]
