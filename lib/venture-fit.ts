@@ -27,6 +27,7 @@ export const tracks = [
   { id: "materials", label: "新材料", pattern: /新材料|先进材料|光学界面材料|复合材料|纳米材料|advanced materials/u },
   { id: "energy", label: "新能源", pattern: /新能源|电池|光伏|氢能|储能|风能|可控核聚变|\b(?:batteries|battery|solar)\b/u },
   { id: "space", label: "商业航天", pattern: /航天|火箭|卫星|\b(?:satellites?|spaceflight|aerospace)\b/u },
+  { id: "marketing", label: "广告与营销", pattern: /广告|营销|\b(?:geo|adtech|martech)\b/u },
   { id: "enterprise", label: "企业服务", pattern: /企业服务|企业软件|工业软件|云软件|数据库|\b(?:saas|erp|crm)\b/u },
 ];
 export const fitTracks = tracks.map(({ id, label }) => ({ id, label }));

@@ -26,7 +26,13 @@ const fields: [string, string[], RegExp][] = [
   ["医疗器械", ["health"], /医疗器械|医疗设备|医学影像|超声成像/u],
   ["大模型", ["ai"], /大模型|大语言模型|大规模语言模型|\bllms?\b/u],
   ["视频大模型", ["ai"], /视频大模型|视频生成|文生视频/u],
-  ["广告营销", ["enterprise"], /广告投放|营销自动化|智能营销|广告优化|广告营销|广告素材|数字广告|ai\s*广告|adtech|martech/u],
+  ["广告营销", ["marketing", "enterprise"], /广告|\badtech\b/u],
+  ["达人营销", ["marketing"], /达人营销|红人营销|网红营销|influencer marketing/u],
+  ["电商营销", ["marketing"], /电商营销|电商带货/u],
+  ["视频营销", ["marketing"], /视频营销/u],
+  ["出海营销", ["marketing"], /出海营销|海外营销/u],
+  ["品牌营销", ["marketing"], /品牌营销/u],
+  ["生成式引擎优化", ["marketing"], /\bgeo\b|生成式引擎优化|生成式搜索优化/u],
   ["智能体", ["ai"], /智能体|\bagents?\b/u],
   ["可穿戴", ["consumer"], /可穿戴|智能眼镜|智能耳机/u],
   ["新材料", ["materials"], /新材料|材料研发|材料发现/u],
@@ -83,7 +89,11 @@ export function projectIntent(input: ProjectInput) {
   const { ids, details } = tags(brief);
   const manual = projectTracks.find(t => t.id === input.track);
   const topics = manual ? [manual] : projectTracks.filter(t => ids.has(t.id));
-  const labels = details.filter(([, groups]) => !manual || groups.includes(manual.id)).map(([label]) => label);
+  // An AI agent alone is not an advertising case. Keep broad matches
+  // available but require a marketing application for the narrow list.
+  const relevant = details.filter(([, groups]) => !manual || groups.includes(manual.id));
+  const marketing = relevant.filter(([, groups]) => groups.includes("marketing"));
+  const labels = (marketing.length ? marketing : relevant).map(([label]) => label);
   const round = input.round === "any" ? "" : input.round || inferRound(brief);
   return { topics, labels, round, phase: round ? ventureStage(round) : "" };
 }
@@ -156,7 +166,7 @@ export function matchProject(profiles: readonly Firm[], input: ProjectInput, now
     }).sort(order);
   }
   return { ready, goal, year, recent, rows, references, otherPhase,
-    detail: subset(c => !!c.labels.length), exact: subset(c => c.exact) };
+    detail: subset(c => !!c.labels.length), precise: subset(c => !!c.labels.length && c.exact), exact: subset(c => c.exact) };
 }
 
 export type ProjectResult = ReturnType<typeof matchProject>;

@@ -197,3 +197,26 @@
   .tabs span { font-size: 11px; }
   .links { gap: 4px 10px; font-size: 12px; line-height: 1.6; }
 }
+
+.editor, .editor label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.editor { gap: 12px; }
+.editor :is(input, select, textarea), .privateSearch {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  color: inherit;
+  background: var(--surface, transparent);
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  font: inherit;
+}
+.editor textarea { resize: vertical; }
+.editor button { padding: 7px 10px; min-height: 40px; }
+.editor .actions { margin-top: 0; }
+.privateSearch { max-width: 320px; }
+.notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .editor :is(input, select, textarea), .privateSearch { font-size: 16px; }
+  .actions .inline { min-height: 40px; }
+}

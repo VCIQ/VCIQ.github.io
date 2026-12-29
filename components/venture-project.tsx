@@ -6,9 +6,10 @@ import type { FitRow } from "@/lib/venture-fit";
 import type { VentureContact } from "@/lib/venture-contacts";
 import { matchProject, overlap, projectRounds, projectTracks, type ProjectInput, type ProjectResult } from "@/lib/venture-project";
 import { Follow } from "./venture-personal";
+import { PipelineButton } from "./venture-pipeline";
 import styles from "./venture-channel.module.css";
 
-const examples = ["AI 制药，种子轮", "硅光芯片，A 轮", "灵巧手，C3 轮", "视觉脑机接口，C+ 轮"];
+const examples = ["AI4广告，天使轮", "AI 制药，种子轮", "硅光芯片，A 轮", "灵巧手，C3 轮", "视觉脑机接口，C+ 轮"];
 const empty: ProjectInput = { brief: "", track: "", round: "" };
 const reader = (view: string, name: string) =>
   "/?channel=venture&view=" + view + "&q=" + encodeURIComponent(name);
@@ -51,6 +52,7 @@ function Candidate({ firm, contacts, goal, row, sectors }: {
         rel="noopener noreferrer">{p.name} ↗</a> · {p.role}<small>{fields.join(" · ")}</small></p>)}
     </div>}
     <div className={styles.actions}>
+      <PipelineButton name={firm.name} />
       {team.length > 0 && <Link prefetch={false} href={reader("contacts", firm.name)}>公开团队 {team.length}</Link>}
       {firm.officialUrl && <a href={firm.officialUrl} target="_blank" rel="noopener noreferrer">机构官网 ↗</a>}
       {firm.entry?.source && <a href={firm.entry.source} target="_blank" rel="noopener noreferrer">画像来源 ↗</a>}
@@ -65,7 +67,7 @@ function Candidates({ result, contacts }: { result: ProjectResult; contacts: Ven
     references.length ? "profiles" : "deals");
   const [limit, setLimit] = useState(12);
   const { exact, detail: close } = result;
-  const candidates = filter === "detail" ? close : filter === "round" ? exact : rows;
+  const candidates = filter === "precise" ? result.precise : filter === "detail" ? close : filter === "round" ? exact : rows;
   const size = filter === "profiles" ? references.length : candidates.length;
   if (!result.ready) return <p role="status">未识别出具体方向。请手动选择赛道，或补充产品、技术和应用场景。</p>;
   return <section aria-label="候选投资机构">
@@ -75,6 +77,7 @@ function Candidates({ result, contacts }: { result: ProjectResult; contacts: Ven
       {[
         ["deals", "有投资案例", rows.length],
         ...(goal.labels.length ? [["detail", "同细分方向", close.length]] : []),
+        ...(goal.round && goal.labels.length ? [["precise", "同细分且同轮次", result.precise.length]] : []),
         ...(goal.round ? [["round", "仅同轮次", exact.length]] : []),
         ["profiles", "仅画像参考", references.length],
       ].map(([id, label, n]) => <button type="button" key={id} aria-pressed={filter === id}

@@ -1,0 +1,160 @@
+"use client";
+
+import { createContext, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
+import type { VentureContact } from "@/lib/venture-contacts";
+import { PIPELINE_KEY, parsePipeline, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
+import styles from "./venture-channel.module.css";
+
+const changed = "vciq:venture-pipeline";
+const labels: Record<Due, string> = {
+  overdue: "已逾期", today: "今日待办", soon: "未来 3 天", later: "稍后跟进", none: "未排期", closed: "已结束",
+};
+function subscribe(callback: () => void) {
+  const sync = (e: StorageEvent) => { if (e.key === null || e.key === PIPELINE_KEY) callback(); };
+  window.addEventListener("storage", sync);
+  window.addEventListener(changed, callback);
+  return () => {
+    window.removeEventListener("storage", sync);
+    window.removeEventListener(changed, callback);
+  };
+}
+
+function snapshot() {
+  try { return localStorage.getItem(PIPELINE_KEY); } catch { return ""; }
+}
+
+export function usePipeline(open: () => void) {
+  const raw = useSyncExternalStore(subscribe, snapshot, () => null);
+  const state = useMemo(() => parsePipeline(raw), [raw]);
+  const [error, setError] = useState("");
+  function write(name: string, expected: number | null, values: Parameters<typeof saveEntry>[3]) {
+    const current = parsePipeline(snapshot());
+    const next = current && saveEntry(current, name, expected, values, Date.now());
+    if (!next) {
+      setError("保存失败。请检查日期和内容，或复制草稿后重新打开已在其他页面修改的记录。");
+      return false;
+    }
+    try { localStorage.setItem(PIPELINE_KEY, JSON.stringify(next)); }
+    catch {
+      setError("无法保存，请检查当前浏览器的本地存储权限和可用空间。");
+      return false;
+    }
+    setError("");
+    window.dispatchEvent(new Event(changed));
+    return true;
+  }
+  return { entries: state?.entries ?? [], available: !!state, write, open, error: state ? error :
+    "无法读取本地对接清单。请检查浏览器存储权限或数据版本，原记录不会被覆盖。" };
+}
+
+export const PipelineContext = createContext<ReturnType<typeof usePipeline> | null>(null);
+
+export function PipelineButton({ name, contact = "" }: { name: string; contact?: string }) {
+  const store = useContext(PipelineContext);
+  if (!store) return null;
+  const saved = store.entries.some(e => e.name === name);
+  const label = saved ? "已加入 · 去跟进" : "加入对接清单";
+  return <button className={styles.inline} type="button" disabled={!store.available}
+    aria-label={label + " · " + name + (contact ? " · " + contact : "")}
+    onClick={() => saved ? store.open() : store.write(name, null, { step: "待联系", contact, notes: "", next: "" })}>
+    {label}
+  </button>;
+}
+
+export function PipelineNotice({ now, open }: { now: number; open: boolean }) {
+  const store = useContext(PipelineContext)!;
+  const { overdue, today, soon, attention } = pipelineRows(store.entries, now);
+  return <>
+    {store.error && <p role="alert">{store.error}</p>}
+    {!open && attention > 0 && <div className={styles.reminder} role="status">
+      <strong>融资跟进</strong><span>逾期 {overdue} · 今日待办 {today} · 未来 3 天 {soon}</span>
+      <button type="button" onClick={store.open}>查看清单 →</button>
+    </div>}
+  </>;
+}
+
+function PipelineCard({ entry, when, contacts }: { entry: Entry; when: Due; contacts: VentureContact[] }) {
+  const store = useContext(PipelineContext)!;
+  const [draft, setDraft] = useState<Entry | null>(null);
+  const [removing, setRemoving] = useState<number | null>(null);
+  const list = useId();
+  const name = entry.name;
+  return <article>
+    <small><strong>{entry.step}</strong> · <span className={when === "overdue" ? styles.urgent : undefined}>
+      {labels[when]}</span></small>
+    <h3>{name}</h3>
+    {draft ? <form autoComplete="off" className={styles.editor} onSubmit={event => {
+      event.preventDefault();
+      if (store.write(name, draft.updated, draft)) setDraft(null);
+    }}>
+      <label>联系人<input spellCheck={false} list={list} maxLength={120} value={draft.contact} placeholder="输入姓名或选择公开团队成员"
+        onChange={e => setDraft({ ...draft, contact: e.target.value })} /></label>
+      <datalist id={list}>{contacts.map(p => <option key={p.name} value={p.name}>{p.role}</option>)}</datalist>
+      <label>联系进度<select aria-label="联系进度" value={draft.step} onChange={e => setDraft({ ...draft, step: e.target.value as Step })}>
+        {steps.map(s => <option key={s}>{s}</option>)}</select></label>
+      <label>下次跟进（北京时间）<input type="datetime-local" value={draft.next}
+        onChange={e => setDraft({ ...draft, next: e.target.value })} /></label>
+      {draft.next && <button type="button" className={styles.inline} onClick={() => setDraft({ ...draft, next: "" })}>清除跟进时间</button>}
+      <label>备注<textarea spellCheck={false} maxLength={3000} rows={4} value={draft.notes}
+        onChange={e => setDraft({ ...draft, notes: e.target.value })} /></label>
+      {store.error && <small role="alert">{store.error}</small>}
+      <div className={styles.actions}>
+        <button type="submit" className={styles.primary}>保存跟进</button>
+        <button type="button" className={styles.inline} onClick={() => setDraft(null)}>取消</button>
+      </div>
+    </form> : <>
+      {entry.contact && <p>联系人 · {entry.contact}</p>}
+      {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
+      {entry.notes && <p className={styles.notes}>{entry.notes}</p>}
+      <div className={styles.actions}>
+        {removing !== null ? <>
+          <small>同时删除联系人、时间和备注？</small>
+          <button type="button" className={styles.inline} onClick={() => store.write(name, removing, null)}>确认移除</button>
+          <button type="button" className={styles.inline} onClick={() => setRemoving(null)}>保留</button>
+        </> : <>
+          <button type="button" className={styles.inline} onClick={() => setDraft(entry)}>编辑跟进</button>
+          <button type="button" className={styles.inline} onClick={() => setRemoving(entry.updated)}>移出清单</button>
+        </>}
+      </div>
+    </>}
+  </article>;
+}
+
+export function PipelinePanel({ now, contacts, onView }: {
+  now: number; contacts: VentureContact[]; onView: (view: string) => void;
+}) {
+  const { entries, available } = useContext(PipelineContext)!;
+  const [query, setQuery] = useState("");
+  const [stage, setStage] = useState("");
+  const [filter, setFilter] = useState("");
+  const { matched, overdue, today, soon } = pipelineRows(entries, now, query, stage, filter);
+  if (!available) return null;
+  return <section className={styles.matcher} aria-label="个人融资对接清单">
+    <h2>融资对接清单</h2>
+    <p>仅保存在当前浏览器。清除站点数据会删除清单。按北京时间在创投频道提醒，已完成和不再跟进的记录停止提醒。</p>
+    <div className={styles.filters}>
+      <button type="button" onClick={() => onView("project")}>从项目匹配添加</button>
+      <button type="button" onClick={() => onView("contacts")}>从投资人画像添加</button>
+      <button type="button" onClick={() => onView("directory")}>从机构画像添加</button>
+    </div>
+    {entries.length === 0 ? <p>还没有候选机构。点击“加入对接清单”，即可在这里记录联系人和下次跟进时间。</p> : <>
+      <div className={styles.filters}>
+        <input className={styles.privateSearch} type="search" spellCheck={false} autoComplete="off" value={query}
+          aria-label="搜索本地清单" placeholder="搜索机构、联系人或备注" onChange={e => setQuery(e.target.value)} />
+        <select aria-label="按联系进度筛选" value={stage} onChange={e => setStage(e.target.value)}>
+          <option value="">全部进度</option>{steps.map(s => <option key={s}>{s}</option>)}
+        </select>
+      </div>
+      <div className={styles.filters} role="group" aria-label="按跟进时间筛选">
+        {[["", "全部"], ["overdue", "已逾期 " + overdue], ["today", "今日待办 " + today], ["soon", "未来 3 天 " + soon],
+          ["later", "稍后跟进"], ["none", "未排期"], ["closed", "已结束"]].map(([id, title]) =>
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{title}</button>)}
+        <span role="status">{matched.length} 家</span>
+      </div>
+      {!matched.length && <p>没有符合条件的记录。</p>}
+      <div className={styles.grid}>{matched.map(({ entry, when }) =>
+        <PipelineCard key={entry.name} entry={entry} when={when}
+          contacts={contacts.filter(p => p.firm === entry.name && p.kind !== "author")} />)}</div>
+    </>}
+  </section>;
+}

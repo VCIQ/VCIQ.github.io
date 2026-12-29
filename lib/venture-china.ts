@@ -107,6 +107,11 @@ export const chinaInstitutions: ChinaInstitution[] = [
     source: "https://news.pedaily.cn/202610/570827.shtml",
   },
   {
+    name: "靖亚资本", aliases: [], type: "创投机构", region: "中国",
+    sectors: ["生成式 AI", "企业软件", "企业服务"], stages: "早期",
+    source: "https://www.emventures.cn/", officialUrl: "https://www.emventures.cn/",
+  },
+  {
     name: "朝希资本", aliases: [], type: "创投机构", region: "中国",
     sectors: ["能源", "新材料", "高端装备", "AI 基础设施", "AI 应用"], stages: "以中后期为主，兼顾早期",
     source: "https://news.pedaily.cn/202609/569243.shtml",

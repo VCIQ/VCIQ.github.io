@@ -78,6 +78,11 @@ test("representative briefs return original reviewed cases and co-investors with
   const medicine = matchProject(profiles, fields("AI 制药，种子轮"), now);
   assert.equal(medicine.detail.find(r => r.firm.name === "元禾控股")?.projects, 1);
   assert.equal(medicine.detail[0].firm.name, "启明创投");
-  const broad = matchProject(profiles, fields("广告投放智能体，天使轮"), now);
+  const ads = matchProject(profiles, fields("AI4广告，天使轮"), now);
+  assert.ok(ads.precise.some(r => r.cases.some(c => c.deal.title === "媒仓")));
+  assert.ok(ads.detail.some(r => r.cases.some(c => c.deal.title === "LeapMind Growth" && !c.exact)));
+  assert.ok(ads.precise.every(r => r.cases.every(c => c.exact && c.deal.sector?.includes("广告"))));
+  const broad = matchProject([sample("仅大类", [{ ...deal, sector: "AI 智能体", round: "天使轮" }])],
+    fields("广告投放智能体，天使轮"), now);
   assert.ok(broad.rows.length && broad.rows.every(r => !r.cases[0].labels.length));
 });

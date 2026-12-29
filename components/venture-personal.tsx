@@ -6,6 +6,7 @@ import { ventureActivity } from "@/lib/venture-activity";
 import { fitTracks, fitStages, type FitRow, ventureFit } from "@/lib/venture-fit";
 import { VENTURE_WATCH_KEY, markVentureRead, parseVentureWatch, removeVentureWatch, toggleVentureWatch,
   ventureWatch, type VentureWatchState, type WatchEvent } from "@/lib/venture-watch";
+import { PipelineButton } from "./venture-pipeline";
 import styles from "./venture-channel.module.css";
 
 const sync = "vciq:venture-watch";
@@ -104,6 +105,7 @@ export function WatchCard({ row }: { row: Personal["rows"][number] }) {
     <Follow name={firm.name} />
     <small><strong>{unread.length ? unread.length + " 条未读" : "暂无未读"}</strong> · {events.length} 条记录</small>
     <h3><Link prefetch={false} href={profile(firm.name)}>{firm.name} →</Link></h3>
+    <PipelineButton name={firm.name} />
     {unread.length > 0 && <button type="button" className={styles.inline}
       onClick={() => personal.read(firm.name, unread)}>将这家机构的 {unread.length} 条标为已读</button>}
     {unread.map(e => item(e, true))}
@@ -156,6 +158,7 @@ export function FitCard({ row }: { row: FitRow }) {
     <Follow name={firm.name} />
     <small><strong>{profileOnly ? "仅画像匹配" : "已核对投资"}</strong> · {firm.region}</small>
     <h3><Link prefetch={false} href={profile(firm.name)}>{firm.name} →</Link></h3>
+    <PipelineButton name={firm.name} />
     <p>{row.sectors.join(" · ")}</p>
     {profileOnly ? <small>暂未收录近 90 天该方向的已核对投资。</small> : <>
       <dl className={styles.metrics}>
