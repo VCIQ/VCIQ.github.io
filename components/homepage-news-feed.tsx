@@ -171,7 +171,7 @@ function subscribeChannelLocation(listener: () => void) {
 
 const readerLocation = () => window.location.search;
 const emptyLocation = () => "";
-const READER_PARAMS = ["q", "view", "evidence", "region", "quality", "shown"] as const;
+const READER_PARAMS = ["q", "view", "facet", "evidence", "region", "quality", "shown"] as const;
 
 function updateReader(params: Partial<Record<typeof READER_PARAMS[number], string>>) {
   const url = new URL(window.location.href);
@@ -394,7 +394,8 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "directory", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "directory", "research", "holdings"] as const, params.get("view"));
+  const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
     module: typeof import("./venture-channel"); data: VentureDirectory;
@@ -405,7 +406,7 @@ export function HomepageNewsFeed({
     const controller = new AbortController();
     void Promise.all([
       import("./venture-channel"),
-      fetch("/venture-index.json", { signal: controller.signal }).then(async response => {
+      fetch("/venture-index.json", { cache: "no-cache", signal: controller.signal }).then(async response => {
         if (!response.ok) throw new Error("Venture index unavailable");
         const data: VentureDirectory = await response.json();
         if (data.version !== 1 || ![data.directory, data.research, data.holdings, data.attributed].every(Array.isArray)) {
@@ -841,7 +842,7 @@ export function HomepageNewsFeed({
         <div className={styles.feedIdentity}>
           <span>VCIQ INTELLIGENCE FEED</span>
           <strong>{venture ? "创投" : innovation ? "科创动态" : "今日推荐"}</strong>
-          <p>{venture ? "从机构出发，查投资动向、研究记录与发行前持股。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
+          <p>{venture ? "追踪基金募资、项目投资和投资机构，查阅原始披露。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
         <label className={styles.searchBox}>
@@ -853,7 +854,7 @@ export function HomepageNewsFeed({
               setQuery(event.target.value);
               setFeedLimit(INITIAL_FEED_LIMIT);
             }}
-            placeholder={venture ? "搜机构、被投企业、投资人或赛道" : "搜公司、人物、技术、事件"}
+            placeholder={venture ? "搜机构、基金、项目、投资人或赛道" : "搜公司、人物、技术、事件"}
             aria-label="搜索首页情报"
           />
         </label>
@@ -936,8 +937,9 @@ export function HomepageNewsFeed({
 
       {venture && (ventureResource
         ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
-            query={normalizedQuery} shown={feedLimit} count={visibleArticles.length}
-            onView={next => updateReader({ view: next === "news" ? "" : next })}
+            key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} signals={ventureSignals}
+            facet={ventureFacet} onFacet={facet => updateReader({ facet })}
+            onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "" })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
           ? <><strong>创投资料暂时无法加载</strong>

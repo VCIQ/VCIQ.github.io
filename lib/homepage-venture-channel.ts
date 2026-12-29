@@ -22,7 +22,7 @@ export function groupVentureEvents(ranked: readonly LiveIntelligenceEvent[]) {
 }
 const SECONDARY = /融资(?:净买入|余额|融券|净偿还)|融券余额|两融余额|主力资金净流入|ETF份额|基金净值/iu;
 const DEAL = /领投|跟投|参投|注资|增资入股|战略入股|参与投资|股权投资|天使[+＋]?轮|种子轮|[A-H][+＋]?轮|完成.{0,22}融资|获.{0,28}(?:融资|投资)|\b(?:funding round|series [a-h]|seed round|led by|participation from|invest(?:s|ed) in|co-led)\b/iu;
-const FUND = /(?:创投|股权|产业|投资|引导|母|风险|专项)基金.{0,24}(?:出资|募集|募资|备案|设立|成立|首关|终关)|(?:设立|成立|发起|募集|出资|募资).{0,26}(?:基金|创投机构)|基金(?:募资|募集|备案|首关|终关)|\b(?:launch(?:es|ed)?|clos(?:es|ed)|rais(?:es|ed))\b.{0,50}\bfund\b/iu;
+export const FUND = /基金(?:[一二三四五六七八九十IVX0-9期]{0,5})(?:已|正式|宣布)?(?:完成|实现)(?:首关|终关|首轮募集|最终关闭|募资|募集)|\b(?:first|final) clos(?:e|ing)\b.{0,65}\bfund\b|(?:创投|股权|产业|投资|引导|母|风险|专项)基金.{0,24}(?:出资|募集|募资|备案|设立|成立|首关|终关)|(?:设立|成立|发起|募集|出资|募资).{0,26}(?:基金|创投机构)|基金(?:募资|募集|备案|首关|终关)|\b(?:launch(?:es|ed)?|clos(?:es|ed)|rais(?:es|ed))\b.{0,50}\bfund\b/iu;
 const VIEW = /合伙人|投资人|掌门人|投资家|投资逻辑|投资策略|投资方向|投资观点|投资主题|\b(?:partner|investor|venture capitalist|investment thesis)\b/iu;
 const OUTCOME = /被投(?:项目|企业|公司)|投资组合|所投(?:企业|项目)|\b(?:portfolio company|backed by)\b/iu;
 const ACTION = /领投|跟投|参投|注资|出资|入股|参与投资|战略投资|投资基金|\b(?:led by|participation from|invest(?:s|ed) in)\b/iu;
@@ -67,16 +67,16 @@ export function buildVentureSignals(
     const linked = annotation && homepageMaterialUrl(annotation.sourceUrl) === url ? annotation : null;
     const projected = linked?.matchedObjects.filter(row => row.type === "institution").map(row => row.name) ?? [];
     if (projected.length && linked?.reasonCodes.includes("INVESTOR_SOURCE_RESEARCH")) {
-      signals.set(item.id, { names: projected, aliases: aliasesFor(projected), kind: item.type === "人物观点" ? "投资人观点" :
+      signals.set(item.id, { names: projected, aliases: aliasesFor(projected), kind: FUND.test(item.title) ? "基金动态" : item.type === "人物观点" ? "投资人观点" :
         item.type === "产业投资" ? "项目投资" : "项目进展", basis: "机构官网研究记录" });
       continue;
     }
 
     const title = folded(item.title);
     const text = (title + "。" + folded(item.summary))
-      .replace(/(?:没有|并无|不存在|尚未|并未|否认|未参与|未曾)[^。；;！？!?]{0,28}(?:领投|跟投|投资|融资|募资|注资)[^。；;！？!?]*/gu, "")
+      .replace(/(?:没有|并无|不存在|尚未|并未|否认|未参与|未曾)[^。；;！？!?]{0,28}(?:领投|跟投|投资|融资|募资|募集|终关|首关|注资)[^。；;！？!?]*/gu, "")
       .replace(/\b(?:did not|never|denies|denied)\s+(?:invest|participat|lead|fund)\w*\b/giu, "");
-    const fund = FUND.test(text);
+    const fund = FUND.test(text) && !/公募基金|慈善基金|公益基金|救助基金|证券投资基金|货币基金|指数基金|捐赠|charity|donation/iu.test(title);
     const view = VIEW.test(title) || (VIEW.test(text) && /警告|认为|表示|撰文|访谈|看好|预测|观点|\bsays?\b/iu.test(title));
     const portfolio = OUTCOME.test(text);
     if (!fund && !view && !portfolio && !DEAL.test(text)) continue;

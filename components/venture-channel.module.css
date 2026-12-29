@@ -36,3 +36,25 @@
   .tabs button, .more { padding: 8px 4px; min-height: 44px; }
   .links { gap: 5px 16px; line-height: 2; }
 }
+.filters, .names, .actions { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.filters { margin: 0 0 16px; gap: 6px; }
+.filters button {
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  font: inherit;
+}
+.filters button[aria-pressed="true"] { border-color: var(--green); background: var(--surface-2); font-weight: 700; }
+.filters span { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions:not(:empty) { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; }
+.grid small strong, .amount { color: var(--green); }
+.amount { display: block; font-size: 16px; margin: 10px 0; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.grid details { margin-top: 8px; line-height: 1.6; }
+@media (max-width: 680px) {
+  .filters button { min-height: 40px; }
+}
