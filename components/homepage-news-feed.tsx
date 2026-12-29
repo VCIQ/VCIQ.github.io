@@ -394,7 +394,7 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "fundraising", "investments", "directory", "active", "co-investments", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "directory", "active", "co-investments", "preferences", "opportunities", "research", "holdings"] as const, params.get("view"));
   const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{

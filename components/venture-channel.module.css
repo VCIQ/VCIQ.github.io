@@ -63,3 +63,14 @@
 @media (max-width: 680px) {
   .tabs button { padding-inline: 3px; gap: 4px; font-size: 13px; }
 }
+
+.distribution, .legend { display: flex; }
+.distribution { height: 7px; margin: 14px 0 8px; border-radius: 3px; overflow: hidden; }
+.legend { flex-wrap: wrap; gap: 5px 12px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.legend span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; }
+.distribution span:first-child, .legend span:first-child::before { background: #28644d; }
+.distribution span:nth-child(2), .legend span:nth-child(2)::before { background: #b4873c; }
+.distribution span:nth-child(3), .legend span:nth-child(3)::before { background: #517ba0; }
+.distribution span:nth-child(4), .legend span:nth-child(4)::before { background: #a5aca7; }
+.grid small strong.urgent { color: #ad491d; }
+.facts dd { min-width: 0; }
