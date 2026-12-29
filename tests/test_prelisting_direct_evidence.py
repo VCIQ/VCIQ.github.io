@@ -12,7 +12,11 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 52)
+        self.assertEqual(len(pilot.select_evidence([])), 53)
+        andes = [row for row in pilot.select_evidence(["后摩智能"]) if row["parser"] == "andes-houmo"]
+        self.assertEqual(len(andes), 1)
+        self.assertEqual(andes[0]["url"], pilot.ANDES_HOUMO_URL)
+        self.assertEqual(andes[0]["expectedDate"], "2026-11-18")
         force = pilot.select_evidence(["原力无限"])
         self.assertEqual(len(force), 1)
         self.assertEqual(force[0]["expectedDate"], "2026-11-19")
@@ -74,7 +78,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             self.assertNotEqual(pilot.extract_evidence(spec, changed)["status"], "source-evidence-observed")
 
     def test_qiming_explicit_date_and_event_in_title(self):
-        spec = pilot.EVIDENCE[0]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "qiming")
         body = '<h2>凌川科技完成10亿元B轮融资，启明创投联合领投</h2><div class="news-source"><span class="date-display-single">04/11/2026</span> | 来源</div><div class="news-main">Body</div>'
         result = pilot.extract_evidence(spec, body)
         self.assertEqual(result["status"], "source-evidence-observed")
@@ -83,14 +87,14 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(pilot.extract_evidence(spec, body.replace("联合领投", "讨论"))["status"], "entity-or-event-marker-missing")
 
     def test_nju_requires_explicit_date_and_headline(self):
-        spec = pilot.EVIDENCE[1]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "nju")
         body = '<h1>南京大学联合仁烁光能实现钙钛矿组件效率22%</h1><span class="arti_update">发布时间：2026-08-12</span>'
         self.assertEqual(pilot.extract_evidence(spec, body)["sourceDate"], "2026-08-12")
         self.assertEqual(pilot.extract_evidence(spec, body.replace("arti_update", "sidebar"))["status"], "date-unverified")
         self.assertEqual(pilot.extract_evidence(spec, body + '<span class="arti_update">发布时间：2026-08-13</span>')["status"], "date-unverified")
 
     def test_repository_update_not_article_date(self):
-        spec = pilot.EVIDENCE[2]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "readme")
         body = "- **2026.11.26 Update of Ascend Attention Kernels**: Ascend 950 prefill 98.5%."
         result = pilot.extract_evidence(spec, body)
         self.assertEqual(result["status"], "source-evidence-observed")
@@ -100,12 +104,12 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_transport_failure_not_counted(self):
         def fail(_):
             raise TimeoutError()
-        row = pilot.observe(pilot.EVIDENCE[0], fail)
+        row = pilot.observe(next(row for row in pilot.EVIDENCE if row["parser"] == "qiming"), fail)
         self.assertEqual(row["status"], "fetch-error")
         self.assertNotIn("sourceDate", row)
 
     def test_certificate_only_system_tls_fallback_is_scoped_and_verified(self):
-        url = pilot.EVIDENCE[3]["url"]
+        url = next(row for row in pilot.EVIDENCE if row["parser"] == "deheheng")["url"]
         opener = Mock()
         opener.open.side_effect = URLError(ssl.SSLCertVerificationError("untrusted python CA"))
         completed = subprocess.CompletedProcess(
@@ -123,7 +127,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             self.assertNotIn("-k", argv)
 
     def test_other_transport_failure_never_uses_fallback(self):
-        url = pilot.EVIDENCE[3]["url"]
+        url = next(row for row in pilot.EVIDENCE if row["parser"] == "deheheng")["url"]
         opener = Mock()
         opener.open.side_effect = URLError("HTTP 403")
         with patch.object(pilot, "build_opener", return_value=opener), \
@@ -133,7 +137,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
             curl.assert_not_called()
 
     def test_bad_system_tls_response_and_unknown_url_are_rejected(self):
-        url = pilot.EVIDENCE[3]["url"]
+        url = next(row for row in pilot.EVIDENCE if row["parser"] == "deheheng")["url"]
         with self.assertRaises(ValueError):
             pilot.fetch_document_with_system_tls("https://example.com/nonreviewed")
         completed = subprocess.CompletedProcess(
@@ -144,7 +148,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
 
     def test_only_reviewed_cls_html_can_recover_missing_content_type(self):
         cls_url = next(spec["url"] for spec in pilot.EVIDENCE if spec["parser"] == "cls")
-        other_url = pilot.EVIDENCE[3]["url"]
+        other_url = next(row for row in pilot.EVIDENCE if row["parser"] == "deheheng")["url"]
         real_html = b"<!DOCTYPE html><html lang='zh'><head></head><body>Reviewed</body></html>"
         completed = subprocess.CompletedProcess([], 0, stdout=real_html + b"\n200\t", stderr=b"")
         with patch.object(pilot.subprocess, "run", return_value=completed):
@@ -168,7 +172,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(report["registryExactMatchNames"], ["DeepSeek"])
 
     def test_unexpected_redirect_cannot_be_treated_as_same_document(self):
-        handler = pilot.SameDocumentRedirect(pilot.EVIDENCE[0]["url"])
+        handler = pilot.SameDocumentRedirect(next(row for row in pilot.EVIDENCE if row["parser"] == "qiming")["url"])
         for destination in ("https://other.example/en/node/7704",
                             "https://www.qimingvc.com/en/node/7705",
                             "http://www.qimingvc.com/en/node/7704"):
@@ -176,7 +180,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
                 handler.redirect_request(None, None, 302, "", {}, destination)
 
     def test_transaction_adviser_requires_article_data_and_visible_title(self):
-        spec = pilot.EVIDENCE[3]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "deheheng")
         title = "德和衡助力北辰航天完成数千万元天使++轮融资"
         data = json.dumps({"props": {"article": {"articleTitle": title,
                          "sendTime": "2026-11-21 11:11:43", "articleBody": "<p>北辰航天</p>"}}})
@@ -185,7 +189,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertNotEqual(pilot.extract_evidence(spec, body.replace("print-sub-title", "sidebar"))["status"], "source-evidence-observed")
 
     def test_investor_visit_keeps_cumulative_context_and_checks_body(self):
-        spec = pilot.EVIDENCE[4]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "huacontrol")
         body = '<h1 class="newsDetTit">华控基金高层深度调研诺瓦聚变</h1><div class="newsDeTime"><span>发布时间：2026-11-04</span><span>分享：</span></div><div class="newsDeBot"><p>累计融资24亿元，此后多轮投资</p></div>'
         result = pilot.observe(spec, lambda _: body)
         self.assertEqual(result["status"], "source-evidence-observed")
@@ -193,7 +197,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
         self.assertEqual(pilot.extract_evidence(spec, body.replace("newsDeBot", "footer"))["status"], "detail-body-unverified")
 
     def test_investor_report_checks_explicit_date_and_never_relabels_scope(self):
-        spec = pilot.EVIDENCE[5]
+        spec = next(row for row in pilot.EVIDENCE if row["parser"] == "zjfh")
         body = '<div class="t1 f_32 fbd">芯联动力完成近20亿元C轮融资</div><div class="tim">2026-11-04</div><div class="edit">芯联动力科技（绍兴）有限公司完成近20亿元C轮融资</div><div class="t1">周一至周五 9:30 - 18:30</div>'
         row = pilot.observe(spec, lambda _: body)
         self.assertEqual(row["status"], "source-evidence-observed")
