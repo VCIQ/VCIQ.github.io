@@ -455,3 +455,33 @@ test("CMSWire operations interview keeps its reviewed identity and adds only an 
   assert.match(shown.item.summary, /处理时长和返工率/u);
   assert.equal(businessArchivePresentation(row, new Set()).item, row);
 });
+
+test("CMSWire supplier-agent case keeps the exact article identity and an independent research question", () => {
+  const row = {
+    ...fixture,
+    id: "professional-media-cmswire-9c66afb38623a42b",
+    sourceId: "professional-media-cmswire",
+    title: "Why CX Leaders Should Prepare Their People Before Scaling AI Agents",
+    summary: "Ricardo Saltz Gulko explains how firms can train their people and tune processes.",
+    publishedAt: "2026-12-28",
+    source: {
+      ...fixture.source,
+      name: "CMSWire",
+      url: "https://www.cmswire.com/customer-experience/why-cx-leaders-should-prepare-their-people-before-scaling-ai-agents",
+    },
+  };
+  const published = Date.parse("2026-12-28T11:01:41Z");
+  const project = (rows: typeof fixture[], clock = published) =>
+    projectBusinessArchive(rows, ["商业模式创新"], clock);
+  assert.deepEqual(project([row], published - 1), []);
+  assert.deepEqual(project([row, row]), []);
+  assert.deepEqual(project([{ ...row, summary: "Unrelated article" }]), []);
+  assert.deepEqual(project([{ ...row, source: { ...row.source, url: "https://example.com/other" } }]), []);
+  assert.deepEqual(project([{ ...row, qualityStatus: "低可信" } as typeof fixture]), []);
+  assert.equal(project([row])[0], row);
+  const shown = businessArchivePresentation(row, new Set([row.id]));
+  assert.equal(shown.author, "Dom Nicastro");
+  assert.match(shown.item.summary, /越界报价率、接管率和成交时间/u);
+  assert.deepEqual({ ...shown.item, summary: row.summary }, row);
+  assert.equal(businessArchivePresentation(row, new Set()).item, row);
+});

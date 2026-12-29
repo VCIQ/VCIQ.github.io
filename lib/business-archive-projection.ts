@@ -282,6 +282,20 @@ const REVIEWS = Object.freeze([{
   label: "营销团队的流程责任",
   evidence: ["Brian Riback", "broken handoffs"],
   editorialNote: "研究切入点｜在采购新的 AI 营销工具前，先选一条经常返工的跨部门流程，指定交接负责人。试点时对照处理时长和返工率，再判断应调整流程还是添置工具。",
+},
+{
+  // CMSWire allows headlines with a direct link to the original article.
+  id: "professional-media-cmswire-9c66afb38623a42b",
+  sourceId: "professional-media-cmswire",
+  sourceName: "CMSWire",
+  title: "Why CX Leaders Should Prepare Their People Before Scaling AI Agents",
+  url: "https://www.cmswire.com/customer-experience/why-cx-leaders-should-prepare-their-people-before-scaling-ai-agents",
+  day: "2026-12-28",
+  publisherTime: "2026-12-28T11:01:41Z",
+  author: "Dom Nicastro",
+  label: "供应商议价代理的人工复核",
+  evidence: ["Ricardo Saltz Gulko", "train their people and tune processes"],
+  editorialNote: "研究切入点｜采购团队如何决定哪些议价请求可以交给 AI？在供应商试点中设定报价上下限与人工接管条件，按订单类型比较越界报价率、接管率和成交时间，再决定哪些权限可以放开。",
 }]);
 const HOUR = 3600000;
 
