@@ -149,6 +149,7 @@ jobs:
     outputs:
       current: ${{ steps.input-currentness.outputs.current }}
     steps:
+      # Bound stalled Git transfers without changing the crawl or publication steps.
       - uses: actions/checkout@v4
         env:
           GIT_HTTP_LOW_SPEED_LIMIT: "1"
