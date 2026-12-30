@@ -267,6 +267,15 @@ REVIEWED_DOCUMENTS = {
         "eventType": "产业投资",
         "scopeNote": "报道涉及柯力传感自身投资金额及持股比例，具体交易日期尚未明确。该金额并非整轮融资总额。",
     },
+    "novathepaper": {
+        "company": "诺瓦聚变", "sector": "新能源",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34806112",
+        "parser": "nova-thepaper", "publishedAt": "2026-12-29",
+        "name": "澎湃新闻", "platform": "专业媒体", "relation": "publisher_report",
+        "origin": "澎湃新闻", "trackSlug": "track-jq5v2n", "eventType": "公司动态",
+        "requiredBodyMarkers": ("诺瓦聚变", "诺瓦一号", "首次等离子体点亮", "物理实验阶段"),
+        "scopeNote": "12月29日，诺瓦聚变宣布诺瓦一号首次点亮等离子体，进入物理实验阶段。报道未确认实际点亮日期、净能量增益或商业发电。",
+    },
     "novahuacontrol": {
         "company": "诺瓦聚变", "sector": "新能源",
         "url": "https://www.thcapital.com.cn/article/371.html",
@@ -504,7 +513,7 @@ def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
     # Selected documents require inert metadata to verify their publication dates.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
-        entry, html if policy["parser"] in {"deheheng", "jrtzb", "weaver-plx"} else sanitized,
+        entry, html if policy["parser"] in {"deheheng", "jrtzb", "weaver-plx", "nova-thepaper"} else sanitized,
         attachment_sha256=attachment_sha256)
     if checked.get("status") == "attachment-unverified":
         return {"status": "held", "reason": "reviewed_document_attachment_unverified"}
@@ -858,6 +867,11 @@ This is a source/identity invariant; it does not confirm financing assertions.
             if (policy["parser"] == "top-leading"
                     and article.get("title") != "MCU分选设备厂家在多应用场景芯片生产中的优势！"):
                 return False
+            if policy["parser"] == "nova-thepaper":
+                from tools import prelisting_nova_thepaper as nova
+                if (article.get("title") != nova.TITLE or evidence.get("bodySha256") != nova.BODY_SHA
+                        or evidence.get("htmlSha256") != nova.HTML_SHA):
+                    return False
             if policy["parser"] == "weaver-plx":
                 from tools.audit_prelisting_direct_evidence import WEAVER_BODY_SHA256
                 if (article.get("title") != "泛微携手东莞普莱信智能技术有限公司"

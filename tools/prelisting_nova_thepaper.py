@@ -4,7 +4,6 @@ import json
 import re
 from datetime import date
 
-from tools.audit_prelisting_direct_evidence import scoped_text
 from tools.crawl_articles import ArticleHTMLParser
 
 URL = "https://www.thepaper.cn/newsDetail_forward_34806112"
@@ -44,6 +43,7 @@ def fields(url, page):
             or clean.count(f'<time dateTime="{STAMP}">2026-12-29 14:01</time>') != 1
             or clean.count('class="cententWrap__UojXm"') != 1):
         return empty
+    from tools.audit_prelisting_direct_evidence import scoped_text
     body = scoped_text(clean, "cententWrap__UojXm")
     if digest(body) != BODY_SHA or not all(
             marker in body for marker in ("诺瓦聚变", "诺瓦一号", "首次等离子体点亮", "物理实验阶段")):

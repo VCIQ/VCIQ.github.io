@@ -44,6 +44,8 @@ WEAVER_URL = "https://www.weaver.com.cn/subpage/aboutus/news/32594.html"
 WEAVER_BODY_SHA256 = "aa3babea5795ee55d288290387f2b6e0c016f9b36e88709629f4840b393158cb"
 
 
+from tools import prelisting_nova_thepaper as nova_paper
+
 EVIDENCE = (
     {"company": "凌川科技", "kind": "publisher-article", "parser": "qiming",
      "url": "https://www.qimingvc.com/en/node/7704",
@@ -389,6 +391,11 @@ EVIDENCE = (
      "markers": ("泛微携手东莞普莱信智能技术有限公司",),
      "bodyMarkers": ("数智化运营平台与东莞普莱信智能技术有限公司成功合作", "半导体设备"),
      "scope": "supplier-reported-management-software-cooperation"},
+    {"company": "诺瓦聚变", "kind": "publisher-article", "parser": "nova-thepaper",
+     "url": nova_paper.URL, "expectedDate": "2026-12-29",
+     "markers": (nova_paper.TITLE,),
+     "bodyMarkers": ("诺瓦聚变", "诺瓦一号", "首次等离子体点亮", "物理实验阶段"),
+     "scope": "first-plasma-announcement-only"},
 )
 MAX_BYTES = 2_000_000
 
@@ -704,7 +711,7 @@ def government_reprint_fields(spec, body):
 
 
 REPORT_LAYOUTS = {"stcsm-project", "sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
-                  "jrtzb", "tongwei-conference", "weaver-plx"}
+                  "jrtzb", "tongwei-conference", "weaver-plx", "nova-thepaper"}
 
 
 def weaver_plx_fields(html):
@@ -761,6 +768,8 @@ def weaver_plx_fields(html):
 
 def report_fields(parser, html):
     """Return one bound headline, publisher date and article body, or fail closed."""
+    if parser == "nova-thepaper":
+        return nova_paper.fields(nova_paper.URL, html)
     empty = ("", None, "")
     html = re.sub(r"(?s)<!--.*?-->", " ", html)
     if parser == "weaver-plx":

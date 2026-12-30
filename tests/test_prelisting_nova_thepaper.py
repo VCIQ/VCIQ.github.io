@@ -36,3 +36,19 @@ class NovaTests(unittest.TestCase):
             changed = self.page.replace(old, "changed", 1)
             with self.subTest(field=old), patch.object(nova, "HTML_SHA", nova.digest(changed)):
                 self.assertEqual(nova.review(nova.URL, changed, nova.DAY)["status"], "held")
+
+    def test_registered_document_and_attribution(self):
+        from tools import prelisting_direct_sources as direct
+        spec, = [s for s in direct.load_registry() if s["kind"] == "novathepaper"]
+        self.assertEqual(spec["indexUrl"], nova.URL)
+        page = self.page.replace("人工测试", "人工测试" * 30)
+        body = "人工测试" * 30 + " 诺瓦聚变 诺瓦一号 首次等离子体点亮 物理实验阶段"
+        with patch.object(nova, "HTML_SHA", nova.digest(page)), patch.object(nova, "BODY_SHA", nova.digest(body)):
+            checked = direct.verify_reviewed_document(spec, page, nova.DAY)
+            self.assertEqual(checked["status"], "review_candidate")
+            row = direct._make_reviewed_document_article(spec, checked, "2026-12-30T00:00:00Z")
+            self.assertTrue(direct.verified_company_attribution(row))
+            self.assertEqual(row["type"], "公司动态")
+            self.assertNotIn("canonicalEventId", row)
+            row["collectionEvidence"]["bodySha256"] = "0" * 64
+            self.assertFalse(direct.verified_company_attribution(row))
