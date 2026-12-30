@@ -1,8 +1,11 @@
+import gzip
+import io
 import json
 import tempfile
 import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta
+from email.message import Message
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
@@ -12,10 +15,12 @@ import tools.crawl_official_companies as official_companies
 from tools.crawl_articles import (
     ArticleHTMLParser,
     NewsSource,
+    _crawl_config_source,
     _latest_metric,
     _published_value,
     discover_news_urls,
     evaluate_quality,
+    fetch_text,
     infer_company,
     infer_event_type,
     load_existing_payload,
@@ -66,6 +71,45 @@ def article(identifier: str, url: str, source_id: str | None = None) -> dict:
 
 
 class CrawlerTests(unittest.TestCase):
+    def test_configured_rss_decodes_gzip_and_preserves_source_metadata(self) -> None:
+        body = b"""<rss version="2.0"><channel><item>
+          <title>New DeepMind research</title>
+          <link>https://deepmind.google/blog/example-research/</link>
+          <pubDate>Fri, 24 Jul 2026 08:00:00 GMT</pubDate>
+          <description>Public research update.</description>
+        </item></channel></rss>"""
+        spec = {
+            "id": "deepmind-blog", "name": "Google DeepMind",
+            "url": "https://deepmind.google/blog/rss.xml", "adapter": "rss",
+            "platform": "官方网站", "sourceLevel": "官方披露", "sector": "AI / AGI",
+        }
+        results = []
+        for encoding in ("identity", "gzip"):
+            with self.subTest(encoding=encoding):
+                response = io.BytesIO(gzip.compress(body) if encoding == "gzip" else body)
+                response.headers = Message()
+                response.headers["Content-Encoding"] = encoding
+                with patch("tools.crawl_articles.urlopen", return_value=response) as fetch:
+                    articles, status = _crawl_config_source(spec, "test-agent")
+                self.assertEqual(fetch.call_args.args[0].get_header("Accept-encoding"), "identity")
+                self.assertEqual(status["rssRawEntries"], 1)
+                self.assertEqual(len(articles), 1)
+                article = articles[0]
+                self.assertEqual(article["publishedAt"], "2026-07-24")
+                self.assertEqual(article["source"]["url"], "https://deepmind.google/blog/example-research")
+                results.append(article)
+        self.assertEqual(results[0], results[1])
+
+    def test_fetch_text_rejects_oversize_decoded_gzip_without_retry(self) -> None:
+        response = io.BytesIO(gzip.compress(b"123456789"))
+        response.headers = Message()
+        response.headers["Content-Encoding"] = "gzip"
+        with patch("tools.crawl_articles.MAX_GZIP_RESPONSE_BYTES", 8), \
+             patch("tools.crawl_articles.urlopen", return_value=response) as fetch:
+            with self.assertRaisesRegex(ValueError, "decoded size limit"):
+                fetch_text("https://example.org/rss.xml", "test-agent")
+        fetch.assert_called_once()
+
     def test_normalize_url_removes_tracking_and_fragment(self) -> None:
         self.assertEqual(
             normalize_url("HTTPS://Example.com/news/?utm_source=x&b=2&a=1#section"),
