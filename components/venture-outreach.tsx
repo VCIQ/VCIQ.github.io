@@ -1,0 +1,26 @@
+import type { VentureContact } from "@/lib/venture-contacts";
+import { checkedAt, outreachFor } from "@/lib/venture-outreach";
+import styles from "./venture-channel.module.css";
+
+export function OfficialRoute({ firm }: { firm: string }) {
+  const route = outreachFor(firm);
+  if (!route) return null;
+  return <div className={styles.route}>
+    <strong>{route.kind}</strong>
+    {route.email && <a href={"mailto:" + route.email}>{route.email}</a>}
+    <a href={route.url} target="_blank" rel="noopener noreferrer" title={"核对日期 " + checkedAt}>
+      {route.email ? "官网依据" : "官网入口"} ↗</a>
+    {route.note && <small>{route.note}</small>}
+  </div>;
+}
+
+export function PersonEvidence({ person }: { person: VentureContact }) {
+  const { workEmail, focusSource, project } = person;
+  return <>
+    {project && <small>项目关联 · <a href={project.url} target="_blank" rel="noopener noreferrer">
+      {project.name} ↗</a> · {project.relation}</small>}
+    {focusSource && <small><a href={focusSource} target="_blank" rel="noopener noreferrer">投资方向来源 ↗</a></small>}
+    {workEmail && /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/iu.test(workEmail) &&
+      <small>机构公开工作邮箱 · <a href={"mailto:" + workEmail}>{workEmail}</a></small>}
+  </>;
+}

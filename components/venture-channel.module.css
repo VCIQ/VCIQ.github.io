@@ -225,6 +225,21 @@
 .dealInvestors summary { padding-top: 10px; }
 .dealInvestors .names { margin-top: 6px; }
 .dealInvestors .follow { margin: 0; }
+.route {
+  border-left: 2px solid var(--green);
+  padding: 3px 0 3px 10px;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  line-height: 1.7;
+  align-items: baseline;
+}
+.route a { overflow-wrap: anywhere; }
+.route small { flex-basis: 100%; }
+.rank { display: inline-block; padding-right: 10px; font-size: 14px; }
+.rankReasons { display: flex; gap: 5px 12px; flex-wrap: wrap; margin-bottom: 6px; color: var(--green); }
+.matcher .filters select { max-width: 100%; }
 @media (max-width: 680px) {
   .dealInvestors summary, .dealInvestors .inline { min-height: 40px; }
 }
