@@ -1,0 +1,51 @@
+name: Post-deployment business acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-postdeploy-business.mjs'
+      - 'scripts/postdeploy-business-assertions*.mjs'
+      - '.github/workflows/postdeploy-business-acceptance.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  public-browser:
+    if: github.repository == 'VCIQ/VCIQ.github.io' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/business-postdeploy-verifier-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check offline assertions
+        run: node --test scripts/postdeploy-business-assertions.test.mjs
+      - name: Require successful deployment of exact merged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            run="$(gh api repos/VCIQ/VCIQ.github.io/actions/runs/49209500040)"
+            head="$(jq -r .head_sha <<<"$run")"
+            status="$(jq -r .status <<<"$run")"
+            conclusion="$(jq -r .conclusion <<<"$run")"
+            test "$head" = "f98ec65bffb3a75c7930cae550c863de9a52893d"
+            if [ "$status" = completed ]; then
+              test "$conclusion" = success
+              gh api repos/VCIQ/VCIQ.github.io/actions/runs/49209500040/jobs | jq -e '.jobs | any(.name == "deploy" and .conclusion == "success")'
+              exit 0
+            fi
+            printf 'Deployment check %s: %s\n' "$attempt" "$status"
+            sleep 25
+          done
+          echo "Deployment not confirmed within bounded validation window."
+          exit 1
+      - name: Verify both reviewed articles on real public channels
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/verify-postdeploy-business.mjs
