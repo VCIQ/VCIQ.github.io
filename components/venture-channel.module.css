@@ -401,3 +401,13 @@
   .planTools .inline, .planActions .inline, .planRow button { min-height: 40px; }
 }
 .planRow .primary, .planActions + .judgment .primary { padding: 8px 12px; min-height: 38px; }
+
+.pulse { background: var(--surface); border: 1px solid var(--border); padding: 13px 15px; margin: 14px 0; line-height: 1.7; overflow-wrap: anywhere; }
+.pulse > strong { color: var(--green); }
+.pulse > div { margin: 7px 0; }
+.pulse time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.pulse small, .judgment .event small { display: block; line-height: 1.65; }
+.pulse .inline { margin: 5px 0; }
+.grid article .judgment { padding-inline: 12px; }
+.judgment .filters { margin: 4px 0 10px; }
+.judgment .filters select { flex: 1 1 145px; }

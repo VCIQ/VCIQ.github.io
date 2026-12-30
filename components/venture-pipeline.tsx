@@ -5,6 +5,14 @@ import { createContext, useContext, useId, useMemo, useState, useSyncExternalSto
 import type { ventureActivity } from "@/lib/venture-activity";
 import type { VentureContact } from "@/lib/venture-contacts";
 import { materialPlan } from "@/lib/venture-materials";
+import { dashboardNames } from "@/lib/venture-dashboard";
+import { priorityList } from "@/lib/venture-priority";
+import { conversation } from "@/lib/venture-plan";
+import type { Updates } from "@/lib/venture-followup";
+import type { Pulse } from "@/lib/venture-pulse";
+import { InvestorBrief } from "./venture-brief";
+import { PulseCard } from "./venture-pulse";
+import { ProgressDashboard } from "./venture-dashboard";
 import { MaterialGuide } from "./venture-materials";
 import { OfficialRoute } from "./venture-outreach";
 import { PoolContext } from "./venture-alerts";
@@ -14,7 +22,7 @@ import styles from "./venture-channel.module.css";
 
 const changed = "vciq:venture-pipeline";
 const labels: Record<Due, string> = {
-  overdue: "已逾期", today: "今日待办", soon: "未来 3 天", later: "稍后跟进", none: "未排期", closed: "已结束",
+  overdue: "已逾期", today: "今日待办", soon: "未来 3 天", later: "稍后跟进", none: "未排期", closed: "暂缓或已结束",
 };
 function subscribe(callback: () => void) {
   const sync = (e: StorageEvent) => { if (e.key === null || e.key === PIPELINE_KEY) callback(); };
@@ -82,13 +90,14 @@ export function PipelineButton({ name, contact = "" }: { name: string; contact?:
   </button>;
 }
 
-export function PipelineNotice({ now, open }: { now: number; open: boolean }) {
+export function PipelineNotice({ now, open, updates }: { now: number; open: boolean; updates: Updates }) {
   const store = useContext(PipelineContext)!;
-  const { overdue, today, soon, attention } = pipelineRows(store.entries, now);
+  const { overdue, today, soon, attention } = pipelineRows(store.entries.filter(e => !updates.blocked.has(e.name)), now);
   return <>
     {store.error && <p role="alert">{store.error}</p>}
-    {!open && attention > 0 && <div className={styles.reminder} role="status">
+    {!open && (attention > 0 || updates.fresh.size > 0) && <div className={styles.reminder} role="status">
       <strong>融资跟进</strong><span>逾期 {overdue} · 今日待办 {today} · 未来 3 天 {soon}</span>
+      {updates.fresh.size > 0 && <span>上次保存后有新披露 · {updates.fresh.size} 家可跟进</span>}
       <button type="button" onClick={store.open}>查看清单 →</button>
     </div>}
   </>;
@@ -96,11 +105,10 @@ export function PipelineNotice({ now, open }: { now: number; open: boolean }) {
 
 type PublicFirm = Pick<ReturnType<typeof ventureActivity>["profiles"][number], "name" | "disclosures">;
 
-export function FollowEditor({ initial, contacts, done }: {
-  initial: Entry; contacts: VentureContact[]; done: (saved: boolean) => void;
+export function FollowEditor({ draft, setDraft, contacts, done }: {
+  draft: Entry; setDraft: (next: Entry) => void; contacts: VentureContact[]; done: (saved: boolean) => void;
 }) {
   const store = useContext(PipelineContext)!;
-  const [draft, setDraft] = useState(initial);
   const list = useId();
   const name = draft.name;
   return <form autoComplete="off" className={styles.editor} onSubmit={event => {
@@ -136,7 +144,8 @@ function SavedGuide({ entry }: { entry: Entry }) {
   </details>;
 }
 
-function PipelineCard({ entry, when, contacts, firm }: {
+function PipelineCard({ entry, when, contacts, firm, now, pulse, blocked }: {
+  now: number; pulse?: Pulse; blocked: boolean;
   entry: Entry; when: Due; contacts: VentureContact[]; firm?: PublicFirm;
 }) {
   const store = useContext(PipelineContext)!;
@@ -144,16 +153,27 @@ function PipelineCard({ entry, when, contacts, firm }: {
   const [removing, setRemoving] = useState<number | null>(null);
   const name = entry.name;
   const pool = useContext(PoolContext);
-  const rank = pool?.byFirm.get(name);
+  const rank = pool?.available ? pool.byFirm.get(name) : undefined;
+  const item = rank && pool && !pulse?.blocked ? priorityList([rank], [entry], now,
+    { region: "all", rivals: pool.state.rivals }).items[0] : undefined;
+  const guide = pool && item && materialPlan(rank, entry, pool.state.rivals, false, pool.pending);
+  function edit(next: Entry) { setRemoving(null); setDraft(next); }
   return <article>
     <small><strong>{entry.step}</strong> · <span className={when === "overdue" ? styles.urgent : undefined}>
-      {labels[when]}</span></small>
+      {blocked ? "需先复核" : labels[when]}</span></small>
     <h3>{name}</h3>
     {rank && <Link prefetch={false} href="/?channel=venture&view=pool">广告候选池 · {rank.level} · {tiers[rank.level]} →</Link>}
-    {pool && <SavedGuide key={JSON.stringify([entry.updated, entry.contact, pool.raw, pool.pending, rank?.level,
+    {pool && !draft && <SavedGuide key={JSON.stringify([entry.updated, entry.contact, pool.raw, pool.pending, rank?.level,
       rank?.exposure, rank?.similar.length, rank?.paused, rank?.best?.url])} entry={entry} />}
     {firm && <OfficialRoute firm={firm.name} />}
-    {draft ? <FollowEditor initial={draft} contacts={contacts} done={() => setDraft(null)} /> : <>
+    {item && guide && guide.version !== "暂缓发送" && <details>
+      <summary>个性化沟通 · {item.name}</summary>
+      <InvestorBrief item={item} entry={entry} contacts={contacts} paths={[]} talk={conversation(item, [], blocked)}
+        news={pulse?.latest} guide={blocked ? { ...guide, review: true } : guide} editing={!!draft}
+        onChoose={contact => edit({ ...(draft ?? entry), contact })} />
+    </details>}
+    <PulseCard pulse={pulse} base={entry} draft={draft} onDraft={edit} />
+    {draft ? <FollowEditor draft={draft} setDraft={edit} contacts={contacts} done={() => setDraft(null)} /> : <>
       {entry.contact && <p>联系人 · {entry.contact}</p>}
       {entry.reached && <small>首次记录顺序 · {entry.reached.join(" → ")}</small>}
       {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
@@ -164,7 +184,7 @@ function PipelineCard({ entry, when, contacts, firm }: {
           <button type="button" className={styles.inline} onClick={() => store.write(name, removing, null)}>确认移除</button>
           <button type="button" className={styles.inline} onClick={() => setRemoving(null)}>保留</button>
         </> : <>
-          <button type="button" className={styles.inline} onClick={() => setDraft(entry)}>编辑跟进</button>
+          <button type="button" className={styles.inline} onClick={() => edit(entry)}>编辑跟进</button>
           {firm && <Link prefetch={false}
             href={"/?channel=venture&view=directory&q=" + encodeURIComponent(firm.name)}>机构画像</Link>}
           {firm?.disclosures.some(d => d.kind === "investment" && !d.automatic) && <Link prefetch={false}
@@ -176,32 +196,44 @@ function PipelineCard({ entry, when, contacts, firm }: {
   </article>;
 }
 
-export function PipelinePanel({ now, contacts, firms, onView }: {
+export function PipelinePanel({ now, contacts, firms, onView, updates }: {
+  updates: Updates;
   now: number; contacts: VentureContact[]; firms: ReadonlyMap<string, PublicFirm>; onView: (view: string) => void;
 }) {
   const { entries, available } = useContext(PipelineContext)!;
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState("");
   const [filter, setFilter] = useState("");
-  const { stages, conversions, attention } = pipelineMetrics(entries, now);
-  function select(step: string, due = "") {
+  const [selected, setSelected] = useState("");
+  const { fresh, blocked } = updates;
+  const { stages, conversions } = pipelineMetrics(entries, now);
+  const { attention } = pipelineRows(entries.filter(e => !blocked.has(e.name)), now);
+  function select(step: string, due = "", group = "") {
+    setSelected(group);
     setStage(step);
     setFilter(due);
     setQuery("");
   }
-  const { matched, overdue, today, soon } = pipelineRows(entries, now, query, stage, filter);
+  const names = selected ? dashboardNames(entries, now, fresh, blocked, selected) : null;
+  const rows = pipelineRows(entries.filter(e => !blocked.has(e.name)), now, query, stage, filter);
+  const { overdue, today, soon } = rows;
+  const all = names ? entries.filter(e => names.has(e.name)) : entries;
+  const { matched } = ["attention", "overdue", "today", "soon", "later", "none"].includes(filter) ?
+    rows : pipelineRows(all, now, query, stage, filter);
   if (!available) return null;
   return <section className={styles.matcher} aria-label="个人融资对接清单">
     <h2>融资对接清单</h2>
     <Link prefetch={false} href="/?channel=venture&view=pool&facet=plan">融资对接作战表 →</Link>
-    <p>仅保存在当前浏览器。清除站点数据会删除清单。按北京时间在创投频道提醒，已完成和不再跟进的记录停止提醒。</p>
+    <p>仅保存在当前浏览器。清除站点数据会删除清单。新动态只计近 90 天已核对的投资或募资完成披露，披露日期须晚于上次保存日。</p>
+    <ProgressDashboard entries={entries} now={now} fresh={fresh} blocked={blocked} selected={selected}
+      onSelect={id => select("", "", id)} />
     <section className={styles.progressPanel} aria-label="融资对接进度看板">
       <h3>融资对接进度 · {entries.length} 家</h3>
       <div className={styles.stageGrid} role="group" aria-label="按当前进度查看机构">
         {[{ step: "全部机构", count: entries.length }, ...stages, { step: "待跟进", count: attention }].map(({ step, count }) => {
           const key = step === "全部机构" || step === "待跟进" ? "" : step;
           const period = step === "待跟进" ? "attention" : "";
-          return <button key={step} type="button" aria-pressed={!query && stage === key && filter === period}
+          return <button key={step} type="button" aria-pressed={!selected && !query && stage === key && filter === period}
             onClick={() => select(key, period)}>
             {step}<strong>{count}</strong>
           </button>;
@@ -214,7 +246,7 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
           <small>{r.base ? r.converted + " / " + r.base + " 家" : "尚无起始记录"}</small>
         </div>)}
       </div>
-      <small>点击阶段筛选。待跟进含逾期、今日和未来 3 天，可能与上面的阶段重叠。</small>
+      <small>点击阶段筛选。待跟进含可推进机构中逾期、今日和未来 3 天的安排。</small>
       <details>
         <summary>转化率怎么算</summary>
         <p>以清单里记录过起始阶段的机构为分母，首次记录目标阶段晚于起始阶段的机构为分子，每家计一次。
@@ -230,20 +262,21 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
     {entries.length === 0 ? <p>还没有候选机构。点击“加入对接清单”，即可在这里记录联系人和下次跟进时间。</p> : <>
       <div className={styles.filters}>
         <input className={styles.privateSearch} type="search" spellCheck={false} autoComplete="off" value={query}
-          aria-label="搜索本地清单" placeholder="搜索机构、联系人或备注" onChange={e => setQuery(e.target.value)} />
-        <select aria-label="按联系进度筛选" value={stage} onChange={e => setStage(e.target.value)}>
+          aria-label="搜索本地清单" placeholder="搜索机构、联系人或备注" onChange={e => { setSelected(""); setQuery(e.target.value); }} />
+        <select aria-label="按联系进度筛选" value={stage} onChange={e => { setSelected(""); setStage(e.target.value); }}>
           <option value="">全部进度</option>{steps.map(s => <option key={s}>{s}</option>)}
         </select>
       </div>
       <div className={styles.filters} role="group" aria-label="按跟进时间筛选">
         {[["", "全部"], ["overdue", "已逾期 " + overdue], ["today", "今日待办 " + today], ["soon", "未来 3 天 " + soon],
-          ["later", "稍后跟进"], ["none", "未排期"], ["closed", "已结束"]].map(([id, title]) =>
-          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{title}</button>)}
+          ["later", "稍后跟进"], ["none", "未排期"], ["closed", "暂缓或已结束"]].map(([id, title]) =>
+          <button key={id} type="button" aria-pressed={!selected && filter === id} onClick={() => { setSelected(""); setFilter(id); }}>{title}</button>)}
         <span role="status">{filter === "attention" && "待跟进 · "}{matched.length} 家</span>
       </div>
       {!matched.length && <p>没有符合条件的记录。</p>}
       <div className={styles.grid}>{matched.map(({ entry, when }) =>
-        <PipelineCard key={entry.name} entry={entry} when={when} firm={firms.get(entry.name)}
+        <PipelineCard key={entry.name} entry={entry} when={when} now={now} pulse={updates.byName.get(entry.name)}
+          blocked={blocked.has(entry.name)} firm={firms.get(entry.name)}
           contacts={contacts.filter(p => p.firm === entry.name && p.kind !== "author")} />)}</div>
     </>}
   </section>;

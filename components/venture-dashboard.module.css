@@ -1,0 +1,38 @@
+.dashboard {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+.heading, .metrics button { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.heading { flex-wrap: wrap; font-size: 15px; }
+.dashboard button { color: var(--muted); background: transparent; font: inherit; border: 1px solid transparent; cursor: pointer; }
+.heading button { color: var(--green); font-size: 13px; }
+.metrics, .week { display: grid; gap: 4px; margin: 10px 0; }
+.metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.metrics button { border-color: var(--border); padding: 8px; }
+.metrics strong { font-size: 18px; color: var(--green); }
+.metrics [data-group="overdue"] strong, .metrics [data-group="blocked"] strong { color: var(--orange); }
+.week { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.week button { display: grid; justify-items: center; align-content: center; gap: 1px 5px; padding: 7px 4px; }
+.week button:first-child { background: var(--surface); }
+.week time { color: var(--muted); font-size: 12px; }
+.week strong { color: var(--green); font-size: 16px; }
+.track { margin: 3px 0 0; width: 80%; height: 4px; background: var(--border); }
+.track i { display: block; height: 100%; background: var(--green); }
+.dashboard button:disabled { cursor: default; }
+.dashboard button:disabled strong { color: var(--muted); }
+.dashboard button:is([aria-pressed="true"], :enabled:hover) { border-color: var(--green); color: var(--text); }
+.dashboard button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--green); }
+.dashboard button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+@media (max-width: 920px) {
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dashboard { padding: 10px; }
+  .metrics button { display: grid; justify-items: center; gap: 0; padding: 4px 1px; font-size: 12px; }
+  .week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .week button { font-size: 12px; padding: 4px 1px; }
+  .week button:first-child { font-size: 12px; }
+}

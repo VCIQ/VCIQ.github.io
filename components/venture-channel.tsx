@@ -23,6 +23,7 @@ import { acceptsPitch, checkedAt, outreachFor } from "@/lib/venture-outreach";
 import { ContactCard, selectedPeriod, WeeklyPanel } from "./venture-research";
 import { ventureFit } from "@/lib/venture-fit";
 import { FitCard, FitFilters, fitSelection, Follow, usePersonal, WatchCard, WatchContext, WatchNotice } from "./venture-personal";
+import { pipelineUpdates } from "@/lib/venture-followup";
 import { PipelineButton, PipelineContext, PipelineNotice, PipelinePanel, usePipeline } from "./venture-pipeline";
 import { ventureWindow, ventureNetwork } from "@/lib/venture-network";
 import { venturePreferences } from "@/lib/venture-preferences";
@@ -343,6 +344,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const watching = view === "watch";
   const contacts = investorContacts(allProfiles, data.contactSources);
   const pool = usePool(allProfiles, contacts, time, pipeline.entries);
+  const updates = pipelineUpdates(pipeline.entries, pool, time);
   const contactView = view === "contacts";
   const week = ventureWeekly(personal.rows, time, view === "weekly" ? selectedPeriod(facet) : "recent");
   const custom = view === "project" || view === "weekly" || view === "pipeline" || view === "adwatch" || view === "pool" || view === "peers";
@@ -484,7 +486,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
       {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={active.id === tab.id}
         onClick={() => onView(tab.id)}>{tab.title}{!["project", "adwatch", "pool", "peers"].includes(tab.id) && <span>{tab.count}</span>}</button>)}
     </nav>
-    <PipelineNotice now={time} open={view === "pipeline"} />
+    <PipelineNotice updates={updates} now={time} open={view === "pipeline"} />
     {pool.error && <p role="alert">{pool.error}</p>}
     <WatchNotice open={watching} onView={onView} />
     <nav className={styles.links} aria-label="创投相关研究">
@@ -497,7 +499,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
       <Link prefetch={false} href="/companies/#star-vc-bridge-heading">公司库</Link>
     </nav>
     {(view === "news" || opportunityView) && <DeadlineNotice calendar={calendar} onOpen={() => onView("calendar")} />}
-    {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
+    {view === "pipeline" && <PipelinePanel updates={updates} now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
     {view === "pool" && <RadarNotice now={time} events={peerEvents(peerDirectory(allProfiles, contacts, data.acquisitions, time),
       { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, adNews ?? watchNews, time)} />}
     {view === "pool" && <CandidatePool contacts={contacts} pairs={network.pairs} facet={facet} onFacet={onFacet} now={time} />}

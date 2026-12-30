@@ -12,12 +12,15 @@ import { materialPlan } from "@/lib/venture-materials";
 import { introductions } from "@/lib/venture-introductions";
 import { PoolContext } from "./venture-alerts";
 import { MaterialGuide } from "./venture-materials";
-import { OfficialRoute, PersonEvidence } from "./venture-outreach";
+import { firmPulse } from "@/lib/venture-pulse";
+import { InvestorBrief } from "./venture-brief";
+import { PulseCard } from "./venture-pulse";
+import { OfficialRoute } from "./venture-outreach";
 import { FollowEditor, PipelineContext } from "./venture-pipeline";
 import styles from "./venture-channel.module.css";
 
 export type PlanSources = { contacts: VentureContact[]; pairs: ReturnType<typeof ventureNetwork>["pairs"] };
-type BoardProps = PlanSources & { items: PriorityItem[]; now: number };
+type BoardProps = PlanSources & { items: PriorityItem[]; now: number; recent?: boolean };
 const change = "vciq:venture-intermediaries";
 function subscribe(fn: () => void) {
   const sync = (e: StorageEvent) => { if (e.key === null || e.key === knownKey) fn(); };
@@ -73,10 +76,13 @@ function buildPlans({ items, pairs, contacts, now }: BoardProps, pool: Pool, ent
   return planSchedule(items, entries, now).map(slot => {
     const { item, entry } = slot;
     const material = materialPlan(item.row, entry, pool.state.rivals, false, pool.pending);
-    const review = !!material.review || item.review || material.version === "暂缓发送";
+    const pulse = firmPulse(item.row.firm, entry, now, pool.state.rivals,
+      !!material.review || item.review || material.version === "暂缓发送");
+    const review = pulse.risk || pulse.blocked;
+    if (pulse.next) pulse.next = slot.next;
     const paths = material.version === "暂缓发送" ? [] :
       introductions(item, pairs, contacts, entries, pool.rows, pool.state.rivals, now, known);
-    return { ...slot, paths, review, material, talk: conversation(item, paths, review) };
+    return { ...slot, paths, review, pulse, material, talk: conversation(item, paths, review) };
   });
 }
 type Plan = ReturnType<typeof buildPlans>[number];
@@ -98,20 +104,21 @@ function ActionRow({ plan, contacts, report }: { plan: Plan; contacts: VentureCo
   const scope = JSON.stringify([name, entry?.updated, entry?.contact, raw, row.level, plan.material.canApprove]);
   if (permission && permission !== scope) setPermission("");
   const approved = permission === scope && plan.material.canApprove;
-  const [copied, setCopied] = useState("");
   const guide = approved ? materialPlan(row, entry, state.rivals, true, pending) : plan.material;
   const team = contacts.filter(p => p.firm === name && p.kind !== "author");
-  const speaker = team.find(p => p.name === entry?.contact) ?? item.person;
   const saved = !!entry?.next;
   const familiar = paths.filter(p => p.known);
-  const hold = guide.version === "暂缓发送";
+  const base: Entry = entry ?? { ...meeting(plan), next: "", updated: 0, notes: "", step: "待联系" };
+  function edit(nextDraft: Entry) { setPermission(""); setDraft(nextDraft); }
   return <details className={styles.pick + " " + styles.planRow}>
     <summary>
       <span className={styles.position}>{String(rank).padStart(2, "0")}</span>
       <span><strong>{name}</strong><small>{entry?.step ?? "未加入清单"} · {item.total} 分</small></span>
       <span>{entry?.contact || talk.contact}<small>{item.route?.kind ?? (row.reach ? "公开工作邮箱" : "查找引荐")} ·
         {familiar.length ? " 熟人匹配 " + familiar.length : " 引荐线索 " + paths.length}</small></span>
-      <span className={review ? styles.hot : undefined}>{talk.action}<small>{row.best?.title || talk.focus}</small></span>
+      <span className={review ? styles.hot : undefined}>{talk.action}<small>{plan.pulse.latest ?
+        (plan.pulse.fresh ? "新披露 · " : "") + plan.pulse.latest.date.slice(5) + " · " + plan.pulse.latest.title :
+        row.best?.title || talk.focus}</small></span>
       <span className={when === "overdue" ? styles.hot : undefined}>{times[when]} · {next ? display(next).slice(5) : "另定时间"}
         <small>{saved ? "已记录" : "尚未保存"}</small></span>
       <strong className={styles.score}>{guide.version}</strong>
@@ -123,38 +130,26 @@ function ActionRow({ plan, contacts, report }: { plan: Plan; contacts: VentureCo
         {close && <p><a href={close.url} target="_blank" rel="noopener noreferrer">{close.date} · {close.title} ↗</a></p>}
         <strong>沟通重点 · {talk.focus}</strong>
         <p>{talk.topic}？{talk.question}</p>
-        {speaker && <div className={styles.event}>
-          {speaker.name === entry?.contact ? "记录的联系人" : "建议咨询"} · <a target="_blank" rel="noopener noreferrer" href={speaker.url}>{speaker.name} ↗</a> · {speaker.role}
-          <small>{speaker.sectors.length > 0 && speaker.sectors.join("、") + " · "}具体经办以个人项目记录为准</small>
-          <PersonEvidence person={speaker} />
-        </div>}
-        {!speaker && <small>未核实具体经办人，可先询问谁负责 AI 应用投资。</small>}
         <OfficialRoute firm={name} compact />
-        {!hold && <div className={styles.judgment}>
-          <strong>沟通参考</strong>
-          <p>{talk.script}</p>
-          <button type="button" className={styles.inline} onClick={async () => {
-            try { await navigator.clipboard.writeText(talk.script); setCopied("已复制，未发送"); }
-            catch { setCopied("无法访问剪贴板，请选中上方文本复制。"); }
-          }}>复制沟通参考</button> <span role="status">{copied}</span>
-        </div>}
+        <InvestorBrief item={item} entry={entry} paths={paths} talk={talk}
+          guide={review ? { ...guide, review: true } : guide} news={plan.pulse.latest} contacts={team}
+          editing={!!draft} onChoose={contact => edit({ ...(draft ?? base), contact })} />
         <MaterialGuide plan={guide} approved={approved} onApprove={ok => setPermission(ok ? scope : "")} />
       </div>
       <div>
         <strong>{talk.action}</strong>
         <p>{talk.next}</p>
         {next && <p>{saved ? "下次跟进" : review ? "建议内部核对" : "建议跟进"} · {display(next)}（北京时间）</p>}
-        {entry?.notes && <p className={styles.notes}>{entry.notes}</p>}
-        {draft ? <FollowEditor initial={draft} contacts={team} done={ok => {
+        <PulseCard pulse={plan.pulse} base={base} draft={draft} onDraft={edit} />
+        {entry?.notes && !draft && <p className={styles.notes}>{entry.notes}</p>}
+        {draft ? <FollowEditor draft={draft} setDraft={edit} contacts={team} done={ok => {
           setDraft(null);
           if (ok) { setPermission(""); report(name + " · 已保存跟进，可在对接清单查看。"); }
         }} /> : <div className={styles.actions}>
           {!entry && !review && next && <button type="button" className={styles.primary} onClick={() => {
             if (store.schedule([meeting(plan)], raw)) report(name + " · 已加入清单，跟进时间 " + display(next));
           }}>采用建议排期</button>}
-          <button type="button" className={styles.inline} onClick={() => setDraft(entry ?
-            { ...entry, next: entry.next || next } :
-            { ...meeting(plan), updated: 0, notes: "", step: "待联系" })}>
+          <button type="button" className={styles.inline} onClick={() => edit({ ...base, next: base.next || next })}>
             {entry ? "编辑跟进" : "自定联系人与时间"}</button>
           <Link prefetch={false} href={"/?channel=venture&view=directory&q=" + encodeURIComponent(name)}>机构画像 →</Link>
         </div>}
@@ -176,10 +171,11 @@ function ActionRow({ plan, contacts, report }: { plan: Plan; contacts: VentureCo
 }
 
 const filters = [
-  ["", "全部计划"], ["due", "逾期及近 3 天"], ["unscheduled", "未排期"], ["known", "熟人匹配"],
+  ["", "全部计划"], ["fresh", "新披露可跟进"], ["due", "逾期及近 3 天"], ["unscheduled", "未排期"], ["known", "熟人匹配"],
   ["risk", "先复核"], ["公开版", "公开版"], ["脱敏版", "脱敏及以上"],
 ];
 function filterPlan(p: Plan, filter: string) {
+  if (filter === "fresh") return p.pulse.fresh && !p.review;
   if (filter === "known") return p.paths.some(i => i.known);
   if (filter === "due") return ["today", "overdue", "soon"].includes(p.when);
   if (filter === "risk") return p.review;
@@ -198,16 +194,21 @@ export function ActionBoard(props: BoardProps) {
   const { items, contacts, pairs, now } = props;
   const plans = useMemo(() => buildPlans({ items, contacts, pairs, now }, pool, store.entries, book.known),
     [items, contacts, pairs, now, pool, store.entries, book.known]);
-  const visible = plans.filter(p => !query.trim() || [p.item.name, p.item.person?.name, p.entry?.contact,
-    p.item.row.best?.title, p.talk.focus, ...p.paths.map(i => i.via)].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const source = props.recent ? plans.filter(p => p.pulse.latest) : plans;
+  const visible = source.filter(p => !query.trim() || [p.item.name, p.item.person?.name, p.entry?.contact,
+    p.item.row.best?.title, p.talk.focus, ...p.paths.map(i => i.via), ...p.item.row.team.map(c => c.name),
+    ...p.pulse.events.map(e => e.title)].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const shown = visible.filter(p => filterPlan(p, filter));
   if (filter === "due") shown.sort((a, b) => a.next.localeCompare(b.next));
+  else if (props.recent || filter === "fresh") shown.sort((a, b) =>
+    (b.pulse.latest?.date ?? "").localeCompare(a.pulse.latest?.date ?? "") || a.rank - b.rank);
   const batch = shown.filter(p => !p.entry && !p.review && p.next).slice(0, 3).map(meeting);
   const fresh = preview && preview.original === pool.raw && JSON.stringify(preview.slots) === JSON.stringify(batch);
   const scheduled = plans.filter(p => p.entry?.next).length;
   return <>
     <div className={styles.priorityStats}>
       <strong>{plans.length} 家 · 已排期 {scheduled} 家</strong>
+      <span>近 90 天有动态 {plans.filter(p => p.pulse.latest).length} 家</span>
       <span>有引荐线索 {plans.filter(p => p.paths.length).length} 家</span>
       <span>有推荐人选 {plans.filter(p => p.item.person).length} 家</span>
       <span>先复核 {plans.filter(p => p.review).length} 家</span>
@@ -217,6 +218,7 @@ export function ActionBoard(props: BoardProps) {
       <details className={styles.poolRules}>
         <summary>排期、引荐与材料规则</summary>
         <p>按优先顺序选择北京时间周一至周五 10、14、16 点的空档，与已有安排至少间隔 30 分钟。跳过<a href={calendarSource} target="_blank" rel="noopener noreferrer">2027 年国内公布的假期 ↗</a>，补班周末也留空。其他年份及海外节假日请自行调整。已联系、跟进中、尽调中缺少预约时，从更新日起分别留出 3、2、1 个工作日。建议时间随日期滚动，只有保存后才会提醒。</p>
+        <p>只采用近 90 天可核对的投资和募资完成披露，每家展示最近一条与最多两条相关记录。新披露按北京时间与上次保存日期比较，同日不重复提醒。机构的投资记录不代表某位合伙人亲自经办。</p>
         <p>引荐参考近两年核对的同轮投资、已投企业和团队资料。公开关系只说明有询问渠道。熟人需在本机标记并核对身份，每家最多显示 6 条。出现竞争提示时只询问对接方式。</p>
         <p>公开版限公开信息。“脱敏及以上”含可申请完整版的机构。脱敏版去除客户与技术机密。完整版需要进入尽调并单独确认。指定竞品冲突、C 级和暂停或结束的目标会移出名单，已保存的跟进仍可从清单查看。</p>
       </details>

@@ -132,21 +132,24 @@ export function CandidatePool({ facet, onFacet, now, contacts, pairs }: PlanSour
   function reset() {
     setRegion("cn"); setRisk(""); setLimit(12); setGrade(""); setRoute(""); setQuery("");
   }
-  const plan = facet === "plan";
-  const title = plan ? "融资对接作战表" : "融资优先名单";
+  const recent = facet === "pulse";
+  const plan = facet === "plan" || recent;
+  const title = recent ? "机构动态与跟进" : plan ? "融资对接作战表" : "融资优先名单";
   if (facet === "priority" || plan) return <section className={styles.matcher} aria-label={"AI4广告" + title}>
     <h2>{state.name && state.name + " · "}{title}</h2>
     <div className={styles.examples}>
       <button className={styles.inline} type="button" onClick={() => { reset(); onFacet(""); }}>返回候选池</button>
       <Link prefetch={false} href={"/?channel=venture&view=pool&facet=" + (plan ? "priority" : "plan")}>
         {plan ? "融资优先名单 →" : "生成对接作战表 →"}</Link>
+      {recent ? <Link prefetch={false} href="/?channel=venture&view=pool&facet=plan">全部作战表 →</Link> :
+        <Link prefetch={false} href="/?channel=venture&view=pool&facet=pulse">机构动态与跟进 →</Link>}
       {plan && <Link prefetch={false} href="/?channel=venture&view=pipeline">融资对接清单 →</Link>}
       <Link prefetch={false} href="/?channel=venture&view=contacts&facet=decision">投资决策人穿透 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=peers&facet=timeline">竞品融资时间轴 →</Link>
       <button className={styles.inline} type="button" onClick={() => { reset(); onFacet("alerts"); }}>核查竞品冲突 →</button>
     </div>
     <RivalEditor />
-    <Priority now={now} plan={plan} contacts={contacts} pairs={pairs} />
+    <Priority now={now} plan={plan} recent={recent} contacts={contacts} pairs={pairs} />
   </section>;
   return <section className={styles.matcher} aria-label="AI4广告融资候选池">
     <h2 className={styles.notes}>{state.name ? state.name + " · " : ""}AI4广告融资候选池</h2>
