@@ -288,7 +288,8 @@ export const expandedContacts: ContactSource[] = [
   },
   {
     firm: "五源资本", name: "刘凯", role: "合伙人",
-    sectors: [],
+    sectors: ["企业服务", "产业升级", "云服务", "大数据", "人工智能"],
+    focusSource: "https://www.pedaily.cn/2026investor/4787.shtml",
     url: "https://www.5ycap.com/team",
   },
   {

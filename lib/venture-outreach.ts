@@ -1,3 +1,6 @@
+import { routesCN } from "./venture-decision-cn";
+import { routesGrowth } from "./venture-decision-growth";
+
 // Public founder-facing routes only. A contact address is not permission to
 // label an inbox for pitch decks. Key by the exact reviewed institution.
 export type OutreachRoute = {
@@ -10,6 +13,7 @@ export type OutreachRoute = {
 export const checkedAt = "2026-12-30";
 
 export const publicRoutes: OutreachRoute[] = [
+  ...routesCN, ...routesGrowth,
   { firm: "CMC资本", kind: "BP 邮箱", email: "contactus@cmccap.com", url: "https://www.cmccap.com/about" },
   { firm: "凯泰资本", kind: "BP 邮箱", email: "bp@kaitaicapital.com", url: "https://www.kaitaicapital.com/interactive" },
   { firm: "云时资本", kind: "BP 邮箱", email: "bp@seascap.com", url: "https://www.seascap.com/contact?show=0" },

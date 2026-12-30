@@ -18,8 +18,10 @@ export function OfficialRoute({ firm, compact = false }: { firm: string; compact
 }
 
 export function PersonEvidence({ person }: { person: VentureContact }) {
-  const { workEmail, focusSource, project } = person;
+  const { workEmail, focusSource, project, experience } = person;
   return <>
+    {experience && <small>个人履历 · {projectRoles[experience.evidence]} · <a href={experience.url} target="_blank" rel="noopener noreferrer">
+      {experience.name} ↗</a> · {experience.relation}</small>}
     {project && <small>项目关联 · {projectRoles[project.evidence] ?? "公开资料"} · <a href={project.url} target="_blank" rel="noopener noreferrer">
       {project.name} ↗</a> · {project.relation}</small>}
     {focusSource && <small><a href={focusSource} target="_blank" rel="noopener noreferrer">投资方向来源 ↗</a></small>}

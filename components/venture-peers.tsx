@@ -10,6 +10,7 @@ import { Portrait, Signals } from "./venture-intel";
 import { Capital } from "./venture-capital";
 import { Commercial } from "./venture-commercial";
 import { Radar } from "./venture-radar";
+import { Timeline } from "./venture-timeline";
 import { capitalFacet, capitalName, capitalLink, asReported, holding } from "@/lib/venture-capital";
 import { ventureWindow } from "@/lib/venture-network";
 import { Matrix } from "./venture-matrix";
@@ -114,8 +115,8 @@ export function PeerPanel({ profiles, contacts, data, news, dismissed, now, face
   const [name, setName] = useState(dossiers[0].name);
   const panel = useRef<HTMLElement>(null);
   const focus = capitalName(facet);
-  const mode = focus ? "capital" : ["profiles", "signals", "matrix", "capital", "commercial", "radar"].includes(facet) ? facet : "";
-  const events = useMemo(() => mode === "profiles" || mode === "signals" || mode === "radar" ?
+  const mode = focus ? "capital" : ["profiles", "signals", "matrix", "capital", "timeline", "commercial", "radar"].includes(facet) ? facet : "";
+  const events = useMemo(() => mode === "profiles" || mode === "signals" || mode === "radar" || mode === "timeline" ?
     peerEvents(all, { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, news, now)
     : [], [all, data, news, now, mode, dismissed]);
   function change(mode: string) {
@@ -145,10 +146,11 @@ export function PeerPanel({ profiles, contacts, data, news, dismissed, now, face
   return <section ref={panel} className={styles.matcher} aria-label="AI4广告竞品库">
     <h2>{state.name && state.name + " · "}AI4广告竞品库</h2>
     <div className={styles.subnav} role="group" aria-label="竞品研究">
-      {[["", "企业与产品"], ["profiles", "深度画像 " + dossiers.length], ["capital", "融资与股东穿透"], ["commercial", "商业化评估"], ["radar", "竞品预警"], ["signals", "竞品动态"], ["matrix", "差异化分析"]].map(([id, title]) =>
+      {[["", "企业与产品"], ["profiles", "深度画像 " + dossiers.length], ["capital", "融资与股东穿透"], ["timeline", "融资时间轴"], ["commercial", "商业化评估"], ["radar", "竞品预警"], ["signals", "竞品动态"], ["matrix", "差异化分析"]].map(([id, title]) =>
         <button type="button" key={id} onClick={() => change(id)} aria-pressed={mode === id}>{title}</button>)}
     </div>
     {mode === "capital" ? <Capital peers={all} name={focus ?? name} now={now} choose={capital} open={open} /> :
+      mode === "timeline" ? <Timeline peers={all} events={events} now={now} capital={capital} /> :
       mode === "commercial" ? <Commercial open={open} /> :
       mode === "radar" ? <Radar events={events} now={now} rivals={state.rivals} open={open} capital={capital} /> :
       mode === "profiles" ? <Portrait name={name} peers={all} open={open} events={events} next={key => key === "capital" ? capital(name) : change(key)} /> :

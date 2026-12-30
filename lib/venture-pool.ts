@@ -48,7 +48,7 @@ export function setLevel(settings: Settings, name: string, level: Tier | ""): Se
   return { ...settings, levels };
 }
 
-const applications = /AI\s*(?:应用|企业自动化|智能体)|企业级\s*AI|企业服务|企业软件|企业数字化|广告|营销|人工智能应用|SaaS/iu;
+const applications = /AI\s*(?:应用|企业自动化|智能体)|企业级\s*AI|企业服务|企业软件|企业数字化|广告|营销|人工智能应用|SaaS|应用软件|AI\s*大模型及应用/iu;
 const related = new Set(["buying", "b2b", "creative", "measurement", "commerce", "global"]);
 function relevance(d: Deal) {
   const sector = d.sector ?? "";
@@ -68,7 +68,7 @@ export function venturePool(profiles: readonly Firm[], contacts: readonly Ventur
   const suggested = new Map<string, string>(peerSources.map(p => [fold(p.name), p.name]));
   const people = new Map<string, VentureContact[]>();
   for (const p of contacts) {
-    if (p.kind === "author" || !(p.project || p.sectors.some(s => applications.test(s)))) continue;
+    if (p.kind === "author" || !(p.project || p.experience || p.sectors.some(s => applications.test(s)))) continue;
     const group = people.get(p.firm) ?? [];
     group.push(p);
     people.set(p.firm, group);

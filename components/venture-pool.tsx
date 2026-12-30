@@ -8,6 +8,8 @@ import { marketingFocus } from "@/lib/venture-marketing";
 import { PoolContext } from "./venture-alerts";
 import { OfficialRoute, PersonEvidence } from "./venture-outreach";
 import { PipelineButton } from "./venture-pipeline";
+import { Priority } from "./venture-priority";
+import { priorityPeople } from "@/lib/venture-priority";
 import styles from "./venture-channel.module.css";
 
 function RivalEditor() {
@@ -59,7 +61,7 @@ function PoolCard({ row }: { row: PoolRow }) {
   const { firm, best, relevant, team, latest, paused, level, manual, automatic } = row;
   const name = firm.name;
   const target = encodeURIComponent(name);
-  const person = team.find(p => p.project && relevant.some(d => d.title === p.project?.name)) ??
+  const person = priorityPeople(row)[0]?.person ??
     team.find(p => !p.project && p.workEmail) ?? team.find(p => !p.project);
   return <article>
     <div className={styles.poolGrade} data-grade={level}>
@@ -78,7 +80,7 @@ function PoolCard({ row }: { row: PoolRow }) {
     <OfficialRoute firm={name} compact />
     {person && <div className={styles.event}>
       <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name} ↗</a> · {person.role}
-      {person.project ? null : <small>公开方向 · {person.sectors.join("、")} · 未确认经办</small>}
+      {person.sectors.length > 0 && <small>公开方向 · {person.sectors.join("、")}</small>}
       <PersonEvidence person={person} />
     </div>}
     <div className={styles.filters}>
@@ -100,7 +102,7 @@ function PoolCard({ row }: { row: PoolRow }) {
 }
 
 const alert = (row: PoolRow) => Boolean(row.paused || row.similar.length || row.exposure.length);
-export function CandidatePool({ facet, onFacet }: { facet: string; onFacet: (id: string) => void }) {
+export function CandidatePool({ facet, onFacet, now }: { facet: string; onFacet: (id: string) => void; now: number }) {
   const { rows, state } = useContext(PoolContext)!;
   const [region, setRegion] = useState("cn");
   const [grade, setGrade] = useState("");
@@ -129,8 +131,24 @@ export function CandidatePool({ facet, onFacet }: { facet: string; onFacet: (id:
   function reset() {
     setRegion("cn"); setRisk(""); setLimit(12); setGrade(""); setRoute(""); setQuery("");
   }
+  if (facet === "priority") return <section className={styles.matcher} aria-label="AI4广告融资优先名单">
+    <h2>{state.name && state.name + " · "}融资优先名单</h2>
+    <div className={styles.examples}>
+      <button className={styles.inline} type="button" onClick={() => { reset(); onFacet(""); }}>返回候选池</button>
+      <Link prefetch={false} href="/?channel=venture&view=contacts&facet=decision">投资决策人穿透 →</Link>
+      <Link prefetch={false} href="/?channel=venture&view=peers&facet=timeline">竞品融资时间轴 →</Link>
+      <button className={styles.inline} type="button" onClick={() => { reset(); onFacet("alerts"); }}>核查竞品冲突 →</button>
+    </div>
+    <RivalEditor />
+    <Priority now={now} />
+  </section>;
   return <section className={styles.matcher} aria-label="AI4广告融资候选池">
     <h2 className={styles.notes}>{state.name ? state.name + " · " : ""}AI4广告融资候选池</h2>
+    <div className={styles.subnav}>
+      <button type="button" onClick={() => { reset(); onFacet("priority"); }}>融资优先名单 · 前30家 →</button>
+      <Link prefetch={false} href="/?channel=venture&view=contacts&facet=decision">投资决策人穿透 →</Link>
+      <Link prefetch={false} href="/?channel=venture&view=peers&facet=timeline">竞品融资时间轴 →</Link>
+    </div>
     <p>按 AI 自动投放与早期融资筛选。项目名、竞品和手动分级只存在当前浏览器，清除站点数据会删除这些设置。</p>
     <div className={styles.reminder} role="status">
       <strong>竞争性投资预警</strong>
