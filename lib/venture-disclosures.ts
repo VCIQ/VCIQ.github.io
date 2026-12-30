@@ -1,3 +1,4 @@
+import { peerHistory } from "./venture-capital-data";
 import { marketingDeals } from "./venture-marketing-deals";
 import { supplementalMarketingDeals } from "./venture-marketing-supplement";
 import { hardtechDeals } from "./venture-hardtech-deals";
@@ -34,6 +35,7 @@ export type VentureDisclosure = {
 
 export const additionalDisclosures: VentureDisclosure[] = [
   ...linkedDisclosures,
+  ...peerHistory,
   ...marketingDeals,
   ...supplementalMarketingDeals,
   ...hardtechDeals,

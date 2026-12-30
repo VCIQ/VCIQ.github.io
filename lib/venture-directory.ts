@@ -1,3 +1,4 @@
+import { capitalPaths, peerContacts } from "./venture-capital-data";
 import { expandedContacts } from "./venture-contact-expansion";
 import { adInvestors } from "./venture-ad-investors";
 import { domesticInvestors } from "./venture-domestic-investors";
@@ -71,12 +72,12 @@ export function ventureDirectory() {
     source: undefined as string | undefined,
   }));
   const known = new Set([...directory.map(row => row.name), ...research.map(row => row.name)]);
-  const extra = (name: string, source: string, guide?: GuidanceFund, region = "中国") => {
+  const extra = (name: string, source: string, guide?: GuidanceFund, region = "中国", kind = "项目披露投资方") => {
     if (known.has(name)) return;
     known.add(name);
     directory.push({
       name, aliases: [name, ...(guide?.aliases ?? [])], region: guide?.region ?? region,
-      sectors: guide?.sectors ?? [], type: guide ? "政府引导基金 / 产业母基金" : "项目披露投资方",
+      sectors: guide?.sectors ?? [], type: guide ? "政府引导基金 / 产业母基金" : kind,
       stages: "", slug: undefined, researchId: undefined, officialUrl: undefined, lists: [], guide, source,
     });
   };
@@ -98,6 +99,12 @@ export function ventureDirectory() {
     if (!research.some(row => row.institutionId === d.institutionId)) extra(d.institutionId, d.url, undefined, d.defaultInvestorRegion);
     for (const [name] of d.coInvestors ?? []) extra(name, d.url, undefined, d.defaultInvestorRegion);
   }
+  for (const edge of capitalPaths) {
+    if (!edge.firm || edge.kind === "待核线索") continue;
+    const abroad = ["Skai", "Triple Whale", "Madgicx"].includes(edge.peer);
+    extra(edge.firm, edge.refs[0], undefined, abroad ? "海外" : "中国",
+      edge.kind === "管理关联" ? "基金管理关联" : "项目披露投资方或历史股东");
+  }
   // Explicitly named investors outside the ranked list. Keep the original
   // names, with no inferred parent or affiliation.
   for (const name of ["国投聚力", "勤智资本"]) extra(name,
@@ -111,7 +118,7 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
-    contactSources: [...contactSources, ...expandedContacts, ...adInvestors, ...domesticInvestors, ...dealPeople],
+    contactSources: [...contactSources, ...expandedContacts, ...adInvestors, ...domesticInvestors, ...dealPeople, ...peerContacts],
     fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],

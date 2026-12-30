@@ -35,7 +35,7 @@ export function Signals({ data, events, open, now }: {
   return <section aria-label="核心竞品动态">
     <h3>核心竞品动态</h3>
     <p>按公开披露日统计 {dossiers.length} 家企业的产品、客户合作、融资与人事变动。客户案例或合作不代表新签合同。
-      官网及报道线索待核实，不影响投资统计、候选评级或竞品预警。</p>
+      官网及报道线索待核实，仅提示复核，不影响投资统计或候选评级。</p>
     <details className={styles.scan}>
       <summary>{sources.length ? "官网列表读取 " + sources.filter(s => s.ok).length + "/" + sources.length + " · " + data.lastScan :
         "官网专线等待首份归档"} · 查看覆盖范围</summary>
@@ -101,7 +101,8 @@ export function Portrait({ name, peers, open, events, next }: {
       <details><summary>原文与证据 · {doc.sources.length}</summary>
         {doc.sources.map((s, i) => <small key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">[{i + 1}] {s.label} ↗</a></small>)}
       </details>
-      <p>已披露投资方 · {p?.firms.join("、") || "暂无已核对记录"}</p>
+      <p>有日期的轮次投资方 · {p?.firms.join("、") || "待核"} </p>
+      <div className={styles.filters}><button type="button" onClick={() => next("capital")}>查出资路径与关联候选 →</button></div>
       <strong>近一年动态 · {news.length}</strong>
       {news.map(e => <NewsItem key={JSON.stringify([e.date, e.url, e.title])} row={e} />)}
       <button type="button" className={styles.more} onClick={() => next("signals")}>浏览全部核心竞品动态 →</button>

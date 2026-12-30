@@ -33,11 +33,11 @@ const attributes = new Map<string, { region: Peer["region"]; areas: Area[]; prod
 function classify(title: string, region: Peer["region"], areas: Area[], product = "", aliases: string[] = []) {
   attributes.set(fold(title), { region, areas, product, aliases });
 }
-classify("LeapMind Growth", "国内", ["buying", "agent", "creative"], "Halo（原 GrowthGPT）", ["GrowthGPT"]);
+classify("LeapMind Growth", "国内", ["buying", "agent", "creative"], "Halo（原 GrowthGPT）", ["GrowthGPT", "LEAPMIND GROWTH PTE. LTD."]);
 classify("攀峰智能（K2 Lab）", "国内", ["creative"], "Moras", ["Moras"]);
 classify("极致上下文（Pexo）", "国内", ["creative"], "Pexo");
 classify("深度云海", "国内", ["search"]);
-classify("物自体科技（Noumena）", "国内", ["agent", "buying", "creative"], "GrowX / GrowClaw · BOOT 交付方法");
+classify("物自体科技（Noumena）", "国内", ["agent", "buying", "creative"], "GrowX / GrowClaw · BOOT 交付方法", ["物自体（上海）科技有限公司", "GrowX 营销工作台"]);
 classify("清蓝（PureblueAI）", "国内", ["search", "agent"], "Mark");
 classify("钛动科技", "国内", ["agent"], "Navos", ["Navos"]);
 classify("意联科技", "国内", ["creative"]);

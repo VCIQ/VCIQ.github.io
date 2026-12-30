@@ -28,7 +28,7 @@ export const globalPeers: PeerSource[] = [
     url: "https://www.triplewhale.com/", publisher: "Triple Whale",
   },
   {
-    name: "Skai", product: "Celeste AI", region: "海外", kind: "工具商",
+    name: "Skai", aliases: ["Kenshoo"], product: "Celeste AI", region: "海外", kind: "工具商",
     areas: ["agent", "buying", "measurement"],
     detail: "为跨渠道媒体团队提供投放规划、执行、优化和效果衡量建议，支持将自有智能体接入广告数据及执行工具。",
     url: "https://skai.io/", publisher: "Skai",
