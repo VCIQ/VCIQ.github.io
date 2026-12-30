@@ -308,7 +308,8 @@ function OpportunityCard({ row }: { row: ListedVentureOpportunity }) {
   </article>;
 }
 
-export function VenturePanel({ data, view, query, shown, news, watchNews, adNews, signals, nowMs, facet, onFacet, onView, onMore }: {
+export function VenturePanel({ data, view, query, shown, news, watchNews, adNews, dismissed, signals, nowMs, facet, onFacet, onView, onMore }: {
+  dismissed?: readonly string[];
   nowMs: number;
   data: VentureDirectory;
   view: string;
@@ -493,7 +494,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     {(view === "news" || opportunityView) && <DeadlineNotice calendar={calendar} onOpen={() => onView("calendar")} />}
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
     {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} />}
-    {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} acquisitions={data.acquisitions}
+    {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} data={data} news={adNews ?? watchNews} dismissed={dismissed}
       now={time} facet={facet} onFacet={onFacet} />}
     {view === "project" && <ProjectMatcher key={facet} preset={facet} profiles={allProfiles} contacts={contacts} now={time} />}
     {view === "adwatch" && <AdWatch data={data} news={adNews ?? watchNews} now={time} facet={facet} onFacet={onFacet} />}

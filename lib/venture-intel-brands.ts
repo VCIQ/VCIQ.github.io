@@ -1,0 +1,90 @@
+import type { Dossier } from "./venture-intel";
+
+// Dates are publication dates. Product, service and group-level evidence have different scopes.
+export const brandDossiers: Dossier[] = [
+  {
+    name: "深演智能",
+    aliases: ["DeepZero", "iPinYou", "DeepAgent 4.0 Pro", "DeepDAM 2.0"],
+    sources: [
+      { label: "深演 · AI 投手产品说明", url: "https://www.deepzero.com/agentic/ai_ads/" },
+      { label: "深演 · DeepAgent 4.0 Pro 发布及匿名案例", url: "https://www.deepzero.com/news/news_center/728.html" },
+      { label: "港交所 · 深演招股书第 188 页，投放服务定价", url: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0518/2026051800024_c.pdf#page=197" },
+      { label: "深演 · DeepDAM 2.0 及素材授权管理", url: "https://www.deepzero.com/news/news_center/879.html" },
+      { label: "深演 · CTO 欧阳辰谈 DeepAgent 架构", url: "https://www.deepzero.com/news/news_center/898.html" },
+      { label: "深演 · 与 BytePlus 联合发布 TikTok 达人营销方案", url: "https://www.deepzero.com/news/news_center/904.html" },
+      { label: "深演 · 深蓝汽车有效线索与销售分流案例", url: "https://www.deepzero.com/news/honor/584.html" },
+      { label: "深演 · 吉利汽车门店、试驾和成交数据整合", url: "https://www.deepzero.com/news/honor/137.html" },
+    ],
+    facts: {
+      customer: ["品牌广告主和代理商优化师，尤其适用于多账户并行、需批量创建广告组和跨时段监控无效消耗的团队。", 1],
+      model: ["企业可使用 AI 投手管理投放，也可由深演专家定方向、智能体执行，按项目交付广告服务。", 1, 2],
+      pricing: ["广告服务主要按实际投放量乘约定单价结算。客户直采媒体时，AlphaDesk 可按媒体支出比例议价。未见 AI 投手单品报价。", 1, 3],
+      technology: ["四个智能体负责搭建、分析、策略和盯盘。官网称单次可搭建 500 个广告单元，系统能跨账户诊断，按预设规则识别无效消耗并调整投放时段。", 1],
+      team: ["2026 年 6 月公司披露黄晓南为创始人兼 CEO、谢鹏为联合创始人兼 COO。12 月 CTO 欧阳辰介绍了智能体架构与人机协作。", 2, 5],
+      proof: ["深演称深蓝汽车有效线索率从 25% 提高到 40% 以上。吉利案例打通试驾与成交数据。两项披露均不足以证明最终交付量净增长。", 7, 8],
+    },
+    hypothesis: "如果投放规则能跨账户复用，又能适应各品牌的成本上限，服务团队积累的异常处理经验就可能降低新增账户的管理成本。",
+    experiment: "用同一批历史账户逐小时回放，分别按固定阈值和自动盯盘建议模拟停投。对比异常发现时长、可避免消耗和误停高转化广告的次数。",
+    events: [
+      { date: "2026-12-28", kind: "产品", title: "与 BytePlus 联合发布 TikTok 达人筛选、投放及复盘方案", source: 6 },
+      { date: "2026-11-30", kind: "产品", title: "发布 DeepDAM 2.0，将素材授权、版本与投放表现关联", source: 4 },
+      { date: "2026-06-29", kind: "产品", title: "发布 DeepAgent 4.0 Pro，介绍专家与智能体协同交付模式", source: 2 },
+      { date: "2026-02-11", kind: "客户", title: "披露深蓝汽车线索分级、自动培育和销售跟进案例", source: 7 },
+    ],
+  },
+  {
+    name: "易点天下",
+    aliases: ["Eclicktech", "AdsGo.ai", "AdsGo AI", "Cyberklick", "KreadoAI"],
+    sources: [
+      { label: "易点天下 · AI Drive 2.0 与 KitchenWise 案例", url: "https://www.eclicktech.com.cn/html/company/1033.html" },
+      { label: "AdsGo · 套餐月费与广告服务费规则", url: "https://www.adsgo.ai/pricing" },
+      { label: "AdsGo · 每日诊断、自动换素材及地域控制", url: "https://www.adsgo.ai/blog/adsgo-updates-daily-optimization-auto-ads-region-targeting/" },
+      { label: "易点天下 · 首席产品官张奥迪访谈", url: "https://www.eclicktech.com.cn/html/company/1210.html" },
+      { label: "易点天下 · GEO 营销方案发布", url: "https://www.eclicktech.com.cn/html/company/1226.html" },
+      { label: "易点天下 · Cyberklick 团队的 AI 应用出海案例", url: "https://www.eclicktech.com.cn/index.php?c=show&id=1242" },
+      { label: "AdsGo · 转化事件、收入校验和预算调整", url: "https://www.adsgo.ai/blog/how-to-track-facebook-ads-conversions/" },
+    ],
+    facts: {
+      customer: ["AI Drive 2.0 面向不同规模的出海企业。旗下 AdsGo.ai 侧重缺少专业投手和创意团队的初创、成长型商家。", 1],
+      model: ["AdsGo.ai 提供跨渠道托管，收取固定订阅费和按月实际广告支出计算的服务费。没有投放时免收浮动服务费。", 1, 2],
+      pricing: ["AdsGo.ai 的 Growth 每月 29 美元加当月广告支出的 5%，Pro 每月 109 美元加 2%。媒体预算另计，以上为该产品公开套餐价。", 2],
+      technology: ["AdsGo.ai 按转化事件量和广告支出回报趋势调整出价与预算。低效素材可生成替代草稿供审核，也可自动替换。未说明线下成交回传范围。", 3, 7],
+      team: ["首席产品官张奥迪于 2025 年 9 月介绍 AI Drive 2.0 的产品整合方案，2026 年 7 月公司访谈仍列其为首席产品官。", 1, 4],
+      proof: ["易点天下称美国橱柜品牌 KitchenWise 使用 AdsGo.ai 后到店人数增长 25.5%。原文未交代对照门店和统计周期，增量仍待验证。", 1],
+    },
+    hypothesis: "若同一套托管流程能覆盖大量低预算客户且少需人工介入，订阅加服务费就有机会覆盖小客户的持续服务成本。",
+    experiment: "按月预算分层，把同类新店随机分给人工投放和自动托管。统一素材起点、归因窗口和退款口径，比较首单耗时、含服务费的获客成本与每店人工分钟数。",
+    events: [
+      { date: "2026-10-21", kind: "客户", title: "公布匿名 AI 应用出海案例，Cyberklick 团队结合创作者实测与多渠道投放", source: 6 },
+      { date: "2026-09-11", kind: "产品", title: "披露 GEO 方案，覆盖 AI 搜索表现追踪、品牌诊断与优化", source: 5 },
+      { date: "2026-03-17", kind: "产品", title: "AdsGo.ai 更新每日投放诊断、自动换素材和地域预算控制", source: 3 },
+    ],
+  },
+  {
+    name: "飞书深诺",
+    aliases: ["Meetsocial", "Marvy 2.0", "Marvy AgentOS", "Marvy 智能投放"],
+    sources: [
+      { label: "飞书深诺 · Marvy 2.0 发布及成本说明", url: "https://www.meetsocial.com/news/124" },
+      { label: "Morketing · 沈晨岗与陆鑫谈交付方式和人工决策", url: "https://morketing.com/detail/28904" },
+      { label: "飞书深诺 · 智能投放专业版与多站点电商场景", url: "https://www.meetsocial.com/news/370" },
+      { label: "飞书深诺 · 欧洲智能穿戴品牌投放案例", url: "https://www.meetsocial.com/news/447" },
+      { label: "飞书深诺 · Marvy 预约试用入口", url: "https://www.meetsocial.com/index.html" },
+      { label: "飞书深诺 · TikTok Web 代理服务的付费事件优化", url: "https://www.meetsocial.com/knowledge-detail/110.html" },
+    ],
+    facts: {
+      customer: ["面向跨市场运营的出海品牌，覆盖电商、游戏和应用。专业版重点处理多站点电商的批量创编、账户间复制和全天候盯盘。", 2, 3],
+      model: ["飞书深诺先用 Marvy 支撑内部广告运营和客户服务，再将不同功能接入客户流程。品牌可以把智能体与专业创意、投放团队配合使用。", 2, 3],
+      pricing: ["官网提供预约试用，所核材料未列统一对客价格。发布稿称生成一份标准市场洞察报告的成本约 5 美元，不能据此推算客户月费。", 1, 5],
+      technology: ["主智能体拆解任务，专业智能体执行。上下游结论冲突时由独立智能体复核，置信度不足可暂停或回滚，大额预算调整可交人审批。", 1, 2],
+      team: ["2026 年 10 月访谈中，创始人兼 CEO 沈晨岗介绍业务落地路径，CTO 陆鑫负责推动 Marvy 2.0 研发和部署。", 2],
+      proof: ["公司披露，某智能穿戴品牌在亚马逊欧洲站合作后半程新客环比增长 32%。期间预算也在增加，并用多种工具，无法单独归因于 Marvy。", 4],
+    },
+    hypothesis: "若跨市场投放时能够复用已验证的策略，又能把预算调整的原因和审批记录交给品牌复核，多团队协同经验可能提高客户迁移成本。",
+    experiment: "选三组相同商品和新市场任务，对比传统分工与智能体协同。预置冲突预算和不合规素材，记录上线工时、违规拦截率、漏审次数及首月新客成本。",
+    events: [
+      { date: "2026-12-28", kind: "客户", title: "披露智能穿戴品牌在亚马逊欧洲站的受众分层与动态预算案例", source: 4 },
+      { date: "2026-11-03", kind: "产品", title: "介绍 Marvy 智能投放专业版的批量创编、跨账户复制与盯盘功能", source: 3 },
+      { date: "2026-07-23", kind: "产品", title: "发布 Marvy 2.0，支持智能体交叉验证和大额预算人工复核", source: 1 },
+    ],
+  },
+];
