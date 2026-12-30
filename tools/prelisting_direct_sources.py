@@ -952,12 +952,29 @@ def collect_one(spec, day, *, ledger=None, get=expanded.fetch, sleep=time.sleep,
         status["indexDateMissing"] = stats["indexDateMissing"]
     attempts, results = [], []
     consecutive_errors = 0
+    # Use at most one unused detail slot. Never displace a listing, retry
+    # after a response, or turn two consecutive failures into a third call.
+    budget = {("expanded", "cardopt"): expanded.MAX_DETAILS,
+              ("cohort5", "gong"): fifth.BUDGET}.get((spec["family"], spec["kind"]), 0)
+    retry_available = len(rows) < budget
     for ordinal, row in enumerate(rows, 1):
         if consecutive_errors >= 2:
             attempts.append((ordinal, row, None, None, "not_attempted_circuit_stop"))
             continue
         sleep(1)
         body, detail_receipt = get(row["url"])
+        if (retry_available and not consecutive_errors and body is None
+                and detail_receipt.get("status") == "fetch_error"
+                and detail_receipt.get("http") == "000"
+                and detail_receipt.get("curlExit") in (6, 7, 28)):
+            retry_available = False
+            status["detailRetryCurlExit"] = detail_receipt["curlExit"]
+            sleep(1)
+            body, detail_receipt = get(row["url"])
+            status["detailRetryFetchSucceeded"] = body is not None
+            if body is None:
+                consecutive_errors += 1
+        # Stage counters count distinct listing attempts, including retries once.
         status["scanned"] += 1
         status["detailAttempted"] += 1
         if body is None:
