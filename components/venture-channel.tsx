@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { VentureDirectory } from "@/lib/venture-directory";
 import type { LiveIntelligenceEvent } from "@/lib/use-articles";
 import type { VentureSignal } from "@/lib/homepage-venture-channel";
+import { followVentureLink } from "@/lib/venture-navigation";
 import { ventureActivity, type VentureCard } from "@/lib/venture-activity";
 import { isMarketing, marketingFacet, marketingView } from "@/lib/venture-marketing";
 import { findContacts, investorContacts, projectRoles } from "@/lib/venture-contacts";
@@ -477,7 +478,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     sourceView ? links.length : preferenceView ? preferred.length : opportunityView ? calls.length : recentView ? recent.length : pairView ? pairs.length :
     cards?.length ?? (view === "directory" ? profiles.length : active.count);
   return <PipelineContext.Provider value={pipeline}><WatchContext.Provider value={personal}>
-    <PoolContext.Provider value={pool}><section className={styles.panel} aria-label="创投资料">
+    <PoolContext.Provider value={pool}><section className={styles.panel} aria-label="创投资料" onClickCapture={followVentureLink}>
     <nav className={styles.tabs} aria-label="创投分类">
       {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={active.id === tab.id}
         onClick={() => onView(tab.id)}>{tab.title}{!["project", "adwatch", "pool", "peers"].includes(tab.id) && <span>{tab.count}</span>}</button>)}
