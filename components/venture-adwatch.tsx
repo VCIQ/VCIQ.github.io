@@ -52,6 +52,7 @@ export function AdWatch({ data, news, now, facet, onFacet }: {
       <Link prefetch={false} href="/?channel=venture&view=investments&facet=marketing">查看全部融资案例 →</Link>
     </p>
     <div className={styles.examples}>
+      <Link prefetch={false} href="/?channel=venture&view=pool">融资候选池与竞品预警 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=project&facet=auto-angel">自动投放天使轮找机构 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=directory&facet=bp&q=AI4广告">查看 BP 入口 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=contacts&facet=case">查看案例相关投资人 →</Link>

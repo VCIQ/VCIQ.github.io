@@ -240,6 +240,24 @@
 .rank { display: inline-block; padding-right: 10px; font-size: 14px; }
 .rankReasons { display: flex; gap: 5px 12px; flex-wrap: wrap; margin-bottom: 6px; color: var(--green); }
 .matcher .filters select { max-width: 100%; }
+.conflict {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid #af7524;
+  background: rgba(185, 120, 56, .07);
+  line-height: 1.75;
+}
+.conflict > strong { color: var(--orange); }
+.conflict[data-priority="high"] { border-color: #aa4224; background: rgba(170, 66, 36, .07); }
+.conflict[data-priority="high"] > strong { color: var(--red); }
+.poolGrade { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; color: var(--green); }
+.poolGrade[data-grade="B"] { color: var(--orange); }
+.poolGrade[data-grade="C"] { color: var(--muted); }
+.poolRules { margin: 12px 0 16px; line-height: 1.8; }
+.grid article .filters { margin: 12px 0 0; }
+.grid article .filters label { flex-wrap: wrap; max-width: 100%; }
+.filters select { min-width: 0; }
+.matcher .editor + .poolRules { margin-top: 18px; }
 @media (max-width: 680px) {
   .dealInvestors summary, .dealInvestors .inline { min-height: 40px; }
 }

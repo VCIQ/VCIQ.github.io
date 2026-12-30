@@ -11,6 +11,8 @@ import { findContacts, investorContacts } from "@/lib/venture-contacts";
 import { ventureWeekly } from "@/lib/venture-weekly";
 import { ProjectMatcher } from "./venture-project";
 import { AdWatch } from "./venture-adwatch";
+import { PoolContext, usePool } from "./venture-alerts";
+import { CandidatePool } from "./venture-pool";
 import { OfficialRoute } from "./venture-outreach";
 import { acceptsPitch, checkedAt, outreachFor } from "@/lib/venture-outreach";
 import { ContactCard, selectedPeriod, WeeklyPanel } from "./venture-research";
@@ -334,9 +336,10 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const personal = usePersonal(data, watchNews, signals, time);
   const watching = view === "watch";
   const contacts = investorContacts(allProfiles, data.contactSources);
+  const pool = usePool(allProfiles, contacts, time, pipeline.entries);
   const contactView = view === "contacts";
   const week = ventureWeekly(personal.rows, time, view === "weekly" ? selectedPeriod(facet) : "recent");
-  const custom = view === "project" || view === "weekly" || view === "pipeline" || view === "adwatch";
+  const custom = view === "project" || view === "weekly" || view === "pipeline" || view === "adwatch" || view === "pool";
   const { track, stage } = fitSelection(facet);
   const fit = ventureFit(allProfiles, query, time, view === "fit" ? track : "", view === "fit" ? stage : "");
   const followed = personal.rows.filter(r => (facet !== "unread" || r.unread.length) &&
@@ -362,7 +365,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const recentView = view === "active";
   const activity = view === "investments" ? investments : view === "fundraising" ? fundraising : null;
   const filters = contactView ? [["", "全部人物"], ["partner", "合伙人"], ["director", "投资总监与董事"],
-    ["focus", "有个人投资方向"], ["case", "有明确关联项目"], ["email", "公开工作邮箱"],
+    ["focus", "有个人投资方向"], ["case", "有明确关联项目"], ["email", "公开工作邮箱"], ["cn-tech", "国内 AI 应用与企业服务"],
     ["evidence", "有署名或观点"], ["author", "仅署名或引述"]] :
     watching ? [["", "全部关注"], ["unread", "只看未读 · " + personal.unread + " 条"]] :
     linkedView ? [["", "有募有投"], ["busy", "近30天密集投资 " + linkage.busy.length],
@@ -373,6 +376,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     ["local", "地方国资平台"], ["guidance", "政府引导基金"],
     ["active", "有投资或募资披露"], ["team", "有公开人物"],
     ["bp", "有 BP 入口 " + directory.filter(p => acceptsPitch(p.name)).length],
+    ["cn-bp", "国内 BP 入口 " + directory.filter(p => p.region === "中国" && acceptsPitch(p.name)).length],
     ["outreach", "有机构对接渠道 " + directory.filter(p => outreachFor(p.name)).length]] :
     sourceView ? [["", "全部"], ["official", "机构官网"], ["wechat", "公众号"], ["media", "专业媒体"]] :
     opportunityView ? [["", "全部"], ["upcoming", "限时征集"], ["rolling", "常年受理"], ["discovered", "自动发现"],
@@ -414,6 +418,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     if (selected === "active") return p.disclosures.length > 0;
     if (selected === "team") return contacts.some(c => c.firm === p.name);
     if (selected === "bp") return acceptsPitch(p.name);
+    if (selected === "cn-bp") return p.region === "中国" && acceptsPitch(p.name);
     if (selected === "outreach") return !!outreachFor(p.name);
     return true;
   });
@@ -443,6 +448,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     { id: "adwatch", title: "AI4广告追踪", count: 0 },
     { id: "linked", title: "募投联动", count: linkage.linked.length },
     { id: "project", title: "项目找机构", count: allProfiles.length },
+    { id: "pool", title: "融资候选池", count: 0 },
     { id: "pipeline", title: "融资对接", count: pipeline.entries.length },
     { id: "fit", title: "赛道匹配", count: fit.rows.length },
     { id: "contacts", title: "投资人画像", count: findContacts(contacts, query).length },
@@ -463,12 +469,14 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const resultCount = acquisitionView ? acquisitions.length : contactView ? visibleContacts.length : watching ? followed.length : calendarView ? dated : linkedView ? comparisons.length :
     sourceView ? links.length : preferenceView ? preferred.length : opportunityView ? calls.length : recentView ? recent.length : pairView ? pairs.length :
     cards?.length ?? (view === "directory" ? profiles.length : active.count);
-  return <PipelineContext.Provider value={pipeline}><WatchContext.Provider value={personal}><section className={styles.panel} aria-label="创投资料">
+  return <PipelineContext.Provider value={pipeline}><WatchContext.Provider value={personal}>
+    <PoolContext.Provider value={pool}><section className={styles.panel} aria-label="创投资料">
     <nav className={styles.tabs} aria-label="创投分类">
       {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={active.id === tab.id}
-        onClick={() => onView(tab.id)}>{tab.title}{tab.id !== "project" && tab.id !== "adwatch" && <span>{tab.count}</span>}</button>)}
+        onClick={() => onView(tab.id)}>{tab.title}{!["project", "adwatch", "pool"].includes(tab.id) && <span>{tab.count}</span>}</button>)}
     </nav>
     <PipelineNotice now={time} open={view === "pipeline"} />
+    {pool.error && <p role="alert">{pool.error}</p>}
     <WatchNotice open={watching} onView={onView} />
     <nav className={styles.links} aria-label="创投相关研究">
       <Link prefetch={false} href="/technologies/tracks/track-1ccjq49/#投资机构">风险投资赛道</Link>
@@ -481,6 +489,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     </nav>
     {(view === "news" || opportunityView) && <DeadlineNotice calendar={calendar} onOpen={() => onView("calendar")} />}
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
+    {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} />}
     {view === "project" && <ProjectMatcher key={facet} preset={facet} profiles={allProfiles} contacts={contacts} now={time} />}
     {view === "adwatch" && <AdWatch data={data} news={adNews ?? watchNews} now={time} facet={facet} onFacet={onFacet} />}
     {view === "weekly" && <WeeklyPanel key={week.period} week={week} onFacet={onFacet} onView={onView} />}
@@ -570,5 +579,5 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
       "当前范围内没有即将截止的公告，可切换月份或查看全部征集公告。" : "未找到匹配资料，请更换关键词或切换分类。"}</p>}
     {view !== "news" && !custom && !calendarView && resultCount > shown &&
       <button type="button" className={styles.more} onClick={onMore}>继续查看 · 还有 {resultCount - shown} {unit}</button>}
-  </section></WatchContext.Provider></PipelineContext.Provider>;
+  </section></PoolContext.Provider></WatchContext.Provider></PipelineContext.Provider>;
 }
