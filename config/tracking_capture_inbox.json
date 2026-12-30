@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T12:01:35+00:00",
+  "generatedAt": "2026-12-30T12:04:13+00:00",
   "records": [
     {
       "id": "capture-4c73fb261c17e7d6",
@@ -45,7 +45,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "飞书深诺",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-dbdd8830483d3018",
@@ -90,7 +92,9 @@
         "reason": "管理员显式选择“人物”，且未与正式目录冲突。",
         "decisionKey": "沈晨岗",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-fbb1ba0ed712ad8e",
@@ -129,13 +133,15 @@
         "requestedType": "topic",
         "entityType": "topic",
         "canonicalName": "数字营销",
-        "targetId": "technology-d88ef7d0830eba9ca08c",
+        "targetId": "topic:数字营销",
         "confidence": "high",
-        "source": "authenticated-manual-intent",
-        "reason": "管理员显式确认该技术对象，并通过追踪关键字校验。",
+        "source": "tracking-taxonomy",
+        "reason": "名称唯一命中已审核追踪赛道或关键词。",
         "decisionKey": "数字营销",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-cda1e4e7c69d33fe",
