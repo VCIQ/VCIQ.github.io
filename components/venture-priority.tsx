@@ -70,7 +70,7 @@ function Recommendation({ item, rank }: { item: PriorityItem; rank: number }) {
   </details>;
 }
 
-export function Priority({ now, plan, contacts, pairs }: PlanSources & { now: number; plan: boolean }) {
+export function Priority({ now, plan, recent, contacts, pairs }: PlanSources & { now: number; plan: boolean; recent?: boolean }) {
   const { state, rows, available } = useContext(PoolContext)!;
   const pipeline = useContext(PipelineContext)!;
   const [region, setRegion] = useState<PriorityOptions["region"]>("cn");
@@ -78,14 +78,14 @@ export function Priority({ now, plan, contacts, pairs }: PlanSources & { now: nu
   if (!available || !pipeline.available) return <p role="alert">本地竞品设置或对接进度无法读取。请先检查浏览器存储，暂不生成优先名单。</p>;
   const { items, matching, excluded, end } = priorityList(rows, pipeline.entries, now, { region, filter, rivals: state.rivals });
   return <>
-    {plan ? <p>按当前优先名单生成。点开机构可查看切入理由、引荐线索与材料建议，或直接编辑跟进。保存只影响本机清单，不发送消息。</p> : <p>按 AI 广告早期融资筛选，最多列出 30 家。点开机构可查看逐项分数、原文和对接入口。{!state.rivals.length && "目前未指定直接竞品，核心竞品相关投资仍会扣分。"}</p>}
+    {plan ? <p>{recent ? "按优先名单中最近的已核对披露排序，左侧数字保留原排名。" : "点开机构，按投资人和沟通场景准备对话，查看引荐与材料建议。"}仅在本机保存跟进，不发送消息。</p> : <p>按 AI 广告早期融资筛选，最多列出 30 家。点开机构可查看逐项分数、原文和对接入口。{!state.rivals.length && "目前未指定直接竞品，核心竞品相关投资仍会扣分。"}</p>}
     <div className={styles.filters} role="group" aria-label="优先名单筛选">
       <select aria-label="优先名单地区" value={region} onChange={e => setRegion(e.target.value === "all" ? "all" : "cn")}>
         <option value="cn">国内机构</option><option value="all">全部地区</option>
       </select>
       {filters.map(([key, label]) => <button key={key} type="button" aria-pressed={key === filter} onClick={() => setFilter(key)}>{label}</button>)}
     </div>
-    {plan ? <ActionBoard items={items} now={now} contacts={contacts} pairs={pairs} /> : <>
+    {plan ? <ActionBoard key={recent ? "pulse" : "plan"} recent={recent} items={items} now={now} contacts={contacts} pairs={pairs} /> : <>
     <div className={styles.priorityStats} role="status">
       <strong>{matching} 家符合条件 · 显示 {items.length} 家</strong>
       <span>有 BP 入口 {items.filter(p => p.row.pitch).length} 家</span>

@@ -83,29 +83,37 @@ function earliest(entry: Entry | undefined, now: number) {
   return ms;
 }
 
+// Occupied values use UTC wall-clock milliseconds for Beijing date strings,
+// the same representation used by the planner's datetime-local fields.
+export function suggestSlot(entry: Entry | undefined, now: number, occupied: number[] = []): string {
+  if (entry?.next || ["暂缓", "不再跟进", "已完成"].includes(entry?.step ?? "")) return "";
+  const start = earliest(entry, now);
+  for (let date = Math.floor(start / day) * day; date < start + 90 * day; date += day) {
+    if (!weekday(date)) continue;
+    for (const hour of [10, 14, 16]) {
+      const slot = date + hour * 3600_000;
+      if (slot < start + 15 * 60_000 || occupied.some(t => Math.abs(t - slot) < 30 * 60_000)) continue;
+      occupied.push(slot);
+      return new Date(slot).toISOString().slice(0, 16);
+    }
+  }
+  return "";
+}
+
+export function reservedTimes(entries: readonly Entry[], now: number) {
+  return entries.filter(e => e.next && due(e, now) !== "closed")
+    .map(e => Date.parse(e.next + ":00Z"));
+}
+
 // Proposed times never become reminders until explicitly saved. Fill free
 // 30-minute slots by rank, keeping every already scheduled record unchanged.
 export function planSchedule(items: readonly PriorityItem[], entries: readonly Entry[], now: number) {
   const byName = new Map(entries.map(e => [e.name, e]));
-  const occupied = entries.filter(e => e.next && due(e, now) !== "closed")
-    .map(e => Date.parse(e.next + ":00Z"));
+  const occupied = reservedTimes(entries, now);
   return items.map((item, i) => {
     const entry = byName.get(item.name);
     const when = entry ? due(entry, now) : "none";
-    let next = entry?.next ?? "";
-    if (!next && !item.row.paused && !["暂缓", "不再跟进", "已完成"].includes(entry?.step ?? "")) {
-      const start = earliest(entry, now);
-      for (let date = Math.floor(start / day) * day; date < start + 90 * day && !next; date += day) {
-        if (!weekday(date)) continue;
-        for (const hour of [10, 14, 16]) {
-          const slot = date + hour * 3600_000;
-          if (slot < start + 15 * 60_000 || occupied.some(t => Math.abs(t - slot) < 30 * 60_000)) continue;
-          next = new Date(slot).toISOString().slice(0, 16);
-          occupied.push(slot);
-          break;
-        }
-      }
-    }
+    const next = entry?.next || (item.row.paused ? "" : suggestSlot(entry, now, occupied));
     return { item, rank: i + 1, entry, next, when };
   });
 }

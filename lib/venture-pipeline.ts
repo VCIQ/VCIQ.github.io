@@ -55,7 +55,7 @@ export function saveEntry(state: Pipeline, name: string, expected: number | null
 }
 
 export function due(entry: Entry, now: number): Due {
-  if (["已完成", "不再跟进"].includes(entry.step)) return "closed";
+  if (["暂缓", "已完成", "不再跟进"].includes(entry.step)) return "closed";
   if (!entry.next) return "none";
   if (minute(entry.next) < Math.floor(now / 60000) * 60000) return "overdue";
   const day = entry.next.slice(0, 10);
