@@ -21,7 +21,7 @@ export const expandedContacts: ContactSource[] = [
   {
     firm: "金沙江创投", name: "朱啸虎", role: "主管合伙人",
     sectors: ["互联网", "无线", "新媒体"],
-    project: { name: "AhaCreator", relation: "联想创投披露其多轮加注",
+    project: { evidence: "lead", name: "AhaCreator", relation: "联想创投披露其多轮加注",
       url: "https://cj.sina.com.cn/articles/view/5229323498/137b124ea0190170m0" },
     url: "https://gsrventureschina.com/details/allen-zhu", workEmail: "allen@gsrventures.com",
   },
@@ -364,6 +364,8 @@ export const expandedContacts: ContactSource[] = [
   {
     firm: "靖亚资本", name: "郑靖伟", role: "创始管理合伙人",
     sectors: [],
+    project: { evidence: "comment", name: "物自体科技（Noumena）", relation: "作为早期投资方代表，说明靖亚追加投资的理由",
+      url: "https://media.qimingpian.cn/2026/01/15/5a254db535c33069485c282017dd3a2b.html" },
     url: "https://www.emventures.cn/",
   },
   {

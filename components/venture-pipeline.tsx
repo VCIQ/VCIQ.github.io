@@ -7,7 +7,7 @@ import type { VentureContact } from "@/lib/venture-contacts";
 import { OfficialRoute } from "./venture-outreach";
 import { PoolContext } from "./venture-alerts";
 import { tiers } from "@/lib/venture-pool";
-import { PIPELINE_KEY, parsePipeline, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
+import { PIPELINE_KEY, parsePipeline, pipelineMetrics, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
 import styles from "./venture-channel.module.css";
 
 const changed = "vciq:venture-pipeline";
@@ -116,6 +116,7 @@ function PipelineCard({ entry, when, contacts, firm }: {
       </div>
     </form> : <>
       {entry.contact && <p>联系人 · {entry.contact}</p>}
+      {entry.reached && <small>首次记录顺序 · {entry.reached.join(" → ")}</small>}
       {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
       {entry.notes && <p className={styles.notes}>{entry.notes}</p>}
       <div className={styles.actions}>
@@ -143,11 +144,43 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState("");
   const [filter, setFilter] = useState("");
+  const { stages, conversions, attention } = pipelineMetrics(entries, now);
+  function select(step: string, due = "") {
+    setStage(step);
+    setFilter(due);
+    setQuery("");
+  }
   const { matched, overdue, today, soon } = pipelineRows(entries, now, query, stage, filter);
   if (!available) return null;
   return <section className={styles.matcher} aria-label="个人融资对接清单">
     <h2>融资对接清单</h2>
     <p>仅保存在当前浏览器。清除站点数据会删除清单。按北京时间在创投频道提醒，已完成和不再跟进的记录停止提醒。</p>
+    <section className={styles.progressPanel} aria-label="融资对接进度看板">
+      <h3>融资对接进度 · {entries.length} 家</h3>
+      <div className={styles.stageGrid} role="group" aria-label="按当前进度查看机构">
+        {[{ step: "全部机构", count: entries.length }, ...stages, { step: "待跟进", count: attention }].map(({ step, count }) => {
+          const key = step === "全部机构" || step === "待跟进" ? "" : step;
+          const period = step === "待跟进" ? "attention" : "";
+          return <button key={step} type="button" aria-pressed={!query && stage === key && filter === period}
+            onClick={() => select(key, period)}>
+            {step}<strong>{count}</strong>
+          </button>;
+        })}
+      </div>
+      <div className={styles.rates}>
+        {conversions.map(r => <div key={r.from}>
+          <span>{r.from} → {r.to}</span>
+          <strong>{r.percent === null ? "—" : r.percent + "%"}</strong>
+          <small>{r.base ? r.converted + " / " + r.base + " 家" : "尚无起始记录"}</small>
+        </div>)}
+      </div>
+      <small>点击阶段筛选。待跟进含逾期、今日和未来 3 天，可能与上面的阶段重叠。</small>
+      <details>
+        <summary>转化率怎么算</summary>
+        <p>以清单里记录过起始阶段的机构为分母，首次记录目标阶段晚于起始阶段的机构为分子，每家计一次。
+          旧记录从原有状态开始统计，跳过的阶段不补记。移出清单后不再计入。“已完成”指你标记该次对接结束，不代表融资到账。</p>
+      </details>
+    </section>
     <div className={styles.filters}>
       <button type="button" onClick={() => onView("pool")}>查看分级与竞品预警</button>
       <button type="button" onClick={() => onView("project")}>从项目匹配添加</button>
@@ -166,7 +199,7 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
         {[["", "全部"], ["overdue", "已逾期 " + overdue], ["today", "今日待办 " + today], ["soon", "未来 3 天 " + soon],
           ["later", "稍后跟进"], ["none", "未排期"], ["closed", "已结束"]].map(([id, title]) =>
           <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{title}</button>)}
-        <span role="status">{matched.length} 家</span>
+        <span role="status">{filter === "attention" && "待跟进 · "}{matched.length} 家</span>
       </div>
       {!matched.length && <p>没有符合条件的记录。</p>}
       <div className={styles.grid}>{matched.map(({ entry, when }) =>

@@ -13,7 +13,7 @@ export const domesticInvestors: ContactSource[] = [
     sectors: ["人工智能", "AI 智能体", "AI 终端"],
     url: "https://capital.lenovo.com/team/coreteam.html",
     focusSource: "https://capital.lenovo.com/news/detail/id/1107/s/3.html",
-    project: { name: "AhaCreator", relation: "在投资复盘中介绍 Aha Lab 达人营销案例，未披露个人经办角色",
+    project: { evidence: "comment", name: "AhaCreator", relation: "在投资复盘中介绍 Aha Lab 达人营销案例，未披露个人经办角色",
       url: "https://www.tmtpost.com/7804421.html" } },
   { firm: "创世伙伴创投", name: "梁宇", role: "合伙人", url: ccv,
     sectors: ["AI 应用", "电商广告创意", "AI 视频生成", "AI 音乐", "AI 编程"],

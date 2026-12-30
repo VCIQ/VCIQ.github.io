@@ -35,7 +35,7 @@ function RivalEditor() {
         <textarea rows={4} autoComplete="off" spellCheck={false} value={edit.text}
           placeholder="例如 LeapMind Growth 或 GrowthGPT" onChange={e => setEdit({ ...edit, text: e.target.value })} />
       </label>
-      <label>从站内融资项目添加
+      <label>从竞品库或站内融资项目添加
         <select value="" onChange={e => {
           if (e.target.value) setEdit({ ...edit, text: [...names, e.target.value].join("\n") });
         }}>
@@ -131,6 +131,9 @@ export function CandidatePool({ facet, onFacet }: { facet: string; onFacet: (id:
     </div>
     <p>核对范围包括站内历年已核对投资和共同投资，不限融资阶段。未发现记录仍需确认。自动线索和收购单独处理。</p>
     <RivalEditor />
+    <div className={styles.examples}>
+      <Link href="/?channel=venture&view=peers" prefetch={false}>打开竞品库，按产品能力对比 →</Link>
+    </div>
     <details className={styles.poolRules}>
       <summary>查看分级依据和信息披露建议</summary>
       <p>业务匹配取最高一项。自动投放 4 分，广告采购、B2B 广告、素材、测量、电商及出海营销 3 分，其他广告营销 2 分，AI 应用或企业服务相关案例或方向 1 分。该案例在早期另加 1 分。</p>

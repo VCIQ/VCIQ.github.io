@@ -3,6 +3,8 @@ export const steps = ["待联系", "已联系", "已约谈", "跟进中", "尽�
 export type Step = typeof steps[number];
 export type Entry = {
   name: string; step: Step; contact: string; next: string; notes: string; updated: number;
+  // First observed stages, in order. Older entries only establish their current step.
+  reached?: Step[];
 };
 export type Pipeline = { version: 1; entries: Entry[] };
 export type Due = "overdue" | "today" | "soon" | "later" | "none" | "closed";
@@ -24,13 +26,15 @@ export function parsePipeline(raw: string | null): Pipeline | null {
     const firms = new Set<string>();
     const entries: Entry[] = [];
     for (const row of parsed.entries) {
-      const { name, step, contact, next, notes, updated } = row;
+      const { name, step, contact, next, notes, updated, reached } = row;
       if (typeof name !== "string" || !name.trim() || name.length > 250 || firms.has(name) ||
         !steps.includes(step) || typeof contact !== "string" || contact.length > 120 ||
         typeof next !== "string" || !validMeeting(next) || typeof notes !== "string" ||
         notes.length > 3000 || !Number.isSafeInteger(updated) || updated <= 0 || updated > 8e15) return null;
+      if (reached !== undefined && (!Array.isArray(reached) || reached.length > steps.length ||
+        !reached.includes(step) || !reached.every(s => steps.includes(s)) || new Set(reached).size !== reached.length)) return null;
       firms.add(name);
-      entries.push({ name, step, contact, next, notes, updated });
+      entries.push({ name, step, contact, next, notes, updated, ...(reached ? { reached } : {}) });
     }
     return { version: 1, entries };
   } catch { return null; }
@@ -41,8 +45,12 @@ export function saveEntry(state: Pipeline, name: string, expected: number | null
   const current = state.entries.find(e => e.name === name);
   if ((current?.updated ?? null) !== expected || (!values && !current)) return null;
   const entries = state.entries.filter(e => e.name !== name);
-  if (values) entries.push({ name, step: values.step, contact: values.contact.trim(), next: values.next,
-    notes: values.notes.trim(), updated: Math.max(now, (current?.updated ?? 0) + 1) });
+  if (values) {
+    const reached = current ? [...new Set([...(current.reached ?? [current.step]), values.step])] : [];
+    entries.push({ name, step: values.step, contact: values.contact.trim(), next: values.next,
+      notes: values.notes.trim(), updated: Math.max(now, (current?.updated ?? 0) + 1),
+      ...(reached.length > 1 ? { reached } : {}) });
+  }
   return parsePipeline(JSON.stringify({ version: 1, entries }));
 }
 
@@ -72,4 +80,23 @@ export function pipelineRows(entries: Entry[], now: number, search = "", status 
   return { matched, attention: rows.filter(r => attention(r.when)).length,
     overdue: rows.filter(r => r.when === "overdue").length,
     today: rows.filter(r => r.when === "today").length, soon: rows.filter(r => r.when === "soon").length };
+}
+
+export function pipelineMetrics(entries: Entry[], now: number) {
+  function conversion(from: Step, to: Step) {
+    let base = 0, converted = 0;
+    for (const entry of entries) {
+      const path = entry.reached ?? [entry.step];
+      const start = path.indexOf(from);
+      if (start < 0) continue;
+      base++;
+      if (path.indexOf(to) > start) converted++;
+    }
+    return { from, to, base, converted, percent: base ? Math.round(converted / base * 1000) / 10 : null };
+  }
+  return {
+    stages: steps.map(step => ({ step, count: entries.filter(e => e.step === step).length })),
+    attention: pipelineRows(entries, now).attention,
+    conversions: [conversion("已联系", "已约谈"), conversion("已约谈", "尽调中"), conversion("尽调中", "已完成")],
+  };
 }
