@@ -100,3 +100,19 @@ export function pipelineMetrics(entries: Entry[], now: number) {
     conversions: [conversion("已联系", "已约谈"), conversion("已约谈", "尽调中"), conversion("尽调中", "已完成")],
   };
 }
+
+export type ScheduleSlot = Pick<Entry, "name" | "contact" | "next">;
+
+// Create new reminders as a single validated write. Existing entries may only
+// be changed through the regular revision-checked editor.
+export function addSchedule(state: Pipeline, slots: readonly ScheduleSlot[], now: number): Pipeline | null {
+  if (!slots.length || slots.length > 3) return null;
+  const entries = [...state.entries];
+  for (const slot of slots) {
+    if (!slot.next || !validMeeting(slot.next) || minute(slot.next) <= now ||
+      entries.some(e => e.name === slot.name || (e.next && due(e, now) !== "closed" &&
+        Math.abs(minute(e.next) - minute(slot.next)) < 30 * 60_000))) return null;
+    entries.push({ name: slot.name, contact: slot.contact, next: slot.next, step: "待联系", notes: "", updated: now });
+  }
+  return parsePipeline(JSON.stringify({ version: 1, entries }));
+}

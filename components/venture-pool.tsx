@@ -9,6 +9,7 @@ import { PoolContext } from "./venture-alerts";
 import { OfficialRoute, PersonEvidence } from "./venture-outreach";
 import { PipelineButton } from "./venture-pipeline";
 import { Priority } from "./venture-priority";
+import type { PlanSources } from "./venture-plan";
 import { priorityPeople } from "@/lib/venture-priority";
 import styles from "./venture-channel.module.css";
 
@@ -102,7 +103,7 @@ function PoolCard({ row }: { row: PoolRow }) {
 }
 
 const alert = (row: PoolRow) => Boolean(row.paused || row.similar.length || row.exposure.length);
-export function CandidatePool({ facet, onFacet, now }: { facet: string; onFacet: (id: string) => void; now: number }) {
+export function CandidatePool({ facet, onFacet, now, contacts, pairs }: PlanSources & { facet: string; onFacet: (id: string) => void; now: number }) {
   const { rows, state } = useContext(PoolContext)!;
   const [region, setRegion] = useState("cn");
   const [grade, setGrade] = useState("");
@@ -131,21 +132,27 @@ export function CandidatePool({ facet, onFacet, now }: { facet: string; onFacet:
   function reset() {
     setRegion("cn"); setRisk(""); setLimit(12); setGrade(""); setRoute(""); setQuery("");
   }
-  if (facet === "priority") return <section className={styles.matcher} aria-label="AI4广告融资优先名单">
-    <h2>{state.name && state.name + " · "}融资优先名单</h2>
+  const plan = facet === "plan";
+  const title = plan ? "融资对接作战表" : "融资优先名单";
+  if (facet === "priority" || plan) return <section className={styles.matcher} aria-label={"AI4广告" + title}>
+    <h2>{state.name && state.name + " · "}{title}</h2>
     <div className={styles.examples}>
       <button className={styles.inline} type="button" onClick={() => { reset(); onFacet(""); }}>返回候选池</button>
+      <Link prefetch={false} href={"/?channel=venture&view=pool&facet=" + (plan ? "priority" : "plan")}>
+        {plan ? "融资优先名单 →" : "生成对接作战表 →"}</Link>
+      {plan && <Link prefetch={false} href="/?channel=venture&view=pipeline">融资对接清单 →</Link>}
       <Link prefetch={false} href="/?channel=venture&view=contacts&facet=decision">投资决策人穿透 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=peers&facet=timeline">竞品融资时间轴 →</Link>
       <button className={styles.inline} type="button" onClick={() => { reset(); onFacet("alerts"); }}>核查竞品冲突 →</button>
     </div>
     <RivalEditor />
-    <Priority now={now} />
+    <Priority now={now} plan={plan} contacts={contacts} pairs={pairs} />
   </section>;
   return <section className={styles.matcher} aria-label="AI4广告融资候选池">
     <h2 className={styles.notes}>{state.name ? state.name + " · " : ""}AI4广告融资候选池</h2>
     <div className={styles.subnav}>
       <button type="button" onClick={() => { reset(); onFacet("priority"); }}>融资优先名单 · 前30家 →</button>
+      <Link prefetch={false} href="/?channel=venture&view=pool&facet=plan">融资对接作战表 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=contacts&facet=decision">投资决策人穿透 →</Link>
       <Link prefetch={false} href="/?channel=venture&view=peers&facet=timeline">竞品融资时间轴 →</Link>
     </div>

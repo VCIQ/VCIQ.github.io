@@ -350,7 +350,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const fit = ventureFit(allProfiles, query, time, view === "fit" ? track : "", view === "fit" ? stage : "");
   const followed = personal.rows.filter(r => (facet !== "unread" || r.unread.length) &&
     match(...r.firm.terms, ...r.events.map(e => e.title)));
-  const network = ventureNetwork(allProfiles, query, time);
+  const network = ventureNetwork(allProfiles, view === "pool" ? "" : query, time);
   const preferences = venturePreferences(allProfiles, query, time);
   const linkage = ventureLinkage(allProfiles, query, time);
   const sourceView = view === "sources";
@@ -500,7 +500,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
     {view === "pool" && <RadarNotice now={time} events={peerEvents(peerDirectory(allProfiles, contacts, data.acquisitions, time),
       { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, adNews ?? watchNews, time)} />}
-    {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} now={time} />}
+    {view === "pool" && <CandidatePool contacts={contacts} pairs={network.pairs} facet={facet} onFacet={onFacet} now={time} />}
     {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} data={data} news={adNews ?? watchNews} dismissed={dismissed}
       now={time} facet={facet} onFacet={onFacet} />}
     {view === "project" && <ProjectMatcher key={facet} preset={facet} profiles={allProfiles} contacts={contacts} now={time} />}

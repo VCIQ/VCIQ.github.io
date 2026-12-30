@@ -44,6 +44,16 @@ export function priorityPeople(row: PoolRow) {
       a.person.name.localeCompare(b.person.name, "zh-CN"));
 }
 
+export function priorityReview(row: PoolRow, rivals: readonly string[] = []) {
+  const overlap = row.similar.length > 0 || row.coreDeals.some(d => !exited(d.role)) || row.paths.some(holding);
+  // A career reference need not be a deal by this firm. Flag for review
+  // without changing a stored tier or manufacturing an investment.
+  const resumeHit = row.team.find(p => p.experience && rivals.some(r =>
+    matchesPeer(peerNames(p.experience!.name), r)));
+  const review = overlap || !!resumeHit || !!row.exposure.length;
+  return { overlap, resumeHit, review };
+}
+
 export function priorityList(rows: readonly PoolRow[], entries: readonly Progress[], now: number, options: PriorityOptions = {}) {
   const half = ventureWindow(now, 180);
   const recent = ventureWindow(now, 90);
@@ -74,12 +84,7 @@ export function priorityList(rows: readonly PoolRow[], entries: readonly Progres
     const access = row.pitch ? (route?.kind === "BP 指引" ? 16 : 20) :
       row.team.some(p => p.workEmail) ? 12 : route ? 8 : 0;
     const personal = people[0]?.value ?? 0;
-    const overlap = row.similar.length > 0 || row.coreDeals.some(d => !exited(d.role)) || row.paths.some(holding);
-    // A career reference need not be a deal by this firm. Flag for review
-    // without changing a stored tier or manufacturing an investment.
-    const resumeHit = row.team.find(p => p.experience && options.rivals?.some(r =>
-      matchesPeer(peerNames(p.experience!.name), r)));
-    const review = overlap || !!resumeHit || !!row.exposure.length;
+    const { overlap, resumeHit, review } = priorityReview(row, options.rivals);
     const risk = overlap ? 20 : resumeHit ? 12 : review ? 5 : 0;
     const age = best && !year.includes(best.date) ? 6 : 0;
     const points = { match, preference, activity, funds, access, personal, risk, age };
