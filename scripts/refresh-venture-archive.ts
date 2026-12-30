@@ -7,6 +7,7 @@ import { parseReviewedRssFeed, reviewedRssItemToArticle } from "../lib/reviewed-
 import type { ArticlePayload, LiveIntelligenceEvent } from "../lib/use-articles";
 import { removed, tracks, ventureArchive, venturePublicFeed } from "../lib/venture-public-feed";
 import { mergeSources, type VentureArchive, type VentureBatch } from "../lib/venture-retention";
+import { retainPeerNews } from "../lib/venture-peer-retention";
 
 const paths = ["articles.json", "ranked-intelligence.json", "automatic-rss.json", "reviewed-rss.json"]
   .map(file => "public/data/" + file);
@@ -49,6 +50,8 @@ if (!/^\d{4}-\d\d-\d\d$/u.test(scan.checked) || !Array.isArray(scan.items) || !s
 }
 const { history, latest } = collectChanges();
 const archive: VentureArchive = {
+  peerScans: scan.peerScans ?? [],
+  peerItems: retainPeerNews(ventureArchive.peerItems ?? [], scan.peerItems ?? [], history, scan.checked, removed),
   funds: ventureArchive.funds ?? [],
   version: 1, checkpoint: latest, checked: scan.checked, sources: scan.sources,
   items: mergeSources(ventureArchive.items, scan.items, scan.checked, removed), investments: ventureArchive.investments,
@@ -65,6 +68,7 @@ if (process.argv.includes("--write")) {
   writeFileSync("config/venture_archive.json", content);
   console.log({ funds: archive.funds.length, events: archive.investments.length, sources: archive.items.length, replayed: history.length });
   console.table(scan.sources);
+  console.table(scan.peerScans ?? []);
 } else {
   process.stdout.write(content);
 }

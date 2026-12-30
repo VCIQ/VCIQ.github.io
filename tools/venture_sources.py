@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from threading import Semaphore
 from urllib.parse import urlsplit
 
-from . import venture_calls, venture_funds, venture_official, venture_wechat
+from . import venture_calls, venture_funds, venture_official, venture_peer_sources, venture_wechat
 
 FLASH = "https://www.chinaventure.com.cn/flash/list.html"
 RSS_POOL = Semaphore(2)
@@ -102,10 +102,15 @@ def scan():
         ("official", venture_official), ("wechat", venture_wechat), ("call", venture_calls), ("media", venture_funds)
     ) for name, root in module.SOURCES.items()]
     jobs.append(("media", "投中网", FLASH, _flash))
+    peers = [("official", name, root, venture_peer_sources.collect)
+             for name, root in venture_peer_sources.SOURCES.items()]
     with ThreadPoolExecutor(max_workers=5) as pool:
-        results = list(pool.map(_read, jobs))
+        batches = list(pool.map(_read, jobs + peers))
+    results, company = batches[:len(jobs)], batches[len(jobs):]
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     return dict(checked=today, sources=[s for _, s in results],
+                peerScans=[s for _, s in company],
+                peerItems=[row for rows, _ in company for row in rows if row["date"] <= today],
                 items=[row for rows, _ in results for row in rows if row["date"] <= today])
 
 

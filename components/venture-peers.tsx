@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useContext, useMemo, useState } from "react";
-import type { VentureAcquisition } from "@/lib/venture-acquisitions";
+import { useContext, useMemo, useRef, useState } from "react";
+import type { VentureDirectory } from "@/lib/venture-directory";
+import type { LiveIntelligenceEvent } from "@/lib/use-articles";
+import { byCompany, dossiers, factLabels } from "@/lib/venture-intel";
+import { peerEvents } from "@/lib/venture-peer-events";
+import { Portrait, Signals } from "./venture-intel";
+import { Matrix } from "./venture-matrix";
 import { projectRoles, type VentureContact } from "@/lib/venture-contacts";
 import type { FitRow } from "@/lib/venture-fit";
 import { matchesPeer, peerAreas, peerDirectory, peerSearch, type Peer } from "@/lib/venture-peers";
@@ -28,6 +33,12 @@ function Compare({ rows, remove }: { rows: Peer[]; remove: (p: Peer) => void }) 
           <tr key={key}><th scope="row">{label}</th>{rows.map(p => <td key={p.name}>
             {p.areas.some(a => a === key) ? <strong>有依据</strong> : "未标注"}</td>)}</tr>)}
         <tr><th scope="row">主要用途</th>{rows.map(p => <td key={p.name}>{p.detail}</td>)}</tr>
+        {rows.some(p => byCompany.has(p.name)) && (["customer", "model", "pricing", "technology", "team", "proof"] as const).map(k =>
+          <tr key={k}><th scope="row">{factLabels[k]}</th>{rows.map(p => {
+            const doc = byCompany.get(p.name);
+            return <td key={p.name}>{doc ? <>{doc.facts[k][0]} {doc.facts[k].slice(1).map(i =>
+              <a key={i} href={doc.sources[Number(i) - 1].url} target="_blank" rel="noopener noreferrer">[{i}] </a>)}</> : "暂未核对"}</td>;
+          })}</tr>)}
         <tr><th scope="row">投资方</th>{rows.map(p => <td key={p.name}>{p.firms.join("、") || "暂未收录"}</td>)}</tr>
         <tr><th scope="row">关联人物</th>{rows.map(p => <td key={p.name}>{p.people.map(c => c.name).join("、") || "暂未收录"}</td>)}</tr>
       </tbody>
@@ -36,8 +47,8 @@ function Compare({ rows, remove }: { rows: Peer[]; remove: (p: Peer) => void }) 
   </div>;
 }
 
-function PeerCard({ row: p, compared, full, toggle }: {
-  row: Peer; compared: boolean; full: boolean; toggle: () => void;
+function PeerCard({ row: p, compared, full, toggle, open }: {
+  row: Peer; compared: boolean; full: boolean; toggle: () => void; open: (name: string) => void;
 }) {
   const { state, write, available } = useContext(PoolContext)!;
   const marked = selected(p, state.rivals);
@@ -76,6 +87,7 @@ function PeerCard({ row: p, compared, full, toggle }: {
       </div>)}
     </details>}
     <div className={styles.actions}>
+      {byCompany.has(p.name) && <button type="button" className={styles.inline} onClick={() => open(p.name)}>深度画像 →</button>}
       <button className={styles.inline} type="button" disabled={!compared && full} aria-pressed={compared}
         onClick={toggle}>{compared ? "取消对比" : "加入对比"}</button>
       <button className={styles.inline} type="button" disabled={!available} aria-pressed={marked} onClick={mark}>
@@ -85,12 +97,25 @@ function PeerCard({ row: p, compared, full, toggle }: {
   </article>;
 }
 
-export function PeerPanel({ profiles, contacts, acquisitions, now, facet, onFacet }: {
-  profiles: FitRow["firm"][]; contacts: VentureContact[]; acquisitions: VentureAcquisition[];
+export function PeerPanel({ profiles, contacts, data, news, dismissed, now, facet, onFacet }: {
+  profiles: FitRow["firm"][]; contacts: VentureContact[]; data: VentureDirectory;
+  news: readonly LiveIntelligenceEvent[]; dismissed?: readonly string[];
   now: number; facet: string; onFacet: (id: string) => void;
 }) {
   const { state } = useContext(PoolContext)!;
+  const { acquisitions } = data;
   const all = useMemo(() => peerDirectory(profiles, contacts, acquisitions, now), [profiles, contacts, acquisitions, now]);
+  const [name, setName] = useState(dossiers[0].name);
+  const panel = useRef<HTMLElement>(null);
+  const mode = ["profiles", "signals", "matrix"].includes(facet) ? facet : "";
+  const events = useMemo(() => mode === "profiles" || mode === "signals" ?
+    peerEvents(all, { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, news, now)
+    : [], [all, data, news, now, mode, dismissed]);
+  function change(mode: string) {
+    onFacet(mode);
+    panel.current?.scrollIntoView({ block: "start" });
+  }
+  function open(id: string) { setName(id); if (mode !== "profiles") change("profiles"); }
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("");
   const [scope, setScope] = useState("");
@@ -101,14 +126,22 @@ export function PeerPanel({ profiles, contacts, acquisitions, now, facet, onFace
   const marked = all.filter(p => selected(p, state.rivals));
   const filtered = all.filter(p => (!region || p.region === region) && peerSearch(p, query) &&
     (!scope || (scope === "mine" ? marked.includes(p) : scope === "funded" ? p.rounds.length :
+      scope === "core" ? byCompany.has(p.name) :
       scope === "combo" ? p.areas.includes("buying") && p.areas.includes("agent") : p.kind === scope)));
   const rows = filtered.filter(p => !active || p.areas.some(a => a === active));
   function toggle(p: Peer) {
     setPicks(list => list.includes(p.name) ? list.filter(n => n !== p.name) : list.length < 3 ? [...list, p.name] : list);
   }
   function reset() { setRegion(""); setQuery(""); setScope(""); setLimit(12); onFacet(""); }
-  return <section className={styles.matcher} aria-label="AI4广告竞品库">
+  return <section ref={panel} className={styles.matcher} aria-label="AI4广告竞品库">
     <h2>{state.name && state.name + " · "}AI4广告竞品库</h2>
+    <div className={styles.subnav} role="group" aria-label="竞品研究">
+      {[["", "企业与产品"], ["profiles", "深度画像 " + dossiers.length], ["signals", "竞品动态"], ["matrix", "差异化分析"]].map(([id, title]) =>
+        <button type="button" key={id} onClick={() => change(id)} aria-pressed={mode === id}>{title}</button>)}
+    </div>
+    {mode === "profiles" ? <Portrait name={name} peers={all} open={open} events={events} next={change} /> :
+      mode === "signals" ? <Signals data={data} events={events} open={open} now={now} /> :
+      mode === "matrix" ? <Matrix project={state.name} initial={name} open={open} /> : <>
     <p>{all.length} 个企业或品牌条目 · {all.filter(p => p.rounds.length).length} 家有融资记录 ·
       {" "}{new Set(all.flatMap(p => p.firms)).size} 家已披露投资方。地区按产品业务归类，多项能力可重叠。</p>
     <div className={styles.reminder}>
@@ -128,7 +161,8 @@ export function PeerPanel({ profiles, contacts, acquisitions, now, facet, onFace
         <option value="">全部地区</option><option>国内</option><option>海外</option>
       </select>
       <select aria-label="竞品范围" value={scope} onChange={e => { setScope(e.target.value); setLimit(12); }}>
-        <option value="">全部条目</option><option value="combo">投放与智能体兼有</option><option value="mine">我指定的竞品</option>
+        <option value="">全部条目</option><option value="core">有深度画像</option>
+        <option value="combo">投放与智能体兼有</option><option value="mine">我指定的竞品</option>
         <option value="funded">有已核对融资</option><option>工具商</option><option>平台</option><option>服务商</option><option>控股与收购</option>
       </select>
       <button type="button" onClick={reset}>清空筛选</button><span role="status">{rows.length} 条</span>
@@ -137,7 +171,7 @@ export function PeerPanel({ profiles, contacts, acquisitions, now, facet, onFace
       <strong>产品对比 {chosen.length}/3</strong>
       {!chosen.length && buyingExamples.every(name => all.some(p => p.name === name)) &&
         <button type="button" className={styles.inline} onClick={() => setPicks(buyingExamples)}>
-          对比国内投放产品 · GrowthGPT、深演智能、易点天下
+          对比国内投放产品 · Halo（原 GrowthGPT）、深演智能、易点天下
         </button>}
       {chosen.map(p => <button type="button" key={p.name} onClick={() => toggle(p)} className={styles.inline}
         aria-label={"取消选择 · " + p.name}>{p.name} ×</button>)}
@@ -148,9 +182,10 @@ export function PeerPanel({ profiles, contacts, acquisitions, now, facet, onFace
     {!rows.length && <p>当前条件下没有记录，可清空筛选再查。</p>}
     <div className={styles.grid}>
       {rows.slice(0, limit).map(p => <PeerCard key={p.name} row={p} compared={picks.includes(p.name)}
-        full={chosen.length === 3} toggle={() => toggle(p)} />)}
+        full={chosen.length === 3} toggle={() => toggle(p)} open={open} />)}
     </div>
     {rows.length > limit && <button type="button" className={styles.more} onClick={() => setLimit(n => n + 12)}>
       继续查看 · 还有 {rows.length - limit} 条</button>}
+    </>}
   </section>;
 }

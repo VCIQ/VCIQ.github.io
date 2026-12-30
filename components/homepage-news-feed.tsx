@@ -644,7 +644,7 @@ export function HomepageNewsFeed({
     !isHomepageEventDismissed(item, preferences)) : [], [venture, articleBase, ventureSignals, preferences]);
   // Product releases usually lack a funding signal. Preserve the site's
   // trust and dismissal rules, without widening the institution watch feed.
-  const adNews = useMemo(() => venture && ventureView === "adwatch" ? articleBase.filter(item =>
+  const adNews = useMemo(() => venture && (ventureView === "adwatch" || ventureView === "peers") ? articleBase.filter(item =>
     item.qualityStatus !== "低可信" && !isHomepageEventDismissed(item, preferences)) : [],
   [venture, ventureView, articleBase, preferences]);
 
@@ -970,7 +970,7 @@ export function HomepageNewsFeed({
       </div>
 
       {venture && (ventureResource
-        ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
+        ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView} dismissed={preferences.dismissedEventIds}
             nowMs={clockMs ?? Date.parse(archiveGeneratedAt)}
             key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} adNews={adNews} signals={ventureSignals}
             facet={ventureFacet} onFacet={facet => updateReader({ facet })}

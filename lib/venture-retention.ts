@@ -11,10 +11,13 @@ import { extractVentureInvestments, investmentKey, projectValid, type ExtractedI
 
 export type VentureSource = {
   kind: "official" | "wechat" | "media" | "call";
+  evidenceId?: string; eventKey?: string;
   title: string; publisher: string; date: string; url: string; deadline?: string; roles?: string;
 };
 export type VentureBatch = {
   checked: string;
+  peerItems?: VentureSource[];
+  peerScans?: { publisher: string; count: number; ok: boolean }[];
   sources: { channel: VentureSource["kind"]; publisher: string; count: number; ok: boolean }[];
   items: VentureSource[];
 };
@@ -42,13 +45,15 @@ export function mergeSources(old: VentureSource[], incoming: VentureSource[], da
   removed: ReturnType<typeof withdrawals>) {
   const result = new Map<string, VentureSource>();
   for (const row of [...old, ...incoming]) {
-    if (!date(row.date) || row.date > day || !row.url.startsWith("https://") || removed(row.url) ||
+    if (!date(row.date) || row.date > day || !row.url.startsWith("https://") || removed(row.url, row.evidenceId) ||
       !row.publisher.trim() || row.title.length > 240 || !["official", "wechat", "media", "call"].includes(row.kind) ||
       (row.kind === "wechat" && classifyWeChatArticleUrl(row.url) !== "durable")) continue;
     if (!assessHomepagePublication({ title: row.title, summary: "", type: "公司动态", source: { url: row.url } }).admitted) continue;
     const key = homepageMaterialUrl(row.url);
     const prior = result.get(key);
     const item: VentureSource = { kind: row.kind, title: row.title, date: row.date, url: row.url, publisher: row.publisher };
+    if (row.kind === "media" && row.evidenceId) item.evidenceId = row.evidenceId;
+    if (row.kind === "media" && row.eventKey) item.eventKey = row.eventKey;
     if (row.kind === "media" && row.roles && row.roles.length <= 80) item.roles = row.roles;
     const deadline = row.deadline ?? (prior?.title === row.title ? prior.deadline : undefined);
     if (item.kind === "call" && deadline && /^\d{4}-\d\d-\d\d(?: (?:[01]\d|2[0-3]):[0-5]\d)?$/u.test(deadline)

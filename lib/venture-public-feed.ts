@@ -40,6 +40,9 @@ export function venturePublicFeed(archive = ventureArchive, replay: LiveIntellig
     return item ? [applyArticleMetadataReview(item)] : [];
   });
   data.sourceArchive = mergeSources([], archive.items, archive.checked, removed);
+  // Company announcements are kept separate from investment and fund extraction.
+  data.peerItems = mergeSources([], archive.peerItems ?? [], archive.checked, removed);
+  data.peerScans = archive.peerScans ?? [];
   data.lastScan = archive.checked;
   data.scanTotal = archive.sources.length;
   data.scanOK = archive.sources.filter(s => s.ok).length;

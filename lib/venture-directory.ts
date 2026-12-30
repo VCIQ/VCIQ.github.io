@@ -115,6 +115,8 @@ export function ventureDirectory() {
     fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],
+    peerItems: [] as VentureSource[],
+    peerScans: [] as { publisher: string; count: number; ok: boolean }[],
     lastScan: "",
     scanTotal: 0, scanOK: 0,
     reviewedAt: investorResearchReviewedAt,

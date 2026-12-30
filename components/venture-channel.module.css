@@ -147,7 +147,36 @@
   .filters label { flex-wrap: wrap; }
 }
 
-.matcher { margin: 18px 0; }
+.matcher { margin: 18px 0; scroll-margin-top: 82px; overflow-wrap: anywhere; }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px 24px; border-bottom: 1px solid var(--border); margin: 4px 0 18px; }
+.subnav button {
+  font: inherit; font-weight: 600; background: transparent; color: var(--muted); padding: 10px 0;
+  border: none; border-bottom: 2px solid transparent; cursor: pointer;
+}
+.subnav button[aria-pressed="true"] { color: var(--green); border-color: currentColor; }
+.portrait { padding: 18px; border: 1px solid var(--border); background: var(--surface-2); }
+.portrait h3 { margin: 6px 0 18px; font: 600 21px/1.45 "Noto Serif SC", "Songti SC", serif; }
+.intelFacts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 28px; }
+.intelFacts > div { border-top: 1px solid var(--border); padding-top: 12px; }
+.intelFacts strong, .judgment strong { color: var(--green); }
+.intelFacts p, .judgment p { margin: 5px 0; color: inherit; line-height: 1.85; }
+.judgment { border-left: 3px solid var(--green); padding: 10px 16px; background: var(--surface); margin: 16px 0; }
+.judgment p { margin-bottom: 12px; }
+.portrait details small { padding-top: 6px; }
+.signal { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; line-height: 1.75; }
+.signal button { margin-right: 12px; }
+.scan { margin: 12px 0 18px; line-height: 1.8; }
+.peerCompare table.matrix { min-width: 820px; }
+.matrix .inline { white-space: normal; overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+.importer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--green); font-weight: 600; max-width: 100%; }
+.importer input { max-width: 220px; }
+@media (max-width: 680px) {
+  .intelFacts { grid-template-columns: minmax(0,1fr); }
+  .subnav { gap: 6px 12px; }
+  .subnav button { font-size: 12px; }
+  .portrait { padding: 12px; }
+  .portrait h3 { font-size: 18px; }
+}
 .matcher h2 { font: 600 21px/1.5 "Noto Serif SC", "Songti SC", serif; margin: 0 0 6px; }
 .matcher form { padding: 16px; border: 1px solid var(--border); background: var(--surface-2); }
 .pitch, .projectControls label { display: grid; gap: 7px; font-weight: 600; min-width: 0; }
