@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { createContext, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
+import type { ventureActivity } from "@/lib/venture-activity";
 import type { VentureContact } from "@/lib/venture-contacts";
 import { PIPELINE_KEY, parsePipeline, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
 import styles from "./venture-channel.module.css";
@@ -73,7 +75,11 @@ export function PipelineNotice({ now, open }: { now: number; open: boolean }) {
   </>;
 }
 
-function PipelineCard({ entry, when, contacts }: { entry: Entry; when: Due; contacts: VentureContact[] }) {
+type PublicFirm = Pick<ReturnType<typeof ventureActivity>["profiles"][number], "name" | "disclosures">;
+
+function PipelineCard({ entry, when, contacts, firm }: {
+  entry: Entry; when: Due; contacts: VentureContact[]; firm?: PublicFirm;
+}) {
   const store = useContext(PipelineContext)!;
   const [draft, setDraft] = useState<Entry | null>(null);
   const [removing, setRemoving] = useState<number | null>(null);
@@ -113,6 +119,10 @@ function PipelineCard({ entry, when, contacts }: { entry: Entry; when: Due; cont
           <button type="button" className={styles.inline} onClick={() => setRemoving(null)}>保留</button>
         </> : <>
           <button type="button" className={styles.inline} onClick={() => setDraft(entry)}>编辑跟进</button>
+          {firm && <Link prefetch={false}
+            href={"/?channel=venture&view=directory&q=" + encodeURIComponent(firm.name)}>机构画像</Link>}
+          {firm?.disclosures.some(d => d.kind === "investment" && !d.automatic) && <Link prefetch={false}
+            href={"/?channel=venture&view=investments&facet=verified&q=" + encodeURIComponent(firm.name)}>投资披露</Link>}
           <button type="button" className={styles.inline} onClick={() => setRemoving(entry.updated)}>移出清单</button>
         </>}
       </div>
@@ -120,8 +130,8 @@ function PipelineCard({ entry, when, contacts }: { entry: Entry; when: Due; cont
   </article>;
 }
 
-export function PipelinePanel({ now, contacts, onView }: {
-  now: number; contacts: VentureContact[]; onView: (view: string) => void;
+export function PipelinePanel({ now, contacts, firms, onView }: {
+  now: number; contacts: VentureContact[]; firms: ReadonlyMap<string, PublicFirm>; onView: (view: string) => void;
 }) {
   const { entries, available } = useContext(PipelineContext)!;
   const [query, setQuery] = useState("");
@@ -153,7 +163,7 @@ export function PipelinePanel({ now, contacts, onView }: {
       </div>
       {!matched.length && <p>没有符合条件的记录。</p>}
       <div className={styles.grid}>{matched.map(({ entry, when }) =>
-        <PipelineCard key={entry.name} entry={entry} when={when}
+        <PipelineCard key={entry.name} entry={entry} when={when} firm={firms.get(entry.name)}
           contacts={contacts.filter(p => p.firm === entry.name && p.kind !== "author")} />)}</div>
     </>}
   </section>;

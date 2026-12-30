@@ -9,7 +9,8 @@ import { Follow } from "./venture-personal";
 import { PipelineButton } from "./venture-pipeline";
 import styles from "./venture-channel.module.css";
 
-const examples = ["AI4广告，天使轮", "AI 制药，种子轮", "硅光芯片，A 轮", "灵巧手，C3 轮", "视觉脑机接口，C+ 轮"];
+const examples = ["AI4广告，天使轮", "自动投放优化，天使+轮", "AI 对话广告，A 轮", "广告效果测量，A 轮",
+  "AI 制药，种子轮", "硅光芯片，A 轮", "灵巧手，C3 轮", "视觉脑机接口，C+ 轮"];
 const empty: ProjectInput = { brief: "", track: "", round: "" };
 const reader = (view: string, name: string) =>
   "/?channel=venture&view=" + view + "&q=" + encodeURIComponent(name);
@@ -30,6 +31,7 @@ function Candidate({ firm, contacts, goal, row, sectors }: {
     key={JSON.stringify([c.deal.title, c.deal.round, c.deal.url])}>
     <small>{[c.deal.date, c.deal.sector, c.deal.round, c.deal.role].filter(Boolean).join(" · ")}</small>
     <a href={c.deal.url} target="_blank" rel="noopener noreferrer">{c.deal.title} ↗</a>
+    {c.deal.note && <p>{c.deal.note}</p>}
     <small>{c.deal.publisher}{c.deal.roundAmount && " · 整轮融资 " + c.deal.roundAmount}</small>
   </div>;
   return <article>
@@ -88,6 +90,8 @@ function Candidates({ result, contacts }: { result: ProjectResult; contacts: Ven
       依次优先考虑细分方向、赛道交集、相同轮次、近期项目数和领投记录。{otherPhase > 0 &&
         "另有 " + otherPhase + " 家方向相近，因阶段不同或不明已排除。"}机构过去的投资不代表本轮投资意愿。</small>
     {filter === "profiles" && <p>仅按机构方向列为备选。这里没有相应的投资案例，无法据此确认融资轮次偏好。</p>}
+    {filter === "detail" && goal.round && !result.precise.length && close.length > 0 &&
+      <p role="status">暂未找到同方向的{goal.round}案例。以下机构投过同一阶段的其他轮次。</p>}
     {filter === "deals" && goal.labels.length > 0 && !close.length && rows.length > 0 &&
       <p role="status">没有同细分方向的案例。下方机构只在大类赛道有交集。</p>}
     {!size && <p role="status">{filter === "profiles" ? "暂无仅凭画像匹配的机构。" :

@@ -5,6 +5,7 @@ import type { LiveIntelligenceEvent } from "./use-articles";
 import type { VentureDirectory } from "./venture-directory";
 import type { FundLead } from "./venture-fundraising";
 import type { VentureDisclosure } from "./venture-disclosures";
+import { marketingSearch } from "./venture-marketing";
 
 type Entry = VentureDirectory["directory"][number];
 type Research = VentureDirectory["research"][number];
@@ -43,6 +44,8 @@ function fundLabel(title: string) {
 export function ventureActivity(data: VentureDirectory, news: readonly LiveIntelligenceEvent[],
   signals: ReadonlyMap<string, VentureSignal>, query: string, includeAuto = false) {
   const key = fold(query);
+  const topic = marketingSearch(key);
+  const matchingNames = new Set<string>();
   const matches = (...terms: (string | null | undefined)[]) => !key || fold(terms.join(" ")).includes(key);
   const research = new Map(data.research.map(row => [row.id, row]));
   const researchKey = (row: Entry) => row.researchId ??
@@ -90,7 +93,10 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
     const party = key ? members.find(member => member.aliases.some(alias => fold(alias).includes(key))) : undefined;
     const label = d.kind === "fund" ? d.stage :
       d.coInvestors?.find(([name]) => name === party?.name)?.[1] ?? d.role;
-    if (!matches(...members.flatMap(p => p.terms), d.title, d.publisher, label, d.note,
+    if (topic) {
+      if (!topic(d, members.flatMap(p => p.aliases))) continue;
+      for (const member of members) matchingNames.add(member.name);
+    } else if (!matches(...members.flatMap(p => p.terms), d.title, d.publisher, label, d.note,
       ...(d.kind === "investment" ? [d.round, d.roundAmount, d.investorAmount, d.sector] : [d.amount]))) continue;
     cards.push({ kind: d.kind, date: d.date, title: d.title, names: members.map(p => p.name),
       publisher: d.publisher, url: d.url, label, disclosure: d });
@@ -162,7 +168,7 @@ export function ventureActivity(data: VentureDirectory, news: readonly LiveIntel
   }
   cards.sort(latest);
   for (const firm of profiles) firm.reports.sort(latest);
-  const directory = profiles.filter(p => matches(...p.terms,
+  const directory = profiles.filter(p => topic ? matchingNames.has(p.name) : matches(...p.terms,
     ...p.disclosures.flatMap(d => [d.title, ...(d.kind === "investment" ? [d.round, d.sector] : [d.stage])]),
     ...p.reports.map(r => r.title), ...(p.record?.events.flatMap(e => [e.project, ...e.speakers]) ?? []),
   )).sort((a, b) => {
