@@ -1,17 +1,20 @@
 import type { VentureContact } from "@/lib/venture-contacts";
 import { checkedAt, outreachFor } from "@/lib/venture-outreach";
+import { InvestmentAlert } from "./venture-alerts";
 import styles from "./venture-channel.module.css";
 
-export function OfficialRoute({ firm }: { firm: string }) {
+export function OfficialRoute({ firm, compact = false }: { firm: string; compact?: boolean }) {
   const route = outreachFor(firm);
-  if (!route) return null;
-  return <div className={styles.route}>
+  return <>
+    <InvestmentAlert firm={firm} compact={compact} />
+    {route && <div className={styles.route}>
     <strong>{route.kind}</strong>
     {route.email && <a href={"mailto:" + route.email}>{route.email}</a>}
     <a href={route.url} target="_blank" rel="noopener noreferrer" title={"核对日期 " + checkedAt}>
       {route.email ? "官网依据" : "官网入口"} ↗</a>
     {route.note && <small>{route.note}</small>}
-  </div>;
+    </div>}
+  </>;
 }
 
 export function PersonEvidence({ person }: { person: VentureContact }) {

@@ -51,6 +51,8 @@ export function findContacts(contacts: readonly VentureContact[], query: string,
   const words = fold(query).split(/\s+/u).filter(Boolean);
   return contacts.filter(p => {
     if (facet === "case" && !p.project) return false;
+    if (facet === "cn-tech" && (p.profile.region !== "中国" || p.kind === "author" ||
+      !p.sectors.some(s => /AI\s*(?:应用|智能体)|企业级\s*AI|企业服务|企业软件|广告|营销|人工智能应用|SaaS/iu.test(s)))) return false;
     if (facet === "email" && !p.workEmail) return false;
     if (facet === "focus" && !p.sectors.length) return false;
     if (facet === "evidence" && !p.mentions.length) return false;

@@ -5,6 +5,8 @@ import { createContext, useContext, useId, useMemo, useState, useSyncExternalSto
 import type { ventureActivity } from "@/lib/venture-activity";
 import type { VentureContact } from "@/lib/venture-contacts";
 import { OfficialRoute } from "./venture-outreach";
+import { PoolContext } from "./venture-alerts";
+import { tiers } from "@/lib/venture-pool";
 import { PIPELINE_KEY, parsePipeline, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
 import styles from "./venture-channel.module.css";
 
@@ -86,10 +88,13 @@ function PipelineCard({ entry, when, contacts, firm }: {
   const [removing, setRemoving] = useState<number | null>(null);
   const list = useId();
   const name = entry.name;
+  const rank = useContext(PoolContext)?.byFirm.get(name);
   return <article>
     <small><strong>{entry.step}</strong> · <span className={when === "overdue" ? styles.urgent : undefined}>
       {labels[when]}</span></small>
     <h3>{name}</h3>
+    {rank && <Link prefetch={false} href="/?channel=venture&view=pool">广告候选池 · {rank.level} · {tiers[rank.level]} →</Link>}
+    {firm && <OfficialRoute firm={firm.name} />}
     {draft ? <form autoComplete="off" className={styles.editor} onSubmit={event => {
       event.preventDefault();
       if (store.write(name, draft.updated, draft)) setDraft(null);
@@ -113,7 +118,6 @@ function PipelineCard({ entry, when, contacts, firm }: {
       {entry.contact && <p>联系人 · {entry.contact}</p>}
       {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
       {entry.notes && <p className={styles.notes}>{entry.notes}</p>}
-      {firm && <OfficialRoute firm={firm.name} />}
       <div className={styles.actions}>
         {removing !== null ? <>
           <small>同时删除联系人、时间和备注？</small>
@@ -145,6 +149,7 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
     <h2>融资对接清单</h2>
     <p>仅保存在当前浏览器。清除站点数据会删除清单。按北京时间在创投频道提醒，已完成和不再跟进的记录停止提醒。</p>
     <div className={styles.filters}>
+      <button type="button" onClick={() => onView("pool")}>查看分级与竞品预警</button>
       <button type="button" onClick={() => onView("project")}>从项目匹配添加</button>
       <button type="button" onClick={() => onView("contacts")}>从投资人画像添加</button>
       <button type="button" onClick={() => onView("directory")}>从机构画像添加</button>

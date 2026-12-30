@@ -21,6 +21,8 @@ export const expandedContacts: ContactSource[] = [
   {
     firm: "金沙江创投", name: "朱啸虎", role: "主管合伙人",
     sectors: ["互联网", "无线", "新媒体"],
+    project: { name: "AhaCreator", relation: "联想创投披露其多轮加注",
+      url: "https://cj.sina.com.cn/articles/view/5229323498/137b124ea0190170m0" },
     url: "https://gsrventureschina.com/details/allen-zhu", workEmail: "allen@gsrventures.com",
   },
   {
@@ -207,31 +209,37 @@ export const expandedContacts: ContactSource[] = [
     firm: "源码资本", name: "常凯斯", role: "投资人（职级未披露）",
     sectors: ["消费", "科技"],
     url: "https://sourcecodecap.com/changkaisi/",
+    workEmail: "ks@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "韩光", role: "投资人（职级未披露）",
     sectors: ["消费"],
     url: "https://sourcecodecap.com/hanguang/",
+    workEmail: "hg@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "王菂", role: "投资人（职级未披露）",
     sectors: ["智能制造", "清洁能源", "科技"],
     url: "https://sourcecodecap.com/wang/",
+    workEmail: "wangdi@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "王星石", role: "投资人（职级未披露）",
     sectors: ["汽车出行", "房产", "电商"],
     url: "https://sourcecodecap.com/wangxingshi/",
+    workEmail: "xs@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "张洵", role: "投资人（职级未披露）",
     sectors: ["先进制造", "芯片", "半导体"],
     url: "https://sourcecodecap.com/zhangxun/",
+    workEmail: "zhangxun@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "曹毅", role: "创始合伙人",
     sectors: [],
     url: "https://sourcecodecap.com/caoyi/",
+    workEmail: "cy@sourcecodecap.com",
   },
   {
     firm: "源码资本", name: "张宏江", role: "投资合伙人",

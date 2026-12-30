@@ -174,6 +174,7 @@ export function ProjectMatcher({ profiles, contacts, now, preset = "" }: {
       </div>
     </form>
     <div className={styles.examples}>试用示例
+      <Link prefetch={false} href="/?channel=venture&view=pool">AI4广告候选池与竞品预警 →</Link>
       {examples.map(brief => <button type="button" className={styles.inline} key={brief}
         onClick={() => { const next = { ...empty, brief }; setDraft(next); setInput(next); }}>{brief}</button>)}
     </div>

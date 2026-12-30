@@ -1,5 +1,6 @@
 import { expandedContacts } from "./venture-contact-expansion";
 import { adInvestors } from "./venture-ad-investors";
+import { domesticInvestors } from "./venture-domestic-investors";
 import { acquisitions } from "./venture-acquisitions";
 import { contactSources } from "./venture-contact-sources";
 import type { VentureSource } from "./venture-retention";
@@ -109,7 +110,7 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
-    contactSources: [...contactSources, ...expandedContacts, ...adInvestors],
+    contactSources: [...contactSources, ...expandedContacts, ...adInvestors, ...domesticInvestors],
     fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],

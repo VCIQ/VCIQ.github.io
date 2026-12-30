@@ -18,8 +18,8 @@ export function ContactCard({ person }: { person: VentureContact }) {
     <small><Link prefetch={false} href={reader("directory", firm)}>{firm} →</Link></small>
     <h3><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a></h3>
     <p>{role}</p>
-    <PersonEvidence person={person} />
     <OfficialRoute firm={firm} />
+    <PersonEvidence person={person} />
     <div className={styles.close}>
       {sectors.length ? <><small>个人公开方向</small><strong>{sectors.join(" · ")}</strong></> :
         <small>资料未列明个人投资方向</small>}
