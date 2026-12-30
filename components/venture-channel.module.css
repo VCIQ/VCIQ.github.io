@@ -342,3 +342,35 @@
 @media (max-width: 680px) {
   .dealInvestors summary, .dealInvestors .inline { min-height: 40px; }
 }
+
+.subnav > a { align-self: center; padding: 8px 0; }
+.priorityStats {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 13px 16px; color: var(--muted);
+  background: var(--surface-2); border-left: 3px solid var(--green); font-variant-numeric: tabular-nums;
+}
+.priorityStats strong, .pick .position, .pick .score { color: var(--green); }
+.pick { border-top: 1px solid var(--border); }
+.pick:last-child { border-bottom: 1px solid var(--border); }
+.pick > summary {
+  display: grid; grid-template-columns: 28px 1.2fr 1.7fr 1.1fr 1.25fr 48px 14px;
+  align-items: center; gap: 10px; padding: 14px 8px; line-height: 1.5; color: inherit;
+  font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.pick > summary::-webkit-details-marker { display: none; }
+.pick > summary::after { content: "＋"; color: var(--green); font-weight: 700; }
+.pick[open] > summary::after { content: "−"; }
+.pick[open], .pick > summary:hover { background: var(--surface-2); }
+.pick > summary > span { min-width: 0; }
+.pick > summary small { margin-top: 3px; }
+.pick .score { text-align: right; white-space: nowrap; }
+.pick .position { font-size: 15px; font-weight: 700; }
+.breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; padding: 12px 22px 22px 46px; }
+.breakdown > div { min-width: 0; line-height: 1.7; }
+@media (max-width: 740px) {
+  .pick > summary { grid-template-columns: 23px minmax(0, 1fr) 47px 14px; gap: 6px; }
+  .pick > summary > span:nth-child(n+3) { grid-column: 2 / -1; }
+  .pick > summary > span:nth-child(n+3) small { display: inline; margin-left: 7px; }
+  .pick .score { grid-column: 3; grid-row: 1; }
+  .pick > summary::after { grid-column: 4; grid-row: 1; }
+  .breakdown { grid-template-columns: 1fr; padding: 8px 14px 16px; }
+}

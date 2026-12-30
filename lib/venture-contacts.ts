@@ -12,6 +12,9 @@ export type ContactSource = {
   workEmail?: string;
   focusSource?: string;
   project?: { name: string; relation: string; url: string; evidence: keyof typeof projectRoles };
+  // A biography can establish individual experience without establishing a
+  // dated transaction by the current employer.
+  experience?: ContactSource["project"];
 };
 export type VentureContact = ContactSource & {
   topics: string[]; mentions: NonNullable<Firm["record"]>["events"];
@@ -19,6 +22,22 @@ export type VentureContact = ContactSource & {
 };
 
 const fold = (s: string) => s.normalize("NFKC").toLowerCase().trim();
+export const handled = (p: ContactSource) => p.project?.evidence === "lead" || p.experience?.evidence === "lead";
+export const investmentManager = (p: ContactSource) => /投资经理|投资总监|投资副总裁|投资董事|投资团队(?:资深)?总监|\b(?:investment manager|investment director|principal)\b/iu.test(p.role);
+export const decisionContact = (p: ContactSource) =>
+  handled(p) || [p.project, p.experience].some(d => d?.evidence === "portfolio") ||
+    investmentManager(p) || /投资负责人|首席投资官/u.test(p.role);
+
+export function withExperience(existing: ContactSource[], additions: ContactSource[]) {
+  const id = (p: ContactSource) => JSON.stringify([p.firm, fold(p.name)]);
+  const records = new Map(existing.map(p => [id(p), p]));
+  for (const entry of additions) {
+    const { project: experience, ...person } = entry;
+    const prev = records.get(id(person));
+    records.set(id(person), { ...prev, ...person, experience });
+  }
+  return [...records.values()];
+}
 function roleKind(role: string): VentureContact["kind"] {
   if (/合伙人|\bpartner\b/iu.test(role)) return "partner";
   if (/投资总监|投资团队(?:资深)?总监|执行董事|投资董事|投资负责人|董事总经理|\bdirector\b|\bprincipal\b/iu.test(role)) return "director";
@@ -55,20 +74,23 @@ export function investorContacts(profiles: readonly Firm[], sources: readonly Co
 export function findContacts(contacts: readonly VentureContact[], query: string, facet = "") {
   const words = fold(query).split(/\s+/u).filter(Boolean);
   const matches = contacts.filter(p => {
+    if (facet === "decision" && !decisionContact(p)) return false;
+    if (facet === "manager" && !investmentManager(p)) return false;
     if (facet === "case" && !p.project) return false;
     if (facet === "management" && !managementRole(p)) return false;
-    if (Object.hasOwn(projectRoles, facet) && facet !== p.project?.evidence) return false;
+    if (Object.hasOwn(projectRoles, facet) && facet !== p.project?.evidence && facet !== p.experience?.evidence) return false;
     if (facet === "cn-tech" && (p.profile.region !== "中国" || p.kind === "author" ||
       !p.sectors.some(s => /AI\s*(?:应用|智能体)|企业级\s*AI|企业服务|企业软件|广告|营销|人工智能应用|SaaS/iu.test(s)))) return false;
     if (facet === "email" && !p.workEmail) return false;
     if (facet === "focus" && !p.sectors.length) return false;
     if (facet === "evidence" && !p.mentions.length) return false;
     if (["partner", "director", "author"].includes(facet) && facet !== p.kind) return false;
-    const terms = fold([p.name, ...p.profile.aliases, p.role, ...p.sectors, ...p.topics, p.project?.name,
+    const terms = fold([p.name, p.firm, ...p.profile.aliases, p.role, ...p.sectors, ...p.topics, p.project?.name, p.experience?.name,
       ...p.mentions.map(m => m.project)].join(" "));
     return words.every(w => terms.includes(w));
   });
-  if (facet === "case") matches.sort((a, b) =>
-    Number(b.project?.evidence === "lead") - Number(a.project?.evidence === "lead"));
+  if (facet === "case" || facet === "decision" || facet === "manager" || facet === "lead") matches.sort((a, b) =>
+    Number(handled(b)) - Number(handled(a)) || Number(b.profile.region === "中国") - Number(a.profile.region === "中国") ||
+    Number(!!(b.project || b.experience)) - Number(!!(a.project || a.experience)));
   return matches;
 }

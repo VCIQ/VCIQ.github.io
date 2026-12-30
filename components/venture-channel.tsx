@@ -8,7 +8,7 @@ import type { VentureSignal } from "@/lib/homepage-venture-channel";
 import { followVentureLink } from "@/lib/venture-navigation";
 import { ventureActivity, type VentureCard } from "@/lib/venture-activity";
 import { isMarketing, marketingFacet, marketingView } from "@/lib/venture-marketing";
-import { findContacts, investorContacts, projectRoles } from "@/lib/venture-contacts";
+import { findContacts, handled, investorContacts, projectRoles } from "@/lib/venture-contacts";
 import { ventureWeekly } from "@/lib/venture-weekly";
 import { ProjectMatcher } from "./venture-project";
 import { AdWatch } from "./venture-adwatch";
@@ -370,8 +370,9 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const pairView = view === "co-investments";
   const recentView = view === "active";
   const activity = view === "investments" ? investments : view === "fundraising" ? fundraising : null;
-  const filters = contactView ? [["", "全部人物"], ["partner", "合伙人"], ["director", "投资总监与董事"],
-    ["management", "创始、管理合伙人及投资负责人"], ["focus", "有个人投资方向"], ["case", "有明确关联项目"],
+  const filters = contactView ? [["", "全部人物"], ["decision", "投资决策人穿透"], ["manager", "投资经理与总监"],
+    ["partner", "合伙人"], ["director", "投资总监与董事"],
+    ["management", "创始、管理合伙人及投资负责人"], ["focus", "有个人投资方向"], ["case", "有关联融资记录"],
     ...Object.entries(projectRoles), ["email", "公开工作邮箱"], ["cn-tech", "国内 AI 应用与企业服务"],
     ["evidence", "有署名或观点"], ["author", "仅署名或引述"]] :
     watching ? [["", "全部关注"], ["unread", "只看未读 · " + personal.unread + " 条"]] :
@@ -499,13 +500,18 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
     {view === "pool" && <RadarNotice now={time} events={peerEvents(peerDirectory(allProfiles, contacts, data.acquisitions, time),
       { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, adNews ?? watchNews, time)} />}
-    {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} />}
+    {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} now={time} />}
     {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} data={data} news={adNews ?? watchNews} dismissed={dismissed}
       now={time} facet={facet} onFacet={onFacet} />}
     {view === "project" && <ProjectMatcher key={facet} preset={facet} profiles={allProfiles} contacts={contacts} now={time} />}
     {view === "adwatch" && <AdWatch data={data} news={adNews ?? watchNews} now={time} facet={facet} onFacet={onFacet} />}
     {view === "weekly" && <WeeklyPanel key={week.period} week={week} onFacet={onFacet} onView={onView} />}
     {contactView && <p>按机构、人名、项目、职务或方向搜索。管理职务只反映公开履历。“明确经办或出手”需有个人参与投资的披露，不能据此认定最终决策权。董事会、官网列名与发言单独标注，职务以原文日期为准。</p>}
+    {contactView && ["decision", "manager", "lead"].includes(selected) && <div className={styles.reminder}>
+      <strong>明确经办或出手 {visibleContacts.filter(handled).length} 人</strong>
+      <span>所在机构有 BP 入口 {visibleContacts.filter(p => acceptsPitch(p.firm)).length} 人 · 个人履历不计作机构新增投资。</span>
+      <Link prefetch={false} href="/?channel=venture&view=pool&facet=priority">融资优先名单 →</Link>
+    </div>}
     {view === "fit" && <FitFilters fit={fit} facet={facet} onFacet={onFacet} />}
     {linkedView && <>
       <p>按北京时间截至 {linkage.recent.end} 的公开披露统计。近 180 天完成募集、近 90 天披露投资的机构共 {linkage.linked.length} 家，

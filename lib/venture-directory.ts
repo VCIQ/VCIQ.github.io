@@ -1,4 +1,7 @@
 import { capitalPaths, peerContacts } from "./venture-capital-data";
+import { withExperience } from "./venture-contacts";
+import { decisionCN } from "./venture-decision-cn";
+import { decisionGrowth } from "./venture-decision-growth";
 import { expandedContacts } from "./venture-contact-expansion";
 import { adInvestors } from "./venture-ad-investors";
 import { domesticInvestors } from "./venture-domestic-investors";
@@ -118,7 +121,8 @@ export function ventureDirectory() {
     [evidenceKey(company.slug, company.prospectusUrl, company.sourcePage, company.evidence), row.name] as const)));
   return {
     version: 1,
-    contactSources: [...contactSources, ...expandedContacts, ...adInvestors, ...domesticInvestors, ...dealPeople, ...peerContacts],
+    contactSources: withExperience([...contactSources, ...expandedContacts, ...adInvestors, ...domesticInvestors, ...dealPeople, ...peerContacts],
+      [...decisionCN, ...decisionGrowth]),
     fundLeads: [] as FundLead[],
     automatic: [] as ExtractedInvestment[],
     sourceArchive: [] as VentureSource[],
