@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T11:54:54+00:00",
+  "updatedAt": "2026-12-30T12:01:35+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -26286,6 +26286,64 @@
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-30T11:54:54+00:00",
       "createdBy": "VCIQ"
+    },
+    {
+      "id": "technology-d88ef7d0830eba9ca08c",
+      "kind": "technology",
+      "name": "数字营销",
+      "aliases": [],
+      "keywords": [
+        "数字营销"
+      ],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:01:35+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "person-782533ab7672e392c4f6",
+      "kind": "person",
+      "name": "沈晨岗",
+      "aliases": [],
+      "keywords": [
+        "沈晨岗"
+      ],
+      "state": "active",
+      "resolutionSource": "explicit-type",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:01:35+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-e4e0ebdf73d44f031c60",
+      "kind": "company",
+      "name": "飞书深诺",
+      "aliases": [],
+      "keywords": [
+        "飞书深诺"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:01:35+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "source-94ea92c1022e8225c48b",
+      "kind": "source",
+      "name": "baijing.cn",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:01:35+00:00",
+      "createdBy": "VCIQ",
+      "url": "https://www.baijing.cn/",
+      "sourceType": "listing-search",
+      "sourceCategory": "media",
+      "region": "全球"
     }
   ],
   "memberships": [
@@ -164298,6 +164356,429 @@
         "source": "authenticated-manual-intent",
         "reason": "由 allowlist 内的管理员显式提交。",
         "decisionKey": "newspedailycn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-1c7366a69c2bda0a48d5",
+      "trackId": "track:ai",
+      "entityId": "technology-d88ef7d0830eba9ca08c",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-9e3adee76877f1addb6d",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/article/29600",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充技术对象;来源文章:出海数字营销集团飞书深诺获C轮融资 进一步推动业务增长"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-6bf94b30202c17f76c93e186",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:ai",
+        "entityId": "technology-d88ef7d0830eba9ca08c",
+        "requestedName": "数字营销",
+        "kind": "technology"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "topic",
+        "entityType": "topic",
+        "canonicalName": "数字营销",
+        "targetId": "topic:数字营销",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
+        "decisionKey": "数字营销",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-026f87305a2f4e9b5cca",
+      "trackId": "track:ai",
+      "entityId": "person-782533ab7672e392c4f6",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "medium",
+      "origins": [
+        {
+          "id": "origin-3ce08a47b6d78f0f333a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/article/29600",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充人物对象;来源文章:出海数字营销集团飞书深诺获C轮融资 进一步推动业务增长"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-adfe32cca58443c149393b4b",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:ai",
+        "entityId": "person-782533ab7672e392c4f6",
+        "requestedName": "沈晨岗",
+        "kind": "person"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "person",
+        "entityType": "person",
+        "canonicalName": "沈晨岗",
+        "targetId": "person:沈晨岗",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“人物”，且未与正式目录冲突。",
+        "decisionKey": "沈晨岗",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-a17498a2e6c15ae0fa2b",
+      "trackId": "track:ai",
+      "entityId": "company-e4e0ebdf73d44f031c60",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "medium",
+      "origins": [
+        {
+          "id": "origin-bb959cb9bb78cdd1033a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/article/29600",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充公司对象;来源文章:出海数字营销集团飞书深诺获C轮融资 进一步推动业务增长"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-59aaeeac1be8cf91ac168d43",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:ai",
+        "entityId": "company-e4e0ebdf73d44f031c60",
+        "requestedName": "飞书深诺",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "飞书深诺",
+        "targetId": "company-candidate:飞书深诺",
+        "confidence": "medium",
+        "source": "source-context",
+        "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
+        "decisionKey": "飞书深诺",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f69f935e6c70ce235c4a",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-62d6c9ea4a5c372fb136182d",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-7de2d0225c38e9170ff2",
+      "trackId": "track:ai-2",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-0ca48c968a9eadbe1ac502e6",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:ai-2",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-87a80c4d5ebcc3bf571b",
+      "trackId": "track:semiconductor",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-01e462862a3debf1bee3258c",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:semiconductor",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-6fa2c095c347e1f8b391",
+      "trackId": "track:manufacturing",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-04aa5b48fdaf3e0703bfc409",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:manufacturing",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-aaa6487603faed2c1b8f",
+      "trackId": "track:robotics",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-270d7999d2be58243a5f88fa",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:robotics",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-227e67ea9c36e6642cb5",
+      "trackId": "track:space",
+      "entityId": "source-94ea92c1022e8225c48b",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-486371555be76f35120a",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:01:35+00:00",
+          "evidenceUrl": "https://www.baijing.cn/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-01946263e844b732902b3ba1",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:01:35+00:00",
+        "trackId": "track:space",
+        "entityId": "source-94ea92c1022e8225c48b",
+        "requestedName": "baijing.cn",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "baijing.cn",
+        "targetId": "source-94ea92c1022e8225c48b",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "baijingcn",
         "reclassified": false
       },
       "executionState": "applied"
