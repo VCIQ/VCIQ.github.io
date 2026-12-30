@@ -4,10 +4,12 @@ import Link from "next/link";
 import { createContext, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
 import type { ventureActivity } from "@/lib/venture-activity";
 import type { VentureContact } from "@/lib/venture-contacts";
+import { materialPlan } from "@/lib/venture-materials";
+import { MaterialGuide } from "./venture-materials";
 import { OfficialRoute } from "./venture-outreach";
 import { PoolContext } from "./venture-alerts";
-import { tiers } from "@/lib/venture-pool";
-import { PIPELINE_KEY, parsePipeline, pipelineMetrics, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
+import { poolKey, tiers } from "@/lib/venture-pool";
+import { addSchedule, type Pipeline, type ScheduleSlot, PIPELINE_KEY, parsePipeline, pipelineMetrics, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
 import styles from "./venture-channel.module.css";
 
 const changed = "vciq:venture-pipeline";
@@ -32,13 +34,7 @@ export function usePipeline(open: () => void) {
   const raw = useSyncExternalStore(subscribe, snapshot, () => null);
   const state = useMemo(() => parsePipeline(raw), [raw]);
   const [error, setError] = useState("");
-  function write(name: string, expected: number | null, values: Parameters<typeof saveEntry>[3]) {
-    const current = parsePipeline(snapshot());
-    const next = current && saveEntry(current, name, expected, values, Date.now());
-    if (!next) {
-      setError("保存失败。请检查日期和内容，或复制草稿后重新打开已在其他页面修改的记录。");
-      return false;
-    }
+  function persist(next: Pipeline) {
     try { localStorage.setItem(PIPELINE_KEY, JSON.stringify(next)); }
     catch {
       setError("无法保存，请检查当前浏览器的本地存储权限和可用空间。");
@@ -48,7 +44,27 @@ export function usePipeline(open: () => void) {
     window.dispatchEvent(new Event(changed));
     return true;
   }
-  return { entries: state?.entries ?? [], available: !!state, write, open, error: state ? error :
+  function write(name: string, expected: number | null, values: Parameters<typeof saveEntry>[3]) {
+    const current = parsePipeline(snapshot());
+    const next = current && saveEntry(current, name, expected, values, Date.now());
+    if (!next) {
+      setError("保存失败。请检查日期和内容，或复制草稿后重新打开已在其他页面修改的记录。");
+      return false;
+    }
+    return persist(next);
+  }
+  function schedule(slots: ScheduleSlot[], poolSnapshot: string | null) {
+    const current = parsePipeline(snapshot());
+    const next = current && addSchedule(current, slots, Date.now());
+    let samePool = false;
+    try { samePool = localStorage.getItem(poolKey) === poolSnapshot; } catch { /* fail closed */ }
+    if (!next || !samePool) {
+      setError("排期未保存。请核对最新竞品设置、已有跟进和时间，重新选择。");
+      return false;
+    }
+    return persist(next);
+  }
+  return { entries: state?.entries ?? [], available: !!state, write, schedule, open, error: state ? error :
     "无法读取本地对接清单。请检查浏览器存储权限或数据版本，原记录不会被覆盖。" };
 }
 
@@ -80,24 +96,16 @@ export function PipelineNotice({ now, open }: { now: number; open: boolean }) {
 
 type PublicFirm = Pick<ReturnType<typeof ventureActivity>["profiles"][number], "name" | "disclosures">;
 
-function PipelineCard({ entry, when, contacts, firm }: {
-  entry: Entry; when: Due; contacts: VentureContact[]; firm?: PublicFirm;
+export function FollowEditor({ initial, contacts, done }: {
+  initial: Entry; contacts: VentureContact[]; done: (saved: boolean) => void;
 }) {
   const store = useContext(PipelineContext)!;
-  const [draft, setDraft] = useState<Entry | null>(null);
-  const [removing, setRemoving] = useState<number | null>(null);
+  const [draft, setDraft] = useState(initial);
   const list = useId();
-  const name = entry.name;
-  const rank = useContext(PoolContext)?.byFirm.get(name);
-  return <article>
-    <small><strong>{entry.step}</strong> · <span className={when === "overdue" ? styles.urgent : undefined}>
-      {labels[when]}</span></small>
-    <h3>{name}</h3>
-    {rank && <Link prefetch={false} href="/?channel=venture&view=pool">广告候选池 · {rank.level} · {tiers[rank.level]} →</Link>}
-    {firm && <OfficialRoute firm={firm.name} />}
-    {draft ? <form autoComplete="off" className={styles.editor} onSubmit={event => {
+  const name = draft.name;
+  return <form autoComplete="off" className={styles.editor} onSubmit={event => {
       event.preventDefault();
-      if (store.write(name, draft.updated, draft)) setDraft(null);
+      if (store.write(name, draft.updated || null, draft)) done(true);
     }}>
       <label>联系人<input spellCheck={false} list={list} maxLength={120} value={draft.contact} placeholder="输入姓名或选择公开团队成员"
         onChange={e => setDraft({ ...draft, contact: e.target.value })} /></label>
@@ -112,9 +120,40 @@ function PipelineCard({ entry, when, contacts, firm }: {
       {store.error && <small role="alert">{store.error}</small>}
       <div className={styles.actions}>
         <button type="submit" className={styles.primary}>保存跟进</button>
-        <button type="button" className={styles.inline} onClick={() => setDraft(null)}>取消</button>
+        <button type="button" className={styles.inline} onClick={() => done(false)}>取消</button>
       </div>
-    </form> : <>
+    </form>;
+}
+
+function SavedGuide({ entry }: { entry: Entry }) {
+  const pool = useContext(PoolContext)!;
+  const [approved, setApproved] = useState(false);
+  const plan = materialPlan(pool.available ? pool.byFirm.get(entry.name) : undefined,
+    entry, pool.state.rivals, approved, pool.pending);
+  return <details>
+    <summary>材料建议 · {plan.version}</summary>
+    <MaterialGuide plan={plan} approved={approved} onApprove={setApproved} />
+  </details>;
+}
+
+function PipelineCard({ entry, when, contacts, firm }: {
+  entry: Entry; when: Due; contacts: VentureContact[]; firm?: PublicFirm;
+}) {
+  const store = useContext(PipelineContext)!;
+  const [draft, setDraft] = useState<Entry | null>(null);
+  const [removing, setRemoving] = useState<number | null>(null);
+  const name = entry.name;
+  const pool = useContext(PoolContext);
+  const rank = pool?.byFirm.get(name);
+  return <article>
+    <small><strong>{entry.step}</strong> · <span className={when === "overdue" ? styles.urgent : undefined}>
+      {labels[when]}</span></small>
+    <h3>{name}</h3>
+    {rank && <Link prefetch={false} href="/?channel=venture&view=pool">广告候选池 · {rank.level} · {tiers[rank.level]} →</Link>}
+    {pool && <SavedGuide key={JSON.stringify([entry.updated, entry.contact, pool.raw, pool.pending, rank?.level,
+      rank?.exposure, rank?.similar.length, rank?.paused, rank?.best?.url])} entry={entry} />}
+    {firm && <OfficialRoute firm={firm.name} />}
+    {draft ? <FollowEditor initial={draft} contacts={contacts} done={() => setDraft(null)} /> : <>
       {entry.contact && <p>联系人 · {entry.contact}</p>}
       {entry.reached && <small>首次记录顺序 · {entry.reached.join(" → ")}</small>}
       {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
@@ -154,6 +193,7 @@ export function PipelinePanel({ now, contacts, firms, onView }: {
   if (!available) return null;
   return <section className={styles.matcher} aria-label="个人融资对接清单">
     <h2>融资对接清单</h2>
+    <Link prefetch={false} href="/?channel=venture&view=pool&facet=plan">融资对接作战表 →</Link>
     <p>仅保存在当前浏览器。清除站点数据会删除清单。按北京时间在创投频道提醒，已完成和不再跟进的记录停止提醒。</p>
     <section className={styles.progressPanel} aria-label="融资对接进度看板">
       <h3>融资对接进度 · {entries.length} 家</h3>

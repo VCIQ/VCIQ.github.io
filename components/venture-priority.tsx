@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import { handled } from "@/lib/venture-contacts";
 import { marketingFocus } from "@/lib/venture-marketing";
 import { priorityList, type PriorityItem, type PriorityOptions } from "@/lib/venture-priority";
+import { ActionBoard, type PlanSources } from "./venture-plan";
 import { PoolContext } from "./venture-alerts";
 import { OfficialRoute, PersonEvidence } from "./venture-outreach";
 import { PipelineButton, PipelineContext } from "./venture-pipeline";
@@ -49,7 +50,7 @@ function Recommendation({ item, rank }: { item: PriorityItem; rank: number }) {
         <strong>{action}</strong>
         {resumeHit && <p>个人履历提到指定竞品 {resumeHit.experience?.name}，请核对当时任职机构及现在分工。</p>}
         <OfficialRoute firm={name} compact />
-        {!review && <small>未见重叠仍需核对。先发脱敏摘要，确认负责团队及资料接收范围。</small>}
+        {!review && <small>未见重叠仍需核对。先确认负责团队及资料接收范围，再按作战表选择材料。</small>}
         {people.length > 0 && <small>按个人方向和履历推荐联系人。经办关系以各人列明的项目为准。</small>}
         {people.slice(0, 3).map(({ person: p }) => <div key={p.name} className={styles.event}>
           <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name} ↗</a> · {p.role}
@@ -69,7 +70,7 @@ function Recommendation({ item, rank }: { item: PriorityItem; rank: number }) {
   </details>;
 }
 
-export function Priority({ now }: { now: number }) {
+export function Priority({ now, plan, contacts, pairs }: PlanSources & { now: number; plan: boolean }) {
   const { state, rows, available } = useContext(PoolContext)!;
   const pipeline = useContext(PipelineContext)!;
   const [region, setRegion] = useState<PriorityOptions["region"]>("cn");
@@ -77,13 +78,14 @@ export function Priority({ now }: { now: number }) {
   if (!available || !pipeline.available) return <p role="alert">本地竞品设置或对接进度无法读取。请先检查浏览器存储，暂不生成优先名单。</p>;
   const { items, matching, excluded, end } = priorityList(rows, pipeline.entries, now, { region, filter, rivals: state.rivals });
   return <>
-    <p>按 AI 广告早期融资筛选，最多列出 30 家。点开机构可查看逐项分数、原文和对接入口。{!state.rivals.length && "目前未指定直接竞品，核心竞品相关投资仍会扣分。"}</p>
+    {plan ? <p>按当前优先名单生成。点开机构可查看切入理由、引荐线索与材料建议，或直接编辑跟进。保存只影响本机清单，不发送消息。</p> : <p>按 AI 广告早期融资筛选，最多列出 30 家。点开机构可查看逐项分数、原文和对接入口。{!state.rivals.length && "目前未指定直接竞品，核心竞品相关投资仍会扣分。"}</p>}
     <div className={styles.filters} role="group" aria-label="优先名单筛选">
       <select aria-label="优先名单地区" value={region} onChange={e => setRegion(e.target.value === "all" ? "all" : "cn")}>
         <option value="cn">国内机构</option><option value="all">全部地区</option>
       </select>
       {filters.map(([key, label]) => <button key={key} type="button" aria-pressed={key === filter} onClick={() => setFilter(key)}>{label}</button>)}
     </div>
+    {plan ? <ActionBoard items={items} now={now} contacts={contacts} pairs={pairs} /> : <>
     <div className={styles.priorityStats} role="status">
       <strong>{matching} 家符合条件 · 显示 {items.length} 家</strong>
       <span>有 BP 入口 {items.filter(p => p.row.pitch).length} 家</span>
@@ -101,5 +103,6 @@ export function Priority({ now }: { now: number }) {
     </details>
     {!items.length && <p>暂无符合条件的机构。可切换地区或选择“综合”，系统保留冲突限制。</p>}
     {items.map((item, i) => <Recommendation key={item.name} item={item} rank={i + 1} />)}
+    </>}
   </>;
 }

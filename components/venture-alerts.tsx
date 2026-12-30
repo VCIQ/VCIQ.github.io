@@ -55,9 +55,9 @@ export function InvestmentAlert({ firm, compact = false }: { firm: string; compa
   return <aside className={styles.conflict} data-priority={direct ? "high" : "review"} aria-label="竞争性投资预警">
     <strong>{direct ? row.direct.length ? "投过指定竞品 · 暂缓披露" : "指定竞品有历史投资或持股 · 暂缓披露" :
       !confirmed ? "间接关系或线索 · 仅核对" : row.exposure.length ? "核心竞品有投资关联 · 待核对" : "自动投放业务相近 · 待核对"}</strong>
-    <small>{direct ? "先核实信息隔离和经办团队，暂不发送完整 BP、客户名单和投放数据。" :
+    <small>{direct ? "先核实信息隔离和经办团队，暂不发送 BP 或其他材料。" :
       !confirmed ? "仅核对基金及决策团队，不据此认定直接投资或调整等级。" :
-      "先发脱敏简介，确认业务重叠和当前持股。历史投资不代表仍持有或存在冲突。"}</small>
+      "只谈公开信息，确认业务重叠和当前持股。历史投资不代表仍持有或存在冲突。"}</small>
     {deals.map(d => <small key={JSON.stringify([d.title, d.date, d.round, d.url, d.dealId])}>
       <a target="_blank" rel="noopener noreferrer" href={d.url}>{d.title} ↗</a>
       {" · "}{[d.round, d.role, d.date, direct && !row.direct.includes(d) && "非指定项目"].filter(Boolean).join(" · ")}
