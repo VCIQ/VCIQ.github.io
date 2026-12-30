@@ -1,6 +1,7 @@
 import { projectKey, tracks, verifiedDeals, type FitRow } from "./venture-fit";
 import { ventureWindow } from "./venture-network";
 import { roundKey, ventureStage } from "./venture-preferences";
+import { marketingFocus } from "./venture-marketing";
 
 type Firm = FitRow["firm"];
 type Deal = FitRow["events"][number];
@@ -26,13 +27,7 @@ const fields: [string, string[], RegExp][] = [
   ["医疗器械", ["health"], /医疗器械|医疗设备|医学影像|超声成像/u],
   ["大模型", ["ai"], /大模型|大语言模型|大规模语言模型|\bllms?\b/u],
   ["视频大模型", ["ai"], /视频大模型|视频生成|文生视频/u],
-  ["广告营销", ["marketing", "enterprise"], /广告|\badtech\b/u],
-  ["达人营销", ["marketing"], /达人营销|红人营销|网红营销|influencer marketing/u],
-  ["电商营销", ["marketing"], /电商营销|电商带货/u],
-  ["视频营销", ["marketing"], /视频营销/u],
-  ["出海营销", ["marketing"], /出海营销|海外营销/u],
-  ["品牌营销", ["marketing"], /品牌营销/u],
-  ["生成式引擎优化", ["marketing"], /\bgeo\b|生成式引擎优化|生成式搜索优化/u],
+  ["广告营销", ["marketing", "enterprise"], /广告|\badtech\b|\bai\s*(?:4|for)\s*ads?\b/u],
   ["智能体", ["ai"], /智能体|\bagents?\b/u],
   ["可穿戴", ["consumer"], /可穿戴|智能眼镜|智能耳机/u],
   ["新材料", ["materials"], /新材料|材料研发|材料发现/u],
@@ -62,20 +57,25 @@ function tags(text: string) {
     .map(s => s.replace(/(?:不做|不投|不涉及|不是|并非|不含|排除|暂不|非主营).*/u, "")).join(" ");
   const ids = new Set(projectTracks.filter(t => t.pattern.test(positive)).map(t => t.id));
   const details = fields.filter(([, , pattern]) => pattern.test(positive));
+  const focus = marketingFocus(positive);
+  if (focus) details.unshift([focus[1], ["marketing"], focus[2]]);
+  const placement = /广告投放|投放广告/u;
+  if (focus ? ["optimize", "buying", "b2b"].includes(focus[0]) : placement.test(positive))
+    details.push(["广告投放", ["marketing"], placement]);
   for (const [, groups] of details) for (const id of groups) ids.add(id);
-  return { ids, details };
+  return { ids, details, focus };
 }
 
 export const projectRounds = [
-  "种子轮", "天使轮", "天使+轮", "Pre-A 轮", "A 轮", "A+ 轮", "A1 轮", "A2 轮", "Pre-B 轮", "B 轮",
-  "B+ 轮", "Pre-C 轮", "C 轮", "C+ 轮", "C3 轮", "D 轮", "E 轮", "Pre-IPO",
+  "Pre-Seed", "种子轮", "天使轮", "天使+轮", "Pre-A 轮", "Pre-A+ 轮", "A 轮", "A+ 轮", "A1 轮", "A2 轮", "Pre-B 轮", "B 轮",
+  "B+ 轮", "Pre-C 轮", "C 轮", "C+ 轮", "C3 轮", "D 轮", "E 轮", "F 轮", "Pre-IPO",
 ];
 
 export function inferRound(brief: string) {
   const candidates = new Map<string, string>();
   for (const s of fold(brief).replace(/[‐‑–—]/gu, "-").split(/[,。;!?\n]|本轮|此次|正在|目前|计划|拟融/u)) {
     if (/上一轮|上轮|已完成|曾获|此前|已获|后续|完成了|不考虑|不是|放弃/u.test(s)) continue;
-    for (const m of s.matchAll(/(?<![a-z0-9])(?:(?:pre[\s-]*)?[a-h]\d*\+*\s*轮|(?:天使|种子)\+*轮|pre[\s-]*ipo\b|series\s+[a-h]\d*\+*(?![a-z])|\b(?:angel|seed) round\b)/gu)) {
+    for (const m of s.matchAll(/(?<![a-z0-9])(?:(?:pre[\s-]*)?[a-h]\d*\+*\s*轮|(?:天使|种子)\+*轮|pre[\s-]*(?:ipo|seed)\b|series\s+[a-h]\d*\+*(?![a-z])|\b(?:angel|seed) round\b)/gu)) {
       const key = roundKey(m[0]);
       if (ventureStage(m[0]) !== "未分类") candidates.set(key,
         projectRounds.find(r => roundKey(r) === key) ?? m[0].toUpperCase());
@@ -86,14 +86,18 @@ export function inferRound(brief: string) {
 
 export function projectIntent(input: ProjectInput) {
   const brief = input.brief.slice(0, 1200);
-  const { ids, details } = tags(brief);
+  const { ids, details, focus } = tags(brief);
   const manual = projectTracks.find(t => t.id === input.track);
   const topics = manual ? [manual] : projectTracks.filter(t => ids.has(t.id));
   // An AI agent alone is not an advertising case. Keep broad matches
   // available but require a marketing application for the narrow list.
   const relevant = details.filter(([, groups]) => !manual || groups.includes(manual.id));
   const marketing = relevant.filter(([, groups]) => groups.includes("marketing"));
-  const labels = (marketing.length ? marketing : relevant).map(([label]) => label);
+  // A specific use case supersedes the generic word "广告" in the brief.
+  // The broad label stays on the deal so a general brief still finds it.
+  const specific = marketing.filter(([label]) => label !== "广告营销");
+  const labels = focus && (!manual || manual.id === "marketing") ? [focus[1]] :
+    (specific.length ? specific : marketing.length ? marketing : relevant).map(([label]) => label);
   const round = input.round === "any" ? "" : input.round || inferRound(brief);
   return { topics, labels, round, phase: round ? ventureStage(round) : "" };
 }

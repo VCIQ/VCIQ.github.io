@@ -52,7 +52,7 @@ export const marketingDeals: VentureDisclosure[] = [
   },
   {
     kind: "investment", institutionId: "贤驰资本", date: "2026-07-16",
-    dealId: "marketing-meicang-angel", title: "媒仓", sector: "AI 广告营销",
+    dealId: "marketing-meicang-angel", title: "媒仓", sector: "AI 广告营销（线下广告位交易）",
     role: "参投", round: "天使轮", roundAmount: "数千万元",
     coInvestors: [["时代影业", "参投"]],
     note: "运用 AI 匹配线下广告位与投放需求，支持媒体资源的程序化交易。",
@@ -83,7 +83,7 @@ export const marketingDeals: VentureDisclosure[] = [
   },
   {
     kind: "investment", institutionId: "CMC资本", date: "2026-04-29",
-    dealId: "marketing-leapmind-growth-angel-plus", title: "LeapMind Growth", sector: "AI 广告营销",
+    dealId: "marketing-leapmind-growth-angel-plus", title: "LeapMind Growth", sector: "AI 广告营销（自动投放优化）",
     role: "领投", round: "天使+轮",
     note: "GrowthGPT 分析广告账户数据并自动执行投放优化，面向出海品牌和游戏发行团队。",
     publisher: "CMC资本", url: "https://www.cmccap.com/news/detail/441",

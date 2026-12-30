@@ -220,3 +220,11 @@
   .editor :is(input, select, textarea), .privateSearch { font-size: 16px; }
   .actions .inline { min-height: 40px; }
 }
+
+.dealInvestors { border-top: 1px solid var(--border); }
+.dealInvestors summary { padding-top: 10px; }
+.dealInvestors .names { margin-top: 6px; }
+.dealInvestors .follow { margin: 0; }
+@media (max-width: 680px) {
+  .dealInvestors summary, .dealInvestors .inline { min-height: 40px; }
+}
