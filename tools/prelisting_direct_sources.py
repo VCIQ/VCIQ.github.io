@@ -42,6 +42,16 @@ MAX_WORKERS = 2
 # Exact documents, not general publisher-domain authority or permanent RSS
 # feeds. Keep the original article date, source identity, and evidence scope.
 REVIEWED_DOCUMENTS = {
+    "houmoandes": {
+        "company": "后摩智能", "sector": "半导体",
+        "url": "https://www.andestech.com/cn/2026/11/18/%E5%90%8E%E6%91%A9%E6%99%BA%E8%83%BD%E4%B8%8Eandes%E6%99%B6%E5%BF%83%E7%A7%91%E6%8A%80%E8%BE%BE%E6%88%90%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%EF%BC%8C%E6%90%BA%E6%89%8B%E6%8E%A8%E8%BF%9B%E4%B8%8B/",
+        "parser": "andes-houmo", "publishedAt": "2026-11-18",
+        "name": "Andes晶心科技", "platform": "合作方官网", "level": "原始材料",
+        "relation": "research_partner_report", "origin": "Andes晶心科技",
+        "trackSlug": "track-jq5v2n", "eventType": "公司动态",
+        "requiredBodyMarkers": ("后摩智能", "正式达成战略合作", "AX46MPV", "170余项"),
+        "scopeNote": "晶心科技11月18日公告双方将围绕下一代端边AI芯片开展研发协作，结合存算一体架构与AX46MPV向量处理器IP。公告不确认新订单、交付、量产或融资。",
+    },
     "nuodingmcu": {
         "company": "诺顶智能", "sector": "半导体",
         "url": "https://www.top-leading.com/newsinfo-296.html",
@@ -504,7 +514,7 @@ def verify_reviewed_document(spec, html, day, *, attachment_sha256=None):
     # Selected documents require inert metadata to verify their publication dates.
     # The common hash checks below must still match script-stripped fields.
     checked = evidence.extract_evidence(
-        entry, html if policy["parser"] in {"deheheng", "jrtzb", "weaver-plx"} else sanitized,
+        entry, html if policy["parser"] in {"deheheng", "jrtzb", "weaver-plx", "andes-houmo"} else sanitized,
         attachment_sha256=attachment_sha256)
     if checked.get("status") == "attachment-unverified":
         return {"status": "held", "reason": "reviewed_document_attachment_unverified"}
@@ -578,12 +588,19 @@ def _make_reviewed_document_article(spec, checked, observed_at):
             or checked.get("publishedAt") != policy["publishedAt"]):
         raise ValueError("unverified-reviewed-document")
     url = normalize_url(policy["url"])
+    if policy["parser"] == "andes-houmo":
+        from tools.audit_prelisting_direct_evidence import ANDES_HOUMO_TITLE, ANDES_HOUMO_BODY_SHA256, ANDES_HOUMO_HTML_SHA256
+        if (checked.get("title") != ANDES_HOUMO_TITLE
+                or checked.get("bodySha256") != ANDES_HOUMO_BODY_SHA256
+                or checked.get("htmlSha256") != ANDES_HOUMO_HTML_SHA256):
+            raise ValueError("unverified-andes-houmo-document")
     if policy["parser"] == "stcsm-project":
         from tools.audit_prelisting_direct_evidence import STCSM_DIGEST
         if checked.get("attachmentSha256") != STCSM_DIGEST:
             raise ValueError("unverified-project-attachment")
     relation_label = {
         "supplier_report": "该页面为管理软件供应商的合作报道，",
+        "research_partner_report": "该页面为研发合作方公告，",
         "project_notice": "该页面为立项通知，",
         "public_notice": "该页面为主管部门公示，",
         "organizer_report": "该页面为峰会回顾，",
@@ -858,6 +875,12 @@ This is a source/identity invariant; it does not confirm financing assertions.
             if (policy["parser"] == "top-leading"
                     and article.get("title") != "MCU分选设备厂家在多应用场景芯片生产中的优势！"):
                 return False
+            if policy["parser"] == "andes-houmo":
+                from tools.audit_prelisting_direct_evidence import ANDES_HOUMO_TITLE, ANDES_HOUMO_BODY_SHA256, ANDES_HOUMO_HTML_SHA256
+                if (article.get("title") != ANDES_HOUMO_TITLE
+                        or evidence.get("bodySha256") != ANDES_HOUMO_BODY_SHA256
+                        or evidence.get("htmlSha256") != ANDES_HOUMO_HTML_SHA256):
+                    return False
             if policy["parser"] == "weaver-plx":
                 from tools.audit_prelisting_direct_evidence import WEAVER_BODY_SHA256
                 if (article.get("title") != "泛微携手东莞普莱信智能技术有限公司"

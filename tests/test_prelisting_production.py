@@ -36,9 +36,12 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 48)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 47)
+        self.assertEqual(len(self.specs), 49)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 48)
         self.assertEqual(len({s["company"] for s in self.specs}), 41)
+        andes = [s for s in self.specs if s["kind"] == "houmoandes"]
+        self.assertEqual(len(andes), 1)
+        self.assertEqual((andes[0]["company"], andes[0]["family"]), ("后摩智能", "reviewed-document"))
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 
     def test_plx_supplier_exact_scope_and_freshness(self):

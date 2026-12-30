@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import URLError
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
@@ -44,7 +44,19 @@ WEAVER_URL = "https://www.weaver.com.cn/subpage/aboutus/news/32594.html"
 WEAVER_BODY_SHA256 = "aa3babea5795ee55d288290387f2b6e0c016f9b36e88709629f4840b393158cb"
 
 
+# One previously observed partner announcement; fail closed on any raw or scoped-body drift.
+# The exact live source must be revalidated before approval. No publisher-domain expansion.
+ANDES_HOUMO_URL = "https://www.andestech.com/cn/2026/11/18/%E5%90%8E%E6%91%A9%E6%99%BA%E8%83%BD%E4%B8%8Eandes%E6%99%B6%E5%BF%83%E7%A7%91%E6%8A%80%E8%BE%BE%E6%88%90%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%EF%BC%8C%E6%90%BA%E6%89%8B%E6%8E%A8%E8%BF%9B%E4%B8%8B/"
+ANDES_HOUMO_TITLE = "后摩智能与Andes晶心科技达成战略合作，携手推进下一代端边AI芯片创新"
+ANDES_HOUMO_HTML_SHA256 = "1571e6fae33796dca7c725ca3aecbb27d7486106c10820d3dac7d9f12686d7fe"
+ANDES_HOUMO_BODY_SHA256 = "3a2e7174c67164186398867ffdbb9f212a9f0c443bc2a2966852a1dec9728045"
+
 EVIDENCE = (
+    {"company": "后摩智能", "kind": "research-partner-report", "parser": "andes-houmo",
+     "url": ANDES_HOUMO_URL, "expectedDate": "2026-11-18",
+     "markers": (ANDES_HOUMO_TITLE,),
+     "bodyMarkers": ("后摩智能", "正式达成战略合作", "AX46MPV", "170余项"),
+     "scope": "announced-r-and-d-cooperation-not-orders-or-delivery"},
     {"company": "凌川科技", "kind": "publisher-article", "parser": "qiming",
      "url": "https://www.qimingvc.com/en/node/7704",
      "markers": ("凌川科技", "10亿元", "B轮融资", "联合领投")},
@@ -704,7 +716,7 @@ def government_reprint_fields(spec, body):
 
 
 REPORT_LAYOUTS = {"stcsm-project", "sh-manufacturing", "itsdw", "subaonet", "sina-finance-registry",
-                  "jrtzb", "tongwei-conference", "weaver-plx"}
+                  "jrtzb", "tongwei-conference", "weaver-plx", "andes-houmo"}
 
 
 def weaver_plx_fields(html):
@@ -759,9 +771,44 @@ def weaver_plx_fields(html):
     return title, valid_date(stamp), detail
 
 
+def andes_houmo_fields(html):
+    """Verify the exact observed partner document; no broad WordPress parser."""
+    empty = ("", None, "")
+    # The prior isolated read bound canonical, OG and JSON-LD publisher/date.
+    # Require those exact document bytes again rather than guessing mutable fields.
+    if hashlib.sha256(html.encode()).hexdigest() != ANDES_HOUMO_HTML_SHA256:
+        return empty
+    body = re.sub(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1\s*>|<!--.*?-->", " ", html)
+    page = GovernmentMetadata()
+    page.feed(body)
+    links = []
+    for tag in re.findall(r"(?is)<link\b[^>]*>", body):
+        if re.search(r"""(?i)\brel\s*=\s*["']canonical["']""", tag):
+            href = re.search(r"""(?i)\bhref\s*=\s*["']([^"']+)["']""", tag)
+            if not href:
+                return empty
+            links.append(unquote(unescape(href[1])))
+    if (links != [unquote(ANDES_HOUMO_URL)]
+            or unquote(page.unique_meta("og:url")) != unquote(ANDES_HOUMO_URL)
+            or page.unique_meta("article:published_time") != "2026-11-18T02:00:00+00:00"):
+        return empty
+    mains = re.findall(r"""(?is)<main\b(?=[^>]*\bid\s*=\s*["']main["'])[^>]*>(.*?)</main\s*>""", body)
+    if len(mains) != 1:
+        return empty
+    scoped = crawler.ArticleHTMLParser()
+    scoped.feed(mains[0])
+    detail = scoped_text(mains[0], "elementor-widget-theme-post-content")
+    if (scoped.texts("h1") != (ANDES_HOUMO_TITLE,)
+            or hashlib.sha256(detail.encode()).hexdigest() != ANDES_HOUMO_BODY_SHA256):
+        return empty
+    return ANDES_HOUMO_TITLE, "2026-11-18", detail
+
+
 def report_fields(parser, html):
     """Return one bound headline, publisher date and article body, or fail closed."""
     empty = ("", None, "")
+    if parser == "andes-houmo":
+        return andes_houmo_fields(html)
     html = re.sub(r"(?s)<!--.*?-->", " ", html)
     if parser == "weaver-plx":
         return weaver_plx_fields(html)
