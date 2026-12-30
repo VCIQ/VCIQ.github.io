@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
 import type { ventureActivity } from "@/lib/venture-activity";
 import type { VentureContact } from "@/lib/venture-contacts";
+import { OfficialRoute } from "./venture-outreach";
 import { PIPELINE_KEY, parsePipeline, pipelineRows, saveEntry, steps, type Due, type Entry, type Step } from "@/lib/venture-pipeline";
 import styles from "./venture-channel.module.css";
 
@@ -112,6 +113,7 @@ function PipelineCard({ entry, when, contacts, firm }: {
       {entry.contact && <p>联系人 · {entry.contact}</p>}
       {entry.next && when !== "closed" && <p>下次跟进 · <time dateTime={entry.next + "+08:00"}>{entry.next.replace("T", " ")}</time></p>}
       {entry.notes && <p className={styles.notes}>{entry.notes}</p>}
+      {firm && <OfficialRoute firm={firm.name} />}
       <div className={styles.actions}>
         {removing !== null ? <>
           <small>同时删除联系人、时间和备注？</small>

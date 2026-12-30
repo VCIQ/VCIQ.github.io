@@ -2,6 +2,7 @@ import { projectKey, tracks, verifiedDeals, type FitRow } from "./venture-fit";
 import { ventureWindow } from "./venture-network";
 import { roundKey, ventureStage } from "./venture-preferences";
 import { marketingFocus } from "./venture-marketing";
+import type { VentureDisclosure } from "./venture-disclosures";
 
 type Firm = FitRow["firm"];
 type Deal = FitRow["events"][number];
@@ -119,8 +120,8 @@ function describe(deal: Deal, goal: Intent) {
   return { deal, ...common, exact };
 }
 type Case = NonNullable<ReturnType<typeof describe>>;
-const compare = (a: Case, b: Case) => b.labels.length - a.labels.length ||
-  b.topics.length - a.topics.length || Number(b.exact) - Number(a.exact);
+const compare = (a: Case, b: Case) => Number(!!b.labels.length) - Number(!!a.labels.length) ||
+  Number(b.exact) - Number(a.exact) || b.labels.length - a.labels.length || b.topics.length - a.topics.length;
 const lead = (c: Case) => ["领投", "联合领投", "独家投资"].includes(c.deal.role);
 
 export function summarizeCases(cases: Case[], recent: ReturnType<typeof ventureWindow>) {
@@ -129,8 +130,21 @@ export function summarizeCases(cases: Case[], recent: ReturnType<typeof ventureW
     leads: projects(cases.filter(lead)) };
 }
 
-function order(a: { firm: Firm } & ReturnType<typeof summarizeCases>, b: { firm: Firm } & ReturnType<typeof summarizeCases>) {
-  return compare(a.cases[0], b.cases[0]) || b.recent - a.recent || b.leads - a.leads ||
+type Close = Extract<VentureDisclosure, {kind: "fund"}>;
+
+// Only equally relevant cases can contribute activity or leadership to
+// a candidate's rank. Never combine a lead on one deal with a round on another.
+function recommendation(firm: Firm, cases: Case[], close: Close | undefined, recent: ReturnType<typeof ventureWindow>) {
+  const best = cases.filter(c => compare(c, cases[0]) === 0);
+  const evidence = summarizeCases(best, recent);
+  const signals = [evidence.leads > 0 && "领投或独投", close && "近半年完成募资",
+    evidence.recent > 0 && "近90天有投资"].filter((s): s is string => !!s);
+  return { firm, ...summarizeCases(cases, recent), close, signals, evidence };
+}
+
+function order(a: ReturnType<typeof recommendation>, b: ReturnType<typeof recommendation>) {
+  return compare(a.cases[0], b.cases[0]) || b.signals.length - a.signals.length ||
+    b.evidence.leads - a.evidence.leads || b.evidence.recent - a.evidence.recent ||
     b.cases[0].deal.date.localeCompare(a.cases[0].deal.date) || a.firm.name.localeCompare(b.firm.name, "zh-CN");
 }
 
@@ -156,9 +170,10 @@ export function matchProject(profiles: readonly Firm[], input: ProjectInput, now
       }
       return [];
     }
-    const close = firm.disclosures.find(d => d.kind === "fund" && ["终关", "募集完成", "最终关闭"].includes(d.stage) &&
-      fundingWindow.includes(d.date));
-    return [{ firm, ...summarizeCases(cases, recent), close }];
+    const close = firm.disclosures.filter((d): d is Close => d.kind === "fund" &&
+      ["终关", "募集完成", "最终关闭"].includes(d.stage) && fundingWindow.includes(d.date))
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    return [recommendation(firm, cases, close, recent)];
   }).sort(order);
   references.sort((a, b) => a.firm.name.localeCompare(b.firm.name, "zh-CN"));
   // Filtering re-ranks on the retained cases. An unrelated round must not
@@ -166,7 +181,7 @@ export function matchProject(profiles: readonly Firm[], input: ProjectInput, now
   function subset(accept: (c: Case) => boolean) {
     return rows.flatMap(row => {
       const cases = row.cases.filter(accept);
-      return cases.length ? [{ ...row, ...summarizeCases(cases, recent) }] : [];
+      return cases.length ? [recommendation(row.firm, cases, row.close, recent)] : [];
     }).sort(order);
   }
   return { ready, goal, year, recent, rows, references, otherPhase,

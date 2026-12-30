@@ -4,6 +4,9 @@ import { homepageMaterialUrl } from "./homepage-event-identity";
 type Firm = FitRow["firm"];
 export type ContactSource = {
   firm: string; name: string; role: string; sectors: string[]; url: string; asOf?: string;
+  workEmail?: string;
+  focusSource?: string;
+  project?: { name: string; relation: string; url: string };
 };
 export type VentureContact = ContactSource & {
   topics: string[]; mentions: NonNullable<Firm["record"]>["events"];
@@ -47,10 +50,12 @@ export function investorContacts(profiles: readonly Firm[], sources: readonly Co
 export function findContacts(contacts: readonly VentureContact[], query: string, facet = "") {
   const words = fold(query).split(/\s+/u).filter(Boolean);
   return contacts.filter(p => {
+    if (facet === "case" && !p.project) return false;
+    if (facet === "email" && !p.workEmail) return false;
     if (facet === "focus" && !p.sectors.length) return false;
     if (facet === "evidence" && !p.mentions.length) return false;
     if (["partner", "director", "author"].includes(facet) && facet !== p.kind) return false;
-    const terms = fold([p.name, ...p.profile.aliases, p.role, ...p.sectors, ...p.topics,
+    const terms = fold([p.name, ...p.profile.aliases, p.role, ...p.sectors, ...p.topics, p.project?.name,
       ...p.mentions.map(m => m.project)].join(" "));
     return words.every(w => terms.includes(w));
   });

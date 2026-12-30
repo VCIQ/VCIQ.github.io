@@ -6,47 +6,47 @@ export const expandedContacts: ContactSource[] = [
   {
     firm: "金沙江创投", name: "陈斓杰", role: "主管合伙人",
     sectors: ["互联网", "人工智能", "金融科技", "企业服务"],
-    url: "https://gsrventureschina.com/details/jefferson-chen",
+    url: "https://gsrventureschina.com/details/jefferson-chen", workEmail: "jefferson@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "丁健", role: "主管合伙人",
     sectors: ["人工智能", "大数据", "数字医疗", "VR/AR", "新媒体"],
-    url: "https://gsrventureschina.com/details/james-ding",
+    url: "https://gsrventureschina.com/details/james-ding", workEmail: "James@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "林仁俊", role: "主管合伙人、董事总经理",
     sectors: ["人工智能", "移动互联网", "云计算", "医疗健康"],
-    url: "https://gsrventureschina.com/details/richard-lim",
+    url: "https://gsrventureschina.com/details/richard-lim", workEmail: "richard@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "朱啸虎", role: "主管合伙人",
     sectors: ["互联网", "无线", "新媒体"],
-    url: "https://gsrventureschina.com/details/allen-zhu",
+    url: "https://gsrventureschina.com/details/allen-zhu", workEmail: "allen@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "张金铭", role: "合伙人",
     sectors: ["AI 应用", "具身智能", "智能硬件"],
-    url: "https://gsrventureschina.com/details/jim",
+    url: "https://gsrventureschina.com/details/jim", workEmail: "jim@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "周雨桐", role: "合伙人",
     sectors: ["人工智能", "消费"],
-    url: "https://gsrventureschina.com/details/yutong-zhou",
+    url: "https://gsrventureschina.com/details/yutong-zhou", workEmail: "michellezhou@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "蒋艺", role: "合伙人",
     sectors: ["金融科技", "区块链", "人工智能"],
-    url: "https://gsrventureschina.com/details/miranda",
+    url: "https://gsrventureschina.com/details/miranda", workEmail: "mirandajiang@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "江澜", role: "合伙人",
     sectors: ["移动互联网"],
-    url: "https://gsrventureschina.com/details/daisy-jiang",
+    url: "https://gsrventureschina.com/details/daisy-jiang", workEmail: "daisyjiang@gsrventures.com",
   },
   {
     firm: "金沙江创投", name: "刘佳", role: "合伙人",
     sectors: ["移动互联网"],
-    url: "https://gsrventureschina.com/details/jia-liu",
+    url: "https://gsrventureschina.com/details/jia-liu", workEmail: "liujia@gsrventures.com",
   },
   {
     firm: "线性资本", name: "王淮", role: "创始人兼 CEO",
