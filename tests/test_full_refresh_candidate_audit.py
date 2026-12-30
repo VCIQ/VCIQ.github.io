@@ -266,6 +266,43 @@ class PassiveAuditTests(unittest.TestCase):
                             if row["sourceId"] == "original-source"))
         self.assertEqual(public["companies"][0]["currentRun"]["retainedNewIdentityCount"], 0)
 
+    def test_restored_identity_explicitly_lost_to_capacity(self):
+        original = article("old", "original-source", "https://example.com/shared")
+        replacement = article("old", "temporary-source", "https://example.com/shared")
+        self.write([original])
+        self.init()
+        with patch.dict(os.environ, {audit.PHASE_ENV: "core"}), audit.observe_phase("core", self.path) as observer:
+            ledger.observe_crawl_accepted([replacement])
+            rows = crawler.merge_articles([original], [replacement], apply_capacity=False)
+            ledger.observe_crawl_accepted([original])
+            rows = crawler.merge_articles(rows, [original], apply_capacity=False)
+            self.assertEqual(ledger.identity(rows[0]), ledger.identity(original))
+            ledger.record_stage("capacity-retention", rows, [])
+            self.write([])
+            observer.complete(0)
+        self.phase("official", [])
+        public = audit.refresh_summary(self.path, self.output)
+        self.assertTrue(public["summary"]["currentRunLedgerBound"])
+        combined = audit.read_document(self.private / "combined.json")
+        for row in combined["candidates"]:
+            if row["sourceId"] == "temporary-source":
+                self.assertEqual(row["representative"]["sourceId"], "original-source")
+            else:
+                self.assertNotIn("representative", row)
+            self.assertNotIn(row["snapshotOutcome"], ("retained", "deduplicated"))
+    def test_capacity_cycle_requires_unique_winner_and_matching_output(self):
+        a, b = article("one"), article("two")
+        for winners, snapshot in [([a, b], []), ([a], [article("different")])]:
+            observer = audit.PassiveLedger(NOW)
+            observer.add([a, b], "baseline")
+            observer.duplicate(a, b)
+            observer.duplicate(b, a)
+            observer.stage("title-dedup", [a, b], winners)
+            observer.stage("capacity-retention", winners, [])
+            observer._resolve_capacity_cycles(snapshot)
+            with self.assertRaisesRegex(ValueError, "cyclic-observed-representative"):
+                observer.representative(ledger.identity(a))
+
     def test_unanchored_cycle_invalidates_phase_without_altering_snapshot(self):
         url = "https://example.com/shared"
         original = article("old", "original-source", url)

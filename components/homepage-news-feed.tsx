@@ -394,7 +394,7 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "fundraising", "investments", "linked", "project", "pipeline", "fit", "contacts", "watch", "weekly", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "adwatch", "linked", "project", "pool", "pipeline", "fit", "contacts", "watch", "weekly", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
   const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
@@ -642,6 +642,11 @@ export function HomepageNewsFeed({
   const watchNews = useMemo(() => venture ? articleBase.filter(item =>
     ventureSignals.has(item.id) && item.qualityStatus !== "低可信" &&
     !isHomepageEventDismissed(item, preferences)) : [], [venture, articleBase, ventureSignals, preferences]);
+  // Product releases usually lack a funding signal. Preserve the site's
+  // trust and dismissal rules, without widening the institution watch feed.
+  const adNews = useMemo(() => venture && ventureView === "adwatch" ? articleBase.filter(item =>
+    item.qualityStatus !== "低可信" && !isHomepageEventDismissed(item, preferences)) : [],
+  [venture, ventureView, articleBase, preferences]);
 
   const visibleArticles = useMemo(() => {
     if (channel === "focus") {
@@ -868,8 +873,11 @@ export function HomepageNewsFeed({
           <p>{venture ? "追踪基金募资、项目投资和投资机构，查阅原始披露。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
-        {venture && (ventureView === "project" || ventureView === "weekly" || ventureView === "pipeline") ?
-          <p>{ventureView === "pipeline" ? "融资跟进和备注仅保存在当前浏览器。" : ventureView === "project" ? "请在下方填写项目简介，内容只在浏览器内处理。" : "按公开披露日期汇总已关注机构的动态。"}</p> :
+        {venture && (ventureView === "adwatch" || ventureView === "project" || ventureView === "weekly" || ventureView === "pipeline" || ventureView === "pool") ?
+          <p>{ventureView === "adwatch" ? "跟踪广告与营销融资、竞品动向及投资机构变化。" :
+            ventureView === "pool" ? "筛选广告项目融资候选，接触前核对竞争性投资。" :
+            ventureView === "pipeline" ? "融资跟进和备注仅保存在当前浏览器。" : ventureView === "project" ?
+              "请在下方填写项目简介，内容只在浏览器内处理。" : "按公开披露日期汇总已关注机构的动态。"}</p> :
         <label className={styles.searchBox}>
           <Search size={18} aria-hidden="true" />
           <input
@@ -963,10 +971,10 @@ export function HomepageNewsFeed({
       {venture && (ventureResource
         ? <ventureResource.module.VenturePanel data={ventureResource.data} view={ventureView}
             nowMs={clockMs ?? Date.parse(archiveGeneratedAt)}
-            key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} signals={ventureSignals}
+            key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} adNews={adNews} signals={ventureSignals}
             facet={ventureFacet} onFacet={facet => updateReader({ facet })}
             onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "",
-              ...(["watch", "weekly", "project", "pipeline"].includes(next) || ["watch", "weekly", "project", "pipeline"].includes(ventureView) ? { q: "" } : {}) })}
+              ...(["watch", "weekly", "adwatch", "project", "pool", "pipeline"].includes(next) || ["watch", "weekly", "adwatch", "project", "pool", "pipeline"].includes(ventureView) ? { q: "" } : {}) })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
           ? <><strong>创投资料暂时无法加载</strong>

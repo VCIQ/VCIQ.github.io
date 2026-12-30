@@ -47,11 +47,12 @@ const phaseOf = (term: string) => fitStages.find(s => s.id === term || s.label =
 const isRound = (term: string) => ventureStage(term) !== "未分类" &&
   (term.length > 1 || /^[a-h]$/u.test(term));
 
-export function verifiedDeals(firm: Profile, end: string) {
+export function verifiedDeals(firm: Profile, end: string, includeUnclassified = false) {
   const rounds = new Map<string, Deal>();
   for (const d of firm.disclosures) {
-    if (d.kind !== "investment" || d.automatic || !d.title.trim() || !d.sector?.trim() ||
-      broad.test(fold(d.sector)) || d.date > end || !/^\d{4}-\d\d-\d\d$/u.test(d.date) ||
+    if (d.kind !== "investment" || d.automatic || !d.title.trim() ||
+      (!includeUnclassified && (!d.sector?.trim() || broad.test(fold(d.sector)))) ||
+      d.date > end || !/^\d{4}-\d\d-\d\d$/u.test(d.date) ||
       !Number.isFinite(Date.parse(d.date)) || new Date(d.date).toISOString().slice(0, 10) !== d.date) continue;
     const key = JSON.stringify([projectKey(d), roundKey(d.round),
       ventureStage(d.round) === "未分类" ? d.dealId ?? d.url : null]);

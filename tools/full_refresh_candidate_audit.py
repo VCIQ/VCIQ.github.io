@@ -186,9 +186,29 @@ class PassiveLedger(ledger_api.CandidateLedger):
         self._phase_output_identities = frozenset(
             ledger_api.identity(article) for article in articles)
         try:
+            self._resolve_capacity_cycles(articles)
             return super().finish(articles, status, **kwargs)
         finally:
             self._phase_output_identities = frozenset()
+
+    def _resolve_capacity_cycles(self, articles):
+        # A restored winner may subsequently be evicted. Only accept an
+        # observed, unique winner in the final capacity input, never an
+        # arbitrary member of a cycle or an identity inferred from a URL.
+        evidence = getattr(self, "_capacity_evidence", None)
+        if not evidence or evidence[1] != tuple(map(ledger_api.identity, articles)):
+            return
+        dropped = evidence[0]
+        for start in dropped.intersection(self.representatives):
+            path = set()
+            key = start
+            while key in self.representatives and key not in path:
+                if key in evidence[1]:
+                    break
+                path.add(key)
+                key = self.representatives[key]
+            if key == start and path.intersection(dropped) == {start}:
+                del self.representatives[start]
 
     def representative(self, key):
         visited = set()
@@ -209,13 +229,28 @@ class PassiveLedger(ledger_api.CandidateLedger):
     def add(self, *args, **kwargs):
         self.record("add", *args, **kwargs)
 
-    def stage(self, *args, **kwargs):
-        self.record("stage", *args, **kwargs)
+    def stage(self, name, before, after):
+        self._capacity_evidence = None
+        self.record("stage", name, before, after)
+        try:
+            previous = getattr(self, "_prior_winners", None)
+            self._prior_winners = None
+            if name in {"title-dedup", "adaptive-source-retention"}:
+                self._prior_winners = frozenset(map(ledger_api.identity, after))
+            elif name == "capacity-retention" and previous:
+                inputs = tuple(map(ledger_api.identity, before))
+                outputs = tuple(map(ledger_api.identity, after))
+                if (len(previous) == len(inputs) and previous == frozenset(inputs)
+                        and outputs == inputs[:len(outputs)]):
+                    self._capacity_evidence = (previous.difference(outputs), outputs)
+        except Exception:
+            self.failed = True
 
     def adapter(self, *args, **kwargs):
         self.record("adapter", *args, **kwargs)
 
     def duplicate(self, *args, **kwargs):
+        self._prior_winners = self._capacity_evidence = None
         self.record("duplicate", *args, **kwargs)
 
     def quality(self, *args, **kwargs):

@@ -6,6 +6,7 @@ import type { VentureContact } from "@/lib/venture-contacts";
 import { ventureWeekly, weeklyKeys, type WeeklyPeriod, type WeeklyEvent } from "@/lib/venture-weekly";
 import { Follow, WatchContext } from "./venture-personal";
 import { PipelineButton } from "./venture-pipeline";
+import { OfficialRoute, PersonEvidence } from "./venture-outreach";
 import styles from "./venture-channel.module.css";
 
 const reader = (view: string, name: string) =>
@@ -17,6 +18,8 @@ export function ContactCard({ person }: { person: VentureContact }) {
     <small><Link prefetch={false} href={reader("directory", firm)}>{firm} →</Link></small>
     <h3><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a></h3>
     <p>{role}</p>
+    <OfficialRoute firm={firm} />
+    <PersonEvidence person={person} />
     <div className={styles.close}>
       {sectors.length ? <><small>个人公开方向</small><strong>{sectors.join(" · ")}</strong></> :
         <small>资料未列明个人投资方向</small>}
