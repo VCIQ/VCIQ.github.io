@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T12:24:05+00:00",
+  "updatedAt": "2026-12-30T12:26:30+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -26638,6 +26638,106 @@
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-30T12:24:05+00:00",
       "createdBy": "VCIQ"
+    },
+    {
+      "id": "technology-6a5874b0baeaa12c2d77",
+      "kind": "technology",
+      "name": "DTC 品牌",
+      "aliases": [],
+      "keywords": [
+        "DTC 品牌"
+      ],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "technology-e1ca5e71346da1bd640b",
+      "kind": "technology",
+      "name": "GrowthGPT",
+      "aliases": [],
+      "keywords": [
+        "GrowthGPT"
+      ],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-943d1fee2c4954d09c4b",
+      "kind": "company",
+      "name": "LeapMind Growth",
+      "aliases": [],
+      "keywords": [
+        "LeapMind Growth"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "technology-36b3f36ea7638b5f8276",
+      "kind": "technology",
+      "name": "冷启动投放",
+      "aliases": [],
+      "keywords": [
+        "冷启动投放"
+      ],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "technology-ef8ec686cd4e50863579",
+      "kind": "technology",
+      "name": "自动扫描广告账户",
+      "aliases": [],
+      "keywords": [
+        "自动扫描广告账户"
+      ],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "person-13b2feb79b9adb667dc1",
+      "kind": "person",
+      "name": "马如平",
+      "aliases": [],
+      "keywords": [
+        "马如平"
+      ],
+      "state": "active",
+      "resolutionSource": "explicit-type",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "source-708d4eb55c9015879a87",
+      "kind": "source",
+      "name": "cmccap.com",
+      "aliases": [],
+      "keywords": [],
+      "state": "active",
+      "resolutionSource": "authenticated-manual-intent",
+      "resolutionStatus": "resolved",
+      "createdAt": "2026-12-30T12:26:30+00:00",
+      "createdBy": "VCIQ",
+      "url": "https://www.cmccap.com/",
+      "sourceType": "listing-search",
+      "sourceCategory": "media",
+      "region": "全球"
     }
   ],
   "memberships": [
@@ -166223,6 +166323,570 @@
         "source": "explicit-type",
         "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
         "decisionKey": "预测建模引擎",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f15c5edcae5b1e51b605",
+      "trackId": "track:ai",
+      "entityId": "technology-6a5874b0baeaa12c2d77",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-9014d6d455e5af413504",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充技术对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-e268c594f938c3bd58c4c7db",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "technology-6a5874b0baeaa12c2d77",
+        "requestedName": "DTC 品牌",
+        "kind": "technology"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "topic",
+        "entityType": "topic",
+        "canonicalName": "DTC 品牌",
+        "targetId": "topic:dtc品牌",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
+        "decisionKey": "dtc品牌",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-70912c1dc35da44979d9",
+      "trackId": "track:ai",
+      "entityId": "technology-e1ca5e71346da1bd640b",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-9d67e0308626a84ee055",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充技术对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-5dfded731e42ae5798fa3443",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "technology-e1ca5e71346da1bd640b",
+        "requestedName": "GrowthGPT",
+        "kind": "technology"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "topic",
+        "entityType": "topic",
+        "canonicalName": "GrowthGPT",
+        "targetId": "topic:growthgpt",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
+        "decisionKey": "growthgpt",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f20abd20f4a3ae4e17e1",
+      "trackId": "track:ai",
+      "entityId": "company-943d1fee2c4954d09c4b",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "medium",
+      "origins": [
+        {
+          "id": "origin-d8cb38beb4628a0ba802",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充公司对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-abfb7a249f85698fd1840cd7",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "company-943d1fee2c4954d09c4b",
+        "requestedName": "LeapMind Growth",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "LeapMind Growth",
+        "targetId": "company-candidate:leapmindgrowth",
+        "confidence": "medium",
+        "source": "source-context",
+        "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
+        "decisionKey": "leapmindgrowth",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-598152b76e342321a631",
+      "trackId": "track:ai",
+      "entityId": "technology-36b3f36ea7638b5f8276",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-4d4af0dda599609fb3e1",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充技术对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-deb19435611a69ccf65ecfc1",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "technology-36b3f36ea7638b5f8276",
+        "requestedName": "冷启动投放",
+        "kind": "technology"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "topic",
+        "entityType": "topic",
+        "canonicalName": "冷启动投放",
+        "targetId": "topic:冷启动投放",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
+        "decisionKey": "冷启动投放",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f18dbf52e3abe7812050",
+      "trackId": "track:ai",
+      "entityId": "technology-ef8ec686cd4e50863579",
+      "role": "keyword",
+      "state": "active",
+      "pinned": true,
+      "confidence": "high",
+      "origins": [
+        {
+          "id": "origin-b8913c2db153156ac357",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充技术对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-52ad90e7618d864dac546490",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "technology-ef8ec686cd4e50863579",
+        "requestedName": "自动扫描广告账户",
+        "kind": "technology"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "topic",
+        "entityType": "topic",
+        "canonicalName": "自动扫描广告账户",
+        "targetId": "topic:自动扫描广告账户",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“技术／主题”，且未与正式目录冲突。",
+        "decisionKey": "自动扫描广告账户",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-2105e22c1b51d8a7b84b",
+      "trackId": "track:ai",
+      "entityId": "person-13b2feb79b9adb667dc1",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "medium",
+      "origins": [
+        {
+          "id": "origin-070b43c288dd9d48371c",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/news/detail/441",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充人物对象;来源文章:CMC资本领投,前米哈游增长负责人打造AI增长 Agent 「GrowthGPT」:让增长从“手艺活”变“系统力” | CMC Portfolios"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-410e54dd94f920a3a2ace382",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "person-13b2feb79b9adb667dc1",
+        "requestedName": "马如平",
+        "kind": "person"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "person",
+        "entityType": "person",
+        "canonicalName": "马如平",
+        "targetId": "person:马如平",
+        "confidence": "medium",
+        "source": "explicit-type",
+        "reason": "管理员显式选择“人物”，且未与正式目录冲突。",
+        "decisionKey": "马如平",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-b4b25eae78bb2ddf1bb5",
+      "trackId": "track:ai",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-66f7149c4485e897d9cea369",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-05d3810d259ef47f4a0d",
+      "trackId": "track:track-1ccjq49",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-b211c0be67f9cd844af30196",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:track-1ccjq49",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-f579a3fb633f71651bc9",
+      "trackId": "track:semiconductor",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-b47875e9f6675c8ddf05f329",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:semiconductor",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-15a954f3082087cdbc1a",
+      "trackId": "track:robotics",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-7a4377565c6510fbd1d25038",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:robotics",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-6cc4365d050337f76f69",
+      "trackId": "track:ai-2",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-0b6f18e4bd1d23a5416329e1",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:ai-2",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-37786b61a35aeac7b12e",
+      "trackId": "track:space",
+      "entityId": "source-708d4eb55c9015879a87",
+      "role": "source-anchor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "verified",
+      "origins": [
+        {
+          "id": "origin-fbec6fc32919eb50dc7e",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-30T12:26:30+00:00",
+          "evidenceUrl": "https://www.cmccap.com/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": ""
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-c549f2012bfadffaa898899a",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-30T12:26:30+00:00",
+        "trackId": "track:space",
+        "entityId": "source-708d4eb55c9015879a87",
+        "requestedName": "cmccap.com",
+        "kind": "source"
+      },
+      "identityState": "complete",
+      "identityResolution": {
+        "status": "resolved",
+        "requestedType": "source",
+        "entityType": "source",
+        "canonicalName": "cmccap.com",
+        "targetId": "source-708d4eb55c9015879a87",
+        "confidence": "verified",
+        "source": "authenticated-manual-intent",
+        "reason": "由 allowlist 内的管理员显式提交。",
+        "decisionKey": "cmccapcom",
         "reclassified": false
       },
       "executionState": "applied"
