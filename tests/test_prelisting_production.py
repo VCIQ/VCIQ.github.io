@@ -36,8 +36,8 @@ class ProductionTests(unittest.TestCase):
 
     def test_registry_only_approved_routes_and_no_catalog_mutation(self):
         before = (direct.ROOT / "config/company_registry.json").read_bytes()
-        self.assertEqual(len(self.specs), 48)
-        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 47)
+        self.assertEqual(len(self.specs), 49)
+        self.assertEqual(sum(s["family"] != "changelog" for s in self.specs), 48)
         self.assertEqual(len({s["company"] for s in self.specs}), 41)
         self.assertEqual(before, (direct.ROOT / "config/company_registry.json").read_bytes())
 

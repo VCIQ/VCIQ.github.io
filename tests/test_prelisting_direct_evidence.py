@@ -12,7 +12,7 @@ class DirectEvidencePilotTests(unittest.TestCase):
     def test_explicit_selection_is_bounded_and_unknown_fails(self):
         selected = pilot.select_evidence(["蓝点触控", "蓝点触控", "墨芯人工智能"])
         self.assertEqual([row["company"] for row in selected], ["蓝点触控", "墨芯人工智能", "墨芯人工智能"])
-        self.assertEqual(len(pilot.select_evidence([])), 52)
+        self.assertEqual(len(pilot.select_evidence([])), 53)
         force = pilot.select_evidence(["原力无限"])
         self.assertEqual(len(force), 1)
         self.assertEqual(force[0]["expectedDate"], "2026-11-19")
