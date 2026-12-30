@@ -52,7 +52,7 @@ test("private matching is exact, and product-only records do not invent a confli
   assert.ok(!matchesPeer(peerNames("物自体科技（Noumena）"), "BOOT"));
   assert.ok(matchesPeer(peerNames("AdsGo.ai"), "易点天下"));
   assert.ok(matchesPeer(peerNames("GrowthGPT"), "LeapMind Growth"));
-  const pool = venturePool(profiles, people, now, { ...emptyPool(), rivals: ["深演智能"] }, new Set());
+  const pool = venturePool(profiles, people, now, { ...emptyPool(), rivals: ["AdAmigo.ai"] }, new Set());
   assert.ok(pool.rows.every(r => !r.direct.length));
   const firm = profiles.find(f => f.name === "CMC资本")!;
   const d = get("GrowthGPT").rounds[0].deal;

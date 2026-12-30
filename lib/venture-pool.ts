@@ -1,3 +1,4 @@
+import { coreName, exited, holding, matchesRival, pathIndex } from "./venture-capital";
 import type { VentureContact } from "./venture-contacts";
 import { projectKey, verifiedDeals, type FitRow } from "./venture-fit";
 import { homepageMaterialUrl } from "./homepage-event-identity";
@@ -61,6 +62,7 @@ const closeness = (d: Deal) => relevance(d) * 2 + Number(early(d));
 export function venturePool(profiles: readonly Firm[], contacts: readonly VentureContact[], now: number,
   settings: Settings, saved: ReadonlySet<string>) {
   const recent = ventureWindow(now, 90);
+  const affiliations = pathIndex(recent.end);
   const overrides = new Map(settings.levels);
   const pending = new Set(settings.rivals);
   const suggested = new Map<string, string>(peerSources.map(p => [fold(p.name), p.name]));
@@ -82,10 +84,20 @@ export function venturePool(profiles: readonly Firm[], contacts: readonly Ventur
       const matches = settings.rivals.filter(r => matchesPeer(names, r));
       if (matches.length) {
         matches.forEach(n => pending.delete(n));
-        direct.push(d);
+        if (!exited(d.role)) direct.push(d);
       } else if (relevance(d) === 4) similar.push(d);
     }
     const { name } = firm;
+    // Match an explicitly named firm, never the parent, LP, adviser or a
+    // person mentioned in a path. No snapshot adds a round or activity.
+    const paths = affiliations.get(name) ?? [];
+    const positions = paths.filter(p => holding(p) && matchesRival(p.peer, settings.rivals));
+    for (const p of positions) for (const r of settings.rivals)
+      if (matchesPeer(peerNames(p.peer), r)) pending.delete(r);
+    const paused = direct.length > 0 || positions.length > 0;
+    const coreDeals = deals.filter(d => coreName(d.title));
+    const exposure = [...new Set([...paths.map(p => p.peer), ...coreDeals.map(d => coreName(d.title)!)])];
+    const caution = similar.length > 0 || coreDeals.some(d => !exited(d.role)) || paths.some(holding);
     const team = people.get(name) ?? [];
     const channel = outreachFor(name);
     const pitch = acceptsPitch(name);
@@ -97,19 +109,19 @@ export function venturePool(profiles: readonly Firm[], contacts: readonly Ventur
     const mandate = team.flatMap(p => p.sectors).find(s => applications.test(s)) ??
       firm.sectors.find(s => applications.test(s));
     const fit = best ? relevance(best) : mandate ? 1 : 0;
-    if (!direct.length && !saved.has(name) && !overrides.has(name) &&
+    if (!paused && !exposure.length && !saved.has(name) && !overrides.has(name) &&
       fit < 2 && !(fit === 1 && domestic && reach)) return [];
     const activity = deals.filter(d => recent.includes(d.date));
     const active = new Set(activity.map(projectKey)).size;
     const score = fit + reach + Number(active > 0) + Number(!!best && early(best));
-    const automatic: Tier = direct.length ? "C" :
-      !similar.length && pitch && best && early(best) && score >= 6 ? "A" :
+    const automatic: Tier = paused ? "C" :
+      !caution && pitch && best && early(best) && score >= 6 ? "A" :
       fit > 0 && score >= 4 ? "B" : "C";
     const manual = overrides.get(name);
     // A newly disclosed investment must supersede even an old manual A.
     // Keep the previous override so a corrected rival list is reversible.
-    const level: Tier = direct.length ? "C" : manual ?? automatic;
-    return [{ firm, team, domestic, direct, similar, active, latest: activity.at(0), best, relevant,
+    const level: Tier = paused ? "C" : manual ?? automatic;
+    return [{ firm, team, domestic, direct, similar, paused, paths, exposure, coreDeals, active, latest: activity.at(0), best, relevant,
       reach, mandate, fit, pitch, level, automatic, manual, score, saved: saved.has(name) }];
   }).sort((a, b) => a.level.localeCompare(b.level) || b.score - a.score ||
     b.fit - a.fit || b.active - a.active || a.firm.name.localeCompare(b.firm.name, "zh-CN"));

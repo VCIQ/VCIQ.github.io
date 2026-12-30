@@ -17,7 +17,7 @@ export const cnPeers: PeerSource[] = [
   },
   {
     name: "飞书深诺", product: "Marvy 2.0", region: "国内", kind: "服务商",
-    areas: ["buying", "agent", "creative"], aliases: ["Meetsocial"],
+    areas: ["buying", "agent", "creative"], aliases: ["Meetsocial", "Marvy 2.0"],
     detail: "为出海品牌组织市场洞察、创意、媒介策略、投放和分析智能体，协同创建并优化广告活动。",
     url: "https://www.meetsocial.com/news/124", publisher: "飞书深诺",
   },

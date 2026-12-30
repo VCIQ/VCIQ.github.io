@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { capitalLink, holding } from "@/lib/venture-capital";
 import { createContext, useContext, useMemo, useState, useSyncExternalStore } from "react";
 import { emptyPool, parsePool, poolKey, venturePool, type Settings } from "@/lib/venture-pool";
 import styles from "./venture-channel.module.css";
@@ -47,16 +48,25 @@ export const PoolContext = createContext<ReturnType<typeof usePool> | null>(null
 export function InvestmentAlert({ firm, compact = false }: { firm: string; compact?: boolean }) {
   const pool = useContext(PoolContext);
   const row = pool?.byFirm.get(firm);
-  if (!row || !(row.direct.length || row.similar.length)) return null;
-  const direct = row.direct.length > 0;
-  const deals = [...row.direct, ...row.similar];
+  if (!row || !(row.direct.length || row.similar.length || row.exposure.length)) return null;
+  const direct = row.paused;
+  const deals = [...new Set([...row.direct, ...row.similar, ...row.coreDeals])];
+  const confirmed = deals.length || row.paths.some(holding);
   return <aside className={styles.conflict} data-priority={direct ? "high" : "review"} aria-label="竞争性投资预警">
-    <strong>{direct ? "投过指定竞品 · 暂缓披露" : "自动投放业务相近 · 待核对"}</strong>
+    <strong>{direct ? row.direct.length ? "投过指定竞品 · 暂缓披露" : "指定竞品有历史投资或持股 · 暂缓披露" :
+      !confirmed ? "间接关系或线索 · 仅核对" : row.exposure.length ? "核心竞品有投资关联 · 待核对" : "自动投放业务相近 · 待核对"}</strong>
     <small>{direct ? "先核实信息隔离和经办团队，暂不发送完整 BP、客户名单和投放数据。" :
-      "先发脱敏简介，确认客户和产品是否重叠。同方向投资不代表存在冲突。"}</small>
+      !confirmed ? "仅核对基金及决策团队，不据此认定直接投资或调整等级。" :
+      "先发脱敏简介，确认业务重叠和当前持股。历史投资不代表仍持有或存在冲突。"}</small>
     {deals.map(d => <small key={JSON.stringify([d.title, d.date, d.round, d.url, d.dealId])}>
       <a target="_blank" rel="noopener noreferrer" href={d.url}>{d.title} ↗</a>
-      {" · "}{[d.round, d.role, d.date, direct && row.similar.includes(d) && "仅方向相近"].filter(Boolean).join(" · ")}
+      {" · "}{[d.round, d.role, d.date, direct && !row.direct.includes(d) && "非指定项目"].filter(Boolean).join(" · ")}
+    </small>)}
+    {row.paths.map(p => <small key={p.peer + p.kind}>
+      <a href={p.refs[0]} target="_blank" rel="noopener noreferrer">{p.peer} · {p.kind} ↗</a> · {p.detail}
+    </small>)}
+    {row.exposure.map(peer => <small key={peer}>
+      <Link href={capitalLink("peers", peer)} prefetch={false}>查 {peer} 的融资与股东 →</Link>
     </small>)}
     {!compact && <Link href="/?channel=venture&view=pool&facet=alerts" prefetch={false}>查看预警与竞品设置 →</Link>}
   </aside>;

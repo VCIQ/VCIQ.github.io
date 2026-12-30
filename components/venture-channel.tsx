@@ -13,6 +13,9 @@ import { ProjectMatcher } from "./venture-project";
 import { AdWatch } from "./venture-adwatch";
 import { PoolContext, usePool } from "./venture-alerts";
 import { CandidatePool } from "./venture-pool";
+import { RadarNotice } from "./venture-radar";
+import { peerDirectory } from "@/lib/venture-peers";
+import { peerEvents } from "@/lib/venture-peer-events";
 import { PeerPanel } from "./venture-peers";
 import { OfficialRoute } from "./venture-outreach";
 import { acceptsPitch, checkedAt, outreachFor } from "@/lib/venture-outreach";
@@ -493,6 +496,8 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     </nav>
     {(view === "news" || opportunityView) && <DeadlineNotice calendar={calendar} onOpen={() => onView("calendar")} />}
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
+    {view === "pool" && <RadarNotice now={time} events={peerEvents(peerDirectory(allProfiles, contacts, data.acquisitions, time),
+      { ...data, peerItems: data.peerItems?.filter(s => !s.eventKey || !dismissed?.includes(s.eventKey)) }, adNews ?? watchNews, time)} />}
     {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} />}
     {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} data={data} news={adNews ?? watchNews} dismissed={dismissed}
       now={time} facet={facet} onFacet={onFacet} />}
