@@ -137,6 +137,43 @@ def strip_observed_suffix(title, url):
     return title
 
 
+def _gong_company_title(title):
+    return bool(re.search(r"共绩科技|共绩算力", title))
+
+
+def _gong_detail_window(ordered, found):
+    """Revisit one older issuer item without taking a viable detail slot.
+
+    Only a matching index and detail title can pass gong_verify. A title
+    without the issuer can therefore yield at most context. Preserve every
+    alias group in the original window and never promote a partial group.
+    """
+    selected = ordered[:BUDGET]
+    if len(ordered) <= BUDGET:
+        return selected
+
+    def terminal(url):
+        return urlsplit(url).path.rstrip("/").split("/")[-1]
+
+    counts = {}
+    for url in found:
+        key = terminal(url)
+        counts[key] = counts.get(key, 0) + 1
+
+    def single(row):
+        return counts[terminal(row["url"])] == 1
+
+    slot = next((i for i in reversed(range(len(selected)))
+                 if single(selected[i]) and not _gong_company_title(selected[i]["indexTitle"])), None)
+    if slot is not None:
+        for row in ordered[BUDGET:]:
+            if single(row) and _gong_company_title(row["indexTitle"]):
+                selected.pop(slot)
+                selected.append(row)
+                break
+    return selected
+
+
 def gong_discover(html, as_of):
     page = e.Page(html)
     found = {}
@@ -165,7 +202,7 @@ def gong_discover(html, as_of):
                "pathDepth": len(urlsplit(url).path.strip("/").split("/")) - 2}
         (accepted if within(day, as_of) else old).append(row)
     accepted.sort(key=lambda r: (r["indexDate"], -r["pathDepth"], r["url"]), reverse=True)
-    return accepted[:BUDGET], {"scopedDetailUrls": len(found), "indexOutsideWindow": len(old),
+    return _gong_detail_window(accepted, found), {"scopedDetailUrls": len(found), "indexOutsideWindow": len(old),
             "indexConflicts": conflicts, "eligibleForDetail": len(accepted),
             "omittedByLimit": max(0, len(accepted) - BUDGET)}
 
@@ -189,7 +226,7 @@ def gong_verify(row, html, as_of):
         return {**out, "status": "held", "reason": "index_detail_metadata_conflict"}
     if not within(day, as_of) or len(body) < 80 or not re.search(r"共绩科技|共绩算力", body):
         return {**out, "status": "held", "reason": "date_body_or_entity_gate"}
-    scope = ("company_operating_update" if re.search(r"共绩科技|共绩算力", title)
+    scope = ("company_operating_update" if _gong_company_title(title)
              else "technical_context_only")
     return {**out, "title": title, "publishedAt": day, **fingerprint_fields(body),
             "sourceRole": "company_news", "originHint": None, "originIndependence": "unverified",
@@ -407,6 +444,35 @@ class Tests(unittest.TestCase):
         return ('<link rel="canonical" href="'+url+'"><meta name="author" content="共绩算力团队">'
                 '<div><h1 class="!mt-0">'+(title or self.title)+'</h1><div class="text-gray-500">'+day
                 +'</div></div><article>'+(body or self.body)+'</article>')
+
+    def test_revisit_when_newer_context_pushes_out_company_news(self):
+        urls = [self.short.replace("b"*26, str(i).zfill(26)) for i in range(10)]
+        prior = self.card(self.short)
+        before, _ = gong_discover(prior, self.day)
+        self.assertEqual(before[0]["url"], self.short)
+        for n in (8, 9, 10):
+            page = prior + "".join(self.card(u, "技术教程", "2026年11月26日") for u in urls[:n])
+            rows, stats = gong_discover(page, self.day)
+            self.assertEqual(len(rows), 8)
+            self.assertEqual(stats["omittedByLimit"], n + 1 - 8)
+            self.assertEqual(rows[-1], before[0])
+            self.assertEqual(gong_verify(rows[-1], self.detail(self.short), self.day)["status"],
+                             "verified_detail")
+            self.assertEqual(gong_verify(rows[-1], self.detail(self.short, "更改标题"), self.day)["status"],
+                             "held")
+        self.assertNotIn(self.short, [r["url"] for r in gong_discover(page[len(prior):], self.day)[0]])
+
+    def test_no_displacement_of_company_or_partial_aliases(self):
+        urls = [self.short.replace("b"*26, str(i).zfill(26)) for i in range(8)]
+        newer = "".join(self.card(u, self.title, "2026年11月26日") for u in urls)
+        self.assertNotIn(self.short, [r["url"] for r in gong_discover(newer+self.card(self.short), self.day)[0]])
+        context = newer.replace(self.title, "技术教程")
+        for extra in (self.card(self.short)+self.card(self.long),
+                      self.card(self.short)+self.card(self.long, day="2026年01月01日"),
+                      self.card(self.short, day="2026年01月01日"),
+                      self.card(self.short, day="2026年12月03日"),
+                      self.card(self.short)+self.card(self.short, "共绩科技冲突标题")):
+            self.assertEqual(gong_discover(context+extra, self.day)[0], gong_discover(context, self.day)[0])
 
     def test_scoped_urls(self):
         self.assertEqual(gong_url(self.short),self.short)
