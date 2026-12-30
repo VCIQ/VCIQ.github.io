@@ -7,12 +7,13 @@ import type { LiveIntelligenceEvent } from "@/lib/use-articles";
 import type { VentureSignal } from "@/lib/homepage-venture-channel";
 import { ventureActivity, type VentureCard } from "@/lib/venture-activity";
 import { isMarketing, marketingFacet, marketingView } from "@/lib/venture-marketing";
-import { findContacts, investorContacts } from "@/lib/venture-contacts";
+import { findContacts, investorContacts, projectRoles } from "@/lib/venture-contacts";
 import { ventureWeekly } from "@/lib/venture-weekly";
 import { ProjectMatcher } from "./venture-project";
 import { AdWatch } from "./venture-adwatch";
 import { PoolContext, usePool } from "./venture-alerts";
 import { CandidatePool } from "./venture-pool";
+import { PeerPanel } from "./venture-peers";
 import { OfficialRoute } from "./venture-outreach";
 import { acceptsPitch, checkedAt, outreachFor } from "@/lib/venture-outreach";
 import { ContactCard, selectedPeriod, WeeklyPanel } from "./venture-research";
@@ -339,7 +340,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const pool = usePool(allProfiles, contacts, time, pipeline.entries);
   const contactView = view === "contacts";
   const week = ventureWeekly(personal.rows, time, view === "weekly" ? selectedPeriod(facet) : "recent");
-  const custom = view === "project" || view === "weekly" || view === "pipeline" || view === "adwatch" || view === "pool";
+  const custom = view === "project" || view === "weekly" || view === "pipeline" || view === "adwatch" || view === "pool" || view === "peers";
   const { track, stage } = fitSelection(facet);
   const fit = ventureFit(allProfiles, query, time, view === "fit" ? track : "", view === "fit" ? stage : "");
   const followed = personal.rows.filter(r => (facet !== "unread" || r.unread.length) &&
@@ -365,7 +366,8 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
   const recentView = view === "active";
   const activity = view === "investments" ? investments : view === "fundraising" ? fundraising : null;
   const filters = contactView ? [["", "全部人物"], ["partner", "合伙人"], ["director", "投资总监与董事"],
-    ["focus", "有个人投资方向"], ["case", "有明确关联项目"], ["email", "公开工作邮箱"], ["cn-tech", "国内 AI 应用与企业服务"],
+    ["management", "创始、管理合伙人及投资负责人"], ["focus", "有个人投资方向"], ["case", "有明确关联项目"],
+    ...Object.entries(projectRoles), ["email", "公开工作邮箱"], ["cn-tech", "国内 AI 应用与企业服务"],
     ["evidence", "有署名或观点"], ["author", "仅署名或引述"]] :
     watching ? [["", "全部关注"], ["unread", "只看未读 · " + personal.unread + " 条"]] :
     linkedView ? [["", "有募有投"], ["busy", "近30天密集投资 " + linkage.busy.length],
@@ -446,6 +448,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     { id: "fundraising", title: "募资动态", count: fundraising.length },
     { id: "investments", title: "投资动态", count: investments.length },
     { id: "adwatch", title: "AI4广告追踪", count: 0 },
+    { id: "peers", title: "广告竞品库", count: 0 },
     { id: "linked", title: "募投联动", count: linkage.linked.length },
     { id: "project", title: "项目找机构", count: allProfiles.length },
     { id: "pool", title: "融资候选池", count: 0 },
@@ -473,7 +476,7 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     <PoolContext.Provider value={pool}><section className={styles.panel} aria-label="创投资料">
     <nav className={styles.tabs} aria-label="创投分类">
       {tabs.map(tab => <button key={tab.id} type="button" aria-pressed={active.id === tab.id}
-        onClick={() => onView(tab.id)}>{tab.title}{!["project", "adwatch", "pool"].includes(tab.id) && <span>{tab.count}</span>}</button>)}
+        onClick={() => onView(tab.id)}>{tab.title}{!["project", "adwatch", "pool", "peers"].includes(tab.id) && <span>{tab.count}</span>}</button>)}
     </nav>
     <PipelineNotice now={time} open={view === "pipeline"} />
     {pool.error && <p role="alert">{pool.error}</p>}
@@ -490,10 +493,12 @@ export function VenturePanel({ data, view, query, shown, news, watchNews, adNews
     {(view === "news" || opportunityView) && <DeadlineNotice calendar={calendar} onOpen={() => onView("calendar")} />}
     {view === "pipeline" && <PipelinePanel now={time} contacts={contacts} firms={firmsByName} onView={onView} />}
     {view === "pool" && <CandidatePool facet={facet} onFacet={onFacet} />}
+    {view === "peers" && <PeerPanel profiles={allProfiles} contacts={contacts} acquisitions={data.acquisitions}
+      now={time} facet={facet} onFacet={onFacet} />}
     {view === "project" && <ProjectMatcher key={facet} preset={facet} profiles={allProfiles} contacts={contacts} now={time} />}
     {view === "adwatch" && <AdWatch data={data} news={adNews ?? watchNews} now={time} facet={facet} onFacet={onFacet} />}
     {view === "weekly" && <WeeklyPanel key={week.period} week={week} onFacet={onFacet} onView={onView} />}
-    {contactView && <p>按机构、人名、职务或方向搜索。个人投资方向以公开履历为准，署名、关联项目及机构赛道不推定为个人负责的投资。职务以原文日期为准。</p>}
+    {contactView && <p>按机构、人名、项目、职务或方向搜索。管理职务只反映公开履历。“明确经办或出手”需有个人参与投资的披露，不能据此认定最终决策权。董事会、官网列名与发言单独标注，职务以原文日期为准。</p>}
     {view === "fit" && <FitFilters fit={fit} facet={facet} onFacet={onFacet} />}
     {linkedView && <>
       <p>按北京时间截至 {linkage.recent.end} 的公开披露统计。近 180 天完成募集、近 90 天披露投资的机构共 {linkage.linked.length} 家，

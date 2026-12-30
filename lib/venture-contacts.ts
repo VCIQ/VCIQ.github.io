@@ -2,11 +2,16 @@ import type { FitRow } from "./venture-fit";
 import { homepageMaterialUrl } from "./homepage-event-identity";
 
 type Firm = FitRow["firm"];
+export const projectRoles = {
+  lead: "明确经办或出手", portfolio: "项目列名或代表案例", board: "董事会角色", comment: "公开发言或复盘",
+};
+export const managementRole = (p: ContactSource) =>
+  /(?:主管|管理|创始)合伙人|首席投资官|投资负责人|\b(?:managing partner|general partner|chief investment officer)\b/iu.test(p.role);
 export type ContactSource = {
   firm: string; name: string; role: string; sectors: string[]; url: string; asOf?: string;
   workEmail?: string;
   focusSource?: string;
-  project?: { name: string; relation: string; url: string };
+  project?: { name: string; relation: string; url: string; evidence: keyof typeof projectRoles };
 };
 export type VentureContact = ContactSource & {
   topics: string[]; mentions: NonNullable<Firm["record"]>["events"];
@@ -49,8 +54,10 @@ export function investorContacts(profiles: readonly Firm[], sources: readonly Co
 
 export function findContacts(contacts: readonly VentureContact[], query: string, facet = "") {
   const words = fold(query).split(/\s+/u).filter(Boolean);
-  return contacts.filter(p => {
+  const matches = contacts.filter(p => {
     if (facet === "case" && !p.project) return false;
+    if (facet === "management" && !managementRole(p)) return false;
+    if (Object.hasOwn(projectRoles, facet) && facet !== p.project?.evidence) return false;
     if (facet === "cn-tech" && (p.profile.region !== "中国" || p.kind === "author" ||
       !p.sectors.some(s => /AI\s*(?:应用|智能体)|企业级\s*AI|企业服务|企业软件|广告|营销|人工智能应用|SaaS/iu.test(s)))) return false;
     if (facet === "email" && !p.workEmail) return false;
@@ -61,4 +68,7 @@ export function findContacts(contacts: readonly VentureContact[], query: string,
       ...p.mentions.map(m => m.project)].join(" "));
     return words.every(w => terms.includes(w));
   });
+  if (facet === "case") matches.sort((a, b) =>
+    Number(b.project?.evidence === "lead") - Number(a.project?.evidence === "lead"));
+  return matches;
 }

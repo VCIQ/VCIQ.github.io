@@ -5,6 +5,7 @@ import { isMarketing, marketingFocus } from "./venture-marketing";
 import { ventureWindow } from "./venture-network";
 import { acceptsPitch, outreachFor } from "./venture-outreach";
 import { ventureStage } from "./venture-preferences";
+import { matchesPeer, peerNames, peerSources } from "./venture-peers";
 
 type Firm = FitRow["firm"];
 type Deal = FitRow["events"][number];
@@ -46,15 +47,6 @@ export function setLevel(settings: Settings, name: string, level: Tier | ""): Se
   return { ...settings, levels };
 }
 
-// Product aliases are explicitly documented in the corresponding disclosure.
-// Do not match fragments of names or names mentioned in an article's body.
-function aliases(deal: Deal) {
-  const names = deal.title.normalize("NFKC").split(/[()]/u).map(fold).filter(Boolean);
-  if (names[0] === "leapmindgrowth") names.push("growthgpt");
-  if (names[0] === "攀峰智能") names.push("moras");
-  return new Set([fold(deal.title), ...names]);
-}
-
 const applications = /AI\s*(?:应用|企业自动化|智能体)|企业级\s*AI|企业服务|企业软件|企业数字化|广告|营销|人工智能应用|SaaS/iu;
 const related = new Set(["buying", "b2b", "creative", "measurement", "commerce", "global"]);
 function relevance(d: Deal) {
@@ -71,7 +63,7 @@ export function venturePool(profiles: readonly Firm[], contacts: readonly Ventur
   const recent = ventureWindow(now, 90);
   const overrides = new Map(settings.levels);
   const pending = new Set(settings.rivals);
-  const suggested = new Map<string, string>();
+  const suggested = new Map<string, string>(peerSources.map(p => [fold(p.name), p.name]));
   const people = new Map<string, VentureContact[]>();
   for (const p of contacts) {
     if (p.kind === "author" || !(p.project || p.sectors.some(s => applications.test(s)))) continue;
@@ -86,8 +78,8 @@ export function venturePool(profiles: readonly Firm[], contacts: readonly Ventur
     const direct: Deal[] = [], similar: Deal[] = [];
     for (const d of deals) {
       if (isMarketing(d)) suggested.set(projectKey(d), d.title);
-      const names = aliases(d);
-      const matches = settings.rivals.filter(r => names.has(fold(r)));
+      const names = peerNames(d.title);
+      const matches = settings.rivals.filter(r => matchesPeer(names, r));
       if (matches.length) {
         matches.forEach(n => pending.delete(n));
         direct.push(d);

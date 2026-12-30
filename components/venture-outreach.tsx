@@ -1,4 +1,4 @@
-import type { VentureContact } from "@/lib/venture-contacts";
+import { projectRoles, type VentureContact } from "@/lib/venture-contacts";
 import { checkedAt, outreachFor } from "@/lib/venture-outreach";
 import { InvestmentAlert } from "./venture-alerts";
 import styles from "./venture-channel.module.css";
@@ -20,7 +20,7 @@ export function OfficialRoute({ firm, compact = false }: { firm: string; compact
 export function PersonEvidence({ person }: { person: VentureContact }) {
   const { workEmail, focusSource, project } = person;
   return <>
-    {project && <small>项目关联 · <a href={project.url} target="_blank" rel="noopener noreferrer">
+    {project && <small>项目关联 · {projectRoles[project.evidence] ?? "公开资料"} · <a href={project.url} target="_blank" rel="noopener noreferrer">
       {project.name} ↗</a> · {project.relation}</small>}
     {focusSource && <small><a href={focusSource} target="_blank" rel="noopener noreferrer">投资方向来源 ↗</a></small>}
     {workEmail && /^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/iu.test(workEmail) &&
