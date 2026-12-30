@@ -19,6 +19,7 @@ Source families:
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -74,6 +75,7 @@ MAX_NEWS_PER_SOURCE = 10
 MAX_FILINGS_PER_COMPANY = 6
 REQUEST_TIMEOUT = 18
 REQUEST_ATTEMPTS = 3
+MAX_GZIP_RESPONSE_BYTES = 16 * 1024 * 1024
 PUBLICATION_TIMEZONE = ZoneInfo("Asia/Taipei")
 TRACKING_PARAMETERS = {
     "utm_source",
@@ -437,7 +439,15 @@ def fetch_text(
         )
         try:
             with urlopen(request, timeout=timeout) as response:
-                return response.read().decode(
+                if response.headers.get("Content-Encoding", "").strip().lower() == "gzip":
+                    # Some feeds send gzip even when the request asks for identity.
+                    with gzip.GzipFile(fileobj=response) as decoded:
+                        body = decoded.read(MAX_GZIP_RESPONSE_BYTES + 1)
+                    if len(body) > MAX_GZIP_RESPONSE_BYTES:
+                        raise ValueError("gzip response exceeds the decoded size limit")
+                else:
+                    body = response.read()
+                return body.decode(
                     response.headers.get_content_charset() or "utf-8",
                     errors="replace",
                 )
