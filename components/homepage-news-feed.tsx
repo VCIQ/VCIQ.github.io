@@ -394,7 +394,7 @@ export function HomepageNewsFeed({
   const reader = innovation || venture;
   const search = useSyncExternalStore(subscribeChannelLocation, readerLocation, emptyLocation);
   const params = new URLSearchParams(reader ? search : "");
-  const ventureView = selection(["news", "fundraising", "investments", "adwatch", "peers", "linked", "project", "pool", "pipeline", "fit", "contacts", "watch", "weekly", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
+  const ventureView = selection(["news", "fundraising", "investments", "adwatch", "security", "peers", "linked", "project", "pool", "pipeline", "fit", "contacts", "watch", "weekly", "directory", "active", "co-investments", "preferences", "opportunities", "calendar", "sources", "research", "holdings"] as const, params.get("view"));
   const ventureFacet = params.get("facet") ?? "";
   const ventureArchive = venture && ventureView !== "news";
   const [ventureResource, setVentureResource] = useState<{
@@ -644,7 +644,7 @@ export function HomepageNewsFeed({
     !isHomepageEventDismissed(item, preferences)) : [], [venture, articleBase, ventureSignals, preferences]);
   // Product releases usually lack a funding signal. Preserve the site's
   // trust and dismissal rules, without widening the institution watch feed.
-  const adNews = useMemo(() => venture && (ventureView === "adwatch" || ventureView === "peers") ? articleBase.filter(item =>
+  const adNews = useMemo(() => venture && (ventureView === "adwatch" || ventureView === "security" || ventureView === "peers") ? articleBase.filter(item =>
     item.qualityStatus !== "低可信" && !isHomepageEventDismissed(item, preferences)) : [],
   [venture, ventureView, articleBase, preferences]);
 
@@ -873,8 +873,9 @@ export function HomepageNewsFeed({
           <p>{venture ? "追踪基金募资、项目投资和投资机构，查阅原始披露。" : innovation ? "按事件日期排列，项目阶段以原始披露为准。" : "重要度、可信度、关联来源、关注赛道与稍后读共同排序。"}</p>
         </div>
 
-        {venture && (ventureView === "adwatch" || ventureView === "peers" || ventureView === "project" || ventureView === "weekly" || ventureView === "pipeline" || ventureView === "pool") ?
+        {venture && (ventureView === "adwatch" || ventureView === "security" || ventureView === "peers" || ventureView === "project" || ventureView === "weekly" || ventureView === "pipeline" || ventureView === "pool") ?
           <p>{ventureView === "adwatch" ? "跟踪广告与营销融资、竞品动向及投资机构变化。" :
+            ventureView === "security" ? "按原始披露追踪安全投融资，跟进记录仅保存在本机。" :
             ventureView === "peers" ? "比较广告产品、核对融资与投资人。搜索和竞品选择留在本地。" :
             ventureView === "pool" ? "筛选广告项目融资候选，接触前核对竞争性投资。" :
             ventureView === "pipeline" ? "融资跟进和备注仅保存在当前浏览器。" : ventureView === "project" ?
@@ -975,7 +976,7 @@ export function HomepageNewsFeed({
             key={ventureView} query={normalizedQuery} shown={feedLimit} news={visibleArticles} watchNews={watchNews} adNews={adNews} signals={ventureSignals}
             facet={ventureFacet} onFacet={facet => updateReader({ facet })}
             onView={next => updateReader({ view: next === "news" ? "" : next, facet: "", region: "",
-              ...(["watch", "weekly", "adwatch", "peers", "project", "pool", "pipeline"].includes(next) || ["watch", "weekly", "adwatch", "peers", "project", "pool", "pipeline"].includes(ventureView) ? { q: "" } : {}) })}
+              ...(["watch", "weekly", "adwatch", "security", "peers", "project", "pool", "pipeline"].includes(next) || ["watch", "weekly", "adwatch", "security", "peers", "project", "pool", "pipeline"].includes(ventureView) ? { q: "" } : {}) })}
             onMore={() => updateReader({ shown: String(feedLimit + FEED_BATCH) })} />
         : <div className={styles.emptyState} role="status">{ventureFailed
           ? <><strong>创投资料暂时无法加载</strong>
