@@ -33,17 +33,28 @@ export function diligenceBrief(item: PriorityItem, person?: VentureContact) {
       ? "机构样本中出现早期投资，答辩应优先证明问题真实性、产品差异、试点转付费路径和创始团队执行力。"
       : "未从当前最佳案例确认明确阶段，建议先询问基金当前投资阶段、单笔范围及领投偏好，不要预设投资额度。";
   const audience = roleFocus(person);
+  const adtech = focus.some(s => /广告|营销|媒体|AdTech|MarTech/iu.test(s));
+  const auto = focus.some(s => /汽车|出行|智能车/iu.test(s));
+  const commerce = focus.some(s => /电商|消费|零售/iu.test(s));
+  const positioningQuestion = best
+    ? `你们与我们公开投资的“${best.title}”在目标客户、核心工作流、收费方式和技术边界上有何异同？是否存在组合内竞争或信息隔离问题？`
+    : "你们与现有媒体原生工具、代理商和营销SaaS的边界是什么？客户为什么需要独立采购？";
+  const incrementalQuestion = auto
+    ? "汽车线索到试驾、锁单、交付的长链路中，如何处理跨月转化、退订、库存与门店跟进差异，证明增量来自策略而非线索结构变化？"
+    : commerce
+      ? "跨媒体预算调整后，如何合并全店订单、扣除退货退款并排除自然销量迁移，证明净增贡献而非平台归因增长？"
+      : "如何证明优化带来的是增量成交，而不是平台归因、自然转化或预算迁移？有没有对照组、留出组或地域实验？";
   const questions: DiligenceQuestion[] = [
     {
-      id: "positioning", theme: "产品定位与价值边界", priority: "核心",
-      question: "你们究竟是广告代理服务商、AI素材工具，还是广告主侧跨媒体营销决策平台？客户为什么需要独立采购？",
-      why: "AI4广告赛道容易把代运营、工具软件和决策基础设施混为一谈。投资人会追问收入来源、产品边界及可复制性。",
-      answerFrame: "先用一句话定义目标客户与决策场景；分别列出已交付产品、收费模块和规划模块。说明客户购买的是哪项决策结果，而不是把所有能力都说成已经成熟。",
-      evidence: ["产品架构图与当前可用功能清单", "合同/订单对应的产品模块", "已上线与路线图的版本对照"]
+      id: "positioning", theme: "产品定位与机构组合差异", priority: "核心",
+      question: positioningQuestion,
+      why: "投资人会把项目与机构既有组合、原生平台能力及相邻SaaS比较，重点核查差异化和潜在组合冲突。",
+      answerFrame: "先用一句话定义目标客户与决策场景；按客户、工作流、产品层级、收费模式和数据权限逐项对比。明确哪些功能已交付、哪些仍是规划。",
+      evidence: ["产品架构图与当前可用功能清单", "机构相关案例与本项目差异对照表", "合同/订单对应的产品模块"]
     },
     {
       id: "incrementality", theme: "效果归因与增量证明", priority: "核心",
-      question: "如何证明优化带来的是增量成交，而不是平台归因、自然转化或预算迁移？有没有对照组、留出组或地域实验？",
+      question: incrementalQuestion,
       why: "广告优化最关键的可信度问题是因果归因。平台ROAS和归因转化不能单独证明真实增量。",
       answerFrame: "说明实验假设、随机化/匹配方法、样本量、观察窗口、主要指标、置信区间及失败实验；把平台归因结果与增量结果分开展示。",
       evidence: ["实验方案和预注册指标", "原始曝光/点击/线索/成交数据及时间戳", "对照组结果、统计检验与复现实验"]
@@ -72,7 +83,7 @@ export function diligenceBrief(item: PriorityItem, person?: VentureContact) {
     {
       id: "go-to-market", theme: "客户获取与规模化", priority: "高",
       question: "从试点到付费、从单客户到多客户复制的转化率和周期是多少？销售增长是否依赖创始人关系或重交付团队？",
-      why: "早期项目常有示范客户，但尚未证明可重复获客。投资人会核查销售漏斗与实施产能。",
+      why: "示范客户不等于可重复获客。投资人会核查销售漏斗、实施产能和客户集中度。",
       answerFrame: "按行业和客户层级列出线索、试点、付费、续费的漏斗及周期；拆分直销、渠道和生态伙伴贡献，并说明每新增客户所需实施人天。",
       evidence: ["CRM漏斗及阶段定义", "试点转付费和续费记录", "交付人力、实施周期及客户集中度"]
     },
@@ -94,14 +105,10 @@ export function diligenceBrief(item: PriorityItem, person?: VentureContact) {
   const selected = growth
     ? ["positioning", "economics", "unit-economics", "incrementality", "go-to-market", "risk", "ai-moat", "capital"]
     : ["positioning", "incrementality", "economics", "ai-moat", "go-to-market", "unit-economics", "risk", "capital"];
-  const ordered = selected.map(id => questions.find(q => q.id === id)!);
   return {
-    institution: item.name,
-    audience,
-    focus: focus.slice(0, 5),
-    caseLine,
-    stageLine,
-    questions: ordered,
+    institution: item.name, audience, focus: focus.slice(0, 5), caseLine, stageLine,
+    caseUrl: best?.url,
+    questions: selected.map(id => questions.find(q => q.id === id)!),
     caution: "以下为基于公开机构画像生成的模拟问题，不代表该机构或该投资人的真实立场、内部尽调清单或投资承诺。公司数据必须由合同、财务台账、实验记录和授权文件支持；没有证据时应明确回答“尚未验证”。"
   };
 }
