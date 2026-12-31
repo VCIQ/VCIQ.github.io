@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T09:01:49+00:00",
+  "updatedAt": "2026-12-31T09:15:18+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -27033,6 +27033,20 @@
       "resolutionSource": "source-context",
       "resolutionStatus": "review",
       "createdAt": "2026-12-31T09:01:49+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-e428eb13c9f50c34db38",
+      "kind": "company",
+      "name": "君同未来",
+      "aliases": [],
+      "keywords": [
+        "君同未来"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-31T09:15:18+00:00",
       "createdBy": "VCIQ"
     }
   ],
@@ -168734,6 +168748,53 @@
         "source": "source-context",
         "reason": "原文邻近语境更像技术、项目或工具，不能直接作为公司写入。",
         "decisionKey": "瑞莱智慧",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-06b46d982abf02509eff",
+      "trackId": "track:ai-2",
+      "entityId": "company-e428eb13c9f50c34db38",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-76ca3e0abe2c0e882984",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-31T09:15:18+00:00",
+          "evidenceUrl": "https://www.gentel.com/zh/home",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充公司对象;来源文章:君同未来(全称:杭州君同未来科技有限责任公司,官网见 君同未来)是一家成立于2024年6月的AI安全与治理企业,主打面向 AI Agent 及大模型的全生命周期可信基础设施。"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-fff4455be7d8d00d422a325e",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-31T09:15:18+00:00",
+        "trackId": "track:ai-2",
+        "entityId": "company-e428eb13c9f50c34db38",
+        "requestedName": "君同未来",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "君同未来",
+        "targetId": "",
+        "confidence": "low",
+        "source": "source-context",
+        "reason": "原文邻近语境更像技术、项目或工具，不能直接作为公司写入。",
+        "decisionKey": "君同未来",
         "reclassified": false
       },
       "executionState": "applied"
