@@ -29,10 +29,101 @@ export const securitySources = {
   "mtr": "https://www.mtrlab.com.hk/en/news/eagle-cloud-raises-series-b-plus-backed-by-mtr-lab/",
   "lx": "https://www.linkxcap.com/",
   "ry2": "https://www.winreal.vc/nd.jsp?fromMid=3&groupId=-1&id=258",
-  "ry": "https://www.winreal.vc/col.jsp?id=105"
+  "ry": "https://www.winreal.vc/col.jsp?id=105",
+  "min": "https://www.minxin.com.hk/about_minxin.php",
+  "gkt": "https://wxapp.cashcapital.cn/team.html",
+  "gkp": "https://cashcapital.cn/team/1.html",
+  "hl": "https://m.indexvc.com/service/trade/8160.html",
+  "tt": "https://www.ainanjing.org.cn/newsinfo/2020556.html",
+  "ttp": "https://www.forbeschina.com/investment/70231",
+  "ttc": "https://www.ainanjing.org.cn/ctjj",
+  "tup": "https://www.tusstar.com/consult_detail?category=space&id=18816&type=news",
+  "nlp": "https://www3.nlvc.com/zh/team/dengfeng",
+  "nlc": "https://nlvc.com/contact-us/",
+  "lg": "https://alumni.pbcsf.tsinghua.edu.cn/wdkdztx/60.pdf.pdf#page=28",
+  "lxc": "https://www.linkxcap.com/zh/",
+  "mon": "https://monolithmgt.com/en/team/?lan=en%2F",
+  "mo": "https://monolithmgt.com/?lan=zh",
+  "yqt": "https://cloud.tencent.com/edu/learning/live-3580",
+  "yqr": "https://ifenxi.com/research/content/5434",
+  "ryp": "https://www.winreal.vc/col.jsp?id=105",
+  "rycase": "https://www.winreal.vc/nd.jsp?fromMid=452&id=375",
+  "de": "https://alumni.fudan.edu.cn/d8/6f/c14596a776303/page.htm",
+  "fu": "https://www.fudankc.cn/index.html",
+  "dl": "https://m.21jingji.com/article/20200813/08284faa3ef95f7fa9497d5427bc1bd8.html",
+  "vbp": "https://www.pedaily.cn/2026investor/4861.shtml",
+  "vbc": "https://www.vitalbridge.com/",
+  "mtp": "https://www.mtrlab.com.hk/zh/our-story/",
+  "qvc": "https://www.qbe.com/ventures/team",
+  "qvr": "https://www.qbe.com/ventures/news/why-we-invested-in-converge-and-will-keep-investing-in-cyber",
+  "qvs": "https://www.qbe.com/ventures",
+  "allp": "https://allianzx.com/team/",
+  "allc": "https://allianzx.com/contact",
+  "fgc": "https://forgepointcap.com/companies/converge/",
+  "fgd": "https://forgepointcap.com/team/don-dixon/",
+  "fgj": "https://forgepointcap.com/team/jimmy-park/",
+  "aweb": "https://news.pedaily.cn/202008/459217.shtml",
+  "alt": "https://www.iig.citic.com/index.php?a=show&catid=17&id=3",
+  "mtrsub": "https://www.mtrlab.com.hk/en/submit-pitch/",
+  "minfund": "https://www.minxin.com.hk/fund_business.php",
+  "zhz": "https://eu.36kr.com/zh/p/4114498885375622",
+  "egr": "https://www.mtrlab.com.hk/en/news/eagle-cloud-raises-series-b-plus-backed-by-mtr-lab/",
+  "vh": "https://www.tusstar.com/about",
+  "ap": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0529/2025052900766_c.pdf#page=8",
+  "lxp": "https://www.linkxcap.com/zh/team.html",
+  "aq": "https://hzbcds.zju.edu.cn/2026/0205/c85669a3132834/page.htm",
+  "aq2": "https://news.pedaily.cn/202603/562007.shtml",
+  "cr": "https://api3.cls.cn/share/article/2514305?app=stib&os=android&sv=219",
+  "dt": "https://eu.36kr.com/zh/p/4114498885375622",
+  "cf": "https://www.cyera.com/press-releases/cyera-raises-400m-to-meet-rapidly-growing-demand-for-ai-security-among-enterprises",
+  "op": "https://www.prnewswire.com/news-releases/opaque-raises-24m-series-b-at-300m-valuation-to-advance-confidential-ai-for-the-enterprise-302685635.html",
+  "cg": "https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era",
+  "hu": "https://www.prnewswire.com/news-releases/hush-security-raises-30m-to-close-the-ai-agent-governance-gap-with-akamai-joining-as-strategic-investor-302836307.html",
+  "cx": "https://www.cyera.com/press-releases/cyera-announces-400-million-investment-from-goldman-sachs-to-build-the-trust-layer-for-the-agentic-enterprise",
+  "ch": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+  "wi": "https://witness.ai/resources/witnessai-raises-58-million-for-global-expansion-and-announces-new-ways-to-secure-ai-agents/",
+  "ze": "https://zenity.io/press-release/zenity-raises-125-million-to-secure-the-era-of-1-billion-ai-agents",
+  "hi": "https://www.prnewswire.com/news-releases/hiddenlayer-raises-100m-series-b-to-advance-trustworthy-ai-302867783.html",
+  "ri": "https://www.prnewswire.com/news-releases/rein-security-raises-25-million-to-secure-the-ai-agents-enterprises-build-and-stop-the-ones-that-attack-them-302901591.html",
+  "au": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
+  "to": "https://torq.io/news/torq-seriesd/?trk=article-ssr-frontend-pulse_little-text-block",
+  "co": "https://www.securityweek.com/cogent-security-raises-42-million-for-ai-driven-vulnerability-management/",
+  "rc": "https://www.securityweek.com/reclaim-security-raises-20-million-to-accelerate-remediation/",
+  "ex": "https://www.exaforce.com/blogs/series-b",
+  "da": "https://www.securityweek.com/daylight-lands-80-million-for-ai-powered-security-operations/",
+  "st": "https://alven.co/news/sto%C3%AFk-raises-%E2%82%AC20m-in-a-series-c-to-strengthen-its-european-leadership-in-cyber-risk",
+  "rl": "https://www.riskledger.com/resources/series-b-funding",
+  "pt": "https://www.prnewswire.com/news-releases/petual-raises-25m-series-a-led-by-iconiq-to-scale-automated-control-testing-for-internal-audit-302953591.html",
+  "cv": "https://www.convergeins.com/blog/converge-raises-25-million-series-b-on-path-to-become-industrys-leading-profitable-cyber-insurtech",
+  "wiz": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/?trk=public_post_comment-text"
 } as const;
 
 export const securityDeals = [
+  ["aq","2026-02-05","融资","数据与权限","安泉数智","Pre-A 轮","数千万元人民币","英诺天使基金、杭州人才基金、伍零伍零基金等。","研究院披露","面向机构提供数据安全治理和大模型安全服务。按报道日期统计，交割年份另核。"],
+  ["aq2","2026-03-24","融资","数据与权限","安泉数智","轮次未披露","数千万元人民币","元起资本独家投资。","投资界","在数据流通中保护敏感信息，管控模型输入和输出。比较数据管控与核保复核的独立收费。"],
+  ["cr","2026-10-25","融资","安全运营","链式反应","种子轮","数百万元人民币","报道列出微步在线和靖安科技相关方，未列具体出资主体。","科创板日报","用 AI 自动执行企业安全测试，按使用量探索收费。试用企业不能直接算作付费客户。"],
+  ["dt","2026-12-16","融资","模型与智能体","智汇华清","Pre-A 轮","数千万元人民币","智谱国泰海通基金与星连资本共同投资。","36氪","通过模型网关和终端防护，管理模型调用和智能体权限。核查平台许可与行业复核的责任边界。"],
+  ["cf","2026-01-08","融资","数据与权限","Cyera","F 轮","4 亿美元","黑石管理的基金领投，Accel、Coatue 等参投。","Cyera","识别企业敏感数据，追踪 AI 使用这些数据的方式。与同年其他轮次分别计数。"],
+  ["op","2026-02-12","融资","数据与权限","OPAQUE","B 轮","2,400 万美元","Walden Catalyst 领投，英特尔资本等参投。","OPAQUE 新闻稿","在受保护的环境中处理敏感数据，支持企业使用 AI。核对敏感数据的使用范围与验收条件。"],
+  ["cg","2026-06-10","融资","数据与权限","Cyera","G 轮","6 亿美元","Evolution Equity Partners 领投，Cyberstarts、淡马锡等参投。","Cyera","关联数据和身份，识别人与智能体各自的访问行为。与 9 月追加投资分列。"],
+  ["hu","2026-07-28","融资","数据与权限","Hush Security","A 轮","3,000 万美元","Akamai 战略参投，原投资方包括 Battery Ventures 和 YL Ventures。","Hush Security 新闻稿","按任务给智能体临时授权，记录其操作。核查授权撤销及追溯完整度。"],
+  ["cx","2026-09-22","融资","数据与权限","Cyera","G 轮追加","4 亿美元","高盛另类投资旗下的成长股权投资团队追加投资。","Cyera","统一管理人员、机器和智能体的数据访问权限。仅计本次追加金额。"],
+  ["ch","2026-12-16","融资","数据与权限","Cyera","H 轮","10 亿美元","Cyberstarts 领投，Accel、黑石、红杉等参投。","Cyera","把数据权限与业务场景关联，约束智能体的操作范围。不把企业估值计作融资额。"],
+  ["wi","2026-01-13","融资","模型与智能体","WitnessAI","战略融资","5,800 万美元","Sound Ventures 领投，高通创投、三星创投等参投。","WitnessAI","识别企业内的 AI 使用行为，为应用和智能体执行安全策略。未推断对应字母轮次。"],
+  ["ze","2026-08-03","融资","模型与智能体","Zenity","C 轮","1.25 亿美元","Norwest 领投，Qumra Capital 等参投。","Zenity","发现企业部署的智能体，管理权限并监督运行行为。关注误拦漏放与正常完成率。"],
+  ["hi","2026-09-02","融资","模型与智能体","HiddenLayer","B 轮","1 亿美元","Delta-v Capital 领投，微软旗下 M12、摩根士丹利等参投。","HiddenLayer 新闻稿","保护企业部署的生成式 AI、预测模型和智能体应用。核查支持的模型和业务环境。"],
+  ["ri","2026-10-08","融资","模型与智能体","Rein Security","A 轮","2,500 万美元","Glilot Capital 与 Sienna Venture Capital 联合领投。","Rein Security 新闻稿","在运行时监测智能体执行了什么操作、访问了哪些资源。核对对正常业务的影响。"],
+  ["au","2026-12-15","融资","模型与智能体","Aurascape","B 轮","5,500 万美元","Seligman Ventures 与 Mayfield 联合领投。","SecurityWeek","对员工和智能体使用 AI 的行为执行统一安全策略。关注策略一致性。"],
+  ["to","2026-01-12","融资","安全运营","Torq","D 轮","1.4 亿美元","Merlin Ventures 领投。","Torq","让智能体在安全运营中心承担告警调查和响应任务。采用公告正文日期。"],
+  ["co","2026-02-18","融资","安全运营","Cogent Security","A 轮","4,200 万美元","Bain Capital Ventures 领投，Greylock 等参投。","SecurityWeek","帮助安全团队排定风险修复顺序，跟踪处置结果。关注风险任务的完成成本。"],
+  ["rc","2026-03-05","融资","安全运营","Reclaim Security","A 轮","2,000 万美元","Acrew Capital 领投，QP Ventures 和 Ibex Investors 参投。","SecurityWeek","在实施整改前评估对生产系统的影响，降低中断风险。仅计本轮，不累计。"],
+  ["ex","2026-05-12","融资","安全运营","Exaforce","B 轮","1.25 亿美元","Mayfield、Khosla Ventures、HarbourVest 等投资。","Exaforce","结合企业业务背景调查告警，帮助分析人员核实事件。计算实际复核工时。"],
+  ["da","2026-11-12","融资","安全运营","Daylight","B 轮","8,000 万美元","高盛另类投资旗下成长股权团队领投，Okta Ventures 等参投。","SecurityWeek","结合 AI 和人工复核，为企业持续分析和处置安全事件。比较人工介入和返工比例。"],
+  ["st","2026-01-20","融资","风险量化与保险","Stoïk","C 轮","2,000 万欧元","Impala 与 Opera Tech Ventures 联合领投，Alven、a16z 参投。","Alven","把风险预防、事件响应和网络保险结合起来，服务中小企业。保费和软件收入分列。"],
+  ["rl","2026-07-15","融资","风险量化与保险","Risk Ledger","B 轮","2,400 万英镑","Axiom Equity 领投，原投资方 Mercia Ventures 参投。","Risk Ledger","让企业和供应商共享安全控制信息，持续评估供应链风险。比较跨供应商复用率。"],
+  ["pt","2026-12-01","融资","风险量化与保险","Petual","A 轮","2,500 万美元","ICONIQ 领投，a16z、First Round Capital 等参投。","Petual 新闻稿","帮助内审团队收集证据，测试内部控制是否有效。仅作内控取证流程参照。"],
+  ["cv","2026-12-15","融资","风险量化与保险","Converge","B 轮","2,500 万美元","QBE Ventures、Forgepoint Capital 等参投。","Converge","将企业安全信号用于网络险核保，向经纪人提供风险评估。保险业务规模不等于软件收入。"],
+  ["wiz","2026-03-11","并购","数据与权限","Wiz","收购交割公告","交割公告未在此计价","Google","Google","云安全平台整合。原协议价格不计入同行融资额。"],
   ["bz", "2026-12-23", "融资", "模型与智能体", "白泽驭智", "天使轮", "金额未披露", "复旦科创领投，德同资本跟投", "科创板日报", "智能体运行时治理。比较真实业务的误拦、延迟和部署覆盖。"],
   ["eg2", "2026-09-14", "融资", "模型与智能体", "亿格云", "B+ 轮", "近亿元人民币", "MTR Lab、北极光创投联合投资", "亿格云", "企业 AI 治理。与同年 B 轮分开，核查扩展至智能体后的独立付费。"],
   ["mna", "2026-08-19", "并购", "风险量化与保险", "At-Bay", "收购协议公告", "企业价值 5.75 亿美元", "慕尼黑再保险集团", "慕尼黑再保险", "公告列有交割条件。与 D 轮融资分列，不推定已完成交割。"],
@@ -50,7 +141,10 @@ export const securityDeals = [
   ["at", "2021-07-27", "融资", "风险量化与保险", "At-Bay", "D 轮", "1.85 亿美元", "Icon Ventures、Lightspeed Venture Partners 联合领投", "At-Bay", "比较主动防护与保险分销，注意承保资质和风险资本差异。"],
   ["a", "2020-08-28", "融资", "风险量化与保险", "源堡科技", "A 轮", "数千万元人民币", "高瓴创投领投，睿嘉资产、启迪之星跟投", "36氪", "关注量化评估平台如何进入核保流程。历史投资不推断后续意愿。"]
 ].map(([id, date, kind, sector, company, round, amount, investors, publisher, note]) =>
-  ({ id, date, kind, sector, company, round, amount, investors, publisher, note, url: source(id) }));
+  ({ id, date, kind, sector, company, round, amount, investors, publisher, note, url: source(id) })).sort((a, b) => b.date.localeCompare(a.date));
+
+// Fixed disclosure cohort used in the 2026 comparison. Never auto-include a new event.
+export const peerIds2026 = new Set(["eg","re2","eg2","bz","aq","aq2","cr","dt","cf","op","cg","hu","cx","ch","wi","ze","hi","ri","au","to","co","rc","ex","da","st","rl","pt","cv"]);
 
 export const securityProof = [
   ["bank", "大型银行网络安全保险", "2026 年第二批试点公示第 38 项", "公示方案可验证，须另核银行合同、覆盖范围及验收。"],
@@ -60,24 +154,38 @@ export const securityProof = [
   ["fund", "闽信集团基金投资披露", "累计投资 8,170 万元，约占 28.61%", "基金投资成本含多笔交易。与增资、股权转让分开核对，不相加。"]
 ].map(([id, title, value, note]) => ({ id, title, value, note, url: source(id) }));
 
+// Keep the original name as the ledger key. Profile updates must not orphan existing entries.
 export const securityFirms = [
-  ["闽信系基金", "股权核对", "fund", "fund", "闽信集团基金投资页", "核对持股主体、董事席位和增资到账。保险协同有无独立采购？", "交割登记及关联方收入拆分"],
-  ["国科嘉和", "股权核对", "fund", "gk", "王戈，董事长、管理合伙人。官网 BP 邮箱 bp@cashcapital.cn", "核对基金管理人与直接持股主体。第二家保司的交付代价是否下降？", "两家同口径交付工时及合作权限"],
-  ["中信创投", "历史投资", "b", "citic", "中信兴业成员企业页，先核对法律主体", "早期平台项目有多少转为持续的服务采购？", "按签约年份列验收、回款、续购"],
-  ["启迪之星", "历史投资", "a", "ts", "启迪之星官网，核对原投资主体", "能否通过园区一次接入多家企业且各自授权？", "分户授权、激活率和边际成本"],
-  ["高瓴创投", "历史投资", "a", "", "优先查原股东文件中的投后联系人", "剔除一次性定制，订阅续费后的毛利还有多少？", "续费队列、成本归集和现金周期"],
-  ["北极光创投", "同业投资", "eg2", "nl", "邓锋，创始管理合伙人。官网团队页", "与办公安全平台竞争时，保险端为什么另外付费？", "差异化对照与采购科目，先核竞合"],
-  ["MTR Lab", "同业投资", "eg2", "mtr", "企业投资公告，城市与交通应用", "如何让交通场景在数据隔离下复用同一风险标准？", "脱敏行业验证，核查地域和业务重合"],
-  ["星连资本", "同业投资", "re2", "lx", "官网列明偏早期，先核本轮阶段", "模型安全功能被打包后，风险证据能否被保司采用？", "独立付费合同和模型对照，不发样本"],
-  ["容亿投资", "同业投资", "ry2", "ry", "黄金平，创始合伙人、董事长。官网 BP 邮箱 BP@winreal.vc", "现有安全运营工具能否低成本替代整改复核？", "原工具对照、复核时长和误报负担"],
-  ["德同资本", "同业投资", "bz", "", "核对智能体安全项目的业务重合", "智能体运行时控制会不会牺牲正常任务完成率？", "独立盲测和误拦复核，只交流公开信息"],
-  ["德联资本", "同业投资", "jt", "", "核对风险治理项目边界及当前阶段", "评测报告如何进入持续采购？", "续约条款与持续监测记录"],
-  ["绿洲资本", "同业投资", "yq", "", "核对安全智能体方向和投资阶段", "与人工操作相比，每笔有效整改总成本有何变化？", "工时抽样和人工复核成本"]
-].map(([name, group, id, official, route, prompt, evidence]) => ({
-  name, group, route, prompt, evidence, url: source(id), official: official ? source(official) : "",
-  project: securityDeals.find(row => row.id === id)?.company ?? (id === "fund" ? "源堡科技" : "众智维科技"),
+  ["minxin","闽信系基金","股权核对","闽新信安基金","陈颖｜闽信集团执行董事兼总经理","集团管理层","min","mx","闽信披露基金投资源堡约占 28.61%。福建闽信为出资人，持股与交割按登记文件核对。","minfund","请董事会联络人转闽新信安基金投后团队。陈颖是集团管理层线索。","建议分开安排出资核对和险企产品评审，能否各指定一位对接人？","公司实收增资、老股转让对价和后续资金缺口如何勾稽？","股东名册、实收凭证及一页核保场景摘要"],
+  ["cash","国科嘉和","股权核对","国科嘉和","王戈｜董事长、管理合伙人；陈洪武｜总经理、执行合伙人","机构团队","gkt","mx","国科嘉和（深圳）为闽新信安基金普通合伙人。与同一基金的持股不重复计资。","minfund","先请基金投后转深圳团队，机构 BP 渠道 bp@cashcapital.cn。","能否协助验证第二家保险机构对同一风险规则的采购意愿？","第二次部署中，数据适配、规则和人工复核分别省了多少？","同口径的两次部署工时、许可及交付责任"],
+  ["citic","中信创投","历史投资","中信创投","待核实原投资团队","经办待核","alt","b","2021 年领投源堡过亿元 B 轮。公开报道仅给出简称，需按股东文件核对法律主体。","alt","先由公司董办查 B 轮签约方与投后记录。中信兴业成员页仅供核名。","可否确认原交易的投后负责人及本轮评审路径？","早期一次性建设合同中，有多少转成持续付费？","按年份拆分验收、回款、续购及到期未续项目"],
+  ["hillhouse","高瓴创投","历史投资","高瓴创投","黄立明｜数篷科技融资披露时任软件与硬科技负责人","历史职务","hl","a","领投源堡 2020 年 A 轮，也曾领投数篷科技 B 轮。黄立明曾公开评价数篷，源堡经办人待核。","aweb","由原 A 轮投后关系核验当前软件投资团队。","剔除实施费和渠道转售后，哪些客户群的订阅表现值得进一步复核？","续约后的软件毛利能否覆盖持续的人工服务？","分批客户续费率、交付人天、扣除转售后的毛利"],
+  ["tus","启迪之星","历史投资","启迪之星","刘博｜启迪之星创投主管合伙人、总经理","机构披露","tup","a b","源堡 A 轮跟投，B 轮继续跟投。可讨论园区内多家企业的独立验证。","vh","核对原基金投后关系，再由园区运营团队安排一场需求访谈。","能否找到两家可独立确认预算和授权范围的园区企业？","渠道带来的试用中，企业自行签约和付费的比例是多少？","分户授权、付费主体、激活和转化成本"],
+  ["turing","图灵创投","历史投资","图灵创投","丘岳峰｜2025 年活动披露为董事总经理","历史职务","ttp","b","图灵人工智能研究院披露图灵创投跟投源堡 B 轮，其基金侧重早期人工智能与信息技术。","tt","请 B 轮投后团队转项目评审，先确认是否适合现阶段。","能否先评价 AI 辅助核保材料复核的对照实验？","普通规则、通用模型与行业风险复核各自解决了什么问题？","同任务盲审、漏放与误退记录、单件成本"],
+  ["nlvc","北极光创投","优先外部","北极光创投","邓锋｜创始管理合伙人","个人案例","nlp","eg2","与 MTR Lab 共同投资亿格云 B+ 轮。邓锋履历列明直接负责山石网科的投资与投后管理，亿格云经办人待核。","nlc","通过官网 Investment Team 申请转企业安全团队，先做同业冲突核查。","办公安全平台已能执行策略，保险机构还愿为什么复核结果单独付费？","第二家保险机构复用同一风险规则后，部署工时下降多少？","复用工时、独立采购科目和两份匿名验收记录"],
+  ["yuan","元起资本","优先外部","元起资本","何文俊｜创始合伙人；万熠｜联合创始合伙人","公开访谈","yqr","aq2","2026 年 3 月独家投资安泉数智新一轮融资，具体轮次未明。重点比较数据保护与投保风险量化。","yqt","请安全行业共同联系人转介。先核当前职务、基金阶段和利益冲突。","安全工具给出风险后，贵方更看重哪些能被保险机构复核的结果？","风险评级变化是否真实改变了后续整改或核保流程？","复测差异、核保采纳与未采纳样本各一份"],
+  ["mono","砺思资本","优先外部","砺思资本","曹曦｜联合创始人","机构团队","mon","eg","领投亿格云数亿元 B 轮，覆盖从办公安全向企业 AI 治理延伸的业务。","mo","通过企业服务领域共同联系人转一级市场投资团队。","能否一起评估存量客户加购风险复核模块的条件？","如果平台赠送基础治理，独立模块仍能保留多少收费？","存量客户基数、付费加购比例及每户新增毛利"],
+  ["winreal","容亿投资","优先外部","容亿投资","黄金平｜创始合伙人、董事长","机构团队","ryp","","容亿将众智维科技列作已投企业。其投后公告没有证明容亿参与该次 A 轮。","rycase","按机构公开 BP 渠道 BP@winreal.vc 投递一页业务摘要。","现有安全运营工具之外，完成一次整改验收还要投入多少工时？","新增服务带来的节省，能否抵消实施和人工复核成本？","原工具对照、每件成本、部署周期与返工率"],
+  ["linkx","星连资本","条件接洽","星连资本","张鸣晨｜主管合伙人；王璞｜合伙人","机构团队","lxp","re2 dt","投资瑞莱智慧及智汇华清。机构官网侧重早期 AI 项目。先确认基金阶段及组合信息隔离。","lxc","官网通用联系 service@linkxcap.com，仅询问适配性与对接团队。","若基础平台已有权限治理，核保复核还能否独立采购？","通用平台与行业复核分开测试时，后者多识别多少有效缺项？","不含客户明细的模块分工、对照设计和独立报价"],
+  ["mtr","MTR Lab","条件接洽","MTR Lab","史晶｜投资总管；吴进基｜投资副总管","机构团队","mtp","eg2","联合投资亿格云 B+ 轮。公开投递条件包括港铁业务协同，以及香港或港铁运营城市的业务或明确拓展计划。","mtrsub","满足地域和业务条件后使用官方 Submit Pitch 表单。","能否由当地业务团队判断一个不涉及个人数据的基础设施试点？","当地谁采购、谁验收、谁承担上线后的维护？","城市拓展依据、场景负责人和脱敏试点验收表"],
+  ["dtcap","德同资本","条件接洽","德同资本","邵俊、田立新｜创始合伙人","公开活动","de","bz","跟投白泽驭智天使轮，按智能体运行安全方向对照。先核组合冲突。","de","通过校友会或共同投资人请求转介新一代信息技术团队。","在智能体执行策略以外，企业会为可审计的风险判断加多少钱？","误拦下降是否以增加漏放为代价？","盲测样本规则、正常任务完成率与漏放成本"],
+  ["fudan","复旦科创","条件接洽","复旦科创","沈筠｜2026 年复旦科创大会列示投资总监","公开活动","fu","bz","领投白泽驭智天使轮。公开资料未确认本项目经办人及当前轮次适配性。","fu","由校企合作或成果转化团队引荐，先核项目来源和地域要求。","接受校外项目的联合验证或后续轮次吗？","行业模型和数据的权属是否支持跨客户复用？","权属摘要、许可范围与跨客户复测方案"],
+  ["delian","德联资本","条件接洽","德联资本","贾静｜2020 年访谈时任合伙人","历史职务","dl","jt","与领汇创投联合领投君同未来天使轮。贾静公开访谈侧重智能制造，当前安全投资负责人待核。","dl","请共同投资人确认当前前沿科技团队，未确认前仅提供公开摘要。","企业的 AI 评测如何从单次验收变成持续采购？","客户复购依据是合规要求、风险变化还是实际节约？","复测频率、续费条款和到期分母"],
+  ["vital","绿洲资本","条件接洽","绿洲资本","张津剑｜创始合伙人","公开履历","vbp","yq","独家投资云起无垠天使+ 轮，涉及 AI 安全运营。核查是否覆盖本轮阶段。","vbc","由企业软件投资圈转介，先确认安全投资团队和币种。","人工复核仍然必要时，怎样判断自动化是否真正带来经济收益？","按验收合格任务计算的总成本能下降多少？","人工、推理及返工成本，失败案例与误报损失"],
+  ["forgepoint","Forgepoint Capital","海外合作","Forgepoint Capital","Jimmy Park｜Principal；Don Dixon｜联合创始人、高级顾问","项目团队","fgc","cv","Converge 项目页列出两人为投资团队，机构参与其 B 轮。项目团队身份不表示个人领投。","fgj","从项目页核对团队，Jimmy Park 的公开履历列有 Converge 董事会职务。优先请求保险科技同行引荐。","在不承担承保风险的模式下，风险量化模块如何独立定价？","若承保伙伴变化，软件收入与数据使用权还能保留吗？","英文产品边界、授权范围、独立采购凭证及可迁移性"],
+  ["qbe","QBE Ventures","海外合作","QBE Ventures","Daniel Wypler｜合伙人、全球投资负责人；Lynn Thompson｜全球战略与合作负责人","机构团队","qvc","cv","参与 Converge B 轮。官方文章回顾先有业务合作再投资的路径，官网偏早期科技。","qvr","先从业务合作团队核对保险场景及适用地区，投融资适配另谈。","能否先约核保业务人员确认复测记录需要哪些字段？","风险信号的采纳率和核保处理时间各如何变化？","英文匿名核保样表、指标定义与试点地域"],
+  ["allianz","Allianz X","海外合作","Allianz X","Nazim Cetin｜首席执行官","机构团队","allp","coal","参投 Coalition 2.5 亿美元 F 轮。官网要求成长或后期、独立商业模式及安联业务协同。","allc","达到成熟度要求后再使用 Investment Pitches 官方表单。","可否围绕同类险企的部署与续约数据评估业务协同？","若没有单一保险集团的采购，业务能否独立盈利？","客户集中度、独立收入、跨区域部署与续购证据"]
+].map(([slug, name, group, display, people, basis, biography, dealIds, history, official, route, ask, prompt, evidence]) => ({
+  slug, name, group, display, people, basis, history, route, ask, prompt, evidence,
+  deals: dealIds.split(" ").filter(Boolean),
+  profile: source(biography),
+  official: source(official),
+  url: source(dealIds.split(" ")[0] || official),
+  extra: slug === "forgepoint" ? securitySources.fgd : undefined,
 }));
 
 function source(id: string) {
-  return securitySources[id as keyof typeof securitySources];
+  const url = securitySources[id as keyof typeof securitySources];
+  if (!url) throw new Error("Unknown security source: " + id);
+  return url;
 }

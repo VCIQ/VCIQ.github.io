@@ -3,15 +3,15 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import type { LiveIntelligenceEvent } from "../lib/use-articles";
 import { securityDeals, securityFirms, securityProof, securitySources } from "../lib/venture-security-data";
-import { chinaDay, parseTouches, securitySelection, securitySignals, securityWeek, type Touch } from "../lib/venture-security";
+import { securityPeers, securityCohort, findSecurityFirms, firmFromFacet, chinaDay, parseTouches, securitySelection, securitySignals, securityWeek, type Touch } from "../lib/venture-security";
 
 test("AI4 security separates cash, transfers, M&A and procurement", () => {
   for (const r of [...securityDeals,...securityFirms,...securityProof]) assert.ok(r.url.startsWith("https://"));
   for (const url of Object.values(securitySources)) assert.equal(new URL(url).protocol,"https:");
   assert.equal(new Set(securityDeals.map(d=>d.url)).size,securityDeals.length);
   assert.equal(new Set(securityFirms.map(d=>d.name)).size,securityFirms.length);
-  assert.equal(securitySelection("融资","").length,14);
-  assert.equal(securitySelection("并购","").length,2);
+  assert.equal(securitySelection("融资","").length,38);
+  assert.equal(securitySelection("并购","").length,3);
   assert.equal(securitySelection("融资","北极光")[0].round,"B+ 轮");
   assert.equal(securitySelection("融资","瑞莱智慧").length,2);
   assert.equal(securitySelection("融资","采购合同").length,0);
@@ -65,4 +65,52 @@ test("new tab coexists with adwatch and saves no data to a backend", () => {
   assert.match(panel,/view === "adwatch" && <AdWatch/u);
   const component=readFileSync("components/venture-security.tsx","utf8");
   assert.doesNotMatch(component,/fetch\(|innerHTML|sendBeacon|XMLHttpRequest|dangerouslySetInnerHTML/u);
+});
+
+test("the fixed comparison counts disclosures and excludes the issuer and M&A", () => {
+  assert.equal(securityCohort.disclosures, 28);
+  assert.equal(securityCohort.companies, 23);
+  assert.deepEqual(securityCohort.sectors.map(s=>s.count), [10,8,6,4]);
+  assert.ok(securityPeers.every(d=>d.kind==="融资" && d.date.startsWith("2026-") && d.company!=="源堡科技"));
+  assert.equal(securitySelection("", "cyera", true).length,4);
+  assert.equal(securitySelection("", "智汇华清", true).length,1);
+  assert.equal(securitySelection("", "瑞莱智慧", true).length,1);
+  assert.equal(securitySelection("数据与权限", "G 轮", true).length,2);
+  assert.ok(securitySelection("", "源堡科技", true).length===0);
+});
+test("profile sources and deep links are independent from deal ownership and actual contact", () => {
+  assert.equal(new Set(securityDeals.map(d=>d.id)).size,securityDeals.length);
+  assert.equal(securityFirms.length,19);
+  for (const f of securityFirms) {
+    assert.equal(firmFromFacet("firm-"+f.slug)?.name,f.name);
+    for (const id of f.deals) assert.ok(securityDeals.some(d=>d.id===id));
+    for (const field of [f.official, f.profile]) assert.equal(new URL(field).protocol,"https:");
+    for (const val of [f.people,f.history,f.prompt,f.route,f.ask,f.evidence]) assert.ok(val.trim());
+  }
+  assert.equal(firmFromFacet("firm-unknown"),undefined);
+  assert.equal(findSecurityFirms("","邓锋")[0].slug,"nlvc");
+  assert.equal(findSecurityFirms("","JIMMY　park")[0].basis,"项目团队");
+  assert.equal(findSecurityFirms("","智汇华清")[0].slug,"linkx");
+  assert.deepEqual(findSecurityFirms("","","eg2").map(f=>f.slug),["nlvc","mtr"]);
+  assert.deepEqual(findSecurityFirms("","","cv").map(f=>f.slug),["forgepoint","qbe"]);
+  assert.equal(findSecurityFirms("优先外部","").length,4);
+  assert.equal(findSecurityFirms("","众智维")[0].deals.length,0);
+  assert.equal(findSecurityFirms("","中信创投")[0].basis,"经办待核");
+});
+test("older fund name survives a label change and explicit responses never expire", () => {
+  const legacy={...touch,firm:"闽信系基金"};
+  const data=parseTouches(JSON.stringify([legacy,{...legacy,status:"等待反馈"},{...legacy,status:"已回复"}]));
+  assert.ok(data);
+  const w=securityWeek(data,"2027-01-31");
+  assert.equal(w.latest.get(legacy.firm)?.status,"已回复");
+  assert.equal(w.counts.find(x=>x.label==="等待反馈")?.count,0);
+  assert.equal(w.risk.length,1);
+  assert.equal(w.unknown,securityFirms.length-1);
+  assert.equal(w.week.length,0);
+});
+test("recent public signals deduplicate newly included companies and reject unsafe links", () => {
+  const now=Date.parse("2026-12-31T09:00:00Z");
+  const item=(url:string)=>({title:"Cyera raises new Series H funding",publishedAt:"2026-12-28",source:{name:"example",url}} as unknown as LiveIntelligenceEvent);
+  const signals=securitySignals([item(securitySources.ch),item("javascript:alert(1)"),item("https://example.org/firm")],now);
+  assert.deepEqual(signals.map(s=>s.url),["https://example.org/firm"]);
 });

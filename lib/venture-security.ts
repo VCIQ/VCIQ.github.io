@@ -1,10 +1,10 @@
 import type { LiveIntelligenceEvent } from "./use-articles";
 import { homepageMaterialUrl } from "./homepage-event-identity";
 import { isNonDurableWeChatArticleUrl } from "./wechat-link-policy";
-import { securityDeals, securityFirms, securitySources } from "./venture-security-data";
+import { peerIds2026, securityDeals, securityFirms, securitySources } from "./venture-security-data";
 
-const sector = /网络安全保险|网安险|数据安全保险|网络风险量化|安全运营智能体|安全智能体|智能体安全|模型安全|AI\s*(?:4\s*)?(?:安全|治理)|人工智能安全|源堡科技|亿格云|白泽驭智|瑞莱智慧|众智维科技|云起无垠|君同未来|\b(?:cyber insurance|AI security|agent security|cyber risk|AI governance|At-Bay|CyberCube)\b/iu;
-const action = /融资|增资|领投|投资|并购|收购|中标|采购|试点|财报|签约|发布|上线|合作|入股|\b(?:series [a-g]|funding|raised?|investment|acquisition|acquires?|launch(?:ed|es)?|partnership)\b/iu;
+const sector = /网络安全保险|网安险|数据安全保险|网络风险量化|安全运营智能体|安全智能体|智能体安全|模型安全|AI\s*(?:4\s*)?(?:安全|治理)|人工智能安全|安泉数智|智汇华清|链式反应科技|源堡科技|亿格云|白泽驭智|瑞莱智慧|众智维科技|云起无垠|君同未来|\b(?:cyber insurance|AI security|agent security|cyber risk|AI governance|At-Bay|CyberCube|Cyera|Zenity|Exaforce|HiddenLayer|WitnessAI|Cogent Security|Rein Security|DELTIC AI|Risk Ledger|Aurascape|QBE Ventures|Forgepoint Capital)\b/iu;
+const action = /融资|增资|领投|投资|并购|收购|中标|采购|试点|财报|签约|发布|上线|合作|入股|\b(?:series [a-h]|funding|raised?|investment|acquisition|acquires?|launch(?:ed|es)?|partnership)\b/iu;
 const day = 86400000;
 const date = (ms: number) => new Date(ms).toISOString().slice(0,10);
 export const chinaDay = (ms: number) => date(ms + 8 * 3600000);
@@ -69,8 +69,33 @@ export function securityWeek(rows: Touch[], today: string) {
     tasks: current.filter(t => t.due >= monday && t.due < after).sort((a,b) => a.due.localeCompare(b.due)) };
 }
 
-export function securitySelection(filter: string, query: string) {
-  const q = query.trim().normalize("NFKC").toLowerCase();
-  return securityDeals.filter(row => (!filter || [row.kind, row.sector, row.company].includes(filter))
-    && [row.company, row.investors, row.sector, row.round, row.publisher, row.note].join(" ").normalize("NFKC").toLowerCase().includes(q));
+const normalized = (str: string) => str.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
+
+export const securityPeers = securityDeals.filter(d => peerIds2026.has(d.id));
+export const securityCohort = {
+  disclosures: securityPeers.length,
+  companies: new Set(securityPeers.map(d => d.company)).size,
+  sectors: ["模型与智能体", "数据与权限", "安全运营", "风险量化与保险"].map(name => ({
+    name, count: securityPeers.filter(d => d.sector === name).length,
+  })),
+};
+
+export function securitySelection(filter: string, query: string, peersOnly = false) {
+  const q = normalized(query);
+  return (peersOnly ? securityPeers : securityDeals).filter(row =>
+    (!filter || [row.kind, row.sector, row.company].includes(filter))
+    && normalized([row.company, row.investors, row.amount, row.sector, row.round, row.publisher, row.note].join(" ")).includes(q));
+}
+
+export function findSecurityFirms(group: string, query: string, deal = "") {
+  const q = normalized(query);
+  return securityFirms.filter(f => {
+    if ((group && group !== f.group) || (deal && !f.deals.includes(deal))) return false;
+    const projects = securityDeals.filter(d => f.deals.includes(d.id)).map(d => d.company);
+    return normalized([f.name, f.display, f.people, f.group, f.history, f.route, f.basis, ...projects].join(" ")).includes(q);
+  });
+}
+
+export function firmFromFacet(facet: string) {
+  return securityFirms.find(f => facet === "firm-" + f.slug);
 }

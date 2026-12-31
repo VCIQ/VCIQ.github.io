@@ -12,3 +12,9 @@
 .form button { margin: 0; }
 .totals { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px; background: var(--surface-2); }
 .totals b { color: var(--green); font-size: 18px; font-variant-numeric: tabular-nums; }
+.totals { margin-bottom: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-block: 6px; }
+.link { display: block; border: 0; padding: 4px 0; text-align: left; background: none; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; }
+.link:hover, .links a:hover { text-decoration: underline; }
+.watch summary { cursor: pointer; }
+@media (max-width: 680px) { .link, .watch summary { min-height: 40px; } }
