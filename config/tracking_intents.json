@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T08:59:53+00:00",
+  "updatedAt": "2026-12-31T09:01:49+00:00",
   "entities": [
     {
       "id": "source-753cabc04a4147034b27",
@@ -27019,6 +27019,20 @@
       "resolutionSource": "source-context",
       "resolutionStatus": "resolved",
       "createdAt": "2026-12-31T08:59:53+00:00",
+      "createdBy": "VCIQ"
+    },
+    {
+      "id": "company-818b40a7640e39fd84e2",
+      "kind": "company",
+      "name": "瑞莱智慧",
+      "aliases": [],
+      "keywords": [
+        "瑞莱智慧"
+      ],
+      "state": "active",
+      "resolutionSource": "source-context",
+      "resolutionStatus": "review",
+      "createdAt": "2026-12-31T09:01:49+00:00",
       "createdBy": "VCIQ"
     }
   ],
@@ -168673,6 +168687,53 @@
         "source": "source-context",
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "亿格云科技",
+        "reclassified": false
+      },
+      "executionState": "applied"
+    },
+    {
+      "id": "membership-ae52d25a25102a453171",
+      "trackId": "track:ai-2",
+      "entityId": "company-818b40a7640e39fd84e2",
+      "role": "actor",
+      "state": "active",
+      "pinned": true,
+      "confidence": "low",
+      "origins": [
+        {
+          "id": "origin-ff063033cc718db6f773",
+          "origin": "manual",
+          "actor": "VCIQ",
+          "at": "2026-12-31T09:01:49+00:00",
+          "evidenceUrl": "https://www.realai.ai/",
+          "reasons": [
+            "个人研究兴趣"
+          ],
+          "note": "人工补充公司对象;来源文章:瑞莱智慧RealAI2018年7月依托清华大学人工智能研究院发起设立,面向城市治理、金融、教育科研、智能汽车等行业场景,提供以通用AI模型、AI安全为核心能力的AI平台产品与行业解决方案。"
+        }
+      ],
+      "manualDecision": {
+        "version": 1,
+        "id": "follow-8595eee1f21985ff7b37dbf9",
+        "status": "approved",
+        "actor": "VCIQ",
+        "at": "2026-12-31T09:01:49+00:00",
+        "trackId": "track:ai-2",
+        "entityId": "company-818b40a7640e39fd84e2",
+        "requestedName": "瑞莱智慧",
+        "kind": "company"
+      },
+      "identityState": "needs_enrichment",
+      "identityResolution": {
+        "status": "review",
+        "requestedType": "company",
+        "entityType": "company",
+        "canonicalName": "瑞莱智慧",
+        "targetId": "",
+        "confidence": "low",
+        "source": "source-context",
+        "reason": "原文邻近语境更像技术、项目或工具，不能直接作为公司写入。",
+        "decisionKey": "瑞莱智慧",
         "reclassified": false
       },
       "executionState": "applied"
