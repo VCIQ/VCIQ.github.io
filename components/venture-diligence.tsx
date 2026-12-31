@@ -1,32 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { diligenceBrief } from "@/lib/venture-diligence";
 import type { VentureContact } from "@/lib/venture-contacts";
 import type { PriorityItem } from "@/lib/venture-priority";
 import styles from "./venture-channel.module.css";
 
+const changed = "vciq:venture-diligence";
+function subscribe(key: string, callback: () => void) {
+  const sync = (event: StorageEvent) => { if (event.key === key || event.key === null) callback(); };
+  window.addEventListener("storage", sync);
+  window.addEventListener(changed, callback);
+  return () => { window.removeEventListener("storage", sync); window.removeEventListener(changed, callback); };
+}
+function read(key: string) {
+  try { return localStorage.getItem(key) ?? "{}"; } catch { return "{}"; }
+}
+function parse(raw: string): Record<string, string> {
+  try {
+    const value = JSON.parse(raw);
+    return value && typeof value === "object" && !Array.isArray(value) &&
+      Object.values(value).every(v => typeof v === "string") ? value : {};
+  } catch { return {}; }
+}
+
 export function DiligencePanel({ item, person }: { item: PriorityItem; person?: VentureContact }) {
   const brief = diligenceBrief(item, person);
   const storageKey = "vciq.venture.diligence.v1:" + item.name + ":" + (person?.name ?? "institution");
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [ready, setReady] = useState(false);
-  const [status, setStatus] = useState("");
-  useEffect(() => {
+  const raw = useSyncExternalStore(
+    callback => subscribe(storageKey, callback),
+    () => read(storageKey),
+    () => "{}"
+  );
+  const drafts = useMemo(() => parse(raw), [raw]);
+  const [status, setStatus] = useState("答辩草稿仅保存在当前浏览器。");
+  const update = (id: string, value: string) => {
     try {
-      const raw = localStorage.getItem(storageKey);
-      const value = raw ? JSON.parse(raw) : {};
-      setDrafts(value && typeof value === "object" && !Array.isArray(value) ? value : {});
-    } catch { setDrafts({}); setStatus("无法读取本机答辩草稿。"); }
-    setReady(true);
-  }, [storageKey]);
-  useEffect(() => {
-    if (!ready) return;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(drafts));
-      setStatus("答辩草稿仅保存在当前浏览器。");
+      localStorage.setItem(storageKey, JSON.stringify({ ...drafts, [id]: value }));
+      window.dispatchEvent(new Event(changed));
+      setStatus("已保存到当前浏览器，未上传、未发送。");
     } catch { setStatus("本机保存失败，请先复制草稿备份。"); }
-  }, [drafts, ready, storageKey]);
+  };
   const copy = async () => {
     const text = [
       brief.institution + " · 投资机构模拟尽调",
@@ -57,15 +71,15 @@ export function DiligencePanel({ item, person }: { item: PriorityItem; person?: 
         <p><strong>需要准备的证据</strong></p>
         <ul>{q.evidence.map(e => <li key={e}>{e}</li>)}</ul>
         <label className={styles.diligenceAnswer}>智赢答辩草稿
-          <textarea rows={4} maxLength={3000} value={drafts[q.id] ?? ""} disabled={!ready}
+          <textarea rows={4} maxLength={3000} value={drafts[q.id] ?? ""}
             placeholder="填写真实数据、口径、证据来源；尚无证据时标注“待验证”。"
-            onChange={e => setDrafts(current => ({ ...current, [q.id]: e.target.value }))} />
+            onChange={e => update(q.id, e.target.value)} />
         </label>
       </article>)}
     </div>
     <div className={styles.actions}>
       <button type="button" className={styles.inline} onClick={copy}>复制模拟尽调与答辩稿</button>
-      <small role="status">{status || "答辩草稿仅保存在当前浏览器，不上传到公开站点。"}</small>
+      <small role="status">{status}</small>
     </div>
     <p className={styles.diligenceCaution}>{brief.caution}</p>
   </details>;

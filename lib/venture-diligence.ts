@@ -33,7 +33,6 @@ export function diligenceBrief(item: PriorityItem, person?: VentureContact) {
       ? "机构样本中出现早期投资，答辩应优先证明问题真实性、产品差异、试点转付费路径和创始团队执行力。"
       : "未从当前最佳案例确认明确阶段，建议先询问基金当前投资阶段、单笔范围及领投偏好，不要预设投资额度。";
   const audience = roleFocus(person);
-  const adtech = focus.some(s => /广告|营销|媒体|AdTech|MarTech/iu.test(s));
   const auto = focus.some(s => /汽车|出行|智能车/iu.test(s));
   const commerce = focus.some(s => /电商|消费|零售/iu.test(s));
   const positioningQuestion = best
