@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T22:57:29+00:00",
-  "personCount": 216,
-  "taskCount": 515,
+  "generatedAt": "2026-12-31T23:02:54+00:00",
+  "personCount": 217,
+  "taskCount": 516,
   "openTaskCount": 515,
   "people": {
     "aj-orbach": {
@@ -892,6 +892,60 @@
         }
       ],
       "openCount": 2
+    },
+    "elon-musk": {
+      "personName": "埃隆·马斯克",
+      "tasks": [
+        {
+          "id": "person-research-97a5d6c6f763",
+          "taskType": "execution_verification",
+          "priority": "P1",
+          "target": "SpaceX · Grok",
+          "question": "埃隆·马斯克 的最新公开事件涉及“Grok”后，SpaceX 是否出现独立的产品、技术、组织或商业执行证据？",
+          "objective": "把“人物表达”与“组织执行”分开验证；人物观点本身不自动等同于公司战略或产品落地。",
+          "preferredEvidence": [
+            "公司官方公告/博客",
+            "产品或技术官方发布",
+            "监管文件",
+            "公司官方开发者/研究页面"
+          ],
+          "searchQueries": [],
+          "successCriteria": "至少存在 1 条独立于人物表述、且 URL 不与人物证据重合的一手/官方组织来源，同时直接命中组织与目标技术/产品；第三方报道或同一来源复用只能形成 candidate_found。",
+          "evidenceBasis": [
+            {
+              "title": "埃隆·马斯克：Grok 5 will continue to improve rapidly almost every day. There is now a clear path to #1.",
+              "url": "https://x.com/elonmusk/status/2138741044728733747",
+              "source": "埃隆·马斯克 on X",
+              "date": "2026-12-31"
+            }
+          ],
+          "candidateEvidence": [
+            {
+              "title": "埃隆·马斯克：The new Grok model is now exceeding all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks and keeps getting bet",
+              "url": "https://x.com/elonmusk/status/2138440381725319215",
+              "source": "埃隆·马斯克 on X",
+              "sourceLevel": "原始材料",
+              "date": "2026-12-31"
+            },
+            {
+              "title": "SpaceX reportedly used Anthropic's AI models to train Grok",
+              "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok",
+              "source": "Engadget",
+              "sourceLevel": "媒体报道",
+              "date": "2026-12-30"
+            },
+            {
+              "title": "Edge AI Daily 早报（12月27日）",
+              "url": "https://www.tmtpost.com/8254233.html",
+              "source": "钛媒体",
+              "sourceLevel": "媒体报道",
+              "date": "2026-12-27"
+            }
+          ],
+          "status": "supported"
+        }
+      ],
+      "openCount": 0
     },
     "gary-dickerson": {
       "personName": "Gary Dickerson",
