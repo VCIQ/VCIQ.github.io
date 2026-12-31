@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { briefContacts, investorBrief, scenarios, suggestedScenario, type BriefContext, type Scenario } from "@/lib/venture-brief";
+import { DiligencePanel } from "./venture-diligence";
 import { PersonEvidence } from "./venture-outreach";
 import styles from "./venture-channel.module.css";
 
 type Props = BriefContext & { editing?: boolean; onChoose: (name: string) => void };
 export function InvestorBrief(props: Props) {
-  // A saved or cross-tab change of recipient resets the greeting and scenario.
   return <BriefBody key={JSON.stringify([props.item.name, props.entry?.updated])} {...props} />;
 }
 
@@ -53,5 +53,6 @@ function BriefBody(props: Props) {
       <small>可追问 · {question}</small>
       <small>准备 · {prepare}</small>
     </div>
+    <DiligencePanel item={item} person={person} />
   </section>;
 }
