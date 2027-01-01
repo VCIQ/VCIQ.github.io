@@ -5,6 +5,7 @@ import {
   type TrackingCaptureSource,
 } from "@/lib/tracking-capture";
 import type { UserTrackingConfig } from "@/lib/user-tracking";
+import rawVentureTaxonomy from "@/config/venture_taxonomy.json";
 
 export type ExternalTrackingCapturePrefill = {
   source: TrackingCaptureSource;
@@ -99,6 +100,19 @@ function parseEntityToken(
 ): TrackingCaptureEntityDraft | null {
   const clean = cleanText(value, 240);
   if (!clean) return null;
+  const taxonomyMatch = clean.match(/^([a-z0-9-]+)[:：](.+)$/iu);
+  const taxonomyRow = taxonomyMatch
+    ? rawVentureTaxonomy.objectTypes.find((row) => row.slug === taxonomyMatch[1].toLowerCase())
+    : undefined;
+  if (taxonomyRow) {
+    const entityType = taxonomyRow.runtimeKind === "person"
+      ? "person"
+      : taxonomyRow.runtimeKind === "technology"
+        ? "topic"
+        : "company";
+    const name = normalizeEntityName(entityType, taxonomyMatch?.[2] ?? clean);
+    return name ? { entityType, name, taxonomyType: taxonomyRow.slug } : null;
+  }
   const explicit = clean.match(/^(company|person|topic)[:：](.+)$/iu);
   const entityType = explicit && ENTITY_TYPES.has(explicit[1].toLowerCase() as TrackingCaptureEntityType)
     ? (explicit[1].toLowerCase() as TrackingCaptureEntityType)
