@@ -118,6 +118,7 @@ def namespace_for(row: Mapping[str, Any], mode: str) -> argparse.Namespace:
         mode=mode,
         kind=clean(row.get("objectType"), 30),
         name=clean(row.get("name"), 160),
+        taxonomy_type=clean(row.get("taxonomyType"), 80),
         tracks="|".join(string_list(row.get("targetTracks"), 20)),
         keywords="|".join(string_list(row.get("keywords"), 30)),
         source_url=clean(row.get("sourceUrl"), 1200),
