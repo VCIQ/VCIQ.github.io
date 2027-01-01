@@ -236,6 +236,7 @@ jobs:
         env:
           OBJECT_TYPE: ${{ inputs.object_type }}
           NAME: ${{ inputs.name }}
+          TAXONOMY_TYPE: ${{ inputs.taxonomy_type }}
           TARGET_TRACKS: ${{ inputs.target_tracks }}
           KEYWORDS: ${{ inputs.keywords }}
           SOURCE_URL: ${{ inputs.source_url }}
@@ -260,6 +261,7 @@ jobs:
             --mode apply \
             --kind "$OBJECT_TYPE" \
             --name "$NAME" \
+            --taxonomy-type "$TAXONOMY_TYPE" \
             --tracks "$TARGET_TRACKS" \
             --keywords "$KEYWORDS" \
             --source-url "$SOURCE_URL" \
