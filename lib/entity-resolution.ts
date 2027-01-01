@@ -285,10 +285,10 @@ export function resolveTrackingEntity(input: ResolveTrackingEntityInput): Tracki
       .some((value) => normalizeEntityResolutionIdentity(value) === normalizedType && row.enabled !== false));
     const expectedRuntimeKind = requestedType === "topic" ? "technology" : requestedType;
     if (!taxonomyRow) {
-      return result(normalizedInput, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型不在当前分类目录中，需要更新或复核分类配置。" });
+      return result({ ...normalizedInput, source: { ...input.source, taxonomyType: "" } }, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型不在当前分类目录中，需要更新或复核分类配置。" });
     }
     if (taxonomyRow.runtimeKind !== expectedRuntimeKind) {
-      return result(normalizedInput, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型与运行时实体类型不兼容，不能自动解析。" });
+      return result({ ...normalizedInput, source: { ...input.source, taxonomyType: "" } }, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型与运行时实体类型不兼容，不能自动解析。" });
     }
     normalizedInput.source = { ...input.source, taxonomyType: String(taxonomyRow.slug) };
   }
