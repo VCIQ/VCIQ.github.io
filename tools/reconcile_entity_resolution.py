@@ -376,6 +376,7 @@ def reconcile_payloads(
         next_record.update(
             {
                 "entityType": resolution.entityType if resolution.status == "resolved" else requested_type,
+                **({"taxonomyType": resolution.taxonomyType} if resolution.taxonomyType else {}),
                 "canonicalName": canonical_name if resolution.status == "resolved" else raw_name,
                 "rawSelection": raw_name,
                 "aliases": unique(list(aliases), 30),
