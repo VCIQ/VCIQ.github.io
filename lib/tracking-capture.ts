@@ -155,14 +155,15 @@ function normalizeRecord(value: unknown): TrackingCaptureRecord | null {
   const source = normalizeSource(raw.source);
   if (!entityType || !canonicalName || !source.url || !source.title) return null;
   const trackSlugs = uniqueStrings(raw.trackSlugs, 20);
+  const resolution = normalizeTrackingEntityResolution(raw.resolution);
+  const taxonomyType = cleanText(raw.taxonomyType, 80) || resolution?.taxonomyType || "";
   const id = cleanText(raw.id, 160) || trackingCaptureId({
     entityType,
     canonicalName,
     sourceUrl: source.url,
     trackSlugs,
-    taxonomyType: cleanText(raw.taxonomyType, 80),
+    taxonomyType,
   });
-  const resolution = normalizeTrackingEntityResolution(raw.resolution);
   return {
     id,
     entityType,
@@ -178,7 +179,7 @@ function normalizeRecord(value: unknown): TrackingCaptureRecord | null {
     appliedTo: uniqueStrings(raw.appliedTo, 40),
     reasons: uniqueStrings(raw.reasons, 12),
     note: cleanText(raw.note, 800),
-    ...(cleanText(raw.taxonomyType, 80) || resolution?.taxonomyType ? { taxonomyType: cleanText(raw.taxonomyType, 80) || resolution?.taxonomyType } : {}),
+    ...(taxonomyType ? { taxonomyType } : {}),
     ...(resolution ? { resolution } : {}),
   };
 }
