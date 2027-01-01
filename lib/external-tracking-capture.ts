@@ -173,6 +173,7 @@ export function parseExternalTrackingCaptureParams(
       entities.findIndex(
         (candidate) =>
           candidate.entityType === entity.entityType &&
+          candidate.taxonomyType === entity.taxonomyType &&
           candidate.name.toLocaleLowerCase("zh-CN") === entity.name.toLocaleLowerCase("zh-CN"),
       ) === index,
   );
