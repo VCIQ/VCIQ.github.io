@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import tempfile
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,15 +24,31 @@ except ImportError:
 MAX_PAYLOAD_BYTES = 55_000
 
 
+def _revision_time(value: Any) -> datetime | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
 def normalize_projection(value: Any, current: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(value, dict) or value.get("schemaVersion") != 1:
         raise ValueError("incoming taxonomy projection must use schemaVersion 1")
     for key in ("sectors", "objectTypes", "relations"):
         if not isinstance(value.get(key), list):
             raise ValueError(f"incoming taxonomy projection requires {key} array")
+    incoming_revision = str(value.get("revision") or "").strip()[:120]
+    current_revision = str(current.get("revision") or "").strip()[:120]
+    incoming_time = _revision_time(incoming_revision)
+    current_time = _revision_time(current_revision)
+    if incoming_time and current_time and incoming_time < current_time:
+        raise ValueError("incoming taxonomy revision is older than the active public projection")
     projection = {
         "schemaVersion": 1,
-        "revision": str(value.get("revision") or "").strip()[:120],
+        "revision": incoming_revision,
         "description": current.get("description", ""),
         "sectors": value["sectors"],
         "objectTypes": value["objectTypes"],
