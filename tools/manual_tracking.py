@@ -1211,6 +1211,7 @@ def _upsert_entity(
         {
             "actor": actor.casefold(),
             "entityId": entity_id,
+            "taxonomyType": clean(request.get("taxonomyType"), 80),
             "requestedName": request["name"],
             "tracks": sorted(request["trackSlugs"]),
             "keywords": sorted(request["keywords"], key=str.casefold),
@@ -1248,6 +1249,7 @@ def _upsert_entity(
         entity = {
             "id": entity_id,
             "kind": request["kind"],
+            **({"taxonomyType": clean(request.get("taxonomyType"), 80)} if request.get("taxonomyType") else {}),
             "name": canonical_name,
             "aliases": initial_aliases,
             "keywords": list(request["keywords"]),
@@ -1278,6 +1280,8 @@ def _upsert_entity(
         return entity_id, True
 
     before = json.dumps(entity, sort_keys=True, ensure_ascii=False)
+    if request.get("taxonomyType"):
+        entity["taxonomyType"] = clean(request.get("taxonomyType"), 80)
     old_name = clean(entity.get("name"), 160)
     if not old_name:
         entity["name"] = canonical_name
