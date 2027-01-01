@@ -928,7 +928,7 @@ def track_seed_terms(
     # Governed sector aliases are appended after owner-maintained keywords;
     # they never replace or reorder existing seed terms.
     try:
-        core_candidates.extend(taxonomy_for_track(slug)["sectorTerms"])
+        core_candidates.extend(taxonomy_for_track(slug, track=track)["sectorTerms"])
     except (OSError, ValueError, KeyError):
         # A malformed taxonomy must not fabricate terms or stop legacy tracks;
         # the dedicated validation workflow reports the invalid config.
