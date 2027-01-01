@@ -342,9 +342,22 @@ def resolve_entity(
             from institution_identity import lookup as institution_lookup
         institutions = institution_lookup(name)
         if institutions:
+            if taxonomy_type and taxonomy_type != "investment-institution":
+                return _result(
+                    taxonomy_type=taxonomy_type,
+                    requested_type=requested_type,
+                    name=name,
+                    status="review",
+                    entity_type=requested_type,
+                    canonical_name=name,
+                    confidence="low",
+                    source="venture-taxonomy",
+                    reason="名称命中投资机构目录，但当前指定对象类型不是投资机构，需人工消歧。",
+                )
             unique = len(institutions) == 1
             institution = institutions[0]
             return _result(
+                taxonomy_type=taxonomy_type,
                 requested_type=requested_type, name=name,
                 status="resolved" if unique else "review", entity_type="company",
                 canonical_name=institution["name"] if unique else name,
