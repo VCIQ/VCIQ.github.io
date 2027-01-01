@@ -343,7 +343,7 @@ def resolve_entity(
         institutions = institution_lookup(name)
         if institutions:
             if taxonomy_type and taxonomy_type != "investment-institution":
-                return _result(taxonomy_type=taxonomy_type, 
+                return _result(
                     taxonomy_type=taxonomy_type,
                     requested_type=requested_type,
                     name=name,
@@ -356,7 +356,7 @@ def resolve_entity(
                 )
             unique = len(institutions) == 1
             institution = institutions[0]
-            return _result(taxonomy_type=taxonomy_type, 
+            return _result(
                 taxonomy_type=taxonomy_type,
                 requested_type=requested_type, name=name,
                 status="resolved" if unique else "review", entity_type="company",
