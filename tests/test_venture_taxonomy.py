@@ -10,6 +10,7 @@ from tools.venture_taxonomy import (
     validate_taxonomy_type,
 )
 from tools.entity_resolution import resolve_entity
+from tools.tracking_taxonomy import identity_terms
 
 
 class VentureTaxonomyTests(unittest.TestCase):
@@ -35,6 +36,16 @@ class VentureTaxonomyTests(unittest.TestCase):
             validate_taxonomy_type("investment-project", "company", payload),
             ("investment-project", "company"),
         )
+
+    def test_existing_tracking_discovery_uses_sector_taxonomy_terms(self):
+        terms = identity_terms({
+            "slug": "innovation-capital",
+            "name": "科创资本",
+            "keywords": ["IPO辅导"],
+        })
+        self.assertIn("人工智能", terms)
+        self.assertIn("集成电路", terms)
+        self.assertIn("低空经济", terms)
 
     def test_wrong_runtime_adapter_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "requires runtimeKind person"):
