@@ -61,7 +61,7 @@ def name_aliases(name: Any) -> list[str]:
 
 
 def identity_terms(track: dict[str, Any]) -> list[str]:
-    taxonomy = taxonomy_for_track(clean(track.get("slug"), 80))
+    taxonomy = taxonomy_for_track(clean(track.get("slug"), 80), track=track)
     return unique([*name_aliases(track.get("name")), *track.get("keywords", []), *taxonomy["sectorTerms"]], 36)
 
 
