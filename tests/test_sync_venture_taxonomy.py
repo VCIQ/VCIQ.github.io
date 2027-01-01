@@ -13,6 +13,7 @@ from tools.sync_venture_taxonomy import sync_projection
 class SyncVentureTaxonomyTests(unittest.TestCase):
     def test_projection_sync_preserves_local_track_mappings(self):
         current = load_taxonomy()
+        current["localPolicyMetadata"] = {"owner": "public-repository"}
         incoming = {
             "schemaVersion": 1,
             "revision": "db-revision-2",
@@ -28,6 +29,7 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
         self.assertTrue(report["changed"])
         self.assertEqual(updated["revision"], "db-revision-2")
         self.assertEqual(updated["trackMappings"], current["trackMappings"])
+        self.assertEqual(updated["localPolicyMetadata"], current["localPolicyMetadata"])
 
     def test_invalid_relation_is_rejected_without_mutating_existing_projection(self):
         current = load_taxonomy()
