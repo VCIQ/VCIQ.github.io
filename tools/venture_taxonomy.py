@@ -113,9 +113,26 @@ def resolve_object_type(value: Any, payload: dict[str, Any] | None = None) -> di
     return object_type_index(payload).get(key)
 
 
-def taxonomy_for_track(track_slug: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+def taxonomy_for_track(
+    track_slug: str,
+    payload: dict[str, Any] | None = None,
+    track: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     config = payload or load_taxonomy()
-    sector_slugs = config.get("trackMappings", {}).get(clean(track_slug, 80), [])
+    sector_slugs = list(config.get("trackMappings", {}).get(clean(track_slug, 80), []))
+    # Exact normalized label/alias matches let a newly added admin sector attach
+    # to an existing public track without editing Python code or guessing from
+    # broad substring similarity. Explicit mappings remain authoritative.
+    if isinstance(track, dict):
+        track_names = {normalize(track.get("name"))}
+        track_names.update(normalize(value) for value in (track.get("aliases") or []) if clean(value))
+        track_keywords = {normalize(value) for value in (track.get("keywords") or []) if clean(value)}
+        for sector in config["sectors"]:
+            labels = [sector.get("name"), *(sector.get("aliases") or [])]
+            label_keys = {normalize(value) for value in labels if clean(value)}
+            if label_keys.intersection(track_names | track_keywords):
+                sector_slugs.append(sector["slug"])
+    sector_slugs = unique(sector_slugs, 80)
     selected = set(sector_slugs)
     sectors = [row for row in config["sectors"] if row.get("enabled") is not False and row["slug"] in selected]
     enabled_types = {row["slug"]: row for row in config["objectTypes"] if row.get("enabled") is not False}
