@@ -818,5 +818,31 @@ class ManualTrackingTests(unittest.TestCase):
         self.assertNotIn("RejectCo", names)
 
 
+    def test_manual_tracking_preserves_typed_venture_identity(self) -> None:
+        report = self._run(
+            "--mode", "validate",
+            "--kind", "company",
+            "--name", "测试投资机构",
+            "--taxonomy-type", "investment-institution",
+            "--tracks", "ai",
+            "--reasons", "融资机会",
+            "--origin", "manual-confirmed",
+        )
+        self.assertEqual(report["request"]["taxonomyType"], "investment-institution")
+
+    def test_manual_tracking_rejects_taxonomy_runtime_mismatch(self) -> None:
+        report = self._run(
+            "--mode", "validate",
+            "--kind", "company",
+            "--name", "某创始人",
+            "--taxonomy-type", "founder",
+            "--tracks", "ai",
+            "--reasons", "个人研究兴趣",
+            "--origin", "manual-confirmed",
+            expected=2,
+        )
+        self.assertIn("requires runtimeKind person", report["error"])
+
+
 if __name__ == "__main__":
     unittest.main()
