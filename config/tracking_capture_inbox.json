@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T05:07:59+00:00",
+  "generatedAt": "2027-01-01T05:11:39+00:00",
   "records": [
     {
       "id": "capture-3313e1ee2294834b",
@@ -51,7 +51,9 @@
         "reason": "名称唯一命中已核验投资机构目录；仅解析机构身份，不代表公司档案发布。",
         "decisionKey": "锡创投",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-c8602b87bbb3c8d6",
@@ -93,13 +95,15 @@
         "requestedType": "topic",
         "entityType": "topic",
         "canonicalName": "视觉皮层神经数据集",
-        "targetId": "technology-99e5ddef901646966f4a",
+        "targetId": "topic:视觉皮层神经数据集",
         "confidence": "high",
-        "source": "authenticated-manual-intent",
-        "reason": "管理员显式确认该技术对象，并通过追踪关键字校验。",
+        "source": "tracking-taxonomy",
+        "reason": "名称唯一命中已审核追踪赛道或关键词。",
         "decisionKey": "视觉皮层神经数据集",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-24ade71765820fcb",
@@ -141,13 +145,15 @@
         "requestedType": "topic",
         "entityType": "topic",
         "canonicalName": "脑机接口",
-        "targetId": "technology-1846176c488bf8bd33e4",
+        "targetId": "topic:脑机接口",
         "confidence": "high",
-        "source": "authenticated-manual-intent",
-        "reason": "管理员显式确认该技术对象，并通过追踪关键字校验。",
+        "source": "tracking-taxonomy",
+        "reason": "名称唯一命中已审核追踪赛道或关键词。",
         "decisionKey": "脑机接口",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-714da1291c28ea9e",
@@ -198,14 +204,18 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "清科控股",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-779764ed66cda246",
       "entityType": "company",
       "canonicalName": "深创投集团",
       "rawSelection": "深创投",
-      "aliases": [],
+      "aliases": [
+        "深创投"
+      ],
       "trackSlugs": [
         "track-1wmwa8m",
         "ai",
@@ -249,7 +259,9 @@
         "reason": "名称唯一命中已核验投资机构目录；仅解析机构身份，不代表公司档案发布。",
         "decisionKey": "深创投",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "complete"
     },
     {
       "id": "capture-301caceb284d4d5d",
@@ -297,7 +309,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "曦涟科技",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-224173a0ca48d55f",
@@ -348,7 +362,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "拙朴投资",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-3aca60ea0028b547",
@@ -399,7 +415,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "兴证投资",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-e2a14d2244058c1c",
@@ -450,7 +468,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "元璟资本",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-efbae5d36ff3b8be",
@@ -498,7 +518,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "何飞",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-06d15d43be550d1f",
@@ -549,7 +571,9 @@
         "reason": "原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         "decisionKey": "东方嘉富",
         "reclassified": false
-      }
+      },
+      "manualDecisionStatus": "approved",
+      "identityState": "needs_enrichment"
     },
     {
       "id": "capture-d5c94524f5f16e03",
@@ -47502,7 +47526,8 @@
         "materials"
       ],
       "trackNames": [
-        "风险投资"
+        "风险投资",
+        "AI / AGI"
       ],
       "source": {
         "articleId": "",
@@ -47518,7 +47543,8 @@
       "capturedBy": "VCIQ",
       "status": "applied",
       "appliedTo": [
-        "track-1ccjq49:sampleCompanies"
+        "track-1ccjq49:sampleCompanies",
+        "ai:sampleCompanies"
       ],
       "reasons": [
         "个人研究兴趣",
