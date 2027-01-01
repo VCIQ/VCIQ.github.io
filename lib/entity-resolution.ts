@@ -483,5 +483,6 @@ export function normalizeTrackingEntityResolution(value: unknown): TrackingEntit
     reason: text(row.reason, 600),
     decisionKey: normalizeEntityResolutionIdentity(row.decisionKey || canonicalName),
     reclassified: Boolean(row.reclassified ?? entityType !== requestedType),
+    ...(text(row.taxonomyType, 80) ? { taxonomyType: text(row.taxonomyType, 80) } : {}),
   };
 }
