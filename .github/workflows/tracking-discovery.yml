@@ -15,6 +15,9 @@ on:
       # current main. The config commit itself does not match these paths, so this
       # cannot recurse. Normal entity expansion remains scheduled/manual.
       - tools/tracking_seed_governance.py
+      - tools/venture_taxonomy.py
+      - tools/tracking_taxonomy.py
+      - config/venture_taxonomy.json
       - tools/sync_innovation_capital_tracking.py
       - config/innovation_capital_tracking_seeds.json
       - config/innovation_capital_mature_candidates.json
@@ -65,6 +68,8 @@ jobs:
         run: |
           node --import tsx scripts/sync-tracking-institution-directory.ts --dry-run
           python -m py_compile tools/tracking_seed_governance.py
+          python -m py_compile tools/venture_taxonomy.py
+          python tools/venture_taxonomy.py
           python -m py_compile tools/tracking_source_governance.py
           python -m py_compile tools/sync_innovation_capital_tracking.py
           python -m py_compile tools/enrich_tracking_institutions.py
@@ -72,6 +77,7 @@ jobs:
           python -m py_compile tools/enrich_tracking_person_channels.py
           python -m unittest \
             tests.test_tracking_seed_governance \
+            tests.test_venture_taxonomy \
             tests.test_tracking_source_governance \
             tests.test_sync_innovation_capital_tracking \
             tests.test_tracking_institution_people \
