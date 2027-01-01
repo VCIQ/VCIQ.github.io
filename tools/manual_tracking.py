@@ -533,6 +533,20 @@ def _normalized_input(args: argparse.Namespace, tracking: Mapping[str, Any]) -> 
     elif kind == "track" and not keywords and not known_track_name:
         raise ManualTrackingError("新赛道必须至少提供一个有效关键字。")
 
+    taxonomy_type = clean(getattr(args, "taxonomy_type", ""), 80)
+    if taxonomy_type:
+        if kind not in {"company", "person", "technology"}:
+            raise ManualTrackingError("taxonomy-type 仅适用于 company/person/technology 对象。")
+        try:
+            from .venture_taxonomy import validate_taxonomy_type
+        except ImportError:
+            from venture_taxonomy import validate_taxonomy_type
+        runtime_kind = {"company": "company", "person": "person", "technology": "technology"}[kind]
+        try:
+            taxonomy_type, _ = validate_taxonomy_type(taxonomy_type, runtime_kind)
+        except ValueError as exc:
+            raise ManualTrackingError(str(exc)) from exc
+
     request_origin = clean(getattr(args, "origin", "manual"), 40).casefold() or "manual"
     source_url = normalize_url(
         args.source_url,
@@ -587,6 +601,7 @@ def _normalized_input(args: argparse.Namespace, tracking: Mapping[str, Any]) -> 
 
     return {
         "kind": kind,
+        "taxonomyType": taxonomy_type,
         "origin": request_origin,
         "name": name,
         "trackSlugs": target_slugs,
@@ -952,9 +967,12 @@ def _entity_id(
     if request["kind"] == "track":
         return f"track:{request['trackSlug']}"
     if request["kind"] == "technology":
-        return stable_id(
-            "technology", signal_identity(request["name"], "keywords")
-        )
+        return stable_id("technology", signal_identity(request["name"], "keywords"))
+    taxonomy_type = clean(request.get("taxonomyType"), 80)
+    if taxonomy_type and taxonomy_type != "investment-institution":
+        resolved_id = clean((resolution or {}).get("targetId"), 240)
+        identity = resolved_id or request["name"]
+        return stable_id(f"taxonomy-{taxonomy_type}", identity)
     expected_type = LEGACY_TYPE_BY_KIND.get(request["kind"], request["kind"])
     resolution_source = (
         clean(resolution.get("source"), 40) if isinstance(resolution, Mapping) else ""
@@ -1013,6 +1031,8 @@ def _institution_follow_id(
 
 def _same_entity_identity(entity: Mapping[str, Any], request: Mapping[str, Any]) -> bool:
     if clean(entity.get("kind"), 30) != request["kind"]:
+        return False
+    if clean(entity.get("taxonomyType"), 80) != clean(request.get("taxonomyType"), 80):
         return False
     if request["kind"] == "source":
         return bool(
@@ -1680,6 +1700,7 @@ def apply_request(
                     "summary": request["note"],
                     "url": request["sourceUrl"],
                     "sourceName": "GitHub Actions · 内部手动追踪",
+                    **({"taxonomyType": request["taxonomyType"]} if request.get("taxonomyType") else {}),
                 },
                 tracking_payload=tracking,
             )
@@ -1793,6 +1814,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--mode", required=True, choices=sorted(MODES))
     parser.add_argument("--kind", required=True, choices=sorted(KINDS))
     parser.add_argument("--name", required=True)
+    parser.add_argument("--taxonomy-type", default="")
     parser.add_argument("--tracks", default="")
     parser.add_argument("--keywords", default="")
     parser.add_argument("--source-url", default="")
