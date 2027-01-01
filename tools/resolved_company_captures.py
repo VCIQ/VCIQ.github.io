@@ -60,8 +60,11 @@ def resolved_company_captures(
         if resolution.status == "rejected":
             stats["rejectedCount"] += 1
             continue
-        if resolution.targetId.startswith("institution:"):
+        if resolution.targetId.startswith("institution:") or resolution.taxonomyType == "investment-institution":
             stats["institutionCount"] = stats.get("institutionCount", 0) + 1
+            continue
+        if resolution.taxonomyType == "fund":
+            stats["taxonomyExcludedCount"] = stats.get("taxonomyExcludedCount", 0) + 1
             continue
         if resolution.entityType != "company":
             continue
