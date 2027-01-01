@@ -21,6 +21,10 @@ on:
         description: "One canonical name only (do not paste a list)"
         required: true
         type: string
+      taxonomy_type:
+        description: "Optional independent business object type (investment-institution, fund, investment-project, founder, investor, technology, company)"
+        required: false
+        type: string
       target_tracks:
         description: "Target track slugs/names separated by |; optional only for a new track"
         required: false
@@ -145,6 +149,7 @@ jobs:
         env:
           OBJECT_TYPE: ${{ inputs.object_type }}
           NAME: ${{ inputs.name }}
+          TAXONOMY_TYPE: ${{ inputs.taxonomy_type }}
           TARGET_TRACKS: ${{ inputs.target_tracks }}
           KEYWORDS: ${{ inputs.keywords }}
           SOURCE_URL: ${{ inputs.source_url }}
@@ -169,6 +174,7 @@ jobs:
             --mode validate \
             --kind "$OBJECT_TYPE" \
             --name "$NAME" \
+            --taxonomy-type "$TAXONOMY_TYPE" \
             --tracks "$TARGET_TRACKS" \
             --keywords "$KEYWORDS" \
             --source-url "$SOURCE_URL" \
