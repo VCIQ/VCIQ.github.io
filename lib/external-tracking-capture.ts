@@ -102,7 +102,7 @@ function parseEntityToken(
   const clean = cleanText(value, 240);
   if (!clean) return null;
   const taxonomyMatch = clean.match(/^([a-z0-9-]+)[:：](.+)$/iu);
-  const taxonomyRow = taxonomyMatch
+  const taxonomyRow = taxonomyMatch && taxonomyMatch[1].toLowerCase() !== "company"
     ? rawVentureTaxonomy.objectTypes.find((row) => row.slug === taxonomyMatch[1].toLowerCase())
     : undefined;
   if (taxonomyRow) {
