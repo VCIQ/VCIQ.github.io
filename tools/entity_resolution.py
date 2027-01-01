@@ -247,10 +247,9 @@ def resolve_entity(
         try:
             taxonomy_type, expected_entity_type = validate_taxonomy_type(raw_taxonomy_type, runtime_kind)
         except ValueError as exc:
-            return _result(requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason=str(exc))
+            return _result(taxonomy_type=taxonomy_type, requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason=str(exc))
         if expected_entity_type != requested_type:
             return _result(requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason="业务对象类型与运行时实体类型不兼容，不能自动解析。")
-    finish = lambda **kwargs: _result(taxonomy_type=taxonomy_type, **kwargs)
     key = normalize_identity(name)
     if not key:
         return _result(
