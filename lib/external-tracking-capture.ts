@@ -156,9 +156,7 @@ export function parseExternalTrackingCaptureParams(
     : undefined;
 
   const rawRequestedTaxonomyType = cleanText(params.get("taxonomyType"), 80);
-  const requestedTaxonomyType = rawVentureTaxonomy.objectTypes.some((row) => row.slug === rawRequestedTaxonomyType && row.enabled !== false)
-    ? rawRequestedTaxonomyType
-    : "";
+  const requestedTaxonomyType = rawRequestedTaxonomyType;
   const entityTokens = paramsValues(params, "entity");
   const sourceTokens = entityTokens.length
     ? entityTokens
