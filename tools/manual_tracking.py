@@ -1642,6 +1642,8 @@ def _capture_record(
         if follow_policy.explicit_request(request):
             existing_record["entityType"] = legacy_type
         existing_record["canonicalName"] = canonical
+        if request.get("taxonomyType"):
+            existing_record["taxonomyType"] = clean(request.get("taxonomyType"), 80)
         existing_record["rawSelection"] = request["name"]
         existing_record["status"] = status
         existing_record["appliedTo"] = (
@@ -1658,6 +1660,7 @@ def _capture_record(
         {
             "id": capture_id,
             "entityType": legacy_type,
+            **({"taxonomyType": clean(request.get("taxonomyType"), 80)} if request.get("taxonomyType") else {}),
             "canonicalName": canonical,
             "rawSelection": request["name"],
             "aliases": [],
