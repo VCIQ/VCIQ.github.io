@@ -131,3 +131,18 @@ test("external capture accepts explicit venture object type prefixes", () => {
     { entityType: "company", name: "Polymarket", taxonomyType: "investment-project" },
   ]);
 });
+
+test("capture extension taxonomyType query preserves a distinct investment-project identity", () => {
+  const prefill = parseExternalTrackingCaptureParams(
+    new URLSearchParams({
+      url: "https://example.com/investment",
+      title: "Polymarket raises funding",
+      selection: "Polymarket",
+      type: "company",
+      taxonomyType: "investment-project",
+    }),
+  );
+  assert.deepEqual(prefill.entities, [
+    { entityType: "company", name: "Polymarket", taxonomyType: "investment-project" },
+  ]);
+});
