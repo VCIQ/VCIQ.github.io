@@ -296,7 +296,10 @@ def reconcile_payloads(
         existing_resolution = record.get("resolution") if isinstance(record.get("resolution"), dict) else {}
         requested_type = clean(existing_resolution.get("requestedType"), 20) or clean(record.get("entityType"), 20)
         raw_name = clean(record.get("rawSelection"), 160) or clean(record.get("canonicalName"), 160)
-        source = record.get("source") if isinstance(record.get("source"), dict) else {}
+        source = copy.deepcopy(record.get("source")) if isinstance(record.get("source"), dict) else {}
+        taxonomy_type = clean(record.get("taxonomyType") or existing_resolution.get("taxonomyType"), 80)
+        if taxonomy_type:
+            source["taxonomyType"] = taxonomy_type
         resolution = resolve_entity(
             requested_type,
             raw_name,
