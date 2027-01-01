@@ -177,7 +177,9 @@ export function parseExternalTrackingCaptureParams(
   );
   const finalEntities = uniqueEntities.length
     ? uniqueEntities
-    : latinTitleCandidates(title);
+    : requestedTaxonomyType
+      ? []
+      : latinTitleCandidates(title);
   const sourceName = cleanText(params.get("source"), 160) || sourceNameForUrl(url);
   const eventType = cleanText(params.get("eventType"), 80) || "外部文章采集";
   const summary = context || (selectedText ? `选中文字：${selectedText}` : "");
