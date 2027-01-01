@@ -63,5 +63,23 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")), current)
 
 
+    def test_stale_revision_is_rejected(self):
+        current = load_taxonomy()
+        current["revision"] = "2027-01-02T10:00:00+00:00"
+        incoming = {
+            "schemaVersion": 1,
+            "revision": "2027-01-02T09:59:00+00:00",
+            "sectors": current["sectors"],
+            "objectTypes": current["objectTypes"],
+            "relations": current["relations"],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venture_taxonomy.json"
+            path.write_text(json.dumps(current, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "older than the active"):
+                sync_projection(json.dumps(incoming, ensure_ascii=False), apply=True, path=path)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), current)
+
+
 if __name__ == "__main__":
     unittest.main()
