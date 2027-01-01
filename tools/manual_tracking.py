@@ -997,7 +997,8 @@ def _institution_follow_id(
 ) -> str:
     """Reuse a verified institution for an explicit follow, without approving a profile."""
     if not (
-        follow_policy.explicit_request(request) and request["kind"] == "company"
+        (not clean(request.get("taxonomyType"), 80) or clean(request.get("taxonomyType"), 80) == "investment-institution")
+        and follow_policy.explicit_request(request) and request["kind"] == "company"
         and resolution.get("source") == "institution-directory"
         and resolution.get("status") == "resolved" and resolution.get("entityType") == "company"
         and resolution.get("confidence") == "verified"
