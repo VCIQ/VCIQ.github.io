@@ -69,6 +69,7 @@ class Resolution:
     reason: str
     decisionKey: str
     reclassified: bool
+    taxonomyType: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -85,6 +86,7 @@ def _result(
     confidence: str = "low",
     source: str = "unresolved",
     reason: str = "",
+    taxonomy_type: str = "",
 ) -> Resolution:
     return Resolution(
         status=status,
@@ -97,6 +99,7 @@ def _result(
         reason=reason,
         decisionKey=normalize_identity(name),
         reclassified=entity_type != requested_type,
+        taxonomyType=taxonomy_type,
     )
 
 
@@ -233,6 +236,21 @@ def resolve_entity(
 ) -> Resolution:
     requested_type = requested_type if requested_type in ENTITY_TYPES else "company"
     name = clean(name, 160)
+    taxonomy_type = ""
+    raw_taxonomy_type = clean((source or {}).get("taxonomyType"), 80)
+    if raw_taxonomy_type:
+        try:
+            from .venture_taxonomy import validate_taxonomy_type
+        except ImportError:
+            from venture_taxonomy import validate_taxonomy_type
+        runtime_kind = {"company": "company", "person": "person", "topic": "technology"}[requested_type]
+        try:
+            taxonomy_type, expected_entity_type = validate_taxonomy_type(raw_taxonomy_type, runtime_kind)
+        except ValueError as exc:
+            return _result(requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason=str(exc))
+        if expected_entity_type != requested_type:
+            return _result(requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason="业务对象类型与运行时实体类型不兼容，不能自动解析。")
+    finish = lambda **kwargs: _result(taxonomy_type=taxonomy_type, **kwargs)
     key = normalize_identity(name)
     if not key:
         return _result(
