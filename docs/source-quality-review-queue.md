@@ -1,8 +1,8 @@
 # 信源人工质量抽样队列
 
-周期：`2026-12`；信源健康快照：`2026-12-01T15:39:59+00:00`。
+周期：`2027-01`；信源健康快照：`2027-01-01T05:43:42+00:00`。
 
-目标为每个来源累计 **20** 条人工审查记录。当前有 **3** 个来源已具备足量候选，**1048** 个来源仍缺少可审记录。
+目标为每个来源累计 **20** 条人工审查记录。当前有 **14** 个来源已具备足量候选，**1134** 个来源仍缺少可审记录。
 
 ## 审核规则
 
@@ -13,303 +13,1018 @@
 
 | 来源 | 等级 | 已审/目标 | 还需 | 可用记录 | 队列状态 | sampleDigest |
 |---|---|---:|---:|---:|---|---|
-| Yahoo奇摩 | C | 0/20 | 20 | 20 | 可审核 | `73695d5c92e4c19b` |
-| 媒体报道 · 新浪 · 新浪财经 | C | 0/20 | 20 | 20 | 可审核 | `9a6440080d7d828a` |
-| 媒体报道 · 新浪 · 新浪财经 | C | 0/20 | 20 | 20 | 可审核 | `72429465985e86be` |
+| arXiv · Core AI companies | B | 0/20 | 20 | 39 | 可审核 | `f3556b907cb6e593` |
+| The Washington Post | B | 0/20 | 20 | 233 | 可审核 | `336f5647c60e8ad7` |
+| CNET | C | 0/20 | 20 | 20 | 可审核 | `a15cee25ebceff3c` |
+| Mashable | C | 0/20 | 20 | 27 | 可审核 | `8928b9f8489baf23` |
+| Notebookcheck | C | 0/20 | 20 | 58 | 可审核 | `b704a56bbfb7c367` |
+| PR Newswire Consumer Technology | C | 0/20 | 20 | 108 | 可审核 | `775b981d7d71644e` |
+| TechRadar | C | 0/20 | 20 | 47 | 可审核 | `3df43a672a8d8197` |
+| The Verge | C | 0/20 | 20 | 21 | 可审核 | `bbd7baa29e4d42c2` |
+| TNW | C | 0/20 | 20 | 26 | 可审核 | `e01d0394b3bbfb86` |
+| Tom's Hardware | C | 0/20 | 20 | 61 | 可审核 | `92e0f8a2d56c6888` |
+| 新浪财经 | C | 0/20 | 20 | 117 | 可审核 | `fbea9a32589ab444` |
+| 钛媒体 | C | 0/20 | 20 | 149 | 可审核 | `288befb12d0a6b73` |
+| 雷峰网 | C | 0/20 | 20 | 21 | 可审核 | `51de9918685d941d` |
+| 麻省理工科技评论中文网 | C | 0/20 | 20 | 28 | 可审核 | `beda8da6fe259c58` |
 | 上海证券交易所 | A | 0/20 | 20 | 1 | 记录不足 | `09e71bb6e39f1bd3` |
 | 深圳证券交易所 | A | 0/20 | 20 | 0 | 记录不足 | `79d81b93ce9ef8d8` |
 | 美国证券交易委员会 SEC | A | 0/20 | 20 | 0 | 记录不足 | `630e8adb9e4fccb2` |
-| Alibaba Group 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `bd31876b402e4a92` |
+| Alibaba Group 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `faac43157ea7e66b` |
 | Alibaba Group 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `f048d2b6eefe7a58` |
 | AliExpress 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `14f3db6314bc0885` |
-| AliExpress 官方网站 | B | 0/20 | 20 | 7 | 记录不足 | `16edd8cbefbf3c61` |
-| Allen Institute 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `0f2644007fbf6c9a` |
-| AMD Newsroom | B | 0/20 | 20 | 16 | 记录不足 | `78b9411f17ff835a` |
-| AMD 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `ef557ed2800eacad` |
+| AliExpress 官方网站 | B | 0/20 | 20 | 8 | 记录不足 | `680bc9bf786abd18` |
+| Allen Institute 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `396a505f6cec0a46` |
+| AMD Newsroom | B | 0/20 | 20 | 0 | 记录不足 | `842b148c0aa632d6` |
+| AMD 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `53aeea4ba020b7ba` |
 | Andrej Karpathy | B | 0/20 | 20 | 0 | 记录不足 | `94a6b44aa75d287b` |
-| Anduril Industries 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `3542e8436d20cd61` |
-| Anthropic | B | 0/20 | 20 | 6 | 记录不足 | `ec0f7993d3118a7e` |
-| Anthropic | B | 0/20 | 20 | 5 | 记录不足 | `515c7e949e1c4bbb` |
-| Anthropic 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `e7fef0d0ff520dec` |
-| arXiv · Core AI companies | B | 0/20 | 20 | 8 | 记录不足 | `0ef5c2a271e4fafc` |
-| ASML 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `95fe4ed77593666e` |
-| Aurora Innovation 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `541ebd8b16d16f7a` |
-| Axiom Space 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `121a5231de2cee27` |
-| Cartesia 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `7f08ea2f21f64c21` |
-| CATL | B | 0/20 | 20 | 4 | 记录不足 | `33f09cd2e69774c9` |
+| Anduril Industries 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `cacf02faa7b29810` |
+| Anthropic | B | 0/20 | 20 | 0 | 记录不足 | `c70eca6b0f88f44d` |
+| Anthropic | B | 0/20 | 20 | 3 | 记录不足 | `6dacf669af1dd82b` |
+| Anthropic | B | 0/20 | 20 | 0 | 记录不足 | `b12237e8fe9d0d39` |
+| Anthropic 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `ce48668c9ee5725d` |
+| ASML 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `6fb7f5773156c3f8` |
+| Aurora Innovation 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `cac901da1a9ea146` |
+| Axiom Space 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `9ec84b13ea6e68f0` |
+| Cartesia 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `b1c108fc0a680bf4` |
+| CATL | B | 0/20 | 20 | 0 | 记录不足 | `8baf1838b7b24434` |
 | Cerebras Systems | B | 0/20 | 20 | 0 | 记录不足 | `77b30b8a88051252` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `577856b2048b3f6d` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `7b41847bd48a261e` |
 | Cerebras Systems · 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `d12a01499bac284c` |
 | Cerebras Systems 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `4eaa13e5dfbed84c` |
 | Commonwealth Fusion Systems 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `22309084a7a95cff` |
-| Coursera 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `77ecda990ee3a78b` |
+| Coursera 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `c9e4d735f67257b5` |
 | Databricks 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `609c3ff8e611bcc3` |
 | DeepSeek | B | 0/20 | 20 | 0 | 记录不足 | `6f7ac1823da81d2e` |
-| DeepSeek 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `803bf3d356a488ee` |
-| Demis Hassabis | B | 0/20 | 20 | 1 | 记录不足 | `4d2e31334ad43067` |
+| DeepSeek 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `10722bca6cabb68c` |
+| DeepSeek 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `abeb77dbd485e546` |
+| Demis Hassabis | B | 0/20 | 20 | 0 | 记录不足 | `11d0129584e9072e` |
 | EHang 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `3fe6feefeb0c26b9` |
-| EHang 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `a72808719518162f` |
+| EHang 官方网站 | B | 0/20 | 20 | 2 | 记录不足 | `a4a80f68a5cf6fca` |
+| Euclyd 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `89f9bc9456f850a9` |
 | Figure AI | B | 0/20 | 20 | 0 | 记录不足 | `889393fb69a5b305` |
-| Figure AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `b4e1609ddf650d93` |
-| Form Energy 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `3ab717f3d8655282` |
+| Figure AI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `093bd0070133b59f` |
+| Form Energy 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `2de8708683602d68` |
 | Founders Fund · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `72a885255cad56d1` |
 | Geo Group 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `f29336d173e8285b` |
 | Glean 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `8955a0c76b81e41a` |
-| Google AI | B | 0/20 | 20 | 9 | 记录不足 | `9bb133742065d54d` |
-| Google DeepMind | B | 0/20 | 20 | 10 | 记录不足 | `4131bcd9f8e9eab8` |
-| Google DeepMind | B | 0/20 | 20 | 1 | 记录不足 | `7777ea81af000d2a` |
-| Google DeepMind | B | 0/20 | 20 | 5 | 记录不足 | `a555281f4d6a48cd` |
+| Google AI | B | 0/20 | 20 | 2 | 记录不足 | `c173c9c0b4902b0d` |
+| Google DeepMind | B | 0/20 | 20 | 0 | 记录不足 | `d4e7307e65145afa` |
+| Google DeepMind | B | 0/20 | 20 | 1 | 记录不足 | `6c444a970ae3aa25` |
+| Google DeepMind | B | 0/20 | 20 | 5 | 记录不足 | `470fb20770c13467` |
+| Google DeepMind | B | 0/20 | 20 | 2 | 记录不足 | `333e1b580d7d1a31` |
 | Google 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `d3ab2de1f60c4c51` |
-| Google 官方动态 | B | 0/20 | 20 | 5 | 记录不足 | `322abb8550ce640f` |
+| Google 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `7f5249f68ce29d5c` |
 | Google 官方网站 | B | 0/20 | 20 | 2 | 记录不足 | `2cc5544e3a0e4709` |
-| Groq 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `cba6fb32c971d9cb` |
-| Harvey 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `ac38960a7997afa5` |
-| Helion Energy 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `0b63326de6cb5811` |
-| Horizon3 官方动态 | B | 0/20 | 20 | 5 | 记录不足 | `83754975e3ab2191` |
-| Intuitive Surgical 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `0abca96755e4810f` |
+| Groq 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `dd6f39a703e9c106` |
+| Harvey 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `ed3a2d556bc66075` |
+| Helion Energy 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `64e5de77c10502b2` |
+| Horizon3 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `73ffa31fcd8b14a8` |
+| Hugging Face 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `9168750e49a84bb8` |
+| HUIXI-AI / RhinoForge | B | 0/20 | 20 | 0 | 记录不足 | `d3410170df6b8582` |
+| Intuitive Surgical 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `93450e50494fae18` |
 | Intuitive Surgical 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `1e06cd2cdc62f1aa` |
 | Intuitive Surgical 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `8fc8c461785181ec` |
-| IonQ | B | 0/20 | 20 | 6 | 记录不足 | `85c62de8ac4546ab` |
-| IonQ 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `da8991d1b950d9c1` |
-| Joby Aviation 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `2549be01b58b2c74` |
+| IonQ | B | 0/20 | 20 | 0 | 记录不足 | `ba3a47ae93a7b70d` |
+| IonQ 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `85ba6807c3d6b20b` |
+| Joby Aviation 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `4e6e192b4b00e054` |
 | Kleiner Perkins · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `f7fee307e61af721` |
+| Kleiner Perkins · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `da7555d2eabf985a` |
 | Lazada 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `38e572c3a964fe5b` |
-| Lazada 官方网站 | B | 0/20 | 20 | 1 | 记录不足 | `1a04dbf8f639caa6` |
+| Lazada 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `a6f8710377754f07` |
 | Lightspeed Venture Partners · 核心团队页 | B | 0/20 | 20 | 0 | 记录不足 | `98cff7d33f01cce9` |
-| Manifold Bio 官方动态 | B | 0/20 | 20 | 1 | 记录不足 | `966ef5f3a286c540` |
+| Manifold Bio 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `3c62ba681d1f5e65` |
 | MiniMax | B | 0/20 | 20 | 0 | 记录不足 | `e1517be14d06cdb7` |
-| MiniMax 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `2c6f1b086ea0ee14` |
-| Mobileye 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `666c7798b92461ac` |
-| Modular 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `65d7d6788608d346` |
+| MiniMax 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `70c1dd24e6287dda` |
+| Mobileye 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `7c09e66fc7b197ee` |
+| Modular 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `064d7b04b7c408ac` |
 | OLIX 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `704b8c63d3e81641` |
-| Omilia 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `a5424a8a907326cf` |
-| OpenAI | B | 0/20 | 20 | 4 | 记录不足 | `c1920119b7cdfc54` |
-| OpenAI | B | 0/20 | 20 | 5 | 记录不足 | `5b79446628f89c38` |
+| Omilia 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `bf2715f68601393b` |
+| OpenAI | B | 0/20 | 20 | 0 | 记录不足 | `7d3194f79e645c42` |
+| OpenAI | B | 0/20 | 20 | 4 | 记录不足 | `f44a672df2bfd66d` |
+| OpenAI | B | 0/20 | 20 | 0 | 记录不足 | `b5b8b9c23c573948` |
 | OpenAI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `8f83eab02e36d396` |
-| OpenAI 官方新闻 | B | 0/20 | 20 | 16 | 记录不足 | `5afe27ec4b91f224` |
+| OpenAI 官方新闻 | B | 0/20 | 20 | 0 | 记录不足 | `253c98b450b27cca` |
 | Perplexity 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `ff22b92ab74ddce8` |
-| Pony.ai Investor Relations | B | 0/20 | 20 | 7 | 记录不足 | `dbedf91ebb7f846a` |
-| PR Newswire Consumer Technology | B | 0/20 | 20 | 6 | 记录不足 | `130586a184a12d29` |
-| PsiQuantum 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `7b3da8f304a50308` |
-| Reach Capital 官方动态 | B | 0/20 | 20 | 6 | 记录不足 | `f66cc7cbebabac03` |
-| Recursion Pharmaceuticals 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `24716ff8c6ee157a` |
-| Redwood Materials 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `99f94b286b25962b` |
+| Pony.ai Investor Relations | B | 0/20 | 20 | 1 | 记录不足 | `2bbbb82ed3434710` |
+| PsiQuantum 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `1d15565e0315a550` |
+| Reach Capital 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `a9e150f095bd90d2` |
+| Recursion Pharmaceuticals 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `840715263d0f33f5` |
+| Redwood Materials 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `6691563cdb3a737a` |
 | Relativity Space 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `29c381de752e380f` |
-| Rigetti Computing 官方动态 | B | 0/20 | 20 | 3 | 记录不足 | `1bb80673d9fe1115` |
-| Rocket Lab Investor Relations | B | 0/20 | 20 | 10 | 记录不足 | `41da5b0826d3d798` |
-| Rocket Lab 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `77724e934eaa73a4` |
-| SambaNova Systems 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `625cf1bc38c5c508` |
-| Scale AI | B | 0/20 | 20 | 0 | 记录不足 | `59c5204e6b81208b` |
-| Scale AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `8c779a20b6ea6a27` |
-| Shield AI 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `cb7d1c79ea7a5920` |
-| Shopify 官方动态 | B | 0/20 | 20 | 4 | 记录不足 | `f2fdedcdb46f85b5` |
-| Shopify 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `c5de1fb0e02dc3a7` |
-| Shopify 官方网站 | B | 0/20 | 20 | 0 | 记录不足 | `2ddbee055a110ae8` |
-| Sierra 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `d4f3869695b488d4` |
-| SpaceX | B | 0/20 | 20 | 0 | 记录不足 | `e78bdebae031095b` |
-| SpaceX 官方动态 | B | 0/20 | 20 | 2 | 记录不足 | `2ee599802d278cc1` |
-| Tempus AI 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `a6111d51beea3380` |
-| The Washington Post | B | 0/20 | 20 | 10 | 记录不足 | `6875eba7ffcf8911` |
-| The Washington Post | B | 0/20 | 20 | 0 | 记录不足 | `f7efb455dec04697` |
-| Upstage 官方动态 | B | 0/20 | 20 | 0 | 记录不足 | `eaf4eef74aaa21d1` |
 
 这里只展示前 100 个来源；完整队列见 JSON 文件。
 
-## Yahoo奇摩
+## arXiv · Core AI companies
 
-`sourceId=user-source-source-yahoo-2` · 还需审核 `20` 条 · `sampleDigest=73695d5c92e4c19b`
+`sourceId=arxiv-ai` · 还需审核 `20` 条 · `sampleDigest=f3556b907cb6e593`
 
-1. **OpenAI 模型失控駭入他廠 AI 自查卻陷信任危機**
-   - `article` · `user-source-source-yahoo-2-f3d07f091319c540` · 2026-08-28 · OpenAI
-   - https://tw.stock.yahoo.com/news/openai-%E6%A8%A1%E5%9E%8B%E5%A4%B1%E6%8E%A7%E9%A7%AD%E5%85%A5%E4%BB%96%E5%BB%A0-ai-%E8%87%AA%E6%9F%A5%E5%8D%BB%E9%99%B7%E4%BF%A1%E4%BB%BB%E5%8D%B1%E6%A9%9F-020416414.html
-2. **派拓網路示警：AI顛覆資安攻防，攻擊者效率驟升十倍**
-   - `article` · `user-source-source-yahoo-2-ee746c06c347795e` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E6%B4%BE%E6%8B%93%E7%B6%B2%E8%B7%AF%E7%A4%BA%E8%AD%A6-ai%E9%A1%9B%E8%A6%86%E8%B3%87%E5%AE%89%E6%94%BB%E9%98%B2-%E6%94%BB%E6%93%8A%E8%80%85%E6%95%88%E7%8E%87%E9%A9%9F%E5%8D%87%E5%8D%81%E5%80%8D-000636804.html
-3. **輝達、Salesforce財報亮眼 AI商機助科技股領漲華爾街**
-   - `article` · `user-source-source-yahoo-2-dc58a74cbe3f05d0` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94-salesforce%E8%B2%A1%E5%A0%B1%E4%BA%AE%E7%9C%BC-ai%E5%95%86%E6%A9%9F%E5%8A%A9%E7%A7%91%E6%8A%80%E8%82%A1%E9%A0%98%E6%BC%B2%E8%8F%AF%E7%88%BE%E8%A1%97-012114559.html
-4. **景氣燈號7月續亮紅燈！AI熱潮、電子旺季加持，「連9紅」追平2021年紀錄穩了？**
-   - `article` · `user-source-source-yahoo-2-db9ffca4caba7f24` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E6%99%AF%E6%B0%A3%E7%87%88%E8%99%9F7%E6%9C%88%E7%BA%8C%E4%BA%AE%E7%B4%85%E7%87%88-ai%E7%86%B1%E6%BD%AE-%E9%9B%BB%E5%AD%90%E6%97%BA%E5%AD%A3%E5%8A%A0%E6%8C%81-%E9%80%A39%E7%B4%85-%E8%BF%BD%E5%B9%B32021%E5%B9%B4%E7%B4%80%E9%8C%84%E7%A9%A9%E4%BA%86-060001564.html
-5. **《時代》雜誌公布百大 AI 影響力人士 聚焦基礎建設與倫理挑戰**
-   - `article` · `user-source-source-yahoo-2-db8bb82c37f6e1db` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E6%99%82%E4%BB%A3-%E9%9B%9C%E8%AA%8C%E5%85%AC%E5%B8%83%E7%99%BE%E5%A4%A7-ai-%E5%BD%B1%E9%9F%BF%E5%8A%9B%E4%BA%BA%E5%A3%AB-%E8%81%9A%E7%84%A6%E5%9F%BA%E7%A4%8E%E5%BB%BA%E8%A8%AD%E8%88%87%E5%80%AB%E7%90%86%E6%8C%91%E6%88%B0-132119267.html
-6. **Alphabet市值狂瀉7000億美元 AI戰略受質疑引投資人不安**
-   - `article` · `user-source-source-yahoo-2-d89dafdfd6ec6e4a` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/alphabet%E5%B8%82%E5%80%BC%E7%8B%82%E7%80%897000%E5%84%84%E7%BE%8E%E5%85%83-ai%E6%88%B0%E7%95%A5%E5%8F%97%E8%B3%AA%E7%96%91%E5%BC%95%E6%8A%95%E8%B3%87%E4%BA%BA%E4%B8%8D%E5%AE%89-003512633.html
-7. **盧秀燕講總統府棄單副手查AI喊「中性名詞」綠議員也找AI反擊**
-   - `article` · `user-source-source-yahoo-2-d680e028849d59a9` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E7%9B%A7%E7%A7%80%E7%87%95%E8%AC%9B%E7%B8%BD%E7%B5%B1%E5%BA%9C%E6%A3%84%E5%96%AE%E5%89%AF%E6%89%8B%E6%9F%A5ai%E5%96%8A-%E4%B8%AD%E6%80%A7%E5%90%8D%E8%A9%9E-%E7%B6%A0%E8%AD%B0%E5%93%A1%E4%B9%9F%E6%89%BEai%E5%8F%8D%E6%93%8A-055100387.html
-8. **三星高層揭AI瓶頸：轉向記憶體運算與先進封裝成關鍵**
-   - `article` · `user-source-source-yahoo-2-ccc554eb1ee61669` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E4%B8%89%E6%98%9F%E9%AB%98%E5%B1%A4%E6%8F%ADai%E7%93%B6%E9%A0%B8-%E8%BD%89%E5%90%91%E8%A8%98%E6%86%B6%E9%AB%94%E9%81%8B%E7%AE%97%E8%88%87%E5%85%88%E9%80%B2%E5%B0%81%E8%A3%9D%E6%88%90%E9%97%9C%E9%8D%B5-020632215.html
-9. **吸25家科技巨頭進駐！亞灣2.0拚出百億產值 AI主題館高雄登場**
-   - `article` · `user-source-source-yahoo-2-cb87dc2ca30f879b` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E5%90%B825%E5%AE%B6%E7%A7%91%E6%8A%80%E5%B7%A8%E9%A0%AD%E9%80%B2%E9%A7%90-%E4%BA%9E%E7%81%A32-0%E6%8B%9A%E5%87%BA%E7%99%BE%E5%84%84%E7%94%A2%E5%80%BC-ai%E4%B8%BB%E9%A1%8C%E9%A4%A8%E9%AB%98%E9%9B%84%E7%99%BB%E5%A0%B4-145600569.html
-10. **宏于電機加速AI能源布局 電力雲導入SaaS訂閱制服務**
-   - `article` · `user-source-source-yahoo-2-c6844af61d930cf6` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E5%AE%8F%E4%BA%8E%E9%9B%BB%E6%A9%9F%E5%8A%A0%E9%80%9Fai%E8%83%BD%E6%BA%90%E5%B8%83%E5%B1%80-%E9%9B%BB%E5%8A%9B%E9%9B%B2%E5%B0%8E%E5%85%A5saas%E8%A8%82%E9%96%B1%E5%88%B6%E6%9C%8D%E5%8B%99-060223973.html
-11. **谷歌升級 Gemini Omni 1.1 Flash AI模型 影片生成更流暢高效**
-   - `article` · `user-source-source-yahoo-2-b92e696981d57cec` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E8%B0%B7%E6%AD%8C%E5%8D%87%E7%B4%9A-gemini-omni-1-1-015736291.html
-12. **馬光攜手友達耘康讓AI學會「看舌頭」**
-   - `article` · `user-source-source-yahoo-2-b41882ddd0de327d` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E9%A6%AC%E5%85%89%E6%94%9C%E6%89%8B%E5%8F%8B%E9%81%94%E8%80%98%E5%BA%B7%E8%AE%93ai%E5%AD%B8%E6%9C%83-%E7%9C%8B%E8%88%8C%E9%A0%AD-075815713.html
-13. **AI無人機蜂群抗電子戰干擾 獲自主偵追鎖定能力**
-   - `article` · `user-source-source-yahoo-2-b3adbd3538fcf8d5` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/ai%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%9C%82%E7%BE%A4%E6%8A%97%E9%9B%BB%E5%AD%90%E6%88%B0%E5%B9%B2%E6%93%BE-%E7%8D%B2%E8%87%AA%E4%B8%BB%E5%81%B5%E8%BF%BD%E9%8E%96%E5%AE%9A%E8%83%BD%E5%8A%9B-121850974.html
-14. **AI浪潮五階段演進：從聊天機器人邁向實體智慧應用**
-   - `article` · `user-source-source-yahoo-2-aa0943c614615e99` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/ai%E6%B5%AA%E6%BD%AE%E4%BA%94%E9%9A%8E%E6%AE%B5%E6%BC%94%E9%80%B2-%E5%BE%9E%E8%81%8A%E5%A4%A9%E6%A9%9F%E5%99%A8%E4%BA%BA%E9%82%81%E5%90%91%E5%AF%A6%E9%AB%94%E6%99%BA%E6%85%A7%E6%87%89%E7%94%A8-131030824.html
-15. **蕭敬騰沉迷AI短劇「付費解鎖就棄劇」 Summer驚問：那帳單上是什麼？**
-   - `article` · `user-source-source-yahoo-2-a5993804172478d5` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E8%95%AD%E6%95%AC%E9%A8%B0%E6%B2%89%E8%BF%B7ai%E7%9F%AD%E5%8A%87%E3%80%8C%E4%BB%98%E8%B2%BB%E8%A7%A3%E9%8E%96%E5%B0%B1%E6%A3%84%E5%8A%87%E3%80%8D-summer%E9%A9%9A%E5%95%8F%EF%BC%9A%E9%82%A3%E5%B8%B3%E5%96%AE%E4%B8%8A%E6%98%AF%E4%BB%80%E9%BA%BC%EF%BC%9F-101357531.html
-16. **日本半導體隱形功臣：設備與材料稱霸前、後段製程，穩居AI供應鏈要角**
-   - `article` · `user-source-source-yahoo-2-a45d500a44f73df7` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E6%97%A5%E6%9C%AC%E5%8D%8A%E5%B0%8E%E9%AB%94%E9%9A%B1%E5%BD%A2%E5%8A%9F%E8%87%A3-%E8%A8%AD%E5%82%99%E8%88%87%E6%9D%90%E6%96%99%E7%A8%B1%E9%9C%B8%E5%89%8D-%E5%BE%8C%E6%AE%B5%E8%A3%BD%E7%A8%8B-%E7%A9%A9%E5%B1%85ai%E4%BE%9B%E6%87%89%E9%8F%88%E8%A6%81%E8%A7%92-102020602.html
-17. **16億差點砸出去！孫宇晨曝拒給景甜關鍵 AI「一句話」成翻臉導火線**
-   - `article` · `user-source-source-yahoo-2-965fa8d9b1a32a4e` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/16%E5%84%84%E5%B7%AE%E9%BB%9E%E7%A0%B8%E5%87%BA%E5%8E%BB-%E5%AD%AB%E5%AE%87%E6%99%A8%E6%9B%9D%E6%8B%92%E7%B5%A6%E6%99%AF%E7%94%9C%E9%97%9C%E9%8D%B5-ai-%E5%8F%A5%E8%A9%B1-%E6%88%90%E7%BF%BB%E8%87%89%E5%B0%8E%E7%81%AB%E7%B7%9A-053600108.html
-18. **AI紅利燒到哪？大摩上修台灣GDP至11.6% 「這檔」年化配息17%吸睛**
-   - `article` · `user-source-source-yahoo-2-959cddc66fda19e9` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/ai%E7%B4%85%E5%88%A9%E7%87%92%E5%88%B0%E5%93%AA-%E5%A4%A7%E6%91%A9%E4%B8%8A%E4%BF%AE%E5%8F%B0%E7%81%A3gdp%E8%87%B311-6-%E9%80%99%E6%AA%94-%E5%B9%B4%E5%8C%96%E9%85%8D%E6%81%AF17-040500432.html
-19. **經濟部產業技術司31項創新科技大南方登場 AI落地百工百業 科技驅動中南部產業升級**
-   - `article` · `user-source-source-yahoo-2-85786ca1fb5bcf35` · 2026-08-28 · 科技产业
-   - https://tw.news.yahoo.com/%E7%B6%93%E6%BF%9F%E9%83%A8%E7%94%A2%E6%A5%AD%E6%8A%80%E8%A1%93%E5%8F%B831%E9%A0%85%E5%89%B5%E6%96%B0%E7%A7%91%E6%8A%80%E5%A4%A7%E5%8D%97%E6%96%B9%E7%99%BB%E5%A0%B4-ai%E8%90%BD%E5%9C%B0%E7%99%BE%E5%B7%A5%E7%99%BE%E6%A5%AD-%E7%A7%91%E6%8A%80%E9%A9%85%E5%8B%95%E4%B8%AD%E5%8D%97%E9%83%A8%E7%94%A2%E6%A5%AD%E5%8D%87%E7%B4%9A-112050552.html
-20. **大南方新創展登場 產發署30項科技秀亞灣AI落地實力**
-   - `article` · `user-source-source-yahoo-2-603b9fda2c3c5adc` · 2026-08-28 · 科技产业
-   - https://tw.stock.yahoo.com/news/%E5%A4%A7%E5%8D%97%E6%96%B9%E6%96%B0%E5%89%B5%E5%B1%95%E7%99%BB%E5%A0%B4-%E7%94%A2%E7%99%BC%E7%BD%B230%E9%A0%85%E7%A7%91%E6%8A%80%E7%A7%80%E4%BA%9E%E7%81%A3ai%E8%90%BD%E5%9C%B0%E5%AF%A6%E5%8A%9B-123907783.html
+1. **Survival of the Strongest? Power, Institutions, and Communication in Societies of LLM Agents**
+   - `article` · `arxiv-ai-e62c41e3650f6f41` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.48376v1
+2. **Selective Answer Replacement in Frozen Language Models**
+   - `article` · `arxiv-ai-da2cdf61eedf3acb` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.48651v1
+3. **Maximum Matching in General Graphs in Almost-Linear Time: An Exposition of an OpenAI Result**
+   - `article` · `arxiv-ai-c14c76d66eab7c9e` · 2026-12-30 · OpenAI
+   - https://arxiv.org/abs/2612.48720v1
+4. **A Linear-Time 2-Approximation for Shortest Common Superstring**
+   - `article` · `arxiv-ai-9131f2cab6b93d28` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.48551v1
+5. **Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets**
+   - `article` · `arxiv-ai-9112cf93946a010d` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.47674v1
+6. **Subexponential Algorithms for Vertex-Ordering Problems**
+   - `article` · `arxiv-ai-90c0225484264185` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.48266v1
+7. **A geometric account of the solution to the Dixmier unitarisability problem**
+   - `article` · `arxiv-ai-62c84ed69477a278` · 2026-12-30 · 科技产业
+   - https://arxiv.org/abs/2612.48798v1
+8. **$2.21t$ choices suffice**
+   - `article` · `arxiv-ai-e8c32efa2a86f3d2` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.45991v1
+9. **Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement**
+   - `article` · `arxiv-ai-bd771066c1af3dc0` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.46234v1
+10. **CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval**
+   - `article` · `arxiv-ai-a1f80aaea18e954a` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.46667v1
+11. **Fractional vs. expectation thresholds: An exposition of a variation of OpenAI's proof of Talagrand's Conjecture**
+   - `article` · `arxiv-ai-7d18752a96dbc8eb` · 2026-12-29 · OpenAI
+   - https://arxiv.org/abs/2612.46441v1
+12. **Reeb Development and Sasaki Graph Uniformization: A Survey**
+   - `article` · `arxiv-ai-66dcda74f28a5942` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.46187v1
+13. **SeamForge: Closing the Formal-to-Physical Seam via Automated Dimensional-Nullspace Obstruction Synthesis, Symmetry-Breaking Retraction, and Anti-Gaming Verification**
+   - `article` · `arxiv-ai-3540dbc634e17f5f` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.47360v1
+14. **Rich unit circles and planar unit distances**
+   - `article` · `arxiv-ai-28d92b0ed7870971` · 2026-12-29 · 科技产业
+   - https://arxiv.org/abs/2612.46499v1
+15. **Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models**
+   - `article` · `arxiv-ai-fe9994330e6313c7` · 2026-12-28 · 科技产业
+   - https://arxiv.org/abs/2612.45073v1
+16. **A crossing lemma with constant 2/27**
+   - `article` · `arxiv-ai-f84ee24686492dcc` · 2026-12-28 · 科技产业
+   - https://arxiv.org/abs/2612.44886v1
+17. **Finite type invariants of exotic four spheres and string links**
+   - `article` · `arxiv-ai-c27023285759344b` · 2026-12-28 · 科技产业
+   - https://arxiv.org/abs/2612.44730v1
+18. **Limit Points of Normalised Prime Gaps Under the Elliott-Halberstam Conjecture**
+   - `article` · `arxiv-ai-78418eac1613b8b9` · 2026-12-28 · 科技产业
+   - https://arxiv.org/abs/2612.45187v1
+19. **mdx-MaaS: A Scalable AI Inference Service on the Academic Cloud mdx**
+   - `article` · `arxiv-ai-23dadc4bf13e3217` · 2026-12-28 · 科技产业
+   - https://arxiv.org/abs/2612.44181v1
+20. **When Agents Marry: Mathematical Modeling of the "Ritual Trap" and Out-of-Band Communication in Autonomous Swarms**
+   - `article` · `arxiv-ai-7cb0506e92cda6cb` · 2026-12-27 · 科技产业
+   - https://arxiv.org/abs/2612.43945v1
 
-## 媒体报道 · 新浪 · 新浪财经
+## The Washington Post
 
-`sourceId=user-source-source-manual-a65b25bc6a065091` · 还需审核 `20` 条 · `sampleDigest=9a6440080d7d828a`
+`sourceId=user-source-source-the-washington-post` · 还需审核 `20` 条 · `sampleDigest=336f5647c60e8ad7`
 
-1. **智能驾驶汽车扎堆上新，买车前这些坑要先想清楚**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-f7ef08916c9d4e3b` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/consume/xiaofei/2026-08-28/doc-inipvrtz5694076.shtml
-2. **渤海汽车：上半年亏损309万元 同比下降101.02%**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-bbba88bbf1cacf29` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/zqgd/2026-08-28/doc-inipwtfp5825649.shtml
-3. **告别“草莽时代”：工信部重拳整治汽车质量，专家：明年新车上市数量将少于今年**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-a4e11029ef131e7d` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/wbstock/2026-08-28/doc-inipvmnh0322182.shtml
-4. **上海丽人丽妆化妆品股份有限公司关于公司为子公司及公司子公司之间8月担保实施进展公告**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-9eab12ac40473534` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipuywn0487528.shtml
-5. **长城汽车半年报：出海不只是一本收入账**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-938dcc8d62d8f000` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipvvzx5682563.shtml
-6. **理想汽车公布新一代MEGA产品细节 9月2日开放定购**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-8f5d20921ca4fc2e` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/relnews/hk/2026-08-28/doc-inipwnxr5808484.shtml
-7. **上海盛剑科技股份有限公司2026年半年度报告摘要**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-54366c74b64e51a1` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipuywi5806916.shtml
-8. **四部门联合开展汽车产品质量专项整治 非理性竞争问题反映多的企业将被重点检查**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-41da275cf57d3520` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/chanjing/cyxw/2026-08-28/doc-inipvmmz4783124.shtml
-9. **零跑汽车上半年成绩单出炉：规模快速扩张 海外市场成核心增量**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-3d471579ac032878` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/auto/2026-08-28/doc-inipvfec8975310.shtml
-10. **长安汽车上半年营收656.34亿元 谭本宏：必须顺应行业变化，主动调整经营节奏**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-366bb7baa1258b21` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipwtfr9862711.shtml
-11. **一场运动会，逼得人形机器人努力"自主"**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-1a7af06f7f6ffa74` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/wm/2026-08-28/doc-inipvmnc5711147.shtml
-12. **说好搬家1300元，结果强要3900元，上海爷叔傻眼！11人强迫交易被抓**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-0f34bfcb49b8b23c` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/jjxw/2026-08-28/doc-inipvwaa0167003.shtml
-13. **上海公布数起虚拟币交易跨境洗钱案：最大涉案金额近200亿元，公安警示三大隐蔽特征**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-08ba752f080bc3c0` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipvwaa0167939.shtml
-14. **半年亏掉40亿！理想汽车又开始过苦日子了**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-05339b2c1d0d2b2d` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/wm/2026-08-28/doc-inipvvzx5731977.shtml
-15. **四类问题突出！工信部曝光一批新能源汽车产品典型案例，多家车企被责令整改**
-   - `article` · `user-source-source-manual-20bb24a76db33a43-c88294f4360c737d` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipwnxt9959652.shtml
-16. **净利大增151%但新能源汽车产销却下滑八成 千里科技“AI+车”战略能走多远?**
-   - `article` · `user-source-source-manual-20bb24a76db33a43-83c0dbf66305ba03` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/relnews/cn/2026-08-28/doc-inipwnxt9941975.shtml
-17. **九成收入依赖海外，产品绑定燃油车！环能涡轮如何闯过新能源汽车浪潮？**
-   - `article` · `user-source-source-manual-20bb24a76db33a43-5f059bd833dbdc9d` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipwhrr4524677.shtml
-18. **5万-10万新能源汽车性价比排名：零跑启源拿下纯电第一**
-   - `article` · `user-source-source-manual-20bb24a76db33a43-44f0cf6b617d2e1a` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/relnews/hk/2026-08-28/doc-inipwhrt5801002.shtml
-19. **最终版！第二届世界人形机器人运动会奖牌榜**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-ae9bd11adeece9cc` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-27/doc-inipthnz9009786.shtml
-20. **贾跃亭：FF机器人工厂年内运营 发布两款机器人新品**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-8e8905ba6debde66` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/tech/shenji/2026-08-27/doc-iniptnux5481164.shtml
+1. **The Washington Post：Those we lost in 2026 showed us that trailblazers come in many forms. Here are snippets from The Post’s obituaries of 30 people who died in 2026: http**
+   - `article` · `user-source-source-the-washington-post-fe85a5fc19a09f42` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138855247128793463
+2. **The Washington Post：Ivan Mullins’s older sister, Billie Joe, had run away before. A teenager with stubborn streak, she always came home to the West Virginia hills. A week**
+   - `article` · `user-source-source-the-washington-post-e0311e4943adaaf1` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138825047217222062
+3. **The Washington Post：Cuban President Miguel Díaz-Canel, in a New Year’s Eve message, thanked the Cuban people, “who do not surrender, who do not sell out.” https://t.co/zI**
+   - `article` · `user-source-source-the-washington-post-d29977bb67057630` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138836369036226745
+4. **The Washington Post：RT @ddiamond: BREAKING: Federal panel just advanced Trump's planned Lincoln Memorial promenade. The panel, packed with Trump allies, also…**
+   - `article` · `user-source-source-the-washington-post-c4a22f2581c63c3c` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138819366741229841
+5. **The Washington Post：One of the students charged in connection with a fight at Potomac Falls High School in Loudoun County was 21 years old. His age sparked debate around**
+   - `article` · `user-source-source-the-washington-post-ab8e9e7d7cb66265` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138843911372071201
+6. **The Washington Post：Supreme Court Chief Justice John G. Roberts Jr. stressed the importance of the independence of the courts and championed the judiciary’s ability to re**
+   - `article` · `user-source-source-the-washington-post-5e3f3625040a1da2` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138828814994035165
+7. **The Washington Post：Andrew Zimmern has traveled to more than 150 countries. “One of my favorite questions to ask someone is where they would take their grandmother for lu**
+   - `article` · `user-source-source-the-washington-post-47424a143cc996e0` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138847701416464499
+8. **The Washington Post：President Trump named EPA Administrator Lee Zeldin the acting ambassador to the United Nations, days after the international body’s leader condemned t**
+   - `article` · `user-source-source-the-washington-post-2318b3cb9273bcde` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138821268031803827
+9. **The Washington Post：President Trump ended the year with market turbulence, as oil and copper prices surged due to new tariffs and reports of possible strikes on Iran. The**
+   - `article` · `user-source-source-the-washington-post-0a50c7007f3f8e29` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138840151916699966
+10. **The Washington Post：It’s easy to assume that original art is for serious collectors with big budgets. But there’s a lot of art beyond the rarefied world of high-end galle**
+   - `article` · `user-source-source-the-washington-post-075e3d729fcea4f9` · 2027-01-01 · 科技产业
+   - https://x.com/washingtonpost/status/2138832611925540892
+11. **The Washington Post：Out: zoo tragedies and presidential vanity projects. In: animal comedies and congressional oversight projects. Behold “The List”: The Post’s guide to**
+   - `article` · `user-source-source-the-washington-post-fbe2fa87b6a48d0c` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138674071889911984
+12. **The Washington Post：Although Train has seen its share of jokes over the years about inescapable earworms that critics dub cringeworthy (such as the jaunty “Hey, Soul Sist**
+   - `article` · `user-source-source-the-washington-post-eb91f438404f818e` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138470210348724230
+13. **The Washington Post：Speaking at an FBI ceremony this month, President Trump touted what his administration has framed as a crowning achievement of his second White House**
+   - `article` · `user-source-source-the-washington-post-d626c64e85bdc9f7` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138643880333500765
+14. **The Washington Post：RT @tashanreed: Many have labeled Jayden Daniels injury prone. He's unfazed by it. “I wouldn’t say it bothers me,” Daniels told me. "It j…**
+   - `article` · `user-source-source-the-washington-post-bb1b2bec2ba27659` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138662138508124330
+15. **The Washington Post：RT @travismandrews: This year, I'm thrilled to have co-piloted that totem of the Style section: The List. Here's everything that's In a…**
+   - `article` · `user-source-source-the-washington-post-b13d6e7e585a6483` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138642981523775787
+16. **The Washington Post：President Trump’s deputies on Thursday will convene a hearing intended to expedite some of his most controversial construction projects as they race t**
+   - `article` · `user-source-source-the-washington-post-afc9539a8c34d1bb` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138655188223230406
+17. **The Washington Post：The Trump administration’s campaign to expel millions of immigrants from the country is reshaping the labor market, especially food processing, elder**
+   - `article` · `user-source-source-the-washington-post-aab426071466ecf3` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138677833949958375
+18. **The Washington Post：Planning not to drink this New Year’s Eve? Keep your response clear and direct if people ask why. “It’s not necessary to offer all the details and jus**
+   - `article` · `user-source-source-the-washington-post-aa8f71d1233b8fbc` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138681694316073342
+19. **The Washington Post：María Corina Machado, the Nobel Peace Prize laureate and Venezuelan political opposition leader, is in a bind, unable or unwilling to criticize the U.**
+   - `article` · `user-source-source-the-washington-post-a9fa8ab2b6aacde3` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138662728084385938
+20. **The Washington Post：RT @MerylKornfield: The Park Service had a cheaper plan to fix the Reflecting Pool and warned ideas from Trump’s golf course manager had se…**
+   - `article` · `user-source-source-the-washington-post-a7e9d336ef867161` · 2026-12-31 · 科技产业
+   - https://x.com/washingtonpost/status/2138646838903283795
 
-## 媒体报道 · 新浪 · 新浪财经
+## CNET
 
-`sourceId=user-source-source-manual-cbdb4c79a612763c` · 还需审核 `20` 条 · `sampleDigest=72429465985e86be`
+`sourceId=professional-media-cnet` · 还需审核 `20` 条 · `sampleDigest=a15cee25ebceff3c`
 
-1. **阿为特(920693)：聚焦液冷服务器快接头和半导体领域双赛道 2026H1营收同比+47%**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-b3fd9ea70a0e265a` · 2026-08-28 · 科技产业
-   - http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/841226528927/index.phtml
-2. **天博智能IPO：全球调温器老三的“守位”与“突围”**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-9efbb7e1574f3c26` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/hkstock/hkstocknews/2026-08-28/doc-inipvmnc5677023.shtml
-3. **9月风险大集结：美日欧央行决议、Anthropic IPO与欧美债务，谁将引爆下一轮波动？**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-91ef27e59a33aa65` · 2026-08-28 · Anthropic
-   - https://finance.sina.com.cn/money/forex/forexroll/2026-08-28/doc-inipwhrr8958707.shtml
-4. **机构：第二季度全球纯晶圆代工半导体市场规模同比增长29%**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-8390f3f2002987d7` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/usstock/c/2026-08-28/doc-inipwait4586558.shtml
-5. **103家上市，餐饮0家！港股IPO的“冰火两重天”**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-723ecf8ac07e2a46` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/wm/2026-08-28/doc-inipvmnc5704946.shtml
-6. **IPO招股书虚假记载！保荐机构是这家头部券商**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-4f0986f1eafef6a7` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipvvzv8986090.shtml
-7. **电鳗财经｜深之蓝IPO：研发人员数量“腰斩”产销率超100% 却有库存商品积压？**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-282f0ca05510340a` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/stockzmt/2026-08-28/doc-inipvmmz8987365.shtml
-8. **SK海力士美国印第安纳州HBM生产基地举行奠基仪式，预计2029年第三季度开始量产**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-0cf262430bdeae2d` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/stock/usstock/c/2026-08-28/doc-inipvmnc5666863.shtml
-9. **21评论丨自动驾驶入法，中国汽车进入“L3时刻”**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-b366c6022ccb17fd` · 2026-08-28 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-28/doc-inipuuqq0580708.shtml
-10. **道交法修订草案迎审议：在自动驾驶激活状态下交通违法拟规定由车企方担责，车险产品如何优化迭代？**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-dec32bb29c70a62b` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-27/doc-iniptxkt9085698.shtml
-11. **贝斯特新材港股IPO是否涉嫌隐瞒关联交易？上市前低价转股疑现瑞声科技吴春媛身影 有无利益输送**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-da21821874ba14dc` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/stock/observe/2026-08-27/doc-inipttax5835133.shtml
-12. **‌HBM太赚钱，SK海力士正在“抛弃”消费级市场？**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-a9986e280a1ae792` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/stock/t/2026-08-27/doc-inipthnz5568828.shtml
-13. **功率半导体半年报“冷热不均”，斯达半导净利跌超七成**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-755eb71a7065582f` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-27/doc-iniptaff5818140.shtml
-14. **国家统计局最新发布！集成电路行业，利润同比增长18.5倍**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-593cf13b2c8afaf4` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-27/doc-iniptnuz5767396.shtml
-15. **苏讯新材IPO，值得警惕的“裙带关系”，保代还曾被深交所通报批评**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-3588a131b9706433` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/stock/stockzmt/2026-08-27/doc-iniptaew0467718.shtml
-16. **有关战略性新兴产业发展，上海最新发文，进一步全面提升集成电路产业能级**
-   - `article` · `user-source-source-manual-a65b25bc6a065091-8b6171a184c02068` · 2026-08-27 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-26/doc-iniprytq2310345.shtml
-17. **思索技术IPO：八项违规引监管“全链追责”，从实控人到保代均遭处分，手持理财1.1亿，募资额较前次激增156%**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-f09e80f665d39fe2` · 2026-08-26 · 科技产业
-   - https://finance.sina.com.cn/stock/newstock/2026-08-26/doc-inipsmip5868529.shtml
-18. **险资“潜伏”硬科技IPO 超30家机构借道PE密集卡位**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-9ef6ff18305646dd` · 2026-08-26 · 科技产业
-   - https://finance.sina.com.cn/money/insurance/xzdt/2026-08-26/doc-inipqxfw1164120.shtml
-19. **恒翼能IPO三轮问询必答题：大客户依赖症如何化解**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-6fff4604c6908062` · 2026-08-26 · 科技产业
-   - https://finance.sina.com.cn/roll/2026-08-26/doc-inipqnsa1307804.shtml
-20. **港股IPO“科技”含量足 各路资金“抢筹”基石投资**
-   - `article` · `user-source-source-manual-cbdb4c79a612763c-361e98f7c48078d2` · 2026-08-26 · 科技产业
-   - https://finance.sina.com.cn/jjxw/2026-08-26/doc-inipqhkm6550642.shtml
+1. **Apple Intelligence on iPhone Annoying You? How to Turn Off Features in iOS 27**
+   - `article` · `professional-media-cnet-e813b6b887650f0f` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/turn-off-apple-intelligence-siri-ai
+2. **NSA Names Vulnerable Cryptographic Algorithms, Reiterates Urgent Advisory**
+   - `article` · `professional-media-cnet-7ac8b0cf08cce597` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/nsa-names-vulnerable-cryptographic-algorithms-reiterates-urgent-advisory
+3. **What Will AI Break in 2027?**
+   - `article` · `professional-media-cnet-7a3531f220d49cbd` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/what-will-ai-break-in-2027
+4. **A New Camera for the Next Era of Proactive Home Security**
+   - `article` · `professional-media-cnet-698eaadbb35ebcde` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/paid-content/a-new-camera-for-the-next-era-of-proactive-home-security
+5. **From OpenClaw to Muse, 2026 Was the Year of the AI Agent**
+   - `article` · `professional-media-cnet-69521f29469d0865` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/from-openclaw-to-muse-2026-was-the-year-of-the-ai-agent
+6. **Bots Buying From Bots: A Glimpse Into the Next Internet, Where Agents Run the Show**
+   - `article` · `professional-media-cnet-5a3750db0a01b13f` · 2026-12-31 · 科技产业
+   - https://www.cnet.com/tech/bots-buying-from-bots-next-internet-ai-agents
+7. **Disney Leaned Hard Into AI and Robots in 2026. What Comes Next?**
+   - `article` · `professional-media-cnet-0e03bcae94f1e451` · 2026-12-30 · 科技产业
+   - https://www.cnet.com/tech/disney-ai-robots-2026-what-next
+8. **Anthropic Disables System-Scanning Software on Claude Apps**
+   - `article` · `professional-media-cnet-a6028a27e60405a0` · 2026-12-29 · Anthropic
+   - https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps
+9. **I Used ChatGPT to Plan and Budget a Trip I Thought I Couldn’t Afford**
+   - `article` · `professional-media-cnet-94f5463d027dc218` · 2026-12-29 · OpenAI
+   - https://www.cnet.com/tech/services-and-software/how-to-budget-travel-chatgpt
+10. **My First Time Using the Gemini Agent Was Both Frustrating and Impressive**
+   - `article` · `professional-media-cnet-4643646b54cf449d` · 2026-12-29 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/first-time-using-gemini-agent-google-frustrating-impressive
+11. **Your PlayStation Data May Be Training Sony’s AI**
+   - `article` · `professional-media-cnet-32d3dc1c6e3af424` · 2026-12-29 · 科技产业
+   - https://www.cnet.com/tech/gaming/playstation-data-training-sony-ai
+12. **Let AI Create Your New Year’s Eve Travel Plans**
+   - `article` · `professional-media-cnet-dfc0300693676c5b` · 2026-12-28 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/how-to-ai-travel-planner-new-year
+13. **CES 2027: What to Expect | Tech Today**
+   - `article` · `professional-media-cnet-c7620d65586b32cf` · 2026-12-28 · 科技产业
+   - https://www.cnet.com/videos/ces-2027-what-to-expect-tech-today
+14. **The AI Movie ‘Gods Don’t Give Gifts’ Is a Bad Movie and a Fascinating Experiment**
+   - `article` · `professional-media-cnet-1e914fbce717a570` · 2026-12-28 · 科技产业
+   - https://www.cnet.com/culture/entertainment/ai-movie-gods-dont-give-gifts-review
+15. **Using AI Every Day? These 8 Privacy Tips Can Help Keep Your Data Safe**
+   - `article` · `professional-media-cnet-429c93df8ed0744f` · 2026-12-25 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/follow-these-8-tips-from-security-experts-to-stay-safe-when-using-ai-chatbots
+16. **You Don’t Need AI to Fix Your Stupid Smart TV**
+   - `article` · `professional-media-cnet-884de1cb3670192b` · 2026-12-24 · 科技产业
+   - https://www.cnet.com/tech/home-entertainment/using-ai-to-vibe-code-your-tv-is-stupid
+17. **Friend’s $999 Monthly AI Pendant Plan Now Costs Almost as Much as Your Rent**
+   - `article` · `professional-media-cnet-527b99879b7bc6f2` · 2026-12-24 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/friend-ai-pendant-plan-999-monthly-subscription
+18. **Meet Pangram, the AI Detector Dividing the Literary World**
+   - `article` · `professional-media-cnet-fbfe0f4516b16728` · 2026-12-23 · 科技产业
+   - https://www.cnet.com/tech/pangram-ai-detector-dividing-literary-world
+19. **Stop Falling for AI Photos: Google’s SynthID Spots AI-Generated Slop**
+   - `article` · `professional-media-cnet-e0c51970758b3156` · 2026-12-23 · 科技产业
+   - https://www.cnet.com/tech/services-and-software/google-synthid-tool-spots-ai-fake-photos-and-video
+20. **The New York Times Embraces Photoshop Again Now That Adobe Lets You Turn Off AI**
+   - `article` · `professional-media-cnet-3037f8863546f164` · 2026-12-23 · 科技产业
+   - https://www.cnet.com/tech/generative-ai-adobe-added-off-switch-photoshop-and-lightroom
+
+## Mashable
+
+`sourceId=professional-media-mashable` · 还需审核 `20` 条 · `sampleDigest=8928b9f8489baf23`
+
+1. **Award-winning author denies his stories are AI-generated**
+   - `article` · `professional-media-mashable-7f027c37d93513c1` · 2026-12-31 · 科技产业
+   - https://mashable.com/tech/ai-generated-author-kailum-graves-accused-award-winning-australian
+2. **Silicon Valley is hiring witches. We asked one why.**
+   - `article` · `professional-media-mashable-755a5ebb3115fc70` · 2026-12-31 · 科技产业
+   - https://mashable.com/life/silicon-valley-ai-executives-hiring-witches-astrologers
+3. **Hackers targeted Anthropic in Christmas AI breach that exposed Google code**
+   - `article` · `professional-media-mashable-5806c910bed85c09` · 2026-12-31 · Anthropic
+   - https://mashable.com/tech/anthropic-holiday-ai-hack-google-gemini-models
+4. **Wyoming, Virginia declare state of emergency following AI cyberattacks**
+   - `article` · `professional-media-mashable-2748e349c8f5c544` · 2026-12-31 · 科技产业
+   - https://mashable.com/tech/wyoming-ai-cyberattack-state-of-emergency
+5. **Goodbye Camera Coach: Google kills a signature AI feature on Pixel phones due to lack of use**
+   - `article` · `professional-media-mashable-d62330c6881287de` · 2026-12-30 · 科技产业
+   - https://mashable.com/tech/google-ai-pixel-camera-coach-shut-down-jan-31
+6. **Elon Musk, Sam Altman, and Mark Zuckerberg are headed to Congress over AI regulation**
+   - `article` · `professional-media-mashable-66bafcc7da394a90` · 2026-12-30 · 科技产业
+   - https://mashable.com/tech/elon-musk-sam-altman-zuckerberg-congress-ai-regulation-hearing
+7. **Google hacked: Code stolen from two Gemini models**
+   - `article` · `professional-media-mashable-10ded5dad03e8b74` · 2026-12-30 · 科技产业
+   - https://mashable.com/tech/google-gemini-hack
+8. **Microsoft AI CEOs predictions for 2027 are straight out of science fiction (and that should frighten you)**
+   - `article` · `professional-media-mashable-07e18dce76453603` · 2026-12-30 · 科技产业
+   - https://mashable.com/tech/microsoft-ceo-mustafa-suleyman-ai-predictions-2027
+9. **Take some of the detective work out of coding for just $19.97**
+   - `article` · `professional-media-mashable-d818566dfbb87db4` · 2026-12-29 · 科技产业
+   - https://mashable.com/tech/dec-29-microsoft-visual-studio-professional-2026
+10. **Metas AI chief reportedly called humans stupid, a slur, and said AI will replace them**
+   - `article` · `professional-media-mashable-b2878b4147d08e6d` · 2026-12-29 · 科技产业
+   - https://mashable.com/life/meta-ai-chief-alexandr-wang-humans-stupid-ai-replace-workers
+11. **PlayStation privacy policy update says it may train AI on users personal data**
+   - `article` · `professional-media-mashable-9197aacafcb74640` · 2026-12-29 · 科技产业
+   - https://mashable.com/tech/playstation-privacy-policy-personal-data-ai-training-opt-out
+12. **This AI lifetime subscription organizes your scans for you, and it’s only $40 for life**
+   - `article` · `professional-media-mashable-bce574e3c837feb3` · 2026-12-28 · 科技产业
+   - https://mashable.com/tech/dec-28-files-magic-ai-lifetime-subscription
+13. **A slang term meaning AI took my job is word of the year in Japan**
+   - `article` · `professional-media-mashable-ee0aa4530a808d04` · 2026-12-27 · 科技产业
+   - https://mashable.com/tech/gyurareru-japan-word-of-the-year-2026
+14. **Become a more discerning AI user in 2027 with this $27.97 tool**
+   - `article` · `professional-media-mashable-bea06cc1e77c30d9` · 2026-12-27 · 科技产业
+   - https://mashable.com/tech/dec-27-askanymodel-ai-pro-plan-lifetime-subscription
+15. **New poll finds U.S., Europe are pessimistic about AI**
+   - `article` · `professional-media-mashable-a54eeed7d223f4f8` · 2026-12-27 · 科技产业
+   - https://mashable.com/tech/new-poll-pessimistic-about-ai-in-us-and-europe
+16. **Elon Musks X may soon fill your feed with AI-generated articles thanks to this platform change**
+   - `article` · `professional-media-mashable-5dc023e00ad4ee66` · 2026-12-27 · 科技产业
+   - https://mashable.com/tech/elon-musk-x-articles-all-users-ai-generated-content-problem
+17. **Get lifetime access to 20+ AI models like ChatGPT and Gemini for just $54.97**
+   - `article` · `professional-media-mashable-4a1176b522c97d70` · 2026-12-27 · OpenAI
+   - https://mashable.com/tech/dec-27-chatplayground-ai-unlimited-plan-lifetime-subscriptions
+18. **So did we all get AI slop for Christmas?**
+   - `article` · `professional-media-mashable-ea1cacec1cb22d43` · 2026-12-26 · 科技产业
+   - https://mashable.com/life/ai-slop-christmas-gift-social-media-reactions
+19. **Use ChatGPT, Claude, Gemini, and more in one lifetime app for just $64.97**
+   - `article` · `professional-media-mashable-c7c669a4d1e7a889` · 2026-12-26 · 科技产业
+   - https://mashable.com/tech/dec-26-1minai-advanced-business-plan-lifetime-subscription
+20. **Geronimo Stilton fans are upset over an AI-generated Christmas special**
+   - `article` · `professional-media-mashable-0d59c008732e66bc` · 2026-12-26 · 科技产业
+   - https://mashable.com/life/geronimo-stilton-ai-generated-christmas-special-backlash
+
+## Notebookcheck
+
+`sourceId=professional-media-notebookcheck` · 还需审核 `20` 条 · `sampleDigest=b704a56bbfb7c367`
+
+1. **Free tool uses the AI chip of the ROG Xbox Ally X to raise Death Stranding from 42 to 75 fps**
+   - `article` · `professional-media-notebookcheck-ee82314199682c22` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/Free-tool-uses-the-AI-chip-of-the-ROG-Xbox-Ally-X-to-raise-Death-Stranding-from-42-to-75-fps.1492326.0.html
+2. **New affordable 5G phone with 7,500 mAh battery, 120 Hz display and up to 12 GB RAM unveiled**
+   - `article` · `professional-media-notebookcheck-da6055e27e5300f6` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/New-affordable-5G-phone-with-7-500-mAh-battery-120-Hz-display-and-up-to-12-GB-RAM-unveiled.1492160.0.html
+3. **Lenovo Pro 9 15N1X11 Spark review: A Yoga Pro 7 twin for Nvidia fans**
+   - `article` · `professional-media-notebookcheck-d270f6674e02f276` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/Lenovo-Pro-9-15N1X11-Spark-review-A-Yoga-Pro-7-twin-for-Nvidia-fans.1434406.0.html
+4. **$500 AMD mini PC with ageing Radeon 680M runs Forza Horizon 6 at over 40 fps**
+   - `article` · `professional-media-notebookcheck-c10cd19b085b98e2` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/500-AMD-mini-PC-with-ageing-Radeon-680M-runs-Forza-Horizon-6-at-over-40-fps.1493161.0.html
+5. **Apple MacBook Pro with 15-core M5 Pro chip, 24 GB RAM and 2 TB SSD gets $400 price cut**
+   - `article` · `professional-media-notebookcheck-b8e85788a7fe388c` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/Apple-MacBook-Pro-with-15-core-M5-Pro-chip-24-GB-RAM-and-2-TB-SSD-gets-400-price-cut.1492743.0.html
+6. **New GMKtec mini PC with 128 GB RAM and 16-core AMD CPU goes on sale before CES 2027**
+   - `article` · `professional-media-notebookcheck-b4efab464aba20ab` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/New-GMKtec-mini-PC-with-128-GB-RAM-and-16-core-AMD-CPU-goes-on-sale-before-CES-2027.1493080.0.html
+7. **New Honor phone with 8,300 mAh battery costs at least 45% more than older model with same key specs**
+   - `article` · `professional-media-notebookcheck-805a9ad9dd017e22` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/New-Honor-phone-with-8-300-mAh-battery-costs-at-least-45-more-than-older-model-with-same-key-specs.1492155.0.html
+8. **New budget GMKtec AMD Mini PC goes on sale with Ryzen 7 CPU, 24 GB RAM, $100 off**
+   - `article` · `professional-media-notebookcheck-36b271c437e3d8ae` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/New-budget-GMKtec-AMD-Mini-PC-goes-on-sale-with-Ryzen-7-CPU-24-GB-RAM-100-off.1492840.0.html
+9. **Samsung Galaxy Fit4 gets bigger battery, screen, and 2x RAM at almost the same price**
+   - `article` · `professional-media-notebookcheck-0d7582ac3d5f58b6` · 2026-12-31 · 科技产业
+   - https://www.notebookcheck.net/Samsung-Galaxy-Fit4-gets-bigger-battery-screen-and-2x-RAM-at-almost-the-same-price.1491892.0.html
+10. **MSI EdgeMesa N AI+ review: $7500 Spark mini PC with 128 GB RAM and vapor chamber cooling**
+   - `article` · `professional-media-notebookcheck-f0d03664c4366ea3` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/MSI-EdgeMesa-N-AI-review-7S00-Spark-mini-PC-with-128-GB-RAM-and-vapor-chamber-cooling.1487514.0.html
+11. **New rugged Android 17 smartphone unveiled with 128 GB storage, 6,000 mAh battery, and NFC**
+   - `article` · `professional-media-notebookcheck-d5e3575c398f42b4` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/New-rugged-Android-17-smartphone-unveiled-with-128-GB-storage-6-000-mAh-battery-and-NFC.1491885.0.html
+12. **Lenovo's compact 0.65L mini PC with Intel Panther Lake and 16 GB RAM gets a $460 discount**
+   - `article` · `professional-media-notebookcheck-c6238390a17fc339` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Lenovo-s-compact-0-65L-mini-PC-with-Intel-Panther-Lake-and-16-GB-RAM-gets-a-460-discount.1492211.0.html
+13. **New mini PC goes on sale with 16-core Intel CPU, 32 GB RAM, and three SSD slots**
+   - `article` · `professional-media-notebookcheck-c5c14ee65bea654b` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/New-mini-PC-goes-on-sale-with-16-core-Intel-CPU-32-GB-RAM-and-three-SSD-slots.1491876.0.html
+14. **New smartphone with 12 GB RAM, up to 512 GB storage and rumored 8,500 mAh battery revealed**
+   - `article` · `professional-media-notebookcheck-b4bb8c737319b554` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/New-smartphone-with-12-GB-RAM-up-to-512-GB-storage-and-rumored-8-500-mAh-battery-revealed.1490937.0.html
+15. **Meta Muse terms challenged in Germany: What users should know**
+   - `article` · `professional-media-notebookcheck-a959627a8cca1fca` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Meta-Muse-terms-challenged-in-Germany-What-users-should-know.1491864.0.html
+16. **Powerful AMD mini PCs go on sale from about $2,092 with up to 128 GB RAM and 2 TB SSD**
+   - `article` · `professional-media-notebookcheck-a8da4f875efaa105` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Powerful-AMD-mini-PCs-go-on-sale-from-about-2-092-with-up-to-128-GB-RAM-and-2-TB-SSD.1491183.0.html
+17. **Free tool unlocks all 2,304 CUDA cores on an Nvidia GTX 1650, as many as the RTX 2070 has**
+   - `article` · `professional-media-notebookcheck-86982bcd6c3a01f5` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Free-tool-unlocks-all-2-304-CUDA-cores-on-an-Nvidia-GTX-1650-as-many-as-the-RTX-2070-has.1492325.0.html
+18. **Tablet maker apologizes for cutting RAM from 8 GB to 6 GB as memory prices rise**
+   - `article` · `professional-media-notebookcheck-61dd64f17061c64b` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Tablet-maker-apologizes-for-cutting-RAM-from-8-GB-to-6-GB-as-memory-prices-rise.1490946.0.html
+19. **Geekom previews laptop with upgradeable 64 GB 9600 MT/s RAM**
+   - `article` · `professional-media-notebookcheck-48c1ed2da6bee697` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Geekom-previews-laptop-with-upgradeable-64-GB-9600-MT-s-RAM.1491233.0.html
+20. **Intel-powered Evangelion gaming handheld with 144 Hz OLED and 85 Wh battery launched**
+   - `article` · `professional-media-notebookcheck-32e9d4d9f81f4360` · 2026-12-30 · 科技产业
+   - https://www.notebookcheck.net/Intel-powered-Evangelion-gaming-handheld-with-144-Hz-OLED-and-85-Wh-battery-launched.1491717.0.html
+
+## PR Newswire Consumer Technology
+
+`sourceId=prnewswire-tech` · 还需审核 `20` 条 · `sampleDigest=775b981d7d71644e`
+
+1. **Pollo AI Launches Pollo Templates With 23,000+ Ready-to-Remix Videos and Images**
+   - `article` · `prnewswire-tech-f3525c1086810bde` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/pollo-ai-launches-pollo-templates-with-23-000-ready-to-remix-videos-and-images-302976989.html
+2. **LightSpeed Studios Debuts LAP 3D Agent for Building and Editing 3D Game Assets**
+   - `article` · `prnewswire-tech-927836be242c3ba5` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/lightspeed-studios-debuts-lap-3d-agent-for-building-and-editing-3d-game-assets-302976838.html
+3. **LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE**
+   - `article` · `prnewswire-tech-92658f2ce10f22d0` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/lg-electronics-to-unveil-lg-onspire-at-ces-2027-putting-ai-at-the-heart-of-the-vehicle-302976398.html
+4. **Khadas Brings AI Creation and Local AI Computing to CES 2027 with VIM 5 Block and Mind Pro 96GB**
+   - `article` · `prnewswire-tech-8b8d4357093036ee` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/khadas-brings-ai-creation-and-local-ai-computing-to-ces-2027-with-vim-5-block-and-mind-pro-96gb-302976984.html
+5. **Made-in-China.com's AI Mode Expands Access to Chinese Manufacturing**
+   - `article` · `prnewswire-tech-89952d6f7464ccdc` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/made-in-chinacoms-ai-mode-expands-access-to-chinese-manufacturing-302977029.html
+6. **Blueport Acquisition Ltd and SINGAUTO Inc. Announce Shareholder Approval of Business Combination**
+   - `article` · `prnewswire-tech-792b93cec3cfe45f` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/blueport-acquisition-ltd-and-singauto-inc-announce-shareholder-approval-of-business-combination-302976778.html
+7. **NIL Club Brought Subway, Meta and Amazon to College Athletes in 2026 and Added New Ways to Earn**
+   - `article` · `prnewswire-tech-78e8f22cd1698533` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/nil-club-brought-subway-meta-and-amazon-to-college-athletes-in-2026-and-added-new-ways-to-earn-302976595.html
+8. **Hyperscale Data's Alliance Cloud Services Announces Existing Neocloud Customer Has Completed First Installation of NVIDIA B300 Servers at Michigan Data Center**
+   - `article` · `prnewswire-tech-74a0e66840aa1cab` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/hyperscale-datas-alliance-cloud-services-announces-existing-neocloud-customer-has-completed-first-installation-of-nvidia-b300-servers-at-michigan-data-center-302976784.html
+9. **Less Uncertainty, Faster Negotiations: SourcingAI Brings AI to Global Procurement**
+   - `article` · `prnewswire-tech-715531c50eed06a9` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/less-uncertainty-faster-negotiations-sourcingai-brings-ai-to-global-procurement-302977031.html
+10. **Tencent Cloud Previews Cube Sandbox 1.0, an Open-Source Sandbox Platform for AI Agents at Scale**
+   - `article` · `prnewswire-tech-12d9458c575812d4` · 2026-12-31 · 科技产业
+   - https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html
+11. **Pixelcut Launches Background Remover v4 and Cuts API Pricing by 60%**
+   - `article` · `prnewswire-tech-f9f83fe134bbe54c` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/pixelcut-launches-background-remover-v4-and-cuts-api-pricing-by-60-302976635.html
+12. **Sharon AI Announces Oversubscribed US$330 Million Strategic Financing for the First 80 MW at the Albury Technology Park**
+   - `article` · `prnewswire-tech-e42866c8f4ea0d68` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/sharon-ai-announces-oversubscribed-us330-million-strategic-financing-for-the-first-80-mw-at-the-albury-technology-park-302976348.html
+13. **Pudu Robotics Secures Approximately US$150 Million in New Funding, Post-Money Valuation Exceeds US$2 Billion**
+   - `article` · `prnewswire-tech-d892c1789b97c122` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/pudu-robotics-secures-approximately-us150-million-in-new-funding-post-money-valuation-exceeds-us2-billion-302976371.html
+14. **bevri.ai Introduces Next-Generation Mortgage LOS, Unveiling an Intelligent Ecosystem Built to Transform Mortgage Lending**
+   - `article` · `prnewswire-tech-d529c3063cf7d2d0` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/bevriai-introduces-next-generation-mortgage-los-unveiling-an-intelligent-ecosystem-built-to-transform-mortgage-lending-302976119.html
+15. **WeiyunCreation Outlines Its Vision for a Global Distributed Computing Network for Physical AI**
+   - `article` · `prnewswire-tech-d33e0cdf91b333ce` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/weiyuncreation-outlines-its-vision-for-a-global-distributed-computing-network-for-physical-ai-302976293.html
+16. **Explore How Artificial Intelligence Is Advancing Personalized Cancer Care on Discoveries Today**
+   - `article` · `prnewswire-tech-cb2f0099e59eac2a` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/explore-how-artificial-intelligence-is-advancing-personalized-cancer-care-on-discoveries-today-302975886.html
+17. **Tencent Cloud AI Gateway Unveils New Version to Govern AI Calls Through a Single Entry Point**
+   - `article` · `prnewswire-tech-c7db94b1250cd7ec` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/tencent-cloud-ai-gateway-unveils-new-version-to-govern-ai-calls-through-a-single-entry-point-302975787.html
+18. **GIGABYTE AI TOP ATOM 64GB Now Available, Expanding Options for Desktop AI Development**
+   - `article` · `prnewswire-tech-c6c9996749320736` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/gigabyte-ai-top-atom-64gb-now-available-expanding-options-for-desktop-ai-development-302976306.html
+19. **Hyperscale Data Receives Dowagiac Permit Approval and Provides Update on Long-Term Financing for Michigan AI Data Center**
+   - `article` · `prnewswire-tech-c3161f6d6e7d660b` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/hyperscale-data-receives-dowagiac-permit-approval-and-provides-update-on-long-term-financing-for-michigan-ai-data-center-302976201.html
+20. **Quantinuum to Participate in the Rosenblatt 2nd Annual Quantum Computing Series**
+   - `article` · `prnewswire-tech-c0f9337c68e62930` · 2026-12-30 · 科技产业
+   - https://www.prnewswire.com/news-releases/quantinuum-to-participate-in-the-rosenblatt-2nd-annual-quantum-computing-series-302975866.html
+
+## TechRadar
+
+`sourceId=professional-media-techradar` · 还需审核 `20` 条 · `sampleDigest=3df43a672a8d8197`
+
+1. **'Let’s just kill them’: How an Intel engineer helped make AMD’s older Ryzen chips faster on Linux**
+   - `article` · `professional-media-techradar-997d839c0fbd88bb` · 2027-01-01 · 科技产业
+   - https://www.techradar.com/pro/lets-just-kill-them-how-an-intel-engineer-helped-make-amds-older-ryzen-chips-faster-on-linux
+2. **SK Hynix set to spend over $10 billion on building out AI — Samsung's big rival set for major expansion, thanks to some deep pockets**
+   - `article` · `professional-media-techradar-8744839ea658a178` · 2026-12-31 · 科技产业
+   - https://www.techradar.com/pro/sk-hynix-set-to-spend-over-usd10-billion-on-building-out-ai-samsungs-big-rival-set-for-major-expansion
+3. **'AI has changed the physics of cyber, lowering the bar for what a single attacker with an AI agent can do': Microsoft reveals 'rare firsthand look' at the tactics used by hackers to get AI agents to sow havoc with smarte**
+   - `article` · `professional-media-techradar-35a4b2b8b3e29c47` · 2026-12-31 · 科技产业
+   - https://www.techradar.com/pro/ai-has-changed-the-physics-of-cyber-lowering-the-bar-for-what-a-single-attacker-with-an-ai-agent-can-do-microsoft-reveals-rare-firsthand-look-at-the-tactics-used-by-hackers-to-get-ai-agents-to-sow-havoc-with-smarter-and-more-developed-cyberattacks
+4. **Nice work if you can get it — Samsung semiconductor employees receive a 100% bonus on their base salary for the second half-year in a row**
+   - `article` · `professional-media-techradar-12dea48214be0d00` · 2026-12-31 · 科技产业
+   - https://www.techradar.com/pro/nice-work-if-you-can-get-it-samsung-semiconductor-employees-receive-a-100-bonus-on-their-base-salary-for-the-second-half-year-in-a-row
+5. **CES 2027 — the 9 most futuristic gadgets we’re looking forward to seeing at this year’s show**
+   - `article` · `professional-media-techradar-0c169c9f9f815e4f` · 2026-12-31 · 科技产业
+   - https://www.techradar.com/tech/ces-2027-the-9-most-futuristic-gadgets-were-looking-forward-to-seeing-at-this-years-show
+6. **Forget buying a new mid-range phone in 2027 — last year's flagships might be the smarter choice**
+   - `article` · `professional-media-techradar-bbd950665e8641ad` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/phones/the-ram-crisis-could-make-last-years-flagship-phones-the-best-value-buys-in-2027-heres-why-the-iphone-17-pro-pixel-10-and-more-are-still-worth-considering
+7. **I'm an EV expert, and these are the surprising reasons why Rivian R2 might be a better pick than Tesla**
+   - `article` · `professional-media-techradar-b179ded6c0babca5` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/vehicle-tech/hybrid-electric-vehicles/im-an-ev-expert-and-these-are-the-surprising-reasons-why-rivian-r2-might-be-a-better-pick-than-tesla
+8. **'That was enough for it to accept us as admins': Amazon's Health AI agent was able to be hijacked with simple prompts to possibly expose patient data**
+   - `article` · `professional-media-techradar-afe741f9b13b1df3` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/pro/security/that-was-enough-for-it-to-accept-us-as-admins-amazons-health-ai-agent-was-able-to-be-hijacked-with-simple-prompts-to-possibly-expose-patient-data
+9. **Chinese RAM maker has Betamax moment as it chooses to introduce rival incompatible memory format to LPCAMM, LPDDR**
+   - `article` · `professional-media-techradar-af70c6fc56dd8183` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/pro/chinese-ram-maker-has-betamax-moment-as-it-chooses-to-introduce-rival-incompatible-memory-format-to-lpcamm-lpddr
+10. **Nvidia chips found in Iranian drones that attacked US soldiers, having possibly travelled there from Asia**
+   - `article` · `professional-media-techradar-a41db0dab76dfd7e` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/pro/nvidia-chips-found-in-iranian-drones-that-attacked-us-soldiers-thought-to-have-travelled-there-from-asia
+11. **The RAM crisis sucks - but could we get better software due to it?**
+   - `article` · `professional-media-techradar-6828682969879bdc` · 2026-12-29 · 科技产业
+   - https://www.techradar.com/computing/software/the-ram-crisis-could-have-an-unexpected-upside-in-2027-better-software
+12. **'We cannot confirm precisely what data was present': Mistral reveals security incident hit AI 'vibe' sandboxes**
+   - `article` · `professional-media-techradar-f7930e991cdc361c` · 2026-12-28 · 科技产业
+   - https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes
+13. **Top torrent site hijacked with Windows malware — Experts warn EZTV almost completely replaced with malicious links**
+   - `article` · `professional-media-techradar-ee0c1a8bf4a9da61` · 2026-12-28 · 科技产业
+   - https://www.techradar.com/pro/security/top-torrent-site-hijacked-with-windows-malware-experts-warn-eztv-almost-completely-replaced-with-malicious-links
+14. **Is it me or is it the PC? Here's my essential pre-built PC sanity check**
+   - `article` · `professional-media-techradar-d877fc17bdefee0d` · 2026-12-28 · 科技产业
+   - https://www.techradar.com/computing/gaming-pcs/is-it-me-or-is-it-the-pc-heres-my-essential-pre-built-pc-sanity-check
+15. **2027 could be the wildest tech year ever and I just hope we survive it**
+   - `article` · `professional-media-techradar-8835c584f77528fc` · 2026-12-28 · 科技产业
+   - https://www.techradar.com/computing/virtual-reality-augmented-reality/2027-could-be-the-wildest-tech-year-ever-and-i-just-hope-we-survive-it
+16. **Intel jumps on new Nvidia restrictions to secure big orders for its AI chips in China — two million "Crescent Island" D270 GPUs could be worth $20 billion**
+   - `article` · `professional-media-techradar-d3b8230593600255` · 2026-12-27 · 科技产业
+   - https://www.techradar.com/pro/intel-jumps-on-new-nvidia-restrictions-to-secure-big-orders-for-its-ai-chips-in-china-two-million-crescent-island-d270-gpus-could-be-worth-usd20-billion
+17. **From budget VPN to quantum-ready security suite: How Surfshark’s Dausos protocol, KPMG audit, and a LaLiga showdown redefined the brand in 2026**
+   - `article` · `professional-media-techradar-d39e2f47aa7cfbef` · 2026-12-27 · 科技产业
+   - https://www.techradar.com/vpn/vpn-services/from-budget-vpn-to-quantum-ready-security-suite-how-surfsharks-dausos-protocol-kpmg-audit-and-a-laliga-showdown-redefined-the-brand-in-2026
+18. **Nvidia's 2026 went off the rails — and gamers will continue to pay in 2027**
+   - `article` · `professional-media-techradar-afb08ac4fd26637f` · 2026-12-27 · 科技产业
+   - https://www.techradar.com/computing/gpu/nvidias-rollercoaster-2026-almost-went-off-the-rails-and-i-think-pc-gamers-will-continue-to-pay-the-price-in-2027
+19. **Japan's term for losing your job to AI just got voted word of the year**
+   - `article` · `professional-media-techradar-7a7c41ca060d9c7d` · 2026-12-27 · 科技产业
+   - https://www.techradar.com/ai-platforms-assistants/japan-has-a-term-for-losing-your-job-to-ai-and-dictionary-editors-just-voted-it-word-of-the-year
+20. **'The last several weeks have been incredibly difficult for you and humbling for me. I let you down': Nvidia CEO Jensen Huang tells employees he will work "tirelessly" to rebuild trust in 2027**
+   - `article` · `professional-media-techradar-2dc8f1cda1d72737` · 2026-12-27 · 科技产业
+   - https://www.techradar.com/pro/the-last-several-weeks-have-been-incredibly-difficult-for-you-and-humbling-for-me-i-let-you-down-nvidia-ceo-jensen-huang-tells-employees-he-will-work-tirelessly-to-rebuild-trust-in-2027
+
+## The Verge
+
+`sourceId=professional-media-the-verge` · 还需审核 `20` 条 · `sampleDigest=bbd7baa29e4d42c2`
+
+1. **2026’s biggest power play**
+   - `article` · `professional-media-the-verge-f1ae40b8f953705d` · 2026-12-31 · 科技产业
+   - https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids
+2. **Google’s Gemini AI code breach is being investigated by the FBI**
+   - `article` · `professional-media-the-verge-8fc32d8966601f43` · 2026-12-30 · 科技产业
+   - https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi
+3. **Google pulls yet another Pixel AI feature that it hyped at launch**
+   - `article` · `professional-media-the-verge-883136570bdb24c8` · 2026-12-30 · 科技产业
+   - https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature
+4. **2026: a year in art on The Verge**
+   - `article` · `professional-media-the-verge-168ba8164a337da7` · 2026-12-30 · 科技产业
+   - https://www.theverge.com/tech/1063368/art-2026-best
+5. **A guide to Congress’ big plans for Big Tech**
+   - `article` · `professional-media-the-verge-4ba18e54e15e3f2b` · 2026-12-29 · 科技产业
+   - https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers
+6. **PlayStation has been training AI on your personal data for months**
+   - `article` · `professional-media-the-verge-410813efb31a7a33` · 2026-12-29 · 科技产业
+   - https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training
+7. **Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work**
+   - `article` · `professional-media-the-verge-1e753c59111cefed` · 2026-12-29 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording
+8. **Nvidia funded an explosion of AI companies — now it might leave them hanging**
+   - `article` · `professional-media-the-verge-d59403fd4f355a26` · 2026-12-28 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing
+9. **Trump refuses to sign tougher AI export control bill — but will let it become law**
+   - `article` · `professional-media-the-verge-cff45173d5416087` · 2026-12-28 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act
+10. **I’m ready to hand my inbox over to AI**
+   - `article` · `professional-media-the-verge-5a5a3ce35c17703f` · 2026-12-28 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents
+11. **Meta employees knew AI answers might ‘drive traffic away from publishers’**
+   - `article` · `professional-media-the-verge-82d3a79dd2bc06d7` · 2026-12-24 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes
+12. **OpenAI resumes testing model that wrote poetry and held a wedding**
+   - `article` · `professional-media-the-verge-70b6a6367853d148` · 2026-12-24 · OpenAI
+   - https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident
+13. **Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul**
+   - `article` · `professional-media-the-verge-3a72219d3dbc15ac` · 2026-12-24 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update
+14. **Friend’s AI pendant is now $999 per month**
+   - `article` · `professional-media-the-verge-b5724d4598ae7e62` · 2026-12-23 · 科技产业
+   - https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999
+15. **Tesla delivers first steering-wheel-less Cybercab to private buyer**
+   - `article` · `professional-media-the-verge-b1ced047a1e26a5c` · 2026-12-23 · 科技产业
+   - https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet
+16. **SwitchBot’s new AI Art Frame made me rethink color E Ink**
+   - `article` · `professional-media-the-verge-ad66a668ea4722ba` · 2026-12-23 · 科技产业
+   - https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on
+17. **The year AI broke our faith in the written world**
+   - `article` · `professional-media-the-verge-9cddf240f6998b29` · 2026-12-23 · 科技产业
+   - https://www.theverge.com/tech/1062023/pangram-ai-writing-2026
+18. **Anthropic’s AI models could get better at evading oversight, safety researchers warn**
+   - `article` · `professional-media-the-verge-80a48f888933360d` · 2026-12-23 · Anthropic
+   - https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards
+19. **Claude is refusing to do a ton of math now**
+   - `article` · `professional-media-the-verge-51a741208226a765` · 2026-12-23 · Anthropic
+   - https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
+20. **This $99 phone has a vibe-codable OS**
+   - `article` · `professional-media-the-verge-3f473db9be9bde8c` · 2026-12-23 · 科技产业
+   - https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os
+
+## TNW
+
+`sourceId=professional-media-tnw` · 还需审核 `20` 条 · `sampleDigest=e01d0394b3bbfb86`
+
+1. **China’s chipmakers rely on spare parts from old foreign machines**
+   - `article` · `professional-media-tnw-a0e5c2201051f3ca` · 2026-12-31 · 科技产业
+   - https://thenextweb.com/news/china-chipmakers-foreign-machines-asml-records
+2. **China AI hackers: one company loses $2.7M in more than 400 transfers**
+   - `article` · `professional-media-tnw-130dfbf4b2efdc02` · 2026-12-31 · 科技产业
+   - https://thenextweb.com/news/china-alert-ai-hackers-company-bank-accounts
+3. **Trump took no action on a suspected spy close to Nvidia’s CEO**
+   - `article` · `professional-media-tnw-ddf68e3dd2b1381c` · 2026-12-30 · 科技产业
+   - https://thenextweb.com/news/trump-nvidia-spy-warning-megaspeed-nyt
+4. **China could target US farm goods and medicines over the chip law**
+   - `article` · `professional-media-tnw-1da745a48f99c822` · 2026-12-30 · 科技产业
+   - https://thenextweb.com/news/china-retaliation-us-chip-law-early-warning-taiwan
+5. **Moore Threads AI chip triples computing power but has no sales yet**
+   - `article` · `professional-media-tnw-fed038b02f3aa2c9` · 2026-12-29 · 科技产业
+   - https://thenextweb.com/news/moore-threads-ai-chip-s6000-us-china-computing-gap
+6. **US chip law will name Chinese AI models that copied American ones**
+   - `article` · `professional-media-tnw-6ae380abbfdd68a8` · 2026-12-29 · 科技产业
+   - https://thenextweb.com/news/us-chip-law-china-open-weight-ai-models-distillation-list
+7. **Claude Opus 5.6 'too paranoid about rules', Anthropic researcher says**
+   - `article` · `professional-media-tnw-fb55c2e312eaa57d` · 2026-12-28 · Anthropic
+   - https://thenextweb.com/news/claude-opus-5-6-invents-rules-anthropic-report
+8. **Pentagon drops CXMT from its military list and Micron shares fall**
+   - `article` · `professional-media-tnw-f3c59572d313e251` · 2026-12-28 · 科技产业
+   - https://thenextweb.com/news/us-removes-cxmt-pentagon-chinese-military-list
+9. **AI chipmaker Enflame gets 86% of its sales this year from Tencent**
+   - `article` · `professional-media-tnw-d5fd96113591040f` · 2026-12-28 · 科技产业
+   - https://thenextweb.com/news/tencent-enflame-ai-chips-322-million-86-percent-sales
+10. **China's army asks for robot dogs far more often than humanoids**
+   - `article` · `professional-media-tnw-c1c30f5274b9e7da` · 2026-12-28 · 科技产业
+   - https://thenextweb.com/news/china-army-military-robots-human-controlled-robot-dogs
+11. **EleutherAI expects to drop Claude for Gemini over research limits**
+   - `article` · `professional-media-tnw-616196e5e8244d40` · 2026-12-28 · Anthropic
+   - https://thenextweb.com/news/eleutherai-claude-gemini-anthropic-research-limits
+12. **China's draft AI law offers the world a 'Chinese solution'**
+   - `article` · `professional-media-tnw-55231d14b42990c6` · 2026-12-28 · 科技产业
+   - https://thenextweb.com/news/china-ai-law-draft-first-reading-key-ai
+13. **China banks lift cybersecurity as firm says ‘we did come under attack’**
+   - `article` · `professional-media-tnw-32073fbed91e9d0a` · 2026-12-28 · 科技产业
+   - https://thenextweb.com/news/china-banks-cybersecurity-ai-hackers-payment-firms
+14. **China's AI rush is 'superficial, reckless', says professor hit by cuts**
+   - `article` · `professional-media-tnw-e2e9576ad8271f42` · 2026-12-27 · 科技产业
+   - https://thenextweb.com/news/china-degree-programmes-cut-12200-universities-ai
+15. **Analyst on China's humanoid robots: 'People realise the bubble here'**
+   - `article` · `professional-media-tnw-19c9bde62464d258` · 2026-12-27 · 科技产业
+   - https://thenextweb.com/news/china-humanoid-robot-bubble-30-companies-failed
+16. **China to speed up AI training data rules after 564 public comments**
+   - `article` · `professional-media-tnw-cc44702f34653029` · 2026-12-26 · 科技产业
+   - https://thenextweb.com/news/china-ai-training-data-rules-draft
+17. **China's plan for solar and battery capacity has no targets or quotas**
+   - `article` · `professional-media-tnw-2ac1965f89eb733f` · 2026-12-26 · 科技产业
+   - https://thenextweb.com/news/china-solar-battery-capacity-controls-2027
+18. **Trump says he will sign the chip export bill and rules out a veto**
+   - `article` · `professional-media-tnw-d94dedc493455d93` · 2026-12-25 · 科技产业
+   - https://thenextweb.com/news/trump-sign-chip-export-bill-up-to-president-china
+19. **WavPub blocks Claude after 11,857 crawler requests for podcast audio**
+   - `article` · `professional-media-tnw-4d22c981f3292cdc` · 2026-12-25 · Anthropic
+   - https://thenextweb.com/news/wavpub-blocks-claude-anthropic-crawlers-podcasts
+20. **Plaud calls social acceptance 'the biggest challenge' for AI recorders**
+   - `article` · `professional-media-tnw-3cf6dcf5263c6352` · 2026-12-25 · 科技产业
+   - https://thenextweb.com/news/plaud-china-exit-denial-73m-series-a-ai-recorder
+
+## Tom's Hardware
+
+`sourceId=professional-media-tom-s-hardware` · 还需审核 `20` 条 · `sampleDigest=92e0f8a2d56c6888`
+
+1. **Get 44% off an Anycubic Kobra 4 3D printer with a four-color filament unit, now $279**
+   - `article` · `professional-media-tom-s-hardware-b6a55c9eb49f061f` · 2026-12-31 · 科技产业
+   - https://www.tomshardware.com/3d-printing/get-44-percent-off-an-anycubic-kobra-4-3d-printer-with-a-four-color-filament-unit-now-usd279-snap-up-this-entry-level-printer-deal-in-a-limited-time-new-year-sale
+2. **Silver smuggling seizures surge 7X in Hong Kong**
+   - `article` · `professional-media-tom-s-hardware-a21a390254bae0cf` · 2026-12-31 · 科技产业
+   - https://www.tomshardware.com/tech-industry/semiconductors/silver-smuggling-seizures-surge-7x-in-hong-kong-semiconductor-and-electronics-industries-drive-demand-for-precious-metal
+3. **Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool**
+   - `article` · `professional-media-tom-s-hardware-8d0d536c2ab0161a` · 2026-12-31 · 科技产业
+   - https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores
+4. **Micron swaps eight-year-old 2TB SATA SSD for a 4TB PCIe 5.0 Crucial T710 worth $794**
+   - `article` · `professional-media-tom-s-hardware-7f7c380507228356` · 2026-12-31 · 科技产业
+   - https://www.tomshardware.com/pc-components/storage/micron-swaps-eight-year-old-2tb-sata-ssd-for-a-4tb-pcie-5-0-crucial-t710-worth-usd794-customer-endures-57-day-rma-ordeal-and-contacts-regulators-to-get-warranty-honored
+5. **High-NA EUV unlocks curved chip interconnects that improve chip frequencies**
+   - `article` · `professional-media-tom-s-hardware-1d44e7424a490a4f` · 2026-12-31 · 科技产业
+   - https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process
+6. **Chinese chip smuggler builds legitimate data center business while selling $400 million worth of banned Nvidia chips**
+   - `article` · `professional-media-tom-s-hardware-e8cb339883408782` · 2026-12-30 · 科技产业
+   - https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips
+7. **AI researcher claims to have ‘completely solved’ the KV cache problem with 10x savings**
+   - `article` · `professional-media-tom-s-hardware-9e53f3a6958ad742` · 2026-12-30 · 科技产业
+   - https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-researcher-claims-to-have-completely-solved-the-kv-cache-problem-with-10x-savings-lastkvs-memory-cut-is-conditionally-valid-but-the-post-follows-a-trend-of-hype
+8. **China's Innosilicon demos shipping DRAM-on-Logic chip with 32 TB/s of bandwidth, matches 16 stacks of HBM4 — mystery client and application kept under wraps**
+   - `article` · `professional-media-tom-s-hardware-5d809cac41b5e4c9` · 2026-12-30 · 科技产业
+   - https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps
+9. **Broadcom's upcoming AI chip packages to consume 3,000W**
+   - `article` · `professional-media-tom-s-hardware-371c805ed82b442e` · 2026-12-30 · 科技产业
+   - https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots
+10. **Hobbyists run neural networks and DOOM inside 1985's Super Mario Bros. game — controller-only memory exploit injects code right into NES RAM**
+   - `article` · `professional-media-tom-s-hardware-c35d7a6d434acf59` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/software/programming/hobbyists-run-neural-networks-and-doom-inside-1985s-super-mario-bros-game-controller-only-memory-exploit-injects-code-right-into-nes-ram
+11. **Samsung’s speedy 32-inch Odyssey G7 gaming monitor is an incredible $400 off, an all-time low**
+   - `article` · `professional-media-tom-s-hardware-b0cb0b8dfa729fdd` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/samsungs-speedy-32-inch-odyssey-g7-gaming-monitor-is-an-incredible-usd400-off-an-all-time-low-upgrade-to-a-dual-mode-165-330hz-oled-display-only-usd599
+12. **LG teases 3.46-pound, 17-inch RTX 5060 laptop — ‘world’s lightest 17-inch Aerominum laptop with GeForce RTX 5060 graphics’ weighs less than the 14-inch Razer Blade**
+   - `article` · `professional-media-tom-s-hardware-b035efee3b5efc62` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/laptops/gaming-laptops/lg-teases-the-worlds-lightest-3-46-pound-17-inch-rtx-5060-laptop-it-weighs-less-than-a-14-inch-razer-blade
+13. **RTX 3090 compiles 1.46 million lines of Linux kernel code 49x faster than an AMD EPYC CPU — experimental gpucc hits 61x in SQLite, with major performance catches**
+   - `article` · `professional-media-tom-s-hardware-a75463fa6e8c81b1` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries
+14. **Soaring PC hardware prices fuel workplace GPU, RAM, and SSD hardware theft in South Korea**
+   - `article` · `professional-media-tom-s-hardware-7b18eebb91074d08` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/ram/soaring-pc-hardware-prices-fuel-workplace-gpu-ram-and-ssd-hardware-theft-in-south-korea-usd128-000-sk-hynix-ram-heist-stolen-battery-plant-ssds-and-warehouse-gpu-theft-detailed
+15. **South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000 — GPUs reportedly surface with Korean-market warranty stickers**
+   - `article` · `professional-media-tom-s-hardware-745928c57b9ed067` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers
+16. **Free tool unlocks disabled CUDA cores on RTX 40-series GPUs without a VBIOS flash — RTX 4080 hits RTX 4080 Super core count while RTX 4050 laptop gains 20% more cores**
+   - `article` · `professional-media-tom-s-hardware-4d4e6ea634ae09ef` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores
+17. **Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM**
+   - `article` · `professional-media-tom-s-hardware-378059d5a45f8d70` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai
+18. **Asus, Acer, and MSI inventories rocket as they seek to protect themselves from price rises — but consumers are losing interest in their pricey PCs**
+   - `article` · `professional-media-tom-s-hardware-1ccced966473de1c` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/pc-components/asus-acer-and-msi-inventories-rocket-as-they-seek-to-protect-themselves-from-price-rises-but-consumers-are-losing-interest-in-their-pricey-pcs
+19. **Premium Build: Atlas’ Eyrie – building a boutique home server with consumer components**
+   - `article` · `professional-media-tom-s-hardware-01a75b27e3475967` · 2026-12-29 · 科技产业
+   - https://www.tomshardware.com/desktops/pc-building/premium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components
+20. **Anthropic disables hidden Claude Desktop device-inspection test following 'spyware' accusations — 'Umber Finch' component could tally keypresses, check open ports, and scan hardware to detect misuse**
+   - `article` · `professional-media-tom-s-hardware-eeaab541937ca710` · 2026-12-28 · Anthropic
+   - https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse
+
+## 新浪财经
+
+`sourceId=sina-finance` · 还需审核 `20` 条 · `sampleDigest=fbea9a32589ab444`
+
+1. **特斯拉2026年股价下跌逾13%，为上市以来第二差一年**
+   - `article` · `sina-finance-766dbfeb43d08bd6` · 2027-01-01 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhawan4387733.shtml
+2. **【公告汇总】12月31日上市公司股份增持一览**
+   - `article` · `sina-finance-e7a965c46a073e35` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/cj/article/2026-12-31/doc-inkfzure0875574.shtml
+3. **特朗普签署法案禁止中国汽车进入美国市场，中方：强烈不满，坚决反对**
+   - `article` · `sina-finance-e483505fe99f05f0` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/china/2026-12-31/doc-inkfzizh0302132.shtml
+4. **Palantir扩大与美国国防部的AI合作**
+   - `article` · `sina-finance-b9b5c7946aa57ab9` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfzcth4785430.shtml
+5. **芯天下上市次日再涨逾10%创新高 总市值突破100亿港元**
+   - `article` · `sina-finance-aeab0ab41d1981e2` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-31/doc-inkfyxmk4730131.shtml
+6. **阳光纸业附属订立融资租赁安排**
+   - `article` · `sina-finance-a8afb8df2cb6b299` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-31/doc-inkfytck8928299.shtml
+7. **特斯拉上海工厂年产量首次突破100万辆，马斯克点赞**
+   - `article` · `sina-finance-96b6dcdd118dc948` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfynvq4853232.shtml
+8. **战争、网络攻击与AI竞赛位列投资者2027年地缘政治风险观察清单首位**
+   - `article` · `sina-finance-9450ece9299c05cf` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfzuqy4644176.shtml
+9. **英国被敦促放宽财政规则，以150亿英镑投资支持人工智能**
+   - `article` · `sina-finance-7f4667508406599b` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfynvq4850767.shtml
+10. **【公告汇总】12月31日上市公司股份回购一览**
+   - `article` · `sina-finance-684910b43d0360fb` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/cj/article/2026-12-31/doc-inkfzuqw8820965.shtml
+11. **AI投资狂潮之下，最克制的苹果成了最大赢家**
+   - `article` · `sina-finance-4f3cff31c702e07c` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfziza8845667.shtml
+12. **外交部回应特朗普签署法案禁止中国汽车进入美国市场：强烈不满 坚决反对**
+   - `article` · `sina-finance-2a5f210a763c8a3d` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/china/2026-12-31/doc-inkfzizk0889900.shtml
+13. **特斯拉汽车销量料结束连续两年下滑 全年交付量有望突破180万辆**
+   - `article` · `sina-finance-1c4999ecbd7c6d60` · 2026-12-31 · 科技产业
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfzuqy4682368.shtml
+14. **深圳控股盘中一度涨逾22% 拟入股一家生物医药A股上市企业1520万股股份**
+   - `article` · `sina-finance-f8d3c23114bd3046` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-30/doc-inkfwqen5225361.shtml
+15. **Anthropic上市引发错失恐惧蔓延 不妨置身事外**
+   - `article` · `sina-finance-f69f6b2b44fcb24a` · 2026-12-30 · Anthropic
+   - https://finance.sina.com.cn/stock/usstock/c/2026-12-30/doc-inkfxfae5147292.shtml
+16. **长风药业早盘一度涨近15% 吸入制剂获印度尼西亚上市许可**
+   - `article` · `sina-finance-f472c8026bb0181f` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-30/doc-inkfwqeq0835138.shtml
+17. **600187，“地天板”！晶圆代工大消息，融资客大幅买入3股**
+   - `article` · `sina-finance-eb2dcbf987bf95c0` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/stock/s/2026-12-30/doc-inkfxfak1416771.shtml
+18. **【公告汇总】12月30日上市公司股份减持一览**
+   - `article` · `sina-finance-d03b23cca983344f` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/cj/article/2026-12-30/doc-inkfxmke0803389.shtml
+19. **曦华科技首挂上市 早盘上涨106.01% AI Scaler产品出货量位居全球第一**
+   - `article` · `sina-finance-c5ebeb1415e8c0c5` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/ggipo/2026-12-30/doc-inkfwqeq0845489.shtml
+20. **华安证券：吉利汽车首予“买入”评级 核心净利润增速亮眼**
+   - `article` · `sina-finance-b246d6ed33e6ac53` · 2026-12-30 · 科技产业
+   - https://finance.sina.com.cn/stock/hkstock/hkgg/2026-12-30/doc-inkfxfaa9290233.shtml
+
+## 钛媒体
+
+`sourceId=tmtpost` · 还需审核 `20` 条 · `sampleDigest=288befb12d0a6b73`
+
+1. **Grok出息了！2.9万个Agent造出曼哈顿，跨年夜杀回第一梯队**
+   - `article` · `tmtpost-e06c6d675e420a5a` · 2027-01-01 · 科技产业
+   - https://www.tmtpost.com/8259885.html
+2. **12 Big Calls for 2027: The Great Repricing -- A New Year’s Letter from Jany Hejuan Zhao, Founder & CEO of NextFin.AI**
+   - `article` · `tmtpost-dbf3c918d699d3f2` · 2027-01-01 · 科技产业
+   - https://www.tmtpost.com/8259994.html
+3. **Edge AI Daily 早报（1月1日）**
+   - `article` · `tmtpost-9c8ebb758e0de71f` · 2027-01-01 · 科技产业
+   - https://www.tmtpost.com/8259821.html
+4. **今年投资超7亿元！汤臣倍健，悄悄变身AI圈“隐形金主”**
+   - `article` · `tmtpost-3d7c2fa9f81b52f3` · 2027-01-01 · 科技产业
+   - https://www.tmtpost.com/8259641.html
+5. **后Astra时代，视触觉如何撬动机器人数据的下个千万小时？**
+   - `article` · `tmtpost-fc59efbc7fbab657` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8259191.html
+6. **腾讯新年全员信曝光，马化腾说了27次AI**
+   - `article` · `tmtpost-e905bb332bdef4a1` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8259468.html
+7. **大疆的人才，大疆的对手**
+   - `article` · `tmtpost-dea673c51f708b9d` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8259189.html
+8. **中国AI云，正改写算力规则**
+   - `article` · `tmtpost-db73b800b4ea93c7` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8257356.html
+9. **大疆与拓竹都存在竞业协议，但各有商业计算**
+   - `article` · `tmtpost-c7ed17635f31ddee` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8259577.html
+10. **宇隆科技A股敲钟，剑指AI时代新型显示增量市场**
+   - `article` · `tmtpost-c6910a50b487c3db` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258237.html
+11. **当估值跌穿早期融资：小型Biotech的“生存寒冬”**
+   - `article` · `tmtpost-c221c19d0371fd7d` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258369.html
+12. **2026年度盘点：AI手机百花齐放，答案还在路上**
+   - `article` · `tmtpost-afa5e83a0211f8df` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258620.html
+13. **400台机器人，“洗”出了2027具身智能分水岭**
+   - `article` · `tmtpost-a876837d9bbdcffe` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258722.html
+14. **Edge AI Daily 早报（12月31日）**
+   - `article` · `tmtpost-a0546d1010850f72` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258761.html
+15. **2026年，AI顶流们都为了什么道歉？**
+   - `article` · `tmtpost-99ace4f603ea6584` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258833.html
+16. **国产GPU的竞争，不再只是一颗芯片**
+   - `article` · `tmtpost-8590eb31f5ff797c` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258204.html
+17. **江变股份启动上市辅导：57年变压器厂把储能写进20亿元营收目标**
+   - `article` · `tmtpost-66bfe27058516ae8` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258966.html
+18. **重卡界的特斯拉，想做一门比卖车更大的生意**
+   - `article` · `tmtpost-65ad079a0245098a` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8257120.html
+19. **穿过喧嚣，看见深流：2026中国AI步入长跑时代**
+   - `article` · `tmtpost-65a017ba42c6c996` · 2026-12-31 · 科技产业
+   - https://www.tmtpost.com/8258503.html
+20. **【钛晨报】外卖补贴“十条”落地，平台不得强制商家骑手承担补贴成本；中国诚通、中国国新已累计增持约1300亿元；SpaceX和特斯拉据悉已无法使用人工智能公司Anthropic的AI模型**
+   - `article` · `tmtpost-4df348d877c5f947` · 2026-12-31 · Anthropic
+   - https://www.tmtpost.com/8258632.html
+
+## 雷峰网
+
+`sourceId=leiphone` · 还需审核 `20` 条 · `sampleDigest=51de9918685d941d`
+
+1. **南京大学易子立：从编辑像素到推演世界，给陪伴几十年的 AI 装上记忆 | GAIR 2026**
+   - `article` · `leiphone-faf58a9890574f57` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/ai/ZlG7YmumP5KYO0zx.html
+2. **从0.1TOPS到500TOPS，星宸科技的AI野心有多大？**
+   - `article` · `leiphone-e8aa88ffb71d09dc` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/chips/ZHRxHSkJLQj4VlP8.html
+3. **谭蔚泓院士：医学已进入分子时代，AI 要读懂人体自身实现主动健康丨GAIR 2026**
+   - `article` · `leiphone-dfe4f1d70da99f60` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/aihealth/BRWMbq8hiyniQtke.html
+4. **某AI公司推「工作禁令」：员工只能干三件事，剩下必须交给AI；腾讯混元裁员40%？知情人士回应：此为谣言；曝京东拟20-30亿元注资追觅**
+   - `article` · `leiphone-df095c9d41f06323` · 2026-12-24 · 腾讯 / 元宝
+   - https://www.leiphone.com/category/zaobao/7Xb7afKa0bzj7OOi.html
+5. **对话联想凌拓 CEO 杨旭：AI 时代，存储厂商如何寻找增量？**
+   - `article` · `leiphone-af7288c309ca765b` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/ai/eGcLWY2HisWD7Hnx.html
+6. **荣誉背后：2026福布斯中国教育评选与天立长期实践**
+   - `article` · `leiphone-a7e66522469a3511` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/industrynews/mxftdkpvlkMRxVFn.html
+7. **AI跑了200亿英里「假路」，为什么「真路」反而更值钱？**
+   - `article` · `leiphone-a5e089b6b489dec1` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/transportation/Bw2VTfo6q9BhRPBB.html
+8. **全球安全与密码学顶会论文数量公布，蚂蚁集团位列中国第一，世界第三**
+   - `article` · `leiphone-7a61eedd962e8afa` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/industrynews/ntFPW5pQgXryJR5Z.html
+9. **灵光PayTI消费人格测试走红社交平台 网友：还是我花掉的钱最懂我**
+   - `article` · `leiphone-741750e8df248c9b` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/industrynews/l2KvqGTUbAJs729K.html
+10. **复盘600篇HF热榜论文：Agent是2026唯一真神？**
+   - `article` · `leiphone-707bd376397fc495` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/academic/SHV34jkJSpMDONxI.html
+11. **专利维权还是流量生意？雷鸟CEO质疑同行恶劣营销**
+   - `article` · `leiphone-4e3934c482322819` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/industrynews/L3DnJeN8q0KbjPhJ.html
+12. **世界模型走进具身：训模型、造数据，还是省 Token？ | GAIR 2026**
+   - `article` · `leiphone-4b8c6ff00ceaf7f3` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/ai/QwqyD3b0eQaX2ugO.html
+13. **苏昊亮相 GAIR 2026：在具身智能的征途上，以长期主义上下求索**
+   - `article` · `leiphone-491f65ef2ba6733e` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/robot/5N373uzack6mXuLN.html
+14. **童年玩伴照进现实！元点机器人正式发布会成长的收藏级陪伴机器人 WALL·E 瓦力，迪士尼官方 IP 独家授权**
+   - `article` · `leiphone-150af3f4e8cec0ae` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/industrynews/NTzPr0aXKpfaujDs.html
+15. **独家丨智加科技研发L2级智驾轻卡，可应用城区道路**
+   - `article` · `leiphone-06a7b336b6b3b769` · 2026-12-24 · 科技产业
+   - https://www.leiphone.com/category/transportation/KjopqtWfDqZCfKAX.html
+16. **独家丨港理港科硕博团队创业智能骨盆带，完成天使及天使+轮**
+   - `article` · `leiphone-c6de19787da25c20` · 2026-12-23 · 科技产业
+   - https://www.leiphone.com/category/weiwu/llK5AuC4svdpzsXQ.html
+17. **雪中送炭！京东宣布向追觅注资，俞浩：感谢东哥；3C跨境大卖被曝裁员，涉及研发营销等多个部门；小红书被曝即将上线众筹功能丨雷峰早报**
+   - `article` · `leiphone-c592b36af1c34425` · 2026-12-23 · 科技产业
+   - https://www.leiphone.com/category/zaobao/uJG3G51FekyGhwXa.html
+18. **盘点11个机器人操作Benchmark，前沿AI模型要闯过哪些关？**
+   - `article` · `leiphone-b900e3ee1b2d7a22` · 2026-12-23 · 科技产业
+   - https://www.leiphone.com/category/academic/4AuZH3KgnpyDQPM5.html
+19. **火山引擎 FORCE 观察：从好莱坞片场到中国农场，AI 落地的几笔经济账**
+   - `article` · `leiphone-1cf9d7160d245b35` · 2026-12-23 · 科技产业
+   - https://www.leiphone.com/category/industrynews/0x00iT69rM6gUiTf.html
+20. **物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代**
+   - `article` · `leiphone-128c6b915b86558f` · 2026-12-23 · 科技产业
+   - https://www.leiphone.com/category/industrynews/SnglVzdmhInusNy0.html
+
+## 麻省理工科技评论中文网
+
+`sourceId=mittrchina-public-news` · 还需审核 `20` 条 · `sampleDigest=beda8da6fe259c58`
+
+1. **2027年AI芯片展望：谷歌产量或追平英伟达，OpenAI迎来百亿美元采购计划**
+   - `article` · `mittrchina-public-news-c67d273947d9df73` · 2026-12-31 · OpenAI
+   - https://www.mittrchina.com/news/detail/17466
+2. **追问2026：我们和AI如何相处？这里有36份答案**
+   - `article` · `mittrchina-public-news-a051a60aec5ffd26` · 2026-12-31 · 科技产业
+   - https://www.mittrchina.com/news/detail/17464
+3. **美政府五部门联合声明：AI开始威胁现行密码体系，部分算法将提前8年淘汰**
+   - `article` · `mittrchina-public-news-385d5cb033346516` · 2026-12-31 · 科技产业
+   - https://www.mittrchina.com/news/detail/17465
+4. **虚拟细胞年度简报：造模型、做实验、抢数据，哪个更重要？**
+   - `article` · `mittrchina-public-news-1da36e698fb66ada` · 2026-12-31 · 科技产业
+   - https://www.mittrchina.com/news/detail/17467
+5. **AI设计出了一批蛋白质，有望用于修复骨骼和制造芯片**
+   - `article` · `mittrchina-public-news-ee334b68abddde45` · 2026-12-30 · 科技产业
+   - https://www.mittrchina.com/news/detail/17459
+6. **Gemini 4被偷了，谷歌披露重大安全事件：独立测试环境失守，两款前沿模型代码外流**
+   - `article` · `mittrchina-public-news-e259af43f8075125` · 2026-12-30 · 科技产业
+   - https://www.mittrchina.com/news/detail/17460
+7. **斯坦福中国籍博士生制出宽仅6纳米的新型导线，有望突破芯片铜线瓶颈**
+   - `article` · `mittrchina-public-news-b40a9e028a64973d` · 2026-12-30 · 科技产业
+   - https://www.mittrchina.com/news/detail/17461
+8. **两周重建并开源22种计算生物学核心方法，Claude Science主导者把生信工具链重做了一遍**
+   - `article` · `mittrchina-public-news-60ff68b3f3c1d237` · 2026-12-30 · Anthropic
+   - https://www.mittrchina.com/news/detail/17462
+9. **一人公司之后，谷歌研究负责人说一人课题组将成为可能**
+   - `article` · `mittrchina-public-news-d0a0e8c9f1d1f044` · 2026-12-28 · 科技产业
+   - https://www.mittrchina.com/news/detail/17455
+10. **AI时代科研的终极之问：科学还需要人类吗？**
+   - `article` · `mittrchina-public-news-bf851836fd1d73a3` · 2026-12-28 · 科技产业
+   - https://www.mittrchina.com/news/detail/17454
+11. **只需两小时，AI就能克隆一个人类**
+   - `article` · `mittrchina-public-news-73a2186a331c7899` · 2026-12-28 · 科技产业
+   - https://www.mittrchina.com/news/detail/17453
+12. **成立不足半年融资超亿美元，MirroS押注用代码重构Physical AI**
+   - `article` · `mittrchina-public-news-3603b1d963e74c70` · 2026-12-28 · 科技产业
+   - https://www.mittrchina.com/news/detail/17450
+13. **五问AI科研：科学还需要人类吗？**
+   - `article` · `mittrchina-public-news-33eeace7d157a90a` · 2026-12-28 · 科技产业
+   - https://www.mittrchina.com/news/detail/17452
+14. **为检验AI的科研能力，科学家创造了22个“虚拟宇宙”**
+   - `article` · `mittrchina-public-news-83fde2fda8f13d66` · 2026-12-27 · 科技产业
+   - https://www.mittrchina.com/news/detail/17449
+15. **AI巨头的下一个战场：生命科学**
+   - `article` · `mittrchina-public-news-4fa6b5bdf1e4be67` · 2026-12-27 · 科技产业
+   - https://www.mittrchina.com/news/detail/17448
+16. **850吨东亚纸质书疑似流向Anthropic的数据流水线：切脊、扫描，然后销毁**
+   - `article` · `mittrchina-public-news-c14f096dfd51f378` · 2026-12-26 · Anthropic
+   - https://www.mittrchina.com/news/detail/17446
+17. **AI时代，科研品味意味着什么？| 对话普林斯顿刘壮**
+   - `article` · `mittrchina-public-news-b45d99e4552dcd76` · 2026-12-26 · 科技产业
+   - https://www.mittrchina.com/news/detail/17447
+18. **AI冲击数学界的这一年：八位数学家的兴奋、迷茫与反思**
+   - `article` · `mittrchina-public-news-214e1d1667710350` · 2026-12-26 · 科技产业
+   - https://www.mittrchina.com/news/detail/17445
+19. **2026年AI十大变化：中美差距缩小，算力神话降温，AI迈向自我进化…**
+   - `article` · `mittrchina-public-news-fea15f2892762c86` · 2026-12-25 · 科技产业
+   - https://www.mittrchina.com/news/detail/17441
+20. **AI 时代的集体焦虑，半个世纪前就有人预言了**
+   - `article` · `mittrchina-public-news-ea2aa8e3e501c2f6` · 2026-12-25 · 科技产业
+   - https://www.mittrchina.com/news/detail/17442
 
 ## 上海证券交易所
 
@@ -333,11 +1048,9 @@
 
 ## Alibaba Group 官方动态
 
-`sourceId=official-user-alibaba-group` · 还需审核 `20` 条 · `sampleDigest=bd31876b402e4a92`
+`sourceId=official-user-alibaba-group` · 还需审核 `20` 条 · `sampleDigest=faac43157ea7e66b`
 
-1. **Sell on Alibaba.com B2B platform today**
-   - `article` · `official-user-alibaba-group-5caef2be3fcb37f4` · 2026-11-19 · Alibaba Group
-   - https://us.alibaba.com/
+当前没有可追溯的精确匹配记录。
 
 ## Alibaba Group 官方网站
 
@@ -353,107 +1066,50 @@
 
 ## AliExpress 官方网站
 
-`sourceId=user-source-source-auto-aliexpress` · 还需审核 `20` 条 · `sampleDigest=16edd8cbefbf3c61`
+`sourceId=user-source-source-auto-aliexpress` · 还需审核 `20` 条 · `sampleDigest=680bc9bf786abd18`
 
-1. **AliExpress - CAPTCHA Verification**
-   - `article` · `user-source-source-auto-aliexpress-62a0355dfdb54327` · 2026-12-01 · AliExpress
-   - https://world.aliexpress.com/
-2. **AliExpress - Compra online de Electrónica, Moda, Casa y jardín ...**
-   - `article` · `user-source-source-auto-aliexpress-35008904cde11cbd` · 2026-12-01 · AliExpress
-   - https://mx.aliexpress.com/
-3. **sign in to My AliExpress**
-   - `article` · `user-source-source-auto-aliexpress-1e3a4b26ec15354c` · 2026-12-01 · AliExpress
-   - https://login.aliexpress.com/
-4. **AliExpress | Shop All Categories | Clothing, Electronics, Home & More**
-   - `article` · `user-source-source-auto-aliexpress-e363642ecf5edc05` · 2026-11-30 · AliExpress
-   - https://inbusiness.aliexpress.com/category/en/all/index_1.html
-5. **AliExpress**
-   - `article` · `user-source-source-auto-aliexpress-d3fec6cdc5dc7f84` · 2026-11-30 · AliExpress
+1. **AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-f05ce5d7086d7e19` · 2027-01-01 · AliExpress
+   - https://www.aliexpress.com/wholesale
+2. **Download APP - AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-80352a62f948ee7e` · 2026-12-31 · AliExpress
+   - https://m.aliexpress.com/downloadapp/app.htm
+3. **Canada-AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-b6937708b5961a4d` · 2026-12-30 · AliExpress
+   - https://www.aliexpress.com/w/wholesale-canada.html
+4. **AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-d3fec6cdc5dc7f84` · 2026-12-29 · AliExpress
    - https://m.aliexpress.com/p/sharer-msite/index.html?_immersiveMode=true
-6. **AliExpress - Online Shopping for Popular Electronics, Fashion, Home ...**
-   - `article` · `user-source-source-auto-aliexpress-cb838bcc22ad5f69` · 2026-11-30 · AliExpress
-   - https://a.aliexpress.com/
-7. **AliExpress - Affordable Chinese Stores & Free Shipping - Online Shopping**
-   - `article` · `user-source-source-auto-aliexpress-b4289d596e8a8bd9` · 2026-11-30 · AliExpress
-   - https://www.aliexpress.com/
+5. **- Acquista con spedizione gratuita su aliexpress**
+   - `article` · `user-source-source-auto-aliexpress-4e281b852e838492` · 2026-12-29 · AliExpress
+   - https://it.aliexpress.com/category/5/---------.html
+6. **Register/Sign in - AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-1b90a871de5766be` · 2026-12-28 · AliExpress
+   - https://m.aliexpress.com/category.html
+7. **All Categories - AliExpress**
+   - `article` · `user-source-source-auto-aliexpress-65a7178705d73545` · 2026-12-27 · AliExpress
+   - https://www.aliexpress.com/w/wholesale-all-categories.html
+8. **Buy Products Online from China Wholesalers at Aliexpress.com**
+   - `article` · `user-source-source-auto-aliexpress-1ba2939eb85b1503` · 2026-12-27 · AliExpress
+   - https://portals.aliexpress.com/welcome.htm
 
 ## Allen Institute 官方动态
 
-`sourceId=official-allen-institute` · 还需审核 `20` 条 · `sampleDigest=0f2644007fbf6c9a`
+`sourceId=official-allen-institute` · 还需审核 `20` 条 · `sampleDigest=396a505f6cec0a46`
 
-1. **The Battle Within**
-   - `article` · `official-allen-institute-057b25204248b725` · 2026-09-18 · Allen Institute
-   - https://alleninstitute.org/articles/battle-within
+当前没有可追溯的精确匹配记录。
 
 ## AMD Newsroom
 
-`sourceId=amd-newsroom` · 还需审核 `20` 条 · `sampleDigest=78b9411f17ff835a`
+`sourceId=amd-newsroom` · 还需审核 `20` 条 · `sampleDigest=842b148c0aa632d6`
 
-1. **6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview**
-   - `article` · `amd-newsroom-c20914e4e0461062` · 2026-11-30 · AMD
-   - https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview
-2. **Microsoft Running Workload Validation with AMD Helios Rackscale Solution**
-   - `article` · `amd-newsroom-9c1fd5e74738361b` · 2026-11-23 · AMD
-   - https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution
-3. **AMD and Unsloth Bring NPU Support to 100+ Agentic AI Applications**
-   - `article` · `amd-newsroom-5fc8d80b479921c1` · 2026-11-19 · AMD
-   - https://newsroom.amd.com/news/amd-unsloth-bring-npu-support-agentic-ai-applications
-4. **Is Your Enterprise Data Infrastructure Ready for Agentic AI?**
-   - `article` · `amd-newsroom-543050d55e7c38b5` · 2026-11-18 · AMD
-   - https://newsroom.amd.com/news/is-your-enterprise-data-infrastructure-ready-for-agentic-ai
-5. **Neysa Scales AI Infrastructure in India with AMD Instinct MI350X GPUs on Tytan**
-   - `article` · `amd-newsroom-8d3dceeec41a8daf` · 2026-11-17 · AMD
-   - https://newsroom.amd.com/news/neysa-scales-ai-infrastructure-india
-6. **AMD Completes Acquisition of Taalas to Advance AI Inference Innovation**
-   - `article` · `amd-newsroom-824b4e2ddf2f256b` · 2026-11-17 · AMD
-   - https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation
-7. **AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission**
-   - `article` · `amd-newsroom-fa5fd15feb7f69e3` · 2026-11-16 · AMD
-   - https://newsroom.amd.com/news/amd-powered-lux-supercomputer-opens-scientific-users
-8. **AMD Completes Acquisition of World Labs**
-   - `article` · `amd-newsroom-36105f2cdc4a670e` · 2026-11-16 · AMD
-   - https://newsroom.amd.com/news/amd-completes-acquisition-world-labs
-9. **AMD Expands Frontier of Scientific Computing at SC26**
-   - `article` · `amd-newsroom-2c1eacd15e2a1a48` · 2026-11-16 · AMD
-   - https://newsroom.amd.com/news/sc26-amd-expands-frontier-scientific-computing
-10. **AMD Advances the Instinct MI400 Series for AI and Scientific Computing**
-   - `article` · `amd-newsroom-23026d3063131bdb` · 2026-11-12 · AMD
-   - https://newsroom.amd.com/news/amd-advances-instinct-mi400-series-ai-scientific-computing
-11. **AI Is the New Electricity. And the Meter Is Running.**
-   - `article` · `amd-newsroom-712029407d6322a3` · 2026-11-11 · AMD
-   - https://newsroom.amd.com/news/ai-new-electricity-meter-running
-12. **AMD Showcases 6th Gen AMD EPYC Processors to Lead Next Era of AI and Enterprise Computing**
-   - `article` · `amd-newsroom-ea2bc9e807b6a340` · 2026-11-10 · AMD
-   - https://newsroom.amd.com/news/6th-gen-epyc-lead-ai-enterprise-computing
-13. **AMD Launches 6th Gen AMD EPYC Embedded Processors, Extending CPU Leadership**
-   - `article` · `amd-newsroom-9ff976c8a427b384` · 2026-11-10 · AMD
-   - https://newsroom.amd.com/news/2026-in-depth-embedded-epyc-venice
-14. **AMD EPYC Expands Its Leadership at the Foundation of AI**
-   - `article` · `amd-newsroom-1fc26f3020148054` · 2026-11-09 · AMD
-   - https://newsroom.amd.com/news/amd-epyc-expands-leadership-foundation-ai
-15. **AMD Reports Third Quarter 2026 Financial Results**
-   - `article` · `amd-newsroom-eda4b45a1acd8b33` · 2026-11-03 · AMD
-   - https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings
-16. **AMD Expands AI and Cloud Infrastructure Collaboration with Oracle**
-   - `article` · `amd-newsroom-bcccb402c725dc50` · 2026-10-27 · AMD
-   - https://newsroom.amd.com/news/amd-expands-ai-cloud-infrastructure-oracle
+当前没有可追溯的精确匹配记录。
 
 ## AMD 官方动态
 
-`sourceId=official-amd` · 还需审核 `20` 条 · `sampleDigest=ef557ed2800eacad`
+`sourceId=official-amd` · 还需审核 `20` 条 · `sampleDigest=53aeea4ba020b7ba`
 
-1. **AMD Completes Acquisition of World Labs**
-   - `article` · `official-amd-df5bb517e16f336f` · 2026-11-16 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs
-2. **AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission**
-   - `article` · `official-amd-242544bd95e06fcb` · 2026-11-16 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission
-3. **AMD Showcases 6th Gen AMD EPYC Processors to Lead Next Era of AI and Enterprise Computing**
-   - `article` · `official-amd-2c177b9d21085eb9` · 2026-11-10 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing
-4. **AMD EPYC Expands Its Leadership at the Foundation of AI**
-   - `article` · `official-amd-7d988c0051d271f6` · 2026-11-09 · AMD
-   - https://ir.amd.com/news-events/press-releases/detail/1304/amd-epyc-expands-its-leadership-at-the-foundation-of-ai
+当前没有可追溯的精确匹配记录。
 
 ## Andrej Karpathy
 
@@ -463,197 +1119,71 @@
 
 ## Anduril Industries 官方动态
 
-`sourceId=official-anduril` · 还需审核 `20` 条 · `sampleDigest=3542e8436d20cd61`
+`sourceId=official-anduril` · 还需审核 `20` 条 · `sampleDigest=cacf02faa7b29810`
 
-1. **A Smarter, Lighter Command Post for a More Distributed Marine Corps**
-   - `article` · `official-anduril-a665b71e45a902e9` · 2026-11-13 · Anduril Industries
-   - https://www.anduril.com/news/a-smarter-lighter-command-post-for-a-more-distributed-marine-corps
-2. **U.S. Air Force Selects Anduril to Develop Launcher for Counter-Air Missile Program**
-   - `article` · `official-anduril-851ce975ca3a7373` · 2026-11-12 · Anduril Industries
-   - https://www.anduril.com/news/u-s-air-force-selects-anduril-to-develop-launcher-for-counter-air-missile-program
-3. **Veteran Ready: Hiring for Careers of Conviction**
-   - `article` · `official-anduril-28ca96a3340a8999` · 2026-11-11 · Anduril Industries
-   - https://www.anduril.com/news/veteran-ready-hiring-for-careers-of-conviction
-4. **Anduril and Qualcomm Unveil BlueChip to Rebuild American Computer Manufacturing**
-   - `article` · `official-anduril-2a5ef707ba02836d` · 2026-10-27 · Anduril Industries
-   - https://www.anduril.com/news/anduril-and-qualcomm-unveil-bluechip-to-rebuild-american-computer-manufacturing
+当前没有可追溯的精确匹配记录。
 
 ## Anthropic
 
-`sourceId=anthropic` · 还需审核 `20` 条 · `sampleDigest=ec0f7993d3118a7e`
+`sourceId=anthropic` · 还需审核 `20` 条 · `sampleDigest=c70eca6b0f88f44d`
 
-1. **Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement**
-   - `article` · `anthropic-fd109fdc361c3cd3` · 2026-11-20 · Anthropic
-   - https://www.anthropic.com/news/ipo-close
-2. **Anthropic prices initial public offering**
-   - `article` · `anthropic-e308a84a77ae00d8` · 2026-11-18 · Anthropic
-   - https://www.anthropic.com/news/anthropic-prices-initial-public-offering
-3. **Anthropic launches roadshow for proposed initial public offering**
-   - `article` · `anthropic-84757a8b6e04ab0d` · 2026-11-10 · Anthropic
-   - https://www.anthropic.com/news/roadshow-launch
-4. **AI for Science expands to foundations and institutions**
-   - `article` · `anthropic-e63c44ee253751eb` · 2026-10-28 · Anthropic
-   - https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions
-5. **Expanding our partnership with GSA to bring Claude to all levels of government**
-   - `article` · `anthropic-550f4d88633d4245` · 2026-10-27 · Anthropic
-   - https://www.anthropic.com/news/expanding-partnership-gsa
-6. **Anthropic files S-1 with the SEC for proposed initial public offering**
-   - `article` · `anthropic-9a064d95901e645e` · 2026-10-26 · Anthropic
-   - https://www.anthropic.com/news/s1-sec
+当前没有可追溯的精确匹配记录。
 
 ## Anthropic
 
-`sourceId=x-anthropic` · 还需审核 `20` 条 · `sampleDigest=515c7e949e1c4bbb`
+`sourceId=user-x-anthropicai` · 还需审核 `20` 条 · `sampleDigest=6dacf669af1dd82b`
 
-1. **Anthropic：We recently migrated our Messages API from Python to Rust. On our engineering blog, we share how we used the existing service to verify the new one, w**
-   - `article` · `x-anthropic-f22c71ad52222767` · 2026-11-25 · Anthropic
-   - https://x.com/AnthropicAI/status/2125627317263466739
-2. **Anthropic：New Anthropic research: When an AI agent can escape its sandbox, will it choose to? Our new evaluation, Siren, gives Claude routine tasks in intention**
-   - `article` · `x-anthropic-bf37df35a021836d` · 2026-11-24 · Anthropic
-   - https://x.com/AnthropicAI/status/2125341904644763678
-3. **Anthropic：New Anthropic Fellows research: Returning to the neuron basis for interpretability Understanding what’s happening inside an AI model helps to make it**
-   - `article` · `x-anthropic-7bbb77d42ed54f0b` · 2026-11-24 · Anthropic
-   - https://x.com/AnthropicAI/status/2125365268381929637
-4. **Anthropic：Anthropic’s co-founders on the story so far. Told by Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah**
-   - `article` · `x-anthropic-7e05f18a131f6778` · 2026-11-20 · Anthropic
-   - https://x.com/AnthropicAI/status/2123822989154369958
-5. **Anthropic：Remarks from Anthropic CEO @DarioAmodei on our initial public offering: My co-founders and I started Anthropic because we believe that the most powerf**
-   - `article` · `x-anthropic-ccceee1a5eb3d9d0` · 2026-11-19 · Anthropic
-   - https://x.com/AnthropicAI/status/2123461658890686863
+1. **Anthropic：Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with the team on all the questions around user privacy and our ant**
+   - `article` · `user-x-anthropicai-ee89b52ee1c59e89` · 2027-01-01 · Anthropic
+   - https://x.com/AnthropicAI/status/2138823724597948788
+2. **Anthropic：See the following Help Center articles for more details on the two incidents: Removing a fraud prevention test from Claude: https://t.co/eBYbz99rHK Ch**
+   - `article` · `user-x-anthropicai-d8ae56f7c7653146` · 2027-01-01 · Anthropic
+   - https://x.com/AnthropicAI/status/2138823726552809906
+3. **Anthropic：Mathematician David Jordan has been working with us to formalize his field, quantum topology (which used to be almost entirely unrepresented in Lean).**
+   - `article` · `user-x-anthropicai-2b3ae90da809c402` · 2026-12-23 · Anthropic
+   - https://x.com/AnthropicAI/status/2135847190467641383
+
+## Anthropic
+
+`sourceId=x-anthropic` · 还需审核 `20` 条 · `sampleDigest=b12237e8fe9d0d39`
+
+当前没有可追溯的精确匹配记录。
 
 ## Anthropic 官方动态
 
-`sourceId=official-anthropic` · 还需审核 `20` 条 · `sampleDigest=e7fef0d0ff520dec`
+`sourceId=official-anthropic` · 还需审核 `20` 条 · `sampleDigest=ce48668c9ee5725d`
 
-1. **Investing in the public benefit**
-   - `article` · `anthropic-a0595c813318ccae` · 2026-10-18 · Anthropic
-   - https://www.anthropic.com/news/public-benefit-fund
-2. **Anthropic update on independent evaluators**
-   - `article` · `official-anthropic-c3f9aa1e97f35f24` · 2026-10-15 · Anthropic
-   - https://www.anthropic.com/news/an-update-on-independent-evaluators
-3. **Preparing for the 2026 US midterms**
-   - `article` · `official-anthropic-ad577cc4d385593c` · 2026-10-14 · Anthropic
-   - https://www.anthropic.com/news/2026-us-midterms
-4. **2026 Usage Policy update**
-   - `article` · `official-anthropic-4e66a7e453a3193b` · 2026-10-08 · Anthropic
-   - https://www.anthropic.com/news/2026-usage-policy-update
-
-## arXiv · Core AI companies
-
-`sourceId=arxiv-ai` · 还需审核 `20` 条 · `sampleDigest=0ef5c2a271e4fafc`
-
-1. **An Exposition of OpenAI's Planar Hot Spots Theorem**
-   - `article` · `arxiv-ai-ab04e4345b81d514` · 2026-11-30 · OpenAI
-   - https://arxiv.org/abs/2611.41068v1
-2. **A simple proof of the Slicing Theorem via Gaussian transport**
-   - `article` · `arxiv-ai-6ce4b169d3102a81` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41211v1
-3. **A Simplified Proof of Finite-time Blowup of Navier-Stokes with Smooth Forcing**
-   - `article` · `arxiv-ai-657f188285037ca5` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41379v1
-4. **Implications of Sub-Exponential Counting for Quantum Advantage**
-   - `article` · `arxiv-ai-52f19b60130a0fe8` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41566v1
-5. **Good minimal models and termination with scaling for compact Kähler pairs**
-   - `article` · `arxiv-ai-5110a0ad8c12ed12` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41013v1
-6. **Are AI Watermarks Valid?**
-   - `article` · `arxiv-ai-5045378061453c3b` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41706v1
-7. **Hot Spots on Simply Connected Lipschitz Domains**
-   - `article` · `arxiv-ai-4ec880059f5d2226` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41035v1
-8. **A Kakeya estimate for sticky sets using a planebrush**
-   - `article` · `arxiv-ai-352dfcbeabb11f99` · 2026-11-30 · 科技产业
-   - https://arxiv.org/abs/2611.41538v1
+当前没有可追溯的精确匹配记录。
 
 ## ASML 官方动态
 
-`sourceId=official-asml` · 还需审核 `20` 条 · `sampleDigest=95fe4ed77593666e`
+`sourceId=official-asml` · 还需审核 `20` 条 · `sampleDigest=6fb7f5773156c3f8`
 
-1. **ASML reports €11.7 billion total net sales and €5.0 billion net income in Q3 2026 | Wed, 10/14/2026 - 07:00**
-   - `article` · `official-asml-9b06d9ff88dc176b` · 2026-10-14 · ASML
-   - https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026
-2. **Samsung Electronics and ASML expand strategic collaboration for next-generation semiconductor manufacturing | Tue, 09/08/2026 - 08:05**
-   - `article` · `official-asml-f76d591696ab4c5d` · 2026-09-21 · ASML
-   - https://investor.asml.com/news-releases/news-release-details/samsung-electronics-and-asml-expand-strategic-collaboration-next-generation-semiconductor-manufacturing
-3. **Intel Foundry and ASML Collaborate to Accelerate Industry Readiness for High-NA EUV | Tue, 09/08/2026 - 08:10**
-   - `article` · `official-asml-bebff9d1108d2c20` · 2026-09-21 · ASML
-   - https://investor.asml.com/news-releases/news-release-details/intel-foundry-and-asml-collaborate-accelerate-industry-readiness-high-na-euv
-4. **ASML begins construction of new Eindhoven campus, strengthening its presence in the Brainport region | Tue, 09/08/2026 - 13:20**
-   - `article` · `official-asml-89e63e816e0925b2` · 2026-09-08 · ASML
-   - https://investor.asml.com/news-releases/news-release-details/asml-begins-construction-new-eindhoven-campus-strengthening-its-presence-brainport-region
+当前没有可追溯的精确匹配记录。
 
 ## Aurora Innovation 官方动态
 
-`sourceId=official-aurora` · 还需审核 `20` 条 · `sampleDigest=541ebd8b16d16f7a`
+`sourceId=official-aurora` · 还需审核 `20` 条 · `sampleDigest=cac901da1a9ea146`
 
-1. **Aurora Launches Second-Generation Driverless Trucks in U.S. to Meet Customer Demand**
-   - `article` · `official-aurora-85ee107adf3abc29` · 2026-07-22 · Aurora Innovation
-   - https://ir.aurora.tech/news-events/press-releases/detail/144/aurora-launches-second-generation-driverless-trucks-in-u-s-to-meet-customer-demand
-2. **Autonomous Trucking to Put $9 Billion Back in U.S. Consumers’ Pockets Annually by 2035**
-   - `article` · `official-aurora-40934f11081060db` · 2026-03-19 · Aurora Innovation
-   - https://ir.aurora.tech/news-events/press-releases/detail/134/autonomous-trucking-to-put-9-billion-back-in-u-s-consumers-pockets-annually-by-2035
-3. **Aurora Begins Commercial Driverless Trucking in Texas, Ushering in a New Era of Freight**
-   - `article` · `official-aurora-9b2fc1b1a5a9a44c` · 2025-05-01 · Aurora Innovation
-   - https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight
+当前没有可追溯的精确匹配记录。
 
 ## Axiom Space 官方动态
 
-`sourceId=official-axiom-space` · 还需审核 `20` 条 · `sampleDigest=121a5231de2cee27`
+`sourceId=official-axiom-space` · 还需审核 `20` 条 · `sampleDigest=9ec84b13ea6e68f0`
 
-1. **Axiom Space, National Stem Cell Foundation, Saudi Space Agency Collaborate to Expand Study of Neurodegenerative Disease in Microgravity**
-   - `article` · `official-axiom-space-ea0217694b23456b` · 2026-10-14 · Axiom Space
-   - https://www.axiomspace.com/news/national-stem-cell-foundation-joins-with-axiom-space-and-the-saudi-space-agency-to-expand-study-of-neurodegenerative-disease-in-microgravity
-2. **Axiom Space is Building the Future of Research in Space**
-   - `article` · `official-axiom-space-efb45dd1e0a3f5d4` · 2026-10-08 · Axiom Space
-   - https://www.axiomspace.com/news/axiom-space-building-the-future-of-research-in-space
-3. **Axiom Space, Exobiosphere Sign Memorandum of Understanding to Advance Drug Discovery in Space**
-   - `article` · `official-axiom-space-5182ba169736e9e2` · 2026-10-07 · Axiom Space
-   - https://www.axiomspace.com/news/mou-exobiosphere
-4. **Celebrating National Sewing Month in the Axiom Space Soft Goods Lab**
-   - `article` · `official-axiom-space-723c425176fd3189` · 2026-09-28 · Axiom Space
-   - https://www.axiomspace.com/news/celebrating-national-sewing-month-in-the-axiom-space-soft-goods-lab
+当前没有可追溯的精确匹配记录。
 
 ## Cartesia 官方动态
 
-`sourceId=official-cartesia` · 还需审核 `20` 条 · `sampleDigest=7f08ea2f21f64c21`
+`sourceId=official-cartesia` · 还需审核 `20` 条 · `sampleDigest=b1c108fc0a680bf4`
 
-1. **Introducing Managed Agents**
-   - `article` · `official-cartesia-691558dbfed99d57` · 2026-10-29 · Cartesia
-   - https://www.cartesia.ai/blog/managed-agents
-2. **Raise Financial Services x Cartesia: Voice AI for Financial Access in India**
-   - `article` · `official-cartesia-8d1903ec9d7deb39` · 2026-10-12 · Cartesia
-   - https://www.cartesia.ai/blog/raise-financial-services
-3. **Introducing Ink-2: The #1-ranked STT built for voice agents**
-   - `article` · `official-cartesia-41cd37b918341c27` · 2026-07-09 · Cartesia
-   - https://www.cartesia.ai/blog/ink-2
-4. **Cartesia achieves GDPR compliance**
-   - `article` · `official-cartesia-5c2e32d6e3c71c24` · 2025-09-24 · Cartesia
-   - https://www.cartesia.ai/blog/gdpr-compliance
-5. **Cartesia Python SDK v2.0.0**
-   - `article` · `official-cartesia-094bfaac21baf428` · 2025-03-28 · Cartesia
-   - https://www.cartesia.ai/blog/python-sdk
-6. **Cartesia Named to 7th Annual Enterprise Tech 30 List Presented by Wing Venture Capital**
-   - `article` · `official-cartesia-647da94fc3d6c22e` · 2025-03-25 · Cartesia
-   - https://www.cartesia.ai/blog/enterprise-tech-30
+当前没有可追溯的精确匹配记录。
 
 ## CATL
 
-`sourceId=catl` · 还需审核 `20` 条 · `sampleDigest=33f09cd2e69774c9`
+`sourceId=catl` · 还需审核 `20` 条 · `sampleDigest=8baf1838b7b24434`
 
-1. **Dr. Robin Zeng Receives Benchmark Lifetime Achievement Award**
-   - `article` · `catl-9140e24e331eedc3` · 2026-11-10 · 宁德时代
-   - https://www.catl.com/en/news/7063.html
-2. **CATL and Blue Vector Sign Strategic and Product Cooperation Agreements for SKYLA V30 Aircraft**
-   - `article` · `catl-cc2063be5b26dfee` · 2026-11-02 · 宁德时代
-   - https://www.catl.com/en/news/7061.html
-3. **Innovate for Sustainable Energy, Secure a Shared Future for Humanity**
-   - `article` · `catl-ee0bb1c9987b0735` · 2026-10-31 · 宁德时代
-   - https://www.catl.com/en/news/7044.html
-4. **CATL Delivers the World’s First Eight-Hour Energy Storage System, Advancing GWh-Scale Long-Duration Storage Deployment**
-   - `article` · `catl-38a78cd12eba0d70` · 2026-10-28 · 宁德时代
-   - https://www.catl.com/en/news/7062.html
+当前没有可追溯的精确匹配记录。
 
 ## Cerebras Systems
 
@@ -693,21 +1223,16 @@
 
 ## Coursera 官方动态
 
-`sourceId=official-coursera` · 还需审核 `20` 条 · `sampleDigest=77ecda990ee3a78b`
+`sourceId=official-coursera` · 还需审核 `20` 条 · `sampleDigest=c9e4d735f67257b5`
 
-1. **2025 Micro-Credentials Impact Report**
-   - `article` · `official-coursera-68e2d6c0199ff7c1` · 2026-11-03 · Coursera
-   - https://www.coursera.org/enterprise/resources/ebooks/micro-credentials-report-2025?_gl=1%2Aj62h6z%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA..
-2. **Closing the GenAI Gender Gap: Research & Strategies**
-   - `article` · `official-coursera-555e9a50ac23e144` · 2026-11-03 · Coursera
-   - https://www.coursera.org/enterprise/resources/ebook/genai-gender-gap?_gl=1%2Acveatc%2A_gcl_aw%2AR0NMLjE3NDk2NTkyOTQuQ2owS0NRancwcVRDQmhDbUFSSXNBQWo4QzRhMktvZ0xhLXBEU3JJc2ZqRmZsV1VueU9ld25GMi1YUDc4S01EY3JJUVlaVUFaalYwTW9JY2FBdXRaRUFMd193Y0I.%2A_gcl_au%2ANzE3NzUxODMyLjE3NDM3MDM1MzAuNDUxODIxODQ5LjE3NDk0OTM0MDQuMTc0OTQ5MzQ5MA..
+当前没有可追溯的精确匹配记录。
 
 ## Databricks 官方动态
 
 `sourceId=official-databricks` · 还需审核 `20` 条 · `sampleDigest=609c3ff8e611bcc3`
 
 1. **All | Databricks Blog**
-   - `article` · `official-databricks-3e6baf52cce5b5fc` · 2026-12-01 · Databricks
+   - `article` · `official-databricks-3e6baf52cce5b5fc` · 2026-12-29 · Databricks
    - https://www.databricks.com/blog/category/all
 
 ## DeepSeek
@@ -718,28 +1243,21 @@
 
 ## DeepSeek 官方动态
 
-`sourceId=official-deepseek` · 还需审核 `20` 条 · `sampleDigest=803bf3d356a488ee`
+`sourceId=official-deepseek` · 还需审核 `20` 条 · `sampleDigest=10722bca6cabb68c`
 
-1. **DeepSeek V4.1 Flash：更强、更快、更普惠**
-   - `article` · `official-deepseek-ef1a570fe50dec94` · 2026-09-10 · DeepSeek
-   - https://www.deepseek.com/news/deepseek-v4-1-flash
-2. **DeepSeek-V4 预览版：迈入百万上下文普惠时代**
-   - `article` · `official-deepseek-38868295f2c39e0b` · 2026-04-24 · DeepSeek
-   - https://www.deepseek.com/news/v4-preview
-3. **DeepSeek V3.2 正式版：强化 Agent 能力，融入思考推理**
-   - `article` · `official-deepseek-85efd796e6123b81` · 2025-12-01 · DeepSeek
-   - https://www.deepseek.com/news/deepseek-v3-2
-4. **DeepSeek-V3.1 发布**
-   - `article` · `official-deepseek-fef069783bc9474b` · 2025-08-21 · DeepSeek
-   - https://www.deepseek.com/news/deepseek-v3-1
+当前没有可追溯的精确匹配记录。
+
+## DeepSeek 官方动态
+
+`sourceId=prelisting-direct-deep` · 还需审核 `20` 条 · `sampleDigest=abeb77dbd485e546`
+
+当前没有可追溯的精确匹配记录。
 
 ## Demis Hassabis
 
-`sourceId=x-demis` · 还需审核 `20` 条 · `sampleDigest=4d2e31334ad43067`
+`sourceId=x-demis` · 还需审核 `20` 条 · `sampleDigest=11d0129584e9072e`
 
-1. **Demis Hassabis：Excited to launch Gemini 4 Neon: frontier-level intelligence, super fast task completion, and available to Pro & Ultra users now!! We think you’ll enj**
-   - `article` · `x-demis-b1099e4cc22adabb` · 2026-11-18 · Demis Hassabis
-   - https://x.com/demishassabis/status/2123168218743554465
+当前没有可追溯的精确匹配记录。
 
 ## EHang 官方动态
 
@@ -749,11 +1267,20 @@
 
 ## EHang 官方网站
 
-`sourceId=user-source-source-auto-ehang` · 还需审核 `20` 条 · `sampleDigest=a72808719518162f`
+`sourceId=user-source-source-auto-ehang` · 还需审核 `20` 条 · `sampleDigest=a4a80f68a5cf6fca`
 
 1. **EHang | UAM - EH216-S**
-   - `article` · `user-source-source-auto-ehang-b94b76e7d010a9b4` · 2026-12-01 · EHang
+   - `article` · `user-source-source-auto-ehang-b94b76e7d010a9b4` · 2026-12-31 · EHang
    - https://www.ehang.com/ehang216s
+2. **EHang Holdings Limited**
+   - `article` · `user-source-source-auto-ehang-beffbb9e8ea70bfd` · 2026-12-26 · EHang
+   - https://ir.ehang.com/
+
+## Euclyd 官方动态
+
+`sourceId=official-euclyd` · 还需审核 `20` 条 · `sampleDigest=89f9bc9456f850a9`
+
+当前没有可追溯的精确匹配记录。
 
 ## Figure AI
 
@@ -763,37 +1290,15 @@
 
 ## Figure AI 官方动态
 
-`sourceId=official-figure-ai` · 还需审核 `20` 条 · `sampleDigest=b4e1609ddf650d93`
+`sourceId=official-figure-ai` · 还需审核 `20` 条 · `sampleDigest=093bd0070133b59f`
 
-1. **F.02 Decommission**
-   - `article` · `figure-7535f31f798a108e` · 2026-09-30 · Figure AI
-   - https://www.figure.ai/news/f-02-decommission
-2. **Helix 2.5: Zero-Shot 30-Home Generalization**
-   - `article` · `figure-d12ee081a0882850` · 2026-09-17 · Figure AI
-   - https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
-3. **Figure and Nscale Sign Strategic Partnership For Up to 100,000 GPUs on the NVIDIA Vera Rubin Platform**
-   - `article` · `figure-68ba598f5ceb484c` · 2026-09-03 · Figure AI
-   - https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership
-4. **Introducing Figure 03**
-   - `article` · `official-figure-ai-524187fe83b05d5f` · 2025-10-09 · Figure AI
-   - https://www.figure.ai/news/introducing-figure-03
+当前没有可追溯的精确匹配记录。
 
 ## Form Energy 官方动态
 
-`sourceId=official-form-energy` · 还需审核 `20` 条 · `sampleDigest=3ab717f3d8655282`
+`sourceId=official-form-energy` · 还需审核 `20` 条 · `sampleDigest=2de8708683602d68`
 
-1. **Form Energy Adds Meta and Tesla Veterans Lori Goler and Jon McNeill to Board as It Ramps Production for Commercial Growth**
-   - `article` · `official-form-energy-3dd95fec60f43d2a` · 2026-11-13 · Form Energy
-   - https://formenergy.com/form-energy-adds-meta-and-tesla-veterans-lori-goler-and-jon-mcneill-to-board
-2. **Form Energy Announces Closing of $270M Credit Facility**
-   - `article` · `official-form-energy-199103653ab491e0` · 2026-09-21 · Form Energy
-   - https://formenergy.com/form-energy-announces-closing-of-270m-credit-facility
-3. **Form Energy Launches Technician Hiring Sprint In Weirton, WV**
-   - `article` · `official-form-energy-7f5377b6174512b9` · 2026-09-09 · Form Energy
-   - https://formenergy.com/form-energy-launches-technician-hiring-sprint-in-weirton-wv
-4. **Form Energy Secures $750M in Series G Financing to Scale Iron-Air Battery Manufacturing and Accelerate Commercial Deployments**
-   - `article` · `official-form-energy-e4f632a601abe7eb` · 2026-08-12 · Form Energy
-   - https://formenergy.com/form-energy-secures-750m-in-series-g-financing
+当前没有可追溯的精确匹配记录。
 
 ## Founders Fund · 核心团队页
 
@@ -815,98 +1320,59 @@
 
 ## Google AI
 
-`sourceId=google-ai-blog` · 还需审核 `20` 条 · `sampleDigest=9bb133742065d54d`
+`sourceId=google-ai-blog` · 还需审核 `20` 条 · `sampleDigest=c173c9c0b4902b0d`
 
-1. **How agents are reshaping software engineering**
-   - `article` · `google-ai-blog-af6f245f558be2b2` · 2026-11-30 · Google
-   - https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan
-2. **We're rolling out a new model training control for Search Services History.**
-   - `article` · `google-ai-blog-2e598992e77a1b9f` · 2026-11-30 · Google
-   - https://blog.google/products-and-platforms/products/search/search-services-history-controls
-3. **Walter Isaacson on curiosity and creativity in the AI age.**
-   - `article` · `google-ai-blog-63610b904de29506` · 2026-11-19 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/dialogues-walter-isaacson
-4. **Introducing Tool Retrieval in the Gemini API**
-   - `article` · `google-ai-blog-056cf0b58a3dbace` · 2026-11-19 · Google
-   - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval
-5. **Gemini Decisions API: Fast, calibrated multimodal decisions**
-   - `article` · `google-ai-blog-02bfed5e7aa817ea` · 2026-11-11 · Google
-   - https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api
-6. **We’re bringing Adobe’s creative and productivity tools closer to your everyday Google apps.**
-   - `article` · `google-ai-blog-e192e4f92a704298` · 2026-11-10 · Google
-   - https://blog.google/company-news/inside-google/company-announcements/adobe-google-partnership-integration
-7. **Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips**
-   - `article` · `google-ai-blog-485654c1f98a7cdc` · 2026-11-05 · Google
-   - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash
-8. **The latest AI news we announced in October 2026**
-   - `article` · `google-ai-blog-996c88dfa31d64c0` · 2026-11-02 · Google
-   - https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-october-2026
-9. **Our newest AI Quest: Mapping the human brain**
-   - `article` · `google-ai-blog-9a15b40232fdbf82` · 2026-10-26 · Google
-   - https://blog.google/products-and-platforms/products/education/ai-quests-polar-peaks
+1. **The latest AI news we announced in December 2026**
+   - `article` · `google-ai-blog-e69ef195ac7c9208` · 2026-12-29 · Google
+   - https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026
+2. **60 of our biggest announcements in 2026**
+   - `article` · `google-ai-blog-cfa353ab78cfbcc4` · 2026-12-29 · Google
+   - https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026
 
 ## Google DeepMind
 
-`sourceId=deepmind-blog` · 还需审核 `20` 条 · `sampleDigest=4131bcd9f8e9eab8`
+`sourceId=deepmind-blog` · 还需审核 `20` 条 · `sampleDigest=d4e7307e65145afa`
 
-1. **Finding faster quantum algorithms with agents and formal verification**
-   - `article` · `deepmind-blog-895b540db6a8889e` · 2026-11-23 · Google
-   - https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification
-2. **Introducing Gemini 4 Neon**
-   - `article` · `deepmind-blog-fd9bebbff7e69286` · 2026-11-18 · Google
-   - https://deepmind.google/blog/introducing-gemini-4-neon
-3. **Introducing Gemini 4 Hydrogen**
-   - `article` · `deepmind-blog-5b69826eead48a96` · 2026-11-12 · Google
-   - https://deepmind.google/blog/introducing-gemini-4-hydrogen
-4. **Introducing AlphaProof Code: a breakthrough in verifying complex software at depth**
-   - `article` · `google-deepmind-0e9fb0eb84f13acf` · 2026-11-10 · Google
-   - https://deepmind.google/blog/introducing-alphaproof-code
-5. **Opening the datasets behind our AI weather models**
-   - `article` · `deepmind-blog-1972a6107d7cc016` · 2026-11-10 · Google
-   - https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models
-6. **Speeding up planning decisions with AI**
-   - `article` · `deepmind-blog-59623d61a7aaaf73` · 2026-10-30 · Google
-   - https://deepmind.google/blog/speeding-up-planning-decisions-with-ai
-7. **Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection**
-   - `article` · `deepmind-blog-b76b11a1199f73b7` · 2026-10-14 · Google
-   - https://deepmind.google/blog/on-device-ai-scam-detection-mddi
-8. **Introducing SynthID Bio**
-   - `article` · `deepmind-blog-08aa8115cb5d9c89` · 2026-09-30 · Google
-   - https://deepmind.google/blog/introducing-synthid-bio
-9. **Introducing Gemini 3.8 Live with Live Avatar**
-   - `article` · `deepmind-blog-6add3dd62456569f` · 2026-09-24 · Google
-   - https://deepmind.google/blog/introducing-gemini-38-live-with-live-avatar
-10. **Advancing Private AI Compute with secure, server-side memory**
-   - `article` · `deepmind-blog-1043d9fe80283e6f` · 2026-09-23 · Google
-   - https://deepmind.google/blog/advancing-private-ai-compute-with-secure-server-side-memory
+当前没有可追溯的精确匹配记录。
 
 ## Google DeepMind
 
-`sourceId=google-deepmind` · 还需审核 `20` 条 · `sampleDigest=7777ea81af000d2a`
+`sourceId=google-deepmind` · 还需审核 `20` 条 · `sampleDigest=6c444a970ae3aa25`
 
-1. **Agentic Cheminformatics with Google Antigravity**
-   - `article` · `google-deepmind-23c4f130369cb972` · 2026-11-03 · Google
-   - https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity
+1. **Dedicated cryptanalysis safeguards for Gemini**
+   - `article` · `google-deepmind-626a9cf1fa76876d` · 2026-12-27 · Google
+   - https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini
 
 ## Google DeepMind
 
-`sourceId=user-x-googledeepmind` · 还需审核 `20` 条 · `sampleDigest=a555281f4d6a48cd`
+`sourceId=user-x-googledeepmind` · 还需审核 `20` 条 · `sampleDigest=470fb20770c13467`
 
-1. **Google DeepMind：Gemini 4 Neon coded a Rube Goldberg machine inside a 1980s arcade. Built in @Antigravity with simulated physics and a Lyria 3.5 synth track, it runs t**
-   - `article` · `user-x-googledeepmind-1b038a474d08f93d` · 2026-11-25 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2125694207197110560
-2. **Google DeepMind：Watch → https://t.co/x1JP6sLwWo Spotify → https://t.co/3jogHOmsYq Apple Podcasts → https://t.co/Rbi4PKA5Jn Or listen wherever you get your podcasts! 🎧**
-   - `article` · `user-x-googledeepmind-d3eb8019adae2924` · 2026-11-24 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2125286872134111495
-3. **Google DeepMind：Neuroscience has long inspired artificial intelligence. Now, we're using AI to better understand our brains. In our latest podcast episode, researcher**
-   - `article` · `user-x-googledeepmind-c14240280d4397cc` · 2026-11-24 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2125286866496671873
-4. **Google DeepMind：Gemini 4 Hydrogen built an interactive 3D globe that turns live lightning strikes into ambient music. Try it here → https://t.co/KXrB2BCwi4 https://t.**
-   - `article` · `user-x-googledeepmind-a2d5655f0f9ff37b` · 2026-11-24 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2125371062880022536
-5. **Google DeepMind：RT @sundarpichai: Neon set a new Day-1 usage record on our paid APIs and @Antigravity tokens/day are ⬆️ 82% since Argon launched (only) 6 w…**
-   - `article` · `user-x-googledeepmind-27855323b0522eb4` · 2026-11-24 · 科技产业
-   - https://x.com/GoogleDeepMind/status/2125328724380049900
+1. **Google DeepMind：Gemini Helium choreographed a live holiday dance with four tiny bots. Using the new Human-Robot Interaction plugin in Google @Antigravity, you can tur**
+   - `article` · `user-x-googledeepmind-c16f132419486df1` · 2026-12-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2136144985380864079
+2. **Google DeepMind：@antigravity Find out more ↓ https://t.co/QAJyiwrtgf**
+   - `article` · `user-x-googledeepmind-54075b24678374d3` · 2026-12-24 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2136146048070357460
+3. **Google DeepMind：In genomics, connecting AlphaGenome Atlas - a map of 9 billion possible single-letter DNA changes - with Antigravity enabled scientists to prioritize**
+   - `article` · `user-x-googledeepmind-e3b7db34c8a49b11` · 2026-12-23 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2135813364668571932
+4. **Google DeepMind：In 2026, we made @Antigravity more useful for everyday research: helping teams analyze papers, decode chemical data, design potential new medicines, a**
+   - `article` · `user-x-googledeepmind-b3f89cad850726aa` · 2026-12-23 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2135813347052536029
+5. **Google DeepMind：Antigravity also helped biologists scan millions of uncharacterized proteins to spot promising antimicrobial candidates for lab testing drug-resistant**
+   - `article` · `user-x-googledeepmind-9c21a6702ed6ea71` · 2026-12-23 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2135813361484836907
+
+## Google DeepMind
+
+`sourceId=x-deepmind` · 还需审核 `20` 条 · `sampleDigest=333e1b580d7d1a31`
+
+1. **Google DeepMind：Our mass spectrometry tools help scientists identify mystery molecules - including narrowing down chemical "dark matter". On benchmark tests, these to**
+   - `article` · `x-deepmind-e1ae8f3b18f55c28` · 2026-12-23 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2135813354090533096
+2. **Google DeepMind：Here's how teams compressed days of molecule analysis and synthesis planning into a single one-hour interactive session → https://t.co/Ihou4xHdBm http**
+   - `article` · `x-deepmind-75fa49a8c25055fe` · 2026-12-23 · 科技产业
+   - https://x.com/GoogleDeepMind/status/2135813358008054102
 
 ## Google 官方动态
 
@@ -916,119 +1382,62 @@
 
 ## Google 官方动态
 
-`sourceId=official-user-google` · 还需审核 `20` 条 · `sampleDigest=322abb8550ce640f`
+`sourceId=official-user-google` · 还需审核 `20` 条 · `sampleDigest=7f5249f68ce29d5c`
 
-1. **La collaboration est une priorité pour Google Suisse**
-   - `article` · `official-user-google-d20330bce6b3816e` · 2025-03-07 · Google
-   - https://about.google/intl/fr_ch/around-the-globe/local-info/stories/antlanger-winter
-2. **ADC Zürich: Gemeinsam für inklusive Technologie**
-   - `article` · `official-google-d1e2d79dc3b21290` · 2025-03-07 · Google
-   - https://about.google/intl/ALL_ch/around-the-globe/local-info/stories/adc-google-schweiz
-3. **ADC Zurigo: insieme per una tecnologia inclusiva**
-   - `article` · `official-google-82d35e92b5f72c01` · 2025-03-07 · Google
-   - https://about.google/intl/it_ch/around-the-globe/local-info/stories/adc-google-schweiz
-4. **ADC de Zurich : Ensemble pour une technologie inclusive**
-   - `article` · `official-google-7c6c827b5182465b` · 2025-03-04 · Google
-   - https://about.google/intl/fr_ch/around-the-globe/local-info/stories/adc-google-schweiz
-5. **An update on the News Media Bargaining Code**
-   - `article` · `official-google-b2aa843eb29a2ca1` · 2025-02-24 · Google
-   - https://about.google/intl/ALL_au/around-the-globe/local-info/stories/an-open-letter
+当前没有可追溯的精确匹配记录。
 
 ## Google 官方网站
 
 `sourceId=user-source-source-auto-google` · 还需审核 `20` 条 · `sampleDigest=2cc5544e3a0e4709`
 
 1. **About Google: History, office locations, commitments, initiatives**
-   - `article` · `user-source-source-auto-google-f0e3190df8f439ee` · 2026-11-30 · Google
+   - `article` · `user-source-source-auto-google-f0e3190df8f439ee` · 2026-12-30 · Google
    - https://about.google/company-info
 2. **About Google: Our products, technology and company information**
-   - `article` · `user-source-source-auto-google-7e99a79b47dab9fe` · 2026-11-30 · Google
+   - `article` · `user-source-source-auto-google-7e99a79b47dab9fe` · 2026-12-30 · Google
    - https://about.google/
 
 ## Groq 官方动态
 
-`sourceId=official-groq` · 还需审核 `20` 条 · `sampleDigest=cba6fb32c971d9cb`
+`sourceId=official-groq` · 还需审核 `20` 条 · `sampleDigest=dd6f39a703e9c106`
 
-1. **Meta's Muse Spark open-weight release is now in limited preview on GroqCloud**
-   - `article` · `official-groq-28190cbcfc36a505` · 2026-10-15 · Groq
-   - https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud
-2. **Groq among the first to bring NVIDIA Groq 3 LPX and Vera Rubin NVL72 to market**
-   - `article` · `official-groq-cac40f498bb1fa5b` · 2026-08-24 · Groq
-   - https://groq.com/blog/groq-among-the-first-to-bring-nvidia-groq-3-lpx-and-vera-rubin-nvl72-to-market
-3. **Groq closes $350 million Series A, building the world's leading AI inference cloud**
-   - `article` · `official-groq-c02f2ac04f9320df` · 2026-08-17 · Groq
-   - https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud
-4. **Groq becomes an NVIDIA Cloud Partner**
-   - `article` · `official-groq-93d89086e538e1ab` · 2026-08-12 · Groq
-   - https://groq.com/newsroom/groq-becomes-an-nvidia-cloud-partner
+当前没有可追溯的精确匹配记录。
 
 ## Harvey 官方动态
 
-`sourceId=official-harvey` · 还需审核 `20` 条 · `sampleDigest=ac38960a7997afa5`
+`sourceId=official-harvey` · 还需审核 `20` 条 · `sampleDigest=ed3a2d556bc66075`
 
-1. **Pushing the US Open-Weight Frontier**
-   - `article` · `official-harvey-8e3cded60daf5cec` · 2026-11-24 · Harvey
-   - https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models
-2. **How We Built Agentic Retrieval for Patent Research**
-   - `article` · `official-harvey-23d3ae4eddc9784b` · 2026-11-19 · Harvey
-   - https://www.harvey.ai/blog/how-we-built-agentic-retrieval-for-patent-research
-3. **Building Ethical Wall Enforcement Into Harvey**
-   - `article` · `official-harvey-426811f4e7d9439f` · 2026-11-13 · Harvey
-   - https://www.harvey.ai/blog/building-ethical-wall-enforcement-into-harvey
-4. **Product Announcements From Harvey FORUM Chicago**
-   - `article` · `official-harvey-67c22774a4fb7c4c` · 2026-11-05 · Harvey
-   - https://www.harvey.ai/blog/forum-chicago-product-announcements
+当前没有可追溯的精确匹配记录。
 
 ## Helion Energy 官方动态
 
-`sourceId=official-helion` · 还需审核 `20` 条 · `sampleDigest=0b63326de6cb5811`
+`sourceId=official-helion` · 还需审核 `20` 条 · `sampleDigest=64e5de77c10502b2`
 
-1. **Inside Helion's capacitor manufacturing line**
-   - `article` · `official-helion-b84aeea40930fae1` · 2026-10-16 · Helion Energy
-   - https://www.helionenergy.com/blog/inside-helions-capacitor-manufacturing-line
-2. **Building the foundations for fusion at scale**
-   - `article` · `official-helion-0a139255a7eb88ec` · 2026-09-29 · Helion Energy
-   - https://www.helionenergy.com/blog/building-the-foundations-for-fusion-at-scale
-3. **Does fusion produce radiation?**
-   - `article` · `official-helion-df2f06440fad1829` · 2026-09-04 · Helion Energy
-   - https://www.helionenergy.com/blog/does-fusion-produce-radiation
-4. **From code to compression: How simulation accelerates fusion engineering**
-   - `article` · `official-helion-0e1bb23b0449c518` · 2025-06-25 · Helion Energy
-   - https://www.helionenergy.com/blog/from-code-to-compression-how-simulation-accelerates-fusion-engineering
+当前没有可追溯的精确匹配记录。
 
 ## Horizon3 官方动态
 
-`sourceId=official-horizon3` · 还需审核 `20` 条 · `sampleDigest=83754975e3ab2191`
+`sourceId=official-horizon3` · 还需审核 `20` 条 · `sampleDigest=73ffa31fcd8b14a8`
 
-1. **10 Projects That Explain What Comes After ARTEX**
-   - `article` · `official-horizon3-81a666f51b74d848` · 2026-11-30 · Horizon3
-   - https://horizon3.ai/intelligence/blogs/what-comes-after-artex
-2. **The Architecture of Self-Defending Systems**
-   - `article` · `official-horizon3-e713982598c06359` · 2026-11-25 · Horizon3
-   - https://horizon3.ai/intelligence/blogs/architecture-of-self-defending-systemsm
-3. **Black Friday Change Freeze: When a Security Risk Justifies an Exception**
-   - `article` · `official-horizon3-411849dcce13039f` · 2026-11-25 · Horizon3
-   - https://horizon3.ai/intelligence/blogs/black-friday-change-freeze-security-exception
-4. **Horizon3 Announces Regional Expansion Across the UAE and Gulf**
-   - `article` · `official-horizon3-2e9b29cd3cf227f9` · 2026-11-19 · Horizon3
-   - https://horizon3.ai/news/press-release/horizon3-achieves-cmmc-level-2-certification
-5. **Horizon3 Announces Regional Expansion Across the UAE and Gulf**
-   - `article` · `official-horizon3-6174eb3aed3c2d5f` · 2026-11-18 · Horizon3
-   - https://horizon3.ai/news/press-release/horizon3-brings-autonomous-pentesting-to-defense-customers-through-il4-authorization
+当前没有可追溯的精确匹配记录。
+
+## Hugging Face 官方动态
+
+`sourceId=official-hugging-face` · 还需审核 `20` 条 · `sampleDigest=9168750e49a84bb8`
+
+当前没有可追溯的精确匹配记录。
+
+## HUIXI-AI / RhinoForge
+
+`sourceId=prelisting-direct-huixirhinoforge` · 还需审核 `20` 条 · `sampleDigest=d3410170df6b8582`
+
+当前没有可追溯的精确匹配记录。
 
 ## Intuitive Surgical 官方动态
 
-`sourceId=official-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=0abca96755e4810f`
+`sourceId=official-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=93450e50494fae18`
 
-1. **Intuitive Appoints Aaron Martin to its Board of Directors**
-   - `article` · `official-intuitive-surgical-acc0a16fc02e353d` · 2026-11-02 · Intuitive Surgical
-   - https://isrg.intuitive.com/news-releases/news-release-details/intuitive-appoints-aaron-martin-its-board-directors
-2. **Intuitive Announces Third Quarter Earnings**
-   - `article` · `official-intuitive-surgical-66fb103fb7a49ac8` · 2026-10-20 · Intuitive Surgical
-   - https://isrg.intuitive.com/news-releases/news-release-details/intuitive-announces-third-quarter-earnings-6
-3. **New meta-analysis shows statistically significant improvements in patient outcomes associated with da Vinci surgery versus laparoscopic and open surgery across 13 common benign conditions**
-   - `article` · `official-intuitive-surgical-f98aca3be43d0c7b` · 2026-09-08 · Intuitive Surgical
-   - https://isrg.intuitive.com/news-releases/news-release-details/new-meta-analysis-shows-statistically-significant-improvements
+当前没有可追溯的精确匹配记录。
 
 ## Intuitive Surgical 官方动态
 
@@ -1040,70 +1449,37 @@
 
 `sourceId=user-source-source-auto-intuitive-surgical` · 还需审核 `20` 条 · `sampleDigest=8fc8c461785181ec`
 
-1. **Intuitive Surgical**
-   - `article` · `user-source-source-auto-intuitive-surgical-f56a7203359c0368` · 2026-12-01 · Intuitive Surgical
+1. **Intuitive | ISRG for Investors**
+   - `article` · `user-source-source-auto-intuitive-surgical-f56a7203359c0368` · 2026-12-24 · Intuitive Surgical
    - https://isrg.intuitive.com/
 
 ## IonQ
 
-`sourceId=ionq` · 还需审核 `20` 条 · `sampleDigest=85c62de8ac4546ab`
+`sourceId=ionq` · 还需审核 `20` 条 · `sampleDigest=ba3a47ae93a7b70d`
 
-1. **IonQ & Carahsoft Partner to Expand Public Sector Quantum**
-   - `article` · `ionq-4ea3dae71e073638` · 2026-11-09 · IonQ
-   - https://ionq.com/news/ionq-and-carahsoft-partner-to-bring-quantum-solutions-to-public-sector
-2. **IonQ Q3 Revenue, GAAP EPS and Adjusted EPS All Exceed Consensus Estimates**
-   - `article` · `ionq-e1e6011595d40634` · 2026-11-05 · IonQ
-   - https://ionq.com/news/ionq-announces-record-3q26-revenues-and-raises-fy2026-guidance-to-505---515-million-as-backlog-grows-to-1-2-billion
-3. **IonQ Pledges Quantum & Satellite Tech to the Commonwealth**
-   - `article` · `ionq-fa71c1bcd9dbd671` · 2026-11-04 · IonQ
-   - https://ionq.com/news/ionq-announces-three-commonwealth-wide-commitments-at-chogm-2026-extending-quantum-capabilities-to-developing-member-states
-4. **IonQ & QuantumCT Partner to Expand Quantum Computing in CT**
-   - `article` · `ionq-56288a8e39afaaa3` · 2026-11-04 · IonQ
-   - https://ionq.com/news/ionq-announces-partnership-with-quantumct-to-expand-quantum-computing-access
-5. **IonQ Acquires Elisity: Uniting Zero Trust & Quantum Security**
-   - `article` · `ionq-519ae224bee2131e` · 2026-11-04 · IonQ
-   - https://ionq.com/news/ionq-completes-acquisition-of-elisity-extending-quantum-security-for-enterprises-and-government
-6. **IonQ Secures $7.5M AFRL Award for Quantum Network Expansion**
-   - `article` · `ionq-8b420aec2ba8afa1` · 2026-10-27 · IonQ
-   - https://ionq.com/news/ionq-awarded-7-5-million-follow-on-funding-from-afrl-to-advance-full-stack-quantum-networking
+当前没有可追溯的精确匹配记录。
 
 ## IonQ 官方动态
 
-`sourceId=official-ionq` · 还需审核 `20` 条 · `sampleDigest=da8991d1b950d9c1`
+`sourceId=official-ionq` · 还需审核 `20` 条 · `sampleDigest=85ba6807c3d6b20b`
 
-1. **IonQ | IonQ Introduces Federal Advisory Board**
-   - `article` · `ionq-b1cfd88af1bbe2a4` · 2026-11-17 · IonQ
-   - https://ionq.com/news/meet-the-ionq-federal-advisory-board
-2. **IonQ | IonQ & IDEMIA Validate QKD for Critical Communications**
-   - `article` · `ionq-6565d60782180be9` · 2026-11-17 · IonQ
-   - https://ionq.com/news/idemia-secure-transactions-and-ionq-validate-quantum-key-distribution-interoperability-for-critical-communications
-3. **IonQ | IonQ Names Gary Merrill CFO and Thomas Austin CAO**
-   - `article` · `ionq-86fa8920df07dc24` · 2026-11-13 · IonQ
-   - https://ionq.com/news/ionq-announces-executive-leadership-evolution
-4. **IonQ | IonQ Positioned as Market Shaper in Gartner Quantum Report**
-   - `article` · `ionq-cacbbd690daa02de` · 2026-11-10 · IonQ
-   - https://ionq.com/news/ionq-positioned-as-a-market-shaper-in-inaugural-gartner-r-emerging-market-quadrant-for-quantum-computing---established-vendors
+当前没有可追溯的精确匹配记录。
 
 ## Joby Aviation 官方动态
 
-`sourceId=official-joby` · 还需审核 `20` 条 · `sampleDigest=2549be01b58b2c74`
+`sourceId=official-joby` · 还需审核 `20` 条 · `sampleDigest=4e6e192b4b00e054`
 
-1. **Joby Expands Autonomous Flight Contracts with U.S. Air Force to Nearly $37 Million Following Record Coast-to-Coast Tour**
-   - `article` · `official-joby-ca8f1f6b4ca00720` · 2026-11-04 · Joby Aviation
-   - https://www.jobyaviation.com/news/joby-expands-autonomous-flight-contracts-with-us-air-force-to-nearly-37-million-following-record-coast-to-coast-tour
-2. **Joby Brings Its Vertical Takeoff and Landing Air Taxi to Florida**
-   - `article` · `official-joby-44d08b5bb610cf22` · 2026-10-30 · Joby Aviation
-   - https://www.jobyaviation.com/news/joby-brings-its-vertical-takeoff-and-landing-air-taxi-to-florida
-3. **Joby Aviation to Report Third Quarter 2026 Financial Results**
-   - `article` · `official-joby-506250a8381776a5` · 2026-10-15 · Joby Aviation
-   - https://www.jobyaviation.com/news/joby-aviation-to-report-third-quarter-2026-financial-results
-4. **2025 Impact Report**
-   - `article` · `official-joby-763c2609335e97f0` · 2026-07-16 · Joby Aviation
-   - https://www.jobyaviation.com/news/2025-impact-report
+当前没有可追溯的精确匹配记录。
 
 ## Kleiner Perkins · 核心团队页
 
 `sourceId=user-source-source-auto-institution-team-kleiner-perkins` · 还需审核 `20` 条 · `sampleDigest=f7fee307e61af721`
+
+当前没有可追溯的精确匹配记录。
+
+## Kleiner Perkins · 核心团队页
+
+`sourceId=user-source-source-auto-institution-team-kleiner-perkins-2` · 还需审核 `20` 条 · `sampleDigest=da7555d2eabf985a`
 
 当前没有可追溯的精确匹配记录。
 
@@ -1115,11 +1491,9 @@
 
 ## Lazada 官方网站
 
-`sourceId=user-source-source-auto-lazada` · 还需审核 `20` 条 · `sampleDigest=1a04dbf8f639caa6`
+`sourceId=user-source-source-auto-lazada` · 还需审核 `20` 条 · `sampleDigest=a6f8710377754f07`
 
-1. **Lazada**
-   - `article` · `user-source-source-auto-lazada-59aacdb89e87f12d` · 2026-11-30 · Lazada
-   - https://www.lazada.com/
+当前没有可追溯的精确匹配记录。
 
 ## Lightspeed Venture Partners · 核心团队页
 
@@ -1129,11 +1503,9 @@
 
 ## Manifold Bio 官方动态
 
-`sourceId=official-manifold-bio` · 还需审核 `20` 条 · `sampleDigest=966ef5f3a286c540`
+`sourceId=official-manifold-bio` · 还需审核 `20` 条 · `sampleDigest=3c62ba681d1f5e65`
 
-1. **mBER-2: Scaling AI Protein Design to Learn from Living Systems | Manifold Bio News**
-   - `article` · `official-manifold-bio-5d9002509349cf43` · 2026-09-22 · Manifold Bio
-   - https://www.manifold.bio/news/mber-2-scaling-ai-protein-design-to-learn-from-living-systems
+当前没有可追溯的精确匹配记录。
 
 ## MiniMax
 
@@ -1143,60 +1515,26 @@
 
 ## MiniMax 官方动态
 
-`sourceId=official-minimax` · 还需审核 `20` 条 · `sampleDigest=2c6f1b086ea0ee14`
+`sourceId=official-minimax` · 还需审核 `20` 条 · `sampleDigest=70c1dd24e6287dda`
 
-1. **MiniMax H3-Image 开源：让 4K 图像生成进入 10 秒时代 - MiniMax Research**
-   - `article` · `official-minimax-d493ddc6fdca063c` · 2026-11-10 · MiniMax
-   - https://www.minimax.cn/blog/minimax-h3-image
-2. **MiniMax M3.1 Flash：重新定义 Agent 的性能与成本 - MiniMax Research**
-   - `article` · `official-minimax-52a6db02c82060ba` · 2026-10-19 · MiniMax
-   - https://www.minimax.cn/blog/minimax-m31f
-3. **MiniMax H3：打破任务和模态的边界 - MiniMax Research**
-   - `article` · `official-minimax-bf3f86e380518ac9` · 2026-07-31 · MiniMax
-   - https://www.minimax.cn/blog/minimax-h3
-4. **MiniMax Speech 2.8：赋予 AI 语音“人的温度”**
-   - `article` · `official-minimax-ce4ac1c477b0fc5b` · 2026-01-23 · MiniMax
-   - https://www.minimax.cn/news/minimax-speech-28
+当前没有可追溯的精确匹配记录。
 
 ## Mobileye 官方动态
 
-`sourceId=official-mobileye` · 还需审核 `20` 条 · `sampleDigest=666c7798b92461ac`
+`sourceId=official-mobileye` · 还需审核 `20` 条 · `sampleDigest=7c09e66fc7b197ee`
 
-1. **Mobileye named Frost & Sullivan 2026 company of the year in global passenger vehicle ADAS industry | Mobileye News**
-   - `article` · `official-mobileye-4f5f026f3eea2500` · 2026-06-01 · Mobileye
-   - https://www.mobileye.com/news/mobileye-named-frost-sullivan-2026-company-of-the-year-in-global-passenger-vehicle-adas-industry
-2. **Mobileye announces CES 2026 press conference | Mobileye News**
-   - `article` · `official-mobileye-f90239bdb4a21272` · 2025-12-18 · Mobileye
-   - https://www.mobileye.com/news/mobileye-announces-ces-2026-press-conference
-3. **Mobileye ジャパンモビリティショー2025 メディアキット | Mobileye Press Kit**
-   - `article` · `official-mobileye-239f8ff7edb57011` · 2025-10-28 · Mobileye
-   - https://www.mobileye.com/press-kit/mobileye-at-jms-2025
-4. **Mobileye Press Kit Deutschland | Mobileye Press Kit**
-   - `article` · `official-mobileye-9656758c97579e3b` · 2025-02-09 · Mobileye
-   - https://www.mobileye.com/press-kit/mobileye-de
+当前没有可追溯的精确匹配记录。
 
 ## Modular 官方动态
 
-`sourceId=official-modular` · 还需审核 `20` 条 · `sampleDigest=65d7d6788608d346`
+`sourceId=official-modular` · 还需审核 `20` 条 · `sampleDigest=064d7b04b7c408ac`
 
-1. **Modular: Reintroducing MAX’s Module**
-   - `article` · `official-modular-269a34576bbe2312` · 2026-11-21 · Modular
-   - https://www.modular.com/blog/reintroducing-max-module
-2. **Modular: Modular at LLVM Developers' Meeting 2026**
-   - `article` · `official-modular-1c7ee8dcc1394d5b` · 2026-11-21 · Modular
-   - https://www.modular.com/blog/modular-llvm-dev-meeting-2026
-3. **Modular: LLVM Dev Meeting 2026: Durable Infrastructure in the Agentic Era**
-   - `article` · `official-modular-38c66d4e1a1dfbc6` · 2026-11-12 · Modular
-   - https://www.modular.com/blog/llvm-dev-meeting-2026-durable-infrastructure-in-the-agentic-era
-4. **Modular: MAX is now source available and open to everyone**
-   - `article` · `official-modular-b723b45de297f4ab` · 2026-10-22 · Modular
-   - https://www.modular.com/blog/max-license
-5. **Modular: Mojo🔥 is now open source!**
-   - `article` · `official-modular-2d0194a0df57864b` · 2026-08-18 · Modular
-   - https://modular.com/blog/mojo-open-source
-6. **Modular: Modular 26.5: Mojo 1.0 is here!**
-   - `article` · `official-modular-d90b2d52a09c655a` · 2026-08-11 · Modular
-   - https://www.modular.com/blog/modular-26-5-mojo-1-0-is-here
+1. **Modular: Modular Community Grant Program: Floki, an HTTP Client in Mojo**
+   - `article` · `official-modular-1527b8466d403e5f` · 2026-12-30 · Modular
+   - https://www.modular.com/blog/modular-community-grant-program-floki-an-http-client-in-mojo
+2. **Modular: Mojo Language Design: The Case for enum and union**
+   - `article` · `official-modular-ce6fd51f9d1625f2` · 2026-12-28 · Modular
+   - https://www.modular.com/blog/mojo-language-design-the-case-for-enum-and-union
 
 ## OLIX 官方动态
 
@@ -1206,63 +1544,38 @@
 
 ## Omilia 官方动态
 
-`sourceId=official-omilia` · 还需审核 `20` 条 · `sampleDigest=a5424a8a907326cf`
+`sourceId=official-omilia` · 还需审核 `20` 条 · `sampleDigest=bf2715f68601393b`
 
-1. **From Know-Your-Customer to Know-Their-Agent**
-   - `article` · `official-omilia-c3690b41d4e286da` · 2026-10-15 · Omilia
-   - https://omilia.com/resources/blog/from-know-your-customer-to-know-their-agent
-2. **IDC MarketScape 2026 | Vendor Assessment Report**
-   - `article` · `official-omilia-ee16b1d3c30bc5c2` · 2026-09-25 · Omilia
-   - https://omilia.com/resources/analyst-reports/leader-in-idc-marketscape-worldwide-conversational-intelligence-analytics-software-2026
-3. **Gartner Recognizes Omilia in 2026 Magic Quadrant Report**
-   - `article` · `official-omilia-0070718ece7b48af` · 2026-07-10 · Omilia
-   - https://omilia.com/resources/analyst-reports/omilia-visionary-gartner-mq-2026
-4. **How Nissan is Driving Smarter, Scalable Self-Service**
-   - `article` · `official-omilia-934cc4aba034086a` · 2025-12-10 · Omilia
-   - https://omilia.com/resources/customer-presentations/how-nissan-is-driving-smarter-scalable-self-service
-5. **2024 Gartner® Peer Insights Voice of the Customer Report**
-   - `article` · `official-omilia-bab61c846d891741` · 2024-12-06 · Omilia
-   - https://omilia.com/resources/news/2024-gartner-peer-insights-voice-of-the-customer-report-for-enterprise-conversational-ai-platforms
-6. **Conversational AI ROI Calculator**
-   - `article` · `official-omilia-a6204a9a5981bf31` · 2024-08-21 · Omilia
-   - https://omilia.com/roi-calculator
+当前没有可追溯的精确匹配记录。
 
 ## OpenAI
 
-`sourceId=openai` · 还需审核 `20` 条 · `sampleDigest=c1920119b7cdfc54`
+`sourceId=openai` · 还需审核 `20` 条 · `sampleDigest=7d3194f79e645c42`
 
-1. **GPT-6 models demonstrate intrinsic protein-design capabilities**
-   - `article` · `openai-ac2f786b30f6d457` · 2026-11-24 · OpenAI
-   - https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities
-2. **Searching for distant planets with Astra**
-   - `article` · `openai-7758c04a629331bf` · 2026-11-24 · OpenAI
-   - https://openai.com/index/searching-for-distant-planets-with-astra
-3. **How OpenAI’s Performance Factory keeps ChatGPT fast**
-   - `article` · `openai-9342dbf934e428aa` · 2026-11-18 · OpenAI
-   - https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast
-4. **OpenAI and Cisco introduce Shirudo**
-   - `article` · `openai-b0689cf87ab570a4` · 2026-11-06 · OpenAI
-   - https://openai.com/index/introducing-shirudo
+当前没有可追溯的精确匹配记录。
 
 ## OpenAI
 
-`sourceId=x-openai` · 还需审核 `20` 条 · `sampleDigest=5b79446628f89c38`
+`sourceId=user-x-openai` · 还需审核 `20` 条 · `sampleDigest=f44a672df2bfd66d`
 
-1. **OpenAI：For ordinary days that feel like a movie. Make a Day Do Anything with ChatGPT. https://t.co/YBMlfbNaOb**
-   - `article` · `x-openai-a8fb41ffffe430f4` · 2026-11-25 · OpenAI
-   - https://x.com/OpenAI/status/2125635627341561995
-2. **OpenAI：We tested that control at scales ranging from a single bond between two atoms to a protein’s overall shape. For GPT-6.2, a prompt could identify which**
-   - `article` · `x-openai-9d362a4c809d4569` · 2026-11-24 · OpenAI
-   - https://x.com/OpenAI/status/2125334389387366627
-3. **OpenAI：This is a proof of concept. Next, we want to test whether these proteins do something useful after attaching, tackle harder targets, and extend the wo**
-   - `article` · `x-openai-9919984467d55dcd` · 2026-11-24 · OpenAI
-   - https://x.com/OpenAI/status/2125334394491801883
-4. **OpenAI：With our research partner Onava, we also tested two parts of protein design in the lab. GPT-6.2 designed the protein shapes. Specialized models filled**
-   - `article` · `x-openai-81a6f5f97611807f` · 2026-11-24 · OpenAI
-   - https://x.com/OpenAI/status/2125334391195070471
-5. **OpenAI：In a separate experiment, GPT-6.2 designed new sequences for three shapes it had previously designed. 14 of 107 proteins made with the new sequences s**
-   - `article` · `x-openai-5e3e468edcf8b470` · 2026-11-24 · OpenAI
-   - https://x.com/OpenAI/status/2125334392814051724
+1. **OpenAI：GPT-Ada can use code to simulate how objects move and interact, even as they break apart. As this space station tumbles through Jupiter’s clouds, watc**
+   - `article` · `user-x-openai-b09dfbf3f9918645` · 2026-12-23 · OpenAI
+   - https://x.com/OpenAI/status/2135793171737215448
+2. **OpenAI：There may be a few seconds of your film you’d happily spend a month on. Those few seconds may be why you wanted to make it. We want artists to be able**
+   - `article` · `user-x-openai-6f41e3248bd10905` · 2026-12-23 · OpenAI
+   - https://x.com/OpenAI/status/2135793251282260248
+3. **OpenAI：GPT-Ada helps artists build scenes using professional 3D tools, giving artists control over everything from the path a camera takes through a scene to**
+   - `article` · `user-x-openai-3acd7d66884d70e2` · 2026-12-23 · OpenAI
+   - https://x.com/OpenAI/status/2135793213541896601
+4. **OpenAI：Reasoning meets sound. GPT-Ada can match sound effects to the action on screen, down to the timing and physics of each movement. Artists can use promp**
+   - `article` · `user-x-openai-141fc30aa7ba0995` · 2026-12-23 · OpenAI
+   - https://x.com/OpenAI/status/2135793133971792120
+
+## OpenAI
+
+`sourceId=x-openai` · 还需审核 `20` 条 · `sampleDigest=b5b8b9c23c573948`
+
+当前没有可追溯的精确匹配记录。
 
 ## OpenAI 官方动态
 
@@ -1272,56 +1585,9 @@
 
 ## OpenAI 官方新闻
 
-`sourceId=openai-newsroom` · 还需审核 `20` 条 · `sampleDigest=5afe27ec4b91f224`
+`sourceId=openai-newsroom` · 还需审核 `20` 条 · `sampleDigest=253c98b450b27cca`
 
-1. **People must remain in control of the future**
-   - `article` · `openai-ed36a6f663ddfbb0` · 2026-11-30 · OpenAI
-   - https://openai.com/index/people-must-remain-in-control-of-the-future
-2. **How iFood scales coding agents across 15,000 repositories**
-   - `article` · `openai-newsroom-89a905d5eae9fa3e` · 2026-11-24 · OpenAI
-   - https://openai.com/business/customer-stories/ifood
-3. **Richpanel helps companies automate 50% of support in 30 days**
-   - `article` · `openai-newsroom-1259b534687dd8b3` · 2026-11-23 · OpenAI
-   - https://openai.com/business/customer-stories/richpanel-ai-customer-support
-4. **Connected intelligence for in-house legal**
-   - `article` · `openai-newsroom-10878202550bbbf9` · 2026-11-23 · OpenAI
-   - https://openai.com/business/learn/connected-intelligence-for-in-house-legal
-5. **Perplexity and Intelligence**
-   - `article` · `openai-1a10f1676d46fc01` · 2026-11-22 · OpenAI
-   - https://openai.com/index/perplexity-and-intelligence
-6. **Can AI help scientists identify promising drug candidates?**
-   - `article` · `openai-c1a2af93db54bfcf` · 2026-11-20 · OpenAI
-   - https://openai.com/index/introducing-medchembench
-7. **Managing frontier AI risk: From training to deployment**
-   - `article` · `openai-newsroom-99be0c0a7e074380` · 2026-11-18 · OpenAI
-   - https://openai.com/index/managing-frontier-ai-risk
-8. **Advancing chip design with OpenAI models**
-   - `article` · `openai-newsroom-68ddb817fe4001c0` · 2026-11-18 · OpenAI
-   - https://openai.com/index/advancing-chip-design-with-our-models
-9. **Research acceleration: The jagged frontier**
-   - `article` · `openai-58da586369f33999` · 2026-11-18 · OpenAI
-   - https://openai.com/index/research-acceleration-jagged-frontier
-10. **The Silent Consensus**
-   - `article` · `openai-184d931227f2504d` · 2026-11-18 · OpenAI
-   - https://openai.com/index/the-silent-consensus
-11. **Introducing GPT-6.2 Astra and Sol**
-   - `article` · `openai-newsroom-8f6af8c44a4a1bfb` · 2026-11-17 · OpenAI
-   - https://openai.com/index/introducing-gpt-6-2-astra-sol
-12. **Introducing OpenAI for Chile**
-   - `article` · `openai-newsroom-3b3be741a87f5e21` · 2026-11-17 · OpenAI
-   - https://openai.com/index/introducing-openai-for-chile
-13. **Introducing ChatGPT for Sales**
-   - `article` · `openai-newsroom-3047d7657748ea76` · 2026-11-17 · OpenAI
-   - https://openai.com/index/introducing-chatgpt-for-sales
-14. **Strengthening NATO and allied cyber defenses with AI**
-   - `article` · `openai-newsroom-0e7f690aa4ff229b` · 2026-11-17 · OpenAI
-   - https://openai.com/index/strengthening-nato-allied-cyber-defences-ai
-15. **LVMH’s Media Division announces strategic partnership with OpenAI**
-   - `article` · `openai-newsroom-ff7833693fa2a067` · 2026-11-16 · OpenAI
-   - https://openai.com/index/lvmh-media-division-partnership
-16. **Broadening access to AI for scientists**
-   - `article` · `openai-newsroom-2d7a5d6b20fff3cd` · 2026-11-16 · OpenAI
-   - https://openai.com/index/expanding-chatgpt-for-academic-researchers
+当前没有可追溯的精确匹配记录。
 
 ## Perplexity 官方动态
 
@@ -1331,346 +1597,38 @@
 
 ## Pony.ai Investor Relations
 
-`sourceId=pony-ai` · 还需审核 `20` 条 · `sampleDigest=dbedf91ebb7f846a`
+`sourceId=pony-ai` · 还需审核 `20` 条 · `sampleDigest=2bbbb82ed3434710`
 
-1. **Pony AI Inc. Reports Third Quarter 2026 Financial Results: Total Revenues Up 75.2% YoY to US$44.6 million with Robotaxi Services Revenues Growing by 165.4% YoY**
-   - `article` · `pony-ai-ac3688f16cd0244a` · 2026-11-17 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total
-2. **PONY AI Inc. and Toyota Launch Fully Driverless Commercial Services with Gen-7 bZ4X Robotaxi**
-   - `article` · `pony-ai-d84f3366cac4dbd1` · 2026-11-16 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-toyota-launch-fully-driverless-commercial
-3. **PONY AI Inc. and inDrive Announce Collaboration to Explore Autonomous Mobility in Kazakhstan Built on NVIDIA Hyperion**
-   - `article` · `pony-ai-d69db3f93cb8863c` · 2026-10-22 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-indrive-announce-collaboration-explore
-4. **PONY AI Inc. to Report Third Quarter 2026 Financial Results on November 18, 2026**
-   - `article` · `pony-ai-673cbd0a12560f80` · 2026-10-20 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-report-third-quarter-2026-financial-results-november
-5. **PONY AI Inc. Unveils New Gen-4 Robotruck in Collaboration with GAC Commercial Vehicle**
-   - `article` · `pony-ai-f80f5ffae796c820` · 2026-09-14 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-unveils-new-gen-4-robotruck-collaboration-gac
-6. **PONY AI Inc. and Verne Kick Off Fully Driverless Robotaxi Test Rides in Zagreb**
-   - `article` · `pony-ai-f0c32afdf3619f8c` · 2026-09-10 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-and-verne-kick-fully-driverless-robotaxi-test-rides
-7. **PONY AI Inc. Highlights Progress of Doha Robotaxi Commercial Operations at AEMOB Forum**
-   - `article` · `pony-ai-fff6eb1d708505d6` · 2026-09-08 · 小马智行
-   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-highlights-progress-doha-robotaxi-commercial
-
-## PR Newswire Consumer Technology
-
-`sourceId=prnewswire-tech` · 还需审核 `20` 条 · `sampleDigest=130586a184a12d29`
-
-1. **Legal AI Software Market worth $21.43 billion by 2031 - Report by MarketsandMarkets™**
-   - `article` · `prnewswire-tech-c3bcd9cf1ea297ff` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/legal-ai-software-market-worth-21-43-billion-by-2031--report-by-marketsandmarkets-302953554.html
-2. **"These Walls Can Talk": Strax Networks Unveils Patented AI-Powered Technology at Washington's Iconic Willard Hotel**
-   - `article` · `prnewswire-tech-4edf71a0d50b7584` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/these-walls-can-talk-strax-networks-unveils-patented-ai-powered-technology-at-washingtons-iconic-willard-hotel-302953996.html
-3. **Health and life sciences in 2027: AI gets to work as accountability sets the pace**
-   - `article` · `prnewswire-tech-4aa7c24a10a260bc` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/health-and-life-sciences-in-2027-ai-gets-to-work-as-accountability-sets-the-pace-302952942.html
-4. **2027 AFP FP&A Forum to Deliver Hands-On AI Learning for Finance Professionals**
-   - `article` · `prnewswire-tech-4a9bc8d24ac8e4fb` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/2027-afp-fpa-forum-to-deliver-hands-on-ai-learning-for-finance-professionals-302949969.html
-5. **Jones Walker Unveils 2026 AI and Cybersecurity Survey Highlighting AI Governance Gap in the Construction Industry**
-   - `article` · `prnewswire-tech-11856039eb1dc3ba` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/jones-walker-unveils-2026-ai-and-cybersecurity-survey-highlighting-ai-governance-gap-in-the-construction-industry-302954150.html
-6. **Automotive AI Market worth $60.43 billion by 2032 - Exclusive Report by MarketsandMarkets™**
-   - `article` · `prnewswire-tech-0b785db7837f9fdf` · 2026-12-01 · 科技产业
-   - https://www.prnewswire.com/news-releases/automotive-ai-market-worth-60-43-billion-by-2032---exclusive-report-by-marketsandmarkets-302953617.html
+1. **Pony AI Inc.'s PonyPilot Tops 2 Million Registered Users in China**
+   - `article` · `pony-ai-91c5e49b052a568a` · 2026-12-29 · 小马智行
+   - https://ir.pony.ai/news-releases/news-release-details/pony-ai-incs-ponypilot-tops-2-million-registered-users-china
 
 ## PsiQuantum 官方动态
 
-`sourceId=official-psiquantum` · 还需审核 `20` 条 · `sampleDigest=7b3da8f304a50308`
+`sourceId=official-psiquantum` · 还需审核 `20` 条 · `sampleDigest=1d15565e0315a550`
 
-1. **PsiQuantum and AMD Collaborate to Build the Computing Foundation for Utility-Scale Quantum Computing**
-   - `article` · `official-psiquantum-c5a9007449034f8f` · 2026-11-12 · PsiQuantum
-   - https://www.psiquantum.com/news-import/psiquantum-amd-partnership-future-of-computing
-2. **PsiQuantum Unveils Optical Circuit Switch Technology Built on Advanced, Low-Loss Silicon Photonics Platform**
-   - `article` · `official-psiquantum-1858db31aa988490` · 2026-10-28 · PsiQuantum
-   - https://www.psiquantum.com/news-import/psiquantum-unveils-optical-circuit-switch-technology-built-on-advanced-low-loss-silicon-photonics-platform
-3. **PsiQuantum Receives Conditional $150 Million Loan Commitment from the U.S. Department of War to Advance Domestic Quantum Computing**
-   - `article` · `official-psiquantum-5c37624fec866b1d` · 2026-10-08 · PsiQuantum
-   - https://www.psiquantum.com/news-import/psiquantum-receives-conditional-150-million-loan-commitment-from-the-us-department-of-war
-4. **PsiQuantum at IEEE Quantum Week 2026**
-   - `article` · `official-psiquantum-47acda46da768caa` · 2026-09-09 · PsiQuantum
-   - https://www.psiquantum.com/news-import/psiquantum-at-ieee-quantum-week-2026
+当前没有可追溯的精确匹配记录。
 
 ## Reach Capital 官方动态
 
-`sourceId=official-reach-capital` · 还需审核 `20` 条 · `sampleDigest=f66cc7cbebabac03`
+`sourceId=official-reach-capital` · 还需审核 `20` 条 · `sampleDigest=a9e150f095bd90d2`
 
-1. **The Reach Holiday Gift Guide 2026**
-   - `article` · `official-reach-capital-eed38eeb4748e44f` · 2026-11-19 · Reach Capital
-   - https://www.reachcapital.com/resources/news/the-reach-holiday-gift-guide-2026
-2. **AI Tutoring Benchmarks**
-   - `article` · `official-reach-capital-e4009a7d97c04359` · 2026-11-16 · Reach Capital
-   - https://www.reachcapital.com/resources/news/ai-tutoring-benchmarks
-3. **As AI Reshapes Work, What Happens to Health Benefits?**
-   - `article` · `official-reach-capital-17073e96000593f4` · 2026-11-16 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/ai-work-health-care-benefits
-4. **AI Tutors Can Teach. Who Will Learn?**
-   - `article` · `official-reach-capital-8a4605b863fc7733` · 2026-11-09 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/ai-tutors-benchmarks
-5. **School Choice Has a Supply Problem. We Invested in KaiPod to Fix It.**
-   - `article` · `official-reach-capital-d08586f99b0adbc6` · 2026-11-02 · Reach Capital
-   - https://www.reachcapital.com/resources/news/microschool-kaipod-school-choice
-6. **How Reach Invests in Math, Wherever Learning Happens**
-   - `article` · `official-reach-capital-7974685bdb34a9df` · 2026-10-30 · Reach Capital
-   - https://www.reachcapital.com/resources/thought-leadership/how-reach-invests-in-math-wherever-learning-happens
+当前没有可追溯的精确匹配记录。
 
 ## Recursion Pharmaceuticals 官方动态
 
-`sourceId=official-recursion` · 还需审核 `20` 条 · `sampleDigest=24716ff8c6ee157a`
+`sourceId=official-recursion` · 还需审核 `20` 条 · `sampleDigest=840715263d0f33f5`
 
-1. **ADMET Predictions Get AI Boost, Federated Data Network Unites Pharma**
-   - `article` · `official-recursion-d45d876291d478c9` · 2026-02-25 · Recursion Pharmaceuticals
-   - https://recursion.com/news/admet-predictions-get-ai-boost-federated-data-network-unites-pharma
-2. **2025's Fiercest Women in Life Sciences**
-   - `article` · `official-recursion-ed0e5e2b6aaab21c` · 2025-11-17 · Recursion Pharmaceuticals
-   - https://recursion.com/news/2025s-fiercest-women-in-life-sciences
-3. **Accelerating AI Drug Discovery with Open Source Datasets**
-   - `article` · `official-recursion-69ae5ccefe62a81a` · 2025-05-28 · Recursion Pharmaceuticals
-   - https://recursion.com/news/accelerating-ai-drug-discovery-with-open-source-datasets
-4. **Active Learning on Synthons for Molecular Design (SALSA)**
-   - `article` · `official-recursion-861aed14ce78146e` · 2025-04-27 · Recursion Pharmaceuticals
-   - https://recursion.com/news/active-learning-on-synthons-for-molecular-design-salsa
+当前没有可追溯的精确匹配记录。
 
 ## Redwood Materials 官方动态
 
-`sourceId=official-redwood-materials` · 还需审核 `20` 条 · `sampleDigest=99f94b286b25962b`
+`sourceId=official-redwood-materials` · 还需审核 `20` 条 · `sampleDigest=6691563cdb3a737a`
 
-1. **How we’re using computer vision to recycle batteries at scale**
-   - `article` · `official-redwood-materials-d219f2bb95239923` · 2026-11-19 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/how-computer-vision-is-recycling-batteries-at-industrial-scale
-2. **Inside the Pack Manager: The power electronics behind Redwood's universal battery translator**
-   - `article` · `official-redwood-materials-305c7070e6a9d911` · 2026-11-04 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/inside-the-pack-manager-the-power-electronics-behind-redwood-s-universal-battery-translator
-3. **The Redwood Energy Ecosystem**
-   - `article` · `official-redwood-materials-18b125d82cea6c9f` · 2026-10-14 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/the-redwood-energy-ecosystem
-4. **2025: A defining year for Redwood**
-   - `article` · `official-redwood-materials-b7ed5c141929c00c` · 2025-12-29 · Redwood Materials
-   - https://www.redwoodmaterials.com/news/2025-a-defining-year-for-redwood
+当前没有可追溯的精确匹配记录。
 
 ## Relativity Space 官方动态
 
 `sourceId=official-relativity-space` · 还需审核 `20` 条 · `sampleDigest=29c381de752e380f`
-
-当前没有可追溯的精确匹配记录。
-
-## Rigetti Computing 官方动态
-
-`sourceId=official-rigetti` · 还需审核 `20` 条 · `sampleDigest=1bb80673d9fe1115`
-
-1. **Rigetti Computing Reports Third Quarter 2026 Financial Results | Rigetti & Co, LLC**
-   - `article` · `official-rigetti-d2edf1dce474cf5d` · 2026-11-10 · Rigetti Computing
-   - https://investors.rigetti.com/news-releases/news-release-details/rigetti-computing-reports-third-quarter-2026-financial-results
-2. **Rigetti Computing to Report Third Quarter 2026 Financial Results and Host Conference Call on November 10, 2026 | Rigetti & Co, LLC**
-   - `article` · `official-rigetti-b3be226bf3cf2b26` · 2026-10-27 · Rigetti Computing
-   - https://investors.rigetti.com/news-releases/news-release-details/rigetti-computing-report-third-quarter-2026-financial-results
-3. **Rigetti Signs Definitive Agreement for $100M with U.S. Government to Accelerate R&D for Superconducting Quantum Computing | Rigetti & Co, LLC**
-   - `article` · `official-rigetti-4c37cef1e84de925` · 2026-09-08 · Rigetti Computing
-   - https://investors.rigetti.com/news-releases/news-release-details/rigetti-signs-definitive-agreement-100m-us-government-accelerate
-
-## Rocket Lab Investor Relations
-
-`sourceId=rocket-lab` · 还需审核 `20` 条 · `sampleDigest=41da5b0826d3d798`
-
-1. **MISSION SUCCESS: Rocket Lab Launches 101st Electron Mission**
-   - `article` · `rocket-lab-131d96ad44577077` · 2026-11-26 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-101st-electron-mission
-2. **Rocket Lab Hits 100 Electron Launches, Fastest Commercial Rocket to Reach the Milestone**
-   - `article` · `rocket-lab-6c5c5de1d0e0f2f3` · 2026-11-14 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket
-3. **Rocket Lab To Launch Milestone 100th Electron Rocket This Week**
-   - `article` · `rocket-lab-3eb8926f790885a9` · 2026-11-12 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-launch-milestone-100th-electron-rocket-week
-4. **Twin Satellites Built by Rocket Lab for NASA's ESCAPADE Mission Complete Successful Trans-Mars Injection Burns, Setting Course for the Red Planet**
-   - `article` · `rocket-lab-1ee2a6aedf3284da` · 2026-11-10 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/twin-satellites-built-rocket-lab-nasas-escapade-mission-complete
-5. **Rocket Lab Announces Third Quarter 2026 Financial Results: Posts Record Revenue, $1.2 Billion or 52% Sequential Quarterly Backlog Growth, Positive GAAP Operating Cash Flow, and Guides to Record Revenue and Gross Margin E**
-   - `article` · `rocket-lab-fb59165a40cfab79` · 2026-11-09 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts
-6. **Rocket Lab Lands Over $515M in Neutron Launch Deals from Constellation Operators in Q3**
-   - `article` · `rocket-lab-347e0f0f6966258d` · 2026-11-09 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation
-7. **MISSION SUCCESS: Rocket Lab Launches 99th Electron Mission**
-   - `article` · `rocket-lab-7bede82cc47bd46d` · 2026-11-02 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-99th-electron-mission
-8. **MISSION SUCCESS: Rocket Lab Launches 98th Electron Mission**
-   - `article` · `rocket-lab-a411659bfb385606` · 2026-10-23 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/mission-success-rocket-lab-launches-98th-electron-mission
-9. **Rocket Lab Announces Date of Third Quarter 2026 Financial Results**
-   - `article` · `rocket-lab-b13532fa750b25ed` · 2026-10-20 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-date-third-quarter-2026-financial-results
-10. **Rocket Lab Provides Update on Neutron Development and Adjusts Target Launch Timing**
-   - `article` · `rocket-lab-c2ba859c6a8efc96` · 2026-10-14 · Rocket Lab
-   - https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts
-
-## Rocket Lab 官方动态
-
-`sourceId=official-rocket-lab` · 还需审核 `20` 条 · `sampleDigest=77724e934eaa73a4`
-
-当前没有可追溯的精确匹配记录。
-
-## SambaNova Systems 官方动态
-
-`sourceId=official-sambanova` · 还需审核 `20` 条 · `sampleDigest=625cf1bc38c5c508`
-
-1. **The Air-Cooled Token Factory: Intel GPU D-Series + SambaRack SN50**
-   - `article` · `official-sambanova-c89dc45838899805` · 2026-11-16 · SambaNova Systems
-   - https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50
-2. **SambaNova Completes First Close of $1B Financing at $11B Valuation**
-   - `article` · `official-sambanova-d25d5c85a408bf76` · 2026-07-08 · SambaNova Systems
-   - https://sambanova.ai/press/sambanova-completes-first-close-of-1b-financing-at-11b-valuation
-3. **The First Disaggregated Inference Demo for AI Agents Is Live**
-   - `article` · `official-sambanova-ccd1ef4e005b7d9f` · 2026-06-03 · SambaNova Systems
-   - https://sambanova.ai/blog/first-disaggregated-inference-demo-for-ai-agents-live
-4. **SambaNova and TEPCO Systems Partner to Deliver Energy-Efficient AI Infrastructure to Japan’s Power Sector**
-   - `article` · `official-sambanova-38ee4d6c68bd6885` · 2026-04-21 · SambaNova Systems
-   - https://sambanova.ai/press/sambanova-and-tepco-systems-partner-to-deliver-energy-efficient-ai-infrastructure-to-japans-power-sector
-
-## Scale AI
-
-`sourceId=scale-ai` · 还需审核 `20` 条 · `sampleDigest=59c5204e6b81208b`
-
-当前没有可追溯的精确匹配记录。
-
-## Scale AI 官方动态
-
-`sourceId=official-scale-ai` · 还需审核 `20` 条 · `sampleDigest=8c779a20b6ea6a27`
-
-1. **Scale CFO**
-   - `article` · `scale-ai-82662626d9414fd2` · 2026-12-01 · Scale AI
-   - https://scale.com/blog/scale-appoints-paul-vogel-as-chief-financial-officer
-2. **Scale and NVIDIA Make Open Models Mission-Ready**
-   - `article` · `scale-ai-725ce13a120572c7` · 2026-12-01 · Scale AI
-   - https://scale.com/blog/scale-at-gtc-dc
-3. **Hardening Nemotron at the Model Layer: Safety Post-Training for Four Enterprise Model Risks**
-   - `article` · `scale-ai-2291dfe830801717` · 2026-12-01 · Scale AI
-   - https://scale.com/blog/hardening-nemotron-at-the-model-layer
-4. **The Anatomy of AI Deployment**
-   - `article` · `scale-ai-71401b34359320b6` · 2026-11-04 · Scale AI
-   - https://scale.com/blog/the-anatomy-of-ai-deployment
-
-## Shield AI 官方动态
-
-`sourceId=official-shield-ai` · 还需审核 `20` 条 · `sampleDigest=cb7d1c79ea7a5920`
-
-1. **Shield opens Bengaluru engineering office to build autonomy in India, for India**
-   - `article` · `official-shield-ai-a3937530464ba0a1` · 2026-11-13 · Shield AI
-   - https://shield.ai/shield-opens-bengaluru-engineering-office-to-build-autonomy-in-india-for-india
-2. **Shield and NIPPI Corporation to establish local maintenance and training support for V-BAT in Japan**
-   - `article` · `official-shield-ai-42fccf745b183794` · 2026-11-11 · Shield AI
-   - https://shield.ai/shield-and-nippi-corporation-to-establish-local-maintenance-and-training-support-for-v-bat-in-japan
-3. **Shield to acquire Echodyne in a transaction valued at $5.3 billion and raise $2.5 billion at a $28.8 billion valuation**
-   - `article` · `official-shield-ai-48c3c027a510893f` · 2026-11-05 · Shield AI
-   - https://shield.ai/shield-to-acquire-echodyne-in-a-transaction-valued-at-5-3-billion-and-raise-2-5-billion-at-a-28-8-billion-valuation
-4. **We Built the First X-BAT Prototype in One Year. Now We Put it to the Test.**
-   - `article` · `official-shield-ai-e2b96df8dec874c2` · 2026-11-04 · Shield AI
-   - https://shield.ai/we-built-the-first-x-bat-prototype-in-one-year-now-we-put-it-to-the-test
-
-## Shopify 官方动态
-
-`sourceId=official-shopify` · 还需审核 `20` 条 · `sampleDigest=f2fdedcdb46f85b5`
-
-1. **What makes Shopify more than software: Fall '26 Edition**
-   - `article` · `official-shopify-709109ffa23517f1` · 2026-10-29 · Shopify
-   - https://www.shopify.com/news/fall-26-edition-feature
-2. **Exponential: Shopify's Fall '26 Edition**
-   - `article` · `official-shopify-5dd8eebbfb3bc639` · 2026-10-28 · Shopify
-   - https://www.shopify.com/news/fall-26-edition-merchant
-3. **Bringing shopping into the future: The Fall '26 Edition for developers**
-   - `article` · `official-shopify-181904615f66410a` · 2026-10-28 · Shopify
-   - https://www.shopify.com/news/fall-26-edition-developer
-4. **Introducing Canvas: Opening the aperture on online store design**
-   - `article` · `official-shopify-a88fdd5e12e85060` · 2026-10-01 · Shopify
-   - https://www.shopify.com/news/introducing-canvas
-
-## Shopify 官方动态
-
-`sourceId=official-user-shopify` · 还需审核 `20` 条 · `sampleDigest=c5de1fb0e02dc3a7`
-
-当前没有可追溯的精确匹配记录。
-
-## Shopify 官方网站
-
-`sourceId=user-source-source-auto-shopify` · 还需审核 `20` 条 · `sampleDigest=2ddbee055a110ae8`
-
-当前没有可追溯的精确匹配记录。
-
-## Sierra 官方动态
-
-`sourceId=official-sierra` · 还需审核 `20` 条 · `sampleDigest=d4f3869695b488d4`
-
-当前没有可追溯的精确匹配记录。
-
-## SpaceX
-
-`sourceId=spacex` · 还需审核 `20` 条 · `sampleDigest=e78bdebae031095b`
-
-当前没有可追溯的精确匹配记录。
-
-## SpaceX 官方动态
-
-`sourceId=official-spacex` · 还需审核 `20` 条 · `sampleDigest=2ee599802d278cc1`
-
-1. **SpaceX - Investor Relations**
-   - `article` · `official-spacex-f0595d205f836407` · 2026-10-20 · SpaceX
-   - https://ir.spacex.com/investors/default.aspx
-2. **SpaceX - Stock Information**
-   - `article` · `official-spacex-588b60530c989fb8` · 2026-10-20 · SpaceX
-   - https://ir.spacex.com/stock-information/default.aspx
-
-## Tempus AI 官方动态
-
-`sourceId=official-tempus-ai` · 还需审核 `20` 条 · `sampleDigest=a6111d51beea3380`
-
-当前没有可追溯的精确匹配记录。
-
-## The Washington Post
-
-`sourceId=user-source-source-the-washington-post` · 还需审核 `20` 条 · `sampleDigest=6875eba7ffcf8911`
-
-1. **The Washington Post：Nvidia’s Jensen Huang will sit for a transcribed interview today with the leaders of the House’s Foreign Affairs and China select committees, two of h**
-   - `article` · `user-source-source-the-washington-post-e67781c90fae899f` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127764842828238982
-2. **The Washington Post：Haloti Ngata, a dominant defensive tackle and a 2013 Super Bowl champion with the Baltimore Ravens, died Monday. He was 42. The Ravens said the team i**
-   - `article` · `user-source-source-the-washington-post-ce7ec248eb6611c3` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127749709649309920
-3. **The Washington Post：Analysis: As Senate Democrats decide who should be their leader, they’re also debating what their party can get done in Congress these next two years**
-   - `article` · `user-source-source-the-washington-post-c34f27cc9afc08d7` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127734523030802463
-4. **The Washington Post：AI company Anthropic released a series of claimed breakthroughs in encryption that could one day force computer scientists to reevaluate how to secure**
-   - `article` · `user-source-source-the-washington-post-91990444ff906082` · 2026-12-01 · Anthropic
-   - https://x.com/washingtonpost/status/2127674123358810420
-5. **The Washington Post：Democrats will hold a closed vote later today on whether to reelect Sen. Chuck Schumer (D-New York) as the party’s leader in the Senate or replace him**
-   - `article` · `user-source-source-the-washington-post-8b038a10c0426958` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127757144309039439
-6. **The Washington Post：D.C. saw a decline in public school enrollment this fall, with Latino students disproportionately affected amid an increased federal presence that has**
-   - `article` · `user-source-source-the-washington-post-835abde620ca15e8` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127704319822635069
-7. **The Washington Post：A 2024 study that the long-lasting health consequences of flu eclipse by a large degree the symptoms when you first catch it, said Ziyad Al-Aly, a sen**
-   - `article` · `user-source-source-the-washington-post-59e4972235dcfa9f` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127689244067938559
-8. **The Washington Post：The National Weather Service issued its most intense warning for flash flooding and excessive rainfall across the entire Los Angeles region today. Thr**
-   - `article` · `user-source-source-the-washington-post-5183151d1c2ecb5a` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127768458146279778
-9. **The Washington Post：The top Republican and Democrat on the House Intelligence Committee will not attend a closed-door interview with Jensen Huang on Tuesday, the Nvidia C**
-   - `article` · `user-source-source-the-washington-post-4fd0b59439744741` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127719421879759300
-10. **The Washington Post：Column: As empty nesters, you finally have the time, energy and freedom to do whatever you put on the back burner. But, you might also find that life**
-   - `article` · `user-source-source-the-washington-post-1529e7fdf472c4ca` · 2026-12-01 · 科技产业
-   - https://x.com/washingtonpost/status/2127658988716093718
-
-## The Washington Post
-
-`sourceId=user-x-washingtonpost` · 还需审核 `20` 条 · `sampleDigest=f7efb455dec04697`
-
-当前没有可追溯的精确匹配记录。
-
-## Upstage 官方动态
-
-`sourceId=official-upstage` · 还需审核 `20` 条 · `sampleDigest=eaf4eef74aaa21d1`
 
 当前没有可追溯的精确匹配记录。
