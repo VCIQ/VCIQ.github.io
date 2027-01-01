@@ -26,6 +26,8 @@ jobs:
         run: |
           python -m unittest \
             tests.test_manual_tracking \
+            tests.test_venture_taxonomy \
+            tests.test_sync_venture_taxonomy \
             tests.test_manual_tracking_batch \
             tests.test_prelisting_tracking_intents \
             tests.test_manual_tracking_keyword \
@@ -33,6 +35,11 @@ jobs:
             tests.test_tracking_manual_feedback \
             tests.test_expand_tracking_entities \
             tests.test_pipeline_health_runtime
+      - name: Validate venture taxonomy runtime and sync projection
+        run: |
+          python -m py_compile tools/venture_taxonomy.py tools/sync_venture_taxonomy.py tools/entity_resolution.py tools/manual_tracking.py
+          python tools/venture_taxonomy.py
+          python -m unittest tests.test_venture_taxonomy tests.test_sync_venture_taxonomy
       - name: Run person identity unit tests
         run: python -m unittest tests.test_jensen_canonical_identity_anchor
       - name: Verify dedicated pre-listing discovery routes
