@@ -118,3 +118,16 @@ test("bookmarklet only forwards the current URL, title and selected text", () =>
   assert.match(script, /getSelection/u);
   assert.doesNotMatch(script, /searchParams\.set\(['"](?:token|github)/iu);
 });
+
+test("external capture accepts explicit venture object type prefixes", () => {
+  const prefill = parseExternalTrackingCaptureParams(
+    new URLSearchParams({
+      url: "https://example.com/investment",
+      title: "Polymarket raises funding",
+      entity: "investment-project:Polymarket",
+    }),
+  );
+  assert.deepEqual(prefill.entities, [
+    { entityType: "company", name: "Polymarket", taxonomyType: "investment-project" },
+  ]);
+});
