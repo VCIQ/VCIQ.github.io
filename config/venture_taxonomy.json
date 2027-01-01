@@ -1,0 +1,1596 @@
+{
+  "schemaVersion": 1,
+  "revision": "v1",
+  "description": "Runtime projection of VCIQ's venture sector and object-type taxonomy. Slugs are stable identities; runtimeKind is only a compatibility adapter.",
+  "sectors": [
+    {
+      "slug": "integrated-circuits",
+      "name": "集成电路",
+      "aliases": [
+        "半导体",
+        "芯片"
+      ],
+      "keywords": [
+        "集成电路",
+        "半导体",
+        "芯片",
+        "先进封装",
+        "EDA"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "artificial-intelligence",
+      "name": "人工智能",
+      "aliases": [
+        "AI",
+        "大模型"
+      ],
+      "keywords": [
+        "人工智能",
+        "大模型",
+        "AI Agent",
+        "推理模型",
+        "基础模型"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "aerospace",
+      "name": "航空航天",
+      "aliases": [
+        "商业航天",
+        "空天信息"
+      ],
+      "keywords": [
+        "航空航天",
+        "商业航天",
+        "卫星",
+        "星间激光通信"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "low-altitude-economy",
+      "name": "低空经济",
+      "aliases": [
+        "eVTOL",
+        "低空飞行"
+      ],
+      "keywords": [
+        "低空经济",
+        "eVTOL",
+        "无人机",
+        "智能交通"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "intelligent-robotics",
+      "name": "智能机器人",
+      "aliases": [
+        "机器人",
+        "人形机器人"
+      ],
+      "keywords": [
+        "智能机器人",
+        "机器人",
+        "人形机器人",
+        "具身智能"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "biomedicine",
+      "name": "生物医药",
+      "aliases": [
+        "医疗科技",
+        "创新药"
+      ],
+      "keywords": [
+        "生物医药",
+        "医疗科技",
+        "创新药",
+        "医疗器械"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "energy-storage",
+      "name": "新型储能",
+      "aliases": [
+        "储能",
+        "新能源"
+      ],
+      "keywords": [
+        "新型储能",
+        "储能",
+        "电池",
+        "固态电池"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "new-materials",
+      "name": "新材料",
+      "aliases": [
+        "先进材料"
+      ],
+      "keywords": [
+        "新材料",
+        "先进材料",
+        "复合材料"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "quantum-technology",
+      "name": "量子科技",
+      "aliases": [
+        "量子计算"
+      ],
+      "keywords": [
+        "量子科技",
+        "量子计算",
+        "量子纠错"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "bio-manufacturing",
+      "name": "生物制造",
+      "aliases": [
+        "合成生物学"
+      ],
+      "keywords": [
+        "生物制造",
+        "合成生物学"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "hydrogen-fusion",
+      "name": "氢能和核聚变能",
+      "aliases": [
+        "氢能",
+        "核聚变"
+      ],
+      "keywords": [
+        "氢能",
+        "核聚变",
+        "聚变能源"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "brain-computer-interface",
+      "name": "脑机接口",
+      "aliases": [
+        "BCI"
+      ],
+      "keywords": [
+        "脑机接口",
+        "BCI"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "embodied-intelligence",
+      "name": "具身智能",
+      "aliases": [
+        "具身机器人"
+      ],
+      "keywords": [
+        "具身智能",
+        "世界模型",
+        "灵巧手"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "6g-communications",
+      "name": "第六代移动通信（6G）",
+      "aliases": [
+        "6G"
+      ],
+      "keywords": [
+        "第六代移动通信",
+        "6G",
+        "空天地一体网络"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "next-generation-it",
+      "name": "新一代信息技术",
+      "aliases": [
+        "信息技术",
+        "云计算"
+      ],
+      "keywords": [
+        "新一代信息技术",
+        "云计算",
+        "数据基础设施"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "advanced-equipment",
+      "name": "高端装备",
+      "aliases": [
+        "高端制造",
+        "智能制造"
+      ],
+      "keywords": [
+        "高端装备",
+        "高端制造",
+        "工业软件"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "web3",
+      "name": "Web3",
+      "aliases": [
+        "区块链",
+        "数字资产"
+      ],
+      "keywords": [
+        "Web3",
+        "区块链",
+        "稳定币",
+        "RWA"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "new-consumption",
+      "name": "新消费",
+      "aliases": [
+        "消费科技"
+      ],
+      "keywords": [
+        "新消费",
+        "即时零售",
+        "消费品牌"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "business-model-innovation",
+      "name": "商业模式创新",
+      "aliases": [
+        "商业模式"
+      ],
+      "keywords": [
+        "商业模式创新",
+        "企业服务",
+        "商业化"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "cybersecurity",
+      "name": "网络安全",
+      "aliases": [
+        "AI安全",
+        "信息安全"
+      ],
+      "keywords": [
+        "网络安全",
+        "AI安全",
+        "大模型安全"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "psychology",
+      "name": "心理学",
+      "aliases": [
+        "心理健康"
+      ],
+      "keywords": [
+        "心理学",
+        "心理健康"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "intelligent-terminals",
+      "name": "AI智能终端",
+      "aliases": [
+        "AI终端",
+        "智能硬件"
+      ],
+      "keywords": [
+        "AI智能终端",
+        "AI眼镜",
+        "智能眼镜",
+        "端侧AI"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "voice-ai",
+      "name": "AI语音",
+      "aliases": [
+        "语音交互"
+      ],
+      "keywords": [
+        "AI语音",
+        "语音交互",
+        "语音模型"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "ai-media",
+      "name": "AI影视与音乐",
+      "aliases": [
+        "AI影视",
+        "AI音乐"
+      ],
+      "keywords": [
+        "AI影视",
+        "AI音乐",
+        "AI内容创作"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "geo",
+      "name": "GEO",
+      "aliases": [
+        "生成式引擎优化"
+      ],
+      "keywords": [
+        "GEO",
+        "生成式引擎优化",
+        "AI搜索优化"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "venture-capital",
+      "name": "风险投资与创投",
+      "aliases": [
+        "VC",
+        "PE",
+        "投资机构"
+      ],
+      "keywords": [
+        "风险投资",
+        "创投",
+        "投资机构",
+        "基金募集"
+      ],
+      "enabled": true,
+      "description": ""
+    },
+    {
+      "slug": "pre-ipo",
+      "name": "拟上市企业",
+      "aliases": [
+        "IPO",
+        "Pre-IPO"
+      ],
+      "keywords": [
+        "IPO辅导",
+        "Pre-IPO",
+        "上市辅导",
+        "拟上市企业"
+      ],
+      "enabled": true,
+      "description": ""
+    }
+  ],
+  "objectTypes": [
+    {
+      "slug": "investment-institution",
+      "name": "投资机构",
+      "aliases": [
+        "VC",
+        "PE",
+        "创投机构",
+        "风险投资机构"
+      ],
+      "keywords": [
+        "投资机构",
+        "风险投资",
+        "私募股权",
+        "投资组合"
+      ],
+      "runtimeKind": "company",
+      "description": "独立识别投资机构及其投资活动。"
+    },
+    {
+      "slug": "fund",
+      "name": "基金",
+      "aliases": [
+        "投资基金",
+        "母基金",
+        "专项基金"
+      ],
+      "keywords": [
+        "基金设立",
+        "基金募集",
+        "基金管理人",
+        "基金备案"
+      ],
+      "runtimeKind": "company",
+      "description": "基金产品、募资主体与基金管理关系。"
+    },
+    {
+      "slug": "investment-project",
+      "name": "投资项目",
+      "aliases": [
+        "被投项目",
+        "融资项目",
+        "项目公司"
+      ],
+      "keywords": [
+        "融资",
+        "投资项目",
+        "被投企业",
+        "投资事件"
+      ],
+      "runtimeKind": "company",
+      "description": "融资企业、投资事件及项目进展。"
+    },
+    {
+      "slug": "founder",
+      "name": "创始人",
+      "aliases": [
+        "联合创始人",
+        "创始团队"
+      ],
+      "keywords": [
+        "创始人",
+        "联合创始人",
+        "创始团队"
+      ],
+      "runtimeKind": "person",
+      "description": "项目创始团队与关键创业者。"
+    },
+    {
+      "slug": "investor",
+      "name": "投资人",
+      "aliases": [
+        "投资经理",
+        "投资合伙人",
+        "合伙人"
+      ],
+      "keywords": [
+        "投资人",
+        "投资经理",
+        "投资合伙人"
+      ],
+      "runtimeKind": "person",
+      "description": "投资决策人、投资经理及公开对接人。"
+    },
+    {
+      "slug": "technology",
+      "name": "技术",
+      "aliases": [
+        "核心技术",
+        "技术路线"
+      ],
+      "keywords": [
+        "技术路线",
+        "核心技术",
+        "研发突破"
+      ],
+      "runtimeKind": "technology",
+      "description": "技术、产品能力与产业化路线。"
+    },
+    {
+      "slug": "company",
+      "name": "企业",
+      "aliases": [
+        "公司",
+        "产业链企业"
+      ],
+      "keywords": [
+        "企业",
+        "公司",
+        "供应商",
+        "客户"
+      ],
+      "runtimeKind": "company",
+      "description": "产业链公司、供应商、客户及合作方。"
+    }
+  ],
+  "relations": [
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "integrated-circuits",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "artificial-intelligence",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "aerospace",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "low-altitude-economy",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-robotics",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "biomedicine",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "energy-storage",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-materials",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "quantum-technology",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "bio-manufacturing",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "hydrogen-fusion",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "brain-computer-interface",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "embodied-intelligence",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "6g-communications",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "next-generation-it",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "advanced-equipment",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "web3",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "new-consumption",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "business-model-innovation",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "cybersecurity",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "psychology",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "intelligent-terminals",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "voice-ai",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "ai-media",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "geo",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "venture-capital",
+      "objectTypeSlug": "company",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "investment-institution",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "fund",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "investment-project",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "founder",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "investor",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "technology",
+      "enabled": true
+    },
+    {
+      "sectorSlug": "pre-ipo",
+      "objectTypeSlug": "company",
+      "enabled": true
+    }
+  ],
+  "trackMappings": {
+    "ai": [
+      "artificial-intelligence",
+      "next-generation-it"
+    ],
+    "robotics": [
+      "intelligent-robotics",
+      "embodied-intelligence"
+    ],
+    "semiconductor": [
+      "integrated-circuits",
+      "next-generation-it"
+    ],
+    "energy": [
+      "energy-storage"
+    ],
+    "biotech": [
+      "biomedicine",
+      "bio-manufacturing"
+    ],
+    "quantum": [
+      "quantum-technology"
+    ],
+    "space": [
+      "aerospace"
+    ],
+    "web3": [
+      "web3"
+    ],
+    "materials": [
+      "new-materials"
+    ],
+    "manufacturing": [
+      "advanced-equipment"
+    ],
+    "fusion": [
+      "hydrogen-fusion"
+    ],
+    "track-1ccjq49": [
+      "venture-capital"
+    ],
+    "track-1p8ob4k": [
+      "new-consumption"
+    ],
+    "track-15shkgi": [
+      "low-altitude-economy",
+      "aerospace"
+    ],
+    "track-1hsv4v2": [
+      "business-model-innovation"
+    ],
+    "ai-2": [
+      "cybersecurity",
+      "artificial-intelligence"
+    ],
+    "track-13l0ia6": [
+      "psychology"
+    ],
+    "track-1wmwa8m": [
+      "biomedicine"
+    ],
+    "ai-3": [
+      "intelligent-terminals",
+      "artificial-intelligence"
+    ],
+    "ai-4": [
+      "6g-communications",
+      "next-generation-it"
+    ],
+    "ai-5": [
+      "voice-ai",
+      "artificial-intelligence"
+    ],
+    "ai-6": [
+      "ai-media",
+      "artificial-intelligence"
+    ],
+    "geo": [
+      "geo",
+      "artificial-intelligence"
+    ],
+    "ai-7": [
+      "ai-media",
+      "artificial-intelligence"
+    ],
+    "track-mcbl4": [
+      "aerospace",
+      "6g-communications"
+    ],
+    "6g": [
+      "6g-communications"
+    ],
+    "track-23sb7b": [
+      "intelligent-robotics",
+      "embodied-intelligence"
+    ],
+    "innovation-capital": [
+      "integrated-circuits",
+      "artificial-intelligence",
+      "aerospace",
+      "low-altitude-economy",
+      "intelligent-robotics",
+      "biomedicine",
+      "energy-storage",
+      "new-materials",
+      "quantum-technology",
+      "bio-manufacturing",
+      "hydrogen-fusion",
+      "brain-computer-interface",
+      "embodied-intelligence",
+      "6g-communications",
+      "next-generation-it",
+      "advanced-equipment"
+    ],
+    "track-jq5v2n": [
+      "pre-ipo"
+    ],
+    "track-6l9y0y": [
+      "pre-ipo"
+    ]
+  }
+}
