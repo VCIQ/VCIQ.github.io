@@ -16,6 +16,8 @@ on:
       # cannot recurse. Normal entity expansion remains scheduled/manual.
       - tools/tracking_seed_governance.py
       - tools/venture_taxonomy.py
+      - tools/sync_venture_taxonomy.py
+      - .github/workflows/sync-venture-taxonomy.yml
       - tools/tracking_taxonomy.py
       - config/venture_taxonomy.json
       - tools/sync_innovation_capital_tracking.py
@@ -69,6 +71,7 @@ jobs:
           node --import tsx scripts/sync-tracking-institution-directory.ts --dry-run
           python -m py_compile tools/tracking_seed_governance.py
           python -m py_compile tools/venture_taxonomy.py
+          python -m py_compile tools/sync_venture_taxonomy.py
           python tools/venture_taxonomy.py
           python -m py_compile tools/tracking_source_governance.py
           python -m py_compile tools/sync_innovation_capital_tracking.py
@@ -78,6 +81,7 @@ jobs:
           python -m unittest \
             tests.test_tracking_seed_governance \
             tests.test_venture_taxonomy \
+            tests.test_sync_venture_taxonomy \
             tests.test_tracking_source_governance \
             tests.test_sync_innovation_capital_tracking \
             tests.test_tracking_institution_people \
