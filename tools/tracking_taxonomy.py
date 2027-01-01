@@ -15,8 +15,10 @@ from typing import Any, Iterable
 from urllib.parse import quote_plus
 
 try:
+    from .venture_taxonomy import taxonomy_for_track
     from .prelisting_company_scope import TARGETS as PRELISTING_TARGETS
 except ImportError:
+    from venture_taxonomy import taxonomy_for_track
     from prelisting_company_scope import TARGETS as PRELISTING_TARGETS
 
 SPLIT_PATTERN = re.compile(r"[/／|｜,，;；、&＆+＋()（）\[\]【】]+")
@@ -59,7 +61,8 @@ def name_aliases(name: Any) -> list[str]:
 
 
 def identity_terms(track: dict[str, Any]) -> list[str]:
-    return unique([*name_aliases(track.get("name")), *track.get("keywords", [])], 24)
+    taxonomy = taxonomy_for_track(clean(track.get("slug"), 80))
+    return unique([*name_aliases(track.get("name")), *track.get("keywords", []), *taxonomy["sectorTerms"]], 36)
 
 
 def actor_terms(track: dict[str, Any], tracking_module: Any) -> list[str]:
