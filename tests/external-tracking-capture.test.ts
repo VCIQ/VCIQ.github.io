@@ -146,3 +146,16 @@ test("capture extension taxonomyType query preserves a distinct investment-proje
     { entityType: "company", name: "Polymarket", taxonomyType: "investment-project" },
   ]);
 });
+
+test("unknown taxonomy type in extension URL is rejected instead of downgraded", () => {
+  const prefill = parseExternalTrackingCaptureParams(
+    new URLSearchParams({
+      url: "https://example.com/story",
+      title: "Polymarket raises funding",
+      selection: "Polymarket",
+      type: "company",
+      taxonomyType: "not-a-known-type",
+    }),
+  );
+  assert.deepEqual(prefill.entities, []);
+});
