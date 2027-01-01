@@ -1,0 +1,94 @@
+name: Sync private venture taxonomy projection
+
+on:
+  workflow_dispatch:
+    inputs:
+      taxonomy_json:
+        description: "Validated taxonomy projection from tracking-admin (schemaVersion 1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vciq-venture-taxonomy-sync
+  queue: max
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out canonical main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Authorize the workflow initiator
+        env:
+          ACTOR: ${{ github.actor }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          payload = json.loads(Path("config/tracking_admins.json").read_text(encoding="utf-8"))
+          actors = {str(value).strip().casefold() for value in payload.get("actors", [])}
+          actor = os.environ["ACTOR"].strip().casefold()
+          if actor not in actors:
+              raise SystemExit("workflow actor is not on the VCIQ tracking administrator allowlist")
+          PY
+
+      - name: Validate taxonomy projection before writing
+        env:
+          TAXONOMY_JSON: ${{ inputs.taxonomy_json }}
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/venture_taxonomy.py tools/sync_venture_taxonomy.py
+          python tools/sync_venture_taxonomy.py
+
+      - name: Apply validated taxonomy projection
+        id: sync
+        env:
+          TAXONOMY_JSON: ${{ inputs.taxonomy_json }}
+        run: |
+          set -euo pipefail
+          python tools/sync_venture_taxonomy.py --apply | tee /tmp/venture-taxonomy-sync.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/venture-taxonomy-sync.json").read_text(encoding="utf-8"))
+          print(f"changed={str(report['changed']).lower()}")
+          print(f"revision={report['revision']}")
+          PY
+
+      - name: Commit the approved taxonomy projection
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          REVISION: ${{ steps.sync.outputs.revision }}
+        run: |
+          set -euo pipefail
+          git config user.name "vciq-taxonomy-sync[bot]"
+          git config user.email "vciq-taxonomy-sync[bot]@users.noreply.github.com"
+          git add config/venture_taxonomy.json
+          git commit -m "chore: sync venture taxonomy projection ${REVISION}"
+          git push origin HEAD:main
+
+      - name: Summarize synchronization
+        if: always()
+        run: |
+          {
+            echo "## Venture taxonomy projection sync"
+            echo
+            if [ "${{ steps.sync.outputs.changed }}" = "true" ]; then
+              echo "A validated projection was committed. The normal public refresh workflow will consume the updated taxonomy."
+            else
+              echo "No change was required, or validation failed before publication. Existing projection remains untouched."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
