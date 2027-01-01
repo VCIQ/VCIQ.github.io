@@ -97,6 +97,7 @@ function normalizeEntityName(
 function parseEntityToken(
   value: string,
   requestedType?: TrackingCaptureEntityType,
+  requestedTaxonomyType?: string,
 ): TrackingCaptureEntityDraft | null {
   const clean = cleanText(value, 240);
   if (!clean) return null;
@@ -119,6 +120,12 @@ function parseEntityToken(
     : requestedType ?? inferEntityType(clean);
   const name = normalizeEntityName(entityType, explicit?.[2] ?? clean);
   if (!name) return null;
+  if (requestedTaxonomyType) {
+    const requestedRow = rawVentureTaxonomy.objectTypes.find((row) => row.slug === requestedTaxonomyType);
+    const expectedRuntimeKind = entityType === "topic" ? "technology" : entityType;
+    if (!requestedRow || requestedRow.runtimeKind !== expectedRuntimeKind) return null;
+    return { entityType, name, taxonomyType: requestedRow.slug };
+  }
   return { entityType, name };
 }
 
@@ -148,6 +155,10 @@ export function parseExternalTrackingCaptureParams(
     ? (params.get("type") as TrackingCaptureEntityType)
     : undefined;
 
+  const rawRequestedTaxonomyType = cleanText(params.get("taxonomyType"), 80);
+  const requestedTaxonomyType = rawVentureTaxonomy.objectTypes.some((row) => row.slug === rawRequestedTaxonomyType && row.enabled !== false)
+    ? rawRequestedTaxonomyType
+    : "";
   const entityTokens = paramsValues(params, "entity");
   const sourceTokens = entityTokens.length
     ? entityTokens
@@ -155,7 +166,7 @@ export function parseExternalTrackingCaptureParams(
       ? splitSelections(selectedText)
       : [];
   const entities = sourceTokens
-    .map((value) => parseEntityToken(value, requestedType))
+    .map((value) => parseEntityToken(value, requestedType, requestedTaxonomyType))
     .filter((value): value is TrackingCaptureEntityDraft => Boolean(value));
   const uniqueEntities = entities.filter(
     (entity, index) =>
