@@ -47,6 +47,30 @@ class VentureTaxonomyTests(unittest.TestCase):
         self.assertIn("集成电路", terms)
         self.assertIn("低空经济", terms)
 
+    def test_new_sector_alias_can_attach_to_an_existing_track_without_code_changes(self):
+        payload = load_taxonomy()
+        payload["sectors"].append({
+            "slug": "new-edge-computing",
+            "name": "边缘计算",
+            "aliases": ["Edge AI"],
+            "keywords": ["边缘推理"],
+            "enabled": True,
+            "description": "",
+        })
+        payload["relations"].append({
+            "sectorSlug": "new-edge-computing",
+            "objectTypeSlug": "investment-project",
+            "enabled": True,
+        })
+        mapped = taxonomy_for_track(
+            "new-track",
+            payload,
+            {"slug": "new-track", "name": "边缘计算", "keywords": ["边缘推理"]},
+        )
+        self.assertIn("边缘计算", mapped["sectorTerms"])
+        self.assertIn("Edge AI", mapped["sectorTerms"])
+        self.assertIn("投资项目", mapped["objectTypeTerms"])
+
     def test_wrong_runtime_adapter_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "requires runtimeKind person"):
             validate_taxonomy_type("founder", "company")
