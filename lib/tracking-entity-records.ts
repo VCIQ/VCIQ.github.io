@@ -238,6 +238,7 @@ export function updateTrackingEntityRecord(
     entityId,
     entityType,
     canonicalName,
+    ...(cleanText(input.taxonomyType, 80) ? { taxonomyType: cleanText(input.taxonomyType, 80) } : {}),
     priority: normalizePriority(input.priority),
     reasons: normalizeReasons(input.reasons),
     thesis: cleanMultiline(input.thesis, 2_000),
