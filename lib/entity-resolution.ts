@@ -372,6 +372,12 @@ export function resolveTrackingEntity(input: ResolveTrackingEntityInput): Tracki
   if (requestedType === "company") {
     const matches = institutionTrackingMatches(name);
     if (matches.length) {
+      if (normalizedInput.source?.taxonomyType && normalizedInput.source.taxonomyType !== "investment-institution") {
+        return result(normalizedInput, {
+          status: "review", entityType: requestedType, canonicalName: name, targetId: "",
+          confidence: "low", source: "unresolved", reason: "名称命中投资机构目录，但当前指定对象类型不是投资机构，需人工消歧。",
+        });
+      }
       const unique = matches.length === 1;
       return result(normalizedInput, {
         status: unique ? "resolved" : "review", entityType: "company",
