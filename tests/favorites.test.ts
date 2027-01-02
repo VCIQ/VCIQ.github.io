@@ -205,4 +205,6 @@ test("personal tag editor remains visible below both intelligence and standard f
   assert.ok(source.includes(".favorite-intelligence-card > .favorite-card-actions"));
   assert.ok(source.includes("position: static;"));
   assert.ok(source.includes("width: 100%;"));
+  assert.ok(source.includes("padding: 0 12px 12px 66px;"));
+  assert.ok(source.includes("@media (max-width: 720px)"));
 });
