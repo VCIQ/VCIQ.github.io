@@ -85,6 +85,10 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
 
     def test_merged_sector_redirect_remaps_and_deduplicates_existing_track_mapping(self):
         current = load_taxonomy()
+        current["sectors"].append({
+            "slug": "legacy-ai-sector", "name": "Legacy AI", "aliases": [],
+            "keywords": ["Legacy AI"], "enabled": True, "description": "",
+        })
         current["trackMappings"]["ai"] = [
             *current["trackMappings"]["ai"],
             "legacy-ai-sector",
@@ -92,7 +96,7 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
         incoming = {
             "schemaVersion": 1,
             "revision": "2027-01-02T12:00:00+00:00",
-            "sectors": current["sectors"],
+            "sectors": [row for row in current["sectors"] if row["slug"] != "legacy-ai-sector"],
             "objectTypes": current["objectTypes"],
             "relations": current["relations"],
             "sectorRedirects": [
@@ -109,11 +113,15 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
 
     def test_sector_redirect_chain_resolves_to_active_target(self):
         current = load_taxonomy()
+        current["sectors"].extend([
+            {"slug": "legacy-ai-a", "name": "Legacy AI A", "aliases": [], "keywords": ["Legacy AI A"], "enabled": True, "description": ""},
+            {"slug": "legacy-ai-b", "name": "Legacy AI B", "aliases": [], "keywords": ["Legacy AI B"], "enabled": True, "description": ""},
+        ])
         current["trackMappings"]["ai"] = [*current["trackMappings"]["ai"], "legacy-ai-a"]
         incoming = {
             "schemaVersion": 1,
             "revision": "2027-01-02T12:01:00+00:00",
-            "sectors": current["sectors"],
+            "sectors": [row for row in current["sectors"] if row["slug"] not in {"legacy-ai-a", "legacy-ai-b"}],
             "objectTypes": current["objectTypes"],
             "relations": current["relations"],
             "sectorRedirects": [
@@ -131,11 +139,15 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
 
     def test_cyclic_sector_redirects_are_rejected_without_mutating_projection(self):
         current = load_taxonomy()
+        current["sectors"].extend([
+            {"slug": "legacy-ai-a", "name": "Legacy AI A", "aliases": [], "keywords": ["Legacy AI A"], "enabled": True, "description": ""},
+            {"slug": "legacy-ai-b", "name": "Legacy AI B", "aliases": [], "keywords": ["Legacy AI B"], "enabled": True, "description": ""},
+        ])
         current["trackMappings"]["ai"] = [*current["trackMappings"]["ai"], "legacy-ai-a"]
         incoming = {
             "schemaVersion": 1,
             "revision": "2027-01-02T12:02:00+00:00",
-            "sectors": current["sectors"],
+            "sectors": [row for row in current["sectors"] if row["slug"] not in {"legacy-ai-a", "legacy-ai-b"}],
             "objectTypes": current["objectTypes"],
             "relations": current["relations"],
             "sectorRedirects": [
