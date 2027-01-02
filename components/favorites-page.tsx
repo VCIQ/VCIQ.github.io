@@ -665,16 +665,37 @@ export function FavoritesPage() {
           position: relative;
           z-index: 3;
           display: flex;
+          flex-wrap: wrap;
           align-items: flex-start;
           justify-content: flex-end;
           gap: 6px;
           align-self: start;
+          min-width: 0;
+        }
+
+        .favorite-card-actions > .favorite-personal-tags {
+          order: 3;
+          flex: 1 1 100%;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .favorite-card > .favorite-card-actions {
+          grid-column: 2 / -1;
+          justify-content: flex-start;
+          width: 100%;
         }
 
         .favorite-intelligence-card > .favorite-card-actions {
-          position: absolute;
-          top: 14px;
-          right: 7px;
+          position: static;
+          grid-column: 1 / -1;
+          width: 100%;
+          padding: 0 14px 12px 97px;
+          justify-content: flex-start;
+        }
+
+        .favorite-intelligence-card > .favorite-card-actions > .favorite-personal-tags {
+          padding: 4px 0 0;
         }
 
         .favorite-share-control {
