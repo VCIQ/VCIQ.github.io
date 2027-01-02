@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 
 import {
   FAVORITES_STORAGE_KEY,
@@ -194,4 +195,12 @@ test("personal favorite tags remain local metadata and survive export/import nor
     if (previousWindow === undefined) Reflect.deleteProperty(globalThis, "window");
     else Object.defineProperty(globalThis, "window", { configurable: true, value: previousWindow });
   }
+});
+
+test("personal tag editor remains visible below both intelligence and standard favorite cards", async () => {
+  const source = await readFile(new URL("../components/favorites-page.tsx", import.meta.url), "utf8");
+  assert.match(source, /\.favorite-card-actions\s*\{[^}]*flex-wrap:\s*wrap/s);
+  assert.match(source, /\.favorite-card-actions\s*>\s*\.favorite-personal-tags\s*\{[^}]*flex:\s*1\s+1\s+100%/s);
+  assert.match(source, /\.favorite-intelligence-card\s*>\s*\.favorite-card-actions\s*\{[^}]*position:\s*static/s);
+  assert.match(source, /\.favorite-intelligence-card\s*>\s*\.favorite-card-actions\s*\{[^}]*width:\s*100%/s);
 });
