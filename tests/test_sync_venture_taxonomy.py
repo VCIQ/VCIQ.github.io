@@ -152,5 +152,26 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), original)
 
 
+    def test_active_sector_cannot_be_redirected_away(self):
+        current = load_taxonomy()
+        incoming = {
+            "schemaVersion": 1,
+            "revision": "2027-01-02T12:03:00+00:00",
+            "sectors": current["sectors"],
+            "objectTypes": current["objectTypes"],
+            "relations": current["relations"],
+            "sectorRedirects": [
+                {"sourceSlug": "artificial-intelligence", "targetSlug": "integrated-circuits"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venture_taxonomy.json"
+            original = json.dumps(current, ensure_ascii=False)
+            path.write_text(original, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source is still active"):
+                sync_projection(json.dumps(incoming, ensure_ascii=False), apply=True, path=path)
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+
+
 if __name__ == "__main__":
     unittest.main()
