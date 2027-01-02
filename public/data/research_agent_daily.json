@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T07:16:15+00:00",
+  "generatedAt": "2027-01-02T08:04:03+00:00",
   "asOfDate": "2027-01-02",
   "runStatus": "no-material-change",
   "reviewStatus": "automated_unreviewed",
@@ -14,19 +14,22 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 0,
+    "totalDetected": 4,
     "total": 0,
     "byDataset": {},
-    "byChangeType": {},
-    "externalCandidates": 0,
-    "qualityRejected": 0,
-    "maintenanceExcluded": 0,
+    "byChangeType": {
+      "external_event": 1,
+      "source_refresh": 3
+    },
+    "externalCandidates": 1,
+    "qualityRejected": 1,
+    "maintenanceExcluded": 3,
     "aggregatedEvents": 0,
     "highestImportance": 0,
     "verifiedChangeTotal": 0,
     "candidateTotal": 0,
     "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 0,
+    "rejectedTotal": 1,
     "newEvents": 0,
     "reconfirmations": 0,
     "updates": 0,
@@ -37,7 +40,7 @@
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本轮未检测到新的外部事实候选。",
+    "executiveSummary": "本轮检测到 1 个外部事实候选，但全部未通过证据质量门。 质量门诊断：缺少发布时间 4。",
     "keyDevelopments": [],
     "thesisUpdates": [],
     "watchlist": [],
@@ -48,7 +51,7 @@
   "evidence": [],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2027-01-02T07:16:15+00:00",
+    "generatedAt": "2027-01-02T08:04:03+00:00",
     "retentionDays": 180,
     "events": {
       "evt-d139e6946848aac72af2": {
@@ -62581,10 +62584,10 @@
     {
       "metricsVersion": 2,
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T07:16:15+00:00",
+      "generatedAt": "2027-01-02T08:04:03+00:00",
       "runStatus": "no-material-change",
       "changeCount": 60,
-      "executiveSummary": "本轮未检测到新的外部事实候选。",
+      "executiveSummary": "本轮检测到 1 个外部事实候选，但全部未通过证据质量门。",
       "eventIds": [
         "evt-6f5b36a0a4d430236389",
         "evt-72287e3d7f8805c02288",
@@ -62904,15 +62907,19 @@
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 0,
+    "candidateCount": 1,
     "eligibleCandidateCount": 0,
-    "rejectedCandidateCount": 0,
-    "rejectedByDataset": {},
-    "evidenceCount": 0,
+    "rejectedCandidateCount": 1,
+    "rejectedByDataset": {
+      "ventureCompany": 1
+    },
+    "evidenceCount": 4,
     "supportingEvidenceCount": 0,
-    "rejectedEvidenceCount": 0,
+    "rejectedEvidenceCount": 4,
     "passedButUnboundEvidenceCount": 0,
-    "rejectionReasons": {},
+    "rejectionReasons": {
+      "missing_published_at": 4
+    },
     "sourceClassificationWarnings": []
   },
   "sourceClassificationWarnings": [],
@@ -62951,7 +62958,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2027-01-02T07:16:15+00:00",
+    "generatedAt": "2027-01-02T08:04:03+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
