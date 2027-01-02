@@ -58,6 +58,8 @@ def _remap_track_mappings(
             raise ValueError(f"invalid sector redirect target: {target}")
         if source == target:
             raise ValueError(f"invalid self-referential sector redirect for {source}")
+        if source in active_sector_slugs:
+            raise ValueError(f"sector redirect source is still active: {source}")
         prior = redirect_map.get(source)
         if prior and prior != target:
             raise ValueError(f"conflicting sector redirects for {source}")
