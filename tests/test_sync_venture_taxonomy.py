@@ -83,5 +83,74 @@ class SyncVentureTaxonomyTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")), current)
 
 
+    def test_merged_sector_redirect_remaps_and_deduplicates_existing_track_mapping(self):
+        current = load_taxonomy()
+        current["trackMappings"]["ai"] = [
+            *current["trackMappings"]["ai"],
+            "legacy-ai-sector",
+        ]
+        incoming = {
+            "schemaVersion": 1,
+            "revision": "2027-01-02T12:00:00+00:00",
+            "sectors": current["sectors"],
+            "objectTypes": current["objectTypes"],
+            "relations": current["relations"],
+            "sectorRedirects": [
+                {"sourceSlug": "legacy-ai-sector", "targetSlug": "artificial-intelligence"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venture_taxonomy.json"
+            path.write_text(json.dumps(current, ensure_ascii=False), encoding="utf-8")
+            sync_projection(json.dumps(incoming, ensure_ascii=False), apply=True, path=path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        self.assertNotIn("legacy-ai-sector", updated["trackMappings"]["ai"])
+        self.assertEqual(updated["trackMappings"]["ai"].count("artificial-intelligence"), 1)
+
+    def test_sector_redirect_chain_resolves_to_active_target(self):
+        current = load_taxonomy()
+        current["trackMappings"]["ai"] = [*current["trackMappings"]["ai"], "legacy-ai-a"]
+        incoming = {
+            "schemaVersion": 1,
+            "revision": "2027-01-02T12:01:00+00:00",
+            "sectors": current["sectors"],
+            "objectTypes": current["objectTypes"],
+            "relations": current["relations"],
+            "sectorRedirects": [
+                {"sourceSlug": "legacy-ai-a", "targetSlug": "legacy-ai-b"},
+                {"sourceSlug": "legacy-ai-b", "targetSlug": "artificial-intelligence"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venture_taxonomy.json"
+            path.write_text(json.dumps(current, ensure_ascii=False), encoding="utf-8")
+            sync_projection(json.dumps(incoming, ensure_ascii=False), apply=True, path=path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        self.assertNotIn("legacy-ai-a", updated["trackMappings"]["ai"])
+        self.assertIn("artificial-intelligence", updated["trackMappings"]["ai"])
+
+    def test_cyclic_sector_redirects_are_rejected_without_mutating_projection(self):
+        current = load_taxonomy()
+        current["trackMappings"]["ai"] = [*current["trackMappings"]["ai"], "legacy-ai-a"]
+        incoming = {
+            "schemaVersion": 1,
+            "revision": "2027-01-02T12:02:00+00:00",
+            "sectors": current["sectors"],
+            "objectTypes": current["objectTypes"],
+            "relations": current["relations"],
+            "sectorRedirects": [
+                {"sourceSlug": "legacy-ai-a", "targetSlug": "legacy-ai-b"},
+                {"sourceSlug": "legacy-ai-b", "targetSlug": "legacy-ai-a"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "venture_taxonomy.json"
+            original = json.dumps(current, ensure_ascii=False)
+            path.write_text(original, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "cyclic sector redirects"):
+                sync_projection(json.dumps(incoming, ensure_ascii=False), apply=True, path=path)
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+
+
 if __name__ == "__main__":
     unittest.main()
