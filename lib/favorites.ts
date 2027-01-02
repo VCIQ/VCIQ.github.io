@@ -43,6 +43,7 @@ export type FavoriteInput = {
   publishedAt?: string;
   importance?: number;
   eventType?: string;
+  personalTags?: string[];
 };
 
 export type FavoriteItem = Omit<
@@ -242,6 +243,7 @@ export function normalizeFavorite(
     ...(publishedAt ? { publishedAt } : {}),
     ...(importance !== undefined ? { importance } : {}),
     ...(eventType ? { eventType } : {}),
+    personalTags: uniqueStrings(raw.personalTags, 30),
     savedAt,
   };
 }
@@ -465,6 +467,17 @@ export function toggleFavorite(input: FavoriteInput): boolean {
   writeFavoriteItems([item, ...current.filter((entry) => entry.id !== item.id)]);
   void syncFavoritePreference("save", item);
   return true;
+}
+
+export function updateFavoritePersonalTags(id: string, tags: string[]): FavoriteItem | null {
+  const current = readFavoriteItems();
+  const target = current.find((item) => item.id === id);
+  if (!target) return null;
+  const normalized = normalizeFavorite({ ...target, personalTags: tags });
+  if (!normalized) return null;
+  const next = current.map((item) => item.id === id ? normalized : item);
+  writeFavoriteItems(next);
+  return normalized;
 }
 
 export function removeFavorite(id: string): FavoriteItem | null {

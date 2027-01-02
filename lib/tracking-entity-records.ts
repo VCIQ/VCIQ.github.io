@@ -32,6 +32,7 @@ export type TrackingEntityResearchRecord = {
   entityId: string;
   entityType: TrackingCaptureEntityType;
   canonicalName: string;
+  taxonomyType?: string;
   priority: TrackingEntityPriority;
   reasons: TrackingResearchReason[];
   thesis: string;
@@ -51,6 +52,7 @@ export type UpdateTrackingEntityRecordInput = {
   entityId: string;
   entityType: TrackingCaptureEntityType;
   canonicalName: string;
+  taxonomyType?: string;
   priority: number;
   reasons: string[];
   thesis: string;
@@ -149,6 +151,7 @@ function normalizeRecord(
     entityId,
     entityType,
     canonicalName,
+    ...(cleanText(row.taxonomyType, 80) ? { taxonomyType: cleanText(row.taxonomyType, 80) } : {}),
     priority: normalizePriority(row.priority),
     reasons: normalizeReasons(row.reasons),
     thesis: cleanMultiline(row.thesis, 2_000),
@@ -235,6 +238,7 @@ export function updateTrackingEntityRecord(
     entityId,
     entityType,
     canonicalName,
+    ...(cleanText(input.taxonomyType, 80) ? { taxonomyType: cleanText(input.taxonomyType, 80) } : {}),
     priority: normalizePriority(input.priority),
     reasons: normalizeReasons(input.reasons),
     thesis: cleanMultiline(input.thesis, 2_000),

@@ -25,7 +25,9 @@ import {
   restoreFavorite,
   serializeFavoriteItems,
   type FavoriteItem,
+  updateFavoritePersonalTags,
 } from "@/lib/favorites";
+import { submitFavoriteTagSuggestion } from "@/lib/favorite-preference-sync";
 
 export const FAVORITE_SHARE_REQUEST_EVENT = "vciq:favorite-share-request";
 const FAVORITES_BATCH_SIZE = 60;
@@ -123,18 +125,41 @@ function FavoriteCardActions({
   item: FavoriteItem;
   onRemove: (item: FavoriteItem) => void;
 }) {
+  const [draft, setDraft] = useState("");
+  const [notice, setNotice] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const tags = item.personalTags ?? [];
+  const addTag = () => {
+    const value = draft.normalize("NFKC").replace(/\\s+/g, " ").trim().slice(0, 80);
+    if (!value) return;
+    updateFavoritePersonalTags(item.id, [...new Set([...tags, value])].slice(0, 30));
+    setDraft("");
+    setNotice("已保存在当前设备，仅自己可见。");
+  };
+  const submitTags = async () => {
+    if (!tags.length || submitting) return;
+    setSubmitting(true);
+    setNotice("");
+    try {
+      const result = await submitFavoriteTagSuggestion({ favoriteId: item.id, href: item.href, title: item.title, tags });
+      setNotice(`已提交 ${result.submitted} 个公共标签建议，等待人工审核。`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "提交失败；个人标签仍保存在本地。");
+    } finally { setSubmitting(false); }
+  };
   return (
     <div className="favorite-card-actions">
+      <div className="favorite-personal-tags" onClick={(event) => event.stopPropagation()}>
+        <div className="favorite-personal-tags-list">{tags.map((tag) => <button type="button" key={tag} title="删除个人标签" onClick={() => updateFavoritePersonalTags(item.id, tags.filter((value) => value !== tag))}>{tag} ×</button>)}</div>
+        <div className="favorite-personal-tag-entry">
+          <input value={draft} maxLength={80} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addTag(); } }} placeholder="添加我的标签" aria-label={`为《${item.title}》添加个人标签`} />
+          <button type="button" onClick={addTag} disabled={!draft.trim()}>添加</button>
+        </div>
+        {tags.length ? <button type="button" className="favorite-tag-submit" onClick={() => void submitTags()} disabled={submitting}>{submitting ? "提交中…" : "提交为公共标签建议"}</button> : null}
+        {notice ? <small role="status">{notice}</small> : null}
+      </div>
       <ShareFavoriteButton item={item} />
-      <button
-        type="button"
-        className="favorite-remove"
-        onClick={() => onRemove(item)}
-        aria-label={`移除收藏：${item.title}`}
-        title="移除收藏"
-      >
-        <Trash2 size={15} />
-      </button>
+      <button type="button" className="favorite-remove" onClick={() => onRemove(item)} aria-label={`移除收藏：${item.title}`} title="移除收藏"><Trash2 size={15} /></button>
     </div>
   );
 }
@@ -248,6 +273,7 @@ export function FavoritesPage() {
         item.eventType ?? "",
         ...item.keywords,
         ...item.sectors,
+        ...(item.personalTags ?? []),
       ].some((value) => value.toLocaleLowerCase("zh-CN").includes(needle));
     });
     return sortFavorites(filtered, sortMode);
@@ -496,6 +522,13 @@ export function FavoritesPage() {
       ) : null}
 
       <style jsx global>{`
+        .favorite-personal-tags { display: grid; gap: 6px; flex: 1 1 100%; min-width: 220px; padding: 8px 0; }
+        .favorite-personal-tags-list { display: flex; flex-wrap: wrap; gap: 5px; }
+        .favorite-personal-tags-list button { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
+        .favorite-personal-tag-entry { display: flex; gap: 6px; }
+        .favorite-personal-tag-entry input { min-width: 0; width: 180px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; background: var(--surface); color: var(--text); }
+        .favorite-personal-tag-entry button, .favorite-tag-submit { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; color: var(--text); background: var(--surface); font-size: 11px; }
+        .favorite-personal-tags small { color: var(--muted); font-size: 11px; }
         .favorites-toolbar-actions {
           margin-left: auto;
           display: flex;
@@ -632,16 +665,37 @@ export function FavoritesPage() {
           position: relative;
           z-index: 3;
           display: flex;
+          flex-wrap: wrap;
           align-items: flex-start;
           justify-content: flex-end;
           gap: 6px;
           align-self: start;
+          min-width: 0;
+        }
+
+        .favorite-card-actions > .favorite-personal-tags {
+          order: 3;
+          flex: 1 1 100%;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .favorite-card > .favorite-card-actions {
+          grid-column: 2 / -1;
+          justify-content: flex-start;
+          width: 100%;
         }
 
         .favorite-intelligence-card > .favorite-card-actions {
-          position: absolute;
-          top: 14px;
-          right: 7px;
+          position: static;
+          grid-column: 1 / -1;
+          width: 100%;
+          padding: 0 14px 12px 97px;
+          justify-content: flex-start;
+        }
+
+        .favorite-intelligence-card > .favorite-card-actions > .favorite-personal-tags {
+          padding: 4px 0 0;
         }
 
         .favorite-share-control {
@@ -723,6 +777,10 @@ export function FavoritesPage() {
           .favorite-intelligence-link {
             grid-template-columns: 54px minmax(0, 1fr) 54px;
             gap: 12px;
+          }
+
+          .favorite-intelligence-card > .favorite-card-actions {
+            padding: 0 12px 12px 66px;
           }
 
           .favorite-intelligence-card .event-tags {

@@ -5,6 +5,7 @@ import {
   type TrackingCaptureSource,
 } from "@/lib/tracking-capture";
 import type { UserTrackingConfig } from "@/lib/user-tracking";
+import rawVentureTaxonomy from "@/config/venture_taxonomy.json";
 
 export type ExternalTrackingCapturePrefill = {
   source: TrackingCaptureSource;
@@ -96,15 +97,35 @@ function normalizeEntityName(
 function parseEntityToken(
   value: string,
   requestedType?: TrackingCaptureEntityType,
+  requestedTaxonomyType?: string,
 ): TrackingCaptureEntityDraft | null {
   const clean = cleanText(value, 240);
   if (!clean) return null;
+  const taxonomyMatch = clean.match(/^([a-z0-9-]+)[:：](.+)$/iu);
+  const taxonomyRow = taxonomyMatch && taxonomyMatch[1].toLowerCase() !== "company"
+    ? rawVentureTaxonomy.objectTypes.find((row) => row.slug === taxonomyMatch[1].toLowerCase())
+    : undefined;
+  if (taxonomyRow) {
+    const entityType = taxonomyRow.runtimeKind === "person"
+      ? "person"
+      : taxonomyRow.runtimeKind === "technology"
+        ? "topic"
+        : "company";
+    const name = normalizeEntityName(entityType, taxonomyMatch?.[2] ?? clean);
+    return name ? { entityType, name, taxonomyType: taxonomyRow.slug } : null;
+  }
   const explicit = clean.match(/^(company|person|topic)[:：](.+)$/iu);
   const entityType = explicit && ENTITY_TYPES.has(explicit[1].toLowerCase() as TrackingCaptureEntityType)
     ? (explicit[1].toLowerCase() as TrackingCaptureEntityType)
     : requestedType ?? inferEntityType(clean);
   const name = normalizeEntityName(entityType, explicit?.[2] ?? clean);
   if (!name) return null;
+  if (requestedTaxonomyType) {
+    const requestedRow = rawVentureTaxonomy.objectTypes.find((row) => row.slug === requestedTaxonomyType);
+    const expectedRuntimeKind = entityType === "topic" ? "technology" : entityType;
+    if (!requestedRow || requestedRow.runtimeKind !== expectedRuntimeKind) return null;
+    return { entityType, name, taxonomyType: requestedRow.slug };
+  }
   return { entityType, name };
 }
 
@@ -134,6 +155,8 @@ export function parseExternalTrackingCaptureParams(
     ? (params.get("type") as TrackingCaptureEntityType)
     : undefined;
 
+  const rawRequestedTaxonomyType = cleanText(params.get("taxonomyType"), 80);
+  const requestedTaxonomyType = rawRequestedTaxonomyType;
   const entityTokens = paramsValues(params, "entity");
   const sourceTokens = entityTokens.length
     ? entityTokens
@@ -141,19 +164,22 @@ export function parseExternalTrackingCaptureParams(
       ? splitSelections(selectedText)
       : [];
   const entities = sourceTokens
-    .map((value) => parseEntityToken(value, requestedType))
+    .map((value) => parseEntityToken(value, requestedType, requestedTaxonomyType))
     .filter((value): value is TrackingCaptureEntityDraft => Boolean(value));
   const uniqueEntities = entities.filter(
     (entity, index) =>
       entities.findIndex(
         (candidate) =>
           candidate.entityType === entity.entityType &&
+          candidate.taxonomyType === entity.taxonomyType &&
           candidate.name.toLocaleLowerCase("zh-CN") === entity.name.toLocaleLowerCase("zh-CN"),
       ) === index,
   );
   const finalEntities = uniqueEntities.length
     ? uniqueEntities
-    : latinTitleCandidates(title);
+    : requestedTaxonomyType
+      ? []
+      : latinTitleCandidates(title);
   const sourceName = cleanText(params.get("source"), 160) || sourceNameForUrl(url);
   const eventType = cleanText(params.get("eventType"), 80) || "外部文章采集";
   const summary = context || (selectedText ? `选中文字：${selectedText}` : "");

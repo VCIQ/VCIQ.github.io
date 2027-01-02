@@ -131,7 +131,10 @@ def _candidate_capture_resolution(
         raw_name = clean(capture.get("rawSelection"), 160) or clean(
             capture.get("canonicalName"), 160
         )
-        source = capture.get("source") if isinstance(capture.get("source"), dict) else {}
+        source = copy.deepcopy(capture.get("source")) if isinstance(capture.get("source"), dict) else {}
+        taxonomy_type = clean(capture.get("taxonomyType") or embedded.get("taxonomyType"), 80)
+        if taxonomy_type:
+            source["taxonomyType"] = taxonomy_type
         resolution = resolve_entity(
             requested_type,
             raw_name,
@@ -141,8 +144,11 @@ def _candidate_capture_resolution(
             people_payload=people_payload,
             tracking_payload=tracking_payload,
         )
-        if resolution.targetId.startswith("institution:"):
+        if resolution.targetId.startswith("institution:") or resolution.taxonomyType == "investment-institution":
             last_reason = "投资机构身份已解析；不进入经营公司自动建档通道"
+            continue
+        if resolution.taxonomyType == "fund":
+            last_reason = "基金属于独立业务对象类型；不进入经营公司自动建档通道"
             continue
         resolved_key = normalize_identity(resolution.canonicalName)
         if (

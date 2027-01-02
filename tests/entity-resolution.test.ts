@@ -185,3 +185,23 @@ test("capture applies resolved types but queues unresolved company names", () =>
   assert.equal(byRawName.get("Matt")?.status, "queued");
   assert.deepEqual(byRawName.get("Matt")?.appliedTo, []);
 });
+
+test("venture object type remains distinct from the company resolver adapter", () => {
+  const resolution = resolveTrackingEntity({
+    requestedType: "company",
+    name: "Polymarket",
+    source: { ...articleSource, taxonomyType: "investment-project" },
+  });
+  assert.equal(resolution.entityType, "company");
+  assert.equal(resolution.taxonomyType, "investment-project");
+});
+
+test("venture object type cannot bypass runtime entity type compatibility", () => {
+  const resolution = resolveTrackingEntity({
+    requestedType: "company",
+    name: "Sam Altman",
+    source: { title: "Sam Altman founder", taxonomyType: "founder" },
+  });
+  assert.equal(resolution.status, "review");
+  assert.equal(resolution.taxonomyType, undefined);
+});

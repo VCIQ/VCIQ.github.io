@@ -50,6 +50,7 @@ try:
         manual_source_affinity,
         normalize_identity as normalize_manual_identity,
     )
+    from .venture_taxonomy import taxonomy_for_track
     from .tracking_source_governance import (
         canonical_source_host,
         looks_like_derived_source_name,
@@ -63,6 +64,7 @@ except ImportError:
         manual_source_affinity,
         normalize_identity as normalize_manual_identity,
     )
+    from venture_taxonomy import taxonomy_for_track
     from tracking_source_governance import (
         canonical_source_host,
         looks_like_derived_source_name,
@@ -923,6 +925,14 @@ def track_seed_terms(
     core_candidates = [track_name]
     if not seeding:
         core_candidates.extend(str(value) for value in (track.get("keywords") or []))
+    # Governed sector aliases are appended after owner-maintained keywords;
+    # they never replace or reorder existing seed terms.
+    try:
+        core_candidates.extend(taxonomy_for_track(slug, track=track)["sectorTerms"])
+    except (OSError, ValueError, KeyError):
+        # A malformed taxonomy must not fabricate terms or stop legacy tracks;
+        # the dedicated validation workflow reports the invalid config.
+        pass
     unique: list[str] = []
     seen: set[str] = set()
 

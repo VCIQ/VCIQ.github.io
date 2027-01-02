@@ -119,6 +119,8 @@ LIVE_REFRESH_INPUTS: tuple[str, ...] = (
     "tools/validate_full_refresh.py",
     "tools/validate_user_source_coverage.py",
     "tools/tracking_taxonomy.py",
+    "tools/venture_taxonomy.py",
+    "config/venture_taxonomy.json",
     "tools/tracking_quality.py",
     "tools/crawl_market_profiles.py",
     "tools/refresh_market_profiles.py",

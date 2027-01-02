@@ -1,5 +1,6 @@
 import { institutionTrackingMatches } from "@/lib/institution-tracking-identity";
 import rawDecisions from "@/config/entity_resolution_decisions.json";
+import rawVentureTaxonomy from "@/config/venture_taxonomy.json";
 import { people as catalogPeople } from "@/lib/catalog-data";
 import { companyRegistryEntries } from "@/lib/company-registry";
 import { userTrackingConfig } from "@/lib/user-tracking";
@@ -44,6 +45,7 @@ export type EntityResolutionSourceContext = {
   channelLabel?: string;
   eventType?: string;
   url?: string;
+  taxonomyType?: string;
 };
 
 export type TrackingEntityResolution = {
@@ -57,6 +59,7 @@ export type TrackingEntityResolution = {
   reason: string;
   decisionKey: string;
   reclassified: boolean;
+  taxonomyType?: string;
 };
 
 export type ResolveTrackingEntityInput = {
@@ -266,6 +269,7 @@ function result(
     requestedType: input.requestedType,
     decisionKey,
     reclassified: patch.entityType !== input.requestedType,
+    ...(text(input.source?.taxonomyType, 80) ? { taxonomyType: text(input.source?.taxonomyType, 80) } : {}),
   };
 }
 
@@ -273,6 +277,21 @@ export function resolveTrackingEntity(input: ResolveTrackingEntityInput): Tracki
   const requestedType = ENTITY_TYPES.includes(input.requestedType) ? input.requestedType : "company";
   const name = text(input.name, 160);
   const normalizedInput = { ...input, requestedType, name };
+  const rawTaxonomyType = text(input.source?.taxonomyType, 80);
+  if (rawTaxonomyType) {
+    const objectTypes = Array.isArray(rawVentureTaxonomy.objectTypes) ? rawVentureTaxonomy.objectTypes : [];
+    const normalizedType = normalizeEntityResolutionIdentity(rawTaxonomyType);
+    const taxonomyRow = objectTypes.find((row) => [row.slug, row.name, ...(Array.isArray(row.aliases) ? row.aliases : [])]
+      .some((value) => normalizeEntityResolutionIdentity(value) === normalizedType && row.enabled !== false));
+    const expectedRuntimeKind = requestedType === "topic" ? "technology" : requestedType;
+    if (!taxonomyRow) {
+      return result({ ...normalizedInput, source: { ...input.source, taxonomyType: "" } }, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型不在当前分类目录中，需要更新或复核分类配置。" });
+    }
+    if (taxonomyRow.runtimeKind !== expectedRuntimeKind) {
+      return result({ ...normalizedInput, source: { ...input.source, taxonomyType: "" } }, { status: "review", entityType: requestedType, canonicalName: name, targetId: "", confidence: "low", source: "unresolved", reason: "业务对象类型与运行时实体类型不兼容，不能自动解析。" });
+    }
+    normalizedInput.source = { ...input.source, taxonomyType: String(taxonomyRow.slug) };
+  }
   const key = normalizeEntityResolutionIdentity(name);
   if (!key) {
     return result(normalizedInput, {
@@ -353,6 +372,12 @@ export function resolveTrackingEntity(input: ResolveTrackingEntityInput): Tracki
   if (requestedType === "company") {
     const matches = institutionTrackingMatches(name);
     if (matches.length) {
+      if (normalizedInput.source?.taxonomyType && normalizedInput.source.taxonomyType !== "investment-institution") {
+        return result(normalizedInput, {
+          status: "review", entityType: requestedType, canonicalName: name, targetId: "",
+          confidence: "low", source: "unresolved", reason: "名称命中投资机构目录，但当前指定对象类型不是投资机构，需人工消歧。",
+        });
+      }
       const unique = matches.length === 1;
       return result(normalizedInput, {
         status: unique ? "resolved" : "review", entityType: "company",
@@ -464,5 +489,6 @@ export function normalizeTrackingEntityResolution(value: unknown): TrackingEntit
     reason: text(row.reason, 600),
     decisionKey: normalizeEntityResolutionIdentity(row.decisionKey || canonicalName),
     reclassified: Boolean(row.reclassified ?? entityType !== requestedType),
+    ...(text(row.taxonomyType, 80) ? { taxonomyType: text(row.taxonomyType, 80) } : {}),
   };
 }

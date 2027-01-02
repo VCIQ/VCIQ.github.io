@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 
 import {
   FAVORITES_STORAGE_KEY,
@@ -8,6 +9,7 @@ import {
   parseFavoriteItems,
   readFavoriteItems,
   toggleFavorite,
+  updateFavoritePersonalTags,
 } from "../lib/favorites";
 
 test("favorite payload normalization keeps safe structured recommendation signals", () => {
@@ -161,4 +163,48 @@ test("favorite toggle persists and removes an item in browser storage", () => {
       });
     }
   }
+});
+
+
+test("personal favorite tags remain local metadata and survive export/import normalization", () => {
+  const values = new Map<string, string>();
+  const previousWindow = globalThis.window;
+  const fakeWindow = {
+    localStorage: {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+    },
+    dispatchEvent: () => true,
+  };
+  Object.defineProperty(globalThis, "window", { configurable: true, value: fakeWindow });
+  try {
+    const input = {
+      id: "article:tag-test",
+      href: "https://example.com/article",
+      title: "收藏标签测试",
+      summary: "测试个人标签",
+      channel: "reports" as const,
+      channelLabel: "研究报告",
+    };
+    assert.equal(toggleFavorite(input), true);
+    const updated = updateFavoritePersonalTags(input.id, ["AI Infra", "推理成本优化", " AI Infra "]);
+    assert.deepEqual(updated?.personalTags, ["AI Infra", "推理成本优化"]);
+    const serialized = values.get(FAVORITES_STORAGE_KEY) ?? "";
+    assert.deepEqual(parseFavoriteItems(serialized)[0]?.personalTags, ["AI Infra", "推理成本优化"]);
+  } finally {
+    if (previousWindow === undefined) Reflect.deleteProperty(globalThis, "window");
+    else Object.defineProperty(globalThis, "window", { configurable: true, value: previousWindow });
+  }
+});
+
+test("personal tag editor remains visible below both intelligence and standard favorite cards", async () => {
+  const source = await readFile(new URL("../components/favorites-page.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes("display: flex;\\n          flex-wrap: wrap;"));
+  assert.ok(source.includes(".favorite-card-actions > .favorite-personal-tags"));
+  assert.ok(source.includes("flex: 1 1 100%;"));
+  assert.ok(source.includes(".favorite-intelligence-card > .favorite-card-actions"));
+  assert.ok(source.includes("position: static;"));
+  assert.ok(source.includes("width: 100%;"));
+  assert.ok(source.includes("padding: 0 12px 12px 66px;"));
+  assert.ok(source.includes("@media (max-width: 720px)"));
 });

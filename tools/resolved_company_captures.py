@@ -39,7 +39,10 @@ def resolved_company_captures(
         embedded = capture.get("resolution") if isinstance(capture.get("resolution"), dict) else {}
         requested_type = clean(embedded.get("requestedType"), 20) or clean(capture.get("entityType"), 20)
         raw_name = clean(capture.get("rawSelection"), 160) or clean(capture.get("canonicalName"), 160)
-        source = capture.get("source") if isinstance(capture.get("source"), dict) else {}
+        source = copy.deepcopy(capture.get("source")) if isinstance(capture.get("source"), dict) else {}
+        taxonomy_type = clean(capture.get("taxonomyType") or embedded.get("taxonomyType"), 80)
+        if taxonomy_type:
+            source["taxonomyType"] = taxonomy_type
         resolution = resolve_entity(
             requested_type,
             raw_name,
@@ -57,8 +60,11 @@ def resolved_company_captures(
         if resolution.status == "rejected":
             stats["rejectedCount"] += 1
             continue
-        if resolution.targetId.startswith("institution:"):
+        if resolution.targetId.startswith("institution:") or resolution.taxonomyType == "investment-institution":
             stats["institutionCount"] = stats.get("institutionCount", 0) + 1
+            continue
+        if resolution.taxonomyType == "fund":
+            stats["taxonomyExcludedCount"] = stats.get("taxonomyExcludedCount", 0) + 1
             continue
         if resolution.entityType != "company":
             continue

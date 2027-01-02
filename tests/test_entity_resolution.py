@@ -508,3 +508,49 @@ class EntityResolutionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VentureTaxonomyEntityResolutionTests(unittest.TestCase):
+    def test_taxonomy_type_is_preserved_separately_from_runtime_company_type(self):
+        result = resolve_entity(
+            "company",
+            "测试投资机构",
+            {"title": "测试投资机构成立新基金", "taxonomyType": "investment-institution"},
+            decisions_payload={"decisions": {}},
+            company_registry_payload={"companies": []},
+            people_payload={"people": []},
+            tracking_payload={"tracks": []},
+        )
+        self.assertEqual(result.entityType, "company")
+        self.assertEqual(result.taxonomyType, "investment-institution")
+
+    def test_taxonomy_runtime_adapter_conflict_is_held_for_review(self):
+        result = resolve_entity(
+            "company",
+            "某创始人",
+            {"title": "某创始人", "taxonomyType": "founder"},
+            decisions_payload={"decisions": {}},
+            company_registry_payload={"companies": []},
+            people_payload={"people": []},
+            tracking_payload={"tracks": []},
+        )
+        self.assertEqual(result.status, "review")
+        self.assertEqual(result.source, "venture-taxonomy")
+        self.assertEqual(result.taxonomyType, "")
+
+    def test_unknown_taxonomy_type_does_not_silently_fall_back_to_company(self):
+        result = resolve_entity(
+            "company",
+            "测试项目",
+            {"title": "测试项目融资", "taxonomyType": "unknown-object-type"},
+            decisions_payload={"decisions": {}},
+            company_registry_payload={"companies": []},
+            people_payload={"people": []},
+            tracking_payload={"tracks": []},
+        )
+        self.assertEqual(result.status, "review")
+        self.assertEqual(result.source, "venture-taxonomy")
+
+
+if __name__ == "__main__":
+    unittest.main()

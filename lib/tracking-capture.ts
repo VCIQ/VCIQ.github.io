@@ -28,6 +28,7 @@ export type TrackingCaptureSource = {
   channel: string;
   channelLabel: string;
   eventType: string;
+  taxonomyType?: string;
 };
 
 export type TrackingCaptureRecord = {
@@ -45,6 +46,7 @@ export type TrackingCaptureRecord = {
   appliedTo: string[];
   reasons: string[];
   note: string;
+  taxonomyType?: string;
   resolution?: TrackingEntityResolution;
 };
 
@@ -57,6 +59,7 @@ export type TrackingCaptureInbox = {
 export type TrackingCaptureEntityDraft = {
   entityType: TrackingCaptureEntityType;
   name: string;
+  taxonomyType?: string;
 };
 
 export type ApplyTrackingCaptureInput = {
@@ -135,6 +138,7 @@ function normalizeSource(value: unknown): TrackingCaptureSource {
     channel: cleanText(raw.channel, 40),
     channelLabel: cleanText(raw.channelLabel, 60),
     eventType: cleanText(raw.eventType, 80),
+    ...(cleanText(raw.taxonomyType, 80) ? { taxonomyType: cleanText(raw.taxonomyType, 80) } : {}),
   };
 }
 
@@ -151,13 +155,15 @@ function normalizeRecord(value: unknown): TrackingCaptureRecord | null {
   const source = normalizeSource(raw.source);
   if (!entityType || !canonicalName || !source.url || !source.title) return null;
   const trackSlugs = uniqueStrings(raw.trackSlugs, 20);
+  const resolution = normalizeTrackingEntityResolution(raw.resolution);
+  const taxonomyType = cleanText(raw.taxonomyType, 80) || resolution?.taxonomyType || "";
   const id = cleanText(raw.id, 160) || trackingCaptureId({
     entityType,
     canonicalName,
     sourceUrl: source.url,
     trackSlugs,
+    taxonomyType,
   });
-  const resolution = normalizeTrackingEntityResolution(raw.resolution);
   return {
     id,
     entityType,
@@ -173,6 +179,7 @@ function normalizeRecord(value: unknown): TrackingCaptureRecord | null {
     appliedTo: uniqueStrings(raw.appliedTo, 40),
     reasons: uniqueStrings(raw.reasons, 12),
     note: cleanText(raw.note, 800),
+    ...(taxonomyType ? { taxonomyType } : {}),
     ...(resolution ? { resolution } : {}),
   };
 }
@@ -203,12 +210,14 @@ export function trackingCaptureId(input: {
   canonicalName: string;
   sourceUrl: string;
   trackSlugs: string[];
+  taxonomyType?: string;
 }): string {
   const key = [
     input.entityType,
     cleanText(input.canonicalName, 120).toLocaleLowerCase("zh-CN"),
     cleanUrl(input.sourceUrl),
     [...input.trackSlugs].sort().join("|"),
+    cleanText(input.taxonomyType, 80),
   ].join("::");
   return `capture-${stableTrackingCaptureHash(key)}`;
 }
@@ -225,16 +234,16 @@ function normalizeEntityDraft(draft: TrackingCaptureEntityDraft): TrackingCaptur
   if (draft.entityType === "person") {
     const parsed = validatePersonLabel(rawName);
     if (!parsed.valid) throw new Error(`人物标签无效：${parsed.message}`);
-    return { entityType: "person", name: parsed.normalized };
+    return { entityType: "person", name: parsed.normalized, ...(cleanText(draft.taxonomyType, 80) ? { taxonomyType: cleanText(draft.taxonomyType, 80) } : {}) };
   }
   if (draft.entityType === "topic") {
     const parsed = validateTrackingKeyword(rawName);
     if (!parsed.valid) throw new Error(`技术／主题无效：${parsed.message}`);
-    return { entityType: "topic", name: parsed.normalized };
+    return { entityType: "topic", name: parsed.normalized, ...(cleanText(draft.taxonomyType, 80) ? { taxonomyType: cleanText(draft.taxonomyType, 80) } : {}) };
   }
   const companyName = rawName.replace(/\s*公司$/u, "").trim();
   if (companyName.length < 2) throw new Error("公司名称至少需要两个有效字符。");
-  return { entityType: "company", name: companyName };
+  return { entityType: "company", name: companyName, ...(cleanText(draft.taxonomyType, 80) ? { taxonomyType: cleanText(draft.taxonomyType, 80) } : {}) };
 }
 
 function appendUnique(values: string[], value: string): { values: string[]; added: boolean } {
@@ -303,7 +312,7 @@ export function applyTrackingCapture(input: ApplyTrackingCaptureInput): ApplyTra
       resolution: resolveTrackingEntity({
         requestedType: entity.entityType,
         name: entity.name,
-        source,
+        source: { ...source, ...(entity.taxonomyType ? { taxonomyType: entity.taxonomyType } : {}) },
       }),
     }))
     .filter(
@@ -324,6 +333,7 @@ export function applyTrackingCapture(input: ApplyTrackingCaptureInput): ApplyTra
           return (
             row.resolution.status === candidate.resolution.status &&
             leftType === rightType &&
+            row.resolution.taxonomyType === candidate.resolution.taxonomyType &&
             leftName.toLocaleLowerCase("zh-CN") === rightName.toLocaleLowerCase("zh-CN")
           );
         }) === index,
@@ -374,6 +384,7 @@ export function applyTrackingCapture(input: ApplyTrackingCaptureInput): ApplyTra
       canonicalName: entity.name,
       sourceUrl: source.url,
       trackSlugs: selected,
+      taxonomyType: resolution.taxonomyType,
     });
     records.push({
       id,
@@ -398,6 +409,7 @@ export function applyTrackingCapture(input: ApplyTrackingCaptureInput): ApplyTra
       appliedTo,
       reasons: uniqueStrings(input.reasons ?? [], 12),
       note: cleanText(input.note, 800),
+      ...(resolution.taxonomyType ? { taxonomyType: resolution.taxonomyType } : {}),
       resolution,
     });
   }

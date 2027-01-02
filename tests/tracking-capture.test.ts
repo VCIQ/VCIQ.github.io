@@ -164,3 +164,25 @@ test("company suffix normalization cannot create an empty entity", () => {
     /公司名称至少需要两个有效字符/,
   );
 });
+
+test("same company can be captured as separate venture object types without collapsing records", () => {
+  const result = applyTrackingCapture({
+    config: config(),
+    inbox: normalizeTrackingCaptureInbox({}),
+    entities: [
+      { entityType: "company", name: "Polymarket", taxonomyType: "investment-institution" },
+      { entityType: "company", name: "Polymarket", taxonomyType: "investment-project" },
+    ],
+    selectedTrackSlugs: ["ai-agi"],
+    source,
+    capturedAt: "2026-08-05T06:00:00Z",
+    capturedBy: "VCIQ",
+  });
+  assert.equal(result.records.length, 2);
+  assert.notEqual(result.records[0].id, result.records[1].id);
+  assert.deepEqual(
+    result.records.map((row) => row.taxonomyType).sort(),
+    ["investment-institution", "investment-project"],
+  );
+  assert.ok(result.records.every((row) => row.entityType === "company"));
+});

@@ -69,6 +69,7 @@ class Resolution:
     reason: str
     decisionKey: str
     reclassified: bool
+    taxonomyType: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -85,6 +86,7 @@ def _result(
     confidence: str = "low",
     source: str = "unresolved",
     reason: str = "",
+    taxonomy_type: str = "",
 ) -> Resolution:
     return Resolution(
         status=status,
@@ -97,6 +99,7 @@ def _result(
         reason=reason,
         decisionKey=normalize_identity(name),
         reclassified=entity_type != requested_type,
+        taxonomyType=taxonomy_type,
     )
 
 
@@ -233,9 +236,23 @@ def resolve_entity(
 ) -> Resolution:
     requested_type = requested_type if requested_type in ENTITY_TYPES else "company"
     name = clean(name, 160)
+    taxonomy_type = ""
+    raw_taxonomy_type = clean((source or {}).get("taxonomyType"), 80)
+    if raw_taxonomy_type:
+        try:
+            from .venture_taxonomy import validate_taxonomy_type
+        except ImportError:
+            from venture_taxonomy import validate_taxonomy_type
+        runtime_kind = {"company": "company", "person": "person", "topic": "technology"}[requested_type]
+        try:
+            taxonomy_type, expected_entity_type = validate_taxonomy_type(raw_taxonomy_type, runtime_kind)
+        except ValueError as exc:
+            return _result(taxonomy_type=taxonomy_type, requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason=str(exc))
+        if expected_entity_type != requested_type:
+            return _result(requested_type=requested_type, name=name, status="review", entity_type=requested_type, canonical_name=name, confidence="low", source="venture-taxonomy", reason="业务对象类型与运行时实体类型不兼容，不能自动解析。")
     key = normalize_identity(name)
     if not key:
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="rejected",
@@ -249,7 +266,7 @@ def resolve_entity(
     )
     reviewed = decisions.get(key)
     if reviewed:
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status=reviewed["status"],
@@ -268,7 +285,7 @@ def resolve_entity(
     ).get(key, [])
     if len(companies) == 1:
         company = companies[0]
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="resolved",
@@ -280,7 +297,7 @@ def resolve_entity(
             reason="名称唯一命中正式公司注册表。",
         )
     if len(companies) > 1:
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="review",
@@ -295,7 +312,7 @@ def resolve_entity(
     ).get(key, [])
     if len(persons) == 1:
         person = persons[0]
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="resolved",
@@ -307,7 +324,7 @@ def resolve_entity(
             reason="名称唯一命中正式人物目录。",
         )
     if len(persons) > 1:
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="review",
@@ -325,9 +342,22 @@ def resolve_entity(
             from institution_identity import lookup as institution_lookup
         institutions = institution_lookup(name)
         if institutions:
+            if taxonomy_type and taxonomy_type != "investment-institution":
+                return _result(
+                    taxonomy_type=taxonomy_type,
+                    requested_type=requested_type,
+                    name=name,
+                    status="review",
+                    entity_type=requested_type,
+                    canonical_name=name,
+                    confidence="low",
+                    source="venture-taxonomy",
+                    reason="名称命中投资机构目录，但当前指定对象类型不是投资机构，需人工消歧。",
+                )
             unique = len(institutions) == 1
             institution = institutions[0]
             return _result(
+                taxonomy_type=taxonomy_type,
                 requested_type=requested_type, name=name,
                 status="resolved" if unique else "review", entity_type="company",
                 canonical_name=institution["name"] if unique else name,
@@ -341,7 +371,7 @@ def resolve_entity(
         tracking_payload if tracking_payload is not None else load_json(TRACKING_PATH, {})
     ).get(key, [])
     if len(topics) == 1:
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="resolved",
@@ -355,7 +385,7 @@ def resolve_entity(
 
     if requested_type in {"person", "topic"}:
         label = "人物" if requested_type == "person" else "技术／主题"
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="resolved",
@@ -370,7 +400,7 @@ def resolve_entity(
     context = source_text(source)
     local = context_window(context, name)
     if PERSON_CUES.search(local) or TOPIC_CUES.search(local):
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="review",
@@ -385,7 +415,7 @@ def resolve_entity(
             ),
         )
     if COMPANY_CUES.search(local) or COMPANY_NAME_CUES.search(name):
-        return _result(
+        return _result(taxonomy_type=taxonomy_type, 
             requested_type=requested_type,
             name=name,
             status="resolved",
@@ -397,7 +427,7 @@ def resolve_entity(
             reason="原文邻近语境存在公司、企业或平台表述，可进入候选审核。",
         )
 
-    return _result(
+    return _result(taxonomy_type=taxonomy_type, 
         requested_type=requested_type,
         name=name,
         status="review",
