@@ -476,7 +476,7 @@ export function updateFavoritePersonalTags(id: string, tags: string[]): Favorite
   const normalized = normalizeFavorite({ ...target, personalTags: tags });
   if (!normalized) return null;
   const next = current.map((item) => item.id === id ? normalized : item);
-  persistFavoriteItems(next);
+  writeFavoriteItems(next);
   return normalized;
 }
 
