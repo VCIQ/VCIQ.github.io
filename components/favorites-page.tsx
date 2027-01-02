@@ -273,6 +273,7 @@ export function FavoritesPage() {
         item.eventType ?? "",
         ...item.keywords,
         ...item.sectors,
+        ...(item.personalTags ?? []),
       ].some((value) => value.toLocaleLowerCase("zh-CN").includes(needle));
     });
     return sortFavorites(filtered, sortMode);
