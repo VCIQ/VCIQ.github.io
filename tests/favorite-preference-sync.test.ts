@@ -30,6 +30,22 @@ test("favorite preference payload resolves internal VCIQ links to public URLs", 
   assert.equal("token" in (payload?.item ?? {}), false);
 });
 
+
+test("private personal favorite tags are never included in cloud preference payloads", () => {
+  const payload = buildFavoritePreferenceSyncPayload("save", {
+    id: "article-private-tags",
+    href: "https://example.com/public-article",
+    title: "公开文章",
+    channel: "reports",
+    channelLabel: "研究报告",
+    personalTags: ["私人的研究判断", "待和导师讨论"],
+  } as never, "https://vciq.github.io");
+  assert.ok(payload);
+  assert.equal("personalTags" in (payload?.item ?? {}), false);
+  assert.equal(JSON.stringify(payload).includes("私人的研究判断"), false);
+  assert.equal(JSON.stringify(payload).includes("待和导师讨论"), false);
+});
+
 test("invalid favorite links are never sent to the preference endpoint", () => {
   const payload = buildFavoritePreferenceSyncPayload("save", {
     id: "bad",
