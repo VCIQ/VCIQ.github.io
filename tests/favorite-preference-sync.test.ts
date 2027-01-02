@@ -127,7 +127,7 @@ test("favorite UX writes local storage before best-effort preference sync", asyn
 test("public tag suggestion sends only the explicit selection with credentialed CORS", async () => {
   const previousWindow = globalThis.window;
   const previousFetch = globalThis.fetch;
-  let captured: { input: RequestInfo | URL; init?: RequestInit } | null = null;
+  const captured: { current?: { input: RequestInfo | URL; init?: RequestInit } } = {};
 
   Object.defineProperty(globalThis, "window", {
     configurable: true,
@@ -136,7 +136,7 @@ test("public tag suggestion sends only the explicit selection with credentialed 
   Object.defineProperty(globalThis, "fetch", {
     configurable: true,
     value: async (input: RequestInfo | URL, init?: RequestInit) => {
-      captured = { input, init };
+      captured.current = { input, init };
       return Response.json({ submitted: 1 }, { status: 201 });
     },
   });
@@ -149,11 +149,11 @@ test("public tag suggestion sends only the explicit selection with credentialed 
       tags: ["AI infrastructure"],
     });
     assert.deepEqual(result, { submitted: 1 });
-    assert.ok(captured);
-    assert.equal(captured.init?.method, "POST");
-    assert.equal(captured.init?.credentials, "include");
-    assert.equal(captured.init?.mode, "cors");
-    const body = JSON.parse(String(captured.init?.body ?? "{}")) as Record<string, unknown>;
+    assert.ok(captured.current);
+    assert.equal(captured.current?.init?.method, "POST");
+    assert.equal(captured.current?.init?.credentials, "include");
+    assert.equal(captured.current?.init?.mode, "cors");
+    const body = JSON.parse(String(captured.current?.init?.body ?? "{}")) as Record<string, unknown>;
     assert.deepEqual(Object.keys(body).sort(), ["favoriteId", "href", "tags", "title"]);
     assert.deepEqual(body.tags, ["AI infrastructure"]);
     assert.equal(JSON.stringify(body).includes("private note"), false);
