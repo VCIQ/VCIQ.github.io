@@ -5,6 +5,7 @@ import test from "node:test";
 import {
   bootstrapFavoritePreferenceHistory,
   buildFavoritePreferenceSyncPayload,
+  submitFavoriteTagSuggestion,
 } from "../lib/favorite-preference-sync";
 
 test("favorite preference payload resolves internal VCIQ links to public URLs", () => {
@@ -121,4 +122,44 @@ test("favorite UX writes local storage before best-effort preference sync", asyn
   assert.match(source, /void syncFavoritePreference/);
   assert.match(source, /bootstrapFavoritePreferenceHistory/);
   assert.match(source, /preferenceBootstrapStarted/);
+});
+
+test("public tag suggestion sends only the explicit selection with credentialed CORS", async () => {
+  const previousWindow = globalThis.window;
+  const previousFetch = globalThis.fetch;
+  let captured: { input: RequestInfo | URL; init?: RequestInit } | null = null;
+
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: { location: { origin: "https://vciq.github.io" } },
+  });
+  Object.defineProperty(globalThis, "fetch", {
+    configurable: true,
+    value: async (input: RequestInfo | URL, init?: RequestInit) => {
+      captured = { input, init };
+      return Response.json({ submitted: 1 }, { status: 201 });
+    },
+  });
+
+  try {
+    const result = await submitFavoriteTagSuggestion({
+      favoriteId: "favorite-123",
+      href: "https://example.com/article",
+      title: "Public article",
+      tags: ["AI infrastructure"],
+    });
+    assert.deepEqual(result, { submitted: 1 });
+    assert.ok(captured);
+    assert.equal(captured.init?.method, "POST");
+    assert.equal(captured.init?.credentials, "include");
+    assert.equal(captured.init?.mode, "cors");
+    const body = JSON.parse(String(captured.init?.body ?? "{}")) as Record<string, unknown>;
+    assert.deepEqual(Object.keys(body).sort(), ["favoriteId", "href", "tags", "title"]);
+    assert.deepEqual(body.tags, ["AI infrastructure"]);
+    assert.equal(JSON.stringify(body).includes("private note"), false);
+  } finally {
+    if (previousWindow === undefined) Reflect.deleteProperty(globalThis, "window");
+    else Object.defineProperty(globalThis, "window", { configurable: true, value: previousWindow });
+    Object.defineProperty(globalThis, "fetch", { configurable: true, value: previousFetch });
+  }
 });
