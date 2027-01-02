@@ -56,12 +56,23 @@ def _remap_track_mappings(
             raise ValueError(f"invalid sector redirect source: {source}")
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,71}", target):
             raise ValueError(f"invalid sector redirect target: {target}")
-        if source == target or target not in active_sector_slugs:
-            raise ValueError(f"invalid sector redirect target for {source}: {target}")
+        if source == target:
+            raise ValueError(f"invalid self-referential sector redirect for {source}")
         prior = redirect_map.get(source)
         if prior and prior != target:
             raise ValueError(f"conflicting sector redirects for {source}")
         redirect_map[source] = target
+
+    for source in redirect_map:
+        slug = source
+        visited: set[str] = set()
+        while slug in redirect_map:
+            if slug in visited:
+                raise ValueError(f"cyclic sector redirects involving {slug}")
+            visited.add(slug)
+            slug = redirect_map[slug]
+        if slug not in active_sector_slugs:
+            raise ValueError(f"sector redirect {source} resolves to unknown sector {slug}")
 
     remapped: dict[str, list[str]] = {}
     changed = 0
