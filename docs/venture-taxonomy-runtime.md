@@ -8,7 +8,7 @@ The private `VCIQ/tracking-admin` PostgreSQL taxonomy registry is the management
 - independently managed business object types;
 - many-to-many sector/object-type relations.
 
-The public repository keeps a validated runtime projection at `config/venture_taxonomy.json`. Its `trackMappings` are public collection policy and remain locally owned by this repository. The private registry may update sector/type/relation data but cannot overwrite or delete track mappings.
+The public repository keeps a validated runtime projection at `config/venture_taxonomy.json`. Its `trackMappings` are public collection policy and remain locally owned by this repository. The private registry may update sector/type/relation data but cannot overwrite or delete track mappings. It may also export append-only audited sector-merge redirects; the public sync writer uses those redirects to remap existing track mappings to the surviving sector, including multi-step merges, and rejects cycles or unknown final targets.
 
 ## Cross-repository synchronization
 
@@ -50,6 +50,6 @@ The business taxonomy type is retained as `taxonomyType`; it must not be inferre
 
 - Invalid or mismatched taxonomy types are queued for review; they do not silently fall back to company.
 - Unknown or duplicate slugs and dangling relations fail the sync.
-- If a sector removal would orphan a current public track mapping, the sync is rejected and the previous projection remains unchanged.
+- If a sector removal would orphan a current public track mapping without a valid audited merge redirect, the sync is rejected and the previous projection remains unchanged.
 - The sync is explicit and event-driven; it does not add a new schedule, paid API, crawler request or automatic publication path.
 - This PR does not deploy the private admin app or apply its PostgreSQL migration. The admin migration must be applied through its existing controlled migration process before the sync button is used in production.
