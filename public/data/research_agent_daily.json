@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:04:03+00:00",
+  "generatedAt": "2027-01-02T09:14:20+00:00",
   "asOfDate": "2027-01-02",
-  "runStatus": "no-material-change",
+  "runStatus": "rules-only",
   "reviewStatus": "automated_unreviewed",
   "baselineSource": "snapshot",
   "model": {
@@ -14,46 +14,2224 @@
     "usage": {}
   },
   "changeSummary": {
-    "totalDetected": 4,
-    "total": 0,
-    "byDataset": {},
-    "byChangeType": {
-      "external_event": 1,
-      "source_refresh": 3
+    "totalDetected": 7,
+    "total": 4,
+    "byDataset": {
+      "track": 4
     },
-    "externalCandidates": 1,
-    "qualityRejected": 1,
-    "maintenanceExcluded": 3,
+    "byChangeType": {
+      "external_event": 5,
+      "data_maintenance": 2
+    },
+    "externalCandidates": 5,
+    "qualityRejected": 0,
+    "maintenanceExcluded": 2,
     "aggregatedEvents": 0,
-    "highestImportance": 0,
+    "highestImportance": 76,
     "verifiedChangeTotal": 0,
-    "candidateTotal": 0,
+    "candidateTotal": 4,
     "auxiliaryLeadTotal": 0,
-    "rejectedTotal": 1,
-    "newEvents": 0,
+    "rejectedTotal": 0,
+    "newEvents": 3,
     "reconfirmations": 0,
-    "updates": 0,
+    "updates": 1,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0
+    "duplicatesSuppressed": 1
   },
   "analysis": {
     "mode": "structured-change-only",
     "isResearchJudgment": false,
-    "executiveSummary": "本轮检测到 1 个外部事实候选，但全部未通过证据质量门。 质量门诊断：缺少发布时间 4。",
-    "keyDevelopments": [],
+    "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
+    "keyDevelopments": [
+      {
+        "title": "待复核｜风险投资 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "风险投资"
+        ],
+        "evidenceIds": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "title": "待复核｜生物科技 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "生物科技"
+        ],
+        "evidenceIds": [
+          "E004"
+        ]
+      },
+      {
+        "title": "待复核｜GEO 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "GEO"
+        ],
+        "evidenceIds": [
+          "E005"
+        ]
+      },
+      {
+        "title": "待复核｜AI / AGI 的 latestEvents 发生变化。",
+        "assessment": "这是通过基础证据质量门的外部事实候选，仅确认结构化字段变化；当前未生成影响判断，不应视为研究结论。",
+        "importance": 4,
+        "confidence": "low",
+        "entities": [
+          "AI / AGI"
+        ],
+        "evidenceIds": [
+          "E006",
+          "E007"
+        ]
+      }
+    ],
     "thesisUpdates": [],
-    "watchlist": [],
+    "watchlist": [
+      {
+        "item": "复核高优先级变化的原始信源",
+        "reason": "请核对原始证据是否完整支持对应字段。",
+        "nextEvidence": "监管文件、公司公告或至少一个独立高等级来源。",
+        "evidenceIds": [
+          "E001",
+          "E002"
+        ]
+      }
+    ],
     "risks": [],
-    "methodologyNote": "结构化变化检查；本期无材料变化。未执行生成式研判。"
+    "methodologyNote": "依照本地规则整理。仅整理有来源的变化。"
   },
-  "changes": [],
-  "evidence": [],
+  "changes": [
+    {
+      "id": "chg-14522b27e4f84ea5c414",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "track-1ccjq49",
+      "entityName": "风险投资",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "风险投资 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-a712bc4adb30082b",
+            "importance": 76,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2027-01-02",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "BEIJING, Jan. 1, 2027 /PRNewswire/ -- Wind and sand are a daily reality in Dubai. Every morning, fine dust slips through window gaps and settles on living-room floors — a detail Icey Bin, head of global branding at a Shenzhen-based cleaning robotics company, zeroed in on when she led a...",
+            "title": "Global Times: From oil powerhouse to robotics hub, Chinese firms turn Middle East AI ambitions into reality",
+            "url": "https://www.prnewswire.com/news-releases/global-times-from-oil-powerhouse-to-robotics-hub-chinese-firms-turn-middle-east-ai-ambitions-into-reality-302977271.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-063737a9ff0a1a93",
+            "importance": 76,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-02",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Cellhasher has shown a box of what appear to be 80 recycled Pixels that it says Google requested The company links it to a Google-backed plan for a 2,000-phone data center at UC San Diego Its 640GB of RAM is split across 80 small computers, so it can't act like one big server Cellhasher, a US company which sells rack hardware for running smartphones in bulk, has shown off a box that appears to hold 80 recycled Google Pixels, and it says Google itself requested the models inside. Its post on X li",
+            "title": "80 TPUs in a box of old Pixels: Google's recycled phone project still has to prove it can use them",
+            "url": "https://www.techradar.com/pro/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-still-has-to-prove-it-can-use-them"
+          },
+          {
+            "eventType": "融资",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-4b256454fce8eeb6",
+            "importance": 91,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-01",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "If you've been following the news in recent weeks you won't have been able to escape Nvidia. The company's president and CEO, Jensen Huang, is embroiled in a scandal that saw him leave, and then return within a matter of days as the board course-corrected. Donald Trump was among those supporting Huang, and the story is about as mainstream-news as things can get in the computing world. And, at right about the same time, we were treated to more viable leaks about Nvidia's RTX 60 series of GeForce",
+            "title": "If Nvidia wants to course-correct its PR disaster, it needs to get the RTX 60 series right",
+            "url": "https://www.techradar.com/computing/gpu/nvidias-woes-could-be-forgotten-in-2027-all-it-needs-to-do-is-release-new-gpus"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-fb422a7c8b591a36",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+            "title": "Edge AI Daily 早报（1月2日）",
+            "url": "https://www.tmtpost.com/8260236.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+            "importance": 76,
+            "name": "AliExpress 官方网站",
+            "platformName": "用户公司来源",
+            "publishedAt": "2027-01-02",
+            "sourceName": "AliExpress 官方网站",
+            "sourceRole": "primary",
+            "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+            "title": "AliExpress",
+            "url": "https://www.aliexpress.com/wholesale"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-a712bc4adb30082b",
+            "importance": 76,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2027-01-02",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "BEIJING, Jan. 1, 2027 /PRNewswire/ -- Wind and sand are a daily reality in Dubai. Every morning, fine dust slips through window gaps and settles on living-room floors — a detail Icey Bin, head of global branding at a Shenzhen-based cleaning robotics company, zeroed in on when she led a...",
+            "title": "Global Times: From oil powerhouse to robotics hub, Chinese firms turn Middle East AI ambitions into reality",
+            "url": "https://www.prnewswire.com/news-releases/global-times-from-oil-powerhouse-to-robotics-hub-chinese-firms-turn-middle-east-ai-ambitions-into-reality-302977271.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techdirt-2a260169a628e2c4",
+            "importance": 76,
+            "name": "Techdirt",
+            "platformName": "Techdirt",
+            "publishedAt": "2027-01-02",
+            "sourceName": "Techdirt",
+            "sourceRole": "corroboration",
+            "summary": "In reply to Anonymous Coward . When you present your position as \"so [something I didn't say, and something that is blatantly false]\" I am going to question your seriousness or your ability to hold a conversation. So, no, that is not my position, because we are not talking about \"random sentence generators.\" I get that this was a popular way to describe early LLM's (\"stochastic parrots\") but anyone who still thinks that LLMs generate \"randomly\" is so fucking clueless as to not be worth talking t",
+            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-063737a9ff0a1a93",
+            "importance": 76,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-02",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Cellhasher has shown a box of what appear to be 80 recycled Pixels that it says Google requested The company links it to a Google-backed plan for a 2,000-phone data center at UC San Diego Its 640GB of RAM is split across 80 small computers, so it can't act like one big server Cellhasher, a US company which sells rack hardware for running smartphones in bulk, has shown off a box that appears to hold 80 recycled Google Pixels, and it says Google itself requested the models inside. Its post on X li",
+            "title": "80 TPUs in a box of old Pixels: Google's recycled phone project still has to prove it can use them",
+            "url": "https://www.techradar.com/pro/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-still-has-to-prove-it-can-use-them"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-60060e5121040961",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "让韦神坐不住的，是一篇连作者都没看懂的AI论文。",
+            "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+            "url": "https://www.tmtpost.com/8260324.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-fb422a7c8b591a36",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+            "title": "Edge AI Daily 早报（1月2日）",
+            "url": "https://www.tmtpost.com/8260236.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-a712bc4adb30082b",
+              "importance": 76,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2027-01-02",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "BEIJING, Jan. 1, 2027 /PRNewswire/ -- Wind and sand are a daily reality in Dubai. Every morning, fine dust slips through window gaps and settles on living-room floors — a detail Icey Bin, head of global branding at a Shenzhen-based cleaning robotics company, zeroed in on when she led a...",
+              "title": "Global Times: From oil powerhouse to robotics hub, Chinese firms turn Middle East AI ambitions into reality",
+              "url": "https://www.prnewswire.com/news-releases/global-times-from-oil-powerhouse-to-robotics-hub-chinese-firms-turn-middle-east-ai-ambitions-into-reality-302977271.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-063737a9ff0a1a93",
+              "importance": 76,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-02",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Cellhasher has shown a box of what appear to be 80 recycled Pixels that it says Google requested The company links it to a Google-backed plan for a 2,000-phone data center at UC San Diego Its 640GB of RAM is split across 80 small computers, so it can't act like one big server Cellhasher, a US company which sells rack hardware for running smartphones in bulk, has shown off a box that appears to hold 80 recycled Google Pixels, and it says Google itself requested the models inside. Its post on X li",
+              "title": "80 TPUs in a box of old Pixels: Google's recycled phone project still has to prove it can use them",
+              "url": "https://www.techradar.com/pro/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-still-has-to-prove-it-can-use-them"
+            },
+            {
+              "eventType": "融资",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-4b256454fce8eeb6",
+              "importance": 91,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-01",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "If you've been following the news in recent weeks you won't have been able to escape Nvidia. The company's president and CEO, Jensen Huang, is embroiled in a scandal that saw him leave, and then return within a matter of days as the board course-corrected. Donald Trump was among those supporting Huang, and the story is about as mainstream-news as things can get in the computing world. And, at right about the same time, we were treated to more viable leaks about Nvidia's RTX 60 series of GeForce",
+              "title": "If Nvidia wants to course-correct its PR disaster, it needs to get the RTX 60 series right",
+              "url": "https://www.techradar.com/computing/gpu/nvidias-woes-could-be-forgotten-in-2027-all-it-needs-to-do-is-release-new-gpus"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-fb422a7c8b591a36",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+              "title": "Edge AI Daily 早报（1月2日）",
+              "url": "https://www.tmtpost.com/8260236.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+              "importance": 76,
+              "name": "AliExpress 官方网站",
+              "platformName": "用户公司来源",
+              "publishedAt": "2027-01-02",
+              "sourceName": "AliExpress 官方网站",
+              "sourceRole": "primary",
+              "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+              "title": "AliExpress",
+              "url": "https://www.aliexpress.com/wholesale"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-a712bc4adb30082b",
+              "importance": 76,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2027-01-02",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "BEIJING, Jan. 1, 2027 /PRNewswire/ -- Wind and sand are a daily reality in Dubai. Every morning, fine dust slips through window gaps and settles on living-room floors — a detail Icey Bin, head of global branding at a Shenzhen-based cleaning robotics company, zeroed in on when she led a...",
+              "title": "Global Times: From oil powerhouse to robotics hub, Chinese firms turn Middle East AI ambitions into reality",
+              "url": "https://www.prnewswire.com/news-releases/global-times-from-oil-powerhouse-to-robotics-hub-chinese-firms-turn-middle-east-ai-ambitions-into-reality-302977271.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techdirt-2a260169a628e2c4",
+              "importance": 76,
+              "name": "Techdirt",
+              "platformName": "Techdirt",
+              "publishedAt": "2027-01-02",
+              "sourceName": "Techdirt",
+              "sourceRole": "corroboration",
+              "summary": "In reply to Anonymous Coward . When you present your position as \"so [something I didn't say, and something that is blatantly false]\" I am going to question your seriousness or your ability to hold a conversation. So, no, that is not my position, because we are not talking about \"random sentence generators.\" I get that this was a popular way to describe early LLM's (\"stochastic parrots\") but anyone who still thinks that LLMs generate \"randomly\" is so fucking clueless as to not be worth talking t",
+              "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+              "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-063737a9ff0a1a93",
+              "importance": 76,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-02",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Cellhasher has shown a box of what appear to be 80 recycled Pixels that it says Google requested The company links it to a Google-backed plan for a 2,000-phone data center at UC San Diego Its 640GB of RAM is split across 80 small computers, so it can't act like one big server Cellhasher, a US company which sells rack hardware for running smartphones in bulk, has shown off a box that appears to hold 80 recycled Google Pixels, and it says Google itself requested the models inside. Its post on X li",
+              "title": "80 TPUs in a box of old Pixels: Google's recycled phone project still has to prove it can use them",
+              "url": "https://www.techradar.com/pro/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-still-has-to-prove-it-can-use-them"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-60060e5121040961",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "让韦神坐不住的，是一篇连作者都没看懂的AI论文。",
+              "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+              "url": "https://www.tmtpost.com/8260324.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-fb422a7c8b591a36",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+              "title": "Edge AI Daily 早报（1月2日）",
+              "url": "https://www.tmtpost.com/8260236.html"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E001",
+            "E002"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E001",
+        "E002"
+      ],
+      "supportingEvidenceIds": [
+        "E001",
+        "E002"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 2,
+        "total": 2
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-c8d26c215b1a71330324"
+      ],
+      "eventLifecycles": {
+        "evt-c8d26c215b1a71330324": "first_seen"
+      },
+      "eventId": "evt-c8d26c215b1a71330324",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2027-01-02T09:14:20+00:00",
+      "lastSeenAt": "2027-01-02T09:14:20+00:00"
+    },
+    {
+      "id": "chg-0a048c195e0af18d4c13",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "biotech",
+      "entityName": "生物科技",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "生物科技 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-64d22088adcb952b",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-01",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "2026 年对 AI 行业而言是剧变的一年。临近年末，不少研究者、创业者和科技高管陆续发布了年终复盘。不过，比起总结过去一年，眼下更值得关心的，或许是下一个 12 个月还会发生什么。",
+            "title": "微软AI掌门人新年预测：“外星智能”年底降临，生物学进度一年顶十年",
+            "url": "https://www.mittrchina.com/news/detail/17469"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-3c2e048a89177d10",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The breach was discovered on December 15.",
+            "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+            "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-abd7e8b38e74929c",
+            "importance": 82,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-01",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Writers never want to repeat themselves, but it would be impossible for me to sum up 2026 without doing what I did at the end of 2023, 2024 and 2025 and focusing on AI. Predictable, yes, but also inevitable — because the pace of change right now is almost certainly unmatched in human history. Plus, 2026 was markedly different from the years that came before, because AI stopped being just a tech thing, and started reshaping the whole world in real time. Is any company safe from AI-enabled hacking",
+            "title": "TechRadar's Year in Review 2026: the trends, controversies, and launches that got you talking",
+            "url": "https://www.techradar.com/tech/techradars-year-in-review-2026-ai-everywhere-spy-drama-the-retro-revival-and-the-game-that-changed-everything"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-e5b2b5d9895dd6c0",
+            "importance": 76,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-01",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Welcome to 2027! We're only a matter of hours into the new year, but the sales are already underway at many retailers right now — and some have been live since Christmas. So, if you've got some money left to spend on gift cards or are looking to treat yourself in the new year, you can check out some of the best New Year sales right here. I'll just be clear: not all of the offers are as good as those we saw during Black Friday in November. However, a good number of the deals are the same at Amazo",
+            "title": "Today's best New Year sales — 16 top deals on Amazon, Best Buy, Walmart, Samsung, Dell, and more",
+            "url": "https://www.techradar.com/seasonal-sales/todays-best-new-year-sales-16-top-deals-on-amazon-best-buy-walmart-samsung-dell-and-more"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-b34b95de98ae6b78",
+            "importance": 84,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+            "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "mittrchina-public-news-64d22088adcb952b",
+            "importance": 76,
+            "name": "麻省理工科技评论中文网",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-01",
+            "sourceName": "麻省理工科技评论中文网",
+            "sourceRole": "corroboration",
+            "summary": "2026 年对 AI 行业而言是剧变的一年。临近年末，不少研究者、创业者和科技高管陆续发布了年终复盘。不过，比起总结过去一年，眼下更值得关心的，或许是下一个 12 个月还会发生什么。",
+            "title": "微软AI掌门人新年预测：“外星智能”年底降临，生物学进度一年顶十年",
+            "url": "https://www.mittrchina.com/news/detail/17469"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-3c2e048a89177d10",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The breach was discovered on December 15.",
+            "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+            "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techradar-abd7e8b38e74929c",
+            "importance": 82,
+            "name": "TechRadar",
+            "platformName": "TechRadar",
+            "publishedAt": "2027-01-01",
+            "sourceName": "TechRadar",
+            "sourceRole": "corroboration",
+            "summary": "Writers never want to repeat themselves, but it would be impossible for me to sum up 2026 without doing what I did at the end of 2023, 2024 and 2025 and focusing on AI. Predictable, yes, but also inevitable — because the pace of change right now is almost certainly unmatched in human history. Plus, 2026 was markedly different from the years that came before, because AI stopped being just a tech thing, and started reshaping the whole world in real time. Is any company safe from AI-enabled hacking",
+            "title": "TechRadar's Year in Review 2026: the trends, controversies, and launches that got you talking",
+            "url": "https://www.techradar.com/tech/techradars-year-in-review-2026-ai-everywhere-spy-drama-the-retro-revival-and-the-game-that-changed-everything"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-b34b95de98ae6b78",
+            "importance": 84,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+            "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-3d7c2fa9f81b52f3",
+            "importance": 84,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-01",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "过去依靠品牌扩张和渠道建设形成的增长模式，开始面临新的挑战。",
+            "title": "今年投资超7亿元！汤臣倍健，悄悄变身AI圈“隐形金主”",
+            "url": "https://www.tmtpost.com/8259641.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-64d22088adcb952b",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-01",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "2026 年对 AI 行业而言是剧变的一年。临近年末，不少研究者、创业者和科技高管陆续发布了年终复盘。不过，比起总结过去一年，眼下更值得关心的，或许是下一个 12 个月还会发生什么。",
+              "title": "微软AI掌门人新年预测：“外星智能”年底降临，生物学进度一年顶十年",
+              "url": "https://www.mittrchina.com/news/detail/17469"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-3c2e048a89177d10",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The breach was discovered on December 15.",
+              "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+              "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-abd7e8b38e74929c",
+              "importance": 82,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-01",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Writers never want to repeat themselves, but it would be impossible for me to sum up 2026 without doing what I did at the end of 2023, 2024 and 2025 and focusing on AI. Predictable, yes, but also inevitable — because the pace of change right now is almost certainly unmatched in human history. Plus, 2026 was markedly different from the years that came before, because AI stopped being just a tech thing, and started reshaping the whole world in real time. Is any company safe from AI-enabled hacking",
+              "title": "TechRadar's Year in Review 2026: the trends, controversies, and launches that got you talking",
+              "url": "https://www.techradar.com/tech/techradars-year-in-review-2026-ai-everywhere-spy-drama-the-retro-revival-and-the-game-that-changed-everything"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-e5b2b5d9895dd6c0",
+              "importance": 76,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-01",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Welcome to 2027! We're only a matter of hours into the new year, but the sales are already underway at many retailers right now — and some have been live since Christmas. So, if you've got some money left to spend on gift cards or are looking to treat yourself in the new year, you can check out some of the best New Year sales right here. I'll just be clear: not all of the offers are as good as those we saw during Black Friday in November. However, a good number of the deals are the same at Amazo",
+              "title": "Today's best New Year sales — 16 top deals on Amazon, Best Buy, Walmart, Samsung, Dell, and more",
+              "url": "https://www.techradar.com/seasonal-sales/todays-best-new-year-sales-16-top-deals-on-amazon-best-buy-walmart-samsung-dell-and-more"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-b34b95de98ae6b78",
+              "importance": 84,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+              "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "mittrchina-public-news-64d22088adcb952b",
+              "importance": 76,
+              "name": "麻省理工科技评论中文网",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-01",
+              "sourceName": "麻省理工科技评论中文网",
+              "sourceRole": "corroboration",
+              "summary": "2026 年对 AI 行业而言是剧变的一年。临近年末，不少研究者、创业者和科技高管陆续发布了年终复盘。不过，比起总结过去一年，眼下更值得关心的，或许是下一个 12 个月还会发生什么。",
+              "title": "微软AI掌门人新年预测：“外星智能”年底降临，生物学进度一年顶十年",
+              "url": "https://www.mittrchina.com/news/detail/17469"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-3c2e048a89177d10",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The breach was discovered on December 15.",
+              "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+              "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techradar-abd7e8b38e74929c",
+              "importance": 82,
+              "name": "TechRadar",
+              "platformName": "TechRadar",
+              "publishedAt": "2027-01-01",
+              "sourceName": "TechRadar",
+              "sourceRole": "corroboration",
+              "summary": "Writers never want to repeat themselves, but it would be impossible for me to sum up 2026 without doing what I did at the end of 2023, 2024 and 2025 and focusing on AI. Predictable, yes, but also inevitable — because the pace of change right now is almost certainly unmatched in human history. Plus, 2026 was markedly different from the years that came before, because AI stopped being just a tech thing, and started reshaping the whole world in real time. Is any company safe from AI-enabled hacking",
+              "title": "TechRadar's Year in Review 2026: the trends, controversies, and launches that got you talking",
+              "url": "https://www.techradar.com/tech/techradars-year-in-review-2026-ai-everywhere-spy-drama-the-retro-revival-and-the-game-that-changed-everything"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-b34b95de98ae6b78",
+              "importance": 84,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+              "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-3d7c2fa9f81b52f3",
+              "importance": 84,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-01",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "过去依靠品牌扩张和渠道建设形成的增长模式，开始面临新的挑战。",
+              "title": "今年投资超7亿元！汤臣倍健，悄悄变身AI圈“隐形金主”",
+              "url": "https://www.tmtpost.com/8259641.html"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E004"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E004"
+      ],
+      "supportingEvidenceIds": [
+        "E004"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-72a90f8b4b493f159ecf"
+      ],
+      "eventLifecycles": {
+        "evt-72a90f8b4b493f159ecf": "first_seen"
+      },
+      "eventId": "evt-72a90f8b4b493f159ecf",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2027-01-02T09:14:20+00:00",
+      "lastSeenAt": "2027-01-02T09:14:20+00:00"
+    },
+    {
+      "id": "chg-e71b95a858dd97ba85bf",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "geo",
+      "entityName": "GEO",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "GEO 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-3c2e048a89177d10",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The breach was discovered on December 15.",
+            "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+            "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-48218bd0cc442747",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
+            "title": "FCC grants second approval for an orbital AI data center",
+            "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-the-verge-866a936d2cbc0478",
+            "importance": 76,
+            "name": "The Verge",
+            "platformName": "The Verge",
+            "publishedAt": "2027-01-01",
+            "sourceName": "The Verge",
+            "sourceRole": "corroboration",
+            "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone […]",
+            "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+            "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-15efbf2ea69616ca",
+            "importance": 82,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "SpaceX 旗下人工智能部门 SpaceXSI 周四推出了 Grok 5 测试版，进一步拓展其在前沿人工智能领域的布局；该模型旨在应用于编程、工程以及企业知识型工作。",
+            "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5480229.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+            "importance": 76,
+            "name": "AliExpress 官方网站",
+            "platformName": "用户公司来源",
+            "publishedAt": "2027-01-02",
+            "sourceName": "AliExpress 官方网站",
+            "sourceRole": "primary",
+            "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+            "title": "AliExpress",
+            "url": "https://www.aliexpress.com/wholesale"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "待交叉验证",
+            "id": "user-source-source-openai-bc1a61aec959b957",
+            "importance": 82,
+            "name": "OpenAI 官方来源",
+            "platformName": "用户媒体来源",
+            "publishedAt": "2027-01-01",
+            "sourceName": "OpenAI 官方来源",
+            "sourceRole": "corroboration",
+            "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
+            "title": "Introducing ChatGPT",
+            "url": "https://openai.com/index/chatgpt"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-3c2e048a89177d10",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The breach was discovered on December 15.",
+            "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+            "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-engadget-48218bd0cc442747",
+            "importance": 76,
+            "name": "Engadget",
+            "platformName": "Engadget",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Engadget",
+            "sourceRole": "corroboration",
+            "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
+            "title": "FCC grants second approval for an orbital AI data center",
+            "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techdirt-054f85d8139db53a",
+            "importance": 76,
+            "name": "Techdirt",
+            "platformName": "Techdirt",
+            "publishedAt": "2027-01-01",
+            "sourceName": "Techdirt",
+            "sourceRole": "corroboration",
+            "summary": "In reply to Anonymous Coward . Exactly. A company doesn't pay you to write software. They pay you to solve problems (e.g. we need to track these big piles of money). As long as that gets done right the how is largely irrelevant.",
+            "title": "Comment on Veteran Software Programmer Decides To Quit An Industry Robbed Of Joy By AI. Who’s Next? by Anonymous Coward",
+            "url": "https://www.techdirt.com/2026/12/29/veteran-software-programmer-decides-to-quit-an-industry-robbed-of-joy-by-ai-whos-next"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-15efbf2ea69616ca",
+            "importance": 82,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "SpaceX 旗下人工智能部门 SpaceXSI 周四推出了 Grok 5 测试版，进一步拓展其在前沿人工智能领域的布局；该模型旨在应用于编程、工程以及企业知识型工作。",
+            "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5480229.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "官方披露",
+            "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+            "importance": 76,
+            "name": "AliExpress 官方网站",
+            "platformName": "用户公司来源",
+            "publishedAt": "2027-01-02",
+            "sourceName": "AliExpress 官方网站",
+            "sourceRole": "primary",
+            "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+            "title": "AliExpress",
+            "url": "https://www.aliexpress.com/wholesale"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "待交叉验证",
+            "id": "user-source-source-openai-bc1a61aec959b957",
+            "importance": 82,
+            "name": "OpenAI 官方来源",
+            "platformName": "用户媒体来源",
+            "publishedAt": "2027-01-01",
+            "sourceName": "OpenAI 官方来源",
+            "sourceRole": "corroboration",
+            "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
+            "title": "Introducing ChatGPT",
+            "url": "https://openai.com/index/chatgpt"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-3c2e048a89177d10",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The breach was discovered on December 15.",
+              "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+              "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-48218bd0cc442747",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
+              "title": "FCC grants second approval for an orbital AI data center",
+              "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-the-verge-866a936d2cbc0478",
+              "importance": 76,
+              "name": "The Verge",
+              "platformName": "The Verge",
+              "publishedAt": "2027-01-01",
+              "sourceName": "The Verge",
+              "sourceRole": "corroboration",
+              "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone […]",
+              "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+              "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-15efbf2ea69616ca",
+              "importance": 82,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "SpaceX 旗下人工智能部门 SpaceXSI 周四推出了 Grok 5 测试版，进一步拓展其在前沿人工智能领域的布局；该模型旨在应用于编程、工程以及企业知识型工作。",
+              "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5480229.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+              "importance": 76,
+              "name": "AliExpress 官方网站",
+              "platformName": "用户公司来源",
+              "publishedAt": "2027-01-02",
+              "sourceName": "AliExpress 官方网站",
+              "sourceRole": "primary",
+              "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+              "title": "AliExpress",
+              "url": "https://www.aliexpress.com/wholesale"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "待交叉验证",
+              "id": "user-source-source-openai-bc1a61aec959b957",
+              "importance": 82,
+              "name": "OpenAI 官方来源",
+              "platformName": "用户媒体来源",
+              "publishedAt": "2027-01-01",
+              "sourceName": "OpenAI 官方来源",
+              "sourceRole": "corroboration",
+              "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
+              "title": "Introducing ChatGPT",
+              "url": "https://openai.com/index/chatgpt"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-3c2e048a89177d10",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The breach was discovered on December 15.",
+              "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+              "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-engadget-48218bd0cc442747",
+              "importance": 76,
+              "name": "Engadget",
+              "platformName": "Engadget",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Engadget",
+              "sourceRole": "corroboration",
+              "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
+              "title": "FCC grants second approval for an orbital AI data center",
+              "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techdirt-054f85d8139db53a",
+              "importance": 76,
+              "name": "Techdirt",
+              "platformName": "Techdirt",
+              "publishedAt": "2027-01-01",
+              "sourceName": "Techdirt",
+              "sourceRole": "corroboration",
+              "summary": "In reply to Anonymous Coward . Exactly. A company doesn't pay you to write software. They pay you to solve problems (e.g. we need to track these big piles of money). As long as that gets done right the how is largely irrelevant.",
+              "title": "Comment on Veteran Software Programmer Decides To Quit An Industry Robbed Of Joy By AI. Who’s Next? by Anonymous Coward",
+              "url": "https://www.techdirt.com/2026/12/29/veteran-software-programmer-decides-to-quit-an-industry-robbed-of-joy-by-ai-whos-next"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-15efbf2ea69616ca",
+              "importance": 82,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "SpaceX 旗下人工智能部门 SpaceXSI 周四推出了 Grok 5 测试版，进一步拓展其在前沿人工智能领域的布局；该模型旨在应用于编程、工程以及企业知识型工作。",
+              "title": "SpaceX发布Grok 5，马斯克称其“未受削弱”，暗讽Anthropic",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnym5480229.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "官方披露",
+              "id": "user-source-source-auto-aliexpress-f05ce5d7086d7e19",
+              "importance": 76,
+              "name": "AliExpress 官方网站",
+              "platformName": "用户公司来源",
+              "publishedAt": "2027-01-02",
+              "sourceName": "AliExpress 官方网站",
+              "sourceRole": "primary",
+              "summary": "Intellectual Property Protection - Privacy Policy - Cookie Preferences - Sitemap - Terms of Use - Terms of Use for South Korea Users - Information for EU consumers - Legal Information / Imprint - Transaction Services Agreement for non-EU/UK Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users - User Information Legal Enquiry Guide ©️2010-2025 AliExpress.com.",
+              "title": "AliExpress",
+              "url": "https://www.aliexpress.com/wholesale"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "待交叉验证",
+              "id": "user-source-source-openai-bc1a61aec959b957",
+              "importance": 82,
+              "name": "OpenAI 官方来源",
+              "platformName": "用户媒体来源",
+              "publishedAt": "2027-01-01",
+              "sourceName": "OpenAI 官方来源",
+              "sourceRole": "corroboration",
+              "summary": "Iterative deployment Today’s research release of ChatGPT is the latest step in OpenAI’s iterative deployment ⁠ of increasingly safe and useful AI systems.",
+              "title": "Introducing ChatGPT",
+              "url": "https://openai.com/index/chatgpt"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E005"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E005"
+      ],
+      "supportingEvidenceIds": [
+        "E005"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 1,
+        "total": 1
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-2f74512b0b1e77a65e99"
+      ],
+      "eventLifecycles": {
+        "evt-2f74512b0b1e77a65e99": "first_seen"
+      },
+      "eventId": "evt-2f74512b0b1e77a65e99",
+      "lifecycle": "first_seen",
+      "firstSeenAt": "2027-01-02T09:14:20+00:00",
+      "lastSeenAt": "2027-01-02T09:14:20+00:00"
+    },
+    {
+      "id": "chg-2d145ac60668109b4f56",
+      "dataset": "track",
+      "entityType": "核心赛道",
+      "entityId": "ai",
+      "entityName": "AI / AGI",
+      "action": "updated",
+      "changedFields": [
+        "latestEvents"
+      ],
+      "summary": "AI / AGI 的 latestEvents 发生变化。",
+      "importance": 76,
+      "before": {
+        "latestEvents": [
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-be58c7d4d33e6f22",
+            "importance": 84,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2027-01-01",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "据Semafor报道，当地时间周四，美国国家情报总监杰伊克莱顿（Jay Clayton）透露，OpenAI、 Anthropic 、Meta等头部科技企业，已经聘请第三方独立机构开展AI安全监督。这是它们今年早些时候与白宫签署一份非约束性协议的配套举措。 作为白宫《超级智能协议》签署方，这些企业还按要求设立了内部安全保障团队，并成立独立的董事会层级委员会，监督内部管控机制，在12月31日的截止日前完成相关安排。 谷歌、 SpaceX 、 英伟达 ，以及后续加入的 亚马逊 、 微软 等企业代表，同样签署了这份协议。",
+            "title": "白宫超级智能协议落地 美头部AI企业引入第三方监管机构 OpenAI、Anthropic、Meta在列",
+            "url": "https://finance.eastmoney.com/a/202701013969859632.html"
+          },
+          {
+            "eventType": "产品发布",
+            "evidenceGrade": "媒体报道",
+            "id": "prnewswire-tech-a99b19b21240c343",
+            "importance": 82,
+            "name": "PR Newswire Consumer Technology",
+            "platformName": "新闻稿",
+            "publishedAt": "2027-01-01",
+            "sourceName": "PR Newswire Consumer Technology",
+            "sourceRole": "corroboration",
+            "summary": "Sykka launches today to turn digital assets into everyday spending power, starting with a global virtual card. Users can earn up to 3% cashback on eligible purchases, with transparent pricing and card controls in one app. Sykka plans to bring AI into the payment experience, helping users...",
+            "title": "Introducing Sykka: Borderless Spending for a Digital World",
+            "url": "https://www.prnewswire.com/news-releases/introducing-sykka-borderless-spending-for-a-digital-world-302976840.html"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-b34b95de98ae6b78",
+            "importance": 84,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+            "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-3d7c2fa9f81b52f3",
+            "importance": 84,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-01",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "过去依靠品牌扩张和渠道建设形成的增长模式，开始面临新的挑战。",
+            "title": "今年投资超7亿元！汤臣倍健，悄悄变身AI圈“隐形金主”",
+            "url": "https://www.tmtpost.com/8259641.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-fb422a7c8b591a36",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+            "title": "Edge AI Daily 早报（1月2日）",
+            "url": "https://www.tmtpost.com/8260236.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "after": {
+        "latestEvents": [
+          {
+            "eventType": "商业进展",
+            "evidenceGrade": "媒体报道",
+            "id": "official-user-东方财富-半导体信源-be58c7d4d33e6f22",
+            "importance": 84,
+            "name": "东方财富",
+            "platformName": "东方财富",
+            "publishedAt": "2027-01-01",
+            "sourceName": "东方财富",
+            "sourceRole": "corroboration",
+            "summary": "据Semafor报道，当地时间周四，美国国家情报总监杰伊克莱顿（Jay Clayton）透露，OpenAI、 Anthropic 、Meta等头部科技企业，已经聘请第三方独立机构开展AI安全监督。这是它们今年早些时候与白宫签署一份非约束性协议的配套举措。 作为白宫《超级智能协议》签署方，这些企业还按要求设立了内部安全保障团队，并成立独立的董事会层级委员会，监督内部管控机制，在12月31日的截止日前完成相关安排。 谷歌、 SpaceX 、 英伟达 ，以及后续加入的 亚马逊 、 微软 等企业代表，同样签署了这份协议。",
+            "title": "白宫超级智能协议落地 美头部AI企业引入第三方监管机构 OpenAI、Anthropic、Meta在列",
+            "url": "https://finance.eastmoney.com/a/202701013969859632.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "professional-media-techdirt-2a260169a628e2c4",
+            "importance": 76,
+            "name": "Techdirt",
+            "platformName": "Techdirt",
+            "publishedAt": "2027-01-02",
+            "sourceName": "Techdirt",
+            "sourceRole": "corroboration",
+            "summary": "In reply to Anonymous Coward . When you present your position as \"so [something I didn't say, and something that is blatantly false]\" I am going to question your seriousness or your ability to hold a conversation. So, no, that is not my position, because we are not talking about \"random sentence generators.\" I get that this was a popular way to describe early LLM's (\"stochastic parrots\") but anyone who still thinks that LLMs generate \"randomly\" is so fucking clueless as to not be worth talking t",
+            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it"
+          },
+          {
+            "eventType": "产业投资",
+            "evidenceGrade": "媒体报道",
+            "id": "sina-finance-b34b95de98ae6b78",
+            "importance": 84,
+            "name": "新浪财经",
+            "platformName": "新浪",
+            "publishedAt": "2027-01-01",
+            "sourceName": "新浪财经",
+            "sourceRole": "corroboration",
+            "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+            "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-1dfa03e081e4f350",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+            "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+            "url": "https://www.tmtpost.com/8260199.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-60060e5121040961",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "让韦神坐不住的，是一篇连作者都没看懂的AI论文。",
+            "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+            "url": "https://www.tmtpost.com/8260324.html"
+          },
+          {
+            "eventType": "公司动态",
+            "evidenceGrade": "媒体报道",
+            "id": "tmtpost-fb422a7c8b591a36",
+            "importance": 76,
+            "name": "钛媒体",
+            "platformName": "专业媒体",
+            "publishedAt": "2027-01-02",
+            "sourceName": "钛媒体",
+            "sourceRole": "corroboration",
+            "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+            "title": "Edge AI Daily 早报（1月2日）",
+            "url": "https://www.tmtpost.com/8260236.html"
+          },
+          "…另 2 项"
+        ]
+      },
+      "changeType": "external_event",
+      "classificationReason": "研究对象出现新的可追溯公开事件",
+      "isResearchCandidate": true,
+      "claimFields": [
+        "latestEvents"
+      ],
+      "claimBindings": [
+        {
+          "field": "latestEvents",
+          "before": [
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-be58c7d4d33e6f22",
+              "importance": 84,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2027-01-01",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "据Semafor报道，当地时间周四，美国国家情报总监杰伊克莱顿（Jay Clayton）透露，OpenAI、 Anthropic 、Meta等头部科技企业，已经聘请第三方独立机构开展AI安全监督。这是它们今年早些时候与白宫签署一份非约束性协议的配套举措。 作为白宫《超级智能协议》签署方，这些企业还按要求设立了内部安全保障团队，并成立独立的董事会层级委员会，监督内部管控机制，在12月31日的截止日前完成相关安排。 谷歌、 SpaceX 、 英伟达 ，以及后续加入的 亚马逊 、 微软 等企业代表，同样签署了这份协议。",
+              "title": "白宫超级智能协议落地 美头部AI企业引入第三方监管机构 OpenAI、Anthropic、Meta在列",
+              "url": "https://finance.eastmoney.com/a/202701013969859632.html"
+            },
+            {
+              "eventType": "产品发布",
+              "evidenceGrade": "媒体报道",
+              "id": "prnewswire-tech-a99b19b21240c343",
+              "importance": 82,
+              "name": "PR Newswire Consumer Technology",
+              "platformName": "新闻稿",
+              "publishedAt": "2027-01-01",
+              "sourceName": "PR Newswire Consumer Technology",
+              "sourceRole": "corroboration",
+              "summary": "Sykka launches today to turn digital assets into everyday spending power, starting with a global virtual card. Users can earn up to 3% cashback on eligible purchases, with transparent pricing and card controls in one app. Sykka plans to bring AI into the payment experience, helping users...",
+              "title": "Introducing Sykka: Borderless Spending for a Digital World",
+              "url": "https://www.prnewswire.com/news-releases/introducing-sykka-borderless-spending-for-a-digital-world-302976840.html"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-b34b95de98ae6b78",
+              "importance": 84,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+              "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-3d7c2fa9f81b52f3",
+              "importance": 84,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-01",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "过去依靠品牌扩张和渠道建设形成的增长模式，开始面临新的挑战。",
+              "title": "今年投资超7亿元！汤臣倍健，悄悄变身AI圈“隐形金主”",
+              "url": "https://www.tmtpost.com/8259641.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-fb422a7c8b591a36",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+              "title": "Edge AI Daily 早报（1月2日）",
+              "url": "https://www.tmtpost.com/8260236.html"
+            },
+            "…另 2 项"
+          ],
+          "after": [
+            {
+              "eventType": "商业进展",
+              "evidenceGrade": "媒体报道",
+              "id": "official-user-东方财富-半导体信源-be58c7d4d33e6f22",
+              "importance": 84,
+              "name": "东方财富",
+              "platformName": "东方财富",
+              "publishedAt": "2027-01-01",
+              "sourceName": "东方财富",
+              "sourceRole": "corroboration",
+              "summary": "据Semafor报道，当地时间周四，美国国家情报总监杰伊克莱顿（Jay Clayton）透露，OpenAI、 Anthropic 、Meta等头部科技企业，已经聘请第三方独立机构开展AI安全监督。这是它们今年早些时候与白宫签署一份非约束性协议的配套举措。 作为白宫《超级智能协议》签署方，这些企业还按要求设立了内部安全保障团队，并成立独立的董事会层级委员会，监督内部管控机制，在12月31日的截止日前完成相关安排。 谷歌、 SpaceX 、 英伟达 ，以及后续加入的 亚马逊 、 微软 等企业代表，同样签署了这份协议。",
+              "title": "白宫超级智能协议落地 美头部AI企业引入第三方监管机构 OpenAI、Anthropic、Meta在列",
+              "url": "https://finance.eastmoney.com/a/202701013969859632.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "professional-media-techdirt-2a260169a628e2c4",
+              "importance": 76,
+              "name": "Techdirt",
+              "platformName": "Techdirt",
+              "publishedAt": "2027-01-02",
+              "sourceName": "Techdirt",
+              "sourceRole": "corroboration",
+              "summary": "In reply to Anonymous Coward . When you present your position as \"so [something I didn't say, and something that is blatantly false]\" I am going to question your seriousness or your ability to hold a conversation. So, no, that is not my position, because we are not talking about \"random sentence generators.\" I get that this was a popular way to describe early LLM's (\"stochastic parrots\") but anyone who still thinks that LLMs generate \"randomly\" is so fucking clueless as to not be worth talking t",
+              "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+              "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it"
+            },
+            {
+              "eventType": "产业投资",
+              "evidenceGrade": "媒体报道",
+              "id": "sina-finance-b34b95de98ae6b78",
+              "importance": 84,
+              "name": "新浪财经",
+              "platformName": "新浪",
+              "publishedAt": "2027-01-01",
+              "sourceName": "新浪财经",
+              "sourceRole": "corroboration",
+              "summary": "据主权财富基金研究机构 Global SWF 发布的《全球主权财富基金年度报告》（Global SWF Annual Report）报告，在过去一年间，全球国有投资者在进行资产配置时明显调整了地域...",
+              "title": "全球主权财富基金大调仓！削减对美投资至1070亿美元 对华投资翻四倍猛攻AI",
+              "url": "https://finance.sina.com.cn/stock/usstock/c/2027-01-01/doc-inkhcnyk0422104.shtml"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-1dfa03e081e4f350",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "这比拿到第一名更接近商业意义上的变化，而这是马斯克一直以来最擅长的事。",
+              "title": "2027开年，马斯克只用对手27%的成本把Grok 5推上牌桌",
+              "url": "https://www.tmtpost.com/8260199.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-60060e5121040961",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "让韦神坐不住的，是一篇连作者都没看懂的AI论文。",
+              "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+              "url": "https://www.tmtpost.com/8260324.html"
+            },
+            {
+              "eventType": "公司动态",
+              "evidenceGrade": "媒体报道",
+              "id": "tmtpost-fb422a7c8b591a36",
+              "importance": 76,
+              "name": "钛媒体",
+              "platformName": "专业媒体",
+              "publishedAt": "2027-01-02",
+              "sourceName": "钛媒体",
+              "sourceRole": "corroboration",
+              "summary": "OpenAI与Anthropic接连披露代码/数据误传及隐私测试争议，并引入外部安全评估；Grok 5开启限量测试，谷歌TPU出货预期逼近英伟达。美国《2026年网联汽车安全法案》成法，中国商务部及汽车、机电行业组织坚决反对并将反制。FCC批准英伟达参投的Starcloud太空数据中心，希腊实施欧盟首个15岁社媒禁令，OpenAI公开55篇AI生成科研手稿。",
+              "title": "Edge AI Daily 早报（1月2日）",
+              "url": "https://www.tmtpost.com/8260236.html"
+            },
+            "…另 2 项"
+          ],
+          "evidenceIds": [
+            "E006",
+            "E007"
+          ]
+        }
+      ],
+      "evidenceIds": [
+        "E006",
+        "E007"
+      ],
+      "supportingEvidenceIds": [
+        "E006",
+        "E007"
+      ],
+      "evidenceQuality": {
+        "status": "passed",
+        "supporting": 2,
+        "total": 2
+      },
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "eligibleForKeyDevelopment": true,
+      "eventIds": [
+        "evt-0561ffd9cb5f5f550ca2"
+      ],
+      "eventLifecycles": {
+        "evt-0561ffd9cb5f5f550ca2": "updated"
+      },
+      "eventId": "evt-0561ffd9cb5f5f550ca2",
+      "lifecycle": "updated",
+      "firstSeenAt": "2026-12-31T01:25:08+00:00",
+      "lastSeenAt": "2027-01-02T09:14:20+00:00"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E001",
+      "changeId": "chg-14522b27e4f84ea5c414",
+      "entityName": "风险投资",
+      "claim": "风险投资 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Techdirt",
+      "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+      "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
+      "publishedAt": "2027-01-02",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Techdirt",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E002",
+      "changeId": "chg-14522b27e4f84ea5c414",
+      "entityName": "风险投资",
+      "claim": "风险投资 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "钛媒体",
+      "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+      "url": "https://www.tmtpost.com/8260324.html",
+      "publishedAt": "2027-01-02",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E004",
+      "changeId": "chg-0a048c195e0af18d4c13",
+      "entityName": "生物科技",
+      "claim": "生物科技 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "钛媒体",
+      "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+      "url": "https://www.tmtpost.com/8260324.html",
+      "publishedAt": "2027-01-02",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E005",
+      "changeId": "chg-e71b95a858dd97ba85bf",
+      "entityName": "GEO",
+      "claim": "GEO 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Techdirt",
+      "title": "Comment on Veteran Software Programmer Decides To Quit An Industry Robbed Of Joy By AI. Who’s Next? by Anonymous Coward",
+      "url": "https://www.techdirt.com/2026/12/29/veteran-software-programmer-decides-to-quit-an-industry-robbed-of-joy-by-ai-whos-next",
+      "publishedAt": "2027-01-01",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Techdirt",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E006",
+      "changeId": "chg-2d145ac60668109b4f56",
+      "entityName": "AI / AGI",
+      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "Techdirt",
+      "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+      "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
+      "publishedAt": "2027-01-02",
+      "evidenceGrade": "媒体报道",
+      "platformName": "Techdirt",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    },
+    {
+      "id": "E007",
+      "changeId": "chg-2d145ac60668109b4f56",
+      "entityName": "AI / AGI",
+      "claim": "AI / AGI 的 latestEvents 发生变化。",
+      "publicationTier": "candidate",
+      "reviewStatus": "automated_unreviewed",
+      "sourceName": "钛媒体",
+      "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+      "url": "https://www.tmtpost.com/8260324.html",
+      "publishedAt": "2027-01-02",
+      "evidenceGrade": "媒体报道",
+      "platformName": "专业媒体",
+      "sourceRole": "corroboration",
+      "claimFields": [
+        "latestEvents"
+      ],
+      "entityMatchStatus": "not_applicable",
+      "qualityIssues": [],
+      "qualityStatus": "passed",
+      "supportStatus": "supports",
+      "verificationStatus": "candidate",
+      "observedAt": "2027-01-02T09:14:20+00:00",
+      "dateSource": "legacy_published_at",
+      "dateConfidence": "unknown"
+    }
+  ],
   "eventLedger": {
     "schemaVersion": 1,
-    "generatedAt": "2027-01-02T08:04:03+00:00",
+    "generatedAt": "2027-01-02T09:14:20+00:00",
     "retentionDays": 180,
     "events": {
+      "evt-c8d26c215b1a71330324": {
+        "eventId": "evt-c8d26c215b1a71330324",
+        "dataset": "track",
+        "entityId": "track-1ccjq49",
+        "entityName": "风险投资",
+        "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+        "titleAliases": [
+          "commentongamedesigneraiuseingamedevelopmentisalreadywidespreadbutnobodyadmitsitbymikemasnick",
+          "韦神八年心血被迫提前交卷只因ai疯狂抽卡"
+        ],
+        "publishedDate": "2027-01-02",
+        "publishedDates": [
+          "2027-01-02"
+        ],
+        "entityKeys": [
+          "name:风险投资",
+          "track:track-1ccjq49"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-ba63e6024c5f1a9b08e9",
+          "evd-eddd433275f1422859a0",
+          "src-6b65cee115e6a300394b",
+          "src-c16c50f94a1276f727a0"
+        ],
+        "evidenceFingerprints": [
+          "eddd433275f1422859a0",
+          "ba63e6024c5f1a9b08e9"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Techdirt",
+            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "钛媒体",
+            "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+            "url": "https://www.tmtpost.com/8260324.html",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "6819eb95a7f185eda45f",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastPublishedAt": "2027-01-02T09:14:20+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 2,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-90436fbff03ee86a3363": {
+        "eventId": "evt-90436fbff03ee86a3363",
+        "dataset": "track",
+        "entityId": "innovation-capital",
+        "entityName": "科创资本",
+        "title": "BYD Group | Technological Innovations for a Better Life - 比亚迪",
+        "titleAliases": [
+          "bydgroup"
+        ],
+        "publishedDate": "2027-01-02",
+        "publishedDates": [
+          "2027-01-02"
+        ],
+        "entityKeys": [
+          "name:科创资本",
+          "track:innovation-capital"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-b4d7cdf61936264d4730",
+          "src-52526eea40b0b00862f0"
+        ],
+        "evidenceFingerprints": [
+          "b4d7cdf61936264d4730"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "比亚迪 官方网站",
+            "title": "BYD Group | Technological Innovations for a Better Life - 比亚迪",
+            "url": "https://www.bydglobal.com/en",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "官方披露",
+            "sourceRole": "primary"
+          }
+        ],
+        "claimFingerprint": "27f8dc7e607f9aa86263",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2027-01-02T04:00:28+00:00",
+        "lastSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastPublishedAt": "2027-01-02T04:00:28+00:00",
+        "lastLifecycle": "duplicate",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 4,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-72a90f8b4b493f159ecf": {
+        "eventId": "evt-72a90f8b4b493f159ecf",
+        "dataset": "track",
+        "entityId": "biotech",
+        "entityName": "生物科技",
+        "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+        "titleAliases": [
+          "韦神八年心血被迫提前交卷只因ai疯狂抽卡"
+        ],
+        "publishedDate": "2027-01-02",
+        "publishedDates": [
+          "2027-01-02"
+        ],
+        "entityKeys": [
+          "name:生物科技",
+          "track:biotech"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-cd8cc36630f95ea89aa1",
+          "src-6b65cee115e6a300394b"
+        ],
+        "evidenceFingerprints": [
+          "cd8cc36630f95ea89aa1"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "钛媒体",
+            "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+            "url": "https://www.tmtpost.com/8260324.html",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "27b4a5ba45c4601b2728",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastPublishedAt": "2027-01-02T09:14:20+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-2f74512b0b1e77a65e99": {
+        "eventId": "evt-2f74512b0b1e77a65e99",
+        "dataset": "track",
+        "entityId": "geo",
+        "entityName": "GEO",
+        "title": "Comment on Veteran Software Programmer Decides To Quit An Industry Robbed Of Joy By AI. Who’s Next? by Anonymous Coward",
+        "titleAliases": [
+          "commentonveteransoftwareprogrammerdecidestoquitanindustryrobbedofjoybyaiwhosnextbyanonymouscoward"
+        ],
+        "publishedDate": "2027-01-01",
+        "publishedDates": [
+          "2027-01-01"
+        ],
+        "entityKeys": [
+          "name:geo",
+          "track:geo"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [],
+        "sourceAliases": [
+          "evd-d063e45afa5ea00d8ace",
+          "src-035b33d41880e8425ea7"
+        ],
+        "evidenceFingerprints": [
+          "d063e45afa5ea00d8ace"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "Techdirt",
+            "title": "Comment on Veteran Software Programmer Decides To Quit An Industry Robbed Of Joy By AI. Who’s Next? by Anonymous Coward",
+            "url": "https://www.techdirt.com/2026/12/29/veteran-software-programmer-decides-to-quit-an-industry-robbed-of-joy-by-ai-whos-next",
+            "publishedAt": "2027-01-01",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "7202b4c4cd0b47bd5e16",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastPublishedAt": "2027-01-02T09:14:20+00:00",
+        "lastLifecycle": "first_seen",
+        "observationCount": 1,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
+      "evt-0561ffd9cb5f5f550ca2": {
+        "eventId": "evt-0561ffd9cb5f5f550ca2",
+        "dataset": "track",
+        "entityId": "ai",
+        "entityName": "AI / AGI",
+        "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+        "titleAliases": [
+          "commentongamedesigneraiuseingamedevelopmentisalreadywidespreadbutnobodyadmitsitbyanonymouscoward",
+          "lgelectronicstounveillgonspireatces2027puttingaiattheheartofthevehicle",
+          "siliconvalleyishiringwitchesweaskedonewhy",
+          "英国被敦促放宽财政规则以150亿英镑投资支持人工智能",
+          "commentongamedesigneraiuseingamedevelopmentisalreadywidespreadbutnobodyadmitsitbymikemasnick",
+          "韦神八年心血被迫提前交卷只因ai疯狂抽卡"
+        ],
+        "publishedDate": "2026-12-31",
+        "publishedDates": [
+          "2026-12-31",
+          "2027-01-02"
+        ],
+        "entityKeys": [
+          "name:ai / agi",
+          "track:ai"
+        ],
+        "typeKeys": [
+          "核心赛道"
+        ],
+        "numericCues": [
+          "150"
+        ],
+        "sourceAliases": [
+          "evd-2384c542aa52b299ab5f",
+          "evd-9b68c791e6711a1ee1e2",
+          "evd-c6862c37d11fe8383693",
+          "evd-d91e2dc265170121bd87",
+          "src-90d327486d908e2a6aa4",
+          "src-c16c50f94a1276f727a0",
+          "src-f154cbbb5ece54a288a9",
+          "src-f3afb43601c2184d8b2c",
+          "evd-658e3380c16d8186964e",
+          "evd-65e55a996437cf1e294f",
+          "src-6b65cee115e6a300394b"
+        ],
+        "evidenceFingerprints": [
+          "2384c542aa52b299ab5f",
+          "d91e2dc265170121bd87",
+          "9b68c791e6711a1ee1e2",
+          "c6862c37d11fe8383693",
+          "65e55a996437cf1e294f",
+          "658e3380c16d8186964e"
+        ],
+        "evidenceSummaries": [
+          {
+            "sourceName": "新浪财经",
+            "title": "英国被敦促放宽财政规则，以150亿英镑投资支持人工智能",
+            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfynvq4850767.shtml",
+            "publishedAt": "2026-12-31",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "Mashable",
+            "title": "Silicon Valley is hiring witches. We asked one why.",
+            "url": "https://mashable.com/life/silicon-valley-ai-executives-hiring-witches-astrologers",
+            "publishedAt": "2026-12-31",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "PR Newswire Consumer Technology",
+            "title": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
+            "url": "https://www.prnewswire.com/news-releases/lg-electronics-to-unveil-lg-onspire-at-ces-2027-putting-ai-at-the-heart-of-the-vehicle-302975684.html",
+            "publishedAt": "2026-12-31",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "Techdirt",
+            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Anonymous Coward",
+            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
+            "publishedAt": "2026-12-31",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "Techdirt",
+            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Mike Masnick",
+            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          },
+          {
+            "sourceName": "钛媒体",
+            "title": "韦神八年心血被迫提前交卷，只因AI疯狂“抽卡”",
+            "url": "https://www.tmtpost.com/8260324.html",
+            "publishedAt": "2027-01-02",
+            "evidenceGrade": "媒体报道",
+            "sourceRole": "corroboration"
+          }
+        ],
+        "claimFingerprint": "6819eb95a7f185eda45f",
+        "scalarClaims": {},
+        "ipoStage": null,
+        "firstSeenAt": "2026-12-31T01:25:08+00:00",
+        "lastSeenAt": "2027-01-02T09:14:20+00:00",
+        "lastPublishedAt": "2027-01-02T09:14:20+00:00",
+        "lastLifecycle": "updated",
+        "observationCount": 6,
+        "confirmationCount": 0,
+        "bestEvidenceStrength": 2,
+        "status": "active",
+        "conflictStatus": "none",
+        "conflictReasons": [],
+        "relatedEventIds": []
+      },
       "evt-d139e6946848aac72af2": {
         "eventId": "evt-d139e6946848aac72af2",
         "dataset": "track",
@@ -621,59 +2799,6 @@
         "lastPublishedAt": "2027-01-02T04:00:28+00:00",
         "lastLifecycle": "first_seen",
         "observationCount": 4,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-90436fbff03ee86a3363": {
-        "eventId": "evt-90436fbff03ee86a3363",
-        "dataset": "track",
-        "entityId": "innovation-capital",
-        "entityName": "科创资本",
-        "title": "BYD Group | Technological Innovations for a Better Life - 比亚迪",
-        "titleAliases": [
-          "bydgroup"
-        ],
-        "publishedDate": "2027-01-02",
-        "publishedDates": [
-          "2027-01-02"
-        ],
-        "entityKeys": [
-          "name:科创资本",
-          "track:innovation-capital"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [],
-        "sourceAliases": [
-          "evd-b4d7cdf61936264d4730",
-          "src-52526eea40b0b00862f0"
-        ],
-        "evidenceFingerprints": [
-          "b4d7cdf61936264d4730"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "比亚迪 官方网站",
-            "title": "BYD Group | Technological Innovations for a Better Life - 比亚迪",
-            "url": "https://www.bydglobal.com/en",
-            "publishedAt": "2027-01-02",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "27f8dc7e607f9aa86263",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2027-01-02T04:00:28+00:00",
-        "lastSeenAt": "2027-01-02T04:00:28+00:00",
-        "lastPublishedAt": "2027-01-02T04:00:28+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
         "confirmationCount": 0,
         "bestEvidenceStrength": 4,
         "status": "active",
@@ -21961,97 +24086,6 @@
         "conflictReasons": [],
         "relatedEventIds": []
       },
-      "evt-0561ffd9cb5f5f550ca2": {
-        "eventId": "evt-0561ffd9cb5f5f550ca2",
-        "dataset": "track",
-        "entityId": "ai",
-        "entityName": "AI / AGI",
-        "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Anonymous Coward",
-        "titleAliases": [
-          "commentongamedesigneraiuseingamedevelopmentisalreadywidespreadbutnobodyadmitsitbyanonymouscoward",
-          "lgelectronicstounveillgonspireatces2027puttingaiattheheartofthevehicle",
-          "siliconvalleyishiringwitchesweaskedonewhy",
-          "英国被敦促放宽财政规则以150亿英镑投资支持人工智能"
-        ],
-        "publishedDate": "2026-12-31",
-        "publishedDates": [
-          "2026-12-31"
-        ],
-        "entityKeys": [
-          "name:ai / agi",
-          "track:ai"
-        ],
-        "typeKeys": [
-          "核心赛道"
-        ],
-        "numericCues": [
-          "150"
-        ],
-        "sourceAliases": [
-          "evd-2384c542aa52b299ab5f",
-          "evd-9b68c791e6711a1ee1e2",
-          "evd-c6862c37d11fe8383693",
-          "evd-d91e2dc265170121bd87",
-          "src-90d327486d908e2a6aa4",
-          "src-c16c50f94a1276f727a0",
-          "src-f154cbbb5ece54a288a9",
-          "src-f3afb43601c2184d8b2c"
-        ],
-        "evidenceFingerprints": [
-          "2384c542aa52b299ab5f",
-          "d91e2dc265170121bd87",
-          "9b68c791e6711a1ee1e2",
-          "c6862c37d11fe8383693"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "英国被敦促放宽财政规则，以150亿英镑投资支持人工智能",
-            "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-31/doc-inkfynvq4850767.shtml",
-            "publishedAt": "2026-12-31",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "Mashable",
-            "title": "Silicon Valley is hiring witches. We asked one why.",
-            "url": "https://mashable.com/life/silicon-valley-ai-executives-hiring-witches-astrologers",
-            "publishedAt": "2026-12-31",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "PR Newswire Consumer Technology",
-            "title": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
-            "url": "https://www.prnewswire.com/news-releases/lg-electronics-to-unveil-lg-onspire-at-ces-2027-putting-ai-at-the-heart-of-the-vehicle-302975684.html",
-            "publishedAt": "2026-12-31",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          },
-          {
-            "sourceName": "Techdirt",
-            "title": "Comment on Game Designer: AI Use In Game Development Is Already Widespread, But Nobody Admits It by Anonymous Coward",
-            "url": "https://www.techdirt.com/2026/12/28/game-designer-ai-use-in-game-development-is-already-widespread-but-nobody-admits-it",
-            "publishedAt": "2026-12-31",
-            "evidenceGrade": "媒体报道",
-            "sourceRole": "corroboration"
-          }
-        ],
-        "claimFingerprint": "2847fbcc540e9cdab828",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-31T01:25:08+00:00",
-        "lastSeenAt": "2026-12-31T01:25:08+00:00",
-        "lastPublishedAt": "2026-12-31T01:25:08+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 4,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
       "evt-00da2873a1f02daeab90": {
         "eventId": "evt-00da2873a1f02daeab90",
         "dataset": "intelligenceEvent",
@@ -36609,182 +38643,18 @@
         "conflictStatus": "none",
         "conflictReasons": [],
         "relatedEventIds": []
-      },
-      "evt-6e24d0e7fc04c189f104": {
-        "eventId": "evt-6e24d0e7fc04c189f104",
-        "dataset": "marketCompany",
-        "entityId": "ionq",
-        "entityName": "IonQ, Inc.",
-        "title": "IonQ Stock Gains After S&P 400 Move as Rigetti and D-Wave Shares Recover",
-        "titleAliases": [
-          "ionqstockgainsaftersp400moveasrigettianddwavesharesrecover"
-        ],
-        "publishedDate": "2026-12-29",
-        "publishedDates": [
-          "2026-12-29"
-        ],
-        "entityKeys": [
-          "marketCompany:ionq",
-          "name:ionq, inc."
-        ],
-        "typeKeys": [
-          "上市公司"
-        ],
-        "numericCues": [
-          "400"
-        ],
-        "sourceAliases": [
-          "evd-517e0ca7586c7e7584df",
-          "src-f41b5792621e6d658c39"
-        ],
-        "evidenceFingerprints": [
-          "517e0ca7586c7e7584df"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "Yahoo财经",
-            "title": "IonQ Stock Gains After S&P 400 Move as Rigetti and D-Wave Shares Recover",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-stock-gains-p-400-202240244.html?.tsrc=rss",
-            "publishedAt": "2026-12-29T20:22:40+00:00",
-            "evidenceGrade": "媒体报道"
-          }
-        ],
-        "claimFingerprint": "e6aa59502509a03812d2",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastPublishedAt": "2026-12-29T23:38:38+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-6a74e69e14f5c177b872": {
-        "eventId": "evt-6a74e69e14f5c177b872",
-        "dataset": "technology",
-        "entityId": "robotaxi-1ejz6l",
-        "entityName": "Robotaxi",
-        "title": "获德国全境L4级测试许可，小马智行与Uber、Verne计划2027年在柏林推出Robotaxi服务",
-        "titleAliases": [
-          "获德国全境l4级测试许可小马智行与uberverne计划2027年在柏林推出robotaxi服务"
-        ],
-        "publishedDate": "2026-12-23",
-        "publishedDates": [
-          "2026-12-23"
-        ],
-        "entityKeys": [
-          "name:robotaxi",
-          "technology:robotaxi-1ejz6l"
-        ],
-        "typeKeys": [
-          "核心技术"
-        ],
-        "numericCues": [
-          "4"
-        ],
-        "sourceAliases": [
-          "evd-d84dbdfd027535516e5a",
-          "src-2eb5888c67ad3ab89e6a"
-        ],
-        "evidenceFingerprints": [
-          "d84dbdfd027535516e5a"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "小马智行",
-            "title": "获德国全境L4级测试许可，小马智行与Uber、Verne计划2027年在柏林推出Robotaxi服务",
-            "url": "https://pony.ai/news/huo-de-guo-quan-jing-l4-ji-ce-shi-xu-ke-xiao-ma-zhi-xing-yu-uberverne-ji-hua-2027-nian-zai-bo-lin-tui-chu-robotaxi-fu-wu",
-            "publishedAt": "2026-12-23",
-            "evidenceGrade": "官方披露",
-            "sourceRole": "primary"
-          }
-        ],
-        "claimFingerprint": "1b88091b9a599a4fe97b",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastPublishedAt": "2026-12-29T23:38:38+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 4,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
-      },
-      "evt-608a6c50aafeb9f216aa": {
-        "eventId": "evt-608a6c50aafeb9f216aa",
-        "dataset": "marketCompany",
-        "entityId": "catl",
-        "entityName": "宁德时代",
-        "title": "宁德时代宁家服务24城同步开业 累计完成180城直营站签约",
-        "titleAliases": [
-          "宁德时代宁家服务24城同步开业累计完成180城直营站签约"
-        ],
-        "publishedDate": "2026-12-29",
-        "publishedDates": [
-          "2026-12-29"
-        ],
-        "entityKeys": [
-          "marketCompany:catl",
-          "name:宁德时代"
-        ],
-        "typeKeys": [
-          "上市公司"
-        ],
-        "numericCues": [
-          "180",
-          "24"
-        ],
-        "sourceAliases": [
-          "evd-d1869f89972aeab24c8e",
-          "src-64151f88ca59f2138db1"
-        ],
-        "evidenceFingerprints": [
-          "d1869f89972aeab24c8e"
-        ],
-        "evidenceSummaries": [
-          {
-            "sourceName": "新浪财经",
-            "title": "宁德时代宁家服务24城同步开业 累计完成180城直营站签约",
-            "url": "https://finance.sina.com.cn/stock/estate/integration/2026-12-29/doc-inkfvhky9735422.shtml",
-            "publishedAt": "2026-12-29T21:16:00+08:00",
-            "evidenceGrade": "媒体报道"
-          }
-        ],
-        "claimFingerprint": "a3dfc555842e0be02acd",
-        "scalarClaims": {},
-        "ipoStage": null,
-        "firstSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastSeenAt": "2026-12-29T23:38:38+00:00",
-        "lastPublishedAt": "2026-12-29T23:38:38+00:00",
-        "lastLifecycle": "first_seen",
-        "observationCount": 1,
-        "confirmationCount": 0,
-        "bestEvidenceStrength": 2,
-        "status": "active",
-        "conflictStatus": "none",
-        "conflictReasons": [],
-        "relatedEventIds": []
       }
     },
     "pendingPublications": []
   },
   "eventDiagnostics": {
-    "newEvents": 0,
+    "newEvents": 3,
     "reconfirmations": 0,
-    "updates": 0,
+    "updates": 1,
     "corrections": 0,
     "possibleConflicts": 0,
-    "duplicatesSuppressed": 0,
-    "observedEvents": 0,
+    "duplicatesSuppressed": 1,
+    "observedEvents": 5,
     "pendingPublications": 0,
     "reviewQueue": []
   },
@@ -62584,10 +64454,10 @@
     {
       "metricsVersion": 2,
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T08:04:03+00:00",
-      "runStatus": "no-material-change",
-      "changeCount": 60,
-      "executiveSummary": "本轮检测到 1 个外部事实候选，但全部未通过证据质量门。",
+      "generatedAt": "2027-01-02T09:14:20+00:00",
+      "runStatus": "rules-only",
+      "changeCount": 64,
+      "executiveSummary": "本期有 4 条外部事实候选通过基础证据质量门。本摘要仅列出字段变化，不提供模型研判或影响结论。",
       "eventIds": [
         "evt-6f5b36a0a4d430236389",
         "evt-72287e3d7f8805c02288",
@@ -62648,7 +64518,11 @@
         "evt-90436fbff03ee86a3363",
         "evt-e99ff55f53210d6d970c",
         "evt-ea5ed84f3c41f946b29e",
-        "evt-fafb9f3f9441f3fa0f3f"
+        "evt-fafb9f3f9441f3fa0f3f",
+        "evt-c8d26c215b1a71330324",
+        "evt-72a90f8b4b493f159ecf",
+        "evt-2f74512b0b1e77a65e99",
+        "evt-0561ffd9cb5f5f550ca2"
       ],
       "eventStates": [
         {
@@ -62890,36 +64764,48 @@
         {
           "eventId": "evt-fafb9f3f9441f3fa0f3f",
           "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-c8d26c215b1a71330324",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-72a90f8b4b493f159ecf",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-2f74512b0b1e77a65e99",
+          "lifecycle": "first_seen"
+        },
+        {
+          "eventId": "evt-0561ffd9cb5f5f550ca2",
+          "lifecycle": "updated"
         }
       ],
       "verifiedChangeTotal": 9,
-      "candidateTotal": 36,
+      "candidateTotal": 40,
       "auxiliaryLeadTotal": 13,
       "rejectedTotal": 8,
       "eventSummary": {
-        "newEvents": 57,
+        "newEvents": 60,
         "reconfirmations": 6,
-        "updates": 3,
+        "updates": 4,
         "corrections": 0,
         "possibleConflicts": 0,
-        "duplicatesSuppressed": 9
+        "duplicatesSuppressed": 10
       }
     }
   ],
   "qualityDiagnostics": {
-    "candidateCount": 1,
-    "eligibleCandidateCount": 0,
-    "rejectedCandidateCount": 1,
-    "rejectedByDataset": {
-      "ventureCompany": 1
-    },
-    "evidenceCount": 4,
-    "supportingEvidenceCount": 0,
-    "rejectedEvidenceCount": 4,
+    "candidateCount": 5,
+    "eligibleCandidateCount": 5,
+    "rejectedCandidateCount": 0,
+    "rejectedByDataset": {},
+    "evidenceCount": 7,
+    "supportingEvidenceCount": 7,
+    "rejectedEvidenceCount": 0,
     "passedButUnboundEvidenceCount": 0,
-    "rejectionReasons": {
-      "missing_published_at": 4
-    },
+    "rejectionReasons": {},
     "sourceClassificationWarnings": []
   },
   "sourceClassificationWarnings": [],
@@ -62958,7 +64844,7 @@
   "evidenceContractVersion": 2,
   "thesisMemory": {
     "schemaVersion": 1,
-    "generatedAt": "2027-01-02T08:04:03+00:00",
+    "generatedAt": "2027-01-02T09:14:20+00:00",
     "currentObservationIds": [
       "thesis-bf1bace534e84b96",
       "thesis-6c16dbeb1790b93c",
