@@ -47,14 +47,14 @@ def normalize_projection(value: Any, current: dict[str, Any]) -> dict[str, Any]:
     if incoming_time and current_time and incoming_time < current_time:
         raise ValueError("incoming taxonomy revision is older than the active public projection")
     projection = {
+        # Preserve every public-only field, not just trackMappings. The private
+        # admin registry owns only sectors, objectTypes and relations.
+        **current,
         "schemaVersion": 1,
         "revision": incoming_revision,
-        "description": current.get("description", ""),
         "sectors": value["sectors"],
         "objectTypes": value["objectTypes"],
         "relations": value["relations"],
-        # Track mappings are public-pipeline policy, not owned by the private
-        # taxonomy registry. Never replace them from an upstream taxonomy push.
         "trackMappings": current.get("trackMappings", {}),
     }
     validate_taxonomy(projection)
