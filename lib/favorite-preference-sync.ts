@@ -359,7 +359,7 @@ export async function submitFavoriteTagSuggestion(input: {
   });
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
-      throw new Error("提交公共标签建议需要有效的 VCIQ 管理端登录状态。个人标签仍已保存在本地。");
+      throw new Error("提交公共标签建议需要有效的 VCIQ 账户登录状态。个人标签仍已保存在本地。");
     }
     throw new Error("公共标签建议提交失败，请稍后重试。个人标签仍已保存在本地。");
   }
