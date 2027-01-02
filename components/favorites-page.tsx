@@ -779,6 +779,10 @@ export function FavoritesPage() {
             gap: 12px;
           }
 
+          .favorite-intelligence-card > .favorite-card-actions {
+            padding: 0 12px 12px 66px;
+          }
+
           .favorite-intelligence-card .event-tags {
             flex-wrap: wrap;
           }
