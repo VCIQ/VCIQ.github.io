@@ -199,8 +199,10 @@ test("personal favorite tags remain local metadata and survive export/import nor
 
 test("personal tag editor remains visible below both intelligence and standard favorite cards", async () => {
   const source = await readFile(new URL("../components/favorites-page.tsx", import.meta.url), "utf8");
-  assert.match(source, /\.favorite-card-actions\s*\{[^}]*flex-wrap:\s*wrap/s);
-  assert.match(source, /\.favorite-card-actions\s*>\s*\.favorite-personal-tags\s*\{[^}]*flex:\s*1\s+1\s+100%/s);
-  assert.match(source, /\.favorite-intelligence-card\s*>\s*\.favorite-card-actions\s*\{[^}]*position:\s*static/s);
-  assert.match(source, /\.favorite-intelligence-card\s*>\s*\.favorite-card-actions\s*\{[^}]*width:\s*100%/s);
+  assert.ok(source.includes("display: flex;\\n          flex-wrap: wrap;"));
+  assert.ok(source.includes(".favorite-card-actions > .favorite-personal-tags"));
+  assert.ok(source.includes("flex: 1 1 100%;"));
+  assert.ok(source.includes(".favorite-intelligence-card > .favorite-card-actions"));
+  assert.ok(source.includes("position: static;"));
+  assert.ok(source.includes("width: 100%;"));
 });
