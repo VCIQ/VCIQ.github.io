@@ -331,3 +331,38 @@ export async function bootstrapFavoritePreferenceHistory(
     if (bootstrapInFlight === request) bootstrapInFlight = null;
   }
 }
+
+
+export async function submitFavoriteTagSuggestion(input: {
+  favoriteId: string;
+  href: string;
+  title: string;
+  tags: string[];
+}): Promise<{ submitted: number }> {
+  const tags = [...new Set(input.tags.map((tag) => tag.normalize("NFKC").replace(/\\s+/g, " ").trim()).filter(Boolean))].slice(0, 20);
+  const href = absolutePublicUrl(input.href, "https://vciq.github.io");
+  if (!tags.length || !href || !input.favoriteId || !input.title.trim()) {
+    throw new Error("请先添加有效标签，再提交公共标签建议。");
+  }
+  const response = await fetch(`${trackingAdminBase()}/api/tracking-admin/v1/preferences/tag-suggestion`, {
+    method: "POST",
+    credentials: "include",
+    mode: "cors",
+    headers: { accept: "application/json", "content-type": "text/plain;charset=UTF-8" },
+    body: JSON.stringify({
+      favoriteId: input.favoriteId,
+      href,
+      title: input.title.slice(0, 240),
+      tags,
+    }),
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("提交公共标签建议需要有效的 VCIQ 管理端登录状态。个人标签仍已保存在本地。");
+    }
+    throw new Error("公共标签建议提交失败，请稍后重试。个人标签仍已保存在本地。");
+  }
+  const result = await response.json() as { submitted?: number };
+  return { submitted: Math.max(0, Number(result.submitted) || 0) };
+}
