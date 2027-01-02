@@ -150,7 +150,7 @@ function FavoriteCardActions({
   return (
     <div className="favorite-card-actions">
       <div className="favorite-personal-tags" onClick={(event) => event.stopPropagation()}>
-        <div className="favorite-personal-tags-list">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <div className="favorite-personal-tags-list">{tags.map((tag) => <button type="button" key={tag} title="删除个人标签" onClick={() => updateFavoritePersonalTags(item.id, tags.filter((value) => value !== tag))}>{tag} ×</button>)}</div>
         <div className="favorite-personal-tag-entry">
           <input value={draft} maxLength={80} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addTag(); } }} placeholder="添加我的标签" aria-label={`为《${item.title}》添加个人标签`} />
           <button type="button" onClick={addTag} disabled={!draft.trim()}>添加</button>
@@ -523,7 +523,7 @@ export function FavoritesPage() {
       <style jsx global>{`
         .favorite-personal-tags { display: grid; gap: 6px; flex: 1 1 100%; min-width: 220px; padding: 8px 0; }
         .favorite-personal-tags-list { display: flex; flex-wrap: wrap; gap: 5px; }
-        .favorite-personal-tags-list span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); font-size: 11px; }
+        .favorite-personal-tags-list button { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
         .favorite-personal-tag-entry { display: flex; gap: 6px; }
         .favorite-personal-tag-entry input { min-width: 0; width: 180px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; background: var(--surface); color: var(--text); }
         .favorite-personal-tag-entry button, .favorite-tag-submit { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; color: var(--text); background: var(--surface); font-size: 11px; }
